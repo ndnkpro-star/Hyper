@@ -4970,3 +4970,68 @@ clair, au lieu de jouer une partie un peu différente des téléphones.
 6. **Buddy** : en partie, une fois le niveau neutre 7 atteint, choisir « ⭐ Neutre » : la carte « Buddy ! » est
    dans les 3 cartes. Ne pas la prendre : au choix neutre suivant, elle peut revenir ou non (hasard).
 7. **PV des boss** : dans la salle d'essai, faire apparaître le Vampire (5 616 PV) et le Roi des cendres (6 720).
+
+## Étape 321 : continuer seul si le serveur disparaît (coop)
+
+**Ce qu'on a fait** : si la connexion au serveur se coupe en pleine partie (PC B éteint, internet coupé), chaque
+joueur continue en solo. Les miroirs redeviennent de vrais ennemis (il suffit de leur rendre leur
+« cerveau » : `miroir` = faux), la salle se termine quand ils sont vaincus, puis tout se joue normalement.
+Testé en coupant exprès le serveur d'essai au milieu d'une salle : les deux joueurs finissent la salle et
+passent seuls à la suivante.
+
+**Notion apprise**
+- **Prévoir la panne** : un jeu en réseau doit dire quoi faire quand le réseau tombe. Ici, c'est simple
+  parce que les miroirs étaient déjà de vrais ennemis : on n'a rien à reconstruire.
+
+## Étape 322 : tout ce que crée un joueur se voit chez les autres (coop)
+
+**Ce qu'on a fait** : le Buddy de chacun se voit chez tous et les ennemis peuvent le frapper ; les orbes d'eau
+sont communes (le premier qui touche l'orbe la ramasse, le serveur arbitre) ; les effets durables (nuage de
+Kirin, Typhon, épée de Damoclès, tornades, zones, rayons...) ont des « reflets » chez les autres ; les éclairs
+sont retracés ; la Bourrasque et l'Aspiration agissent sur les vrais tirs ennemis du serveur ; le Fouet de
+l'Osa profite aux coéquipiers.
+
+**Notions apprises**
+- **Un reflet** : plutôt que de recopier chaque effet un par un, on décrit ses formes 3D simples (une sphère
+  de tel rayon, de telle couleur) et leurs positions. Les autres reconstruisent la même image, sans le
+  comportement : c'est une copie « pour les yeux ».
+- **Un arbitre** : quand deux joueurs touchent la même orbe en même temps, le serveur dit qui l'a eue
+  (le premier message arrivé), pour qu'elle ne soigne pas deux fois.
+
+## Étape 323 : ranger le code de la coop (gdlint)
+
+**Ce qu'on a fait** : installé `gdlint` sur le PC B (l'outil de vérification que demandent les consignes du
+projet) et corrigé toutes ses remarques sur le code de la coop : lignes trop longues (plus de 100 caractères),
+variables déclarées au milieu des fonctions dans `coequipier.gd`, une fonction en trop dans `statuts.gd`
+(devenue `static`), et surtout `reseau.gd` (1 840 lignes, limite 1 000) découpé en 4 fichiers. Rien ne change
+dans le jeu : les tests des robots (Buddy, orbes, reflets, Fouet, tirs, coupure) donnent les mêmes résultats.
+
+**Notions apprises**
+- **Un « linter »** (gdlint) : un programme qui relit le code sans le lancer et signale ce qui ne respecte pas
+  les règles de style (longueur des lignes, ordre des déclarations, taille des fichiers). Ça garde le code
+  lisible quand il grossit.
+- **Découper par héritage** : `reseau.gd` « hérite » de `reseau_allies.gd`, qui hérite de `reseau_ennemis.gd`,
+  qui hérite de `reseau_base.gd`. Comme des étages : chaque étage voit tout ce qu'il y a en dessous, mais pas
+  au-dessus. Au final, c'est toujours un seul objet `Reseau` : rien à changer ailleurs dans le jeu.
+- **Une fonction `static`** appartient à la classe, pas à un objet : on lui passe l'objet en paramètre
+  (`Statuts.synchroniser(miroir.statuts, etat)`).
+
+## Étape 324 : le Parieur en coop
+
+**Ce qu'on a fait** : avant, les mini-boss du Parieur n'apparaissaient que chez le joueur qui avait parié. Maintenant,
+c'est un pari pour toute l'équipe : le premier qui parle au Parieur le « réserve » (les autres voient « joue avec
+... ») ; s'il perd, les mini-boss surgissent sur le serveur, donc chez tout le monde, et on les combat ensemble ;
+chaque trésor gagné est donné à chaque joueur. En passant, un vrai bug corrigé : dès qu'un joueur avait ouvert un
+dialogue (Parieur, Loterie, Frère de sang, Marché noir), une ligne du code réseau plantait à chaque image et son
+téléphone arrêtait d'envoyer sa position.
+
+**Notions apprises**
+- **Un verrou** : quand une seule personne à la fois doit faire quelque chose (parler au Parieur), on demande au
+  serveur, qui est le seul à décider : il répond à tout le monde « c'est X qui joue ». Comme ça, deux joueurs qui
+  arrivent en même temps ne peuvent pas parier tous les deux.
+- **`as` qui rate** : `boite as CanvasItem` donne « rien » (null) si la boîte n'est pas un CanvasItem (c'est un
+  CanvasLayer) ; lire `.visible` sur « rien » plante. Le bon type était `CanvasLayer`.
+
+**Comment tester** : à deux en coop, aller dans la salle du Parieur (rare). Le premier lui parle : l'autre voit
+« joue avec ... ». S'il perd, les mini-boss apparaissent chez les deux et les portes disparaissent ; une fois
+vaincus, la revanche peut être prise par n'importe qui. Trésors gagnés : chacun voit apparaître ses coffres.

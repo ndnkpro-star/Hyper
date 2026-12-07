@@ -226,6 +226,12 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   salle finie, portails qui attendent tout le monde (étape 319).
 - [x] Deux serveurs (officiel = version de Noé, mis à jour tout seul ; essai = copie de Nicolas) et version
   vérifiée avec le numéro de mise à jour (étape 320).
+- [x] Connexion au serveur perdue en pleine partie : on continue seul, normalement (étape 321).
+- [x] Ce que crée chaque joueur se voit chez les autres (Buddy, orbes communes, reflets des effets, éclairs) ;
+  Bourrasque et Aspiration sur les vrais tirs ennemis ; Fouet de l'Osa pour les coéquipiers (étape 322).
+- [x] Parieur en coop : un pari pour l'équipe, mini-boss chez tous, trésors pour chacun ; correction : un
+  dialogue ouvert bloquait l'envoi de la position du joueur (étape 324).
+- [x] Découper `systemes/reseau/reseau.gd` en 4 étages, et code de la coop sans aucune remarque de gdlint (étape 323).
 - [ ] Le jeu accepte plusieurs héros (plus de « LE joueur » unique dans le code ; pauses, micro-pauses,
   HUD et caméra propres à chaque joueur), testé sur PC avec plusieurs fenêtres de Godot.
 - [ ] Réseau : l'hôte calcule la partie, les autres envoient leurs gestes et reçoivent ce qui se passe.
