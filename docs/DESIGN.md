@@ -1667,6 +1667,14 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
     le monde (les autres voient « joue avec ... ») ; ses mini-boss apparaissent chez tous et se combattent
     ensemble ; TOUS les trésors gagnés (au jeu, ou après avoir vaincu les mini-boss) vont à CHAQUE joueur.
 
+- **✨ Salle parfaite** (étape 279, demande du 14/12/2026) : une salle de **combat** (avec des vagues d'ennemis)
+  finie **sans perdre un seul PV** → annonce dorée **« Salle parfaite ! »** en haut de l'écran. Plusieurs d'affilée :
+  **« Salle parfaite ! (3 d'affilée) »**. Compte : tout coup ou malus qui retire des PV au héros entre son entrée dans
+  la salle et la fin du dernier ennemi (un coup évité par roulade, Substitution ou protection ne compte pas). Les salles
+  **sans ennemis** (fontaine, coffre-fort de Midas, Parieur, Loterie, Frère de sang, antichambre) ne comptent pas : elles
+  ne font **ni avancer ni casser** la série. Une salle de combat où l'on est touché remet la série à 0. Les boss comptent.
+  M le Maudit (après la fin de la salle) ne compte pas. En coop, chacun a ses salles parfaites.
+
 ---
 
 ## À décider

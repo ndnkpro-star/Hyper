@@ -77,7 +77,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `ZoneMaudite`, élément `malediction.tres` → statut `anti_soin.tres` (`Statut.bloque_soins`,
   `Statuts.bloque_les_soins()`) ; `Joueur.soigner()` renvoie les PV rendus (0 si pas de soin ; afficher
   ce nombre, il compte `Joueur.soin_en_plus`) ; `Salle.point_loin_de()`. Jamais dans une salle avec une
-  fontaine (groupe `&"fontaines"`, `partie._salle_a_une_fontaine()`). Tableau de fin : `Statistiques.noter_salle(
+  fontaine (groupe `&"fontaines"`, `partie._salle_a_une_fontaine()`). Salle parfaite (étape 279) : `Partie.salles_parfaites`
+  (`SallesParfaites`, `niveaux/commun/salles_parfaites.gd` : `commencer(salle)` dans `_entrer_dans_salle`, `terminer(joueur, hud)`
+  dans `_quand_salle_terminee` ; touché = `Statistiques.degats_subis` a monté ; salles sans `vagues` ignorées ; `serie`).
+  Tableau de fin : `Statistiques.noter_salle(
   numero, est_boss, nom_salle)` → `nom_salle_atteinte` (« Mort dans » / « Salle » si le joueur est mort).
 - Hub = clairière ronde (étape 202) : `niveaux/hub/clairiere.gd` (`Clairiere`, construit tout en code au
   `_ready` : herbe en `Image`, bordure invisible à `rayon` + 0,6, place pavée, chemins, colonnes, forêt,

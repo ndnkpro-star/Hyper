@@ -129,6 +129,8 @@ var loterie_visitee: bool = false
 var rideau: Rideau = null
 # Vrai pendant un changement de salle ou de monde : on ne part pas deux fois.
 var changement_en_cours: bool = false
+# Les salles parfaites (sans perdre un PV) et leur série (étape 279, voir SallesParfaites).
+var salles_parfaites := SallesParfaites.new()
 
 
 func _ready() -> void:
@@ -289,6 +291,7 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	salle_actuelle = plan.instantiate() as Salle
 	salle_actuelle.type = type
 	salle_actuelle.salle_du_boss = type == monde.type_boss
+	salles_parfaites.commencer(salle_actuelle)
 	# Les ennemis des mondes suivants sont plus solides, et la difficulté monte à chaque salle
 	# traversée : plus de PV, des vagues plus nombreuses (pas chez les boss), et des coups un peu
 	# plus forts (boss compris).
@@ -394,6 +397,8 @@ func _quand_vague_lancee(numero: int, total: int) -> void:
 
 func _quand_salle_terminee() -> void:
 	Reseau.serveur_salle_terminee()
+	# Finie sans perdre un PV ? « Salle parfaite ! » (étape 279).
+	salles_parfaites.terminer(joueur, hud)
 	# Les améliorations qui agissent à la fin d'une salle (ex. Combativité : +20 PV).
 	if not joueur.est_mort:
 		Amelioration.notifier_salle_terminee(joueur)

@@ -6378,3 +6378,29 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 2. Prendre **Typhon mystique 2** : jusqu'à 12 ; puis **Typhon mystique 3** : toutes.
 3. Prendre **Buddy !** : il bondit sur un ennemi qui est encore à 6 m de lui.
 4. Le panneau du hub montre la mise à jour n° 77.
+
+## Étape 279 : « Salle parfaite ! » (14/12/2026)
+
+**Ce qu'on a fait**
+- Quand le héros finit une salle de combat **sans perdre un seul PV**, une annonce dorée dit **« Salle parfaite ! »**.
+  S'il en enchaîne plusieurs : **« Salle parfaite ! (3 d'affilée) »**.
+- Nouveau script `niveaux/commun/salles_parfaites.gd` (`SallesParfaites`) : la partie en garde un, l'appelle quand le
+  héros entre dans une salle (`commencer`) et quand la salle est finie (`terminer`).
+- Pour savoir s'il a été touché, on n'a rien ajouté au héros : on relit `Statistiques.degats_subis`, le total des
+  dégâts reçus pendant la partie (déjà compté pour le tableau de fin). S'il a monté depuis l'entrée dans la salle,
+  elle n'est pas parfaite.
+- Les salles sans ennemis (fontaine, coffre-fort, Parieur, Loterie, antichambre) ne comptent pas et ne cassent pas la
+  série. Une salle de combat où l'on est touché la remet à zéro.
+
+**Notions apprises**
+- **Comparer « avant / après »** : plutôt que d'écouter chaque coup reçu, on note un compteur à l'entrée et on le
+  compare à la sortie. Simple, et ça marche pour tous les dégâts (coups, brûlures, explosions...).
+- **`RefCounted`** : `SallesParfaites` n'est pas un nœud (rien à afficher), juste un petit objet gardé par la partie.
+- **Le `%d` d'un texte** : `"(%d d'affilée)" % 3` remplace `%d` par le nombre.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot avant le Pull**, puis le rouvrir (nouvelle classe `SallesParfaites`).
+2. Lancer une partie. Finir la 1re salle sans être touché (rouler, garder ses distances) : « Salle parfaite ! » en haut.
+3. Finir la salle suivante sans être touché : « Salle parfaite ! (2 d'affilée) ».
+4. Se faire toucher dans une salle : pas d'annonce, et la série repart de zéro.
+5. Le panneau du hub montre la mise à jour n° 78.
