@@ -291,7 +291,7 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	salle_actuelle = plan.instantiate() as Salle
 	salle_actuelle.type = type
 	salle_actuelle.salle_du_boss = type == monde.type_boss
-	salles_parfaites.commencer(salle_actuelle)
+	salles_parfaites.commencer(salle_actuelle, joueur)
 	# Les ennemis des mondes suivants sont plus solides, et la difficulté monte à chaque salle
 	# traversée : plus de PV, des vagues plus nombreuses (pas chez les boss), et des coups un peu
 	# plus forts (boss compris).

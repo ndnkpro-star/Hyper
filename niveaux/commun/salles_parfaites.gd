@@ -8,6 +8,8 @@
 # Les salles sans ennemis (fontaine, coffre-fort de Midas, Parieur, Loterie, antichambre...) ne
 # comptent pas : elles ne font ni avancer ni casser la série.
 # Série : plusieurs salles parfaites d'affilée → « Salle parfaite ! (3 d'affilée) ».
+# Étape 280 : les anneaux (ObjetSalleParfaite) récompensent chaque salle parfaite ; l'Anneau du
+# précurseur a besoin de l'expérience gagnée dans la salle (notée à l'entrée, comparée à la fin).
 class_name SallesParfaites
 extends RefCounted
 
@@ -22,12 +24,15 @@ var serie: int = 0
 ## au moment où le joueur y est entré.
 var salle_de_combat: bool = false
 var degats_a_l_entree: float = 0.0
+## L'expérience totale du joueur (tous niveaux compris) à son entrée dans la salle.
+var experience_a_l_entree: float = 0.0
 
 
 # Le joueur entre dans une salle.
-func commencer(salle: Salle) -> void:
+func commencer(salle: Salle, joueur: Joueur) -> void:
 	salle_de_combat = salle.type != null and not salle.type.vagues.is_empty()
 	degats_a_l_entree = Statistiques.degats_subis
+	experience_a_l_entree = SallesParfaites.experience_totale(joueur)
 
 
 # La salle est finie : parfaite ? Si oui, on l'annonce et on renvoie vrai.
@@ -42,7 +47,21 @@ func terminer(joueur: Joueur, hud: Hud) -> bool:
 	serie += 1
 	if hud != null:
 		hud.annoncer(texte_annonce(serie), COULEUR, TAILLE_ANNONCE)
+	# Les anneaux (Midas : or ; précurseur : part de l'expérience gagnée dans la salle).
+	var experience := SallesParfaites.experience_totale(joueur) - experience_a_l_entree
+	ObjetSalleParfaite.recompenser(joueur, maxf(experience, 0.0))
 	return true
+
+
+# Toute l'expérience gagnée depuis le niveau 1 : celle des niveaux passés, plus la jauge en cours.
+static func experience_totale(joueur: Joueur) -> float:
+	if not is_instance_valid(joueur) or joueur.experience == null:
+		return 0.0
+	var experience := joueur.experience
+	var total := experience.actuelle
+	for niveau_passe in range(1, experience.niveau):
+		total += experience.necessaire_au_niveau(niveau_passe)
+	return total
 
 
 # « Salle parfaite ! », puis « Salle parfaite ! (2 d'affilée) »...

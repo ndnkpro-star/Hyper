@@ -233,6 +233,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 278 : Typhon mystique limité (6 orbes, 12 avec le 2, sans limite avec le 3) ; Bond griffu de Buddy
     lancé de 1,5 fois plus loin (6,75 m).
   - [x] Étape 279 : « Salle parfaite ! » (salle de combat finie sans perdre un PV), avec la série d'affilée.
+  - [x] Étape 280 : objets neutres Anneau de Midas (+15 or par salle parfaite) et Anneau du précurseur (+10 % de
+    l'expérience de la salle).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

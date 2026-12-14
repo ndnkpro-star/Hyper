@@ -1674,6 +1674,14 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
   **sans ennemis** (fontaine, coffre-fort de Midas, Parieur, Loterie, Frère de sang, antichambre) ne comptent pas : elles
   ne font **ni avancer ni casser** la série. Une salle de combat où l'on est touché remet la série à 0. Les boss comptent.
   M le Maudit (après la fin de la salle) ne compte pas. En coop, chacun a ses salles parfaites.
+- **Objets des salles parfaites** (étape 280, demande du 14/12/2026 ; neutres, trésors et boutique, 80 or, 35 Essence
+  chez la Collectionneuse) :
+  - **💍 Anneau de Midas** : **+15 pièces d'or** à chaque salle parfaite (fixe : l'Avarice et les bonus d'or des pièces
+    ne comptent pas).
+  - **💍 Anneau du précurseur** : à chaque salle parfaite, **+10 % de l'expérience gagnée dans cette salle** (choix de
+    la personne : « 10 % de l'XP de la salle », pas 10 % d'un niveau). En coop, cette expérience va aussi aux
+    coéquipiers (l'expérience est commune, comme le lot de la Loterie).
+  - Deux exemplaires (ou plus) s'additionnent. Chiffres « +15 or » et « +N XP » au-dessus du héros.
 
 ---
 

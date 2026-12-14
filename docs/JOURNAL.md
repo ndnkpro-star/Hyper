@@ -6404,3 +6404,30 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 3. Finir la salle suivante sans être touché : « Salle parfaite ! (2 d'affilée) ».
 4. Se faire toucher dans une salle : pas d'annonce, et la série repart de zéro.
 5. Le panneau du hub montre la mise à jour n° 78.
+
+## Étape 280 : l'Anneau de Midas et l'Anneau du précurseur (14/12/2026)
+
+**Ce qu'on a fait**
+- Deux nouveaux objets NEUTRES, de la même classe `ObjetSalleParfaite` (`systemes/objets/objet_salle_parfaite.gd`) :
+  - 💍 **Anneau de Midas** (`donnees/objets/anneau_de_midas.tres`, réglage `or_par_salle = 15`) : +15 pièces d'or à
+    chaque salle parfaite ;
+  - 💍 **Anneau du précurseur** (`anneau_du_precurseur.tres`, réglage `part_experience = 0.1`) : +10 % de
+    l'expérience gagnée dans la salle (votre choix).
+- Ils sont dans les trésors et la boutique, et chez la Collectionneuse (35 Essence, règle du 05/12).
+- Pour connaître « l'expérience gagnée dans la salle », `SallesParfaites` note l'expérience TOTALE du héros à
+  l'entrée (celle des niveaux passés + la jauge), et la compare à la fin : `experience_totale()`.
+
+**Notions apprises**
+- **Une classe, plusieurs objets** : les deux anneaux ont le même script ; seuls leurs réglages (`@export`)
+  changent dans leur fichier `.tres`. Une nouveauté = un nouveau fichier de données.
+- **Une fonction `static`** (`ObjetSalleParfaite.recompenser`) : on l'appelle sur la classe, elle parcourt les objets
+  du joueur et additionne ce que donnent ses anneaux.
+- **Une boucle sur des niveaux** : `for niveau_passe in range(1, niveau)` additionne l'expérience de chaque niveau déjà
+  passé.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot avant le Pull**, puis le rouvrir (nouvelle classe `ObjetSalleParfaite`).
+2. Chez la Collectionneuse, onglet Objets, ⭐ Neutre : les deux anneaux (35 Essence chacun). Les acheter.
+3. Lancer une partie ; quand un anneau sort d'un trésor, le prendre. Finir une salle sans être touché :
+   « Salle parfaite ! », puis « +15 or » (Midas) et/ou « +N XP » (précurseur) au-dessus du héros.
+4. Le panneau du hub montre la mise à jour n° 79.

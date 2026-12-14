@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ObjetSalleParfaite" format=3 uid="uid://c3amgk5i2sv6k"]
+
+[ext_resource type="Script" uid="uid://b23226046gw0s" path="res://systemes/objets/objet_salle_parfaite.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+or_par_salle = 15
+prix = 80
+nom = "Anneau de Midas"
+description = "À chaque salle parfaite (finie sans perdre un PV), tu gagnes 15 pièces d'or."
+couleur = Color(0.95, 0.88, 0.65, 1)
+icone = "💍"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ObjetSalleParfaite" format=3 uid="uid://ig55ngesmruf"]
+
+[ext_resource type="Script" uid="uid://b23226046gw0s" path="res://systemes/objets/objet_salle_parfaite.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+part_experience = 0.1
+prix = 80
+nom = "Anneau du précurseur"
+description = "À chaque salle parfaite (finie sans perdre un PV), tu gagnes 10 % de l'expérience de la salle en plus."
+couleur = Color(0.95, 0.88, 0.65, 1)
+icone = "💍"

@@ -80,6 +80,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   fontaine (groupe `&"fontaines"`, `partie._salle_a_une_fontaine()`). Salle parfaite (étape 279) : `Partie.salles_parfaites`
   (`SallesParfaites`, `niveaux/commun/salles_parfaites.gd` : `commencer(salle)` dans `_entrer_dans_salle`, `terminer(joueur, hud)`
   dans `_quand_salle_terminee` ; touché = `Statistiques.degats_subis` a monté ; salles sans `vagues` ignorées ; `serie`).
+  Récompenses (étape 280) : `ObjetSalleParfaite.recompenser(joueur, experience_de_la_salle)` (static ; `or_par_salle`,
+  `part_experience` ; Anneau de Midas, Anneau du précurseur), XP de la salle = `SallesParfaites.experience_totale()` fin − entrée.
   Tableau de fin : `Statistiques.noter_salle(
   numero, est_boss, nom_salle)` → `nom_salle_atteinte` (« Mort dans » / « Salle » si le joueur est mort).
 - Hub = clairière ronde (étape 202) : `niveaux/hub/clairiere.gd` (`Clairiere`, construit tout en code au
