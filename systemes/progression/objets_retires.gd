@@ -35,3 +35,9 @@ static func basculer(bonus: Bonus) -> bool:
 	Progression.donnees.set_value(SECTION, CLE, chemins)
 	Progression.sauvegarder()
 	return true
+
+
+# Remet TOUS les objets en jeu (étape 281, bouton « Tout remettre en jeu » du Voyageur D.D).
+static func tout_remettre() -> void:
+	Progression.donnees.set_value(SECTION, CLE, PackedStringArray())
+	Progression.sauvegarder()

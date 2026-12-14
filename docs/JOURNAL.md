@@ -6431,3 +6431,26 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 3. Lancer une partie ; quand un anneau sort d'un trésor, le prendre. Finir une salle sans être touché :
    « Salle parfaite ! », puis « +15 or » (Midas) et/ou « +N XP » (précurseur) au-dessus du héros.
 4. Le panneau du hub montre la mise à jour n° 79.
+
+## Étape 281 : « Tout remettre en jeu » chez le Voyageur D.D (14/12/2026)
+
+**Ce qu'on a fait**
+- Dans la liste du Voyageur, à côté de « Terminé », un bouton **« Tout remettre en jeu »** : tous les objets retirés
+  reviennent dans les parties d'un coup. Il est éteint (grisé) quand aucun objet n'est retiré.
+- `ObjetsRetires.tout_remettre()` (`systemes/progression/objets_retires.gd`) vide la liste sauvegardée.
+- `ListeVoyageur` réutilise le bouton « Prendre » de la liste de Midas, qu'elle cachait jusque-là : elle change son
+  texte (`_mettre_a_jour_bouton()`) et ce qu'il fait (`_prendre()`).
+
+**Notions apprises**
+- **Remplacer une fonction héritée** : `ListeVoyageur extends ListeMidas` ; en réécrivant `_prendre()` avec le même nom,
+  c'est la version du Voyageur qui est appelée quand on touche le bouton. Le bouton, lui, est fait par `ListeMidas`.
+- **`disabled`** : un bouton éteint ne réagit plus au toucher (et il est dessiné grisé par le thème).
+
+**Comment tester (éditeur Godot)**
+1. Lancer le jeu (hub), parler au Voyageur D.D (E ou B).
+2. Le bouton « Tout remettre en jeu » est grisé si aucun objet n'est retiré. Toucher 2 ou 3 objets : ils passent
+   « ✖ RETIRÉ » et le bouton s'allume.
+3. Toucher « Tout remettre en jeu » : toutes les cartes redeviennent normales, « Retirés : 0 / 5 », message « Tous les
+   objets sont de nouveau en jeu. », et le bouton se regrise.
+4. Fermer, relancer le jeu : la liste est toujours vide (c'est sauvegardé).
+5. Le panneau du hub montre la mise à jour n° 80.

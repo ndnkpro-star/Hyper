@@ -4,6 +4,8 @@
 # RETIRER des objets de ses parties (jusqu'à ObjetsRetires.MAXIMUM, voir ObjetsRetires).
 # Toucher une carte retire l'objet (cadre lumineux, « ✖ RETIRÉ ») ; la toucher encore le
 # remet. « Terminé » (ou Échap) ferme la liste.
+# Étape 281 (demande du 14/12/2026) : le bouton « Tout remettre en jeu » remet d'un coup tous les
+# objets retirés (ObjetsRetires.tout_remettre()) ; il est éteint quand aucun objet n'est retiré.
 # Un objet dont l'exploit n'est pas réussi reste un mystère (« 🗝 ??? ») : on ne voit ni son
 # nom ni son élément ; ces objets sont rangés à part, à la fin (« 🗝 Mystères »).
 class_name ListeVoyageur
@@ -116,9 +118,23 @@ func _quand_carte_touchee(carte: CarteChoix, bonus: Bonus) -> void:
 	else:
 		message = "Tu en as déjà retiré %d : remets-en un d'abord.\n" % ObjetsRetires.MAXIMUM
 	_sous_titre.text = _texte_du_sous_titre("")
+	_mettre_a_jour_bouton()
 
 
-# Pas de bouton « Prendre » ici : seulement « Terminé ».
+# Pas de bouton « Prendre » ici : à sa place, « Tout remettre en jeu » (et « Terminé »).
 func _mettre_a_jour_bouton() -> void:
-	_bouton_prendre.visible = false
+	_bouton_prendre.visible = true
+	_bouton_prendre.text = "Tout remettre en jeu"
+	_bouton_prendre.disabled = ObjetsRetires.liste().is_empty()
 	_bouton_plus_tard.text = "Terminé"
+
+
+# « Tout remettre en jeu » : plus aucun objet retiré ; les cartes sont refaites.
+func _prendre() -> void:
+	if ObjetsRetires.liste().is_empty():
+		return
+	ObjetsRetires.tout_remettre()
+	message = "Tous les objets sont de nouveau en jeu.\n"
+	_sous_titre.text = _texte_du_sous_titre("")
+	_remplir_liste()
+	_mettre_a_jour_bouton()

@@ -449,6 +449,8 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   pastilles en haut pour n'en voir qu'un, mystères à part (« 🗝 Mystères », à la fin). Toucher une carte retire
   l'objet (cadre lumineux, « ✖ RETIRÉ »), la toucher encore le remet ; compte « Retirés : n / 5 » sous le titre ;
   bouton « Terminé » (ou Échap). Plus de boîte de dialogue.
+  **Étape 281 (14/12/2026)** : bouton **« Tout remettre en jeu »** à côté de « Terminé » : tous les objets retirés
+  reviennent d'un coup (sans confirmation : il suffit d'en retirer de nouveau) ; éteint quand aucun objet n'est retiré.
 - **Zango le Dozo** (capsule verte, un livre) tient le **bestiaire** : tous les ennemis, avec leurs **PV**
   et l'**expérience** qu'ils rapportent, classés par **monde** (ennemis des salles, mini-boss, boss, et les
   créatures qu'ils invoquent), plus une page **« Partout »** (M le Maudit). Les PV affichés tiennent compte du
