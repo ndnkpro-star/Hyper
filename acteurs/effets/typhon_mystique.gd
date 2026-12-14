@@ -84,8 +84,17 @@ func _quand_sort_lance(_sort: Sort) -> void:
 	var nouvelles := _orbes_libres()
 	if nouvelles.is_empty():
 		return
+	_oublier_les_orbes_disparues()
 	var deja_actif := est_actif()
-	for orbe in nouvelles:
+	# Au plus « orbes_max » orbes à la fois (étape 278) : les plus proches du joueur d'abord.
+	var places := nouvelles.size()
+	if reglages.orbes_max > 0:
+		places = maxi(reglages.orbes_max - orbes.size(), 0)
+		var centre := joueur.global_position
+		nouvelles.sort_custom(func(a: OrbeEau, b: OrbeEau) -> bool:
+			return a.global_position.distance_squared_to(centre) \
+				< b.global_position.distance_squared_to(centre))
+	for orbe in nouvelles.slice(0, places):
 		orbe.capturer()
 		orbes.append(orbe)
 	# 3 s + 1 s par Vent arrière porté (un sort relancé pendant le typhon le relance aussi).
@@ -112,6 +121,14 @@ func _orbes_libres() -> Array[OrbeEau]:
 	return libres
 
 
+# Les orbes disparues (changement de salle...) sont oubliées (en partant de la fin de la
+# liste, pour retirer sans sauter de case).
+func _oublier_les_orbes_disparues() -> void:
+	for i in range(orbes.size() - 1, -1, -1):
+		if not is_instance_valid(orbes[i]):
+			orbes.remove_at(i)
+
+
 # Chaque nouveau Vent arrière reçu pendant le typhon le prolonge d'1 s.
 func _quand_statut_applique(statut: Statut) -> void:
 	var prolongeant := reglages.statut_prolongeant
@@ -122,11 +139,7 @@ func _quand_statut_applique(statut: Statut) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	# Les orbes disparues (changement de salle...) sont oubliées (en partant de la fin de la
-	# liste, pour retirer sans sauter de case).
-	for i in range(orbes.size() - 1, -1, -1):
-		if not is_instance_valid(orbes[i]):
-			orbes.remove_at(i)
+	_oublier_les_orbes_disparues()
 	temps_restant -= delta
 	if orbes.is_empty() or temps_restant <= 0.0 or joueur.est_mort:
 		_finir()

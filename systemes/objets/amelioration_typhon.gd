@@ -34,6 +34,10 @@ extends Amelioration
 ## Typhon mystique 3 : la taille des orbes d'eau du joueur (1,5 = 50 % plus grosses), toujours,
 ## pas seulement pendant le typhon (voir OrbeEau._ready).
 @export var taille_orbes: float = 1.0
+## Nombre d'orbes au plus qui tournent à la fois (étape 278, demande du 14/12/2026) : 6 avec
+## Typhon mystique 1, 12 avec le 2 ; 0 = sans limite (Typhon mystique 3). Les plus proches du
+## joueur sont capturées d'abord.
+@export var orbes_max: int = 0
 
 
 func appliquer(joueur: Joueur) -> void:

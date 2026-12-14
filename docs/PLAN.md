@@ -230,6 +230,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 275 : objet neutre Os du compagnon (invocations + 20 % de PV, dégâts, vitesse, vitesse d'attaque).
   - [x] Étape 276 : carte neutre Épée de Damoclès 2 (+1 % de dégâts des épées par niveau neutre ; niveau neutre 20).
   - [x] Étape 277 : carte neutre Buddy Puissance 2 (dégâts × 2, ruée de 5 m toutes les 20 s : 400 dégâts).
+  - [x] Étape 278 : Typhon mystique limité (6 orbes, 12 avec le 2, sans limite avec le 3) ; Bond griffu de Buddy
+    lancé de 1,5 fois plus loin (6,75 m).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

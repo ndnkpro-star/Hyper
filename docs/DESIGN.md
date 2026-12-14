@@ -606,7 +606,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 
   | Niveau de Buddy | Niveau neutre | Vie | Dégâts | Taille | Coups du combo |
   |---|---|---|---|---|---|
-  | 1 | 7 (la carte) | 96 | ×1 | ×1 | **Bond griffu** : bondit sur l'ennemi (de 4,5 m) et le lacère de 3 griffures de lumière, 12 dégâts |
+  | 1 | 7 (la carte) | 96 | ×1 | ×1 | **Bond griffu** : bondit sur l'ennemi (de 6,75 m depuis l'étape 278, 4,5 m avant) et le lacère de 3 griffures de lumière, 12 dégâts |
   | 2 | 14 | 144 | ×1,25 | ×1,15 | + **Toupie** : tourne sur lui-même, 2 frappes de 8 dégâts tout autour (2 m) |
   | 3 | 28 | 192 | ×1,5 | ×1,3 | + **Écrasement** : saute haut et retombe, onde de choc de 22 dégâts (2,6 m), gros recul, **étourdit 1 s** |
 
@@ -820,6 +820,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 🌀 Typhon mystique 3 (étape 229, après Typhon mystique 2 **+ Njord niveau 5**) | les orbes d'eau du joueur sont **50 % plus grosses** (toujours : dessin et zone qui touche) ; pendant le typhon, **10 dégâts par tour** au lieu de 5 |
   | 💧 Source de Njord (étape 229, après Typhon mystique) | chaque fois que la **spéciale part** (Estoc, Potion...), **3 orbes d'eau** apparaissent en cercle autour du joueur (1,6 m, sur le sol où l'on marche) |
   - **Étape 229** (demande du 07/12/2026) : Njord a des **« cartes seules »** (comme Aquafulgur) et **Typhon mystique est sa 1re carte, proposée seule** : Combo, Tourbillon et Estoc de Njord, Source de Njord et Typhon mystique 2 demandent Typhon mystique. Typhon 2 et 3 sont des `AmeliorationTyphon` aux réglages plus forts (la dernière carte prise règle le typhon, comme Kirin 2).
+  - **Étape 278** (demande du 14/12/2026) : **nombre d'orbes limité** (`AmeliorationTyphon.orbes_max`) : **6** avec Typhon mystique, **12** avec Typhon mystique 2, **sans limite** avec Typhon mystique 3 (choix de la personne). Au lancer, les orbes libres **les plus proches du joueur** sont capturées d'abord, jusqu'à la limite ; les autres restent au sol. Un sort relancé quand le typhon est plein le prolonge quand même.
   | 💧⚡ Aquafulgur (Eau niveau 7 + Foudre niveau 7 ; étape 171, demande du 03/12/2026) | Effet |
   |---|---|
   | ~~Combo / Tourbillon / Estoc d'Aquafulgur~~ | **retirés à l'étape 204** (demande du 05/12/2026) : Aquafulgur n'a plus que Kirin et Kirin 2, **proposées seules** (pas de cartes sans élément pour compléter, `Element.cartes_seules`) : Kirin est donc le **premier et unique choix** la 1re fois qu'on choisit Aquafulgur |

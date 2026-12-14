@@ -429,7 +429,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `eclats_a_l_impact`/`attaque_eclats`, `scene_zone_impact` ; `Sort.prolongation_par_victoire`, `echos`/`attaque_echo`. Inventaire du menu Pause : `interface/inventaire.gd`.
 - Typhon mystique (Njord) : `AmeliorationTyphon` (réglages ; `appliquer()` ajoute au joueur le nœud
   `TyphonMystique`, `acteurs/effets/typhon_mystique.gd`, `TyphonMystique.de(noeud)` ; Typhon 2 et 3 = même classe,
-  la dernière carte prise règle : `acceleration_par_statut`, `taille_orbes` lu par `OrbeEau._ready()`), branché sur les signaux `LanceurSort.sort_lance`
+  la dernière carte prise règle : `acceleration_par_statut`, `taille_orbes` lu par `OrbeEau._ready()`, `orbes_max` (étape 278 : 6, 12,
+  0 = sans limite ; les plus proches d'abord)), branché sur les signaux `LanceurSort.sort_lance`
   (tout sort lancé) et `Statuts.statut_applique` (Vent arrière reçu = +1 s). Orbe capturée :
   `OrbeEau.capturer()` / `liberer()` / `capturee` (ni usure, ni soin, ni coup, ni `exploser`).
 - Éclair (30 dégâts + 1 charge de foudre, `donnees/attaques/eclair.tres`) : `Eclair.frapper(joueur, cible,

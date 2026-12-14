@@ -6357,3 +6357,24 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 3. Salle d'essai : faire apparaître un Spectre et le laisser attaquer : il se cabre puis plonge.
 4. Le panneau du hub montre la mise à jour n° 76.
 
+## Étape 278 : un Typhon limité, et Buddy qui bondit de plus loin (14/12/2026)
+
+**Ce qu'on a fait**
+- **Typhon mystique** : il ne capture plus TOUTES les orbes d'eau. Nouveau réglage `orbes_max` dans
+  `AmeliorationTyphon` : **6** avec Typhon mystique, **12** avec Typhon mystique 2, **0 = sans limite** avec
+  Typhon mystique 3 (votre choix). Les orbes les plus proches du héros sont prises d'abord ; les autres restent au sol.
+- **Buddy** : son Bond griffu part de **6,75 m** au lieu de 4,5 m (× 1,5) : il saute sur les ennemis de plus loin.
+  C'est la constante `DISTANCES_COUPS` de `acteurs/allies/buddy.gd` (la 1re valeur = le bond).
+
+**Notions apprises**
+- **Trier une liste avec sa propre règle** : `sort_custom(func(a, b): return ...)` range les orbes de la plus proche
+  à la plus lointaine (on compare `distance_squared_to`, la distance au carré : même ordre, calcul plus rapide).
+- **`slice(0, n)`** : les `n` premiers éléments d'une liste.
+- **Une valeur « 0 = pas de limite »** : pratique pour garder l'ancien comportement sur une carte (Typhon 3).
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai, menu des outils : prendre le combo d'eau et beaucoup de cartes qui donnent des orbes, puis
+   **Typhon mystique**. Laisser plus de 6 orbes au sol, lancer son sort : 6 orbes tournent, les autres restent.
+2. Prendre **Typhon mystique 2** : jusqu'à 12 ; puis **Typhon mystique 3** : toutes.
+3. Prendre **Buddy !** : il bondit sur un ennemi qui est encore à 6 m de lui.
+4. Le panneau du hub montre la mise à jour n° 77.

@@ -34,7 +34,7 @@ const COULEUR_DEGATS_RECUS: Color = Color(1.0, 0.45, 0.4)
 ## Il n'attaque que les ennemis à moins de cette distance (m) du JOUEUR : il ne part pas loin.
 const RAYON_CHASSE: float = 10.0
 ## Distance (m) à laquelle il lance chaque coup de son combo (le bond part de loin).
-const DISTANCES_COUPS: Array[float] = [4.5, 1.6, 2.2]
+const DISTANCES_COUPS: Array[float] = [6.75, 1.6, 2.2]
 ## Il ne colle pas l'ennemi de plus près que ça (m) quand il attend.
 const DISTANCE_CONTACT: float = 1.2
 const VITESSE: float = 6.5
