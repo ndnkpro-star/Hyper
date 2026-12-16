@@ -18,7 +18,7 @@ couleur = Color(0.7, 0.6, 1, 1)
 [resource]
 script = ExtResource("1_sort")
 nom = "Ruée d'orage"
-description = "Une ruée de 12 m, intouchable, qui étourdit les ennemis traversés : 120 dégâts chacun, puis une explosion de foudre (4 m) de 120 dégâts."
+description = "Une ruée de 6 m, intouchable, qui étourdit les ennemis traversés : 120 dégâts chacun, puis une explosion de foudre (4 m) de 120 dégâts."
 couleur = Color(0.7, 0.6, 1, 1)
 icone = "⚡"
 attaque = SubResource("Resource_attaque")

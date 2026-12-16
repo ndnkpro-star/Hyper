@@ -105,7 +105,8 @@ const RAYON_CIBLE: float = 0.4
 ## Distance parcourue en avant pendant le coup (0 = sur place ; négative = en reculant,
 ## ex. la Retraite tranchante).
 @export var avancee: float = 0.0
-## Vitesse de déplacement autorisée pendant l'attaque (0 = immobile, 1 = normale).
+## Vitesse de déplacement autorisée pendant l'attaque (0 = immobile, 1 = normale). Pour le héros,
+## jamais moins de 0,5 depuis l'étape 290 (CombatJoueur.DEPLACEMENT_EN_ATTAQUE), sauf Traversée.
 @export_range(0.0, 1.0) var facteur_deplacement: float = 0.2
 ## Si coché (joueur) : pendant le coup (phase active), le héros fait un SAUT PÉRILLEUX vers
 ## l'arrière (un tour complet en l'air). Avec une « Avancee » négative, il recule en même temps

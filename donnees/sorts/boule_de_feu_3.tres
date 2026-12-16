@@ -56,10 +56,11 @@ scene_zone_impact = ExtResource("6_zone")
 [resource]
 script = ExtResource("1_sort")
 nom = "Boule de feu"
-description = "Envol de 5 s, intouchable : les déplacements bougent un curseur, le sort y tire du ciel (3 fois) ses 3 boules de feu, qui passent les murs."
+description = "Envol de 5 s, intouchable : un curseur où tirer du ciel 3 fois (passe les murs). Chaque utilisation en plus du sort : +1 tir et +1 s."
 couleur = Color(1, 0.42, 0.12, 1)
 attaque = SubResource("Resource_attaque")
-recharge = 12.0
+recharge = 14.0
+utilisations_dans_l_effet = true
 scene_effet = ExtResource("7_effet")
 icone = "🔥"
 niveau = 3

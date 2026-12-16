@@ -42,6 +42,9 @@ var decalage_actif: Vector3 = Vector3.ZERO
 var orientation_reglee: int = -1
 # Le tremblement en cours (0 = aucun, 1 = le plus fort) ; il diminue tout seul.
 var tremblement: float = 0.0
+# Un point suivi pour un moment À LA PLACE de la cible (étape 290 : le curseur du vol de la Boule
+# de feu niv. 3). Vide, ou libéré : la caméra revient en douceur sur la cible.
+var point_suivi: Node3D = null
 
 
 # _ready() est appelée une seule fois, quand le nœud apparaît dans le jeu.
@@ -90,6 +93,14 @@ func recentrer() -> void:
 	reset_physics_interpolation()
 
 
+# La caméra de la scène suit « point » au lieu de la cible (null : elle revient sur la cible).
+# « depuis » : n'importe quel nœud de la scène (pour trouver sa caméra).
+static func suivre_un_point(depuis: Node, point: Node3D) -> void:
+	var camera := depuis.get_viewport().get_camera_3d() as CameraSuiveuse
+	if camera != null:
+		camera.point_suivi = point
+
+
 # Fait trembler l'image (appelée par l'autoload Ressenti) ; les tremblements s'additionnent.
 func secouer(force: float) -> void:
 	tremblement = minf(tremblement + force, 1.0)
@@ -112,9 +123,12 @@ func _process(delta: float) -> void:
 
 # On suit la cible au même rythme que la physique, pour éviter les tremblements.
 func _physics_process(delta: float) -> void:
-	if cible == null:
+	var suivi := cible
+	if is_instance_valid(point_suivi):
+		suivi = point_suivi
+	if suivi == null:
 		return
-	var position_voulue: Vector3 = cible.global_position + decalage_actif
+	var position_voulue: Vector3 = suivi.global_position + decalage_actif
 	# lerp() = « se rapprocher d'une fraction du chemin restant ».
 	# À chaque pas, la caméra parcourt une partie de la distance qui la sépare
 	# de sa position idéale : rapide quand elle est loin, douce à l'arrivée.

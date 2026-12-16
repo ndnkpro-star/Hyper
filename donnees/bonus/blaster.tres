@@ -25,6 +25,6 @@ duree_zone_rayon = 10.0
 ecart_zones_rayon = 0.8
 element_requis = ExtResource("8_plasma")
 nom = "Blaster"
-description = "Tes coups ne brûlent plus. Chaque ennemi étourdi te donne 1 charge (un boss : 2). À 5 charges, état Plasma pendant 7 s : +25 % de vitesse, et ton 3e coup tire un rayon de feu (66,5 dégâts, 5 Brûlures)."
+description = "Tes coups ne brûlent plus. Chaque ennemi étourdi te donne 1 charge (un boss : 2). À 5 charges, état Plasma pendant 7 s : +25 % de vitesse, et ton 3e coup tire un rayon de feu (33 dégâts, 5 Brûlures)."
 couleur = Color(1, 0.8, 0.25, 1)
 icone = "💥"

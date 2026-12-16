@@ -6705,3 +6705,36 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
    sol, puis la pierre tombe : 250 dégâts).
 6. Passer une porte : elle disparaît pendant le fondu puis réapparaît à côté du héros dans la nouvelle salle.
 7. Le panneau du hub montre la mise à jour n° 88.
+
+## Étape 290 : marcher en attaquant, réglages de sorts (16/12/2026)
+
+**Ce qu'on a fait**
+- **Marcher pendant une attaque** : pendant un coup, le héros avance encore, à la moitié de sa vitesse
+  (`CombatJoueur.DEPLACEMENT_EN_ATTAQUE` = 0,5, `_facteur_deplacement()`). Avant, il était presque immobile.
+  Ce ralentissement passe par `Joueur.facteur_vitesse`, que le Transformateur et la Surcharge ne lisent pas : leurs
+  bonus restent entiers.
+- **Boule de feu** : recharge 14 s au lieu de 12 (les 3 niveaux).
+- **Boule de feu niveau 3** : la caméra suit le curseur pendant le vol (`CameraSuiveuse.suivre_un_point()`), le
+  curseur va 50 % plus vite, et chaque utilisation en plus du sort (objets, cartes) devient 1 tir et 1 s de vol en
+  plus, à chaque lancer (nouveau réglage `Sort.utilisations_dans_l_effet`).
+- **Plasma** : le rayon fait 33,25 dégâts au lieu de 66,5.
+- **Ruée d'orage** : 5 m au lieu de 10 (6 m au lieu de 12 au niveau 2 et 3).
+
+**Notions apprises**
+- **Un réglage « case à cocher »** (`@export var ... : bool`) dans une ressource : on change le comportement d'UN
+  sort précis (ici la Boule de feu niv. 3) sans toucher aux autres, en cochant la case dans son fichier `.tres`.
+- **Une fonction `static` qui trouve la caméra** : `get_viewport().get_camera_3d()` donne la caméra qui filme ; avec
+  `as CameraSuiveuse`, on vérifie que c'est bien la nôtre avant de lui dire quoi suivre.
+- **`maxf(a, b)`** : garde la plus grande des deux valeurs (un coup qui permettait déjà d'aller plus vite garde
+  sa vitesse).
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai : marcher (flèches / joystick) en enchaînant les coups du combo : le héros continue d'avancer,
+   plus lentement. Faire pareil avec la spéciale et l'attaque chargée.
+2. Pupitre : « Sort : Boule de feu », lancer : l'icône montre 14 s de recharge.
+3. Pupitre : « Améliorer le sort » deux fois (niveau 3), lancer : pendant le vol, la caméra suit le cercle au sol,
+   qui va plus vite qu'avant ; à l'atterrissage, la caméra revient sur le héros.
+4. Prendre une ou deux fois Focus (ou l'objet d'utilisation du sort), relancer : une boule de réserve en plus par
+   prise au-dessus du héros, et 1 s de vol en plus ; l'icône du sort reste à 1 utilisation.
+5. Plasma (cartes Feu 7 + Foudre 7 puis Blaster) : le rayon fait 33 dégâts. Ruée d'orage : la ruée est 2 fois
+   plus courte.

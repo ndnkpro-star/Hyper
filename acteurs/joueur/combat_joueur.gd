@@ -54,6 +54,11 @@ const DISTANCE_MIN_ATTRACTION: float = 1.3
 const PORTEE_VISEE_CHARGEE: float = 7.0
 const PART_PORTEE_TIR: float = 0.85
 const SEUIL_DIRECTION_VISEE: float = 0.2
+# Étape 290 : pendant une attaque, le héros peut continuer à marcher, ralenti de moitié (au
+# moins cette part de sa vitesse ; un coup réglé pour laisser aller plus vite garde son réglage).
+# Ce ralentissement ne compte pas dans la vitesse lue par les objets (Transformateur, Surcharge) :
+# il passe par Joueur.facteur_vitesse, pas par Joueur._facteur_vitesse_deplacement().
+const DEPLACEMENT_EN_ATTAQUE: float = 0.5
 
 ## L'arme utilisée si rien n'a été choisi chez le maître d'armes.
 @export var arme: Arme
@@ -310,11 +315,19 @@ func _lancer(attaque: Attaque, enchainable: bool, partie: Arme.Partie) -> void:
 	multiplicateur_degats = 1.0
 	if attaque.degats > 0.0:
 		multiplicateur_degats = Objet.multiplicateur_attaque_lancee(joueur, false)
-	joueur.facteur_vitesse = attaque.facteur_deplacement
+	joueur.facteur_vitesse = _facteur_deplacement(attaque)
 	_changer_etat(Etat.PREPARATION)
 	attaque_lancee.emit(attaque)
 	if attaque.traverse_la_cible:
 		_commencer_traversee(attaque)
+
+
+# La vitesse de marche permise pendant ce coup (voir DEPLACEMENT_EN_ATTAQUE). Une Traversée garde
+# son réglage : c'est le coup lui-même qui fait foncer le héros.
+func _facteur_deplacement(attaque: Attaque) -> float:
+	if attaque.traverse_la_cible:
+		return attaque.facteur_deplacement
+	return maxf(attaque.facteur_deplacement, DEPLACEMENT_EN_ATTAQUE)
 
 
 func _changer_etat(nouvel_etat: Etat) -> void:

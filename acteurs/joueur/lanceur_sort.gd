@@ -96,7 +96,8 @@ func charges_max() -> int:
 	if sort == null:
 		return 0
 	var nombre := maxi(sort.utilisations, 1)
-	if sort.est_offensif():
+	# (Boule de feu niv. 3 : les utilisations en plus deviennent des tirs, pas des lancers.)
+	if sort.est_offensif() and not sort.utilisations_dans_l_effet:
 		nombre += utilisations_en_plus
 	return nombre
 

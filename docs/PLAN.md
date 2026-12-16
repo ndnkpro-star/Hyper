@@ -244,6 +244,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 287 : Boule de feu niveau 3 = vol de 5 s, curseur au sol, 3 tirs du ciel qui passent les murs.
   - [x] Étape 288 : sort de feu ✨ Rouquine (fée de feu qui tire ; champ électrique ; colonnes de feu ; 3 niveaux).
   - [x] Étape 289 : sort neutre 💜 Âme sœur (magicienne alliée, échange de places ; bouclier ; météorite ; 3 niveaux).
+  - [x] Étape 290 : marcher pendant une attaque (× 0,5) ; Boule de feu 14 s, niv. 3 : caméra sur le curseur, curseur
+    + 50 %, utilisations en plus = tirs et secondes de vol ; Plasma ÷ 2 ; Ruée d'orage 5 m.
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

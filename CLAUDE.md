@@ -160,6 +160,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `peut_etre_touche` (faux en roulade : les projectiles le traversent).
   Roulade à tout moment (étape 225) : `Roulade.peut_rouler()` ne demande plus `peut_etre_interrompu()` ;
   `CombatJoueur.interrompre()` rend une spéciale coupée pendant sa PREPARATION.
+  Marche pendant une attaque (étape 290) : `CombatJoueur._facteur_deplacement(attaque)` = au moins
+  `DEPLACEMENT_EN_ATTAQUE` (0,5) dans `Joueur.facteur_vitesse` (sauf Traversée) ; ce facteur n'entre pas dans
+  `Joueur._facteur_vitesse_deplacement()` (Transformateur, Surcharge) : ne pas l'y mettre.
   Poussée (étape 230) : `Joueur._pousser_les_ennemis()` (contacts du `move_and_slide`) → `Ennemi.poussee_joueur`
   (`PART_POUSSEE` 0,5, `POUSSEE_MAX` 3 m/s ; `Ennemi._ceder_a_la_poussee()`), tous les ennemis.
 - Autoload `Progression` : maîtrise des armes, SAUVEGARDÉE dans `user://progression.cfg` (section =
@@ -450,6 +453,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   bougé par `Joueur.direction_commandes()`, `prend_le_bouton()` → tirs du ciel (`Projectile.traverse_les_murs`,
   `portee_imposee`, `explose_en_fin_de_course` ; éclats toujours à plat) ; `EffetSort.bouton_pris(lanceur)` (static) :
   le bouton du sort (tactile, `IconeSort`) ne montre pas la recharge pendant le vol.
+  Étape 290 : `Sort.utilisations_dans_l_effet` (Boule de feu niv. 3) : `LanceurSort.charges_max()` ignore
+  `utilisations_en_plus`, que `VolDeFeu.commencer()` change en tirs (+1) et en secondes de vol (+1) ; la caméra suit le
+  curseur : `CameraSuiveuse.point_suivi` / `CameraSuiveuse.suivre_un_point(noeud, point)` (static ; null = retour au héros).
   Rouquine (feu, étape 288) = `Rouquine` (fée = formes d'`ajouter_forme`, suit le héros ; tirs = `boule_de_feu.tscn` × 0,45,
   `attaque_champ` (Sonné + `cumuls_en_plus`), `attaque_colonne` ; invocation : × `ObjetRenfortInvocations.facteur`) ;
   disparaît au signal `Joueur.coup_recu(coup)` (émis par `recevoir_coup` quand un coup est vraiment encaissé).

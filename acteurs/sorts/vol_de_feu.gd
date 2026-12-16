@@ -4,8 +4,9 @@
 # le héros mais un CURSEUR au sol (le cercle montre la taille de l'explosion). Le bouton du sort
 # tire l'attaque du sort (la grande boule de feu, ses 2 boules en orbite, l'explosion, le sol en
 # feu et les éclats) du ciel vers le curseur : elle passe par-dessus les murs et les piliers.
-# « tirs_max » tirs au plus. Après le dernier tir, ou à la fin du temps, le héros redescend et le
-# sort s'arrête : sa recharge ne démarre qu'à ce moment-là.
+# « tirs_max » tirs au plus (+1 tir et +1 s de vol par utilisation en plus du sort, étape 290 ;
+# la caméra suit le curseur pendant le vol). Après le dernier tir, ou à la fin du temps, le héros
+# redescend et le sort s'arrête : sa recharge ne démarre qu'à ce moment-là.
 class_name VolDeFeu
 extends EffetSort
 
@@ -18,8 +19,10 @@ const DUREE_MONTEE: float = 0.35
 ## Les tirs partent à cette hauteur (m) au-dessus des pieds du héros, et visent cette hauteur
 ## au-dessus du curseur (comme une boule de feu lancée à hauteur de poitrine).
 const HAUTEUR_TIR: float = 1.1
-## Vitesse (m/s) du curseur.
-const VITESSE_CURSEUR: float = 11.0
+## Vitesse (m/s) du curseur (étape 290 : 11 × 1,5).
+const VITESSE_CURSEUR: float = 16.5
+## Secondes de vol en plus pour chaque utilisation en plus du sort (étape 290).
+const SECONDES_PAR_UTILISATION: float = 1.0
 ## Le curseur reste entre ces distances (m) du héros.
 const DISTANCE_MIN: float = 1.5
 const DISTANCE_MAX: float = 11.0
@@ -52,9 +55,17 @@ var reserve: Array[MeshInstance3D] = []
 
 func commencer() -> void:
 	global_position = joueur.global_position
+	# Étape 290 : chaque utilisation en plus du sort (objets, cartes : Focus...) donne ici un tir
+	# et 1 s de vol de plus, à chaque lancement (Sort.utilisations_dans_l_effet).
+	if sort.utilisations_dans_l_effet:
+		var en_plus := lanceur.utilisations_en_plus
+		tirs_max += en_plus
+		duree_vol += en_plus * SECONDES_PAR_UTILISATION
 	piloter_le_heros()
 	_dessiner()
 	curseur.global_position = _garder_le_curseur(joueur.global_position + direction * DISTANCE_DEPART)
+	# Pendant le vol, la caméra suit le curseur (étape 290).
+	CameraSuiveuse.suivre_un_point(self, curseur)
 	EffetPonctuel.creer(SCENE_ECLAT, lieu_des_effets(), joueur.global_position, 1.5, COULEUR)
 
 
@@ -168,6 +179,8 @@ func _tirer() -> void:
 
 func _redescendre() -> void:
 	debut_descente = temps
+	# La caméra revient sur le héros.
+	CameraSuiveuse.suivre_un_point(self, null)
 	if is_instance_valid(curseur):
 		curseur.visible = false
 

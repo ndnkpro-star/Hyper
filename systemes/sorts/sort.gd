@@ -48,6 +48,9 @@ extends Resource
 @export var recharge: float = 4.0
 ## Nombre d'utilisations d'affilée avant de devoir attendre ; elles reviennent une par une.
 @export var utilisations: int = 1
+## Si coché : les utilisations EN PLUS (objets, cartes) ne donnent pas d'autres lancers ; c'est
+## l'effet du sort qui s'en sert (Boule de feu niv. 3, étape 290 : +1 tir et +1 s de vol chacune).
+@export var utilisations_dans_l_effet: bool = false
 ## Si coché : le sort se lance aussi pendant une roulade, une attaque ou une spéciale, sans
 ## les couper (ex. la Bourrasque). Jamais quand le joueur est étourdi.
 @export var lancable_a_tout_moment: bool = false

@@ -33,6 +33,6 @@ nom = "Boule de feu"
 description = "Lance une boule de feu qui explose à l'impact et enflamme tous les ennemis autour."
 couleur = Color(1, 0.42, 0.12, 1)
 attaque = SubResource("Resource_attaque")
-recharge = 12.0
+recharge = 14.0
 icone = "🔥"
 niveau_suivant = ExtResource("6_suivant")

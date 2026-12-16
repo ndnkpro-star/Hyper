@@ -476,3 +476,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   touchent quand même les ennemis). À faire si on joue souvent ce sort à plusieurs (comme la copie de Buddy).
 - **Âme sœur, réglages à essayer (étape 289)** : dégâts de son combo (14 / 14 / 3 × 10 / 40), sa portée de tir (8 m),
   et si l'échange de places doit pouvoir servir à fuir (10 s entre deux échanges).
+- **Marcher pendant une attaque (étape 290)** : le modèle joue le geste du coup sans bouger les jambes, il glisse
+  donc un peu au sol. À voir : animer le bas du corps (course) pendant que le haut frappe, ou garder ainsi.
+- **Caméra sur le curseur de la Boule de feu niv. 3 (étape 290)** : le héros peut sortir de l'écran si le curseur
+  va loin (11 m). À voir : caméra entre les deux, ou distance du curseur réduite.
