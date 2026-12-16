@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b6wk3fvwo3kbf"]
+
+[ext_resource type="Script" uid="uid://ciwhvgfuvu036" path="res://acteurs/sorts/resurgence.gd" id="1_script"]
+
+[node name="Resurgence" type="Node3D"]
+script = ExtResource("1_script")

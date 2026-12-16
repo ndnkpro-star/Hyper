@@ -6488,3 +6488,29 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
    chaque ennemi qui brûlait explose sur ses voisins ; les Brûlures ne s'éteignent plus.
 4. Chez la Collectionneuse, onglet Sorts > 🔥 Feu : « Embrasement » (??? tant que l'exploit n'est pas fait).
 5. Le panneau du hub montre la mise à jour n° 81.
+
+## Étape 283 : le sort Résurgence (16/12/2026)
+
+**Ce qu'on a fait**
+- 2e sort à effet : **💧 Résurgence** (`acteurs/sorts/resurgence.gd`, données `donnees/sorts/resurgence*.tres`).
+  Une source reste 8 s au sol : 1 Mouillé par seconde aux ennemis dans son eau, et une orbe d'eau toutes les 2 s.
+- Niveaux inventés : niveau 2 = 10 s, 4 m, une orbe toutes les 1,5 s ; niveau 3 = un jaillissement final (40 dégâts
+  et 3 Mouillé).
+- `EffetSort` a deux nouveaux outils : `au_sol(point)` (le point du sol où l'on peut marcher le plus proche, pour
+  ne pas poser d'orbe dans un pilier) et `ajouter_forme(forme, couleur)` (une forme simple qui brille).
+- La source est dessinée en code : une flaque (cylindre très plat et transparent), une colonne d'eau qui ondule et
+  « crache », et une bulle qui danse au-dessus.
+
+**Notions apprises**
+- **`_physics_process` dans un effet** : la source compte son temps elle-même (8 s), et deux compteurs (`avant_mouille`,
+  `avant_orbe`) déclenchent ses actions à intervalles réguliers. En pause, rien ne bouge (le jeu ne l'appelle plus).
+- **Transparence animée** : on change le « a » (alpha) de la couleur du matériau à chaque image pour faire apparaître
+  et disparaître la flaque en douceur.
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai, pupitre : « Sort : Résurgence ». Lancer le sort près des mannequins/ennemis.
+2. Une flaque bleue de 3 m apparaît avec une colonne d'eau ; chaque seconde une petite onde, et les ennemis dans l'eau
+   gagnent du Mouillé (à 5, les gouttes jaillissent). Toutes les 2 s, une orbe tombe dans la flaque : la ramasser soigne.
+3. Après 8 s, la flaque s'efface. « Améliorer le sort » : niveau 2 (10 s, 4 m), niveau 3 (à la fin, un gros
+   jaillissement qui fait 40 dégâts).
+4. Le panneau du hub montre la mise à jour n° 82.

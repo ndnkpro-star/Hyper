@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://d3syt44wfh6pi"]
+
+[ext_resource type="Script" uid="uid://ciwhvgfuvu036" path="res://acteurs/sorts/resurgence.gd" id="1_script"]
+
+[node name="Resurgence" type="Node3D"]
+script = ExtResource("1_script")
+duree = 10.0
+rayon = 4.0
+intervalle_orbes = 1.5

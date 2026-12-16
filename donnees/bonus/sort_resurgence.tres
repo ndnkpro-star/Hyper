@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BonusSort" format=3 uid="uid://83bsolnm0276"]
+
+[ext_resource type="Script" uid="uid://p1xk0iovvw1y" path="res://systemes/progression/bonus_sort.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://dw7d4w55kdp1p" path="res://donnees/sorts/resurgence.tres" id="2_sort"]
+
+[resource]
+script = ExtResource("1_script")
+sort = ExtResource("2_sort")
+nom = "Sort : Résurgence"
+description = "Une source de 8 s qui mouille les ennemis dans son eau et crache des orbes d'eau (recharge 14 s)."
+couleur = Color(0.3, 0.6, 1, 1)

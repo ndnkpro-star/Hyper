@@ -237,6 +237,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     l'expérience de la salle).
   - [x] Étape 281 : Voyageur D.D, bouton « Tout remettre en jeu » (tous les objets retirés reviennent).
   - [x] Étape 282 : sorts « à effet » (`EffetSort`) + sort de feu 🔥 Embrasement (3 niveaux).
+  - [x] Étape 283 : sort d'eau 💧 Résurgence (source, Mouillé, orbes d'eau ; 3 niveaux).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

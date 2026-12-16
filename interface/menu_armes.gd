@@ -485,7 +485,8 @@ func _decrire_sort(sort: Sort) -> String:
 			morceaux.append("pendant %s s" % _nombre(statut.duree))
 		morceaux.append("recharge %s s" % _nombre(sort.recharge))
 		return " · ".join(morceaux)
-	morceaux.append("%d dégâts" % roundi(attaque.degats))
+	if attaque.degats > 0.0:
+		morceaux.append("%d dégâts" % roundi(attaque.degats))
 	if sort.scene_effet != null:
 		# Sort à effet (étape 282) : sa description dit le reste.
 		pass

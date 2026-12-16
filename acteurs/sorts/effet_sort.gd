@@ -76,6 +76,33 @@ func frapper(cible: Node3D, attaque: Attaque, depuis: Vector3, degats: float = -
 	cible.call("recevoir_coup", coup)
 
 
+# Le point du sol où l'on peut marcher le plus proche de ce point (carte de navigation de la
+# salle) : pour ne rien poser dans un mur ou un pilier. Sans carte : le point tel quel.
+func au_sol(point: Vector3) -> Vector3:
+	var carte := get_world_3d().navigation_map
+	if NavigationServer3D.map_get_regions(carte).is_empty():
+		return point
+	return NavigationServer3D.map_get_closest_point(carte, point)
+
+
 # Le nœud où poser les effets visuels (la salle, là où est le joueur).
 func lieu_des_effets() -> Node:
 	return get_parent()
+
+
+# Ajoute à l'effet une forme simple (cylindre, sphère...) d'une couleur unie qui brille toute
+# seule, transparente si la couleur l'est (son « a »). Faite en code : elle se recopie chez les
+# coéquipiers en coop (RefletsReseau).
+func ajouter_forme(forme: PrimitiveMesh, couleur: Color) -> MeshInstance3D:
+	var materiau := StandardMaterial3D.new()
+	materiau.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	materiau.albedo_color = couleur
+	if couleur.a < 1.0:
+		materiau.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	materiau.disable_receive_shadows = true
+	var dessin := MeshInstance3D.new()
+	dessin.mesh = forme
+	dessin.material_override = materiau
+	dessin.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(dessin)
+	return dessin
