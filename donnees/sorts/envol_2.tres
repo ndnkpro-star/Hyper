@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="Sort" format=3 uid="uid://csrl76i2tselr"]
+
+[ext_resource type="Script" uid="uid://cgerpykqxlw5p" path="res://systemes/sorts/sort.gd" id="1_sort"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="3_element"]
+[ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="4_element"]
+[ext_resource type="PackedScene" uid="uid://da6y0gmotbwal" path="res://acteurs/sorts/envol_2.tscn" id="5_effet"]
+[ext_resource type="Resource" uid="uid://p0bjdilfvoch" path="res://donnees/sorts/envol_3.tres" id="6_suivant"]
+
+[sub_resource type="Resource" id="Resource_attaque"]
+script = ExtResource("2_attaque")
+nom = "Envol"
+degats = 30.0
+recul = 4.0
+elements = Array[ExtResource("3_element")]([ExtResource("4_element")])
+couleur = Color(0.7, 1, 0.85, 1)
+
+[resource]
+script = ExtResource("1_sort")
+nom = "Envol"
+description = "Un bond de 10 m, intouchable ; à l'atterrissage, une onde de vent (5 m) : 30 dégâts et un grand recul."
+couleur = Color(0.7, 1, 0.85, 1)
+icone = "💨"
+attaque = SubResource("Resource_attaque")
+recharge = 8.0
+scene_effet = ExtResource("5_effet")
+niveau = 2
+niveau_suivant = ExtResource("6_suivant")
+description_amelioration = "Bond de 10 m, onde de vent de 5 m, 30 dégâts."

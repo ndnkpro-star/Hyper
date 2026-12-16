@@ -67,7 +67,9 @@ func _physics_process(delta: float) -> void:
 # qu'un coup part : la roulade coupe net l'attaque en cours (une spéciale coupée avant de
 # frapper est rendue, voir CombatJoueur.interrompre).
 func peut_rouler() -> bool:
-	return charges > 0 and not joueur.est_mort and not joueur.statuts.est_immobilise()
+	# (Pas pendant qu'un sort pilote le héros : saut de l'Envol, vol... étape 285.)
+	return charges > 0 and not joueur.est_mort and not joueur.statuts.est_immobilise() \
+		and not is_instance_valid(joueur.pilote)
 
 
 func _commencer() -> void:

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BonusSort" format=3 uid="uid://d26lutv8wy65v"]
+
+[ext_resource type="Script" uid="uid://p1xk0iovvw1y" path="res://systemes/progression/bonus_sort.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://ctls5jrngydcd" path="res://donnees/sorts/envol.tres" id="2_sort"]
+
+[resource]
+script = ExtResource("1_script")
+sort = ExtResource("2_sort")
+nom = "Sort : Envol"
+description = "Un bond de 8 m, intouchable, puis une onde de vent qui repousse les ennemis (recharge 8 s)."
+couleur = Color(0.7, 1, 0.85, 1)

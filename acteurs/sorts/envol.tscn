@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dravoo3o8edgk"]
+
+[ext_resource type="Script" uid="uid://ctsj4837c3n5f" path="res://acteurs/sorts/envol.gd" id="1_script"]
+
+[node name="Envol" type="Node3D"]
+script = ExtResource("1_script")

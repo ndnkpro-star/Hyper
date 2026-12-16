@@ -6541,3 +6541,33 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 3. Frapper la tige à l'épée : un éclair part tout de suite (pas plus d'un tous les 0,3 s).
 4. « Améliorer le sort » : niveau 2 (4 ennemis, 10 s), niveau 3 (plus rapide, 5 ennemis).
 5. Le panneau du hub montre la mise à jour n° 83.
+
+## Étape 285 : le sort Envol, et le héros « piloté » (16/12/2026)
+
+**Ce qu'on a fait**
+- 4e sort à effet : **💨 Envol** (`acteurs/sorts/envol.gd`, données `donnees/sorts/envol*.tres`). Le héros bondit de
+  8 m par-dessus ennemis et obstacles, intouchable ; à l'atterrissage, une onde de vent repousse tout autour.
+- Pour ça, le héros peut maintenant être **piloté par un sort** : `Joueur.pilote`. Tant qu'un effet le pilote, le
+  héros ne marche plus lui-même, ne tombe plus, ne peut ni attaquer, ni rouler, ni lancer de sort, et rien ne le
+  touche. C'est l'effet qui le place, image par image. Ça servira aussi à la Ruée d'orage et au vol de la Boule de
+  feu niveau 3.
+- Le modèle du héros est soulevé pendant le saut (`hauteur_du_heros()` de l'effet) ; son vrai corps reste au niveau du
+  sol (la caméra ne saute pas).
+- Point d'arrivée : le sol où l'on peut marcher le plus proche du point visé (la carte de navigation de la salle) :
+  on ne retombe jamais dans un mur ni dans un pilier. Au hub (sans carte), on s'arrête avant le premier mur.
+- Niveaux inventés : niveau 2 = 10 m, onde de 5 m, 30 dégâts ; niveau 3 = deux bonds d'affilée.
+
+**Notions apprises**
+- **`lerp`** (interpolation) : `depart.lerp(arrivee, avancee)` donne le point à « avancee » du chemin (0 = départ,
+  0,5 = milieu, 1 = arrivée). Et `sin(PI × avancee)` fait une bosse : 0 au départ, 1 au milieu, 0 à l'arrivée : la
+  hauteur du saut.
+- **`_exit_tree()`** : appelée quand le nœud quitte la scène, quelle que soit la raison (fin du saut, changement de
+  salle...). On y rend le héros : il ne peut pas rester « piloté » par un effet disparu.
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai, pupitre : « Sort : Envol ». Se tourner vers un groupe d'ennemis et lancer le sort.
+2. Le héros bondit (8 m) par-dessus les ennemis et les piliers ; pendant le saut, aucun coup ni projectile ne le
+   touche. À l'atterrissage : un cercle vert clair, et les ennemis autour sont repoussés (20 dégâts).
+3. Viser un mur proche : le héros retombe au bord du sol, jamais dans le mur.
+4. « Améliorer le sort » : niveau 2 (plus loin, plus fort), niveau 3 (2 bonds d'affilée).
+5. Le panneau du hub montre la mise à jour n° 84.

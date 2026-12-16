@@ -439,7 +439,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   compris), `lieu_des_effets()` ; groupe `pieges`) ; `LanceurSort.effet_en_cours`. Un fichier de scène par niveau
   (`acteurs/sorts/<sort>.tscn`, `_2`, `_3`). L'attaque du sort donne dégâts et éléments. Embrasement = `Embrasement`,
   Résurgence = `Resurgence` (étape 283 : orbes = `Sort.scene_orbe`), Paratonnerre = `Paratonnerre` (étape 284 : groupe
-  `FrappeAuSol.GROUPE_FRAPPABLES`, `frapper(attaque)` = coup d'arme reçu ; d'où le nom `frapper_ennemi()` de l'outil). Outils d'`EffetSort` : `au_sol(point)` (carte de
+  `FrappeAuSol.GROUPE_FRAPPABLES`, `frapper(attaque)` = coup d'arme reçu ; d'où le nom `frapper_ennemi()` de l'outil).
+  Héros PILOTÉ (étape 285) : `Joueur.pilote` (un `EffetSort`, posé par `piloter_le_heros()`, rendu par `lacher_le_heros()`
+  et `EffetSort._exit_tree()`) : plus de marche ni de gravité ni de `move_and_slide` (l'effet place le héros), `peut_agir()`,
+  `peut_etre_touche()`, `recevoir_coup`, `subir_degats_statut` et `Roulade.peut_rouler()` le refusent ; modèle soulevé de
+  `EffetSort.hauteur_du_heros()`. Envol = `Envol` (saut vers le sol navigable le plus proche du point visé). Outils d'`EffetSort` : `au_sol(point)` (carte de
   navigation), `ajouter_forme(forme, couleur)` (forme simple unshaded, recopiée en coop par les reflets).
   Nouveau sort : l'ajouter à `donnees/sorts/catalogue.tres`, + une carte `BonusSort` (`donnees/bonus/sort_<sort>.tres`)
   dans `donnees/bonus/catalogue_sorts.tres` (pupitre), + un `Deblocage` et son exploit.

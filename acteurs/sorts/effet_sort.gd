@@ -44,6 +44,32 @@ func retient_la_recharge() -> bool:
 	return false
 
 
+# Crochet des effets qui pilotent le héros (Joueur.pilote, étape 285) : de combien (m) son
+# modèle est soulevé en ce moment.
+func hauteur_du_heros() -> float:
+	return 0.0
+
+
+# Prend le héros en main (Joueur.pilote) : il ne marche plus, ne peut plus agir, rien ne le
+# touche, jusqu'à lacher_le_heros() (ou la fin de l'effet).
+func piloter_le_heros() -> void:
+	if is_instance_valid(joueur):
+		joueur.pilote = self
+		joueur.velocity = Vector3.ZERO
+		joueur.elan = Vector3.ZERO
+		joueur.recul = Vector3.ZERO
+
+
+func lacher_le_heros() -> void:
+	if is_instance_valid(joueur) and joueur.pilote == self:
+		joueur.pilote = null
+
+
+func _exit_tree() -> void:
+	# Effet retiré (fin, changement de salle...) : le héros est toujours rendu.
+	lacher_le_heros()
+
+
 # Les ennemis qu'on peut toucher à moins de « rayon » m de ce point (comptés au sol).
 func ennemis_autour(centre: Vector3, rayon: float) -> Array[Ennemi]:
 	var liste: Array[Ennemi] = []

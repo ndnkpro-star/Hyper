@@ -469,3 +469,6 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Coup critique (proposé à l'étape 273, « plus tard »)** : nouvelle statistique « chance de critique » (coup
   × 1,5). Idées : Fouet de l'Osa = +20 % de chance de critique pendant le bonus ; 2 objets : +10 % de chance de
   critique ; un critique pose +1 cumul de l'élément du coup. À décider ensemble au moment du peaufinage.
+- **Sorts qui soulèvent le héros en coop (étapes 285 et 287)** : le saut de l'Envol et le vol de la Boule de feu
+  niv. 3 ne sont pas montrés en hauteur aux coéquipiers (ils voient le héros glisser au sol, ou immobile). À voir
+  si c'est gênant en jouant à plusieurs.

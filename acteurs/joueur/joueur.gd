@@ -56,6 +56,11 @@ var peut_tourner: bool = true
 var elan: Vector3 = Vector3.ZERO
 # Vrai pendant la roulade : les coups ennemis ne nous font rien.
 var invulnerable: bool = false
+# Un sort qui pilote le héros (étape 285 : Envol, Ruée d'orage, vol de la Boule de feu niv. 3).
+# Tant qu'il est là, c'est lui qui le déplace : le héros ne marche plus, ne tombe plus, ne peut
+# ni attaquer, ni rouler, ni lancer de sort, et rien ne le touche. Son modèle est soulevé de
+# pilote.hauteur_du_heros() mètres.
+var pilote: EffetSort = null
 # Secondes de protection restantes (aucun dégât, ni coup ni statut), réglées par le HUD après
 # le choix d'une montée de niveau (voir PROTECTION_APRES_NIVEAU).
 var protection_restante: float = 0.0
@@ -173,7 +178,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	# 1. Lire les commandes (plus aucune une fois mort, ou pendant un étourdissement).
 	var direction := Vector3.ZERO
-	if not est_mort and not statuts.est_immobilise():
+	var pilote_actif := is_instance_valid(pilote)
+	if not est_mort and not statuts.est_immobilise() and not pilote_actif:
 		direction = direction_commandes()
 
 	# 2. Vitesse horizontale = notre marche + l'élan (attaque, roulade) + le recul d'un coup reçu.
@@ -188,7 +194,7 @@ func _physics_process(delta: float) -> void:
 
 	# 3. Gravité : si on n'est pas au sol, on accélère vers le bas.
 	# get_gravity() donne la gravité du monde (9,8 m/s² vers le bas).
-	if not is_on_floor():
+	if not is_on_floor() and not pilote_actif:
 		velocity += get_gravity() * delta
 
 	# 4. Se tourner vers la direction de marche (seulement si on bouge,
@@ -204,10 +210,14 @@ func _physics_process(delta: float) -> void:
 
 	# 5. Appliquer le mouvement. move_and_slide() déplace le corps selon
 	# « velocity » et le fait glisser le long des murs au lieu de s'y bloquer.
-	var mouvement_voulu := Vector3(velocity.x, 0.0, velocity.z)
-	move_and_slide()
-	# 5 bis. Les ennemis heurtés sont poussés doucement : encerclé, on n'est jamais bloqué.
-	_pousser_les_ennemis(mouvement_voulu)
+	# (Piloté par un sort : c'est le sort qui le place, au-dessus des murs et des ennemis.)
+	if pilote_actif:
+		velocity = Vector3.ZERO
+	else:
+		var mouvement_voulu := Vector3(velocity.x, 0.0, velocity.z)
+		move_and_slide()
+		# 5 bis. Les ennemis heurtés sont poussés doucement : encerclé, on n'est jamais bloqué.
+		_pousser_les_ennemis(mouvement_voulu)
 
 	# 6. Couleur : rouge juste après un coup reçu, plus claire pendant l'invulnérabilité,
 	# teintée par les statuts (orange en brûlure, jaune quand on est étourdi...).
@@ -279,12 +289,14 @@ func viser_ennemi_proche(portee: float) -> void:
 
 # Le joueur peut-il attaquer ? (pas mort, pas en pleine roulade, pas étourdi)
 func peut_agir() -> bool:
-	return not est_mort and not roulade.en_cours and not statuts.est_immobilise()
+	return not est_mort and not roulade.en_cours and not statuts.est_immobilise() \
+		and not is_instance_valid(pilote)
 
 
 # Le joueur peut-il être touché ? (les flèches traversent un joueur qui roule)
 func peut_etre_touche() -> bool:
-	return not est_mort and not invulnerable and protection_restante <= 0.0
+	return not est_mort and not invulnerable and protection_restante <= 0.0 \
+		and not is_instance_valid(pilote)
 
 
 # Applique un bonus (carte de niveau, trésor, achat), et s'en souvient.
@@ -485,6 +497,8 @@ func soigner(montant: float, depuis_fontaine: bool = false) -> float:
 func recevoir_coup(coup: Coup) -> void:
 	if est_mort or invulnerable or invincible or protection_restante > 0.0:
 		return
+	if is_instance_valid(pilote):
+		return
 	# La Substitution (spéciale de l'arme de jet) : le coup est évité, une bûche explose à sa place.
 	if Substitution.tenter(self, coup):
 		return
@@ -528,7 +542,7 @@ func _renvoyer_degats(attaquant: Ennemi, degats: float) -> void:
 
 # Appelée par le composant Statuts pour les dégâts dans le temps (brûlure...).
 func subir_degats_statut(montant: float, statut: Statut, source: Node3D) -> void:
-	if est_mort or invincible or protection_restante > 0.0:
+	if est_mort or invincible or protection_restante > 0.0 or is_instance_valid(pilote):
 		return
 	montant *= Joueur._multiplicateur_de(source) * facteur_degats_subis
 	Statistiques.noter_degats_subis(montant)
@@ -628,15 +642,19 @@ func _animer_modele(delta: float, teinte: Color) -> void:
 	# Le saut périlleux arrière d'une attaque (Parchemin explosif) : un tour vers l'arrière, en l'air
 	# (sin(PI × avancée) : 0 au départ, 1 au milieu, 0 à l'arrivée).
 	var saut := combat.avancee_saut_perilleux()
+	# Un sort qui pilote le héros le soulève (le saut de l'Envol, le vol...).
+	var levee_pilote := pilote.hauteur_du_heros() if is_instance_valid(pilote) else 0.0
 	if saut >= 0.0:
 		var levee := sin(PI * saut) * HAUTEUR_SAUT_PERILLEUX
 		modele_anime.pivoter_en_avant(-TAU * saut, HAUTEUR_PIVOT_ROULADE, levee)
+	elif levee_pilote > 0.0:
+		modele_anime.pivoter_en_avant(0.0, 0.0, levee_pilote)
 	# Avec Souplesse : une vraie roulade, un tour complet vers l'avant autour de la taille.
 	elif roulade.roulade_complete:
 		modele_anime.pivoter_en_avant(TAU * roulade.avancee(), HAUTEUR_PIVOT_ROULADE)
 	elif sautait:
 		modele_anime.pivoter_en_avant(0.0, 0.0)
-	sautait = saut >= 0.0
+	sautait = saut >= 0.0 or levee_pilote > 0.0
 	if temps_flash > 0.0:
 		modele_anime.voiler(Color(COULEUR_BLESSE, 0.55))
 	elif combat.en_ombre:
