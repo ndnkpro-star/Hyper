@@ -60,6 +60,15 @@ func piloter_le_heros() -> void:
 		joueur.recul = Vector3.ZERO
 
 
+# Vrai si un sort à effet de ce lanceur prend en ce moment le bouton du sort (le vol de la
+# Boule de feu niv. 3 : le bouton sert à tirer). Les boutons du sort ne montrent alors pas la
+# recharge (elle n'a pas commencé).
+static func bouton_pris(un_lanceur: LanceurSort) -> bool:
+	if un_lanceur == null or not is_instance_valid(un_lanceur.effet_en_cours):
+		return false
+	return un_lanceur.effet_en_cours.prend_le_bouton()
+
+
 func lacher_le_heros() -> void:
 	if is_instance_valid(joueur) and joueur.pilote == self:
 		joueur.pilote = null

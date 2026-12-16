@@ -50,7 +50,9 @@ func _process(_delta: float) -> void:
 
 
 func _est_pret() -> bool:
-	return lanceur != null and lanceur.sort != null and lanceur.charges > 0
+	if lanceur == null or lanceur.sort == null:
+		return false
+	return lanceur.charges > 0 or EffetSort.bouton_pris(lanceur)
 
 
 func _draw() -> void:
@@ -75,7 +77,7 @@ func _draw() -> void:
 	var image := sort.icone if not sort.icone.is_empty() else sort.nom.left(1)
 	draw_string(police, Vector2(centre.x - RAYON, centre.y + 11.0), image,
 		HORIZONTAL_ALIGNMENT_CENTER, RAYON * 2.0, 30)
-	if lanceur.charges <= 0:
+	if lanceur.charges <= 0 and not EffetSort.bouton_pris(lanceur):
 		_dessiner_recharge(police, centre)
 	_dessiner_charges(centre, sort.couleur)
 	# À gauche : le nom (niveau et utilisations compris ; l'emoji est déjà dans le

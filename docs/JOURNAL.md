@@ -6597,3 +6597,39 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 4. Pendant la ruée, aucun coup ni projectile ne le touche.
 5. « Améliorer le sort » : niveau 2 (12 m, 120 + 120), niveau 3 (les ennemis traversés sont étourdis : étoiles).
 6. Le panneau du hub montre la mise à jour n° 85.
+
+## Étape 287 : la Boule de feu niveau 3 devient un vol (16/12/2026)
+
+**Ce qu'on a fait**
+- Le niveau 3 de la Boule de feu est maintenant un **sort à effet** (`acteurs/sorts/vol_de_feu.gd`, classe `VolDeFeu`) :
+  le héros s'envole 5 s, intouchable (il est « piloté », comme pour l'Envol et la Ruée d'orage).
+- Pendant le vol, les commandes de déplacement (clavier, manette, joystick du téléphone) ne bougent plus le héros mais
+  un **curseur** au sol (un cercle de la taille de l'explosion). Le héros regarde toujours le curseur.
+- Le bouton du sort **tire** l'attaque de la Boule de feu 3 (la grande boule, ses 2 boules en orbite, la grande
+  explosion, le sol en feu, les 3 éclats) du ciel vers le curseur. 3 tirs au plus (on les voit tourner au-dessus de la
+  tête du héros). Après le dernier tir ou au bout des 5 s, il retombe ; la recharge de 12 s démarre à l'atterrissage.
+- Les projectiles ont 3 nouveaux réglages : `traverse_les_murs` (les murs et piliers ne les arrêtent plus),
+  `portee_imposee` (ils vont jusqu'au point visé) et `explose_en_fin_de_course` (ils explosent en y arrivant au lieu
+  de disparaître). Les éclats partent toujours à plat (sinon, venus d'un tir qui descend, ils s'enfonceraient dans le sol).
+- Pendant le vol, le bouton du sort ne montre pas de recharge (on peut tirer) : `EffetSort.bouton_pris()`.
+
+**Notions apprises**
+- **Un vecteur en 3D pour viser du haut vers le bas** : `cible - depart` donne la flèche qui va du héros (en l'air) au
+  curseur (au sol) ; `.normalized()` la ramène à une longueur de 1 (la direction), `.length()` donne la distance.
+- **`limit_length(max)`** : raccourcit un vecteur trop long, sans changer sa direction (le curseur ne s'éloigne pas à
+  plus de 11 m).
+- **`top_level`** : un nœud enfant qui ne suit plus son parent (le curseur est un enfant de l'effet, mais il se
+  déplace tout seul).
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai, pupitre : « Sort : Boule de feu », puis « Améliorer le sort » deux fois (niveau 3).
+2. Lancer le sort : le héros s'élève et flotte ; un cercle orange apparaît devant lui au sol, et 3 petites boules
+   tournent au-dessus de sa tête.
+3. Bouger (ZQSD / flèches / joystick) : le héros reste en l'air, c'est le cercle qui bouge (pas sous ses pieds, pas à
+   plus de 11 m).
+4. Appuyer sur le bouton du sort : une boule de feu (avec ses 2 boules en orbite) part du héros et descend sur le
+   cercle, même s'il y a un pilier ou un mur entre les deux : grande explosion, sol en feu, 3 éclats. Une boule de
+   moins au-dessus de la tête.
+5. Après le 3e tir, le héros retombe ; sans tirer, il retombe au bout de 5 s. La recharge (12 s) commence seulement à
+   ce moment-là. Pendant le vol, aucun ennemi ne peut le toucher.
+6. Le panneau du hub montre la mise à jour n° 86.

@@ -241,6 +241,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 284 : sort de foudre ⚡ Paratonnerre (éclairs sur les ennemis proches, à frapper ; 3 niveaux).
   - [x] Étape 285 : sort de vent 💨 Envol (bond intouchable + onde de vent ; héros « piloté » par un sort ; 3 niveaux).
   - [x] Étape 286 : sort de foudre ⚡ Ruée d'orage (ruée de 10 m à travers les ennemis + explosion de foudre ; 3 niveaux).
+  - [x] Étape 287 : Boule de feu niveau 3 = vol de 5 s, curseur au sol, 3 tirs du ciel qui passent les murs.
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

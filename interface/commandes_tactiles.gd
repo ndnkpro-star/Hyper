@@ -180,7 +180,7 @@ func _mettre_a_jour_boutons() -> void:
 		# Son emoji sur le bouton (sinon le mot « Sort ») ; rien pendant la recharge
 		# (on y écrit alors les secondes restantes, voir _dessiner_recharge).
 		bouton_sort.texte = sort.icone if not sort.icone.is_empty() else "Sort"
-		var pret := joueur.lanceur_sort.charges > 0
+		var pret := joueur.lanceur_sort.charges > 0 or EffetSort.bouton_pris(joueur.lanceur_sort)
 		if not pret:
 			bouton_sort.texte = ""
 		elif not sort_pret:
@@ -373,7 +373,7 @@ func _draw() -> void:
 	if bouton_sort.visible:
 		var lanceur := joueur.lanceur_sort
 		# La part sombre et les secondes : seulement quand plus aucune utilisation n'est prête.
-		if lanceur.charges <= 0:
+		if lanceur.charges <= 0 and not EffetSort.bouton_pris(lanceur):
 			_dessiner_recharge(
 				bouton_sort, 1.0 - lanceur.progression_recharge(), lanceur.recharge_restante
 			)

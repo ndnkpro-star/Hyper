@@ -44,6 +44,12 @@ var quand_cible_touchee: Callable
 # les autres tirs). Sa clé « cibles » range { cible -> le projectile qui l'a touchée en premier } :
 # seul ce premier projectile pose ses effets sur elle (voir Coup.effets_deja_poses).
 var lancer: Dictionary = {}
+# Tir venu du ciel (Boule de feu niv. 3, étape 287) : il traverse murs et piliers
+# (« traverse_les_murs »), et explose en arrivant au bout de « portee_imposee » m (le point
+# visé) au lieu de disparaître (« explose_en_fin_de_course »). -1 = la portée de l'attaque.
+var traverse_les_murs: bool = false
+var portee_imposee: float = -1.0
+var explose_en_fin_de_course: bool = false
 
 var distance_parcourue: float = 0.0
 # Vrai dès qu'il a touché quelque chose (il ne touche qu'une fois, même s'il
@@ -82,9 +88,20 @@ func _physics_process(delta: float) -> void:
 	var pas := attaque.vitesse_projectile * delta
 	global_position += direction * pas
 	distance_parcourue += pas
-	# Trop loin : il disparaît.
-	if distance_parcourue >= attaque.portee_projectile:
+	# Trop loin : il disparaît (ou explose, s'il visait un point).
+	var portee := portee_imposee if portee_imposee >= 0.0 else attaque.portee_projectile
+	if distance_parcourue >= portee:
+		if explose_en_fin_de_course and not a_touche:
+			_exploser_au_bout()
 		_disparaitre()
+
+
+# Au bout de sa course (le point visé) : il explose là, comme sur une cible.
+func _exploser_au_bout() -> void:
+	a_touche = true
+	if attaque.rayon_explosion > 0.0:
+		_exploser()
+	_apres_impact(null)
 
 
 # La traînée ne s'allume qu'au premier pas du projectile : celui qui tire le place APRÈS l'avoir
@@ -118,7 +135,7 @@ func _quand_un_corps_entre(corps: Node3D) -> void:
 			_toucher(corps, direction)
 		_apres_impact(corps)
 		_disparaitre()
-	elif Projectile.est_un_obstacle(corps):
+	elif Projectile.est_un_obstacle(corps) and not traverse_les_murs:
 		# Un mur, un pilier : le projectile s'y écrase (et explose s'il le peut).
 		a_touche = true
 		# Un projectile du joueur ébrèche un mur de glace de la Valseuse (étape 253).
@@ -146,6 +163,8 @@ func creer_satellites() -> void:
 		_copier_reglages(satellite, attaque)
 		satellite.direction = direction
 		satellite.centre_orbite = self
+		satellite.portee_imposee = portee_imposee
+		satellite.explose_en_fin_de_course = explose_en_fin_de_course
 		satellite.angle_orbite = TAU * i / float(nombre)
 		get_parent().add_child(satellite)
 		var autour := Vector3(cos(satellite.angle_orbite), 0.0, sin(satellite.angle_orbite))
@@ -171,13 +190,16 @@ func _apres_impact(cible: Node3D) -> void:
 	if attaque.eclats_a_l_impact <= 0 or eclats == null or eclats.scene_projectile == null:
 		return
 	var nombre := attaque.eclats_a_l_impact
+	# Les éclats partent à plat (un tir venu du ciel descend : eux ne s'enfoncent pas dans le sol).
+	var a_plat := Vector3(direction.x, 0.0, direction.z)
+	a_plat = a_plat.normalized() if a_plat.length() > 0.01 else Vector3.FORWARD
 	for i in nombre:
 		var angle := 0.0
 		if nombre > 1:
 			angle = lerpf(-attaque.ecart_eclats / 2.0, attaque.ecart_eclats / 2.0, i / float(nombre - 1))
 		var eclat := eclats.scene_projectile.instantiate() as Projectile
 		_copier_reglages(eclat, eclats)
-		eclat.direction = direction.rotated(Vector3.UP, deg_to_rad(angle))
+		eclat.direction = a_plat.rotated(Vector3.UP, deg_to_rad(angle))
 		# Il ne retouche pas tout de suite la cible qu'on vient de frapper.
 		if cible != null:
 			eclat.deja_touches.append(cible)
@@ -196,6 +218,7 @@ func _copier_reglages(nouveau: Projectile, son_attaque: Attaque) -> void:
 	nouveau.multiplicateur_degats = multiplicateur_degats
 	nouveau.quand_cible_touchee = quand_cible_touchee
 	nouveau.lancer = lancer
+	nouveau.traverse_les_murs = traverse_les_murs
 
 
 # Le projectile est soufflé (ex. par la Bourrasque) : il disparaît sans rien toucher

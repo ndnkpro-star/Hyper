@@ -445,7 +445,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `peut_etre_touche()`, `recevoir_coup`, `subir_degats_statut` et `Roulade.peut_rouler()` le refusent ; modèle soulevé de
   `EffetSort.hauteur_du_heros()`. Envol = `Envol` (saut vers le sol navigable le plus proche du point visé).
   Ruée d'orage = `RueeOrage` (étape 286 : ruée pilotée, arrêtée avant un mur par un rayon qui ne garde que
-  `Projectile.est_un_obstacle()`, exceptions de collision avec le groupe `ennemis` comme la Traversée, `statut_traversee`). Outils d'`EffetSort` : `au_sol(point)` (carte de
+  `Projectile.est_un_obstacle()`, exceptions de collision avec le groupe `ennemis` comme la Traversée, `statut_traversee`).
+  Boule de feu niv. 3 (étape 287) = `VolDeFeu` (`vol_de_feu.tscn`, `scene_effet` de `boule_de_feu_3.tres`) : vol 5 s, curseur
+  bougé par `Joueur.direction_commandes()`, `prend_le_bouton()` → tirs du ciel (`Projectile.traverse_les_murs`,
+  `portee_imposee`, `explose_en_fin_de_course` ; éclats toujours à plat) ; `EffetSort.bouton_pris(lanceur)` (static) :
+  le bouton du sort (tactile, `IconeSort`) ne montre pas la recharge pendant le vol. Outils d'`EffetSort` : `au_sol(point)` (carte de
   navigation), `ajouter_forme(forme, couleur)` (forme simple unshaded, recopiée en coop par les reflets).
   Nouveau sort : l'ajouter à `donnees/sorts/catalogue.tres`, + une carte `BonusSort` (`donnees/bonus/sort_<sort>.tres`)
   dans `donnees/bonus/catalogue_sorts.tres` (pupitre), + un `Deblocage` et son exploit.

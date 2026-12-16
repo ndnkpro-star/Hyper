@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dpccmb3f0kxjg"]
+
+[ext_resource type="Script" uid="uid://cda5l2mnu4jv3" path="res://acteurs/sorts/vol_de_feu.gd" id="1_script"]
+
+[node name="VolDeFeu" type="Node3D"]
+script = ExtResource("1_script")
