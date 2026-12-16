@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://ppjjphnrnfoq"]
+
+[ext_resource type="Script" uid="uid://trsvdtkqvko8" path="res://acteurs/projectiles/projectile.gd" id="1_projectile"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_zone"]
+radius = 0.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_coeur"]
+shading_mode = 0
+albedo_color = Color(1, 0.95, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_coeur"]
+material = SubResource("StandardMaterial3D_coeur")
+radius = 0.09
+height = 0.18
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_halo"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.85, 0.55, 1, 0.45)
+
+[sub_resource type="SphereMesh" id="SphereMesh_halo"]
+material = SubResource("StandardMaterial3D_halo")
+radius = 0.2
+height = 0.4
+radial_segments = 12
+rings = 6
+
+[node name="TraitAmeSoeur" type="Area3D"]
+script = ExtResource("1_projectile")
+
+[node name="Zone" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_zone")
+
+[node name="Forme" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("SphereMesh_coeur")
+
+[node name="Halo" type="MeshInstance3D" parent="Forme"]
+cast_shadow = 0
+mesh = SubResource("SphereMesh_halo")

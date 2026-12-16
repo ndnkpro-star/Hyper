@@ -6666,3 +6666,42 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
    sont sonnés et prennent 3 charges de foudre). Niveau 3 : tirs 2 fois plus rapides, champ de 60, et à 8 s puis
    16 s, des colonnes de feu jaillissent sous les ennemis proches (300 dégâts).
 5. Le panneau du hub montre la mise à jour n° 87.
+
+## Étape 289 : le sort Âme sœur (16/12/2026)
+
+**Ce qu'on a fait**
+- Nouveau sort **neutre** **💜 Âme sœur** (`acteurs/sorts/invocation_ame_soeur.gd`, données `donnees/sorts/ame_soeur*.tres`) :
+  il invoque **Âme sœur** (`acteurs/allies/ame_soeur.gd`), une magicienne alliée (le modèle du mage, repeint en lilas
+  et or : `mage_ame_soeur_texture.png`) qui reste **jusqu'à sa mort** et suit le héros de salle en salle.
+- Elle a la moitié des PV max du héros et suit sa vitesse d'attaque. Elle tire un combo de 4 coups à distance
+  (`donnees/allies/ame_soeur/`) : 2 coups au niveau 1, 3 au niveau 2, 4 au niveau 3.
+- Tant qu'elle est là, le bouton du sort **échange les places** du héros et d'Âme sœur (toutes les 10 s) : une
+  explosion de 50 éclate là où était le héros. La recharge du sort (30 s) ne démarre qu'à sa mort.
+- Niveau 2 : explosion 2 fois plus grande ; **Bouclier** (`BouclierAme`) qui bloque le premier coup reçu, posé sur
+  elle et sur le héros quand l'un des deux passe à 50 % de PV (au plus toutes les 20 s).
+- Niveau 3 : explosion de 100 ; **Météorite** (`MeteoriteAme`, 250 dégâts) toutes les 15 s.
+- Un ennemi vaincu par un allié compte maintenant pour le héros de façon générale (`Ennemi._joueur_vainqueur()` lit
+  la variable `joueur` de l'allié).
+
+**Notions apprises**
+- **Un nœud qui survit au changement de salle** : les effets des sorts sont dans le groupe « pieges », vidé à chaque
+  nouvelle salle. L'invocation d'Âme sœur s'en retire (`remove_from_group`) pour rester ; l'alliée elle-même est un
+  enfant du héros (comme Buddy), donc elle voyage avec lui.
+- **`top_level = true`** : un nœud enfant qui ne suit PAS les mouvements de son parent (Âme sœur est rangée sous le
+  héros mais marche seule).
+- **Une fonction `static`** (`BouclierAme.absorber(...)`) : on l'appelle sans créer d'objet ; pratique pour partager
+  la même règle entre le héros et Âme sœur.
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai, pupitre : « Sort : Âme sœur ». Lancer le sort : une magicienne lilas apparaît à côté du héros, avec
+   une barre de vie et son nom au-dessus de la tête.
+2. Faire apparaître des ennemis : elle s'approche à portée et tire des traits lilas (2 coups puis une petite pause).
+3. Relancer le sort : le héros et Âme sœur échangent leurs places (un trait de lumière les relie) et une explosion
+   (50) éclate là où était le héros. Relancer tout de suite : « Échange dans … s ».
+4. Laisser les ennemis la vaincre : « Âme sœur est tombée », puis la recharge de 30 s démarre sur l'icône du sort.
+5. « Améliorer le sort » pendant qu'elle est là : « Âme sœur niv. 2 ! », elle gagne son 3e coup (un éventail) ;
+   descendre sous la moitié des PV : une bulle lilas (Bouclier) apparaît sur vous deux, et le prochain coup reçu est
+   « Bloqué ! ». Niveau 3 : 4e coup (une grosse orbe qui explose) et une Météorite toutes les 15 s (un cercle lilas au
+   sol, puis la pierre tombe : 250 dégâts).
+6. Passer une porte : elle disparaît pendant le fondu puis réapparaît à côté du héros dans la nouvelle salle.
+7. Le panneau du hub montre la mise à jour n° 88.

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BonusSort" format=3 uid="uid://517gl4afiwvk"]
+
+[ext_resource type="Script" uid="uid://p1xk0iovvw1y" path="res://systemes/progression/bonus_sort.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://4adcya0q77hm" path="res://donnees/sorts/ame_soeur.tres" id="2_sort"]
+
+[resource]
+script = ExtResource("1_script")
+sort = ExtResource("2_sort")
+nom = "Sort : Âme sœur"
+description = "Invoque Âme sœur, une magicienne alliée, jusqu'à sa mort. Relancé : vous échangez vos places (explosion de 50)."
+couleur = Color(0.85, 0.6, 1, 1)

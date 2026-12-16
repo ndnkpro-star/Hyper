@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://cyidp0pwy6d18"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Météorite"
+description = "Une météorite tombe du ciel et explose (3 m)."
+degats = 250.0
+recul = 6.0
+duree_preparation = 0.00
+duree_active = 0.10
+duree_recuperation = 0.00
+rayon_explosion = 3.0
+couleur = Color(0.75, 0.45, 1, 1)

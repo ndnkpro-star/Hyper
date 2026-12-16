@@ -505,6 +505,9 @@ func recevoir_coup(coup: Coup) -> void:
 	# La Substitution (spéciale de l'arme de jet) : le coup est évité, une bûche explose à sa place.
 	if Substitution.tenter(self, coup):
 		return
+	# Le Bouclier d'Âme sœur (sort Âme sœur niv. 2, étape 289) bloque le premier coup reçu.
+	if BouclierAme.absorber(self, statuts):
+		return
 	# Les ennemis frappent plus fort au fil de la partie (voir Partie.bonus_degats_par_salle).
 	coup.degats *= Joueur._multiplicateur_de(coup.source) * facteur_degats_subis
 	coup.degats *= _reduction_contre(coup.source)

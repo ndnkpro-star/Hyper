@@ -409,3 +409,20 @@ repeindre('voleur_texture.png', 'voleur_givre_texture.png', {
     (1, 0): ((0.80, 0.86, 0.92), (0.98, 0.99, 1.00)),   # cheveux -> blancs
     (0, 0): ((0.66, 0.72, 0.80), (0.90, 0.93, 0.98)),   # peau -> pâle et froide
 })
+
+
+# Âme sœur, l'alliée du sort neutre (étape 289) : la mage en robe ivoire et lilas, cape rose-violet,
+# bordures dorées, cheveux argentés, pierres et yeux d'un violet lumineux.
+AME_SOEUR = {
+    (0, 1): ((0.62, 0.56, 0.70), (0.97, 0.95, 1.00)),   # robe violette -> ivoire lilas
+    (1, 1): ((0.62, 0.56, 0.70), (0.97, 0.95, 1.00)),
+    (7, 1): ((0.36, 0.22, 0.48), (0.66, 0.48, 0.82)),   # violet foncé -> lilas profond
+    (2, 1): ((0.46, 0.16, 0.50), (0.92, 0.52, 0.92)),   # cape rose -> rose-violet
+    (5, 0): ((0.62, 0.44, 0.12), (1.00, 0.86, 0.45)),   # bordures orange -> or
+    (1, 0): ((0.66, 0.62, 0.76), (0.96, 0.94, 1.00)),   # cheveux -> argentés
+    (2, 0): ((0.70, 0.35, 0.95), (0.95, 0.80, 1.00)),   # yeux -> violet lumineux
+    (2, 2): ((0.70, 0.35, 0.95), (0.95, 0.80, 1.00)),   # pierres -> violet lumineux
+    (6, 2): ((0.70, 0.35, 0.95), (0.95, 0.80, 1.00)),   # pierre du bâton -> violet lumineux
+    (3, 2): ((0.30, 0.20, 0.40), (0.60, 0.48, 0.72)),   # jambes -> lilas sombre
+}
+repeindre('mage_texture.png', 'mage_ame_soeur_texture.png', AME_SOEUR)

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b6o7p7o32u263"]
+
+[ext_resource type="Script" uid="uid://b8ak5r3xawlm8" path="res://acteurs/sorts/invocation_ame_soeur.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+[ext_resource type="Resource" uid="uid://sqdagxuw4bsq" path="res://donnees/allies/ame_soeur/trait.tres" id="3_trait"]
+[ext_resource type="Resource" uid="uid://d4ccnnp2uxgnb" path="res://donnees/allies/ame_soeur/trait_jumeau.tres" id="4_jumeau"]
+[ext_resource type="Resource" uid="uid://b48ksorpdwlqv" path="res://donnees/allies/ame_soeur/eventail.tres" id="5_eventail"]
+[ext_resource type="Resource" uid="uid://b4xgto0blnss6" path="res://donnees/allies/ame_soeur/orbe.tres" id="6_orbe"]
+[ext_resource type="Resource" uid="uid://3jlmudf4rvsx" path="res://donnees/statuts/bouclier_ame.tres" id="7_bouclier"]
+
+[node name="InvocationAmeSoeur" type="Node3D"]
+script = ExtResource("1_script")
+combo = Array[ExtResource("2_attaque")]([ExtResource("3_trait"), ExtResource("4_jumeau"), ExtResource("5_eventail"), ExtResource("6_orbe")])
+coups_debloques = 3
+rayon_explosion = 5.0
+statut_bouclier = ExtResource("7_bouclier")

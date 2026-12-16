@@ -790,7 +790,7 @@ func _heurte_un_obstacle() -> bool:
 		var collision := get_slide_collision(i)
 		# (Le joueur et ses alliés, comme Buddy, ne comptent pas.)
 		var heurte := collision.get_collider()
-		if heurte is Joueur or heurte is Buddy:
+		if heurte is Joueur or (heurte is Node and (heurte as Node).is_in_group(GROUPE_ALLIES)):
 			continue
 		var normale := collision.get_normal()
 		# Une surface presque verticale (mur, pilier, autre ennemi), qui lui barre la route.
@@ -863,16 +863,14 @@ func _mourir() -> void:
 
 
 # Le joueur qui gagne la victoire : celui qui a porté le dernier coup, ou le joueur de
-# l'allié (Buddy) qui l'a porté. null si c'est autre chose (un piège, un autre ennemi...).
+# l'allié (Buddy, Âme sœur : leur « joueur ») qui l'a porté. null sinon (un piège, un ennemi...).
 func _joueur_vainqueur() -> Joueur:
 	if not is_instance_valid(dernier_attaquant):
 		return null
 	if dernier_attaquant is Joueur:
 		return dernier_attaquant as Joueur
-	var allie := dernier_attaquant as Buddy
-	if allie != null and is_instance_valid(allie.joueur):
-		return allie.joueur
-	return null
+	var son_joueur: Variant = dernier_attaquant.get(&"joueur")
+	return son_joueur as Joueur if is_instance_valid(son_joueur) else null
 
 
 # Peut-il viser ce nœud ? Le joueur (vivant) ou un allié (pas K.O.).

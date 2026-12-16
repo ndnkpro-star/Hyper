@@ -472,3 +472,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Sorts qui soulèvent le héros en coop (étapes 285 et 287)** : le saut de l'Envol et le vol de la Boule de feu
   niv. 3 ne sont pas montrés en hauteur aux coéquipiers (ils voient le héros glisser au sol, ou immobile). À voir
   si c'est gênant en jouant à plusieurs.
+- **Âme sœur en coop (étape 289)** : l'alliée n'est pas montrée aux coéquipiers (ils ne la voient pas, ses tirs
+  touchent quand même les ennemis). À faire si on joue souvent ce sort à plusieurs (comme la copie de Buddy).
+- **Âme sœur, réglages à essayer (étape 289)** : dégâts de son combo (14 / 14 / 3 × 10 / 40), sa portée de tir (8 m),
+  et si l'échange de places doit pouvoir servir à fuir (10 s entre deux échanges).

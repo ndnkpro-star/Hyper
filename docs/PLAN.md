@@ -243,6 +243,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 286 : sort de foudre ⚡ Ruée d'orage (ruée de 10 m à travers les ennemis + explosion de foudre ; 3 niveaux).
   - [x] Étape 287 : Boule de feu niveau 3 = vol de 5 s, curseur au sol, 3 tirs du ciel qui passent les murs.
   - [x] Étape 288 : sort de feu ✨ Rouquine (fée de feu qui tire ; champ électrique ; colonnes de feu ; 3 niveaux).
+  - [x] Étape 289 : sort neutre 💜 Âme sœur (magicienne alliée, échange de places ; bouclier ; météorite ; 3 niveaux).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

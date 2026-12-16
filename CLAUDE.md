@@ -453,6 +453,14 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Rouquine (feu, étape 288) = `Rouquine` (fée = formes d'`ajouter_forme`, suit le héros ; tirs = `boule_de_feu.tscn` × 0,45,
   `attaque_champ` (Sonné + `cumuls_en_plus`), `attaque_colonne` ; invocation : × `ObjetRenfortInvocations.facteur`) ;
   disparaît au signal `Joueur.coup_recu(coup)` (émis par `recevoir_coup` quand un coup est vraiment encaissé).
+  Âme sœur (neutre, étape 289) = `InvocationAmeSoeur` (sort à effet qui quitte le groupe `pieges` : reste jusqu'à la mort
+  de l'alliée ; réglages lus par elle : `combo`, `coups_debloques`, `statut_bouclier`, `attaque_meteorite` ; montée de
+  niveau en cours de route = `_prendre_le_nouveau_niveau()` ; bouton = échange de places + explosion de `sort.attaque`)
+  → alliée `AmeSoeur` (`acteurs/allies/ame_soeur.gd`, CharacterBody3D `top_level` enfant du joueur, groupe des alliés,
+  50 % des PV max du héros, rythme = `Joueur.facteur_vitesse_attaque`, × `ObjetRenfortInvocations.facteur`) ;
+  `BouclierAme.absorber(porteur, statuts)` (static, statut `bouclier_ame.tres`, appelé au début de `Joueur.recevoir_coup`
+  et d'`AmeSoeur.recevoir_coup`) ; `MeteoriteAme.lancer(...)`. `Ennemi._joueur_vainqueur()` lit `dernier_attaquant.joueur`
+  (tout allié qui frappe doit avoir une variable `joueur`).
   Outils d'`EffetSort` : `au_sol(point)` (carte de
   navigation), `ajouter_forme(forme, couleur)` (forme simple unshaded, recopiée en coop par les reflets).
   Nouveau sort : l'ajouter à `donnees/sorts/catalogue.tres`, + une carte `BonusSort` (`donnees/bonus/sort_<sort>.tres`)
