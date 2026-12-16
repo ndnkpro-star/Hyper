@@ -6454,3 +6454,37 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
    objets sont de nouveau en jeu. », et le bouton se regrise.
 4. Fermer, relancer le jeu : la liste est toujours vide (c'est sauvegardé).
 5. Le panneau du hub montre la mise à jour n° 80.
+
+## Étape 282 : les sorts « à effet » et le sort Embrasement (16/12/2026)
+
+**Ce qu'on a fait**
+- Jusqu'ici, un sort était une ATTAQUE : une zone devant soi (Bourrasque) ou un projectile (Boule de feu). Les
+  nouveaux sorts demandés font des choses plus variées (une source qui reste au sol, un paratonnerre, un saut, une
+  ruée, un vol...). On a donc ajouté les **sorts à effet** : le sort pose une **scène** qui fait tout le travail.
+- `Sort.scene_effet` (nouveau réglage du sort) : la scène à poser. Sa racine utilise un script qui hérite
+  d'**`EffetSort`** (`acteurs/sorts/effet_sort.gd`). Le `LanceurSort` la crée, lui donne le joueur, le sort, la
+  direction et la force des objets, la pose dans la salle, puis appelle `commencer()`.
+- `EffetSort` offre des outils communs : `ennemis_autour(centre, rayon)` et `frapper(cible, attaque, depuis)`
+  (un vrai coup de sort : les objets et bonus du joueur comptent, comme pour la Boule de feu).
+- Premier sort à effet : **🔥 Embrasement** (`acteurs/sorts/embrasement.gd`, données `donnees/sorts/embrasement*.tres`).
+  Les Brûlures des ennemis proches s'embrasent : 20 dégâts + 6 par Brûlure, puis 2 Brûlures neuves.
+  Niveaux 2 et 3 inventés : plus loin et plus fort, puis des explosions en chaîne sans éteindre les Brûlures.
+- Le sort est à débloquer chez la Collectionneuse (40 Essence, après 1 500 dégâts de brûlure), et il est au pupitre
+  de la salle d'essai.
+
+**Notions apprises**
+- **Héritage de scripts** : `class_name Embrasement extends EffetSort`. Embrasement « est » un EffetSort : il a tout
+  ce qu'EffetSort a (les outils), et il remplace la fonction `commencer()` par la sienne. Le LanceurSort, lui, ne
+  connaît qu'EffetSort : il marchera aussi avec tous les sorts à effet à venir, sans changer.
+- **Un fichier de scène par niveau** : `embrasement.tscn`, `embrasement_2.tscn`, `embrasement_3.tscn` utilisent le même
+  script, avec des réglages différents (rayon, dégâts par Brûlure...).
+
+**Comment tester (éditeur Godot)**
+1. Lancer la salle d'essai (bac à sable). Au pupitre, choisir le sort « Sort : Embrasement ».
+2. Poser des Brûlures sur des mannequins/ennemis (coups de feu, Boule de feu...), puis lancer le sort (L, molette ou
+   RB) près d'eux : une onde orange au sol (7 m), une flamme sur chaque ennemi qui brûlait, et des dégâts plus gros
+   sur ceux qui avaient beaucoup de Brûlures. Leur compteur de Brûlures repart à 2.
+3. « Améliorer le sort » au pupitre : niveau 2 (onde plus grande, 3 Brûlures), puis niveau 3 : un instant après,
+   chaque ennemi qui brûlait explose sur ses voisins ; les Brûlures ne s'éteignent plus.
+4. Chez la Collectionneuse, onglet Sorts > 🔥 Feu : « Embrasement » (??? tant que l'exploit n'est pas fait).
+5. Le panneau du hub montre la mise à jour n° 81.

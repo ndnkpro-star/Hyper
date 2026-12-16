@@ -35,7 +35,8 @@ static func _est_un_effet(noeud: Node) -> bool:
 	var cercle_de_buddy := noeud is CercleApparition and noeud.get_parent() is Buddy
 	return noeud is NuageKirin or noeud is TyphonMystique or noeud is EpeeDamocles \
 		or noeud is TornadeFeu or noeud is ZoneElement or noeud is RayonPlasma \
-		or noeud is DisqueExplosion or noeud is EtatSupersub or cercle_de_buddy
+		or noeud is DisqueExplosion or noeud is EtatSupersub or noeud is EffetSort \
+		or cercle_de_buddy
 
 
 func _noeud_ajoute(noeud: Node) -> void:

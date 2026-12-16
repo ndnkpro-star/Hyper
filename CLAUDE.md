@@ -433,6 +433,13 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `LanceurSort.sort_de_base`, `niveau_sort` (gardé au changement de sort), `ameliorer()`, `peut_ameliorer()` ;
   proposés par le HUD aux niveaux 10 et 20 (`ModeChoix.SORT`). Réglages des niveaux : `Attaque.projectiles_en_orbite`,
   `eclats_a_l_impact`/`attaque_eclats`, `scene_zone_impact` ; `Sort.prolongation_par_victoire`, `echos`/`attaque_echo`. Inventaire du menu Pause : `interface/inventaire.gd`.
+- Sorts À EFFET (étape 282) : `Sort.scene_effet` = une scène dont la racine hérite d'`EffetSort` (`acteurs/sorts/effet_sort.gd` :
+  `lanceur`, `joueur`, `sort`, `direction`, `multiplicateur` remplis par `LanceurSort._poser_effet()`, crochets `commencer()`,
+  `prend_le_bouton()` / `bouton_sort()`, `retient_la_recharge()` ; outils `ennemis_autour()`, `frapper()` (coup de sort, objets
+  compris), `lieu_des_effets()` ; groupe `pieges`) ; `LanceurSort.effet_en_cours`. Un fichier de scène par niveau
+  (`acteurs/sorts/<sort>.tscn`, `_2`, `_3`). L'attaque du sort donne dégâts et éléments. Embrasement = `Embrasement`.
+  Nouveau sort : l'ajouter à `donnees/sorts/catalogue.tres`, + une carte `BonusSort` (`donnees/bonus/sort_<sort>.tres`)
+  dans `donnees/bonus/catalogue_sorts.tres` (pupitre), + un `Deblocage` et son exploit.
 - Typhon mystique (Njord) : `AmeliorationTyphon` (réglages ; `appliquer()` ajoute au joueur le nœud
   `TyphonMystique`, `acteurs/effets/typhon_mystique.gd`, `TyphonMystique.de(noeud)` ; Typhon 2 et 3 = même classe,
   la dernière carte prise règle : `acceleration_par_statut`, `taille_orbes` lu par `OrbeEau._ready()`, `orbes_max` (étape 278 : 6, 12,

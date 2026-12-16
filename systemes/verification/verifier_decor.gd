@@ -43,6 +43,8 @@ const PROPRIETES: Array[String] = [
 const TENUES: String = "res://donnees/tenues/catalogue.tres"
 ## Les armes (étape 243) : les scènes de leurs coups (projectiles, pièges...) doivent se charger.
 const ARMES: String = "res://donnees/armes/catalogue.tres"
+## Les sorts (étape 282) : la scène de chaque sort à effet, à chaque niveau, doit se charger.
+const SORTS: String = "res://donnees/sorts/catalogue.tres"
 const SCENES_DES_COUPS: Array[String] = [
 	"scene_projectile", "scene_posee", "scene_marque", "scene_trainee", "scene_zone_impact",
 ]
@@ -72,6 +74,7 @@ func _verifier() -> void:
 	printerr("VERIF hub : ", _decrire(get_tree().current_scene))
 	_verifier_tenues()
 	_verifier_armes()
+	_verifier_sorts()
 	# Une vraie partie, comme en jouant : le jeu construit la première salle du monde 1.
 	get_node(^"/root/Jeu").call("commencer_partie")
 	await get_tree().create_timer(8.0, true, false, true).timeout
@@ -214,6 +217,35 @@ func _verifier_armes() -> void:
 			"VERIF arme ", arme.get("nom"), " : ", attaques.size(), " coups, ", scenes,
 			" scènes, en erreur : ", problemes
 		)
+
+
+# Chaque sort, à chaque niveau : sa scène d'effet (sorts à effet, étape 282) se crée-t-elle ?
+func _verifier_sorts() -> void:
+	var catalogue: Resource = load(SORTS)
+	if catalogue == null:
+		printerr("VERIF sorts : catalogue introuvable")
+		return
+	var versions := 0
+	var effets := 0
+	var problemes: Array[String] = []
+	for sort: Resource in catalogue.get("sorts"):
+		var version := sort
+		while version != null:
+			versions += 1
+			var scene := version.get("scene_effet") as PackedScene
+			if scene != null:
+				effets += 1
+				var noeud := scene.instantiate()
+				var script: Script = noeud.get_script() as Script if noeud != null else null
+				if script == null or not script.can_instantiate() or not noeud.has_method("commencer"):
+					problemes.append("%s niv. %d" % [version.get("nom"), version.get("niveau")])
+				if noeud != null:
+					noeud.free()
+			version = version.get("niveau_suivant")
+	printerr(
+		"VERIF sorts : ", versions, " niveaux de sort, ", effets, " scènes d'effet, en erreur : ",
+		problemes
+	)
 
 
 # La scène dit-elle que son nœud principal a un script ? (Une traînée de particules n'en a pas.)

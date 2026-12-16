@@ -1,0 +1,81 @@
+# effet_sort.gd
+# Un SORT À EFFET (étape 282) : au lieu d'une simple zone devant soi ou d'un projectile, le sort
+# pose une scène qui fait tout le travail (Embrasement, Résurgence, Paratonnerre, Envol...).
+# Le LanceurSort la crée à chaque lancer (Sort.scene_effet), lui donne le joueur, le sort, la
+# direction et la force donnée par les objets, l'ajoute à la salle (à la position du joueur),
+# puis appelle commencer().
+# L'attaque du sort (Sort.attaque) donne les dégâts et les éléments des coups de l'effet.
+# Les effets sont dans le groupe « pieges » : ils disparaissent au changement de salle.
+# Chaque sort à effet est un script qui « hérite » de celui-ci et remplace ses crochets.
+class_name EffetSort
+extends Node3D
+
+# Rempli par le LanceurSort avant l'ajout à la salle.
+var lanceur: LanceurSort = null
+var joueur: Joueur = null
+var sort: Sort = null
+# Là où regardait le joueur (à plat), comme pour un sort ordinaire (visée automatique comprise).
+var direction: Vector3 = Vector3.FORWARD
+# Les objets du joueur peuvent renforcer le sort (ex. la Force) : × les dégâts de ses coups.
+var multiplicateur: float = 1.0
+
+
+func _enter_tree() -> void:
+	add_to_group(&"pieges")
+
+
+# Crochet : l'effet démarre (il est déjà dans la salle, à la position du joueur).
+func commencer() -> void:
+	pass
+
+
+# Crochet : vrai si l'effet prend le bouton « sort » pour lui (ex. Boule de feu niv. 3 en vol :
+# chaque appui tire). Le LanceurSort appelle alors bouton_sort() au lieu de relancer le sort.
+func prend_le_bouton() -> bool:
+	return false
+
+
+func bouton_sort() -> void:
+	pass
+
+
+# Crochet : vrai tant que la recharge du sort doit attendre (elle démarre quand l'effet finit).
+func retient_la_recharge() -> bool:
+	return false
+
+
+# Les ennemis qu'on peut toucher à moins de « rayon » m de ce point (comptés au sol).
+func ennemis_autour(centre: Vector3, rayon: float) -> Array[Ennemi]:
+	var liste: Array[Ennemi] = []
+	for noeud in get_tree().get_nodes_in_group(&"ennemis"):
+		var ennemi := noeud as Ennemi
+		if ennemi == null or not ennemi.peut_etre_touche():
+			continue
+		var ecart := ennemi.global_position - centre
+		ecart.y = 0.0
+		if ecart.length() <= rayon + Attaque.RAYON_CIBLE:
+			liste.append(ennemi)
+	return liste
+
+
+# Frappe cette cible avec une attaque du sort, comme un coup de sort (les objets du joueur
+# comptent). « depuis » : d'où vient le coup (pour le recul). « degats » < 0 = ceux de l'attaque.
+func frapper(cible: Node3D, attaque: Attaque, depuis: Vector3, degats: float = -1.0) -> void:
+	if not is_instance_valid(cible) or not is_instance_valid(joueur) or attaque == null:
+		return
+	if not cible.has_method("recevoir_coup"):
+		return
+	var vers := cible.global_position - depuis
+	vers.y = 0.0
+	var coup := attaque.creer_coup(joueur, vers)
+	coup.par_sort = true
+	if degats >= 0.0:
+		coup.degats = degats
+	coup.degats *= multiplicateur
+	joueur.preparer_coup(coup, -1, 0)
+	cible.call("recevoir_coup", coup)
+
+
+# Le nœud où poser les effets visuels (la salle, là où est le joueur).
+func lieu_des_effets() -> Node:
+	return get_parent()

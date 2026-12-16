@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cu8bq8ka7o4w1"]
+
+[ext_resource type="Script" uid="uid://cgbwovxebkk2" path="res://acteurs/sorts/embrasement.gd" id="1_script"]
+
+[node name="Embrasement" type="Node3D"]
+script = ExtResource("1_script")
+rayon = 9.0
+degats_par_brulure = 9.0

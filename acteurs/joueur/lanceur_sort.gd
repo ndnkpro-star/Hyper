@@ -42,6 +42,9 @@ var echos_restants: int = 0
 var temps_avant_echo: float = 0.0
 # Torrent niv. 3 : le temps avant que toutes les orbes d'eau explosent (0 = rien de prévu).
 var temps_avant_explosion_orbes: float = 0.0
+# Le dernier sort à effet posé (étape 282) : il peut prendre le bouton « sort » pour lui et
+# retenir la recharge tant qu'il dure (Boule de feu niv. 3 en vol).
+var effet_en_cours: EffetSort = null
 
 @onready var joueur: Joueur = get_parent() as Joueur
 @onready var visuel_arc: VisuelArc = $VisuelArc
@@ -130,8 +133,10 @@ func ajouter_utilisations(nombre: int) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	# Les utilisations dépensées reviennent une par une.
-	if charges < charges_max():
+	# Les utilisations dépensées reviennent une par une (sauf pendant un effet qui retient la
+	# recharge : elle démarre quand il finit).
+	var effet_actif := is_instance_valid(effet_en_cours)
+	if charges < charges_max() and not (effet_actif and effet_en_cours.retient_la_recharge()):
 		recharge_restante -= delta
 		if recharge_restante <= 0.0:
 			charges += 1
@@ -142,7 +147,11 @@ func _physics_process(delta: float) -> void:
 			visuel_arc.cacher()
 	_mettre_a_jour_echos(delta)
 	_mettre_a_jour_explosion_orbes(delta)
-	if sort != null and Input.is_action_just_pressed("sort") and peut_lancer():
+	if not Input.is_action_just_pressed("sort"):
+		return
+	if effet_actif and effet_en_cours.prend_le_bouton():
+		effet_en_cours.bouton_sort()
+	elif sort != null and peut_lancer():
 		lancer()
 
 
@@ -188,6 +197,10 @@ func lancer() -> void:
 	# Les objets du joueur peuvent renforcer ce sort (ex. la Force).
 	var multiplicateur := Objet.multiplicateur_attaque_lancee(joueur, true)
 	var direction := _direction_du_sort()
+	if sort.scene_effet != null:
+		# Sort à effet (étape 282) : une scène posée dans la salle fait tout le travail.
+		_poser_effet(direction, multiplicateur)
+		return
 	if attaque.scene_projectile != null:
 		# Sort à projectile (boule de feu...).
 		var projectile := attaque.scene_projectile.instantiate() as Projectile
@@ -214,6 +227,22 @@ func lancer() -> void:
 			echos_restants = sort.echos
 			temps_avant_echo = sort.intervalle_echos
 	_apres_lancer(direction)
+
+
+# Pose la scène d'un sort à effet à la position du joueur, puis la démarre.
+func _poser_effet(direction: Vector3, multiplicateur: float) -> void:
+	var effet := sort.scene_effet.instantiate() as EffetSort
+	if effet == null:
+		return
+	effet.lanceur = self
+	effet.joueur = joueur
+	effet.sort = sort
+	effet.direction = direction
+	effet.multiplicateur = multiplicateur
+	joueur.get_parent().add_child(effet)
+	effet.global_position = joueur.global_position
+	effet_en_cours = effet
+	effet.commencer()
 
 
 # La direction du sort : là où regarde le joueur. Avec la visée automatique (option du menu

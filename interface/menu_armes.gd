@@ -486,7 +486,10 @@ func _decrire_sort(sort: Sort) -> String:
 		morceaux.append("recharge %s s" % _nombre(sort.recharge))
 		return " · ".join(morceaux)
 	morceaux.append("%d dégâts" % roundi(attaque.degats))
-	if attaque.scene_projectile != null and attaque.rayon_explosion > 0.0:
+	if sort.scene_effet != null:
+		# Sort à effet (étape 282) : sa description dit le reste.
+		pass
+	elif attaque.scene_projectile != null and attaque.rayon_explosion > 0.0:
 		morceaux.append("explosion de %s m" % _nombre(attaque.rayon_explosion))
 	elif attaque.scene_projectile != null:
 		morceaux.append("projectile")

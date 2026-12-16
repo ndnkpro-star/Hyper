@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="Sort" format=3 uid="uid://cs5ey8lavl470"]
+
+[ext_resource type="Script" uid="uid://cgerpykqxlw5p" path="res://systemes/sorts/sort.gd" id="1_sort"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="3_element"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="4_feu"]
+[ext_resource type="PackedScene" uid="uid://cu8bq8ka7o4w1" path="res://acteurs/sorts/embrasement_2.tscn" id="5_effet"]
+[ext_resource type="Resource" uid="uid://byakpbto784tw" path="res://donnees/sorts/embrasement_3.tres" id="6_suivant"]
+
+[sub_resource type="Resource" id="Resource_attaque"]
+script = ExtResource("2_attaque")
+nom = "Embrasement"
+degats = 30.0
+recul = 3.0
+elements = Array[ExtResource("3_element")]([ExtResource("4_feu")])
+cumuls_en_plus = 2
+couleur = Color(1, 0.42, 0.12, 1)
+
+[resource]
+script = ExtResource("1_sort")
+nom = "Embrasement"
+description = "Les Brûlures des ennemis proches (9 m) s'embrasent : 30 dégâts + 9 par Brûlure consumée, puis 3 Brûlures."
+couleur = Color(1, 0.42, 0.12, 1)
+icone = "🔥"
+attaque = SubResource("Resource_attaque")
+recharge = 10.0
+scene_effet = ExtResource("5_effet")
+niveau = 2
+niveau_suivant = ExtResource("6_suivant")
+description_amelioration = "Portée 9 m, 30 dégâts + 9 par Brûlure, et 3 Brûlures posées."

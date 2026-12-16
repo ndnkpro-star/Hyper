@@ -3,6 +3,7 @@
 # puis un temps de recharge. Le joueur a un seul sort à la fois.
 # L'effet du sort est décrit par une Attaque : une zone devant soi (comme un coup
 # d'épée), ou un projectile si l'attaque a une « Scene Projectile ».
+# Un sort « à effet » (étape 282) pose plutôt une scène qui fait tout le travail (Scene Effet).
 # Un sort d'amélioration (ex. Surcharge) n'a pas d'attaque : il pose un statut
 # sur le joueur lui-même (« Statut Lanceur »), par exemple plus de vitesse.
 # Ajouter un sort = créer un fichier .tres dans donnees/sorts/.
@@ -55,6 +56,9 @@ extends Resource
 ## Sort de zone : le dessin montré à chaque fois qu'il frappe devant le joueur (une scène
 ## SouffleVent, ex. les traits de vent de la Bourrasque). Vide = seulement la zone au sol.
 @export var scene_souffle: PackedScene
+## Sort À EFFET (étape 282) : une scène EffetSort posée au lancer, qui fait tout le travail
+## (Embrasement, Résurgence...). Son attaque donne alors les dégâts et les éléments des coups.
+@export var scene_effet: PackedScene
 
 @export_group("Niveaux")
 ## Son niveau (1, 2 ou 3). Chaque niveau est un fichier à part (ex. boule_de_feu_2.tres).
