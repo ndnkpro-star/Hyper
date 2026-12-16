@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b4pheebmwtc6w"]
+
+[ext_resource type="Script" uid="uid://b6wwp3fui4lmm" path="res://acteurs/sorts/ruee_orage.gd" id="1_script"]
+
+[node name="RueeOrage" type="Node3D"]
+script = ExtResource("1_script")
+distance = 12.0
+rayon_explosion = 4.0

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b6ow5aoy8360l"]
+
+[ext_resource type="Script" uid="uid://b6wwp3fui4lmm" path="res://acteurs/sorts/ruee_orage.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://c8siwoosm41kr" path="res://donnees/statuts/etourdi.tres" id="2_etourdi"]
+
+[node name="RueeOrage" type="Node3D"]
+script = ExtResource("1_script")
+distance = 12.0
+rayon_explosion = 4.0
+statut_traversee = ExtResource("2_etourdi")

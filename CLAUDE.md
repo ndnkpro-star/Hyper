@@ -443,7 +443,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Héros PILOTÉ (étape 285) : `Joueur.pilote` (un `EffetSort`, posé par `piloter_le_heros()`, rendu par `lacher_le_heros()`
   et `EffetSort._exit_tree()`) : plus de marche ni de gravité ni de `move_and_slide` (l'effet place le héros), `peut_agir()`,
   `peut_etre_touche()`, `recevoir_coup`, `subir_degats_statut` et `Roulade.peut_rouler()` le refusent ; modèle soulevé de
-  `EffetSort.hauteur_du_heros()`. Envol = `Envol` (saut vers le sol navigable le plus proche du point visé). Outils d'`EffetSort` : `au_sol(point)` (carte de
+  `EffetSort.hauteur_du_heros()`. Envol = `Envol` (saut vers le sol navigable le plus proche du point visé).
+  Ruée d'orage = `RueeOrage` (étape 286 : ruée pilotée, arrêtée avant un mur par un rayon qui ne garde que
+  `Projectile.est_un_obstacle()`, exceptions de collision avec le groupe `ennemis` comme la Traversée, `statut_traversee`). Outils d'`EffetSort` : `au_sol(point)` (carte de
   navigation), `ajouter_forme(forme, couleur)` (forme simple unshaded, recopiée en coop par les reflets).
   Nouveau sort : l'ajouter à `donnees/sorts/catalogue.tres`, + une carte `BonusSort` (`donnees/bonus/sort_<sort>.tres`)
   dans `donnees/bonus/catalogue_sorts.tres` (pupitre), + un `Deblocage` et son exploit.

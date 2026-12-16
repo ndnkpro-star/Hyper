@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b4pox00pjw326"]
+
+[ext_resource type="Script" uid="uid://b6wwp3fui4lmm" path="res://acteurs/sorts/ruee_orage.gd" id="1_script"]
+
+[node name="RueeOrage" type="Node3D"]
+script = ExtResource("1_script")

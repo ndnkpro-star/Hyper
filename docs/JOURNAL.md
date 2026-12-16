@@ -6571,3 +6571,29 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 3. Viser un mur proche : le héros retombe au bord du sol, jamais dans le mur.
 4. « Améliorer le sort » : niveau 2 (plus loin, plus fort), niveau 3 (2 bonds d'affilée).
 5. Le panneau du hub montre la mise à jour n° 84.
+
+## Étape 286 : le sort Ruée d'orage (16/12/2026)
+
+**Ce qu'on a fait**
+- 5e sort à effet : **⚡ Ruée d'orage** (`acteurs/sorts/ruee_orage.gd`, données `donnees/sorts/ruee_orage*.tres`).
+  Le héros fonce tout droit sur 10 m en 0,25 s, intouchable (il est « piloté », comme pour l'Envol), et traverse les
+  ennemis : chacun prend 90 dégâts, une seule fois. À l'arrivée, une explosion de foudre de 3 m : encore 90 dégâts.
+- Recharge 12 s. Niveau 2 : 12 m, 120 + 120, explosion de 4 m. Niveau 3 : les ennemis traversés sont aussi étourdis.
+
+**Notions apprises**
+- **Lancer un rayon en ignorant certaines choses** : `intersect_ray` s'arrête sur le premier objet solide. Pour ne
+  garder que les murs (pas les ennemis, pas le sol), on relance le rayon en ajoutant ce qu'il vient de toucher à la
+  liste `exclude`, jusqu'à trouver un mur (ou rien).
+- **Exceptions de collision** : `add_collision_exception_with()` laisse deux corps se traverser (le héros et les
+  ennemis pendant la ruée, comme pour la Traversée de l'épée) ; on les retire à la fin.
+- **Une seule fois par ennemi** : un dictionnaire `deja_touches` dont les clés sont les numéros des ennemis
+  (`get_instance_id()`).
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai, pupitre : « Sort : Ruée d'orage ». Placer des ennemis en ligne, se tourner vers eux, lancer le sort.
+2. Le héros file à travers eux (une boule violette l'entoure) : chacun prend 90. À l'arrivée, un éclair tombe du ciel,
+   un cercle violet s'ouvre (3 m) et les ennemis autour prennent encore 90. Un trait de foudre reste sur le chemin.
+3. Viser un mur proche : le héros s'arrête juste avant, jamais dedans.
+4. Pendant la ruée, aucun coup ni projectile ne le touche.
+5. « Améliorer le sort » : niveau 2 (12 m, 120 + 120), niveau 3 (les ennemis traversés sont étourdis : étoiles).
+6. Le panneau du hub montre la mise à jour n° 85.
