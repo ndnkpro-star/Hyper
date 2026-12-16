@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b26xufsil04o6"]
+
+[ext_resource type="Script" uid="uid://db05bc2am7dwn" path="res://acteurs/sorts/paratonnerre.gd" id="1_script"]
+
+[node name="Paratonnerre" type="Node3D"]
+script = ExtResource("1_script")

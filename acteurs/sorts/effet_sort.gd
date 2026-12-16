@@ -60,7 +60,9 @@ func ennemis_autour(centre: Vector3, rayon: float) -> Array[Ennemi]:
 
 # Frappe cette cible avec une attaque du sort, comme un coup de sort (les objets du joueur
 # comptent). « depuis » : d'où vient le coup (pour le recul). « degats » < 0 = ceux de l'attaque.
-func frapper(cible: Node3D, attaque: Attaque, depuis: Vector3, degats: float = -1.0) -> void:
+func frapper_ennemi(
+	cible: Node3D, attaque: Attaque, depuis: Vector3, degats: float = -1.0
+) -> void:
 	if not is_instance_valid(cible) or not is_instance_valid(joueur) or attaque == null:
 		return
 	if not cible.has_method("recevoir_coup"):
@@ -92,8 +94,8 @@ func lieu_des_effets() -> Node:
 
 # Ajoute à l'effet une forme simple (cylindre, sphère...) d'une couleur unie qui brille toute
 # seule, transparente si la couleur l'est (son « a »). Faite en code : elle se recopie chez les
-# coéquipiers en coop (RefletsReseau).
-func ajouter_forme(forme: PrimitiveMesh, couleur: Color) -> MeshInstance3D:
+# coéquipiers en coop (RefletsReseau). « parent » : un nœud de l'effet où la poser (vide = l'effet).
+func ajouter_forme(forme: PrimitiveMesh, couleur: Color, parent: Node3D = null) -> MeshInstance3D:
 	var materiau := StandardMaterial3D.new()
 	materiau.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	materiau.albedo_color = couleur
@@ -104,5 +106,5 @@ func ajouter_forme(forme: PrimitiveMesh, couleur: Color) -> MeshInstance3D:
 	dessin.mesh = forme
 	dessin.material_override = materiau
 	dessin.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(dessin)
+	(parent if parent != null else self).add_child(dessin)
 	return dessin

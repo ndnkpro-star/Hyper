@@ -6464,7 +6464,7 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 - `Sort.scene_effet` (nouveau réglage du sort) : la scène à poser. Sa racine utilise un script qui hérite
   d'**`EffetSort`** (`acteurs/sorts/effet_sort.gd`). Le `LanceurSort` la crée, lui donne le joueur, le sort, la
   direction et la force des objets, la pose dans la salle, puis appelle `commencer()`.
-- `EffetSort` offre des outils communs : `ennemis_autour(centre, rayon)` et `frapper(cible, attaque, depuis)`
+- `EffetSort` offre des outils communs : `ennemis_autour(centre, rayon)` et `frapper_ennemi(cible, attaque, depuis)`
   (un vrai coup de sort : les objets et bonus du joueur comptent, comme pour la Boule de feu).
 - Premier sort à effet : **🔥 Embrasement** (`acteurs/sorts/embrasement.gd`, données `donnees/sorts/embrasement*.tres`).
   Les Brûlures des ennemis proches s'embrasent : 20 dégâts + 6 par Brûlure, puis 2 Brûlures neuves.
@@ -6514,3 +6514,30 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 3. Après 8 s, la flaque s'efface. « Améliorer le sort » : niveau 2 (10 s, 4 m), niveau 3 (à la fin, un gros
    jaillissement qui fait 40 dégâts).
 4. Le panneau du hub montre la mise à jour n° 82.
+
+## Étape 284 : le sort Paratonnerre (16/12/2026)
+
+**Ce qu'on a fait**
+- 3e sort à effet : **⚡ Paratonnerre** (`acteurs/sorts/paratonnerre.gd`, données `donnees/sorts/paratonnerre*.tres`).
+  Une tige de 8 s : chaque seconde, un éclair tombe dessus et saute sur les 3 ennemis les plus proches (7 m).
+- Le paratonnerre se **frappe avec l'arme** : il est dans le même groupe que les murs de glace de la Valseuse
+  (`FrappeAuSol.GROUPE_FRAPPABLES`) ; le combat du joueur appelle alors sa fonction `frapper(attaque)`, qui fait
+  tomber un éclair de plus.
+- Pour éviter la confusion avec ce `frapper(attaque)`, l'outil d'`EffetSort` qui frappe un ennemi s'appelle
+  maintenant `frapper_ennemi(...)`.
+- Niveaux inventés : niveau 2 = 10 s, 4 ennemis, 14 dégâts ; niveau 3 = un éclair toutes les 0,75 s sur 5 ennemis.
+
+**Notions apprises**
+- **Trier une liste** : `liste.sort_custom(func(a, b) -> bool: return ...)` range les ennemis du plus proche au plus
+  loin (la petite fonction dit si `a` passe avant `b`) ; puis on enlève ceux en trop avec `pop_back()`.
+- **Les groupes comme « contrat »** : le combat du joueur ne connaît pas le paratonnerre ; il frappe tout ce qui est
+  dans le groupe des effets frappables et qui a une fonction `frapper`. Un nouveau venu dans le groupe marche donc
+  tout seul.
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai, pupitre : « Sort : Paratonnerre ». Le lancer au milieu des ennemis/mannequins.
+2. Une tige sort du sol, avec un cercle violet de 7 m. Chaque seconde, un éclair tombe sur la pointe, puis sur les 3
+   ennemis les plus proches (petits disques violets à leurs pieds, charges de foudre ; à 5 : étourdis).
+3. Frapper la tige à l'épée : un éclair part tout de suite (pas plus d'un tous les 0,3 s).
+4. « Améliorer le sort » : niveau 2 (4 ennemis, 10 s), niveau 3 (plus rapide, 5 ennemis).
+5. Le panneau du hub montre la mise à jour n° 83.

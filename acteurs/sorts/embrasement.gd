@@ -41,7 +41,7 @@ func commencer() -> void:
 			# Une flamme sur chaque ennemi qui brûlait, plus grande s'il brûlait fort.
 			EffetPonctuel.creer(SCENE_IMPACT, lieu_des_effets(), ennemi.global_position,
 					1.0 + 0.12 * cumuls, COULEUR)
-		frapper(ennemi, attaque, centre, attaque.degats + degats_par_brulure * cumuls)
+		frapper_ennemi(ennemi, attaque, centre, attaque.degats + degats_par_brulure * cumuls)
 	# L'onde de feu autour du joueur.
 	DisqueExplosion.afficher(lieu_des_effets(), centre, rayon, COULEUR)
 	EffetPonctuel.creer(SCENE_IMPACT, lieu_des_effets(), centre, 2.0, COULEUR)
@@ -70,4 +70,4 @@ func _exploser_sur_les_voisins(ennemi: Ennemi) -> void:
 	EffetPonctuel.creer(SCENE_IMPACT, lieu_des_effets(), centre, rayon_chaine * 0.5, COULEUR)
 	for voisin in ennemis_autour(centre, rayon_chaine):
 		if voisin != ennemi:
-			frapper(voisin, attaque_chaine, centre)
+			frapper_ennemi(voisin, attaque_chaine, centre)

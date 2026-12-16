@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BonusSort" format=3 uid="uid://coojjuhvo1lek"]
+
+[ext_resource type="Script" uid="uid://p1xk0iovvw1y" path="res://systemes/progression/bonus_sort.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://dpcmklw81mclf" path="res://donnees/sorts/paratonnerre.tres" id="2_sort"]
+
+[resource]
+script = ExtResource("1_script")
+sort = ExtResource("2_sort")
+nom = "Sort : Paratonnerre"
+description = "Un paratonnerre de 8 s : chaque seconde, un éclair sur les 3 ennemis les plus proches (recharge 14 s)."
+couleur = Color(0.7, 0.6, 1, 1)

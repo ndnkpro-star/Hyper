@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b2lr0mj3hmklh"]
+
+[ext_resource type="Script" uid="uid://db05bc2am7dwn" path="res://acteurs/sorts/paratonnerre.gd" id="1_script"]
+
+[node name="Paratonnerre" type="Node3D"]
+script = ExtResource("1_script")
+duree = 10.0
+intervalle = 0.75
+nombre_cibles = 5

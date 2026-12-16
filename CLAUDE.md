@@ -435,10 +435,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `eclats_a_l_impact`/`attaque_eclats`, `scene_zone_impact` ; `Sort.prolongation_par_victoire`, `echos`/`attaque_echo`. Inventaire du menu Pause : `interface/inventaire.gd`.
 - Sorts À EFFET (étape 282) : `Sort.scene_effet` = une scène dont la racine hérite d'`EffetSort` (`acteurs/sorts/effet_sort.gd` :
   `lanceur`, `joueur`, `sort`, `direction`, `multiplicateur` remplis par `LanceurSort._poser_effet()`, crochets `commencer()`,
-  `prend_le_bouton()` / `bouton_sort()`, `retient_la_recharge()` ; outils `ennemis_autour()`, `frapper()` (coup de sort, objets
+  `prend_le_bouton()` / `bouton_sort()`, `retient_la_recharge()` ; outils `ennemis_autour()`, `frapper_ennemi()` (coup de sort, objets
   compris), `lieu_des_effets()` ; groupe `pieges`) ; `LanceurSort.effet_en_cours`. Un fichier de scène par niveau
   (`acteurs/sorts/<sort>.tscn`, `_2`, `_3`). L'attaque du sort donne dégâts et éléments. Embrasement = `Embrasement`,
-  Résurgence = `Resurgence` (étape 283 : orbes = `Sort.scene_orbe`). Outils d'`EffetSort` : `au_sol(point)` (carte de
+  Résurgence = `Resurgence` (étape 283 : orbes = `Sort.scene_orbe`), Paratonnerre = `Paratonnerre` (étape 284 : groupe
+  `FrappeAuSol.GROUPE_FRAPPABLES`, `frapper(attaque)` = coup d'arme reçu ; d'où le nom `frapper_ennemi()` de l'outil). Outils d'`EffetSort` : `au_sol(point)` (carte de
   navigation), `ajouter_forme(forme, couleur)` (forme simple unshaded, recopiée en coop par les reflets).
   Nouveau sort : l'ajouter à `donnees/sorts/catalogue.tres`, + une carte `BonusSort` (`donnees/bonus/sort_<sort>.tres`)
   dans `donnees/bonus/catalogue_sorts.tres` (pupitre), + un `Deblocage` et son exploit.

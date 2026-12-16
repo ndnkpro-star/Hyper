@@ -130,7 +130,7 @@ func _finir() -> void:
 	if jaillit_a_la_fin:
 		var attaque := sort.attaque
 		for ennemi in ennemis_autour(global_position, rayon):
-			frapper(ennemi, attaque, global_position)
+			frapper_ennemi(ennemi, attaque, global_position)
 		DisqueExplosion.afficher(lieu_des_effets(), global_position, rayon, COULEUR)
 		EffetPonctuel.creer(SCENE_ECLABOUSSURE, lieu_des_effets(), global_position, rayon, COULEUR)
 	queue_free()
