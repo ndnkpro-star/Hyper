@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cryr231h2gv4n"]
+
+[ext_resource type="Script" uid="uid://cwavnn7xc666r" path="res://acteurs/sorts/rouquine.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="3_element"]
+[ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="4_foudre"]
+[ext_resource type="Resource" uid="uid://b0lm0x0rx1ubc" path="res://donnees/statuts/sonne.tres" id="5_sonne"]
+
+[sub_resource type="Resource" id="Resource_champ"]
+script = ExtResource("2_attaque")
+nom = "Champ électrique"
+degats = 30.0
+recul = 1.5
+elements = Array[ExtResource("3_element")]([ExtResource("4_foudre")])
+cumuls_en_plus = 2
+statut_pose = ExtResource("5_sonne")
+duree_statut_pose = 1.0
+couleur = Color(0.7, 0.6, 1, 1)
+facteur_ressenti = 0.6
+
+[node name="Rouquine" type="Node3D"]
+script = ExtResource("1_script")
+duree = 12.0
+intervalle_champ = 4.0
+attaque_champ = SubResource("Resource_champ")

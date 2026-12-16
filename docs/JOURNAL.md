@@ -6633,3 +6633,36 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 5. Après le 3e tir, le héros retombe ; sans tirer, il retombe au bout de 5 s. La recharge (12 s) commence seulement à
    ce moment-là. Pendant le vol, aucun ennemi ne peut le toucher.
 6. Le panneau du hub montre la mise à jour n° 86.
+
+## Étape 288 : le sort Rouquine (16/12/2026)
+
+**Ce qu'on a fait**
+- Nouveau sort de feu **✨ Rouquine** (`acteurs/sorts/rouquine.gd`, données `donnees/sorts/rouquine*.tres`) : une petite
+  fée de feu aux cheveux roux vole près de l'épaule du héros 8 s et tire chaque seconde une petite boule de feu
+  (8 dégâts) sur l'ennemi le plus proche. Recharge 20 s, qui démarre quand la fée disparaît.
+- Si le héros est touché, la fée disparaît. Pour le savoir, le héros a un nouveau **signal** `coup_recu`, émis quand
+  il encaisse vraiment un coup (pas pendant une roulade ou une protection).
+- C'est une invocation : l'Os du compagnon la renforce (dégâts et rythme × 1,2).
+- Niveau 2 : 12 s, et toutes les 4 s un champ électrique autour d'elle (30 dégâts, Sonné, 3 charges de foudre).
+- Niveau 3 : 16 s, un tir toutes les 0,5 s, champ de 60 dégâts et 5 charges, et toutes les 8 s une colonne de feu
+  (300 dégâts) sous chaque ennemi à moins de 6 m du héros.
+
+**Notions apprises**
+- **Un signal à soi** : `signal coup_recu(coup: Coup)` déclare un « message » que le héros envoie avec
+  `coup_recu.emit(coup)`. La fée s'y abonne avec `connect()` et se désabonne (`disconnect()`) en partant : le héros
+  n'a pas besoin de savoir qu'une fée existe.
+- **Suivre en douceur** : `global_position.lerp(voulu, 6 × delta)` rapproche la fée de sa place un peu à chaque image,
+  ce qui donne un mouvement souple (elle « rattrape » le héros).
+- **Une boucle « tant que »** (`while`) pour les événements réguliers : si une image dure longtemps, aucun champ ni
+  aucune colonne prévus n'est sauté.
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai, pupitre : « Sort : Rouquine ». Lancer le sort : une petite fée orange apparaît près de l'épaule du
+   héros et le suit.
+2. Faire apparaître des ennemis : elle tire une petite boule de feu chaque seconde sur le plus proche (8 dégâts).
+3. Se laisser toucher par un ennemi : la fée disparaît dans une gerbe d'étincelles, et la recharge (20 s) commence.
+   Une roulade qui esquive le coup ne la fait pas disparaître.
+4. « Améliorer le sort » : niveau 2 (toutes les 4 s, un cercle violet et des petits éclairs : 30 dégâts, les ennemis
+   sont sonnés et prennent 3 charges de foudre). Niveau 3 : tirs 2 fois plus rapides, champ de 60, et à 8 s puis
+   16 s, des colonnes de feu jaillissent sous les ennemis proches (300 dégâts).
+5. Le panneau du hub montre la mise à jour n° 87.

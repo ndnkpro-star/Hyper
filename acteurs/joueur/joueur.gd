@@ -15,6 +15,9 @@ extends CharacterBody3D
 # Émis quand l'or change, quand un objet est ajouté, quand un bonus est appliqué.
 signal or_change(total: int)
 signal bonus_ajoute
+## Émis quand le héros encaisse vraiment un coup (ni esquivé, ni évité) : la fée du sort
+## Rouquine disparaît (étape 288).
+signal coup_recu(coup: Coup)
 
 # Vitesse à laquelle le recul (après un coup reçu) s'arrête.
 const FREINAGE_RECUL: float = 25.0
@@ -516,6 +519,7 @@ func recevoir_coup(coup: Coup) -> void:
 		modele_anime.jouer_action(modele.anim_touche, 0.35, false)
 	# Le coup se sent : micro-pause et tremblement de l'écran (voir Ressenti).
 	Ressenti.quand_joueur_touche(coup.degats)
+	coup_recu.emit(coup)
 	var sens := Vector3(coup.direction.x, 0.0, coup.direction.z).normalized()
 	recul = sens * coup.recul
 	# Les éléments du coup (élémentaires) posent leur statut sur nous.

@@ -449,7 +449,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Boule de feu niv. 3 (étape 287) = `VolDeFeu` (`vol_de_feu.tscn`, `scene_effet` de `boule_de_feu_3.tres`) : vol 5 s, curseur
   bougé par `Joueur.direction_commandes()`, `prend_le_bouton()` → tirs du ciel (`Projectile.traverse_les_murs`,
   `portee_imposee`, `explose_en_fin_de_course` ; éclats toujours à plat) ; `EffetSort.bouton_pris(lanceur)` (static) :
-  le bouton du sort (tactile, `IconeSort`) ne montre pas la recharge pendant le vol. Outils d'`EffetSort` : `au_sol(point)` (carte de
+  le bouton du sort (tactile, `IconeSort`) ne montre pas la recharge pendant le vol.
+  Rouquine (feu, étape 288) = `Rouquine` (fée = formes d'`ajouter_forme`, suit le héros ; tirs = `boule_de_feu.tscn` × 0,45,
+  `attaque_champ` (Sonné + `cumuls_en_plus`), `attaque_colonne` ; invocation : × `ObjetRenfortInvocations.facteur`) ;
+  disparaît au signal `Joueur.coup_recu(coup)` (émis par `recevoir_coup` quand un coup est vraiment encaissé).
+  Outils d'`EffetSort` : `au_sol(point)` (carte de
   navigation), `ajouter_forme(forme, couleur)` (forme simple unshaded, recopiée en coop par les reflets).
   Nouveau sort : l'ajouter à `donnees/sorts/catalogue.tres`, + une carte `BonusSort` (`donnees/bonus/sort_<sort>.tres`)
   dans `donnees/bonus/catalogue_sorts.tres` (pupitre), + un `Deblocage` et son exploit.

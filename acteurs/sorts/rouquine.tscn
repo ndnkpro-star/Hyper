@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dsiuhtgr0u20t"]
+
+[ext_resource type="Script" uid="uid://cwavnn7xc666r" path="res://acteurs/sorts/rouquine.gd" id="1_script"]
+
+[node name="Rouquine" type="Node3D"]
+script = ExtResource("1_script")

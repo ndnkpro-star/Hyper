@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="Sort" format=3 uid="uid://cirwxf40jxpl1"]
+
+[ext_resource type="Script" uid="uid://cgerpykqxlw5p" path="res://systemes/sorts/sort.gd" id="1_sort"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="3_element"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="4_element"]
+[ext_resource type="PackedScene" uid="uid://cryr231h2gv4n" path="res://acteurs/sorts/rouquine_2.tscn" id="5_effet"]
+[ext_resource type="Resource" uid="uid://lu32srcurx55" path="res://donnees/sorts/rouquine_3.tres" id="6_suivant"]
+[ext_resource type="PackedScene" uid="uid://b2kb18ct73ngx" path="res://acteurs/projectiles/boule_de_feu.tscn" id="7_boule"]
+
+[sub_resource type="Resource" id="Resource_attaque"]
+script = ExtResource("2_attaque")
+nom = "Rouquine"
+degats = 8.0
+recul = 1.0
+scene_projectile = ExtResource("7_boule")
+vitesse_projectile = 15.0
+portee_projectile = 12.0
+elements = Array[ExtResource("3_element")]([ExtResource("4_element")])
+couleur = Color(1, 0.42, 0.12, 1)
+
+[resource]
+script = ExtResource("1_sort")
+nom = "Rouquine"
+description = "La fée reste 12 s et tire chaque seconde (8 dégâts). Toutes les 4 s, un champ électrique (30 dégâts, sonne, 3 charges de foudre)."
+couleur = Color(1, 0.42, 0.12, 1)
+icone = "✨"
+attaque = SubResource("Resource_attaque")
+recharge = 20.0
+scene_effet = ExtResource("5_effet")
+niveau = 2
+niveau_suivant = ExtResource("6_suivant")
+description_amelioration = "La fée reste 12 s. Toutes les 4 s, un champ électrique autour d'elle : 30 dégâts, sonne et pose 3 charges de foudre."

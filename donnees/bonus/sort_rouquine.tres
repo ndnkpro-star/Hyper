@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BonusSort" format=3 uid="uid://7kldy6ju8i1r"]
+
+[ext_resource type="Script" uid="uid://p1xk0iovvw1y" path="res://systemes/progression/bonus_sort.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://c3fmlyhg37t25" path="res://donnees/sorts/rouquine.tres" id="2_sort"]
+
+[resource]
+script = ExtResource("1_script")
+sort = ExtResource("2_sort")
+nom = "Sort : Rouquine"
+description = "Une fée de feu t'accompagne et tire des boules de feu."
+couleur = Color(1, 0.42, 0.12, 1)

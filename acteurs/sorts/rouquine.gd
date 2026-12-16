@@ -1,0 +1,321 @@
+# rouquine.gd
+# Le sort ROUQUINE (feu, étape 288) : une petite fée de feu aux cheveux roux vole près de l'épaule
+# du héros pendant « duree » secondes. Toutes les « intervalle_tirs » secondes, elle lance une
+# petite boule de feu sur l'ennemi le plus proche (l'attaque du sort : 8 dégâts + Brûlure).
+# C'est une INVOCATION : l'Os du compagnon la renforce (dégâts et rythme × 1,2).
+# Si le héros est touché (signal Joueur.coup_recu), la fée disparaît. La recharge du sort ne
+# démarre qu'à sa disparition (retient_la_recharge).
+# Niveau 2 : toutes les « intervalle_champ » secondes, un CHAMP ÉLECTRIQUE autour d'elle
+# (attaque_champ : dégâts, charges de foudre en plus et Sonné).
+# Niveau 3 : toutes les « intervalle_colonnes » secondes, une COLONNE DE FEU jaillit sous chaque
+# ennemi proche du héros (attaque_colonne).
+class_name Rouquine
+extends EffetSort
+
+const SCENE_ECLAT: PackedScene = preload("res://acteurs/effets/sorts/lancer_sort.tscn")
+const SCENE_FEU: PackedScene = preload("res://acteurs/effets/sorts/impact_feu.tscn")
+const COULEUR: Color = Color(1.0, 0.5, 0.15)
+const COULEUR_CORPS: Color = Color(1.0, 0.85, 0.55)
+const COULEUR_CHEVEUX: Color = Color(1.0, 0.32, 0.08)
+const COULEUR_AILES: Color = Color(1.0, 0.78, 0.4, 0.5)
+const COULEUR_CHAMP: Color = Color(0.7, 0.6, 1.0)
+const COULEUR_COLONNE: Color = Color(1.0, 0.4, 0.1, 0.7)
+const COULEUR_COEUR_COLONNE: Color = Color(1.0, 0.85, 0.4, 0.85)
+## Place de la fée par rapport aux pieds du héros (à droite de son épaule, vue de la caméra).
+const DECALAGE: Vector3 = Vector3(0.75, 1.75, 0.3)
+## Plus c'est grand, plus vite elle rattrape sa place.
+const SOUPLESSE: float = 6.0
+## Portée (m) de ses tirs.
+const PORTEE_TIRS: float = 11.0
+## Taille de ses boules de feu (× la boule de feu ordinaire).
+const TAILLE_BOULES: float = 0.45
+## Hauteur (m) visée au-dessus des pieds de l'ennemi.
+const HAUTEUR_CIBLE: float = 0.9
+## Temps (s) avant son premier tir.
+const PREMIER_TIR: float = 0.4
+## Colonne de feu : hauteur (m), rayon (m), durée (s) de son dessin.
+const HAUTEUR_COLONNE: float = 4.5
+const RAYON_COLONNE: float = 0.7
+const DUREE_COLONNE: float = 0.8
+## Durée (s) du dessin d'un champ électrique (l'anneau qui s'ouvre).
+const DUREE_CHAMP: float = 0.45
+## Petits éclairs dessinés autour d'elle à chaque champ.
+const ECLAIRS_CHAMP: int = 7
+
+## Temps (s) pendant lequel la fée reste.
+@export var duree: float = 8.0
+## Temps (s) entre deux boules de feu.
+@export var intervalle_tirs: float = 1.0
+## Niveau 2 : temps (s) entre deux champs électriques (0 = pas de champ).
+@export var intervalle_champ: float = 0.0
+## Rayon (m) du champ électrique, autour de la fée.
+@export var rayon_champ: float = 4.0
+## Les coups du champ électrique (dégâts, foudre, cumuls en plus, Sonné).
+@export var attaque_champ: Attaque
+## Niveau 3 : temps (s) entre deux salves de colonnes de feu (0 = pas de colonnes).
+@export var intervalle_colonnes: float = 0.0
+## Les colonnes jaillissent sous les ennemis à moins de ce rayon (m) du héros.
+@export var rayon_colonnes: float = 6.0
+## Les coups des colonnes de feu.
+@export var attaque_colonne: Attaque
+
+var temps: float = 0.0
+var avant_tir: float = PREMIER_TIR
+var prochain_champ: float = 0.0
+var prochaines_colonnes: float = 0.0
+# Force des invocations (Os du compagnon : 1,2) : × les dégâts et le rythme des tirs.
+var renfort: float = 1.0
+# Vrai quand la fée est partie (fin du temps ou héros touché) : l'effet ne reste que le temps
+# de finir ses dessins (colonnes, champ), et la recharge du sort démarre.
+var fee_partie: bool = false
+# Les dessins de la fée (sous « fee ») : corps, cheveux, ailes, halo.
+var fee: Node3D = null
+var ailes: Array[Node3D] = []
+var halo: MeshInstance3D = null
+# Les dessins qui durent un peu (anneaux des champs, colonnes) : [dessin, âge, durée, sorte].
+var dessins: Array = []
+
+
+func commencer() -> void:
+	renfort = ObjetRenfortInvocations.facteur(joueur)
+	prochain_champ = intervalle_champ
+	prochaines_colonnes = intervalle_colonnes
+	global_position = _place_voulue()
+	_dessiner()
+	joueur.coup_recu.connect(_quand_le_heros_est_touche)
+	EffetPonctuel.creer(SCENE_ECLAT, lieu_des_effets(), global_position, 0.8, COULEUR)
+
+
+# La recharge du sort attend que la fée soit partie.
+func retient_la_recharge() -> bool:
+	return not fee_partie
+
+
+func _physics_process(delta: float) -> void:
+	_animer_les_dessins(delta)
+	if fee_partie:
+		if dessins.is_empty():
+			queue_free()
+		return
+	if not is_instance_valid(joueur) or joueur.est_mort:
+		_partir()
+		return
+	temps += delta
+	_suivre_le_heros(delta)
+	avant_tir -= delta * renfort
+	if avant_tir <= 0.0:
+		avant_tir += intervalle_tirs
+		_tirer()
+	# Les champs et les colonnes prévus jusqu'à la fin comprise (ex. au niveau 3 : 8 s et 16 s).
+	while intervalle_champ > 0.0 and temps >= prochain_champ and prochain_champ <= duree:
+		prochain_champ += intervalle_champ
+		_champ_electrique()
+	while intervalle_colonnes > 0.0 and temps >= prochaines_colonnes and prochaines_colonnes <= duree:
+		prochaines_colonnes += intervalle_colonnes
+		_colonnes_de_feu()
+	if temps >= duree:
+		_partir()
+
+
+# Là où la fée veut être : à côté de l'épaule du héros, avec un petit balancement.
+func _place_voulue() -> Vector3:
+	var balancement := Vector3(cos(temps * 1.7) * 0.15, sin(temps * 2.6) * 0.12, 0.0)
+	return joueur.global_position + DECALAGE + balancement
+
+
+func _suivre_le_heros(delta: float) -> void:
+	var voulu := _place_voulue()
+	global_position = global_position.lerp(voulu, clampf(SOUPLESSE * delta, 0.0, 1.0))
+
+
+# Le héros est touché : la fée disparaît (dans une petite gerbe d'étincelles).
+func _quand_le_heros_est_touche(_coup: Coup) -> void:
+	_partir()
+
+
+func _partir() -> void:
+	if fee_partie:
+		return
+	fee_partie = true
+	if is_instance_valid(joueur) and joueur.coup_recu.is_connected(_quand_le_heros_est_touche):
+		joueur.coup_recu.disconnect(_quand_le_heros_est_touche)
+	if is_instance_valid(fee):
+		fee.visible = false
+	EffetPonctuel.creer(SCENE_ECLAT, lieu_des_effets(), global_position, 0.8, COULEUR)
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(joueur) and joueur.coup_recu.is_connected(_quand_le_heros_est_touche):
+		joueur.coup_recu.disconnect(_quand_le_heros_est_touche)
+	super()
+
+
+# L'ennemi qu'on peut toucher le plus proche de la fée (à moins de PORTEE_TIRS m), ou null.
+func _cible_la_plus_proche() -> Ennemi:
+	var meilleur: Ennemi = null
+	var meilleure_distance := PORTEE_TIRS
+	for ennemi in ennemis_autour(global_position, PORTEE_TIRS):
+		var distance := global_position.distance_to(ennemi.global_position)
+		if distance < meilleure_distance:
+			meilleure_distance = distance
+			meilleur = ennemi
+	return meilleur
+
+
+# Une petite boule de feu (l'attaque du sort) vers l'ennemi le plus proche.
+func _tirer() -> void:
+	var attaque := sort.attaque
+	if attaque == null or attaque.scene_projectile == null:
+		return
+	var cible := _cible_la_plus_proche()
+	if cible == null:
+		# Personne à portée : elle tirera dès qu'un ennemi approche.
+		avant_tir = minf(avant_tir, 0.1)
+		return
+	var vers := cible.global_position + Vector3.UP * HAUTEUR_CIBLE - global_position
+	var projectile := attaque.scene_projectile.instantiate() as Projectile
+	projectile.attaque = attaque
+	projectile.source = joueur
+	projectile.direction = vers.normalized()
+	projectile.groupe_cibles = &"ennemis"
+	projectile.par_sort = true
+	projectile.multiplicateur_degats = multiplicateur * renfort
+	projectile.portee_imposee = vers.length() + 1.5
+	projectile.scale = Vector3.ONE * TAILLE_BOULES
+	lieu_des_effets().add_child(projectile)
+	projectile.global_position = global_position
+	projectile.reset_physics_interpolation()
+	# Elle se tourne vers sa cible.
+	if is_instance_valid(fee) and Vector2(vers.x, vers.z).length() > 0.1:
+		fee.rotation.y = atan2(-vers.x, -vers.z)
+
+
+# NIVEAU 2 : un champ électrique tout autour de la fée (au sol, sous elle).
+func _champ_electrique() -> void:
+	if attaque_champ == null:
+		return
+	var centre := Vector3(global_position.x, joueur.global_position.y, global_position.z)
+	for ennemi in ennemis_autour(centre, rayon_champ):
+		frapper_ennemi(ennemi, attaque_champ, centre, attaque_champ.degats * renfort)
+	var lieu := lieu_des_effets()
+	DisqueExplosion.afficher(lieu, centre, rayon_champ, COULEUR_CHAMP)
+	for i in ECLAIRS_CHAMP:
+		var angle := TAU * i / float(ECLAIRS_CHAMP) + randf() * 0.5
+		var bout := centre + Vector3(cos(angle), 0.0, sin(angle)) * rayon_champ * randf_range(0.6, 1.0)
+		TraitLumineux.petit_eclair(lieu, global_position, bout + Vector3.UP * 0.2, COULEUR_CHAMP)
+	_ajouter_anneau(centre)
+
+
+# NIVEAU 3 : une colonne de feu sous chaque ennemi proche du héros.
+func _colonnes_de_feu() -> void:
+	if attaque_colonne == null:
+		return
+	var touches := ennemis_autour(joueur.global_position, rayon_colonnes)
+	for ennemi in touches:
+		var pied := ennemi.global_position
+		frapper_ennemi(ennemi, attaque_colonne, pied, attaque_colonne.degats * renfort)
+		_ajouter_colonne(pied)
+		EffetPonctuel.creer(SCENE_FEU, lieu_des_effets(), pied, 1.2)
+	if not touches.is_empty():
+		Ressenti.quand_explosion()
+
+
+# Les dessins de la fée : un petit corps lumineux, une chevelure rousse (deux boules derrière la
+# tête), deux paires d'ailes transparentes qui battent, et un halo de chaleur.
+func _dessiner() -> void:
+	fee = Node3D.new()
+	add_child(fee)
+	var halo_forme := SphereMesh.new()
+	halo_forme.radius = 0.32
+	halo_forme.height = 0.64
+	halo = ajouter_forme(halo_forme, Color(COULEUR, 0.22), fee)
+	ajouter_forme(_boule(0.09), COULEUR_CORPS, fee).position = Vector3(0.0, -0.08, 0.0)
+	ajouter_forme(_boule(0.08), COULEUR_CORPS, fee).position = Vector3(0.0, 0.08, 0.0)
+	var cheveux := ajouter_forme(_boule(0.1), COULEUR_CHEVEUX, fee)
+	cheveux.position = Vector3(0.0, 0.12, 0.05)
+	var meche := ajouter_forme(_boule(0.07), COULEUR_CHEVEUX, fee)
+	meche.position = Vector3(0.0, 0.02, 0.12)
+	for cote: float in [-1.0, 1.0]:
+		var pivot := Node3D.new()
+		pivot.position = Vector3(0.05 * cote, 0.0, 0.04)
+		fee.add_child(pivot)
+		var aile_haute := ajouter_forme(_boule(0.16), COULEUR_AILES, pivot)
+		aile_haute.scale = Vector3(1.0, 0.75, 0.12)
+		aile_haute.position = Vector3(0.14 * cote, 0.08, 0.0)
+		var aile_basse := ajouter_forme(_boule(0.1), COULEUR_AILES, pivot)
+		aile_basse.scale = Vector3(1.0, 0.75, 0.12)
+		aile_basse.position = Vector3(0.1 * cote, -0.1, 0.0)
+		pivot.set_meta(&"cote", cote)
+		ailes.append(pivot)
+
+
+func _boule(rayon: float) -> SphereMesh:
+	var forme := SphereMesh.new()
+	forme.radius = rayon
+	forme.height = rayon * 2.0
+	forme.radial_segments = 12
+	forme.rings = 6
+	return forme
+
+
+# L'anneau violet du champ électrique, qui s'ouvre jusqu'à son rayon.
+func _ajouter_anneau(centre: Vector3) -> void:
+	var forme := TorusMesh.new()
+	forme.inner_radius = rayon_champ - 0.2
+	forme.outer_radius = rayon_champ
+	forme.rings = 40
+	forme.ring_segments = 6
+	var anneau := ajouter_forme(forme, Color(COULEUR_CHAMP, 0.8))
+	anneau.top_level = true
+	anneau.global_position = centre + Vector3.UP * 0.15
+	dessins.append([anneau, 0.0, DUREE_CHAMP, &"anneau"])
+
+
+# Une colonne de feu (un grand cylindre orange et son cœur jaune) qui jaillit puis s'efface.
+func _ajouter_colonne(pied: Vector3) -> void:
+	var colonne := Node3D.new()
+	colonne.top_level = true
+	add_child(colonne)
+	colonne.global_position = Vector3(pied.x, pied.y, pied.z)
+	var forme := CylinderMesh.new()
+	forme.top_radius = RAYON_COLONNE * 0.7
+	forme.bottom_radius = RAYON_COLONNE
+	forme.height = HAUTEUR_COLONNE
+	ajouter_forme(forme, COULEUR_COLONNE, colonne).position = Vector3.UP * HAUTEUR_COLONNE * 0.5
+	var coeur := CylinderMesh.new()
+	coeur.top_radius = RAYON_COLONNE * 0.3
+	coeur.bottom_radius = RAYON_COLONNE * 0.45
+	coeur.height = HAUTEUR_COLONNE * 1.05
+	ajouter_forme(coeur, COULEUR_COEUR_COLONNE, colonne).position = Vector3.UP * HAUTEUR_COLONNE * 0.52
+	colonne.scale = Vector3(1.0, 0.1, 1.0)
+	dessins.append([colonne, 0.0, DUREE_COLONNE, &"colonne"])
+
+
+func _animer_les_dessins(delta: float) -> void:
+	if is_instance_valid(fee) and fee.visible:
+		var battement := sin(temps * 28.0) * 0.6
+		for pivot in ailes:
+			pivot.rotation.y = battement * float(pivot.get_meta(&"cote"))
+		if is_instance_valid(halo):
+			var pouls := 1.0 + 0.12 * sin(temps * 7.0)
+			halo.scale = Vector3.ONE * pouls
+	var restants: Array = []
+	for dessin in dessins:
+		var noeud := dessin[0] as Node3D
+		if not is_instance_valid(noeud):
+			continue
+		dessin[1] = float(dessin[1]) + delta
+		var avancee := clampf(float(dessin[1]) / float(dessin[2]), 0.0, 1.0)
+		if avancee >= 1.0:
+			noeud.queue_free()
+			continue
+		if dessin[3] == &"anneau":
+			var taille := lerpf(0.3, 1.0, sqrt(avancee))
+			noeud.scale = Vector3(taille, 1.0, taille)
+		else:
+			# La colonne jaillit vite, reste un instant, puis s'amincit en disparaissant.
+			var hauteur := clampf(avancee / 0.2, 0.1, 1.0)
+			var largeur := 1.0 if avancee < 0.5 else lerpf(1.0, 0.05, (avancee - 0.5) / 0.5)
+			noeud.scale = Vector3(largeur, hauteur, largeur)
+		restants.append(dessin)
+	dessins = restants

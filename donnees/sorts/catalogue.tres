@@ -12,7 +12,8 @@
 [ext_resource type="Resource" uid="uid://dpcmklw81mclf" path="res://donnees/sorts/paratonnerre.tres" id="s_paratonnerre"]
 [ext_resource type="Resource" uid="uid://ctls5jrngydcd" path="res://donnees/sorts/envol.tres" id="s_envol"]
 [ext_resource type="Resource" uid="uid://bforupki01r4n" path="res://donnees/sorts/ruee_orage.tres" id="s_ruee_orage"]
+[ext_resource type="Resource" uid="uid://c3fmlyhg37t25" path="res://donnees/sorts/rouquine.tres" id="s_rouquine"]
 
 [resource]
 script = ExtResource("1_script")
-sorts = Array[ExtResource("2_sort")]([ExtResource("3_boule_de_feu"), ExtResource("4_bourrasque"), ExtResource("5_surcharge"), ExtResource("6_torrent"), ExtResource("7_fouet"), ExtResource("s_embrasement"), ExtResource("s_resurgence"), ExtResource("s_paratonnerre"), ExtResource("s_envol"), ExtResource("s_ruee_orage")])
+sorts = Array[ExtResource("2_sort")]([ExtResource("3_boule_de_feu"), ExtResource("4_bourrasque"), ExtResource("5_surcharge"), ExtResource("6_torrent"), ExtResource("7_fouet"), ExtResource("s_embrasement"), ExtResource("s_resurgence"), ExtResource("s_paratonnerre"), ExtResource("s_envol"), ExtResource("s_ruee_orage"), ExtResource("s_rouquine")])
