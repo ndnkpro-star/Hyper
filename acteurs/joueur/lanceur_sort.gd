@@ -171,15 +171,7 @@ func lancer() -> void:
 	# roulade, l'attaque ou la spéciale en cours continue pendant qu'elle part.
 	if not sort.lancable_a_tout_moment:
 		joueur.combat.interrompre()
-	charges -= 1
-	Exploits.ajouter("sorts_lances")
-	sort_lance.emit(sort)
-	EffetPonctuel.creer(
-		SCENE_ECLAT_LANCER, joueur.get_parent(), joueur.global_position, -1.0, sort.couleur
-	)
-	# Le compte à rebours de la prochaine utilisation démarre (s'il ne tourne pas déjà).
-	if recharge_restante <= 0.0:
-		recharge_restante = _duree_recharge()
+	depenser_une_utilisation()
 	# Sort d'amélioration : un statut sur le joueur lui-même.
 	if sort.statut_lanceur != null:
 		joueur.statuts.appliquer(sort.statut_lanceur, joueur, null, 1, _duree_en_plus_du_bonus())
@@ -228,6 +220,20 @@ func lancer() -> void:
 			echos_restants = sort.echos
 			temps_avant_echo = sort.intervalle_echos
 	_apres_lancer(direction)
+
+
+# Une utilisation du sort part : compteurs, signal (Typhon, Focus...), éclat, et le compte à
+# rebours de la prochaine utilisation démarre (s'il ne tourne pas déjà). Aussi appelé par un
+# sort à effet qui se relance (la Rouquine, étape 294).
+func depenser_une_utilisation() -> void:
+	charges -= 1
+	Exploits.ajouter("sorts_lances")
+	sort_lance.emit(sort)
+	EffetPonctuel.creer(
+		SCENE_ECLAT_LANCER, joueur.get_parent(), joueur.global_position, -1.0, sort.couleur
+	)
+	if recharge_restante <= 0.0:
+		recharge_restante = _duree_recharge()
 
 
 # Pose la scène d'un sort à effet à la position du joueur, puis la démarre.

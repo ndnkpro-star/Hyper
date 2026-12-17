@@ -22,7 +22,7 @@ couleur = Color(1, 0.42, 0.12, 1)
 [resource]
 script = ExtResource("1_sort")
 nom = "Rouquine"
-description = "Une fée de feu t'accompagne 8 s et tire chaque seconde une petite boule de feu (12 dégâts). Si tu es touché, elle disparaît."
+description = "Une fée de feu t'accompagne 8 s et tire chaque seconde (12 dégâts). Touché : elle part. Relancée : soin 10 %, +8 s, +1 niveau."
 couleur = Color(1, 0.42, 0.12, 1)
 icone = "✨"
 attaque = SubResource("Resource_attaque")

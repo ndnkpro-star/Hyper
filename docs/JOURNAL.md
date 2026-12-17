@@ -6821,3 +6821,36 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 3. Rester dans un cercle et se laisser frapper : la barre de vie ne bouge pas, le bord du cercle brille. Sortir du
    cercle : les coups font de nouveau perdre des PV. Les cercles disparaissent au bout de 8 s, et reviennent 20 s
    après la pose précédente (s'il y a encore des ennemis).
+
+## Étape 294 : la Rouquine relancée et ses niveaux de fée (17/12/2026)
+
+**Ce qu'on a fait**
+- Quand le sort Rouquine a **plusieurs utilisations** (objets, cartes), appuyer sur le bouton du sort pendant que la
+  fée est là la **relance** : le héros regagne **10 % de ses PV max**, la fée reste **8 s de plus**, attaque
+  **15 % plus vite** et gagne **un niveau de fée** (4 au plus ; elle grandit un peu à chaque niveau).
+- Niveau de fée 2 : **éclairs** sur les ennemis proches toutes les 2 s. Niveau 3 : **10 gouttes** d'eau toutes les
+  5 s. Niveau 4 : **🐸 Métamorphose** toutes les 8 s : un ennemi (jamais un boss) devient une grenouille 4 s ; il
+  n'attaque plus et prend deux fois plus de dégâts.
+- `LanceurSort.depenser_une_utilisation()` : ce qui se passe quand une utilisation part (compteur, signal pour le
+  Typhon et le Focus, éclat, recharge). `lancer()` l'appelle, et la Rouquine aussi pour sa relance.
+
+**Notions apprises**
+- **Découper un script** : les pouvoirs des niveaux de fée sont dans `PouvoirsRouquine`, un simple objet
+  (`RefCounted`) gardé par la Rouquine, qui lui passe à chaque image le temps écoulé (« pas »).
+- **Un compte à rebours plutôt qu'une date fixe** : avant, le champ électrique partait à 4 s, 8 s, 12 s… du début.
+  Maintenant, `avant_champ` diminue de `pas` à chaque image : si la fée attaque plus vite, le compte à rebours
+  descend plus vite. La petite marge `TOLERANCE` évite qu'un calcul arrondi fasse rater le dernier champ.
+- **Un effet qui accompagne un statut** (`Statut.scene_pendant`) : la grenouille est une scène posée sur l'ennemi
+  tant que le statut dure ; quand elle s'en va (`_exit_tree`), elle remet le corps de l'ennemi visible.
+- **Trier une liste avec une fonction** : `sort_custom(func(a, b): return ...)` range les ennemis du plus proche au
+  plus loin.
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai, pupitre « Sort : Rouquine ». Prendre un objet qui donne des utilisations en plus du sort (ou
+   « Améliorer le sort » puis l'objet), et faire apparaître des ennemis.
+2. Lancer le sort : la fée apparaît. Appuyer de nouveau sur le bouton du sort : « +N PV » sur le héros,
+   « Rouquine niv. 2 ! » sur la fée, qui grandit un peu. Des éclairs tombent sur les ennemis proches toutes les 2 s.
+3. Relancer encore (niveau 3) : toutes les 5 s, 10 gouttes d'eau tournent autour d'elle puis filent vers les ennemis.
+4. Relancer encore (niveau 4) : toutes les 8 s, « Pouf ! » : un ennemi devient une grenouille verte qui sautille ;
+   il ne frappe plus et perd ses PV deux fois plus vite. 4 s plus tard, second « pouf » : il reprend sa forme.
+5. Si plus aucune utilisation n'est prête, le bouton montre la recharge (elle démarre quand la fée part).

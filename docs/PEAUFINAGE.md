@@ -484,3 +484,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   coup qu'elle préparait. À voir en jeu : si elle esquive trop souvent et tire trop peu, ou l'inverse.
 - **Sanctuaires d'Âme sœur (étape 293)** : pas montrés aux coéquipiers en coop (comme Âme sœur elle-même) ;
   à voir si on les ajoute aux reflets (`RefletsReseau`).
+- **Pouvoirs de la Rouquine relancée (étape 294)** : chiffres choisis par Claude, à régler en jouant : éclairs
+  30 dégâts (4 ennemis au plus, 7 m), gouttes 12 dégâts, Métamorphose toutes les 8 s sur l'ennemi qui a le plus de
+  PV (9 m) ; la fée grandit de 12 % par niveau. La grenouille sautille sur place (dessin seulement : l'ennemi ne
+  bouge pas). En coop, les coéquipiers voient l'ennemi normal, pas la grenouille.

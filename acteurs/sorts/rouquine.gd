@@ -9,6 +9,10 @@
 # (attaque_champ : dégâts, charges de foudre en plus et Sonné).
 # Niveau 3 : toutes les « intervalle_colonnes » secondes, une COLONNE DE FEU jaillit sous chaque
 # ennemi proche du héros (attaque_colonne).
+# RELANCE (étape 294) : relancer le sort pendant que la fée est là (s'il reste une utilisation)
+# soigne le héros de 10 % de ses PV max, donne 8 s de plus à la fée, 15 % de vitesse d'attaque
+# en plus, et un NIVEAU DE FÉE (4 au plus) : ses pouvoirs sont dans PouvoirsRouquine (éclairs,
+# gouttes, Métamorphose).
 class_name Rouquine
 extends EffetSort
 
@@ -45,6 +49,15 @@ const DUREE_COLONNE: float = 0.8
 const DUREE_CHAMP: float = 0.45
 ## Petits éclairs dessinés autour d'elle à chaque champ.
 const ECLAIRS_CHAMP: int = 7
+## Relance : secondes en plus, part des PV max rendus, vitesse d'attaque en plus, niveau max.
+const DUREE_EN_PLUS: float = 8.0
+const PART_SOIN: float = 0.1
+const VITESSE_EN_PLUS: float = 0.15
+const NIVEAU_MAX: int = 4
+## La fée grandit un peu à chaque niveau (× 1 + ce nombre par niveau au-dessus du 1er).
+const GRANDIR_PAR_NIVEAU: float = 0.12
+## Marge (s) pour qu'un champ prévu pile à la fin parte quand même (calculs arrondis).
+const TOLERANCE: float = 0.02
 
 ## Temps (s) pendant lequel la fée reste.
 @export var duree: float = 8.0
@@ -65,10 +78,17 @@ const ECLAIRS_CHAMP: int = 7
 
 var temps: float = 0.0
 var avant_tir: float = PREMIER_TIR
-var prochain_champ: float = 0.0
-var prochaines_colonnes: float = 0.0
+# Temps (s) avant le prochain champ électrique, et avant les prochaines colonnes de feu.
+var avant_champ: float = 0.0
+var avant_colonnes: float = 0.0
 # Force des invocations (Os du compagnon : 1,2) : × les dégâts et le rythme des tirs.
 var renfort: float = 1.0
+# Niveau de fée (1 à 4) : +1 à chaque relance du sort pendant qu'elle est là.
+var niveau_fee: int = 1
+# Vitesse d'attaque de la fée : +15 % à chaque relance.
+var vitesse: float = 1.0
+# Ses pouvoirs des niveaux 2, 3 et 4 (éclairs, gouttes, Métamorphose).
+var pouvoirs: PouvoirsRouquine = null
 # Vrai quand la fée est partie (fin du temps ou héros touché) : l'effet ne reste que le temps
 # de finir ses dessins (colonnes, champ), et la recharge du sort démarre.
 var fee_partie: bool = false
@@ -82,8 +102,9 @@ var dessins: Array = []
 
 func commencer() -> void:
 	renfort = ObjetRenfortInvocations.facteur(joueur)
-	prochain_champ = intervalle_champ
-	prochaines_colonnes = intervalle_colonnes
+	avant_champ = intervalle_champ
+	avant_colonnes = intervalle_colonnes
+	pouvoirs = PouvoirsRouquine.new()
 	global_position = _place_voulue()
 	_dessiner()
 	joueur.coup_recu.connect(_quand_le_heros_est_touche)
@@ -93,6 +114,42 @@ func commencer() -> void:
 # La recharge du sort attend que la fée soit partie.
 func retient_la_recharge() -> bool:
 	return not fee_partie
+
+
+# Tant que la fée est là et qu'il reste une utilisation du sort, le bouton du sort la RELANCE.
+func prend_le_bouton() -> bool:
+	return not fee_partie and lanceur != null and lanceur.charges > 0
+
+
+func bouton_sort() -> void:
+	if fee_partie or lanceur == null or lanceur.charges <= 0:
+		return
+	if joueur.est_mort or joueur.statuts.est_immobilise():
+		return
+	lanceur.depenser_une_utilisation()
+	_relancer()
+
+
+# RELANCE : soin, temps en plus, vitesse en plus et un niveau de fée.
+func _relancer() -> void:
+	duree += DUREE_EN_PLUS
+	vitesse += VITESSE_EN_PLUS
+	var rendu := joueur.soigner(joueur.points_de_vie.maximum * PART_SOIN)
+	if rendu > 0.0:
+		ChiffreDegats.afficher_texte(joueur, "+%d PV" % roundi(rendu), LanceurSort.COULEUR_SOIN)
+	var texte := "+%d s" % roundi(DUREE_EN_PLUS)
+	if niveau_fee < NIVEAU_MAX:
+		niveau_fee += 1
+		texte = "Rouquine niv. %d !" % niveau_fee
+	ChiffreDegats.afficher_texte(self, texte, COULEUR)
+	EffetPonctuel.creer(SCENE_ECLAT, lieu_des_effets(), global_position, 1.0, COULEUR)
+	if is_instance_valid(fee):
+		fee.scale = Vector3.ONE * (1.0 + GRANDIR_PAR_NIVEAU * (niveau_fee - 1))
+
+
+# Le rythme de ses attaques : Os du compagnon × la vitesse gagnée par les relances.
+func _rythme() -> float:
+	return renfort * vitesse
 
 
 func _physics_process(delta: float) -> void:
@@ -106,17 +163,23 @@ func _physics_process(delta: float) -> void:
 		return
 	temps += delta
 	_suivre_le_heros(delta)
-	avant_tir -= delta * renfort
+	var pas := delta * _rythme()
+	avant_tir -= pas
 	if avant_tir <= 0.0:
 		avant_tir += intervalle_tirs
 		_tirer()
-	# Les champs et les colonnes prévus jusqu'à la fin comprise (ex. au niveau 3 : 8 s et 16 s).
-	while intervalle_champ > 0.0 and temps >= prochain_champ and prochain_champ <= duree:
-		prochain_champ += intervalle_champ
-		_champ_electrique()
-	while intervalle_colonnes > 0.0 and temps >= prochaines_colonnes and prochaines_colonnes <= duree:
-		prochaines_colonnes += intervalle_colonnes
-		_colonnes_de_feu()
+	# Les champs et les colonnes, jusqu'à la fin comprise (ex. au niveau 3 : à 8 s et à 16 s).
+	if intervalle_champ > 0.0:
+		avant_champ -= pas
+		if avant_champ <= TOLERANCE:
+			avant_champ += intervalle_champ
+			_champ_electrique()
+	if intervalle_colonnes > 0.0:
+		avant_colonnes -= pas
+		if avant_colonnes <= TOLERANCE:
+			avant_colonnes += intervalle_colonnes
+			_colonnes_de_feu()
+	pouvoirs.mettre_a_jour(self, pas)
 	if temps >= duree:
 		_partir()
 

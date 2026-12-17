@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://c7pld81mbbmhs"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://cpkg7kv1xfbi6" path="res://acteurs/effets/metamorphose.tscn" id="2_pendant"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Métamorphosé"
+tag = &"metamorphose"
+couleur = Color(0.45, 0.9, 0.4, 1)
+duree = 4.0
+immobilise = true
+degats_recus_en_plus = 1.0
+cumuls_max = 1
+scene_pendant = ExtResource("2_pendant")

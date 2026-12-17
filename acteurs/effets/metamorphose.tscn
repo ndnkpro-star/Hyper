@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cpkg7kv1xfbi6"]
+
+[ext_resource type="Script" uid="uid://blyifo4xfwwi7" path="res://acteurs/effets/metamorphose.gd" id="1_script"]
+
+[node name="Metamorphose" type="Node3D"]
+script = ExtResource("1_script")

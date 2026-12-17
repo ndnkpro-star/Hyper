@@ -305,6 +305,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Emojis (images des sorts et objets) : `Bonus.icone` / `Sort.icone`, affichés via `nom_avec_icone()`.
   La police `interface/polices/emoji.ttf` (ajoutée en secours par `Ecran`) n'en contient qu'une sélection :
   un nouvel emoji doit y être ajouté (voir `interface/polices/LISEZMOI.md`). Jamais de U+FE0F.
+  (Étape 294 : 🐸 ajouté, refaite avec `pyftsubset` depuis Noto Color Emoji.)
   Le `.ttf.import` créé par l'éditeur doit être committé.
 - Élément NEUTRE (étape 219) = l'ancienne carte « Général » (pas un fichier `Element`) : `Bonus.NOM_NEUTRE`,
   `ICONE_NEUTRE`, `COULEUR_NEUTRE` ; niveau neutre = `Bonus.niveau_neutre(joueur)` (cartes `est_general()` prises),
@@ -462,6 +463,13 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Rouquine (feu, étape 288) = `Rouquine` (fée = formes d'`ajouter_forme`, suit le héros ; tirs = `boule_de_feu.tscn` × 0,3,
   `attaque_champ` (Sonné + `cumuls_en_plus`), `attaque_colonne` ; invocation : × `ObjetRenfortInvocations.facteur`) ;
   disparaît au signal `Joueur.coup_recu(coup)` (émis par `recevoir_coup` quand un coup est vraiment encaissé).
+  Étape 294 : RELANCE de la Rouquine (`prend_le_bouton()` tant qu'elle est là et qu'il reste une utilisation ;
+  `LanceurSort.depenser_une_utilisation()` = charges, signal `sort_lance`, éclat, recharge) : soin 10 %, +8 s,
+  `vitesse` +15 % (`_rythme()` = renfort × vitesse, compte à rebours `avant_champ` / `avant_colonnes`), `niveau_fee` +1
+  (4 au plus) → `PouvoirsRouquine` (`acteurs/sorts/pouvoirs_rouquine.gd`, RefCounted : éclairs niv. 2, 10 gouttes
+  `goutte_rouquine.tres` niv. 3, Métamorphose niv. 4). Statut `metamorphose.tres` (immobilise, dégâts reçus × 2,
+  `scene_pendant` = `Metamorphose`, `acteurs/effets/metamorphose.gd` : cache corps et modèle, grenouille qui saute ;
+  `Metamorphose.peut_transformer(ennemi)` (static) : pas les boss ni les morceaux de boss).
   Âme sœur (neutre, étape 289) = `InvocationAmeSoeur` (sort à effet qui quitte le groupe `pieges` : reste jusqu'à la mort
   de l'alliée ; réglages lus par elle : `combo`, `coups_debloques`, `statut_bouclier`, `attaque_meteorite` ; montée de
   niveau en cours de route = `_prendre_le_nouveau_niveau()` ; bouton = échange de places + explosion de `sort.attaque`)
