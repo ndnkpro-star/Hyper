@@ -468,7 +468,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   → alliée `AmeSoeur` (`acteurs/allies/ame_soeur.gd`, CharacterBody3D `top_level` enfant du joueur, groupe des alliés,
   50 % des PV max du héros, rythme = `Joueur.facteur_vitesse_attaque`, × `ObjetRenfortInvocations.facteur`) ;
   `BouclierAme.absorber(porteur, statuts)` (static, statut `bouclier_ame.tres`, appelé au début de `Joueur.recevoir_coup`
-  et d'`AmeSoeur.recevoir_coup`) ; `MeteoriteAme.lancer(...)`. `Ennemi._joueur_vainqueur()` lit `dernier_attaquant.joueur`
+  et d'`AmeSoeur.recevoir_coup`) ; `MeteoriteAme.lancer(...)`. Étape 292 : `EsquiveAme` (`acteurs/allies/esquive_ame.gd`,
+  static : `sens_d_esquive(ame)` = tirs ennemis, `FrappeAuSol` du groupe `Ennemi.GROUPE_EFFETS`, coups qui se préparent ;
+  `ennemi_trop_pres()`, `point_de_recul()`) → `AmeSoeur._esquiver()` / `_se_teleporter(sens)` (5 m, toutes les 6 s). `Ennemi._joueur_vainqueur()` lit `dernier_attaquant.joueur`
   (tout allié qui frappe doit avoir une variable `joueur`).
   Outils d'`EffetSort` : `au_sol(point)` (carte de
   navigation), `ajouter_forme(forme, couleur)` (forme simple unshaded, recopiée en coop par les reflets).

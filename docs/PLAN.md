@@ -248,6 +248,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     + 50 %, utilisations en plus = tirs et secondes de vol ; Plasma ÷ 2 ; Ruée d'orage 5 m.
   - [x] Étape 291 : Ruée d'orage 7 m (8 m) ; Rouquine 12 dégâts, champ 60, tirs plus fins ; Âme sœur dégâts × 2 ;
     attente de l'échange d'Âme sœur montrée sur le bouton du sort.
+  - [x] Étape 292 : Âme sœur tire de loin (elle recule), esquive les attaques, se téléporte à 5 m (toutes les 6 s).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

@@ -5,6 +5,9 @@
 # - Ses PV : 50 % des PV max du héros (× l'Os du compagnon : c'est une invocation).
 # - Elle frappe À DISTANCE avec un combo de 4 coups neutres (des traits lumineux) ; le niveau du
 #   sort débloque 2, 3 puis 4 coups. Elle suit la VITESSE D'ATTAQUE du héros.
+# - Étape 292 : elle garde ses distances (elle recule quand un ennemi la serre de près) et
+#   ESQUIVE les attaques (EsquiveAme) : son sort de déplacement la TÉLÉPORTE à 5 m (toutes les
+#   6 s) ; sinon, elle s'écarte en courant.
 # - Niveau 2 : sort Bouclier (BouclierAme) quand elle ou le héros a 50 % de ses PV ou moins.
 # - Niveau 3 : une Météorite (MeteoriteAme) toutes les « recharge_meteorite » secondes.
 # Les ennemis peuvent la viser et la frapper (groupe des alliés, comme Buddy).
@@ -26,8 +29,21 @@ const DISTANCE_POINT_ATTEINT: float = 0.4
 const RAYON_CHASSE: float = 11.0
 ## Elle tire d'aussi loin (m).
 const PORTEE_TIR: float = 8.0
-## Plus près que ça (m), elle recule un peu entre deux combos.
-const DISTANCE_TROP_PRES: float = 2.2
+## Étape 292 : sa TÉLÉPORTATION (sort de déplacement) : un saut de cette distance (m)...
+const DISTANCE_SAUT: float = 5.0
+## ... au plus toutes les RECHARGE_SAUT secondes.
+const RECHARGE_SAUT: float = 6.0
+## Directions essayées pour le saut (en radians autour de la direction voulue), si un mur
+## barre la première ; et l'écart (m) toléré entre le point voulu et le sol où l'on marche.
+const ANGLES_SAUT: Array[float] = [0.0, 0.5, -0.5, 1.0, -1.0, 1.6, -1.6]
+const ECART_SAUT_MAX: float = 1.0
+## Sans téléportation prête, elle esquive en courant de côté : vitesse (m/s) et durée (s).
+const VITESSE_ESQUIVE: float = 8.5
+const DUREE_ESQUIVE: float = 0.35
+## Un ennemi plus proche que ça (m) : elle se téléporte loin de lui (si c'est prêt).
+const DISTANCE_COLLEE: float = 2.2
+## Elle recule au plus ce temps (s) avant de tirer quand même (coincée contre un mur...).
+const RECUL_MAX: float = 1.5
 const VITESSE: float = 6.0
 const VITESSE_RATTRAPAGE: float = 9.5
 const VITESSE_ROTATION: float = 14.0
@@ -65,6 +81,10 @@ var est_morte: bool = false
 var temps_flash: float = 0.0
 var avant_bouclier: float = 0.0
 var avant_meteorite: float = PREMIERE_METEORITE
+var avant_saut: float = 1.0
+var esquive_restante: float = 0.0
+var sens_esquive := Vector3.ZERO
+var temps_recul: float = 0.0
 var salle_connue: Node = null
 var attente_rejoindre: float = 0.0
 var chemin := PackedVector3Array()
@@ -113,10 +133,12 @@ func _physics_process(delta: float) -> void:
 		return
 	_verifier_bouclier(delta)
 	_verifier_meteorite(delta)
+	var esquive := _esquiver(delta)
 	var vitesse_voulue := Vector3.ZERO
 	match etat:
 		Etat.SUIVRE:
-			vitesse_voulue = _se_deplacer(delta)
+			if esquive == Vector3.ZERO:
+				vitesse_voulue = _se_deplacer(delta)
 		Etat.PREPARATION:
 			temps_dans_etat += delta * _rythme()
 			_viser(delta)
@@ -127,6 +149,8 @@ func _physics_process(delta: float) -> void:
 			temps_dans_etat += delta * _rythme()
 			if temps_dans_etat >= attaque_en_cours.duree_active + attaque_en_cours.duree_recuperation:
 				_coup_suivant()
+	if esquive != Vector3.ZERO:
+		vitesse_voulue = esquive
 	velocity.x = vitesse_voulue.x
 	velocity.z = vitesse_voulue.z
 	if not is_on_floor():
@@ -239,17 +263,29 @@ func _se_deplacer(delta: float) -> Vector3:
 		cible = _chercher_cible()
 		numero_coup = 0
 	if cible == null or joueur.est_mort:
+		temps_recul = 0.0
 		return _suivre_le_joueur(delta)
 	var vers_cible := cible.global_position - global_position
 	vers_cible.y = 0.0
 	_tourner_vers(vers_cible, delta)
 	var distance := vers_cible.length()
 	var vitesse := VITESSE * ObjetRenfortInvocations.facteur(joueur)
+	# Étape 292 : elle tire de loin. Un ennemi la serre de trop près : elle recule d'abord
+	# (ou se téléporte loin de lui s'il est collé à elle), puis elle tire.
+	var trop_pres := EsquiveAme.ennemi_trop_pres(self)
+	if trop_pres == null:
+		temps_recul = 0.0
+	elif temps_recul < RECUL_MAX:
+		temps_recul += delta
+		var loin := global_position - trop_pres.global_position
+		loin.y = 0.0
+		if loin.length() < DISTANCE_COLLEE and avant_saut <= 0.0 \
+				and _se_teleporter(loin.normalized() if loin.length() > 0.01 else Vector3.BACK):
+			return Vector3.ZERO
+		return _direction_vers(EsquiveAme.point_de_recul(self, trop_pres), delta) * vitesse
 	if pause_restante <= 0.0 and distance <= PORTEE_TIR:
 		_commencer_coup()
 		return Vector3.ZERO
-	if distance < DISTANCE_TROP_PRES:
-		return -vers_cible.normalized() * vitesse * 0.7
 	if distance <= PORTEE_TIR:
 		return Vector3.ZERO
 	return _direction_vers(cible.global_position, delta) * vitesse
@@ -375,6 +411,58 @@ func _direction_regard() -> Vector3:
 	return devant.normalized()
 
 
+# --- Esquive et téléportation (étape 292) -------------------------------------------------
+
+# Une attaque arrive sur elle (EsquiveAme) : elle se téléporte (si son sort de déplacement est
+# prêt), sinon elle court de côté un court instant. Rend la vitesse de l'esquive en cours
+# (ZERO = pas d'esquive).
+func _esquiver(delta: float) -> Vector3:
+	avant_saut = maxf(avant_saut - delta, 0.0)
+	var vitesse := VITESSE_ESQUIVE * ObjetRenfortInvocations.facteur(joueur)
+	if esquive_restante > 0.0:
+		esquive_restante -= delta
+		return sens_esquive * vitesse
+	var sens := EsquiveAme.sens_d_esquive(self)
+	if sens == Vector3.ZERO:
+		return Vector3.ZERO
+	if etat == Etat.PREPARATION:
+		# Son coup est annulé : elle le reprendra après l'esquive.
+		_changer_etat(Etat.SUIVRE)
+	if avant_saut <= 0.0 and _se_teleporter(sens):
+		return Vector3.ZERO
+	sens_esquive = sens
+	esquive_restante = DUREE_ESQUIVE
+	return sens * vitesse
+
+
+# Son sort de déplacement : elle se téléporte à DISTANCE_SAUT m dans la direction « sens » (ou un
+# peu à côté si un mur barre la route), sur le sol où l'on marche. Faux si aucune place ne va.
+func _se_teleporter(sens: Vector3) -> bool:
+	var carte := get_world_3d().navigation_map
+	if NavigationServer3D.map_get_iteration_id(carte) <= 0:
+		return false
+	for angle: float in ANGLES_SAUT:
+		var voulu := global_position + sens.rotated(Vector3.UP, angle) * DISTANCE_SAUT
+		var arrivee := NavigationServer3D.map_get_closest_point(carte, voulu)
+		if Vector2(arrivee.x - voulu.x, arrivee.z - voulu.z).length() > ECART_SAUT_MAX:
+			continue
+		var depart := global_position
+		global_position = arrivee
+		reset_physics_interpolation()
+		velocity = Vector3.ZERO
+		chemin.clear()
+		avant_saut = RECHARGE_SAUT
+		esquive_restante = 0.0
+		# Un éclat lilas là où elle était, un trait jusqu'à sa nouvelle place, et son cercle.
+		var lieu := joueur.get_parent()
+		var haut := Vector3.UP * HAUTEUR_TIR
+		EffetPonctuel.creer(LanceurSort.SCENE_ECLAT_LANCER, lieu, depart + haut, 1.0, COULEUR)
+		TraitLumineux.tracer(lieu, depart + haut, arrivee + haut, COULEUR)
+		_apparaitre()
+		return true
+	return false
+
+
 # --- Le combo (à distance) ---------------------------------------------------------------
 
 func _commencer_coup() -> void:
@@ -427,6 +515,8 @@ func _coup_suivant() -> void:
 			or not _cible_valable(cible):
 		numero_coup = 0
 		pause_restante = PAUSE_APRES_COMBO
+		# Combo fini : si un ennemi la serre encore, elle recule de nouveau avant le suivant.
+		temps_recul = 0.0
 	_changer_etat(Etat.SUIVRE)
 
 

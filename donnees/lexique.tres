@@ -768,7 +768,7 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Âme sœur"
 icone = "💜"
-texte = "Sort neutre (à débloquer chez la Collectionneuse). Invoque Âme sœur, une magicienne alliée qui reste jusqu'à sa mort et te suit de salle en salle. Elle a la moitié de tes PV max, profite de ta vitesse d'attaque et tire à distance (combo de 2 coups au niveau 1). Relancer le sort pendant qu'elle est là : vous échangez vos places et une explosion (50 dégâts) éclate là où tu étais (toutes les 10 s : l'icône du sort montre l'attente). À sa mort, la recharge (30 s) commence. Niveau 2 : 3e coup, explosion 2 fois plus grande, et le Bouclier (bloque le premier coup reçu, sur vous deux) quand l'un de vous passe à 50 % de PV. Niveau 3 : 4e coup, explosion de 100 dégâts, et une Météorite (500 dégâts) toutes les 15 s."
+texte = "Sort neutre (à débloquer chez la Collectionneuse). Invoque Âme sœur, une magicienne alliée qui reste jusqu'à sa mort et te suit de salle en salle. Elle a la moitié de tes PV max, profite de ta vitesse d'attaque et tire de loin (combo de 2 coups au niveau 1). Elle recule quand un ennemi l'approche et esquive les attaques : elle se téléporte à 5 m (toutes les 6 s), sinon elle court de côté. Relancer le sort pendant qu'elle est là : vous échangez vos places et une explosion (50 dégâts) éclate là où tu étais (toutes les 10 s : l'icône du sort montre l'attente). À sa mort, la recharge (30 s) commence. Niveau 2 : 3e coup, explosion 2 fois plus grande, et le Bouclier (bloque le premier coup reçu, sur vous deux) quand l'un de vous passe à 50 % de PV. Niveau 3 : 4e coup, explosion de 100 dégâts, et une Météorite (500 dégâts) toutes les 15 s."
 
 [resource]
 script = ExtResource("1_lexique")

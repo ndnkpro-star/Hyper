@@ -6767,3 +6767,31 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 3. Pupitre « Sort : Âme sœur », lancer : ses traits font 28. Relancer le sort (échange de places) : l'icône du sort
    (en bas à droite, ou le bouton Sort au tactile) s'assombrit et compte 10 s ; quand elle se rallume, un nouvel
    échange est possible.
+
+## Étape 292 : Âme sœur tire de loin, esquive et se téléporte (17/12/2026)
+
+**Ce qu'on a fait**
+- **Elle garde ses distances** : quand un ennemi est à moins de 4 m d'elle, elle recule (vers le héros si elle
+  s'en est trop éloignée) avant de tirer ; si elle est coincée (mur), elle tire quand même au bout de 1,5 s.
+- **Elle esquive** : un nouveau petit script, `EsquiveAme`, regarde à chaque image ce qui la menace :
+  un tir ennemi qui fonce sur elle, un cercle de boss annoncé sous ses pieds (`FrappeAuSol`), un ennemi tout près
+  qui prépare un coup qui peut l'atteindre, un tireur qui la vise. Il rend la direction où fuir.
+- **Sort de déplacement** : si c'est prêt (toutes les 6 s), elle se **téléporte à 5 m** dans cette direction
+  (éclat lilas au départ, trait de lumière, cercle à l'arrivée). Sinon, elle court de côté un court instant.
+  La téléportation sert aussi quand un ennemi se colle à elle.
+
+**Notions apprises**
+- **Séparer « décider » et « agir »** : `EsquiveAme` ne bouge rien, il répond à une question (« où fuir ? ») ;
+  `AmeSoeur` fait le mouvement. Chaque script reste court et facile à relire.
+- **Le produit scalaire `dot()`** : `vers_elle.dot(sens_tir)` dit si le tir vient vers elle (positif) ou
+  s'éloigne (négatif) ; et ce qui reste après avoir retiré cette part donne l'écart entre elle et la ligne du tir.
+- **`map_get_closest_point()`** : le point du sol navigable le plus proche ; s'il est loin du point voulu, c'est
+  qu'un mur est là : on essaie un autre angle (liste `ANGLES_SAUT`).
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai, pupitre « Sort : Âme sœur », lancer, puis faire apparaître quelques ennemis (menu des outils).
+2. Regarder Âme sœur : quand un ennemi s'approche d'elle, elle recule, puis tire.
+3. Quand un ennemi au corps à corps prend son élan près d'elle, ou qu'un archer tire vers elle : elle disparaît
+   dans un éclat lilas et réapparaît 5 m plus loin (un trait relie les deux places). Juste après (moins de 6 s),
+   elle s'écarte en courant au lieu de se téléporter.
+4. Essayer contre un boss (menu des outils) : elle sort des cercles annoncés au sol.

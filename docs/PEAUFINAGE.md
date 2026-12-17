@@ -480,3 +480,5 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   donc un peu au sol. À voir : animer le bas du corps (course) pendant que le haut frappe, ou garder ainsi.
 - **Caméra sur le curseur de la Boule de feu niv. 3 (étape 290)** : le héros peut sortir de l'écran si le curseur
   va loin (11 m). À voir : caméra entre les deux, ou distance du curseur réduite.
+- **Esquive d'Âme sœur (étape 292)** : téléportation toutes les 6 s (choix de Claude) ; une esquive annule le
+  coup qu'elle préparait. À voir en jeu : si elle esquive trop souvent et tire trop peu, ou l'inverse.
