@@ -7,7 +7,7 @@
 script = ExtResource("1_script")
 nom = "Orbe d'âme"
 description = "Une grosse orbe qui explose (2,5 m)."
-degats = 40.0
+degats = 80.0
 recul = 4.0
 duree_preparation = 0.50
 duree_active = 0.10

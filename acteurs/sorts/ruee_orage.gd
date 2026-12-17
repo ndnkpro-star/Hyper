@@ -20,7 +20,7 @@ const RAYON_TRAVERSEE: float = 1.2
 const TAILLE_BOULE: float = 1.4
 
 ## Distance (m) de la ruée.
-@export var distance: float = 5.0
+@export var distance: float = 7.0
 ## Durée (s) de la ruée.
 @export var duree_ruee: float = 0.25
 ## Taille (m) de l'explosion de foudre à l'arrivée.

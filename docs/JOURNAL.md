@@ -6738,3 +6738,32 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
    prise au-dessus du héros, et 1 s de vol en plus ; l'icône du sort reste à 1 utilisation.
 5. Plasma (cartes Feu 7 + Foudre 7 puis Blaster) : le rayon fait 33 dégâts. Ruée d'orage : la ruée est 2 fois
    plus courte.
+
+## Étape 291 : réglages de sorts, attente de l'échange affichée (17/12/2026)
+
+**Ce qu'on a fait**
+- **Ruée d'orage** : 7 m au lieu de 5 (8 m au lieu de 6 aux niveaux 2 et 3).
+- **Rouquine** : ses boules de feu font 12 dégâts (au lieu de 8), son champ électrique 60 (au lieu de 30 au
+  niveau 2). Ses tirs sont plus fins : boule plus petite (× 0,3 au lieu de × 0,45), traînée et éclat d'impact
+  réduits (nouveau réglage `Projectile.taille_impact`).
+- **Âme sœur** : tous ses coups font 2 fois plus de dégâts (traits 28, éventail 3 × 20, orbe 80, Météorite 500).
+- **Attente de l'échange** : tant qu'Âme sœur est là, le bouton du sort sert à échanger les places, une fois toutes
+  les 10 s. Cette attente s'affiche maintenant sur l'icône du sort (part sombre + secondes), comme une recharge.
+  Un nouveau crochet `EffetSort.attente_du_bouton()` la donne ; `LanceurSort.attente_affichee()` choisit quoi
+  montrer (l'attente de l'effet, ou la vraie recharge) pour l'icône ET le bouton tactile.
+
+**Notions apprises**
+- **`Vector2` pour rendre deux nombres d'un coup** : `attente_du_bouton()` rend (secondes restantes, durée
+  entière) ; on lit `attente.x` et `attente.y`. `Vector2.ZERO` veut dire « rien à montrer ».
+- **Une seule fonction pour deux affichages** : l'icône (ordinateur) et le bouton tactile (téléphone) demandent
+  tous les deux à `LanceurSort.attente_affichee()` : on ne recopie pas la même logique à deux endroits.
+- **Les particules ne suivent pas la taille de leur parent** : la traînée d'un projectile rapetissé garde sa taille ;
+  on réduit donc à la main `scale_amount_min` / `scale_amount_max` de son `CPUParticles3D`.
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai, pupitre « Sort : Ruée d'orage » : la ruée va un peu plus loin (7 m).
+2. Pupitre « Sort : Rouquine » : les tirs de la fée sont plus fins ; les chiffres affichent 12. Monter le sort au
+   niveau 2 (« Améliorer le sort ») : le champ électrique fait 60.
+3. Pupitre « Sort : Âme sœur », lancer : ses traits font 28. Relancer le sort (échange de places) : l'icône du sort
+   (en bas à droite, ou le bouton Sort au tactile) s'assombrit et compte 10 s ; quand elle se rallume, un nouvel
+   échange est possible.

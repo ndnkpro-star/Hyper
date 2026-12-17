@@ -39,6 +39,13 @@ func bouton_sort() -> void:
 	pass
 
 
+# Crochet (étape 291) : l'attente avant que le bouton pris par l'effet resserve (ex. l'échange
+# de places d'Âme sœur, toutes les 10 s) : x = secondes restantes, y = durée entière.
+# Vector2.ZERO = prêt. Le bouton du sort la montre comme une recharge.
+func attente_du_bouton() -> Vector2:
+	return Vector2.ZERO
+
+
 # Crochet : vrai tant que la recharge du sort doit attendre (elle démarre quand l'effet finit).
 func retient_la_recharge() -> bool:
 	return false

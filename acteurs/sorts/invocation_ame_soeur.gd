@@ -99,6 +99,11 @@ func bouton_sort() -> void:
 	_echanger()
 
 
+# L'attente avant le prochain échange, montrée sur le bouton du sort (étape 291).
+func attente_du_bouton() -> Vector2:
+	return Vector2(avant_echange, recharge_echange)
+
+
 # Le héros et Âme sœur échangent leurs places ; une explosion éclate là où était le héros.
 func _echanger() -> void:
 	var place_heros := joueur.global_position

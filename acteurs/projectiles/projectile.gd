@@ -50,6 +50,8 @@ var lancer: Dictionary = {}
 var traverse_les_murs: bool = false
 var portee_imposee: float = -1.0
 var explose_en_fin_de_course: bool = false
+# Taille (m) de l'effet d'impact (-1 = sa taille normale ; ex. les petits tirs de la Rouquine).
+var taille_impact: float = -1.0
 
 var distance_parcourue: float = 0.0
 # Vrai dès qu'il a touché quelque chose (il ne touche qu'une fois, même s'il
@@ -179,7 +181,7 @@ func _apres_impact(cible: Node3D) -> void:
 	# L'effet de l'impact (ex. l'éclaboussure du Torrent). Pour une explosion, il est déjà
 	# montré par _afficher_explosion(), à la taille de l'explosion.
 	if attaque.rayon_explosion <= 0.0:
-		EffetPonctuel.creer(scene_impact, salle, global_position)
+		EffetPonctuel.creer(scene_impact, salle, global_position, taille_impact)
 	if attaque.scene_zone_impact != null:
 		var zone := attaque.scene_zone_impact.instantiate() as ZoneElement
 		zone.element = attaque.elements[0] if not attaque.elements.is_empty() else null

@@ -5,6 +5,6 @@
 
 [node name="RueeOrage" type="Node3D"]
 script = ExtResource("1_script")
-distance = 6.0
+distance = 8.0
 rayon_explosion = 4.0
 statut_traversee = ExtResource("2_etourdi")

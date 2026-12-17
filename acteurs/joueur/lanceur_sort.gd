@@ -384,6 +384,28 @@ func progression_recharge() -> float:
 	return clampf(1.0 - recharge_restante / _duree_recharge(), 0.0, 1.0)
 
 
+# Ce que montre le bouton du sort (étape 291) : x = la part sombre de la recharge (0 à 1),
+# y = les secondes restantes. Pendant un effet qui prend le bouton (ex. l'échange de places
+# d'Âme sœur), c'est SON attente ; sinon la recharge, quand plus aucune utilisation n'est prête.
+# Vector2.ZERO = rien à montrer.
+func attente_affichee() -> Vector2:
+	if EffetSort.bouton_pris(self):
+		var attente := effet_en_cours.attente_du_bouton()
+		if attente.x <= 0.0:
+			return Vector2.ZERO
+		return Vector2(clampf(attente.x / maxf(attente.y, 0.01), 0.0, 1.0), attente.x)
+	if charges > 0:
+		return Vector2.ZERO
+	return Vector2(1.0 - progression_recharge(), recharge_restante)
+
+
+# Vrai si un appui sur le bouton du sort agit tout de suite (l'icône s'allume).
+func bouton_pret() -> bool:
+	if sort == null or attente_affichee() != Vector2.ZERO:
+		return false
+	return charges > 0 or EffetSort.bouton_pris(self)
+
+
 # La recharge du sort, raccourcie par les bonus généraux « recharge ».
 func _duree_recharge() -> float:
 	return sort.recharge * joueur.facteur_recharge

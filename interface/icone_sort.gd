@@ -50,9 +50,7 @@ func _process(_delta: float) -> void:
 
 
 func _est_pret() -> bool:
-	if lanceur == null or lanceur.sort == null:
-		return false
-	return lanceur.charges > 0 or EffetSort.bouton_pris(lanceur)
+	return lanceur != null and lanceur.bouton_pret()
 
 
 func _draw() -> void:
@@ -77,8 +75,9 @@ func _draw() -> void:
 	var image := sort.icone if not sort.icone.is_empty() else sort.nom.left(1)
 	draw_string(police, Vector2(centre.x - RAYON, centre.y + 11.0), image,
 		HORIZONTAL_ALIGNMENT_CENTER, RAYON * 2.0, 30)
-	if lanceur.charges <= 0 and not EffetSort.bouton_pris(lanceur):
-		_dessiner_recharge(police, centre)
+	var attente := lanceur.attente_affichee()
+	if attente != Vector2.ZERO:
+		_dessiner_recharge(police, centre, attente)
 	_dessiner_charges(centre, sort.couleur)
 	# À gauche : le nom (niveau et utilisations compris ; l'emoji est déjà dans le
 	# médaillon), puis les touches.
@@ -93,16 +92,17 @@ func _draw() -> void:
 
 
 # La recharge : une part sombre qui diminue (dans le sens des aiguilles d'une montre),
-# et les secondes restantes au milieu.
-func _dessiner_recharge(police: Font, centre: Vector2) -> void:
-	var reste := 1.0 - lanceur.progression_recharge()
+# et les secondes restantes au milieu. « attente » : x = la part sombre, y = les secondes
+# (LanceurSort.attente_affichee() : la recharge, ou l'attente d'un échange d'Âme sœur).
+func _dessiner_recharge(police: Font, centre: Vector2, attente: Vector2) -> void:
+	var reste := attente.x
 	if reste > 0.01:
 		var points := PackedVector2Array([centre])
 		var debut := -PI / 2.0
 		for i in 33:
 			points.append(centre + Vector2.from_angle(debut + TAU * reste * i / 32.0) * RAYON)
 		draw_colored_polygon(points, COULEUR_RECHARGE)
-	var secondes := lanceur.recharge_restante
+	var secondes := attente.y
 	if secondes > 0.0:
 		var texte := str(ceili(secondes)) if secondes >= 1.0 \
 			else ("%.1f" % secondes).replace(".", ",")

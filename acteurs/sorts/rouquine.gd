@@ -27,8 +27,12 @@ const DECALAGE: Vector3 = Vector3(0.75, 1.75, 0.3)
 const SOUPLESSE: float = 6.0
 ## Portée (m) de ses tirs.
 const PORTEE_TIRS: float = 11.0
-## Taille de ses boules de feu (× la boule de feu ordinaire).
-const TAILLE_BOULES: float = 0.45
+## Taille de ses boules de feu (× la boule de feu ordinaire ; 0,45 avant l'étape 291).
+const TAILLE_BOULES: float = 0.3
+## Taille (× la normale) des particules de leur traînée (étape 291 : des tirs plus fins).
+const TAILLE_TRAINEE: float = 0.4
+## Taille (m) de l'éclat de feu à l'impact (2,5 pour une vraie boule de feu).
+const TAILLE_IMPACT: float = 0.8
 ## Hauteur (m) visée au-dessus des pieds de l'ennemi.
 const HAUTEUR_CIBLE: float = 0.9
 ## Temps (s) avant son premier tir.
@@ -182,6 +186,13 @@ func _tirer() -> void:
 	projectile.multiplicateur_degats = multiplicateur * renfort
 	projectile.portee_imposee = vers.length() + 1.5
 	projectile.scale = Vector3.ONE * TAILLE_BOULES
+	projectile.taille_impact = TAILLE_IMPACT
+	# La traînée ne suit pas la taille du tir : on affine ses particules à la main.
+	var trainee := projectile.get_node_or_null("Trainee") as CPUParticles3D
+	if trainee != null:
+		trainee.scale_amount_min *= TAILLE_TRAINEE
+		trainee.scale_amount_max *= TAILLE_TRAINEE
+		trainee.emission_sphere_radius *= TAILLE_BOULES
 	lieu_des_effets().add_child(projectile)
 	projectile.global_position = global_position
 	projectile.reset_physics_interpolation()

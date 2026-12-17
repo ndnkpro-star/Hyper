@@ -456,7 +456,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Étape 290 : `Sort.utilisations_dans_l_effet` (Boule de feu niv. 3) : `LanceurSort.charges_max()` ignore
   `utilisations_en_plus`, que `VolDeFeu.commencer()` change en tirs (+1) et en secondes de vol (+1) ; la caméra suit le
   curseur : `CameraSuiveuse.point_suivi` / `CameraSuiveuse.suivre_un_point(noeud, point)` (static ; null = retour au héros).
-  Rouquine (feu, étape 288) = `Rouquine` (fée = formes d'`ajouter_forme`, suit le héros ; tirs = `boule_de_feu.tscn` × 0,45,
+  Étape 291 : crochet `EffetSort.attente_du_bouton()` (Vector2 : secondes restantes, durée ; échange d'Âme sœur) →
+  `LanceurSort.attente_affichee()` (part sombre, secondes) et `bouton_pret()`, lus par `IconeSort` et `CommandesTactiles`.
+  `Projectile.taille_impact` (-1 = normale) : taille de l'effet d'impact d'un tir sans explosion.
+  Rouquine (feu, étape 288) = `Rouquine` (fée = formes d'`ajouter_forme`, suit le héros ; tirs = `boule_de_feu.tscn` × 0,3,
   `attaque_champ` (Sonné + `cumuls_en_plus`), `attaque_colonne` ; invocation : × `ObjetRenfortInvocations.facteur`) ;
   disparaît au signal `Joueur.coup_recu(coup)` (émis par `recevoir_coup` quand un coup est vraiment encaissé).
   Âme sœur (neutre, étape 289) = `InvocationAmeSoeur` (sort à effet qui quitte le groupe `pieges` : reste jusqu'à la mort

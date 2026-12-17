@@ -747,7 +747,7 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Ruée d'orage"
 icone = "⚡"
-texte = "Sort de foudre (à débloquer chez la Collectionneuse). Tu fonces tout droit sur 5 m (tu t'arrêtes avant un mur), intouchable, à travers les ennemis : chacun prend 90 dégâts. À l'arrivée, une explosion de foudre (3 m) frappe encore pour 90 dégâts. Chaque coup pose une charge de foudre. Recharge 12 s. Niveau 2 : 6 m, 120 + 120 dégâts, explosion de 4 m. Niveau 3 : les ennemis traversés sont étourdis."
+texte = "Sort de foudre (à débloquer chez la Collectionneuse). Tu fonces tout droit sur 7 m (tu t'arrêtes avant un mur), intouchable, à travers les ennemis : chacun prend 90 dégâts. À l'arrivée, une explosion de foudre (3 m) frappe encore pour 90 dégâts. Chaque coup pose une charge de foudre. Recharge 12 s. Niveau 2 : 8 m, 120 + 120 dégâts, explosion de 4 m. Niveau 3 : les ennemis traversés sont étourdis."
 
 [sub_resource type="Resource" id="Entree_104"]
 script = ExtResource("2_entree")
@@ -761,14 +761,14 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Rouquine"
 icone = "✨"
-texte = "Sort de feu (à débloquer chez la Collectionneuse). Une fée de feu t'accompagne 8 s et tire chaque seconde une petite boule de feu (8 dégâts) sur l'ennemi le plus proche. C'est une invocation. Si tu es touché, elle disparaît, et la recharge (20 s) commence. Niveau 2 : 12 s ; toutes les 4 s, un champ électrique autour d'elle (30 dégâts, sonne, 3 charges de foudre). Niveau 3 : 16 s, un tir toutes les 0,5 s, champ de 60 dégâts et 5 charges ; toutes les 8 s, des colonnes de feu (300 dégâts) sous les ennemis proches de toi."
+texte = "Sort de feu (à débloquer chez la Collectionneuse). Une fée de feu t'accompagne 8 s et tire chaque seconde une petite boule de feu (12 dégâts) sur l'ennemi le plus proche. C'est une invocation. Si tu es touché, elle disparaît, et la recharge (20 s) commence. Niveau 2 : 12 s ; toutes les 4 s, un champ électrique autour d'elle (60 dégâts, sonne, 3 charges de foudre). Niveau 3 : 16 s, un tir toutes les 0,5 s, champ de 60 dégâts et 5 charges ; toutes les 8 s, des colonnes de feu (300 dégâts) sous les ennemis proches de toi."
 
 [sub_resource type="Resource" id="Entree_106"]
 script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Âme sœur"
 icone = "💜"
-texte = "Sort neutre (à débloquer chez la Collectionneuse). Invoque Âme sœur, une magicienne alliée qui reste jusqu'à sa mort et te suit de salle en salle. Elle a la moitié de tes PV max, profite de ta vitesse d'attaque et tire à distance (combo de 2 coups au niveau 1). Relancer le sort pendant qu'elle est là : vous échangez vos places et une explosion (50 dégâts) éclate là où tu étais (toutes les 10 s). À sa mort, la recharge (30 s) commence. Niveau 2 : 3e coup, explosion 2 fois plus grande, et le Bouclier (bloque le premier coup reçu, sur vous deux) quand l'un de vous passe à 50 % de PV. Niveau 3 : 4e coup, explosion de 100 dégâts, et une Météorite (250 dégâts) toutes les 15 s."
+texte = "Sort neutre (à débloquer chez la Collectionneuse). Invoque Âme sœur, une magicienne alliée qui reste jusqu'à sa mort et te suit de salle en salle. Elle a la moitié de tes PV max, profite de ta vitesse d'attaque et tire à distance (combo de 2 coups au niveau 1). Relancer le sort pendant qu'elle est là : vous échangez vos places et une explosion (50 dégâts) éclate là où tu étais (toutes les 10 s : l'icône du sort montre l'attente). À sa mort, la recharge (30 s) commence. Niveau 2 : 3e coup, explosion 2 fois plus grande, et le Bouclier (bloque le premier coup reçu, sur vous deux) quand l'un de vous passe à 50 % de PV. Niveau 3 : 4e coup, explosion de 100 dégâts, et une Météorite (500 dégâts) toutes les 15 s."
 
 [resource]
 script = ExtResource("1_lexique")

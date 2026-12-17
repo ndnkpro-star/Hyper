@@ -14,11 +14,11 @@ couleur = Color(0.85, 0.6, 1, 1)
 [resource]
 script = ExtResource("1_sort")
 nom = "Âme sœur"
-description = "Âme sœur : combo de 4 coups, Bouclier et Météorite (250 dégâts) toutes les 15 s. Échange : grande explosion de 100 dégâts."
+description = "Âme sœur : combo de 4 coups, Bouclier et Météorite (500 dégâts) toutes les 15 s. Échange : grande explosion de 100 dégâts."
 couleur = Color(0.85, 0.6, 1, 1)
 icone = "💜"
 attaque = SubResource("Resource_attaque")
 recharge = 30.0
 scene_effet = ExtResource("3_effet")
 niveau = 3
-description_amelioration = "4e coup du combo. Météorite (250 dégâts) toutes les 15 s. L'explosion de l'échange fait 2 fois plus de dégâts (100)."
+description_amelioration = "4e coup du combo. Météorite (500 dégâts) toutes les 15 s. L'explosion de l'échange fait 2 fois plus de dégâts (100)."
