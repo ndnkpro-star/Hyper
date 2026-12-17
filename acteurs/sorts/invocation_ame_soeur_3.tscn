@@ -16,3 +16,4 @@ coups_debloques = 4
 rayon_explosion = 5.0
 statut_bouclier = ExtResource("7_bouclier")
 attaque_meteorite = ExtResource("8_meteorite")
+duree_sanctuaires = 8.0

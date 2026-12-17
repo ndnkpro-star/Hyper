@@ -470,7 +470,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `BouclierAme.absorber(porteur, statuts)` (static, statut `bouclier_ame.tres`, appelé au début de `Joueur.recevoir_coup`
   et d'`AmeSoeur.recevoir_coup`) ; `MeteoriteAme.lancer(...)`. Étape 292 : `EsquiveAme` (`acteurs/allies/esquive_ame.gd`,
   static : `sens_d_esquive(ame)` = tirs ennemis, `FrappeAuSol` du groupe `Ennemi.GROUPE_EFFETS`, coups qui se préparent ;
-  `ennemi_trop_pres()`, `point_de_recul()`) → `AmeSoeur._esquiver()` / `_se_teleporter(sens)` (5 m, toutes les 6 s). `Ennemi._joueur_vainqueur()` lit `dernier_attaquant.joueur`
+  `ennemi_trop_pres()`, `point_de_recul()`) → `AmeSoeur._esquiver()` / `_se_teleporter(sens)` (5 m, toutes les 6 s).
+  Étape 293 (niv. 3) : 2 Sanctuaires `SanctuaireAme` (`acteurs/allies/sanctuaire_ame.gd`, groupe `SanctuaireAme.GROUPE` +
+  `pieges`, `poser_les_deux(joueur, place_ame, rayon, duree)`) ; `SanctuaireAme.protege(corps)` (static) au début de
+  `recevoir_coup` / `subir_degats_statut` du Joueur, de Buddy et d'AmeSoeur : tout nouvel allié qui a des PV doit
+  l'appeler aussi. Réglages `InvocationAmeSoeur.rayon_sanctuaires` / `duree_sanctuaires` (0 = aucun) / `recharge_sanctuaires`. `Ennemi._joueur_vainqueur()` lit `dernier_attaquant.joueur`
   (tout allié qui frappe doit avoir une variable `joueur`).
   Outils d'`EffetSort` : `au_sol(point)` (carte de
   navigation), `ajouter_forme(forme, couleur)` (forme simple unshaded, recopiée en coop par les reflets).

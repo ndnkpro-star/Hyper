@@ -249,6 +249,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 291 : Ruée d'orage 7 m (8 m) ; Rouquine 12 dégâts, champ 60, tirs plus fins ; Âme sœur dégâts × 2 ;
     attente de l'échange d'Âme sœur montrée sur le bouton du sort.
   - [x] Étape 292 : Âme sœur tire de loin (elle recule), esquive les attaques, se téléporte à 5 m (toutes les 6 s).
+  - [x] Étape 293 : Âme sœur niv. 3 : 2 Sanctuaires (5 m, 8 s, toutes les 20 s) où héros et invocations ne perdent
+    pas de vie.
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

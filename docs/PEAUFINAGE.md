@@ -482,3 +482,5 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   va loin (11 m). À voir : caméra entre les deux, ou distance du curseur réduite.
 - **Esquive d'Âme sœur (étape 292)** : téléportation toutes les 6 s (choix de Claude) ; une esquive annule le
   coup qu'elle préparait. À voir en jeu : si elle esquive trop souvent et tire trop peu, ou l'inverse.
+- **Sanctuaires d'Âme sœur (étape 293)** : pas montrés aux coéquipiers en coop (comme Âme sœur elle-même) ;
+  à voir si on les ajoute aux reflets (`RefletsReseau`).

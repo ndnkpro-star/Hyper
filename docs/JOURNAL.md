@@ -6795,3 +6795,29 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
    dans un éclat lilas et réapparaît 5 m plus loin (un trait relie les deux places). Juste après (moins de 6 s),
    elle s'écarte en courant au lieu de se téléporter.
 4. Essayer contre un boss (menu des outils) : elle sort des cercles annoncés au sol.
+
+## Étape 293 : les Sanctuaires d'Âme sœur (17/12/2026)
+
+**Ce qu'on a fait**
+- Le sort Âme sœur passe au **niveau 3 au niveau 20 du héros** (le jeu propose seulement « Améliorer le sort »).
+  À ce niveau, Âme sœur a un nouveau sort : les **Sanctuaires**.
+- Pendant un combat (un ennemi près du héros), toutes les 20 s au plus, elle pose **2 zones rondes de 5 m de large**
+  (rayon 2,5 m) : une sous le héros, une sous elle (au moins 4,5 m plus loin si elle est collée au héros).
+  Elles durent **8 s**.
+- Dedans, le **héros**, **Buddy** et **Âme sœur** ne perdent pas de vie : `SanctuaireAme.protege(corps)` est
+  demandé au tout début de `recevoir_coup` et de `subir_degats_statut`. Le bord de la zone brille quand elle
+  protège quelqu'un.
+
+**Notions apprises**
+- **Un groupe pour retrouver des nœuds** : chaque sanctuaire s'ajoute au groupe `sanctuaires_ame` ;
+  `protege()` les parcourt avec `get_nodes_in_group()` sans avoir à les garder dans une liste.
+- **Deux groupes à la fois** : il est aussi dans `pieges`, que la partie vide à chaque changement de salle.
+- **Un cylindre « ouvert »** (`cap_top = false`, `cap_bottom = false`) avec `CULL_DISABLED` : un voile de lumière vu
+  de l'intérieur comme de l'extérieur.
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai, pupitre « Sort : Âme sœur », puis « Améliorer le sort » deux fois (niveau 3). Lancer le sort.
+2. Faire apparaître des ennemis : Âme sœur crie « Sanctuaires ! », deux cercles lilas et dorés s'ouvrent au sol.
+3. Rester dans un cercle et se laisser frapper : la barre de vie ne bouge pas, le bord du cercle brille. Sortir du
+   cercle : les coups font de nouveau perdre des PV. Les cercles disparaissent au bout de 8 s, et reviennent 20 s
+   après la pose précédente (s'il y a encore des ennemis).

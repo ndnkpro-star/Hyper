@@ -198,7 +198,7 @@ func _physics_process(delta: float) -> void:
 
 # Appelée par une attaque ennemie qui le touche (comme pour le joueur).
 func recevoir_coup(coup: Coup) -> void:
-	if etat == Etat.KO:
+	if etat == Etat.KO or SanctuaireAme.protege(self):
 		return
 	var degats := coup.degats
 	# Les ennemis frappent plus fort au fil de la partie (comme contre le joueur).
@@ -210,7 +210,7 @@ func recevoir_coup(coup: Coup) -> void:
 
 # Les dégâts dans le temps (s'il en reçoit un jour) : de simples dégâts.
 func subir_degats_statut(montant: float, _statut: Statut, _source: Node3D) -> void:
-	if etat != Etat.KO:
+	if etat != Etat.KO and not SanctuaireAme.protege(self):
 		_subir(montant)
 
 

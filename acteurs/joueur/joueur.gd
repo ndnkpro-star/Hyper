@@ -500,7 +500,8 @@ func soigner(montant: float, depuis_fontaine: bool = false) -> float:
 func recevoir_coup(coup: Coup) -> void:
 	if est_mort or invulnerable or invincible or protection_restante > 0.0:
 		return
-	if is_instance_valid(pilote):
+	# Héros piloté par un sort, ou dans un Sanctuaire d'Âme sœur (étape 293) : rien.
+	if is_instance_valid(pilote) or SanctuaireAme.protege(self):
 		return
 	# La Substitution (spéciale de l'arme de jet) : le coup est évité, une bûche explose à sa place.
 	if Substitution.tenter(self, coup):
@@ -550,6 +551,8 @@ func _renvoyer_degats(attaquant: Ennemi, degats: float) -> void:
 # Appelée par le composant Statuts pour les dégâts dans le temps (brûlure...).
 func subir_degats_statut(montant: float, statut: Statut, source: Node3D) -> void:
 	if est_mort or invincible or protection_restante > 0.0 or is_instance_valid(pilote):
+		return
+	if SanctuaireAme.protege(self):
 		return
 	montant *= Joueur._multiplicateur_de(source) * facteur_degats_subis
 	Statistiques.noter_degats_subis(montant)

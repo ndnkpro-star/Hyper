@@ -9,7 +9,8 @@
 #   ESQUIVE les attaques (EsquiveAme) : son sort de déplacement la TÉLÉPORTE à 5 m (toutes les
 #   6 s) ; sinon, elle s'écarte en courant.
 # - Niveau 2 : sort Bouclier (BouclierAme) quand elle ou le héros a 50 % de ses PV ou moins.
-# - Niveau 3 : une Météorite (MeteoriteAme) toutes les « recharge_meteorite » secondes.
+# - Niveau 3 : une Météorite (MeteoriteAme) toutes les « recharge_meteorite » secondes ; et
+#   (étape 293) deux SANCTUAIRES (SanctuaireAme) toutes les 20 s, où l'on ne perd pas de vie.
 # Les ennemis peuvent la viser et la frapper (groupe des alliés, comme Buddy).
 # Ses réglages (combo, coups débloqués, bouclier, météorite) sont dans la scène du sort.
 class_name AmeSoeur
@@ -81,6 +82,7 @@ var est_morte: bool = false
 var temps_flash: float = 0.0
 var avant_bouclier: float = 0.0
 var avant_meteorite: float = PREMIERE_METEORITE
+var avant_sanctuaires: float = 0.0
 var avant_saut: float = 1.0
 var esquive_restante: float = 0.0
 var sens_esquive := Vector3.ZERO
@@ -133,6 +135,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_verifier_bouclier(delta)
 	_verifier_meteorite(delta)
+	_verifier_sanctuaires(delta)
 	var esquive := _esquiver(delta)
 	var vitesse_voulue := Vector3.ZERO
 	match etat:
@@ -163,7 +166,7 @@ func _physics_process(delta: float) -> void:
 
 # Appelée par une attaque ennemie qui la touche (comme pour le joueur).
 func recevoir_coup(coup: Coup) -> void:
-	if est_morte:
+	if est_morte or SanctuaireAme.protege(self):
 		return
 	if BouclierAme.absorber(self, statuts):
 		return
@@ -176,7 +179,7 @@ func recevoir_coup(coup: Coup) -> void:
 
 
 func subir_degats_statut(montant: float, _statut: Statut, _source: Node3D) -> void:
-	if not est_morte:
+	if not est_morte and not SanctuaireAme.protege(self):
 		_subir(montant)
 
 
@@ -563,6 +566,26 @@ func _verifier_meteorite(delta: float) -> void:
 	MeteoriteAme.lancer(self, joueur, visee.global_position, reglages.attaque_meteorite, _force())
 	ChiffreDegats.afficher_texte(self, "Météorite !", COULEUR)
 	_faire_un_geste(FICHE.anim_invocation)
+
+
+# NIVEAU 3 (étape 293) : deux Sanctuaires, sous le héros et sous elle, quand un combat a lieu
+# (un ennemi près du héros) ; puis plus rien pendant « recharge_sanctuaires » secondes.
+func _verifier_sanctuaires(delta: float) -> void:
+	if reglages.duree_sanctuaires <= 0.0 or joueur.est_mort:
+		return
+	avant_sanctuaires -= delta
+	if avant_sanctuaires > 0.0:
+		return
+	if _chercher_cible() == null:
+		# Pas de combat : elle les garde pour plus tard.
+		avant_sanctuaires = 0.5
+		return
+	avant_sanctuaires = reglages.recharge_sanctuaires
+	SanctuaireAme.poser_les_deux(
+		joueur, global_position, reglages.rayon_sanctuaires, reglages.duree_sanctuaires
+	)
+	ChiffreDegats.afficher_texte(self, "Sanctuaires !", COULEUR)
+	_faire_un_geste(FICHE.anim_sort)
 
 
 func _cible_de_la_meteorite() -> Ennemi:

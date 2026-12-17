@@ -6,7 +6,7 @@
 #   là où était le héros ;
 # - la recharge du sort (30 s) attend : elle ne démarre qu'à la mort d'Âme sœur.
 # Ce nœud reste donc lui aussi d'une salle à l'autre (il quitte le groupe « pieges »).
-# Ses réglages (combo, coups débloqués, bouclier, météorite) sont lus par Âme sœur.
+# Ses réglages (combo, coups débloqués, bouclier, météorite, sanctuaires) sont lus par Âme sœur.
 class_name InvocationAmeSoeur
 extends EffetSort
 
@@ -27,6 +27,11 @@ const SCENE_ECLAT: PackedScene = preload("res://acteurs/effets/sorts/lancer_sort
 ## Niveau 3 : l'attaque de la Météorite (vide = pas de météorite) et sa recharge (s).
 @export var attaque_meteorite: Attaque
 @export var recharge_meteorite: float = 15.0
+## Niveau 3 (étape 293) : les 2 Sanctuaires (SanctuaireAme) : leur rayon (m), leur durée (s ;
+## 0 = pas de sanctuaires) et le temps (s) entre deux poses.
+@export var rayon_sanctuaires: float = 2.5
+@export var duree_sanctuaires: float = 0.0
+@export var recharge_sanctuaires: float = 20.0
 
 var ame: AmeSoeur = null
 var avant_echange: float = 0.0
@@ -72,6 +77,9 @@ func _prendre_le_nouveau_niveau() -> void:
 	recharge_bouclier = modele.recharge_bouclier
 	attaque_meteorite = modele.attaque_meteorite
 	recharge_meteorite = modele.recharge_meteorite
+	rayon_sanctuaires = modele.rayon_sanctuaires
+	duree_sanctuaires = modele.duree_sanctuaires
+	recharge_sanctuaires = modele.recharge_sanctuaires
 	modele.free()
 	ChiffreDegats.afficher_texte(ame, "Âme sœur niv. %d !" % sort.niveau, COULEUR)
 
