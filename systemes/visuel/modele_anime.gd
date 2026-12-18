@@ -28,6 +28,9 @@ var lecteur: AnimationPlayer = null
 var formes: Array[MeshInstance3D] = []
 # Les matériaux du modèle, copiés rien que pour lui (le teinter ne touche pas les autres).
 var materiaux: Array[BaseMaterial3D] = []
+# Ceux qui brillent déjà dans le fichier (ex. les yeux du Loup-garou, étape 296) : faire_briller()
+# ne les touche pas, pour qu'ils gardent leur propre lueur.
+var materiaux_lumineux: Array[BaseMaterial3D] = []
 # Le voile de couleur posé par-dessus le modèle (material_overlay), et s'il est posé.
 var materiau_voile := StandardMaterial3D.new()
 var voile_pose: bool = false
@@ -152,6 +155,8 @@ func _preparer_materiaux(instance: Node3D) -> void:
 				StyleToon.habiller(copie, epaisseur)
 				copies[source] = copie
 				materiaux.append(copie)
+				if copie.emission_enabled:
+					materiaux_lumineux.append(copie)
 			forme.set_surface_override_material(index, copies[source] as BaseMaterial3D)
 
 
@@ -278,8 +283,11 @@ func apparaitre(duree: float) -> void:
 
 
 # Fait briller le modèle de cette couleur (ex. un boss énervé). force = 0 : plus de lueur.
+# Les parties qui brillent déjà dans le fichier (des yeux...) gardent leur lueur.
 func faire_briller(couleur: Color, force: float) -> void:
 	for materiau in materiaux:
+		if materiaux_lumineux.has(materiau):
+			continue
 		materiau.emission_enabled = force > 0.0
 		materiau.emission = couleur
 		materiau.emission_energy_multiplier = force
