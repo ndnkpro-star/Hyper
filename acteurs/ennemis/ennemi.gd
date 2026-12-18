@@ -592,10 +592,8 @@ func recevoir_coup(coup: Coup) -> void:
 	# (Un coup sans dégâts, ex. la poussée de la Potion de vent : pas de « 0 » affiché.)
 	if coup.degats > 0.0:
 		ChiffreDegats.afficher(self, coup.degats, Color.WHITE)
-	temps_flash = 0.12
-	# Son modèle accuse le coup, s'il n'est pas en train d'attaquer.
-	if modele_anime != null and etat == Etat.POURSUITE:
-		modele_anime.jouer_action(modele.anim_touche, 0.4, false)
+	# Flash blanc, étincelles de l'élément, recul du corps et tremblement (étape 401).
+	ReactionCoup.reagir(self, coup)
 	# Un coup du joueur : micro-pause (et tremblement pour un gros coup), voir Ressenti.
 	if coup.source is Joueur:
 		Ressenti.quand_coup_porte(coup)

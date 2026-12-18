@@ -89,7 +89,8 @@ func recevoir_coup(coup: Coup) -> void:
 	var maitre := _trouver_la_tete()
 	if maitre == null or not maitre.has_method("recevoir_coup_du_corps"):
 		return
-	temps_flash = 0.12
+	# Flash, étincelles, recul et tremblement de l'anneau touché (étape 401).
+	ReactionCoup.reagir(self, coup)
 	maitre.call("recevoir_coup_du_corps", coup)
 
 
