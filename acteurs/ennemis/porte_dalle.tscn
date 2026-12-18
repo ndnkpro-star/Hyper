@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://cyrc8is5rdw8r"]
+
+[ext_resource type="PackedScene" uid="uid://bqvwqinvm7xqx" path="res://acteurs/ennemis/ennemi.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://d2t70et2kxng3" path="res://acteurs/ennemis/porte_dalle.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="3_attaque"]
+[ext_resource type="Resource" uid="uid://dlx526ftbf3mu" path="res://donnees/modeles/porte_dalle.tres" id="4_modele"]
+
+[sub_resource type="Resource" id="Attaque_coup_dalle"]
+script = ExtResource("3_attaque")
+nom = "Coup de dalle"
+degats = 12.0
+recul = 8.0
+portee = 1.6
+angle = 100.0
+duree_preparation = 0.55
+duree_active = 0.15
+duree_recuperation = 0.8
+avancee = 0.4
+facteur_deplacement = 0.0
+couleur = Color(0.9, 0.75, 0.45, 1)
+geste = 1
+
+[sub_resource type="Resource" id="Attaque_rempart"]
+script = ExtResource("3_attaque")
+nom = "Rempart"
+degats = 0.0
+recul = 0.0
+portee = 1.0
+angle = 60.0
+largeur_rectangle = 1.4
+duree_preparation = 0.55
+duree_active = 0.1
+duree_recuperation = 0.85
+facteur_deplacement = 0.0
+couleur = Color(0.72, 0.68, 0.6, 1)
+geste = 7
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_porte_dalle"]
+radius = 0.55
+height = 1.5
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_porte_dalle"]
+radius = 0.55
+height = 1.4
+
+[node name="PorteDalle" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+modele = ExtResource("4_modele")
+vitesse = 2.2
+distance_attaque = 1.6
+attaque = SubResource("Attaque_coup_dalle")
+couleur = Color(0.16, 0.14, 0.13, 1)
+experience_donnee = 14.0
+or_donne = 7
+essence_donnee = 2
+nom_bestiaire = "Porte-dalle"
+attaque_rempart = SubResource("Attaque_rempart")
+
+[node name="Collision" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0.15)
+shape = SubResource("CapsuleShape3D_porte_dalle")
+
+[node name="Corps" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0.15)
+mesh = SubResource("CapsuleMesh_porte_dalle")
+
+[node name="PointsDeVie" parent="."]
+maximum = 140.0

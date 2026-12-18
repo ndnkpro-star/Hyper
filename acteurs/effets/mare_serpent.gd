@@ -128,7 +128,7 @@ static func durcir_autour(arbre: SceneTree, point: Vector3, distance: float) -> 
 
 
 # Un coup du joueur qui la touche (CombatJoueur) : de l'eau la durcit.
-func frapper(attaque_recue: Attaque) -> void:
+func frapper(attaque_recue: Attaque, _partie: int = -1) -> void:
 	if attaque_recue != null and attaque_recue.elements.has(ELEMENT_EAU) and a_frappe:
 		durcir()
 

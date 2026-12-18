@@ -449,12 +449,13 @@ func _toucher_les_cibles() -> void:
 			cibles_touchees.append(tornade)
 			(tornade as TornadeFeu).pousser(joueur, attaque_en_cours, partie_en_cours, numero_coup)
 	# Les effets au sol qu'on peut frapper : les murs de glace de la Valseuse de givre (étape 253,
-	# 3 coups les brisent), les mares de lave du Serpent des braises (étape 254, l'eau les durcit).
+	# 3 coups les brisent), les mares de lave du Serpent des braises (étape 254, l'eau les durcit),
+	# le Rempart du Porte-dalle (étape 297 : il faut savoir si le coup est chargé ou spécial).
 	var groupe_frappables := FrappeAuSol.GROUPE_FRAPPABLES
 	for effet in attaque_en_cours.trouver_cibles(joueur, direction, groupe_frappables, echelle):
 		if not effet in cibles_touchees:
 			cibles_touchees.append(effet)
-			effet.call("frapper", attaque_en_cours)
+			effet.call("frapper", attaque_en_cours, partie_en_cours)
 
 
 # Lance les projectiles de l'attaque (en éventail s'il y en a plusieurs).

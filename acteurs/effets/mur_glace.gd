@@ -118,7 +118,7 @@ func _pendant_l_effacement(fin: float) -> void:
 
 
 # Un coup de l'arme du joueur : un point de moins (un coup de FEU le fait fondre d'un coup).
-func frapper(attaque_recue: Attaque) -> void:
+func frapper(attaque_recue: Attaque, _partie: int = -1) -> void:
 	if fondu or corps_mur == null:
 		return
 	if attaque_recue != null and attaque_recue.elements.has(PlaqueVerglas.ELEMENT_FEU):

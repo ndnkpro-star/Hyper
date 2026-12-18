@@ -53,6 +53,16 @@
   des tenues sont des textures repeintes du chevalier (`kaykit/chevalier_<tenue>_texture.png`,
   `outils/modeles/repeindre_textures.py`).
 
+- Faits dans l'**atelier 3D** (dépôt ndnkpro-star/hyper-atelier-3d, Blender, étapes 296 à 298) : chaque
+  modèle y a son script `modeles/<nom>/construire.py`, qui le refait à l'identique. Copiés ici tels quels
+  (`.glb` + `<nom>_texture.png` à part ; `.import` comme `loup.glb`) :
+  - `loup_garou.glb` (étape 296, livré et validé) : le Loup-garou du Glacier, noir à rayures bleu clair,
+    sur le squelette du chevalier allongé (mêmes animations). Ses yeux brillent (« émission » du
+    matériau) : `ModeleAnime.faire_briller()` les laisse tels quels. Remplace le barbare + `oreilles_loup.glb`.
+  - `porte_dalle.glb` + `porte_dalle_dalle.glb` (étape 297) : le Porte-dalle des Ruines (boule de poils
+    aux yeux jaunes) et sa dalle, posée par la fiche sur l'os `dalle` (`objet_main_gauche`).
+  - `phoque_belier.glb` (étape 298) : le Phoque-bélier de la Crypte.
+
 Ces modèles sont provisoires : ils seront remplacés par ceux faits dans Blender.
 
 ### Les pièces du décor (étape 185)

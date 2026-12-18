@@ -349,6 +349,8 @@ func _frapper_zone(
 	# Les tornades de feu dans la zone sont poussées aussi (la Bourrasque les chasse).
 	for tornade in attaque.trouver_cibles(joueur, direction, TornadeFeu.GROUPE):
 		(tornade as TornadeFeu).pousser(joueur, attaque, -1, 0)
+	# Un sort de vent renverse les Remparts des Porte-dalles (étape 297).
+	RempartDalle.souffler(joueur, attaque, direction)
 	visuel_arc.montrer(attaque, opacite)
 	temps_visuel = 0.3
 	if sort != null:

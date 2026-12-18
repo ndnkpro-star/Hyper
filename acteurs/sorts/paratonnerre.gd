@@ -62,7 +62,7 @@ func _physics_process(delta: float) -> void:
 
 
 # Un coup d'arme du joueur sur le paratonnerre (appelé par CombatJoueur) : un éclair de plus.
-func frapper(_attaque: Attaque) -> void:
+func frapper(_attaque: Attaque, _partie: int = -1) -> void:
 	if pause_coups > 0.0 or temps >= duree:
 		return
 	pause_coups = PAUSE_COUPS
