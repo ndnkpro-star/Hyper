@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="AmeliorationTheLover" format=3 uid="uid://c5x4eeml3ak7m"]
+
+[ext_resource type="Script" uid="uid://dyrbe1tfekr6f" path="res://systemes/objets/amelioration_the_lover.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://tthyrb33i0oa" path="res://donnees/elements/ebullition.tres" id="2_ebullition"]
+[ext_resource type="Resource" uid="uid://cf30youix4yih" path="res://donnees/statuts/lien_d_amour.tres" id="3_lien"]
+[ext_resource type="Resource" uid="uid://858bqxxfcfyo" path="res://donnees/attaques/fleche_cataclysme.tres" id="4_fleche"]
+
+[resource]
+script = ExtResource("1_script")
+distance_securite = 5.0
+attente_abri_max = 4.0
+canalisation_lien = 2.0
+duree_lien = 6.0
+soin_par_seconde = 10.0
+statut_lien = ExtResource("3_lien")
+canalisation_fleche = 3.0
+attaque_fleche = ExtResource("4_fleche")
+longueur_fleche = 3.0
+repos = 1.0
+part_vie = 0.4
+delai_retour = 30.0
+element_requis = ExtResource("2_ebullition")
+nom = "The Lover"
+description = "Ton sort appelle The Lover. À l'abri, il lie l'allié le plus blessé (6 s : 10 PV/s, +20 % dégâts) ou tire une flèche de 150 dégâts."
+couleur = Color(1, 0.55, 0.7, 1)
+icone = "🏹"

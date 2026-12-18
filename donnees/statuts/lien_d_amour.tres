@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://cf30youix4yih"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Lien d'amour"
+tag = &"lien_d_amour"
+couleur = Color(1, 0.55, 0.75, 1)
+duree = 6.0
+montre_sur_le_heros = true
+facteur_degats_infliges = 1.2
+cumuls_max = 1

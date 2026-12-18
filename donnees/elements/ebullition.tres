@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Element" format=3 uid="uid://tthyrb33i0oa"]
+
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="2_feu"]
+[ext_resource type="Resource" uid="uid://bak0drucnkglq" path="res://donnees/elements/eau.tres" id="3_eau"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Ébullition"
+couleur = Color(1, 0.55, 0.7, 1)
+icone = "🔥💧"
+description = "Feu + Eau, au niveau 7 dans les deux. Deux cartes, une seule à choisir : The Lover (soigne et crée des liens) ou The Loved (provoque et soigne)."
+composants = Array[Resource]([ExtResource("2_feu"), ExtResource("3_eau")])
+niveau_requis_composants = 7
+couleur_secondaire = Color(0.3, 0.6, 1, 1)
+cartes_seules = true

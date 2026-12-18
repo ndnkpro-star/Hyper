@@ -36,7 +36,7 @@ static func _est_un_effet(noeud: Node) -> bool:
 	return noeud is NuageKirin or noeud is TyphonMystique or noeud is EpeeDamocles \
 		or noeud is TornadeFeu or noeud is ZoneElement or noeud is RayonPlasma \
 		or noeud is DisqueExplosion or noeud is EtatSupersub or noeud is EffetSort \
-		or noeud is SolCharge \
+		or noeud is SolCharge or noeud is CompagnonAmour or noeud is FlecheCataclysme \
 		or cercle_de_buddy
 
 

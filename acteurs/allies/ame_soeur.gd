@@ -187,6 +187,14 @@ func peut_etre_touche() -> bool:
 	return not est_morte
 
 
+# Elle regagne des PV (le Lien d'amour de The Lover, la zone de soin de The Loved : étape 402).
+func soigner(montant: float) -> void:
+	if est_morte or montant <= 0.0:
+		return
+	vie = minf(vie + montant, vie_max)
+	_mettre_a_jour_barre()
+
+
 func _subir(degats: float) -> void:
 	if degats <= 0.0:
 		return
@@ -251,9 +259,9 @@ func _rythme() -> float:
 	return maxf(joueur.facteur_vitesse_attaque, 0.1) * ObjetRenfortInvocations.facteur(joueur)
 
 
-# La force de ses coups (× l'Os du compagnon).
+# La force de ses coups (× l'Os du compagnon, × ses statuts : le Lien d'amour, +20 %).
 func _force() -> float:
-	return ObjetRenfortInvocations.facteur(joueur)
+	return ObjetRenfortInvocations.facteur(joueur) * statuts.produit(&"facteur_degats_infliges")
 
 
 # --- Déplacements --------------------------------------------------------------------------
