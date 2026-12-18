@@ -173,6 +173,24 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Coequipier`). Tout nouveau « le héros peut-il agir / rouler / lancer / être touché ? » doit tester
   `joueur.projection`. Essai : meta `ProjectionJoueur.META_ESSAI` (bouton « Poussée » du menu des outils).
   `_etre_blesse` transmet `poussee` (coup reçu par la doublure du serveur).
+  Ennemis « protégés » (étape 297, règles dans DESIGN.md) : Porte-dalle = `PorteDalle extends Ennemi`
+  (`acteurs/ennemis/porte_dalle.gd`, `dalle` EN_MAIN / PLANTEE / SANS ; `recevoir_coup` ne laisse passer que
+  `Coup.partie` CHARGEE ou SPECIALE, qui casse la dalle) ; statut `groggy.tres` (immobilise, tag `groggy` : PAS
+  l'Étourdi) posé avec une source nulle ; `dalle_perdue.tres` = statut « message » (alpha 0, 0,1 s) qui dit « dalle
+  perdue » au serveur en coop (un statut posé sur un miroir lui est envoyé) ; `etat_special()` = la dalle. Modèle :
+  la dalle = `objet_main_gauche` sur l'os `dalle` (BoneAttachment3D cachée sans dalle). Rempart = `RempartDalle
+  extends FrappeAuSol` (`acteurs/effets/rempart_dalle.gd`, StaticBody3D 8 s, groupe `RempartDalle.GROUPE` +
+  `FrappeAuSol.GROUPE_FRAPPABLES`, `point_derriere(danger, distance, decalage)` = abri des archers (`Ennemi.abri`),
+  `casser()`, `renverser()`, `retirer()`). Les effets frappables reçoivent `frapper(attaque, partie)` (partie -1 par
+  défaut : tout nouvel effet frappable doit accepter ce 2e argument) ; `RempartDalle.ebrecher(corps, attaque,
+  partie)` (projectiles du joueur), `RempartDalle.souffler(joueur, attaque, direction)` (sorts de zone :
+  `LanceurSort._frapper_zone`).
+  Phoque-bélier (étape 298) = `PhoqueBelier extends Ennemi` (`acteurs/ennemis/phoque_belier.gd`) : `attaque_glissade`
+  (poussée, `avancee` 30 m en 3 s), `en_glissade()`, rebonds sur `Projectile.est_un_obstacle()` (contacts du
+  `move_and_slide`, `rebonds_max`), traînée `TraineeVerglas extends PlaqueVerglas` (`acteurs/effets/trainee_verglas.gd`,
+  sans annonce ni impact) ; un coup de vent pose `devie.tres` (comme `dalle_perdue`, passe au serveur) et le dévie ;
+  couloir annoncé = copie raccourcie (`annonce_glissade`, `LONGUEUR_ANNONCE`). Modèles de l'atelier 3D :
+  `modeles/LISEZMOI.md`.
 - Autoload `Progression` : maîtrise des armes, SAUVEGARDÉE dans `user://progression.cfg` (section =
   `Arme.identifiant`, combo = chemins des fichiers d'attaque). Une utilisation = une attaque qui touche un
   `Ennemi` pendant une partie (`Jeu.en_partie`). `CombatJoueur.charger_arme()` applique le combo choisi.
@@ -836,8 +854,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   hérité doit dire s'il garde le modèle de sa scène de base. Glacier (étape 197) : fiches `loup_glaces`,
   `loup_alpha` (`modeles/creatures/loup.glb`, renard repeint, sans animation d'attaque : gestes = « Run »),
   `golem_glace` (`golem.glb`, robot repeint, couleurs dans les matériaux), `esprit_blizzard` (mage repeint),
-  `loup_garou` (barbare repeint + `objet_tete` = `oreilles_loup.glb` ; `anim_estoc` vide : la course et
-  la ruée gardent les animations de déplacement), faits par `outils/modeles/preparer_creatures.py`
+  `loup_garou` (étape 296 : `modeles/creatures/loup_garou.glb` fait dans l'atelier 3D, squelette KayKit, × 1,57 ;
+  `anim_estoc` vide : la course et la ruée gardent les animations de déplacement ; ses yeux brillent dans le fichier :
+  `ModeleAnime.materiaux_lumineux`, gardés par `faire_briller()`), faits par `outils/modeles/preparer_creatures.py`
   (un modèle doit être en MÈTRES et sans échelle cachée dans son squelette, sinon le contour toon grossit).
   `Geste.INVOCATION` / `ECRASEMENT` posés à la main (`geste = 7` / `6`) sur les invocations et ondes.
   Armes à part : `DescriptionModele.objet_main_droite` / `objet_main_gauche` (BoneAttachment3D sur

@@ -256,6 +256,10 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 295 : attaques de POUSSÉE des ennemis (héros projeté 6 m ; contre un obstacle : chute à plat ventre
     de 0,5 s, étourdi 1 s) ; bouton « Poussée : oui/non » de la salle d'essai. Idées gardées : Porte-dalle
     (ennemis « protégés ») et Phoque-bélier (voir DESIGN.md).
+  - [x] Étape 296 : nouveau modèle du Loup-garou, fait dans l'atelier 3D.
+  - [x] Étape 297 : le Porte-dalle (Ruines), 1er ennemi « protégé » : dalle cassée par une attaque chargée ou
+    spéciale, Groggy 1,5 s, nouvelle dalle 10 s plus tard ; Rempart (mur de 8 s) où se cachent les archers.
+  - [x] Étape 298 : le Phoque-bélier (Glacier) : glissade de poussée, 2 rebonds, traînée de verglas, dévié par le vent.
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

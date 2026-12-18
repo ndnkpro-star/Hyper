@@ -6899,3 +6899,47 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
    les boutons ne font rien ; 1 s après le choc, il reprend la main.
 4. Se mettre entre deux ennemis : un ennemi dans le dos ne fait PAS tomber le héros (il glisse contre lui).
 5. Recliquer « Poussée : oui » pour revenir aux coups normaux.
+
+## Étapes 296 à 298 : les premiers modèles de l'atelier 3D dans le jeu (18/12/2026)
+
+**Ce qu'on a fait**
+- **Étape 296** : le Loup-garou a son propre modèle (une vraie tête de loup), fait dans l'atelier 3D
+  (`modeles/creatures/loup_garou.glb`). Ses yeux brillent dans le fichier : quand le boss s'énerve et brille, ses
+  yeux gardent leur propre lueur (`ModeleAnime.materiaux_lumineux`).
+- **Étape 297 : le Porte-dalle** (Ruines, monde 1), le premier ennemi **« protégé »**. Sa dalle de pierre bloque
+  tous les coups (« Bloqué »), de tous les côtés ; seule une **attaque chargée ou spéciale** la casse : il est alors
+  **Groggy 1,5 s** (un statut à lui, ce n'est pas l'Étourdi), puis se bat sans dalle et en reprend une 10 s plus tard.
+  **Rempart** : s'il y a des archers, il plante sa dalle comme un mur de 8 s ; les archers courent se cacher derrière,
+  et lui aussi. Une attaque chargée ou spéciale casse le mur, un coup de vent le renverse.
+- **Étape 298 : le Phoque-bélier** (Glacier, monde 2). Il se jette sur le ventre et **glisse** à 10 m/s (3 s au
+  plus) : c'est une **attaque de poussée** (étape 295). Il **rebondit 2 fois** sur les murs puis s'arrête, laisse
+  une **traînée de verglas** (4 s), et un **coup de vent le dévie**.
+- Les modèles du Porte-dalle et du Phoque-bélier ont été construits à partir des scripts de l'atelier 3D
+  (`construire.py` de chaque créature) : ils n'étaient pas encore marqués « validé » là-bas.
+
+**Notions apprises**
+- **Un objet accroché à un os** : la dalle est un fichier à part (`porte_dalle_dalle.glb`) accroché à l'os « dalle »
+  du squelette par un `BoneAttachment3D` : elle suit les animations (le coup, le Rempart). Pour la « lâcher », on
+  cache simplement ce nœud, et le mur planté est une autre copie de la même dalle.
+- **Un statut qui sert de message** : en coop, un statut posé sur la copie d'un ennemi (le « miroir » du téléphone)
+  est envoyé au serveur. Le statut « Sans dalle » (invisible, 0,1 s) ne fait rien d'autre que dire au serveur « sa
+  dalle est perdue » ; « Dévié » dit « un coup de vent l'a dévié ».
+- **Le rebond d'une bille** : `sens.bounce(normale)` renvoie la direction après un rebond sur une surface (comme une
+  balle de billard) ; la normale vient des contacts du `move_and_slide()` (voir l'étape 295).
+- **Une sous-classe pour changer un détail** : `TraineeVerglas` hérite de `PlaqueVerglas` (la glace de la Valseuse)
+  et ne change que deux choses (pas d'annonce, pas d'effet d'impact) : tout le reste (le héros qui glisse, le feu
+  qui fait fondre, la copie en coop) est repris sans rien réécrire.
+
+**Comment tester (éditeur Godot)**
+1. Fermer Godot avant de récupérer la mise à jour (de nouvelles classes : `PorteDalle`, `RempartDalle`,
+   `PhoqueBelier`, `TraineeVerglas`), puis le rouvrir.
+2. Salle d'essai, menu des outils : faire apparaître un **Porte-dalle**. Le frapper avec les coups normaux :
+   « Bloqué », aucun dégât. Faire une **attaque chargée** (ou la spéciale) : « Dalle brisée ! », il titube (Groggy)
+   1,5 s ; le frapper normalement : les coups passent. 10 s plus tard : « Nouvelle dalle ».
+3. Faire apparaître **un ou deux archers** puis un Porte-dalle, et se tenir à 5-10 m : il plante sa dalle (un mur),
+   les archers viennent se cacher derrière. Frapper le mur : « Bloqué » ; attaque chargée : « Brisé ! » ; un coup ou
+   un sort de vent (Bourrasque) : « Renversé ! », le mur tombe à plat.
+4. Faire apparaître un **Phoque-bélier** et s'éloigner à 6-10 m : un couloir apparaît au sol, il se jette sur le
+   ventre et glisse ; touché, le héros est projeté (et tombe s'il heurte un mur). Il rebondit sur les murs (2 fois)
+   puis s'arrête, et laisse des plaques de glace où le héros glisse. Un coup de vent pendant la glissade : « Dévié ! ».
+5. Le Loup-garou (boss du Glacier) : son nouveau modèle, debout, avec sa tête de loup.

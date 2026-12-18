@@ -1543,18 +1543,36 @@ héros :
 - Couché, le héros est incliné de 72° (pas 90°), bras tendus devant lui : sa grosse tête de chibi touche le sol
   avant son ventre (pose mesurée avec l'atelier 3D, pour que rien ne passe sous le sol).
 - En coop, le coup passe par le serveur comme les autres ; les coéquipiers voient le vol et la chute.
-- Aucun ennemi n'a encore d'attaque de poussée : le premier sera le **Phoque-bélier** (ci-dessous). Essai : bouton
+- Premier ennemi à attaque de poussée : le **Phoque-bélier** (étape 298, ci-dessous). Essai : bouton
   **« Poussée : oui »** du menu des outils de la salle d'essai (tous les coups des ennemis poussent alors le héros).
 
-### Idées d'ennemis gardées en tête (18/12/2026, pas encore faites)
+### Ennemis « protégés » et Porte-dalle (étape 297, décisions du 18/12/2026)
 - **Ennemis « protégés »** (une classe d'ennemis) : ils ont un **bouclier** qui ne peut être cassé **que par une
   attaque chargée ou une attaque spéciale**. Quand leur bouclier est cassé, ils sont **« groggy » 1,5 s** : ce n'est
-  **pas un étourdissement** (la personne l'a précisé ; ce qui les distingue sera à voir au moment de les faire).
-- **Porte-dalle** (Ruines), un ennemi « protégé » : il porte une grande dalle de pierre devant lui (son bouclier).
-  Capacité gardée : **Rempart** : il plante sa dalle comme un mur temporaire, et **les archers viennent se cacher
-  derrière**. (Idée de départ, à reconfirmer : le vent renverse la dalle.)
-- **Phoque-bélier** (Glacier) : glisse sur le ventre, rebondit sur les murs, laisse une traînée de verglas ; le vent
-  le dévie. Ses charges seront des **attaques de poussée**.
+  **pas un étourdissement** (statut à part : ce qui vise les étourdis, comme le Coup de grâce, ne compte pas ; pas de
+  résistance aux étourdissements après). Groggy, il titube et ne fait rien.
+- **Porte-dalle** (Ruines, 1er ennemi protégé, modèle fait dans l'atelier 3D) : une boule de poils noire aux yeux
+  jaunes cachée derrière une grande dalle de pierre.
+  - Sa dalle le protège **de tous les côtés** (choix de la personne) : tous les coups sont « Bloqués » (ni dégâts,
+    ni statut, à peine un recul), sorts compris ; seule une attaque chargée ou spéciale la casse (et fait ses
+    dégâts). Les dégâts des malus déjà posés continuent.
+  - Sans dalle, il se bat normalement (coup de poing) et **reprend une nouvelle dalle 10 s plus tard** (choix de
+    la personne).
+  - **Rempart** (s'il y a des archers dans la salle, toutes les 12 s environ) : il plante sa dalle devant lui :
+    un **mur de 8 s** qui bloque le héros, ses alliés et tous les tirs. **Les archers viennent se cacher derrière**,
+    et lui aussi (il reste du côté opposé au héros). Une **attaque chargée ou spéciale CASSE** le mur, un **coup de
+    vent** (arme ou sort) le **RENVERSE** (choix de la personne) : dans les deux cas, la dalle est perdue (nouvelle
+    dalle 10 s plus tard). Sinon, au bout de 8 s, il la reprend en main. Le mur ne se dresse jamais sur quelqu'un.
+  - Le Porte-dalle vaincu : son mur tombe à plat.
+
+### Phoque-bélier (étape 298, décisions du 18/12/2026)
+- **Glacier** (le monde 2 de la partie), modèle fait dans l'atelier 3D. Il avance lentement, coup de cornes de près.
+- **Glissade** : il annonce un couloir au sol, se jette sur le ventre et glisse tout droit à 10 m/s, **3 s au
+  plus**. C'est une **attaque de poussée** (le héros est projeté 6 m, et tombe s'il heurte un mur).
+- Il **rebondit 2 fois** sur les murs, puis **s'arrête au 3e mur** (choix de la personne).
+- Il laisse une **traînée de verglas** (une plaque tous les 2,8 m) qui dure **4 s** : le héros y glisse.
+- Un **coup de vent le dévie** pendant la glissade (il part dans le sens du coup) ; les autres coups ne l'arrêtent
+  pas (sauf un gros coup qui interrompt).
 
 ### Direction artistique (étape 182, choix du 03/12/2026)
 - **Style « toon » avec contour** (dessin animé) : la lumière en **aplats nets** (une partie éclairée,
@@ -1583,7 +1601,8 @@ héros :
   givré, bleu nuit), qui saute en apparaissant et garde sa résistance aux coups ; **esprit du blizzard**
   = un mage de glace (robe blanche et bleue, peau pâle, yeux et bâton de glace) ; **Loup-garou** (boss)
   = une bête **debout** (le barbare couvert de fourrure sombre, oreilles pointues, yeux jaunes), qui
-  **hurle** (bras levés) pour appeler la meute. Les loups n'ont pas d'animation d'attaque : ils
+  **hurle** (bras levés) pour appeler la meute. **Étape 296** : il a son propre modèle, fait dans l'atelier 3D
+  (une vraie tête de loup, griffes ; mêmes animations que les personnages KayKit). Les loups n'ont pas d'animation d'attaque : ils
   bondissent en courant.
 - Lisibilité des ennemis avec un modèle : un **voile rouge** monte sur eux pendant qu'ils préparent leur
   coup (comme la couleur d'alerte des capsules), un voile de la couleur de leurs statuts, un **flash
