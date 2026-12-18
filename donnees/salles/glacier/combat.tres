@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://dlj54hnswvttj" path="res://acteurs/ennemis/loup_glaces.tscn" id="e_loup"]
 [ext_resource type="PackedScene" uid="uid://d0ans3st185bp" path="res://acteurs/ennemis/golem_glace.tscn" id="e_golem"]
 [ext_resource type="PackedScene" uid="uid://c67k70yoemlo" path="res://acteurs/ennemis/esprit_blizzard.tscn" id="e_esprit"]
+[ext_resource type="PackedScene" uid="uid://yiia7nsg41ye" path="res://acteurs/ennemis/phoque_belier.tscn" id="e_phoque"]
 
 [resource]
 script = ExtResource("1_script")
@@ -21,7 +22,7 @@ nom = "Combat"
 description = ""
 couleur = Color(0.85, 0.92, 1, 1)
 plans = Array[PackedScene]([ExtResource("p_salle_cour"), ExtResource("p_salle_galerie"), ExtResource("p_salle_croix"), ExtResource("p_salle_alcoves"), ExtResource("p_salle_equerre"), ExtResource("p_salle_murets"), ExtResource("p_salle_nef"), ExtResource("p_salle_eboulis"), ExtResource("p_salle_t"), ExtResource("p_salle_vestibule")])
-ennemis = Array[PackedScene]([ExtResource("e_loup"), ExtResource("e_loup"), ExtResource("e_loup"), ExtResource("e_golem"), ExtResource("e_esprit"), ExtResource("e_esprit")])
+ennemis = Array[PackedScene]([ExtResource("e_loup"), ExtResource("e_loup"), ExtResource("e_loup"), ExtResource("e_golem"), ExtResource("e_esprit"), ExtResource("e_esprit"), ExtResource("e_phoque")])
 vagues = Array[int]([2, 3])
 multiplicateur_experience = 1.0
 poids = 5.0

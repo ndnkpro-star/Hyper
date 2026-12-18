@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://71goclkllouk"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/creatures/phoque_belier.glb"
+echelle = 0.85
+moment_du_coup = 0.5
+anim_repos = "Repos"
+anim_marche = "Marche"
+anim_course = "Glissade"
+vitesse_marche = 1.6
+vitesse_course = 8.0
+anim_roulade = ""
+anim_touche = "Touche"
+anim_mort = "Mort"
+anim_sort = "Coup_de_cornes"
+anim_taille = "Coup_de_cornes"
+anim_balayage = "Coup_de_cornes"
+anim_estoc = "Charge"
+anim_tournoiement = "Coup_de_cornes"
+anim_lancer = "Coup_de_cornes"
+anim_ecrasement = "Coup_de_cornes"
