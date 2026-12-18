@@ -24,6 +24,9 @@ extends Resource
 ## L'expérience donnée par les ennemis de ce monde (boss compris) est multipliée par ce
 ## nombre (1,5 = + 50 %). Étape 198 : Glacier 1,5, Crypte 2. Étape 237 : Volcan 2,5.
 @export var multiplicateur_experience: float = 1.0
+## Les dégâts des ennemis de ce monde (boss compris) sont multipliés par ce nombre, en plus de
+## la difficulté qui monte à chaque salle (étape 299 : Volcan 1,2 = + 20 %).
+@export var multiplicateur_degats_ennemis: float = 1.0
 
 @export_group("Décor")
 ## Matériaux qui remplacent ceux des plans de salle (vide = garder ceux du plan).

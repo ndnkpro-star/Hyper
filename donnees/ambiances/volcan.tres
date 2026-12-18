@@ -5,19 +5,20 @@
 
 [resource]
 script = ExtResource("1_script")
-couleur_soleil = Color(1, 0.62, 0.42, 1)
-energie_soleil = 0.9
+couleur_soleil = Color(1, 0.8, 0.64, 1)
+energie_soleil = 1.2
 hauteur_soleil = 48.0
 direction_soleil = -30.0
-couleur_ombres = Color(0.48, 0.18, 0.14, 1)
-energie_ombres = 0.55
-couleur_brume = Color(0.32, 0.1, 0.05, 1)
-densite_brume = 0.012
-brume_au_sol = 0.15
+couleur_ombres = Color(0.62, 0.44, 0.4, 1)
+energie_ombres = 0.85
+couleur_brume = Color(0.45, 0.22, 0.14, 1)
+densite_brume = 0.005
+brume_au_sol = 0.05
 halo = 0.8
 seuil_halo = 1.0
-saturation = 1.1
+exposition = 1.15
+saturation = 1.0
 contraste = 1.1
 couleur_vignette = Color(0.14, 0.02, 0, 1)
-force_vignette = 0.5
+force_vignette = 0.25
 particules = ExtResource("2_particules")

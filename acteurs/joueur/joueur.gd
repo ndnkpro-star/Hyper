@@ -44,6 +44,8 @@ const PROTECTION_APRES_NIVEAU: float = 0.5
 # Sur le verglas (étape 253) : la marche rattrape la direction voulue à cette vitesse (m/s par
 # seconde) multipliée par l'adhérence des statuts (Verglas : 0,1).
 const ACCELERATION_GLISSADE: float = 60.0
+# Les dégâts des malus qui durent (brûlure...) laissent toujours au héros au moins ces PV.
+const PV_MIN_STATUTS: float = 1.0
 
 ## Vitesse de déplacement, en mètres par seconde.
 @export var vitesse: float = 6.0
@@ -576,6 +578,11 @@ func subir_degats_statut(montant: float, statut: Statut, source: Node3D) -> void
 	if projection != null or SanctuaireAme.protege(self):
 		return
 	montant *= Joueur._multiplicateur_de(source) * facteur_degats_subis
+	# Étape 299 (demande du 18/12/2026) : un malus qui dure (brûlure, poison...) ne tue jamais
+	# le héros : il lui laisse toujours au moins PV_MIN_STATUTS point de vie.
+	montant = minf(montant, maxf(points_de_vie.actuels - PV_MIN_STATUTS, 0.0))
+	if montant <= 0.0:
+		return
 	Statistiques.noter_degats_subis(montant)
 	points_de_vie.subir_degats(montant)
 	ChiffreDegats.afficher(self, montant, statut.couleur)

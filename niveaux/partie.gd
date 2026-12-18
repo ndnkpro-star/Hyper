@@ -13,6 +13,8 @@ extends Node3D
 # L'annonce de M le Maudit : en rouge, en grand.
 const COULEUR_MAUDIT: Color = Color(1.0, 0.15, 0.15)
 const TAILLE_ANNONCE_MAUDIT: int = 40
+# La prime d'or du Combat doré, annoncée en jaune d'or.
+const COULEUR_OR_FIN_DE_SALLE: Color = Color(1.0, 0.82, 0.25)
 ## Nombre de derniers plans de salle qu'on évite de reprendre (s'il en reste d'autres).
 const PLANS_A_EVITER: int = 4
 # Le rideau noir entre deux salles (étape 211) : fondu au noir, puis retour (secondes).
@@ -300,7 +302,8 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 		salles_traversees += 1
 	salle_actuelle.multiplicateur_vie = monde.multiplicateur_vie_ennemis \
 		* (1.0 + bonus_vie_par_salle * progression)
-	salle_actuelle.multiplicateur_degats = _multiplicateur_degats_apres(progression)
+	salle_actuelle.multiplicateur_degats = _multiplicateur_degats_apres(progression) \
+		* monde.multiplicateur_degats_ennemis
 	salle_actuelle.multiplicateur_experience = monde.multiplicateur_experience
 	if type != monde.type_boss and salles_par_ennemi_en_plus > 0:
 		# floori : on arrondit vers le bas (0 à 4 salles : 0 ; 5 à 9 : 1...).
@@ -402,6 +405,7 @@ func _quand_salle_terminee() -> void:
 	# Les améliorations qui agissent à la fin d'une salle (ex. Combativité : +20 PV).
 	if not joueur.est_mort:
 		Amelioration.notifier_salle_terminee(joueur)
+		_donner_l_or_de_fin_de_salle()
 	if type_actuel == monde.type_boss:
 		if index_monde < mondes.size() - 1:
 			# La récompense du boss : 3 bonus généraux au choix (en plus de son coffre).
@@ -432,6 +436,14 @@ func _quand_salle_terminee() -> void:
 	_placer_tresor_et_boutique(salle_actuelle.positions_portes())
 	types_portes = types
 	ouvrir_portes()
+
+
+# Combat doré (étape 299) : une prime d'or fixe quand la salle est terminée.
+func _donner_l_or_de_fin_de_salle() -> void:
+	if type_actuel == null or type_actuel.or_fin_de_salle <= 0:
+		return
+	joueur.gagner_or(type_actuel.or_fin_de_salle)
+	hud.annoncer("+%d 🪙" % type_actuel.or_fin_de_salle, COULEUR_OR_FIN_DE_SALLE)
 
 
 # Les salles spéciales (coffre-fort de Midas, Parieur) remplacent parfois une porte, chacune

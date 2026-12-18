@@ -5,6 +5,8 @@
 # Courbe (étape 232, demande du 07/12/2026) : comme avant jusqu'au niveau 13 (20, 40, 60...),
 # puis chaque niveau demande 10 % de plus qu'avec l'ancienne courbe, en s'ajoutant
 # (× 1,1, puis × 1,21...) : environ le niveau 30 à la fin du monde 5 (voir docs/DESIGN.md).
+# Étape 299 (demande du 18/12/2026) : 19 % de plus par niveau au lieu de 10 %, pour finir une
+# partie (fin du Volcan) vers le niveau 24 au lieu de 27 ; le début ne change pas (niveau 13).
 class_name Experience
 extends Node
 
@@ -17,8 +19,8 @@ signal niveau_gagne(niveau: int)
 @export var experience_par_niveau: float = 20.0
 ## À partir de ce niveau, chaque niveau devient plus long que l'ancienne courbe...
 @export var niveau_debut_croissance: int = 13
-## ... de cette part en plus, qui se cumule à chaque niveau (0,1 : × 1,1, puis × 1,21...).
-@export var croissance_par_niveau: float = 0.1
+## ... de cette part en plus, qui se cumule à chaque niveau (0,19 : × 1,19, puis × 1,42...).
+@export var croissance_par_niveau: float = 0.19
 ## Points de vie maximum gagnés à chaque nouveau niveau (rendus tout de suite).
 @export var vie_par_niveau: float = 5.0
 
@@ -32,7 +34,8 @@ func necessaire() -> float:
 
 
 # L'expérience à atteindre pour passer d'un niveau donné au suivant (ex. niveau 13 : 260 ;
-# niveau 14 : 280 × 1,1 = 308 ; niveau 20 : 400 × 1,1^7 = 779 ; niveau 29 : 580 × 1,1^16 = 2665).
+# niveau 14 : 280 × 1,19 = 333 ; niveau 19 : 380 × 1,19^6 = 1079 ;
+# niveau 23 : 460 × 1,19^10 = 2620).
 func necessaire_au_niveau(un_niveau: int) -> float:
 	var de_base := experience_base + experience_par_niveau * (un_niveau - 1)
 	# pow(a, b) = a multiplié b fois par lui-même (pow(1.1, 2) = 1,21).

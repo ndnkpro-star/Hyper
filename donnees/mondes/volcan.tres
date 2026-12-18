@@ -49,6 +49,7 @@ type_boss = ExtResource("7_boss")
 mini_boss = ExtResource("20_mini_boss")
 multiplicateur_vie_ennemis = 2.5
 multiplicateur_experience = 2.5
+multiplicateur_degats_ennemis = 1.2
 materiau_sol = SubResource("Materiau_sol")
 materiau_murs = SubResource("Materiau_murs")
 materiau_obstacles = SubResource("Materiau_obstacles")

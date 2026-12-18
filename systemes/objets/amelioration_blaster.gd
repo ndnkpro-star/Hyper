@@ -31,11 +31,11 @@ extends Amelioration
 @export_group("Rayon")
 ## Le coup du combo qui lance le rayon pendant l'état (3 = le 3e).
 @export var numero_coup_rayon: int = 3
-## Le rayon : ses dégâts (33,25), sa longueur (portée), sa largeur (largeur_rectangle), son élément.
+## Le rayon : ses dégâts (39,9), sa longueur (portée), sa largeur (largeur_rectangle), son élément.
 @export var attaque_rayon: Attaque
 ## Les dégâts du rayon sont multipliés par ça contre un boss (mini-boss et M le Maudit compris).
 ## (Étape 248 : × 1,34 au lieu de × 2, et le rayon passe de 200 à 133 dégâts ; étape 249 : 66,5 ;
-## étape 274 : × 1, plus de bonus contre les boss ; étape 290 : 33,25 dégâts.)
+## étape 274 : × 1, plus de bonus contre les boss ; étape 290 : 33,25 ; étape 299 : 39,9 = +20 %.)
 @export var facteur_degats_boss: float = 1.0
 ## Les Brûlures posées par le rayon sur chaque ennemi touché.
 @export var cumuls_brulure_rayon: int = 5

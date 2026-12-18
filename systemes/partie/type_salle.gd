@@ -24,8 +24,11 @@ extends Resource
 @export var multiplicateur_experience: float = 1.0
 ## Si vrai, un coffre (1 trésor parmi 3) apparaît quand les ennemis sont vaincus.
 @export var contient_tresor: bool = false
-## L'or lâché par les ennemis de cette salle est multiplié par ce nombre (ex. 2 : « Combat doré »).
+## L'or lâché par les ennemis de cette salle est multiplié par ce nombre (1 = normal).
 @export var multiplicateur_or: float = 1.0
+## Or donné d'un coup quand la salle est terminée (0 = rien). Combat doré : 200 (étape 299,
+## à la place de l'ancien « Or × 4 »).
+@export var or_fin_de_salle: int = 0
 ## Nombre de coffres au trésor (si « Contient Tresor » est coché).
 @export var nombre_coffres: int = 1
 ## Un coffre spécial posé en plus, à la fin de la salle (ex. le trésor de Midas).

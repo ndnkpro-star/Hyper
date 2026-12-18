@@ -23,6 +23,6 @@ description = "Une ruée de 7 m, intouchable : 90 dégâts à chaque ennemi trav
 couleur = Color(0.7, 0.6, 1, 1)
 icone = "⚡"
 attaque = SubResource("Resource_attaque")
-recharge = 12.0
+recharge = 20.0
 scene_effet = ExtResource("5_effet")
 niveau_suivant = ExtResource("6_suivant")

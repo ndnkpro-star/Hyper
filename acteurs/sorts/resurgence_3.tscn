@@ -5,6 +5,6 @@
 [node name="Resurgence" type="Node3D"]
 script = ExtResource("1_script")
 duree = 10.0
-rayon = 4.0
+rayon = 5.0
 intervalle_orbes = 1.5
 jaillit_a_la_fin = true
