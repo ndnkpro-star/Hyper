@@ -6943,3 +6943,49 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
    ventre et glisse ; touché, le héros est projeté (et tombe s'il heurte un mur). Il rebondit sur les murs (2 fois)
    puis s'arrête, et laisse des plaques de glace où le héros glisse. Un coup de vent pendant la glissade : « Dévié ! ».
 5. Le Loup-garou (boss du Glacier) : son nouveau modèle, debout, avec sa tête de loup.
+
+## Étapes 299, 300 et 401 à 403 : le lot du 18/12/2026
+
+**Ce qu'on a fait**
+- **Étape 299 (réglages)** : Blaster +20 % ; un malus qui dure (brûlure, poison...) laisse toujours 1 PV au héros ;
+  Ruée d'orage : recharge 20 s ; courbe d'expérience plus raide (fin de partie vers le niveau 24) ; Combat doré :
+  +200 or à la fin au lieu de l'or × 4 ; Volcan plus clair, ennemis +20 % de dégâts, boss +50 % de PV ; Résurgence :
+  flaque +1 m de diamètre aux niveaux 2 et 3.
+- **Étape 300 (foudre)** : la Ruée d'orage niv. 2-3 foudroie les ennemis frôlés (1 m) ; Kirin 2 laisse un **Sol
+  chargé** tous les 2 foudroiements (+20 % de dégâts de foudre dedans) ; nouvel objet **💧 Pluie d'orage** (une orbe
+  d'eau tous les 10 éclairs).
+- **Étape 401** : les ennemis **accusent les coups** : flash blanc plus court, étincelles à la couleur de l'élément,
+  recul animé (pour tous les ennemis, avec ou sans modèle) et tremblement.
+- **Étapes 402-403** : l'élément **🔥💧 Ébullition** (Feu 7 + Eau 7) et ses deux cartes, **une seule à choisir** :
+  **🏹 The Lover** (appelé par le sort : il se met à l'abri, crée un Lien d'amour qui soigne et renforce, ou tire la
+  Flèche du cataclysme) et **🛡 The Loved** (il provoque les ennemis proches puis pose une zone de soin, toutes les 15 s).
+- **Numérotation** : les étapes 301 à 400 sont réservées à la copie de Nicolas ; on continue donc à **401**.
+
+**Notions apprises**
+- **Un statut qui ne vaut que pour un élément** : `Statut.element_des_degats_recus` : le « +20 % de dégâts subis »
+  du Sol chargé ne compte que si le coup porte la foudre. Le composant `Statuts` reçoit les éléments du coup.
+- **Une animation « par-dessus »** : le recul des ennemis ne touche que la position du modèle 3D (ou un petit
+  décalage du corps), jamais le déplacement de l'ennemi : il s'ajoute à ce que font déjà les autres animations,
+  sans les gêner. C'est un « ressort » : l'écart revient tout seul à 0.
+- **Une classe de base et des « crochets »** : `CompagnonAmour` fait tout ce qui est commun (vie, barre, coups reçus,
+  mort, suivre le héros, changer de salle) ; The Lover et The Loved ne remplacent que quelques fonctions (`_agir()`,
+  `_construire_corps()`, `_degats_recus()`...). Comme les ennemis avec `Ennemi`.
+- **Une machine à états** : The Lover passe d'un état à l'autre (ABRI → CANALISE_LIEN → LIEN → REPOS → ABRI...),
+  avec un compteur de temps remis à 0 à chaque changement. Chaque état dit ce qu'il fait et quand il s'arrête.
+- **Des cartes incompatibles** : `bonus_incompatibles` n'est écrit que dans `the_loved.tres` ; le jeu vérifie dans
+  les deux sens.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot avant de récupérer la mise à jour** (beaucoup de nouvelles classes : `SolCharge`, `ObjetOrbeEclairs`,
+   `ReactionCoup`, `SoinAllies`, `CompagnonAmour`, `TheLover`, `TheLoved`, `FlecheCataclysme`, `AppelCompagnon`,
+   `Provocation`, `ZoneSoinAmour`...), puis le rouvrir.
+2. Salle d'essai : frapper un ennemi avec l'épée, puis avec un coup de feu ou de foudre : il flashe en blanc, des
+   étincelles de la couleur de l'élément jaillissent, il se penche en arrière et tremble.
+3. Menu des outils : prendre la carte **The Lover** (catégorie Ébullition), puis lancer son sort : l'ange rose arrive.
+   Se faire toucher : il s'éloigne des ennemis, canalise 2 s (une boule rose grossit) et un lien rose le relie au héros
+   (+10 PV par seconde, « Lien d'amour » au-dessus du héros). Avec tous ses PV : il canalise 3 s (boule dorée) et tire
+   une grande flèche rose vers l'ennemi le plus solide.
+4. Prendre plutôt **The Loved** (dans une nouvelle salle d'essai) : il arrive tout de suite. Faire apparaître des
+   ennemis : « Provocation ! », une onde rouge, un « ! » sur chaque ennemi, qui ne vise plus que lui (bulle rose) ;
+   4 s plus tard, un disque rose de soin au sol pendant 6 s.
+5. Dans une vraie partie : un Combat doré donne « +200 🪙 » à la fin ; au Volcan, la salle est plus claire.

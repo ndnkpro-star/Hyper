@@ -488,3 +488,15 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   30 dégâts (4 ennemis au plus, 7 m), gouttes 12 dégâts, Métamorphose toutes les 8 s sur l'ennemi qui a le plus de
   PV (9 m) ; la fée grandit de 12 % par niveau. La grenouille sautille sur place (dessin seulement : l'ennemi ne
   bouge pas). En coop, les coéquipiers voient l'ennemi normal, pas la grenouille.
+- **Courbe d'expérience (étape 299)** : +19 % par niveau après le 13 pour finir vers le niveau 24 (estimation de
+  Claude d'après l'expérience des salles) : à vérifier sur de vraies parties.
+- **Sol chargé de Kirin 2 (étape 300)** : durée de 5 s choisie par Claude ; le statut n'agit que sur les coups qui
+  portent la foudre (les dégâts du statut « charge de foudre » eux-mêmes ne sont pas augmentés).
+- **Coups qui portent (étape 401)** : réglages à revoir en jouant (angle du recul 0,3 rad, glissade 0,18 m,
+  12 gerbes d'étincelles à la fois au plus) ; les très gros boss se penchent peu.
+- **The Lover / The Loved (étapes 402-403)** : chiffres choisis par Claude, à régler : PV (40 % et 60 % de ceux du
+  héros), Flèche du cataclysme 150 dégâts, abri à 5 m (4 s au plus), provocation 8 m. Formes simples (capsules) :
+  un vrai modèle plus tard (atelier 3D). En COOP : la provocation ne change rien (les ennemis sont dirigés par le
+  serveur, qui ne connaît pas The Loved), et les ennemis ne visent pas les compagnons des autres joueurs ; les
+  coéquipiers les voient (reflets) mais pas leurs soins. Le Lien d'amour vise l'allié qui a la plus petite PART de
+  ses PV (pas le plus petit nombre de PV).

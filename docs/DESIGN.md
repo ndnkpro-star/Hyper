@@ -1756,6 +1756,44 @@ héros :
     coéquipiers (l'expérience est commune, comme le lot de la Loterie).
   - Deux exemplaires (ou plus) s'additionnent. Chiffres « +15 or » et « +N XP » au-dessus du héros.
 
+- **Lot du 18/12/2026 (étapes 299, 300 et 401 à 403)** :
+  - **Réglages (étape 299)** : rayon du **Blaster** +20 % de dégâts (39,9) ; un **malus qui dure** (brûlure, poison,
+    saignement...) ne tue jamais le héros : il lui laisse toujours **1 PV** (`Joueur.PV_MIN_STATUTS`) ; **Ruée d'orage** :
+    recharge 12 → 20 s ; **courbe d'expérience** : +19 % par niveau après le niveau 13 (au lieu de +10 %) : une partie
+    finit vers le niveau **24** au lieu de 27 (choix de la personne : « ≈ 24 ») ; **Combat doré** : plus d'or × 4, mais
+    **+200 or** à la fin de la salle (`TypeSalle.or_fin_de_salle`) ; **Volcan** : plus clair (soleil plus fort, moins de
+    brume et de vignette), ennemis **+20 % de dégâts** (`Monde.multiplicateur_degats_ennemis`), boss du Volcan
+    **+50 % de PV** (Roi des cendres 12 096, Serpent des braises 12 960) ; **Résurgence** : flaque +1 m de diamètre au
+    niveau 2 (rayon 4,5 m) et encore au niveau 3 (5 m).
+  - **Foudre (étape 300)** : **Ruée d'orage niv. 2 et 3** : pendant la ruée, chaque ennemi à moins de **1 m** du héros
+    reçoit **1 éclair** (une fois par ruée ; « Ruée de l'éclair » de la demande = Ruée d'orage). **Kirin 2** : tous les
+    **2 foudroiements**, un **Sol chargé** de 3 m de diamètre naît sous l'ennemi frappé, pendant **5 s** (choix de
+    Claude) : les ennemis dedans prennent **+20 % de dégâts de FOUDRE** (statut `sol_charge.tres`,
+    `Statut.element_des_degats_recus`). Objet de foudre **💧 Pluie d'orage** (80 or, 35 Essence) : tous les
+    **10 éclairs** lancés par le joueur, une **orbe d'eau** naît sur l'ennemi frappé. Comptent comme éclairs : Mjölnir,
+    Kirin (éclairs et pendant la charge), Ruée d'orage niv. 2/3, éclairs de la Rouquine, Paratonnerre.
+  - **Coups qui portent (étape 401)** : déjà là avant : le **flash blanc** (raccourci à 0,1 s), le **recul** et le
+    geste « touché » du modèle, le **tremblement de l'écran** sur les gros coups. Ajoutés : des **étincelles** à la
+    couleur de l'élément du coup (blanc sans élément ; plusieurs éléments = les couleurs mêlées), un **recul animé**
+    pour TOUS les ennemis (le modèle se penche en arrière puis revient ; sans modèle, le corps glisse un peu), et un
+    **tremblement** de l'ennemi touché (choix de la personne : « Il tremble quand touché »). Plus fort pour un gros
+    coup, plus faible pour un ennemi lourd ou un boss.
+  - **🔥💧 Ébullition (étapes 402-403)** : élément combiné **Feu 7 + Eau 7**, sur le modèle d'Aquafulgur (cartes
+    seules). Deux cartes, **une seule des deux** (`Bonus.bonus_incompatibles`) :
+    - **🏹 The Lover** : le **lancer du sort** l'appelle ; il reste jusqu'à sa mort, puis **30 s** avant de pouvoir
+      revenir (au lancer suivant). 40 % des PV max du héros. Il cherche un **abri** (aucun ennemi à moins de 5 m ; au
+      bout de 4 s il agit quand même). **Lien d'amour** (si le héros ou lui est blessé) : 2 s de canalisation, puis un
+      lien rose de **6 s** avec l'allié qui a la plus petite **part** de ses PV : cet allié ET The Lover regagnent
+      **10 PV/s** (choix de la personne : « L'allié lié et The Lover »), l'allié fait **+20 % de dégâts**. **Flèche du
+      cataclysme** (héros et Lover à 100 %) : 3 s de canalisation, puis une flèche-cœur de **3 m** vers l'ennemi qui a
+      le plus de PV : **150 dégâts** Feu + Eau (choix de Claude), traverse les murs et transperce. 1 s de repos après.
+    - **🛡 The Loved** : arrive **dès qu'on prend la carte**, revient seul 30 s après sa mort. 60 % des PV max du héros.
+      **En boucle toutes les 15 s** (choix de la personne), dès qu'un ennemi est proche : **provocation** des ennemis à
+      moins de **8 m** (choix de Claude) pendant **4 s**, **-50 % de dégâts** pour lui ; puis **zone de soin** de **3 m**
+      de diamètre autour de lui : **30 PV/s pendant 6 s** au héros et aux alliés dedans (il y reste).
+    - En coop : les deux sont vus des coéquipiers (reflets) mais la provocation ne change rien aux ennemis du serveur
+      (voir PEAUFINAGE).
+
 ---
 
 ## À décider

@@ -260,6 +260,13 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 297 : le Porte-dalle (Ruines), 1er ennemi « protégé » : dalle cassée par une attaque chargée ou
     spéciale, Groggy 1,5 s, nouvelle dalle 10 s plus tard ; Rempart (mur de 8 s) où se cachent les archers.
   - [x] Étape 298 : le Phoque-bélier (Glacier) : glissade de poussée, 2 rebonds, traînée de verglas, dévié par le vent.
+  - [x] Étape 299 : réglages du 18/12 (Blaster +20 %, malus qui durent sans tuer, Ruée d'orage 20 s, courbe d'XP
+    ≈ niveau 24, Combat doré +200 or, Volcan plus clair / +20 % de dégâts / boss +50 % de PV, Résurgence +1 m).
+  - [x] Étape 300 : éclairs de la Ruée d'orage niv. 2-3, Sol chargé de Kirin 2, objet 💧 Pluie d'orage.
+  - [x] Étape 401 : les ennemis accusent les coups (flash, étincelles de l'élément, recul animé, tremblement).
+    (Étapes 301 à 400 : réservées à la copie de Nicolas.)
+  - [x] Étape 402 : élément 🔥💧 Ébullition (Feu 7 + Eau 7) et carte 🏹 The Lover (Lien d'amour, Flèche du cataclysme).
+  - [x] Étape 403 : carte 🛡 The Loved (provocation 8 m, zone de soin 30 PV/s), incompatible avec The Lover.
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

@@ -615,6 +615,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Salle.en_attente` retient les vagues ; `changement_en_cours` évite de partir deux fois.
 - Numérotation : les étapes faites dans la copie de Nicolas (fork Niicis/Hyper, coop...) sont numérotées à
   partir de 301, pour ne pas croiser celles de Noé.
+  Les étapes de Noé reprennent donc à **401** après la 300 (étape 401 = lot du 18/12/2026) : ne jamais réutiliser
+  un numéro de 301 à 400 dans cette copie.
 - Coop en ligne (étape 302, décisions dans DESIGN.md) : autoload `Reseau` (`systemes/reseau/reseau.gd`) :
   le PC B lance le jeu sans écran avec `-- --serveur` (WebSocket, port `Reseau.PORT` 8910, derrière un
   Cloudflare Tunnel https) ; les clients `Reseau.rejoindre(adresse, pseudo)` (wss ; adresse vide = lue dans `Reseau._adresse_du_serveur()`,
@@ -994,6 +996,28 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   (`niveaux/hub/arbre_competence.gd`, décor, export `Clairiere.arbre` qui réserve sa place).
   Étape 328 : `Spectre extends Ennemi` (`acteurs/ennemis/spectre.gd`, pose du corps selon `etat` dans `_process`) ;
   coups verrouillés du maître d'armes = `MenuArmes.COUP_SECRET` (« ??? ») à la place de leur nom.
+- Lot du 18/12/2026 (étapes 299, 300, 401 à 403) :
+  `Joueur.PV_MIN_STATUTS` (un malus qui dure ne tue jamais le héros, dans `subir_degats_statut`) ; `TypeSalle.or_fin_de_salle`
+  (Combat doré, `partie._donner_l_or_de_fin_de_salle()`) ; `Monde.multiplicateur_degats_ennemis` (× dans
+  `Salle.multiplicateur_degats`). `Statut.element_des_degats_recus` : `degats_recus_en_plus` seulement pour un coup de cet
+  élément (`Statuts.facteur_degats_recus(elements)`, l'ennemi passe `coup.elements`). Sol chargé de Kirin 2 = `SolCharge`
+  (`acteurs/effets/sol_charge.gd`, `poser(parent, point, rayon, duree, statut)`, groupe `pieges`). Éclairs comptés pour
+  l'objet Pluie d'orage : `ObjetOrbeEclairs.noter_eclair(joueur, cible)` (static) : à appeler pour TOUT nouvel éclair du
+  joueur (déjà dans `Eclair.frapper`, `PouvoirsRouquine`, `Paratonnerre`). Ruée d'orage niv. 2-3 : `RueeOrage.attaque_eclairs`.
+  Coups reçus des ennemis : `ReactionCoup.reagir(ennemi, coup)` (`acteurs/ennemis/reaction_coup.gd` : flash, étincelles
+  à la couleur des éléments, recul animé sur `modele_anime.instance_modele` ou décalage du `corps`, tremblement) :
+  appelé par `Ennemi.recevoir_coup` et `AnneauSerpent` ; `ennemi.gd` est à 997 lignes.
+  Élément Ébullition (`donnees/elements/ebullition.tres`) : cartes `AmeliorationCompagnon extends Amelioration`
+  (`part_vie`, `delai_retour`, crochets `vient_au_sort()`, `creer_compagnon()`) → `AppelCompagnon` (nœud du joueur,
+  `ajouter()`/`de()`, un seul compagnon, retour après `delai_retour`) → `CompagnonAmour extends CharacterBody3D`
+  (`acteurs/allies/compagnon_amour.gd` : base des compagnons, crochets `_agir(delta)`, `_construire_corps()`,
+  `_degats_recus()`, `_avant_de_partir()`, `_quand_la_salle_change()` ; outils `_ajouter_forme()`, `_au_sol()`,
+  `_direction_vers()`, `_ennemis_autour()`). `TheLover` (états ABRI / CANALISE_LIEN / LIEN / CANALISE_FLECHE / REPOS,
+  `FlecheCataclysme.tirer(...)`, statut `lien_d_amour.tres`) ; `TheLoved` (`provoque`, `ZoneSoinAmour.poser(...)`).
+  Soins des alliés : `SoinAllies` (static : `allies_de(joueur)`, `part_de_vie()`, `soigner()`, `le_plus_blesse()`) ;
+  tout allié qui a des PV doit avoir `vie`, `vie_max`, `soigner(montant)` et `statuts`. Provocation : `Provocation`
+  (static, meta `provoque_par` sur l'ennemi, lue au début d'`Ennemi._choisir_cible()`) : tout nouveau choix de cible
+  d'un ennemi doit la respecter.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
   « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`
