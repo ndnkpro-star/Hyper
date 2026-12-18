@@ -10,7 +10,8 @@
 # Un nouveau nuage ne peut commencer à se former que 30 s après la fin du précédent : pendant
 # ce temps, les orbes d'eau restent au sol, normales (soin ou dégâts au contact).
 # Kirin 2 est une 2e carte de la même sorte, aux réglages plus forts : c'est la DERNIÈRE carte
-# Kirin prise qui règle le nuage.
+# Kirin prise qui règle le nuage. Kirin 2 ajoute le SOL CHARGÉ (étape 300) : tous les 2
+# foudroiements, une zone de 3 m sous l'ennemi frappé, où la foudre fait +20 % de dégâts.
 # Ce fichier ne contient que les RÉGLAGES : le nuage lui-même est le nœud NuageKirin
 # (acteurs/effets/nuage_kirin.gd), ajouté au joueur quand il prend la carte.
 class_name AmeliorationKirin
@@ -43,6 +44,17 @@ extends Amelioration
 @export var degats_foudroiement: float = 100.0
 ## Rayon (m) de la zone touchée autour du point où tombe l'éclair.
 @export var rayon_foudroiement: float = 3.5
+
+@export_group("Le sol chargé (Kirin 2, étape 300)")
+## Tous les ... foudroiements, une zone électrisée naît sous l'ennemi frappé (0 = jamais).
+@export var foudroiements_par_zone: int = 0
+## Rayon (m) de la zone (1,5 = 3 m de diamètre).
+@export var rayon_zone: float = 1.5
+## Durée (s) de la zone.
+@export var duree_zone: float = 5.0
+## Le statut posé sur les ennemis dans la zone (donnees/statuts/sol_charge.tres : +20 % de
+## dégâts des coups de foudre).
+@export var statut_zone: Statut
 
 
 func appliquer(joueur: Joueur) -> void:

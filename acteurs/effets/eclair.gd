@@ -1,8 +1,9 @@
 # eclair.gd
 # « L'éclair » (étape 170) : un éclair frappe un ennemi d'un coup du joueur. Son attaque est
 # dans donnees/attaques/eclair.tres : 30 dégâts et la foudre (donc 1 charge de foudre).
-# Utilisé par Mjölnir (un éclair tombe du ciel sur l'ennemi étourdi) et par le nuage de Kirin
-# pendant qu'il se charge (étape 255 : un éclair toutes les 5 orbes).
+# Utilisé par Mjölnir (un éclair tombe du ciel sur l'ennemi étourdi), par le nuage de Kirin
+# pendant qu'il se charge (étape 255 : un éclair toutes les 5 orbes), par la Rouquine et par la
+# Ruée d'orage niveaux 2 et 3 (étape 300). Chaque éclair compte pour l'objet Pluie d'orage.
 # (Avant l'étape 216, les orbes de Kirin en lançaient aussi, et Kirin 2 les faisait passer
 # par une orbe d'eau : Kirin est maintenant un nuage, voir acteurs/effets/nuage_kirin.gd.)
 # Ce n'est pas un nœud : juste des fonctions « static », appelées par Eclair.frapper(...).
@@ -28,6 +29,9 @@ static func frapper(joueur: Joueur, cible: Ennemi, attaque: Attaque, depart: Vec
 	if source != null:
 		joueur.preparer_coup(coup, -1, 0)
 	cible.recevoir_coup(coup)
+	# Objet Pluie d'orage (étape 300) : tous les 10 éclairs, une orbe d'eau.
+	if source != null:
+		ObjetOrbeEclairs.noter_eclair(joueur, cible)
 
 
 # Un point dans le ciel, au-dessus de la cible (un peu de côté, pour que l'éclair se voie).

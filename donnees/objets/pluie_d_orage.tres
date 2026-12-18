@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ObjetOrbeEclairs" format=3 uid="uid://cb3nt86a2ob2f"]
+
+[ext_resource type="Script" uid="uid://dvij8w6jdxbon" path="res://systemes/objets/objet_orbe_eclairs.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bak0drucnkglq" path="res://donnees/elements/eau.tres" id="2_eau"]
+[ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="3_foudre"]
+
+[resource]
+script = ExtResource("1_script")
+eclairs_par_orbe = 10
+element_orbe = ExtResource("2_eau")
+famille = ExtResource("3_foudre")
+prix = 80
+nom = "Pluie d'orage"
+description = "Tous les 10 éclairs que tu lances, une orbe d'eau apparaît près de l'ennemi frappé."
+couleur = Color(0.7, 0.6, 1, 1)
+icone = "💧"

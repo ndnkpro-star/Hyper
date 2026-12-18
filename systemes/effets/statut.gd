@@ -44,6 +44,9 @@ extends Resource
 @export_range(0.1, 3.0) var facteur_vitesse_attaque: float = 1.0
 ## Le porteur subit plus de dégâts des coups (0.2 = +20 %). Ex. « Fragilisé » (Coupe-vent).
 @export var degats_recus_en_plus: float = 0.0
+## Si rempli, « degats_recus_en_plus » ne compte que pour les coups qui portent CET élément
+## (étape 300 : le Sol chargé de Kirin 2, +20 % de dégâts de foudre).
+@export var element_des_degats_recus: Element
 ## Multiplie les dégâts DIRECTS (les coups, pas les brûlures...) infligés par le joueur qui le
 ## porte. Ex. Bouclier de feu : 0,7 (30 % de moins).
 @export var facteur_degats_infliges: float = 1.0

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://boyo858m4ogce"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="2_foudre"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Sol chargé"
+tag = &"sol_charge"
+couleur = Color(0.35, 0.65, 1, 1)
+duree = 0.8
+degats_recus_en_plus = 0.2
+element_des_degats_recus = ExtResource("2_foudre")
+cumuls_max = 1

@@ -176,10 +176,16 @@ func cumuls_de(statut: Statut) -> int:
 
 
 # Les coups reçus par le porteur sont multipliés par ce nombre (ex. Fragilisé : × 1,2).
-func facteur_degats_recus() -> float:
+# « elements » : les éléments du coup reçu. Un statut qui ne vaut que pour un élément
+# (Statut.element_des_degats_recus, ex. le Sol chargé : la foudre) n'agit que s'il y est.
+func facteur_degats_recus(elements: Array[Element] = []) -> float:
 	var facteur := 1.0
 	for valeur in actifs.values():
-		facteur *= 1.0 + (valeur as StatutActif).statut.degats_recus_en_plus
+		var statut := (valeur as StatutActif).statut
+		if statut.element_des_degats_recus != null \
+				and not elements.has(statut.element_des_degats_recus):
+			continue
+		facteur *= 1.0 + statut.degats_recus_en_plus
 	return facteur
 
 

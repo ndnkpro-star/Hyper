@@ -70,6 +70,8 @@ var orbes_en_vol: int = 0
 var eclairs_en_attente: int = 0
 var foudroiements_en_attente: int = 0
 var temps_avant_foudroiement: float = 0.0
+# Foudroiements faits depuis le dernier Sol chargé (Kirin 2, étape 300).
+var foudroiements_faits: int = 0
 # Pendant la pluie : le temps écoulé depuis le dernier soin, et depuis le dernier foudroiement.
 var temps_soin: float = 0.0
 var temps_foudroiement: float = 0.0
@@ -315,7 +317,20 @@ func _foudroyer() -> bool:
 		# Un coup du joueur (partie -1 : ni l'arme ni un sort) : ses bonus et objets comptent.
 		joueur.preparer_coup(coup, -1, 0)
 		ennemi.recevoir_coup(coup)
+	_charger_le_sol(parent, point)
 	return true
+
+
+# Kirin 2 : tous les « foudroiements_par_zone » foudroiements, le sol s'électrise sous l'ennemi
+# frappé (voir SolCharge).
+func _charger_le_sol(parent: Node, point: Vector3) -> void:
+	if reglages.foudroiements_par_zone <= 0:
+		return
+	foudroiements_faits += 1
+	if foudroiements_faits < reglages.foudroiements_par_zone:
+		return
+	foudroiements_faits = 0
+	SolCharge.poser(parent, point, reglages.rayon_zone, reglages.duree_zone, reglages.statut_zone)
 
 
 # L'ennemi qui a le plus d'ennemis dans la zone autour de lui (à égalité, le plus proche du

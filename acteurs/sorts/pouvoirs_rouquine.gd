@@ -66,6 +66,7 @@ func _eclairs(fee: Rouquine) -> bool:
 		TraitLumineux.eclair(lieu, depart, ennemi.global_position + Vector3.UP, COULEUR_ECLAIR)
 		DisqueExplosion.afficher(lieu, ennemi.global_position, Eclair.RAYON_IMPACT, COULEUR_ECLAIR)
 		fee.frapper_ennemi(ennemi, ATTAQUE_ECLAIR, depart, ATTAQUE_ECLAIR.degats * fee.renfort)
+		ObjetOrbeEclairs.noter_eclair(fee.joueur, ennemi)
 	return true
 
 

@@ -533,7 +533,7 @@ func _toucher_les_cibles() -> void:
 # avec le Champ électrique...
 func _multiplicateur_degats_recus(coup: Coup) -> float:
 	# Ses statuts peuvent le rendre plus fragile (ex. Fragilisé, posé par le Coupe-vent).
-	var facteur := statuts.facteur_degats_recus()
+	var facteur := statuts.facteur_degats_recus(coup.elements)
 	if coup.source is Joueur:
 		var bonus := (coup.source as Joueur).bonus_degats_par_cumul
 		for cle: Variant in bonus:

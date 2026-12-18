@@ -4,6 +4,8 @@
 # et il traverse les ennemis : chacun reçoit l'attaque du sort (une fois). Là où il s'arrête, une
 # explosion de foudre de « rayon_explosion » m frappe encore avec l'attaque du sort : un ennemi
 # traversé puis pris dans l'explosion est donc touché deux fois.
+# Niveaux 2 et 3 (étape 300) : pendant la ruée, chaque ennemi à moins de « rayon_eclairs » m
+# du héros reçoit aussi UN éclair (« attaque_eclairs » = l'Éclair : 30 dégâts, 1 charge de foudre).
 # Niveau 3 : « statut_traversee » (Étourdi) est posé sur les ennemis traversés.
 class_name RueeOrage
 extends EffetSort
@@ -28,6 +30,10 @@ const TAILLE_BOULE: float = 1.4
 ## Statut posé sur chaque ennemi traversé (vide = rien). Les ennemis qui ne sont pas étourdis
 ## par les coups (golem de glace...) n'en reçoivent pas.
 @export var statut_traversee: Statut = null
+## L'éclair reçu par les ennemis tout près du héros pendant la ruée (vide = aucun ; niveaux 2 et 3).
+@export var attaque_eclairs: Attaque = null
+## Distance (m) au héros sous laquelle un ennemi reçoit l'éclair (une fois par ruée).
+@export var rayon_eclairs: float = 1.0
 
 var depart: Vector3 = Vector3.ZERO
 var arrivee: Vector3 = Vector3.ZERO
@@ -36,6 +42,8 @@ var temps: float = 0.0
 var attaque_traversee: Attaque = null
 # Les ennemis déjà traversés (chacun n'est touché qu'une fois en chemin).
 var deja_touches: Dictionary = {}
+# Les ennemis qui ont déjà reçu leur éclair pendant cette ruée.
+var deja_foudroyes: Dictionary = {}
 # Les ennemis que le héros traverse (exceptions de collision, retirées à la fin).
 var corps_traverses: Array[PhysicsBody3D] = []
 var boule: MeshInstance3D = null
@@ -132,6 +140,19 @@ func _toucher_en_chemin() -> void:
 			continue
 		deja_touches[cle] = true
 		frapper_ennemi(ennemi, attaque_traversee, ici - direction)
+	_foudroyer_les_voisins(ici)
+
+
+# Niveaux 2 et 3 : un éclair tombe du ciel sur chaque ennemi tout près du héros (une fois).
+func _foudroyer_les_voisins(ici: Vector3) -> void:
+	if attaque_eclairs == null:
+		return
+	for ennemi in ennemis_autour(ici, rayon_eclairs):
+		var cle := ennemi.get_instance_id()
+		if deja_foudroyes.has(cle):
+			continue
+		deja_foudroyes[cle] = true
+		Eclair.frapper(joueur, ennemi, attaque_eclairs, Eclair.depuis_le_ciel(ennemi))
 
 
 # Arrivée : explosion de foudre (un éclair tombe du ciel) et trait de foudre sur le chemin.

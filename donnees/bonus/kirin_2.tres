@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://bb5lhmsqk1es8" path="res://donnees/elements/aquafulgur.tres" id="3_ref"]
 [ext_resource type="Resource" uid="uid://cxsjri45xxabx" path="res://donnees/bonus/kirin.tres" id="4_ref"]
 [ext_resource type="Resource" uid="uid://kh3b138mlytv" path="res://donnees/attaques/eclair.tres" id="5_ref"]
+[ext_resource type="Resource" uid="uid://boyo858m4ogce" path="res://donnees/statuts/sol_charge.tres" id="6_ref"]
 
 [resource]
 script = ExtResource("1_script")
@@ -19,9 +20,13 @@ intervalle_foudroiements = 5.0
 attaque_foudroiement = ExtResource("2_ref")
 degats_foudroiement = 150.0
 rayon_foudroiement = 3.5
+foudroiements_par_zone = 2
+rayon_zone = 1.5
+duree_zone = 5.0
+statut_zone = ExtResource("6_ref")
 element_requis = ExtResource("3_ref")
 bonus_requis = ExtResource("4_ref")
 nom = "Kirin 2"
-description = "Le nuage de Kirin contient 50 orbes et pleut 50 s. La pluie soigne 10 PV toutes les 2 s et les foudroiements font 150 dégâts."
+description = "Nuage de 50 orbes, pluie de 50 s : soin 10 PV / 2 s, foudroiements de 150. Tous les 2, un sol chargé : foudre +20 %."
 couleur = Color(0.3, 0.6, 1, 1)
 icone = "🐉"

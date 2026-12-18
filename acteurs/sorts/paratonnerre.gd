@@ -81,6 +81,7 @@ func _foudroyer() -> void:
 			lieu_des_effets(), ennemi.global_position, Eclair.RAYON_IMPACT, COULEUR
 		)
 		frapper_ennemi(ennemi, sort.attaque, global_position)
+		ObjetOrbeEclairs.noter_eclair(joueur, ennemi)
 
 
 # Les « nombre_cibles » ennemis les plus proches, à portée.
