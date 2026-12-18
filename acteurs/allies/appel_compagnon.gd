@@ -20,7 +20,7 @@ var avant_retour: float = 0.0
 static func ajouter(le_joueur: Joueur, ses_reglages: AmeliorationCompagnon) -> void:
 	var appel := de(le_joueur)
 	if appel != null:
-		appel.reglages = ses_reglages
+		appel._changer_de_carte(ses_reglages)
 		return
 	appel = AppelCompagnon.new()
 	appel.name = NOM_NOEUD
@@ -63,6 +63,20 @@ func _quand_sort_lance(_sort: Sort) -> void:
 			reglages.couleur)
 		return
 	_faire_venir()
+
+
+# Une autre carte de compagnon (seulement au bac à sable : les deux cartes sont incompatibles) :
+# l'ancien compagnon s'en va, le nouveau peut venir tout de suite.
+func _changer_de_carte(ses_reglages: AmeliorationCompagnon) -> void:
+	if ses_reglages == reglages:
+		return
+	reglages = ses_reglages
+	if compagnon != null and is_instance_valid(compagnon):
+		compagnon.renvoyer()
+	compagnon = null
+	avant_retour = 0.0
+	if not reglages.vient_au_sort():
+		_faire_venir.call_deferred()
 
 
 func _faire_venir() -> void:

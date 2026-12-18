@@ -1,0 +1,180 @@
+# the_loved.gd
+# THE LOVED (carte de l'élément Ébullition, étape 403) : un gardien rose au bouclier en cœur,
+# allié du héros. Il arrive dès qu'on prend la carte (AppelCompagnon), reste jusqu'à sa mort,
+# et revient tout seul 30 s après. Toutes les 15 s, dès qu'un ennemi est proche :
+# 1. PROVOCATION (4 s) : tous les ennemis à moins de 8 m ne visent plus que lui (Provocation),
+#    et il ne prend que la moitié des dégâts (bulle rose autour de lui) ;
+# 2. ZONE DE SOIN (6 s) : il pose autour de lui un disque de 3 m de diamètre (ZoneSoinAmour) :
+#    chaque seconde, le héros et ses alliés qui sont dedans regagnent 30 PV. Il y reste.
+# Le reste du temps, il suit le héros. Tous ses réglages sont dans sa carte (AmeliorationTheLoved).
+class_name TheLoved
+extends CompagnonAmour
+
+enum Etat { SUIVI, PROVOCATION, SOIN }
+
+const COULEUR_CORPS: Color = Color(0.9, 0.36, 0.52)
+const COULEUR_PEAU: Color = Color(1.0, 0.86, 0.76)
+const COULEUR_BOUCLIER: Color = Color(1.0, 0.3, 0.45)
+const COULEUR_OR: Color = Color(1.0, 0.85, 0.35)
+const COULEUR_BULLE: Color = Color(1.0, 0.45, 0.65, 0.28)
+const COULEUR_PROVOQUES: Color = Color(1.0, 0.35, 0.35)
+const INTERVALLE_RAPPEL: float = 1.0
+const DUREE_ONDE: float = 0.45
+
+# Vrai pendant sa provocation (lu par Provocation.est_provoque()).
+var provoque: bool = false
+var etat: Etat = Etat.SUIVI
+var temps_etat: float = 0.0
+# Secondes avant la prochaine provocation (la 1re : dès qu'un ennemi est proche).
+var avant_cycle: float = 0.0
+var avant_rappel: float = 0.0
+var temps_total: float = 0.0
+var bulle: MeshInstance3D
+var onde: MeshInstance3D
+var temps_onde: float = -1.0
+
+
+func _agir(delta: float) -> Vector3:
+	var r := reglages as AmeliorationTheLoved
+	temps_etat += delta
+	temps_total += delta
+	avant_cycle -= delta
+	match etat:
+		Etat.PROVOCATION:
+			# Les ennemis qui s'approchent pendant la provocation sont provoqués aussi.
+			avant_rappel -= delta
+			if avant_rappel <= 0.0:
+				avant_rappel = INTERVALLE_RAPPEL
+				Provocation.provoquer(self, global_position, r.rayon_provocation)
+			var proche := _ennemi_le_plus_proche()
+			if proche != null:
+				_tourner_vers(proche.global_position - global_position, delta)
+			if temps_etat >= r.duree_provocation:
+				_poser_la_zone_de_soin(r)
+			return Vector3.ZERO
+		Etat.SOIN:
+			if temps_etat >= r.duree_soin:
+				_changer_etat(Etat.SUIVI)
+			return Vector3.ZERO
+	if avant_cycle <= 0.0 and _un_ennemi_proche(r):
+		_provoquer(r)
+		return Vector3.ZERO
+	return _suivre_le_joueur(delta)
+
+
+# Il ne provoque que s'il y a un ennemi près de lui ou du héros.
+func _un_ennemi_proche(r: AmeliorationTheLoved) -> bool:
+	return not _ennemis_autour(global_position, r.rayon_provocation).is_empty() \
+		or not _ennemis_autour(joueur.global_position, r.rayon_provocation).is_empty()
+
+
+func _provoquer(r: AmeliorationTheLoved) -> void:
+	_changer_etat(Etat.PROVOCATION)
+	avant_cycle = r.intervalle_cycle
+	avant_rappel = INTERVALLE_RAPPEL
+	provoque = true
+	bulle.visible = true
+	temps_onde = 0.0
+	onde.visible = true
+	ChiffreDegats.afficher_texte(self, "Provocation !", _couleur())
+	for ennemi in Provocation.provoquer(self, global_position, r.rayon_provocation):
+		ChiffreDegats.afficher_texte(ennemi, "!", COULEUR_PROVOQUES)
+
+
+func _poser_la_zone_de_soin(r: AmeliorationTheLoved) -> void:
+	_finir_la_provocation()
+	_changer_etat(Etat.SOIN)
+	ZoneSoinAmour.poser(joueur, global_position, r.rayon_soin, r.soin_par_seconde, r.duree_soin)
+	ChiffreDegats.afficher_texte(self, "Zone de soin", ZoneSoinAmour.COULEUR_BORD)
+
+
+func _finir_la_provocation() -> void:
+	provoque = false
+	bulle.visible = false
+
+
+func _changer_etat(nouvel_etat: Etat) -> void:
+	etat = nouvel_etat
+	temps_etat = 0.0
+
+
+# Pendant sa provocation, il ne prend que la moitié des dégâts.
+func _degats_recus(degats: float) -> float:
+	if provoque:
+		return degats * (1.0 - (reglages as AmeliorationTheLoved).reduction_degats)
+	return degats
+
+
+func _quand_la_salle_change() -> void:
+	_finir_la_provocation()
+	_changer_etat(Etat.SUIVI)
+
+
+func _avant_de_partir() -> void:
+	_finir_la_provocation()
+
+
+# --- Dessin ----------------------------------------------------------------------------------
+
+func _mettre_a_jour_visuel(delta: float) -> void:
+	super(delta)
+	if bulle.visible:
+		bulle.scale = Vector3.ONE * (1.0 + 0.05 * sin(temps_total * 8.0))
+	# L'onde de la provocation : un anneau qui s'élargit jusqu'au bord de la zone provoquée.
+	if temps_onde >= 0.0:
+		temps_onde += delta
+		var avancee := clampf(temps_onde / DUREE_ONDE, 0.0, 1.0)
+		var rayon := lerpf(0.5, (reglages as AmeliorationTheLoved).rayon_provocation, avancee)
+		onde.scale = Vector3(rayon, 1.0, rayon)
+		if avancee >= 1.0:
+			temps_onde = -1.0
+			onde.visible = false
+
+
+func _construire_corps() -> void:
+	var corps := CapsuleMesh.new()
+	corps.radius = 0.32
+	corps.height = 1.05
+	_ajouter_forme(corps, COULEUR_CORPS, Vector3(0.0, 0.6, 0.0))
+	var tete := SphereMesh.new()
+	tete.radius = 0.21
+	tete.height = 0.42
+	_ajouter_forme(tete, COULEUR_PEAU, Vector3(0.0, 1.3, 0.0))
+	var couronne := TorusMesh.new()
+	couronne.inner_radius = 0.13
+	couronne.outer_radius = 0.18
+	_ajouter_forme(couronne, COULEUR_OR, Vector3(0.0, 1.47, 0.0), true)
+	_construire_le_bouclier()
+	# La bulle de la provocation (cachée le reste du temps).
+	var forme_bulle := SphereMesh.new()
+	forme_bulle.radius = 0.95
+	forme_bulle.height = 1.9
+	bulle = _ajouter_forme(forme_bulle, COULEUR_BULLE, Vector3(0.0, 0.8, 0.0), true)
+	(bulle.material_override as StandardMaterial3D).transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	bulle.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	bulle.visible = false
+	# L'onde au sol (anneau de rayon 1, agrandi jusqu'au rayon de provocation).
+	var forme_onde := TorusMesh.new()
+	forme_onde.inner_radius = 0.93
+	forme_onde.outer_radius = 1.0
+	forme_onde.rings = 40
+	forme_onde.ring_segments = 4
+	onde = _ajouter_forme(forme_onde, COULEUR_PROVOQUES, Vector3(0.0, 0.08, 0.0), true)
+	onde.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	onde.visible = false
+
+
+# Le bouclier en cœur, devant lui : deux boules et un cône, aplatis.
+func _construire_le_bouclier() -> void:
+	for cote: float in [-1.0, 1.0]:
+		var lobe := SphereMesh.new()
+		lobe.radius = 0.17
+		lobe.height = 0.34
+		var forme := _ajouter_forme(lobe, COULEUR_BOUCLIER, Vector3(0.12 * cote, 0.88, -0.4))
+		forme.scale = Vector3(1.0, 1.0, 0.35)
+	var pointe := CylinderMesh.new()
+	pointe.top_radius = 0.29
+	pointe.bottom_radius = 0.0
+	pointe.height = 0.38
+	var forme_pointe := _ajouter_forme(pointe, COULEUR_BOUCLIER, Vector3(0.0, 0.66, -0.4))
+	forme_pointe.scale = Vector3(1.0, 1.0, 0.35)

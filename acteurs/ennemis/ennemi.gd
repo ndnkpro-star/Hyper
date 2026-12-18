@@ -882,6 +882,8 @@ func _est_visable(noeud: Node3D) -> bool:
 # Sa cible : le joueur, ou l'allié le plus proche s'il est nettement plus près que le joueur
 # (Buddy attire les ennemis qui l'entourent). null si le joueur n'est plus là (mort).
 func _choisir_cible() -> Node3D:
+	if Provocation.est_provoque(self):  # Provoqué par The Loved (étape 403) : c'est lui qu'il vise.
+		return Provocation.cible_imposee(self)
 	# Le joueur le plus proche (en coop, il y en a plusieurs sur le serveur).
 	var meilleure: Node3D = null
 	var meilleure_distance := INF

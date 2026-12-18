@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AmeliorationTheLoved" format=3 uid="uid://4l4v7awku2m1"]
+
+[ext_resource type="Script" uid="uid://cfky2by8ke3vm" path="res://systemes/objets/amelioration_the_loved.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://tthyrb33i0oa" path="res://donnees/elements/ebullition.tres" id="2_ebullition"]
+[ext_resource type="Resource" uid="uid://c5x4eeml3ak7m" path="res://donnees/bonus/the_lover.tres" id="3_the_lover"]
+
+[resource]
+script = ExtResource("1_script")
+rayon_provocation = 8.0
+duree_provocation = 4.0
+reduction_degats = 0.5
+intervalle_cycle = 15.0
+rayon_soin = 1.5
+soin_par_seconde = 30.0
+duree_soin = 6.0
+part_vie = 0.6
+delai_retour = 30.0
+element_requis = ExtResource("2_ebullition")
+nom = "The Loved"
+description = "The Loved te rejoint. Toutes les 15 s, il provoque les ennemis proches (4 s, -50 % de dégâts), puis soigne 30 PV/s autour de lui pendant 6 s."
+couleur = Color(1, 0.55, 0.7, 1)
+icone = "🛡"
+bonus_incompatibles = Array[Resource]([ExtResource("3_the_lover")])
