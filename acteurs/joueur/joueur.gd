@@ -18,6 +18,9 @@ signal bonus_ajoute
 ## Émis quand le héros encaisse vraiment un coup (ni esquivé, ni évité) : la fée du sort
 ## Rouquine disparaît (étape 288).
 signal coup_recu(coup: Coup)
+# Projeté par une attaque de poussée (étape 295) : phase VOL au départ, CHOC contre un mur
+# (ProjectionJoueur.Phase). Envoyé aux coéquipiers en coop, pour qu'ils voient la chute.
+signal projete(phase: int)
 
 # Vitesse à laquelle le recul (après un coup reçu) s'arrête.
 const FREINAGE_RECUL: float = 25.0
@@ -64,6 +67,9 @@ var invulnerable: bool = false
 # ni attaquer, ni rouler, ni lancer de sort, et rien ne le touche. Son modèle est soulevé de
 # pilote.hauteur_du_heros() mètres.
 var pilote: EffetSort = null
+# Projeté par une attaque de poussée (étape 295) : vol, choc, chute, relevé. null = rien.
+# Pendant tout ce temps, il est intouchable et ne peut rien faire (voir ProjectionJoueur).
+var projection: ProjectionJoueur = null
 # Secondes de protection restantes (aucun dégât, ni coup ni statut), réglées par le HUD après
 # le choix d'une montée de niveau (voir PROTECTION_APRES_NIVEAU).
 var protection_restante: float = 0.0
@@ -182,7 +188,7 @@ func _physics_process(delta: float) -> void:
 	# 1. Lire les commandes (plus aucune une fois mort, ou pendant un étourdissement).
 	var direction := Vector3.ZERO
 	var pilote_actif := is_instance_valid(pilote)
-	if not est_mort and not statuts.est_immobilise() and not pilote_actif:
+	if not est_mort and not statuts.est_immobilise() and not pilote_actif and projection == null:
 		direction = direction_commandes()
 
 	# 2. Vitesse horizontale = notre marche + l'élan (attaque, roulade) + le recul d'un coup reçu.
@@ -191,6 +197,11 @@ func _physics_process(delta: float) -> void:
 	var marche := _glisser(direction * vitesse_marche, delta)
 	velocity.x = marche.x + elan.x + recul.x
 	velocity.z = marche.z + elan.z + recul.z
+	# Projeté (poussée) : c'est la projection qui donne la vitesse.
+	if projection != null:
+		var vol := projection.vitesse(delta)
+		velocity.x = vol.x
+		velocity.z = vol.z
 	# move_toward() rapproche le recul de zéro : il s'éteint en douceur.
 	recul = recul.move_toward(Vector3.ZERO, FREINAGE_RECUL * delta)
 	protection_restante = maxf(protection_restante - delta, 0.0)
@@ -221,6 +232,9 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		# 5 bis. Les ennemis heurtés sont poussés doucement : encerclé, on n'est jamais bloqué.
 		_pousser_les_ennemis(mouvement_voulu)
+		# 5 ter. Projeté : a-t-il heurté un mur ? (vrai quand il reprend la main)
+		if projection != null and projection.apres_le_mouvement(self, delta):
+			projection = null
 
 	# 6. Couleur : rouge juste après un coup reçu, plus claire pendant l'invulnérabilité,
 	# teintée par les statuts (orange en brûlure, jaune quand on est étourdi...).
@@ -259,6 +273,9 @@ func direction_regard() -> Vector3:
 # Arrête net ce qui était en cours (roulade, attaque, recul après un coup reçu).
 # Appelée quand on change de salle : on repart proprement depuis l'entrée.
 func arreter_actions() -> void:
+	if projection != null and modele_anime != null:
+		modele_anime.arreter_action()
+	projection = null
 	roulade.arreter()
 	combat.interrompre()
 	elan = Vector3.ZERO
@@ -270,7 +287,7 @@ func arreter_actions() -> void:
 # l'ennemi le plus proche, s'il y en a un à moins de « portee » mètres.
 # Rien ne se passe pendant qu'un coup frappe ou qu'on roule (on ne peut pas tourner).
 func viser_ennemi_proche(portee: float) -> void:
-	if est_mort or not peut_tourner or statuts.est_immobilise():
+	if est_mort or not peut_tourner or statuts.est_immobilise() or projection != null:
 		return
 	var cible: Node3D = null
 	var distance_min := portee
@@ -293,13 +310,13 @@ func viser_ennemi_proche(portee: float) -> void:
 # Le joueur peut-il attaquer ? (pas mort, pas en pleine roulade, pas étourdi)
 func peut_agir() -> bool:
 	return not est_mort and not roulade.en_cours and not statuts.est_immobilise() \
-		and not is_instance_valid(pilote)
+		and not is_instance_valid(pilote) and projection == null
 
 
 # Le joueur peut-il être touché ? (les flèches traversent un joueur qui roule)
 func peut_etre_touche() -> bool:
 	return not est_mort and not invulnerable and protection_restante <= 0.0 \
-		and not is_instance_valid(pilote)
+		and not is_instance_valid(pilote) and projection == null
 
 
 # Applique un bonus (carte de niveau, trésor, achat), et s'en souvient.
@@ -500,8 +517,9 @@ func soigner(montant: float, depuis_fontaine: bool = false) -> float:
 func recevoir_coup(coup: Coup) -> void:
 	if est_mort or invulnerable or invincible or protection_restante > 0.0:
 		return
-	# Héros piloté par un sort, ou dans un Sanctuaire d'Âme sœur (étape 293) : rien.
-	if is_instance_valid(pilote) or SanctuaireAme.protege(self):
+	# Héros piloté par un sort, projeté par une poussée (étape 295), ou dans un Sanctuaire
+	# d'Âme sœur (étape 293) : rien.
+	if is_instance_valid(pilote) or projection != null or SanctuaireAme.protege(self):
 		return
 	# La Substitution (spéciale de l'arme de jet) : le coup est évité, une bûche explose à sa place.
 	if Substitution.tenter(self, coup):
@@ -526,6 +544,9 @@ func recevoir_coup(coup: Coup) -> void:
 	coup_recu.emit(coup)
 	var sens := Vector3(coup.direction.x, 0.0, coup.direction.z).normalized()
 	recul = sens * coup.recul
+	# Une attaque de poussée (étape 295) : il est projeté 6 m en arrière (à la place du recul).
+	if not est_mort and ProjectionJoueur.est_une_poussee(self, coup):
+		projection = ProjectionJoueur.commencer(self, coup)
 	# Les éléments du coup (élémentaires) posent leur statut sur nous.
 	if not est_mort:
 		for element in coup.elements:
@@ -552,7 +573,7 @@ func _renvoyer_degats(attaquant: Ennemi, degats: float) -> void:
 func subir_degats_statut(montant: float, statut: Statut, source: Node3D) -> void:
 	if est_mort or invincible or protection_restante > 0.0 or is_instance_valid(pilote):
 		return
-	if SanctuaireAme.protege(self):
+	if projection != null or SanctuaireAme.protege(self):
 		return
 	montant *= Joueur._multiplicateur_de(source) * facteur_degats_subis
 	Statistiques.noter_degats_subis(montant)
@@ -585,6 +606,7 @@ static func _multiplicateur_de(source: Node3D) -> float:
 # Appelée par le signal « mort » des points de vie.
 func _mourir() -> void:
 	est_mort = true
+	projection = null
 	# On quitte le groupe « joueur » : les ennemis arrêtent de nous viser.
 	remove_from_group(&"joueur")
 	roulade.arreter()
@@ -654,7 +676,10 @@ func _animer_modele(delta: float, teinte: Color) -> void:
 	var saut := combat.avancee_saut_perilleux()
 	# Un sort qui pilote le héros le soulève (le saut de l'Envol, le vol...).
 	var levee_pilote := pilote.hauteur_du_heros() if is_instance_valid(pilote) else 0.0
-	if saut >= 0.0:
+	# Projeté par une poussée (étape 295) : penché en arrière en vol, puis la chute à plat ventre.
+	if projection != null:
+		projection.poser(modele_anime)
+	elif saut >= 0.0:
 		var levee := sin(PI * saut) * HAUTEUR_SAUT_PERILLEUX
 		modele_anime.pivoter_en_avant(-TAU * saut, HAUTEUR_PIVOT_ROULADE, levee)
 	elif levee_pilote > 0.0:
@@ -664,7 +689,7 @@ func _animer_modele(delta: float, teinte: Color) -> void:
 		modele_anime.pivoter_en_avant(TAU * roulade.avancee(), HAUTEUR_PIVOT_ROULADE)
 	elif sautait:
 		modele_anime.pivoter_en_avant(0.0, 0.0)
-	sautait = saut >= 0.0 or levee_pilote > 0.0
+	sautait = saut >= 0.0 or levee_pilote > 0.0 or projection != null
 	if temps_flash > 0.0:
 		modele_anime.voiler(Color(COULEUR_BLESSE, 0.55))
 	elif combat.en_ombre:

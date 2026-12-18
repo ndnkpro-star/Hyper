@@ -6854,3 +6854,48 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 4. Relancer encore (niveau 4) : toutes les 8 s, « Pouf ! » : un ennemi devient une grenouille verte qui sautille ;
    il ne frappe plus et perd ses PV deux fois plus vite. 4 s plus tard, second « pouf » : il reprend sa forme.
 5. Si plus aucune utilisation n'est prête, le bouton montre la recharge (elle démarre quand la fée part).
+
+## Étape 295 : les attaques de poussée (18/12/2026)
+
+**Ce qu'on a fait**
+- Une nouvelle **catégorie d'attaques des ennemis** : la case « Poussee » d'une `Attaque` (groupe « Dégâts »). Le coup
+  qu'elle fabrique la recopie (`Coup.poussee`).
+- Un héros touché par un tel coup est **projeté 6 m en arrière**. Sans obstacle, il glisse et se rattrape. Contre un
+  obstacle (tout sauf un ennemi), il s'écrase dos au mur, tombe à plat ventre en **exactement 0,5 s**, reste un
+  instant au sol et se relève : **étourdi 1 s** en tout. Il est intouchable jusqu'à ce qu'il soit relevé.
+- Tout est dans `acteurs/joueur/projection_joueur.gd` (`ProjectionJoueur`) : la vitesse du vol, la détection du mur,
+  les phases (VOL, CHOC, AU_SOL, RELEVE) et la pose du modèle. Le héros en garde un dans `Joueur.projection`
+  (null = pas projeté), et chaque endroit qui refuse d'agir (marche, attaque, roulade, sort) le vérifie.
+- `ModeleAnime.pivoter_en_avant(..., en_boule = false)` : faire basculer le modèle sans le rapetisser (la roulade,
+  elle, le met en boule) ; `ModeleAnime.figer(nom, part, duree)` : montrer une image précise d'une animation.
+- En coop : le coup de poussée passe par le serveur (`_etre_blesse` reçoit `poussee`), et le signal
+  `Joueur.projete(phase)` est envoyé aux coéquipiers, qui rejouent la même pose (`Coequipier`).
+- Salle d'essai : bouton **« Poussée : oui/non »** (menu des outils, avec les ennemis).
+- Gardés en tête, pas encore faits (voir DESIGN.md) : les ennemis **« protégés »** (bouclier cassé seulement par une
+  attaque chargée ou spéciale, puis « groggy » 1,5 s) avec le **Porte-dalle** et son Rempart, et le
+  **Phoque-bélier**, qui aura des attaques de poussée.
+
+**Notions apprises**
+- **Les contacts d'un déplacement** : après `move_and_slide()`, `get_slide_collision_count()` et
+  `get_slide_collision(i)` donnent chaque chose touchée pendant ce pas. `get_collider()` dit QUI (un ennemi ? un
+  mur ?), `get_normal()` dit dans quel sens est la surface touchée (une flèche qui sort de la surface).
+- **Le produit scalaire** (`dot`) compare deux directions : 1 = même sens, 0 = à angle droit, -1 = face à face.
+  Si la normale du mur et le sens du vol sont presque face à face (moins de -0,3), on fonce DANS le mur ; sinon, on
+  ne fait que le frôler de côté. Et une normale qui monte (`y` > 0,5), c'est le sol.
+- **Une distance exacte avec une vitesse qui baisse** : partir à `2 × 6 / 0,7` ≈ 17 m/s et ralentir régulièrement
+  jusqu'à 0 en 0,7 s fait parcourir exactement 6 m (l'aire d'un triangle : base × hauteur ÷ 2). On prend la vitesse
+  au MILIEU de chaque pas pour que le compte tombe juste.
+- **Vérifier une pose sans lancer le jeu** : avec Blender (l'outil de l'atelier 3D), on a posé le chevalier comme le
+  jeu le fait, à plusieurs instants, et mesuré son point le plus bas. Couché à 90°, sa grosse tête passait 60 cm
+  sous le sol : d'où l'inclinaison de 72° et les bras tendus (image « Cheer » de ses animations).
+
+**Comment tester (éditeur Godot)**
+1. Ouvrir la salle d'essai, ouvrir le menu des outils et cliquer **« Poussée : non »** : il devient
+   **« Poussée : oui »** (« Tous les coups des ennemis poussent le héros. »). Garder « Invincible : non ».
+2. Faire apparaître un ennemi (ex. l'ennemi de base), fermer le menu, et le laisser frapper **loin des murs** : le
+   héros part 6 m en arrière, penché, puis se rattrape sur ses pieds, sans tomber. Il peut rejouer tout de suite.
+3. Se mettre **dos à un mur ou à un pilier**, l'ennemi devant : le héros s'écrase contre le mur (l'écran tremble,
+   poussière, « Étourdi ! »), tombe en avant à plat ventre, puis se relève. Pendant ce temps, rien ne le touche et
+   les boutons ne font rien ; 1 s après le choc, il reprend la main.
+4. Se mettre entre deux ennemis : un ennemi dans le dos ne fait PAS tomber le héros (il glisse contre lui).
+5. Recliquer « Poussée : oui » pour revenir aux coups normaux.

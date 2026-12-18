@@ -240,6 +240,19 @@ func jouer_action(nom: String, duree: float = -1.0, prioritaire: bool = true) ->
 		lecteur.seek(0.0, true)
 
 
+# Fige le modèle dans une pose : l'image de l'animation « nom » prise à « part » de sa longueur
+# (0 = début, 1 = fin), gardée « duree » secondes (ex. couché après une poussée, étape 295).
+func figer(nom: String, part: float, duree: float) -> void:
+	if lecteur == null or est_mort or not lecteur.has_animation(nom):
+		return
+	action = nom
+	temps_action = duree
+	# Sans fondu : un fondu ne se finirait jamais avec une animation arrêtée (vitesse 0).
+	lecteur.play(nom, 0.0)
+	lecteur.seek(lecteur.get_animation(nom).length * clampf(part, 0.0, 1.0), true)
+	lecteur.speed_scale = 0.0
+
+
 # Joue le geste de cette attaque, calé pour que le coup de l'animation tombe au moment
 # où l'attaque touche (la fin de la préparation, plus la moitié de la phase active).
 # vitesse_attaque > 1 : l'attaque va plus vite (les phases sont plus courtes).
@@ -283,7 +296,10 @@ func arreter_action() -> void:
 # Entre les deux, il se ramasse en boule (TAILLE_EN_BOULE). Sert à la roulade du joueur.
 # Un angle NÉGATIF le fait tourner vers l'arrière (le saut périlleux du Parchemin explosif) ;
 # « levee » : il est soulevé d'autant de mètres (un saut).
-func pivoter_en_avant(angle: float, hauteur: float, levee: float = 0.0) -> void:
+# en_boule = faux : il garde sa taille (ex. la chute à plat ventre d'une poussée, étape 295).
+func pivoter_en_avant(
+	angle: float, hauteur: float, levee: float = 0.0, en_boule: bool = true
+) -> void:
 	if instance_modele == null:
 		return
 	if is_zero_approx(angle) and is_zero_approx(levee):
@@ -293,7 +309,7 @@ func pivoter_en_avant(angle: float, hauteur: float, levee: float = 0.0) -> void:
 	# autour de l'axe X dans le sens positif (le haut du corps part vers +Z).
 	var sens := 1.0 if description.demi_tour else -1.0
 	# sin(angle / 2) : 0 au début, 1 au milieu du tour, 0 à la fin (absf : dans les deux sens).
-	var taille := lerpf(1.0, TAILLE_EN_BOULE, absf(sin(angle / 2.0)))
+	var taille := lerpf(1.0, TAILLE_EN_BOULE, absf(sin(angle / 2.0))) if en_boule else 1.0
 	var base := Basis(Vector3.RIGHT, angle * sens).scaled(Vector3.ONE * taille)
 	# Le point autour duquel il tourne, dans l'espace de ce nœud (qui a déjà l'échelle du modèle).
 	var echelle := maxf(description.echelle, 0.01)

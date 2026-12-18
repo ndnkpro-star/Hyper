@@ -162,7 +162,8 @@ func peut_lancer() -> bool:
 	if charges <= 0:
 		return false
 	if sort != null and sort.lancable_a_tout_moment:
-		return not joueur.est_mort and not joueur.statuts.est_immobilise()
+		return not joueur.est_mort and not joueur.statuts.est_immobilise() \
+			and joueur.projection == null
 	return joueur.peut_agir() and joueur.combat.peut_etre_interrompu()
 
 

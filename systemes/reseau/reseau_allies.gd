@@ -271,6 +271,8 @@ func _ecouter_le_heros(joueur: Joueur) -> void:
 		var duree := moment / coup_au / maxf(joueur.facteur_vitesse_attaque, 0.01)
 		_action.rpc("attaque", str(int(attaque.geste_reel())), duree))
 	joueur.lanceur_sort.sort_lance.connect(func(_sort: Sort) -> void: _action.rpc("sort", "", 0.45))
+	# Projeté par une poussée (étape 295) : le départ, puis le choc contre un mur (la chute).
+	joueur.projete.connect(func(phase: int) -> void: _action.rpc("projection", "", float(phase)))
 
 
 # Appelé à chaque envoi de position : la roulade, et l'apparence (modèle, arme) toutes les 2 s.
@@ -447,7 +449,7 @@ func serveur_blesser(id: int, degats: float, coup: Coup, buddy: bool = false) ->
 	var elements := PackedStringArray()
 	for element in coup.elements:
 		elements.append(element.resource_path)
-	_etre_blesse.rpc_id(id, degats, coup.recul, coup.direction, elements)
+	_etre_blesse.rpc_id(id, degats, coup.recul, coup.direction, elements, coup.poussee)
 
 
 # --- Le Parieur (étape 324) : un pari pour toute l'équipe ------------------------------------

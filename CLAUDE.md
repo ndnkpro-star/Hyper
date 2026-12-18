@@ -165,6 +165,14 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Joueur._facteur_vitesse_deplacement()` (Transformateur, Surcharge) : ne pas l'y mettre.
   Poussée (étape 230) : `Joueur._pousser_les_ennemis()` (contacts du `move_and_slide`) → `Ennemi.poussee_joueur`
   (`PART_POUSSEE` 0,5, `POUSSEE_MAX` 3 m/s ; `Ennemi._ceder_a_la_poussee()`), tous les ennemis.
+  Attaques de POUSSÉE des ennemis (étape 295, règles dans DESIGN.md) : `Attaque.poussee` → `Coup.poussee` →
+  `Joueur.recevoir_coup` → `Joueur.projection` = `ProjectionJoueur` (`acteurs/joueur/projection_joueur.gd`,
+  RefCounted : phases VOL 6 m / CHOC 0,5 s / AU_SOL / RELEVE, étourdi 1 s après le choc ; obstacle = collision
+  de `move_and_slide` de face, sauf sol et `Ennemi` ; `poser(anime)` = `ModeleAnime.figer(nom, part, duree)` +
+  `pivoter_en_avant(..., en_boule = false)`), signal `Joueur.projete(phase)` (coop : `_action` « projection » →
+  `Coequipier`). Tout nouveau « le héros peut-il agir / rouler / lancer / être touché ? » doit tester
+  `joueur.projection`. Essai : meta `ProjectionJoueur.META_ESSAI` (bouton « Poussée » du menu des outils).
+  `_etre_blesse` transmet `poussee` (coup reçu par la doublure du serveur).
 - Autoload `Progression` : maîtrise des armes, SAUVEGARDÉE dans `user://progression.cfg` (section =
   `Arme.identifiant`, combo = chemins des fichiers d'attaque). Une utilisation = une attaque qui touche un
   `Ennemi` pendant une partie (`Jeu.en_partie`). `CombatJoueur.charger_arme()` applique le combo choisi.

@@ -86,6 +86,8 @@ func _construire(message: String) -> void:
 	for scene in ennemis:
 		_ajouter_bouton(boite_ennemis, _nom_de_scene(scene), _faire_apparaitre.bind(scene))
 	_ajouter_bouton(boite_ennemis, "Élite : %s" % ("oui" if en_elite else "non"), _basculer_elite)
+	var poussee := _joueur() != null and bool(_joueur().get_meta(ProjectionJoueur.META_ESSAI, false))
+	_ajouter_bouton(boite_ennemis, "Poussée : %s" % ("oui" if poussee else "non"), _basculer_poussee)
 	_ajouter_bouton(boite_ennemis, "Vider la salle", _vider_la_salle)
 	_ajouter_bouton(boite_ennemis, "Finir la salle", _finir_la_salle)
 	if catalogue_elements != null:
@@ -144,6 +146,17 @@ func _faire_apparaitre(scene: PackedScene) -> void:
 func _basculer_elite() -> void:
 	en_elite = not en_elite
 	_construire("Les prochains ennemis seront des élites." if en_elite else "Ennemis normaux.")
+
+
+# Étape 295 : avec « Poussée : oui », TOUS les coups des ennemis sont des attaques de poussée
+# (le héros est projeté 6 m en arrière ; contre un mur, il tombe et reste étourdi 1 s).
+func _basculer_poussee() -> void:
+	var joueur := _joueur()
+	if joueur == null:
+		return
+	var oui := not bool(joueur.get_meta(ProjectionJoueur.META_ESSAI, false))
+	joueur.set_meta(ProjectionJoueur.META_ESSAI, oui)
+	_construire("Tous les coups des ennemis poussent le héros." if oui else "Coups normaux.")
 
 
 # La cérémonie des meilleurs (coop) avec des bilans inventés : toi (MVP) et 2 coéquipiers.

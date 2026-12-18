@@ -253,6 +253,9 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     pas de vie.
   - [x] Étape 294 : relancer la Rouquine (soin 10 %, +8 s, +15 % de vitesse, +1 niveau de fée) ; niveaux de fée :
     éclairs (2), 10 gouttes (3), 🐸 Métamorphose (4).
+  - [x] Étape 295 : attaques de POUSSÉE des ennemis (héros projeté 6 m ; contre un obstacle : chute à plat ventre
+    de 0,5 s, étourdi 1 s) ; bouton « Poussée : oui/non » de la salle d'essai. Idées gardées : Porte-dalle
+    (ennemis « protégés ») et Phoque-bélier (voir DESIGN.md).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

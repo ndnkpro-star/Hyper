@@ -1526,6 +1526,36 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
   (brûlure...) n'interrompent pas. Toujours pas les **boss, mini-boss, M le Maudit** ni le **golem de glace**
   (choix du 05/12/2026 : il garde sa résistance).
 
+### Attaques de poussée (étape 295, demande du 18/12/2026)
+Une **catégorie d'attaques des ennemis** (réglage « Poussee » d'une attaque). Quand un coup de poussée touche le
+héros :
+- il est **projeté 6 m en arrière, en ligne droite** (dans le sens du coup) : très vite au départ, il ralentit
+  jusqu'à l'arrêt (environ 0,7 s), d'abord en l'air, penché en arrière, puis en glissant sur ses pieds ;
+- **sans obstacle** sur ces 6 m : il glisse et **se rattrape**, sans chute ni étourdissement ;
+- s'il heurte **un obstacle qu'il ne peut pas traverser** (mur, pilier, rocher, mur de glace, coffre... **mais pas
+  un ennemi**) : il s'écrase **dos au mur** (l'écran tremble, un nuage de poussière, « Étourdi ! »), puis **tombe en
+  avant, à plat ventre** : l'animation du choc et de la chute dure **exactement 0,5 s** ; il reste un instant au sol
+  (0,2 s) et se relève (0,3 s) : il est **étourdi 1 s** en tout depuis le choc ;
+- **intouchable** du coup reçu jusqu'à ce qu'il soit relevé (choix de la personne), et il ne peut rien faire
+  pendant ce temps (ni marcher, ni attaquer, ni rouler, ni lancer de sort) ;
+- les dégâts du coup comptent normalement ; un coup évité (roulade, Substitution, Bouclier d'Âme sœur,
+  Sanctuaire...) ne pousse pas. Buddy et Âme sœur ne sont pas projetés (simple recul).
+- Couché, le héros est incliné de 72° (pas 90°), bras tendus devant lui : sa grosse tête de chibi touche le sol
+  avant son ventre (pose mesurée avec l'atelier 3D, pour que rien ne passe sous le sol).
+- En coop, le coup passe par le serveur comme les autres ; les coéquipiers voient le vol et la chute.
+- Aucun ennemi n'a encore d'attaque de poussée : le premier sera le **Phoque-bélier** (ci-dessous). Essai : bouton
+  **« Poussée : oui »** du menu des outils de la salle d'essai (tous les coups des ennemis poussent alors le héros).
+
+### Idées d'ennemis gardées en tête (18/12/2026, pas encore faites)
+- **Ennemis « protégés »** (une classe d'ennemis) : ils ont un **bouclier** qui ne peut être cassé **que par une
+  attaque chargée ou une attaque spéciale**. Quand leur bouclier est cassé, ils sont **« groggy » 1,5 s** : ce n'est
+  **pas un étourdissement** (la personne l'a précisé ; ce qui les distingue sera à voir au moment de les faire).
+- **Porte-dalle** (Ruines), un ennemi « protégé » : il porte une grande dalle de pierre devant lui (son bouclier).
+  Capacité gardée : **Rempart** : il plante sa dalle comme un mur temporaire, et **les archers viennent se cacher
+  derrière**. (Idée de départ, à reconfirmer : le vent renverse la dalle.)
+- **Phoque-bélier** (Glacier) : glisse sur le ventre, rebondit sur les murs, laisse une traînée de verglas ; le vent
+  le dévie. Ses charges seront des **attaques de poussée**.
+
 ### Direction artistique (étape 182, choix du 03/12/2026)
 - **Style « toon » avec contour** (dessin animé) : la lumière en **aplats nets** (une partie éclairée,
   une partie à l'ombre, sans long dégradé, sans reflet brillant) et un **contour sombre** (presque noir,

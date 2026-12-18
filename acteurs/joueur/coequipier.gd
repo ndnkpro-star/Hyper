@@ -22,6 +22,8 @@ var en_pause: bool = false
 var fiche_actuelle: String = ""
 var arme_actuelle: String = ""
 var auras: Dictionary = {}
+# Projeté par une poussée (étape 295) : on rejoue la même pose que sur son téléphone.
+var projection: ProjectionJoueur = null
 
 
 static func creer(parent: Node, lieu: Vector3) -> Coequipier:
@@ -119,6 +121,9 @@ func jouer(nom_geste: String, chemin: String, valeur: float) -> void:
 			anime.jouer_action(anime.description.anim_roulade, valeur)
 		"sort":
 			anime.jouer_action(anime.description.anim_sort, valeur)
+		"projection":
+			# « valeur » est la phase (ProjectionJoueur.Phase : VOL au départ, CHOC contre un mur).
+			projection = ProjectionJoueur.vue_de_loin(projection, int(valeur))
 
 
 # Un joueur en pause (menu, choix de carte) : les ennemis l'attendent ; on l'affiche sous son nom.
@@ -150,3 +155,17 @@ func _process(delta: float) -> void:
 	rotation.y = lerp_angle(rotation.y, angle_cible, poids)
 	if anime != null:
 		anime.mettre_a_jour(delta, vitesse)
+		_suivre_la_projection(delta)
+
+
+# La pose de la projection (penché en vol, chute à plat ventre, relevé), comme chez lui.
+func _suivre_la_projection(delta: float) -> void:
+	if projection == null:
+		return
+	if a_terre:
+		projection = null
+		return
+	projection.poser(anime)
+	if projection.avancer_le_temps(delta):
+		projection = null
+		anime.pivoter_en_avant(0.0, 0.0)

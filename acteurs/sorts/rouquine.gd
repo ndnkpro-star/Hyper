@@ -124,7 +124,7 @@ func prend_le_bouton() -> bool:
 func bouton_sort() -> void:
 	if fee_partie or lanceur == null or lanceur.charges <= 0:
 		return
-	if joueur.est_mort or joueur.statuts.est_immobilise():
+	if joueur.est_mort or joueur.statuts.est_immobilise() or joueur.projection != null:
 		return
 	lanceur.depenser_une_utilisation()
 	_relancer()

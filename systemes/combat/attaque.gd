@@ -29,6 +29,10 @@ const RAYON_CIBLE: float = 0.4
 @export var categorie: StringName = &""
 ## Force avec laquelle la cible est repoussée.
 @export var recul: float = 4.0
+## Attaque de POUSSÉE (étape 295, demande du 18/12/2026) : un coup d'ennemi qui projette le héros
+## 6 m en arrière, en ligne droite. S'il heurte un obstacle (mur, pilier... pas un ennemi), il tombe
+## et reste étourdi 1 s ; sinon il glisse et se rattrape (voir ProjectionJoueur).
+@export var poussee: bool = false
 
 @export_group("Zone touchée")
 ## Distance maximale du coup, en mètres.
@@ -332,6 +336,7 @@ func creer_coup(lanceur: Node3D, direction: Vector3) -> Coup:
 	for element in elements:
 		coup.recul += element.recul_bonus
 	coup.recul *= facteur_recul
+	coup.poussee = poussee
 	coup.direction = direction
 	coup.elements = elements.duplicate()
 	if cumuls_en_plus > 0:

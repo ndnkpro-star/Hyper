@@ -15,6 +15,8 @@ var attaque: Attaque
 var degats: float = 0.0
 ## Force du recul.
 var recul: float = 0.0
+## Coup de POUSSÉE (Attaque.poussee, étape 295) : le héros touché est projeté (ProjectionJoueur).
+var poussee: bool = false
 ## Sens du coup (de l'attaquant vers la cible), pour le recul.
 var direction: Vector3 = Vector3.ZERO
 ## Pour un coup du joueur : la partie du set (Arme.Partie : combo, chargée, spéciale) ;
