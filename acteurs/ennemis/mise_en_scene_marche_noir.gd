@@ -12,6 +12,9 @@
 # - L'ENVOL de la Boule de feu niv. 3 (étape 410) : une ombre ronde au sol sous lui, un cercle
 #   magique de feu qui tourne, la caméra qui recule pendant les tirs, et une onde de choc quand
 #   il se pose (rien qu'à voir : elle ne fait pas de dégâts), l'écran tremble.
+# - Le BREAK MAGISTRAL (montrer_le_break, étape 411) : une demi-seconde de ralenti, la caméra
+#   zoome sur lui, l'écran tremble et un énorme « BREAK ! » frappe l'écran (le nuage de Kirin,
+#   lui, éclate en gouttes : KirinMarcheNoir).
 class_name MiseEnSceneMarcheNoir
 extends Node3D
 
@@ -38,6 +41,11 @@ const COULEUR_CONTOUR := Color(0.08, 0.02, 0.1, 1.0)
 const TAILLE_CERCLE: float = 4.6
 const COULEUR_FEU := Color(1.0, 0.5, 0.12)
 const ZOOM_ENVOL: float = 1.3
+## Le break : ralenti (vitesse du jeu, durée en temps réel), zoom, et temps sur lui (s).
+const RALENTI_BREAK: float = 0.25
+const DUREE_RALENTI_BREAK: float = 0.5
+const ZOOM_BREAK: float = 0.65
+const DUREE_ZOOM_BREAK: float = 1.0
 const SCENE_POUSSIERE: PackedScene = preload("res://acteurs/effets/sorts/fumee_substitution.tscn")
 
 # Les formes et les matériaux des yeux, partagés.
@@ -79,8 +87,10 @@ func _exit_tree() -> void:
 	# Le boss disparaît en pleine entrée en scène (on quitte la partie...) : tout revient.
 	if en_presentation:
 		_finir_la_presentation(0.0)
-	if en_envol and is_inside_tree():
+	# (La caméra revient toujours à la normale : envol, break...)
+	if is_inside_tree():
 		CameraSuiveuse.zoomer(self, 1.0, 0.0)
+		CameraSuiveuse.suivre_un_point(self, null)
 
 
 func _process(delta: float) -> void:
@@ -113,10 +123,13 @@ func presenter() -> void:
 	suite.tween_interval(0.35)
 	suite.tween_callback(allumer_les_yeux)
 	suite.tween_interval(0.3)
-	suite.tween_callback(func() -> void:
-		TexteEcran.titre(self, TITRE, SOUS_TITRE, COULEUR, DUREE_PRESENTATION - 1.6))
+	suite.tween_callback(_montrer_le_titre)
 	suite.tween_interval(DUREE_PRESENTATION - 0.65)
 	suite.tween_callback(_finir_la_presentation.bind(0.6))
+
+
+func _montrer_le_titre() -> void:
+	TexteEcran.titre(self, TITRE, SOUS_TITRE, COULEUR, DUREE_PRESENTATION - 1.6)
 
 
 # Le combat commence : le héros reprend vie, la caméra revient sur lui, la lumière revient.
@@ -134,6 +147,29 @@ func _finir_la_presentation(duree: float) -> void:
 	CameraSuiveuse.suivre_un_point(self, null)
 	CameraSuiveuse.zoomer(self, 1.0, duree)
 	ObscuriteSalle.eclaircir(self, duree * 1.3)
+
+
+# --- Le break ---------------------------------------------------------------------------------
+
+# La barre de break est pleine : le temps ralentit, la caméra plonge sur lui, l'écran tremble, et
+# « BREAK ! » frappe l'écran. Une seconde plus tard, la caméra revient sur le héros.
+func montrer_le_break() -> void:
+	if not is_inside_tree():
+		return
+	Ressenti.ralenti(RALENTI_BREAK, DUREE_RALENTI_BREAK)
+	Ressenti.secouer(0.9)
+	TexteEcran.choc(self, "BREAK !", KirinMarcheNoir.COULEUR_BREAK.lightened(0.2))
+	CameraSuiveuse.suivre_un_point(self, point_camera)
+	CameraSuiveuse.zoomer(self, ZOOM_BREAK, 0.2)
+	var suite := create_tween().set_ignore_time_scale(true)
+	suite.tween_interval(DUREE_ZOOM_BREAK)
+	suite.tween_callback(_revenir_sur_le_heros.bind(0.5))
+
+
+# La caméra quitte le boss et revient sur le héros, à son zoom normal.
+func _revenir_sur_le_heros(duree: float) -> void:
+	CameraSuiveuse.suivre_un_point(self, null)
+	CameraSuiveuse.zoomer(self, 1.0, duree)
 
 
 # --- Le nom des attaques --------------------------------------------------------------------

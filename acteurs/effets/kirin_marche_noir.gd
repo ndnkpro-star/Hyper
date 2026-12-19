@@ -9,6 +9,9 @@
 #   dégâts qu'il reçoit pendant la canalisation ; à SEUIL_BREAK (2000) dégâts, la canalisation est
 #   brisée (quand_brise : il est alors étourdi 3 s).
 # Le Marché noir le crée (MarcheNoirBoss) et le prévient de ses dégâts (ajouter_degats).
+# Plus DRAMATIQUE (étape 411) : la salle plonge dans le noir, des éclairs l'illuminent par moments
+# (un flash sur tout l'écran), et un grand compteur « 23 / 50 » s'affiche en haut de l'écran
+# (TexteEcran). Au BREAK, le nuage éclate en gouttes.
 # Tout est fabriqué par le code. Il est dans le groupe des effets du Marché noir.
 class_name KirinMarcheNoir
 extends Node3D
@@ -39,6 +42,13 @@ const EPAISSEUR_BARRE: float = 0.16
 ## La barre est posée sous lui à l'écran : un peu devant (vers la caméra), au ras du sol.
 const DECALAGE_BARRE := Vector3(0.0, 0.05, 1.25)
 const SCENE_ECLAT: PackedScene = preload("res://acteurs/effets/sorts/impact_eau.tscn")
+## La salle à cette part de sa lumière pendant la canalisation.
+const LUMIERE_SALLE: float = 0.15
+## Le grand compteur : à cette hauteur de l'écran (0 = en haut).
+const HAUTEUR_COMPTEUR: float = 0.2
+const COULEUR_FLASH := Color(1.0, 0.75, 0.8, 0.45)
+const NOMBRE_GOUTTES: int = 30
+const DUREE_GOUTTES: float = 1.1
 
 ## Le Marché noir qui canalise (sa « source ») : le nuage et la barre le suivent.
 var source: Ennemi = null
@@ -56,7 +66,9 @@ var attente_foudroiement: float = -1.0
 # Les orbes en vol : chacune est un Dictionary {forme, vitesse}.
 var orbes: Array[Dictionary] = []
 var nuage := Node3D.new()
-var compteur := Label3D.new()
+var compteur: TexteEcran = null
+var flash := ColorRect.new()
+var avant_eclair_salle: float = 0.6
 var barre := Node3D.new()
 var forme_remplissage: QuadMesh = null
 var forme_orbe := SphereMesh.new()
@@ -77,6 +89,19 @@ func _ready() -> void:
 	GardeMateriaux.garder(materiau_orbe)
 	_creer_le_nuage()
 	_creer_la_barre()
+	_creer_le_flash()
+	ObscuriteSalle.assombrir(self, LUMIERE_SALLE, 0.8)
+	compteur = TexteEcran.compteur(self, "0 / %d" % ORBES_REQUISES, _couleur_compteur(0.0),
+		HAUTEUR_COMPTEUR)
+
+
+# Quoi qu'il arrive (break, foudroiement, Marché noir vaincu...) : la lumière revient et le
+# grand compteur s'en va.
+func _exit_tree() -> void:
+	if is_instance_valid(compteur):
+		compteur.fermer()
+	compteur = null
+	ObscuriteSalle.eclaircir(self, 0.6)
 
 
 func _physics_process(delta: float) -> void:
@@ -206,7 +231,7 @@ func _rassembler_les_dernieres() -> void:
 		(orbe["forme"] as MeshInstance3D).queue_free()
 	orbes.clear()
 	accumulees = ORBES_REQUISES
-	compteur.text = "%d / %d" % [accumulees, ORBES_REQUISES]
+	_montrer_le_compte()
 	barre.visible = false
 
 
@@ -255,8 +280,8 @@ func _briser() -> void:
 		EffetPonctuel.creer(SCENE_ECLAT, get_parent(), forme.global_position, 0.5, COULEUR_ORBE)
 		forme.queue_free()
 	orbes.clear()
-	ChiffreDegats.afficher_texte(source, "BREAK !", COULEUR_BREAK, 44)
-	Ressenti.quand_explosion()
+	# (Le grand « BREAK ! », le ralenti et le zoom : MiseEnSceneMarcheNoir.montrer_le_break.)
+	_eclater_le_nuage()
 	if quand_brise.is_valid():
 		quand_brise.call()
 	_disparaitre()
@@ -276,12 +301,16 @@ func _suivre_la_source() -> void:
 
 
 # Le nuage gronde et grossit à mesure que les orbes s'accumulent ; le compteur suit.
-func _animer(_delta: float) -> void:
+func _animer(delta: float) -> void:
 	var part := float(accumulees) / ORBES_REQUISES
 	var battement := 1.0 + 0.06 * sin(temps * 9.0)
 	nuage.scale = Vector3.ONE * (0.8 + 0.6 * part) * battement
 	materiau_nuage.albedo_color = COULEUR_NUAGE.lerp(COULEUR_ORBE, part * 0.6)
-	compteur.text = "%d / %d" % [accumulees, ORBES_REQUISES]
+	_montrer_le_compte()
+	avant_eclair_salle -= delta
+	if avant_eclair_salle <= 0.0:
+		avant_eclair_salle = randf_range(0.6, 1.5) * (1.0 - 0.45 * part)
+		_eclair_dans_la_salle()
 	if randf() < 0.02 + 0.08 * part:
 		var depart := nuage.global_position + Vector3(randf_range(-1.0, 1.0), 0.0, 0.0)
 		var arrivee := depart + Vector3(randf_range(-1.2, 1.2), -1.4, randf_range(-0.6, 0.6))
@@ -307,15 +336,92 @@ func _creer_le_nuage() -> void:
 		boule.position = Vector3((i - 2) * 0.6, 0.15 * (i % 2), 0.25 * ((i + 1) % 2))
 		boule.scale = Vector3.ONE * (1.25 - 0.18 * absf(i - 2))
 		nuage.add_child(boule)
-	compteur.pixel_size = 0.01
-	compteur.font_size = 40
-	compteur.outline_size = 8
-	compteur.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	compteur.no_depth_test = true
-	compteur.modulate = COULEUR_ORBE.lightened(0.3)
-	compteur.position = Vector3.UP * 1.0
-	compteur.text = "0 / %d" % ORBES_REQUISES
-	nuage.add_child(compteur)
+
+
+# --- La salle dans le noir, les éclairs, le compteur ---------------------------------------
+
+# Le grand compteur : de plus en plus rouge à mesure que les orbes s'accumulent.
+func _montrer_le_compte() -> void:
+	if is_instance_valid(compteur):
+		var part := float(accumulees) / ORBES_REQUISES
+		compteur.changer("%d / %d" % [accumulees, ORBES_REQUISES], _couleur_compteur(part))
+
+
+static func _couleur_compteur(part: float) -> Color:
+	return Color(1.0, 0.8, 0.85).lerp(COULEUR_ORBE, clampf(part, 0.0, 1.0))
+
+
+# Un grand éclair tombe du ciel quelque part dans la salle : tout l'écran s'illumine un instant.
+func _eclair_dans_la_salle() -> void:
+	var lieu := get_parent()
+	if lieu == null:
+		return
+	var point := _point_au_hasard()
+	TraitLumineux.eclair(lieu, point + Vector3(randf_range(-1.5, 1.5), 9.0, randf_range(-1.5, 1.5)),
+		point, COULEUR_ECLAIR)
+	DisqueExplosion.afficher(lieu, point, 0.9, COULEUR_ECLAIR)
+	flash.color = COULEUR_FLASH
+	var fondu := flash.create_tween().set_ignore_time_scale(true)
+	fondu.tween_property(flash, "color:a", 0.0, 0.22)
+	Ressenti.secouer(0.1)
+
+
+# Le flash des éclairs : un voile clair sur tout l'écran (sa couleur s'ajoute à l'image).
+func _creer_le_flash() -> void:
+	var couche := CanvasLayer.new()
+	couche.layer = TexteEcran.COUCHE - 1
+	add_child(couche)
+	flash.set_anchors_preset(Control.PRESET_FULL_RECT)
+	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	flash.color = Color(COULEUR_FLASH, 0.0)
+	var melange := CanvasItemMaterial.new()
+	melange.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	flash.material = melange
+	couche.add_child(flash)
+
+
+# Le BREAK : le nuage éclate en gouttes rouges qui retombent (elles tombent au ralenti, comme
+# le reste du jeu, pendant le ralenti du break).
+func _eclater_le_nuage() -> void:
+	var lieu := get_parent()
+	if lieu == null:
+		return
+	EffetPonctuel.creer(SCENE_ECLAT, lieu, nuage.global_position, 1.8, COULEUR_ORBE)
+	var gouttes := Node3D.new()
+	gouttes.top_level = true
+	lieu.add_child(gouttes)
+	gouttes.global_position = nuage.global_position
+	var formes: Array[MeshInstance3D] = []
+	var vitesses: Array[Vector3] = []
+	for i in NOMBRE_GOUTTES:
+		var goutte := MeshInstance3D.new()
+		goutte.mesh = forme_orbe
+		goutte.material_override = materiau_orbe
+		goutte.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		goutte.scale = Vector3.ONE * randf_range(0.25, 0.5)
+		gouttes.add_child(goutte)
+		formes.append(goutte)
+		var sens := Vector3(randf_range(-1.0, 1.0), randf_range(0.1, 1.0), randf_range(-1.0, 1.0))
+		vitesses.append(sens.normalized() * randf_range(3.0, 7.5))
+	var plancher := -nuage.global_position.y + 0.1
+	var animation := gouttes.create_tween()
+	animation.tween_method(_placer_les_gouttes.bind(formes, vitesses, plancher),
+		0.0, DUREE_GOUTTES, DUREE_GOUTTES)
+	animation.tween_callback(gouttes.queue_free)
+
+
+# Au temps « t » (s) : chaque goutte suit sa courbe (lancée, puis la pesanteur), sans passer sous
+# le sol (« plancher »), et rapetisse à la fin.
+static func _placer_les_gouttes(t: float, formes: Array[MeshInstance3D], vitesses: Array[Vector3],
+		plancher: float) -> void:
+	var reste := clampf(1.0 - t / DUREE_GOUTTES, 0.0, 1.0)
+	for i in formes.size():
+		if not is_instance_valid(formes[i]):
+			continue
+		var place := vitesses[i] * t + Vector3.DOWN * 4.9 * t * t
+		place.y = maxf(place.y, plancher)
+		formes[i].position = place
+		formes[i].scale = Vector3.ONE * 0.4 * sqrt(reste)
 
 
 # Deux bandes face à la caméra : le fond sombre et le remplissage violet (vide au départ).

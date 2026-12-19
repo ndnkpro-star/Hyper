@@ -496,6 +496,7 @@ func _quand_kirin_brise() -> void:
 	etourdi_force = DUREE_ETOURDI_BREAK
 	_changer_etat(Etat.ETOURDI)
 	ChiffreDegats.afficher_texte(self, "Étourdi !", COULEUR_TEXTE, 36)
+	mise_en_scene.montrer_le_break()
 
 
 # L'étourdissement du break dure exactement 3 s : ni moins (son compte est tenu à 0), ni plus
