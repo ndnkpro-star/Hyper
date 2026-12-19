@@ -45,6 +45,10 @@ var tremblement: float = 0.0
 # Un point suivi pour un moment À LA PLACE de la cible (étape 290 : le curseur du vol de la Boule
 # de feu niv. 3). Vide, ou libéré : la caméra revient en douceur sur la cible.
 var point_suivi: Node3D = null
+# Le ZOOM (étape 409 : la mise en scène du Marché noir) : la distance à la cible est multipliée
+# par ce nombre (1 = normal ; 0,5 = deux fois plus près ; 1,3 = un peu plus loin).
+var zoom: float = 1.0
+var animation_zoom: Tween = null
 
 
 # _ready() est appelée une seule fois, quand le nœud apparaît dans le jeu.
@@ -88,6 +92,8 @@ func _adapter_a_l_ecran() -> void:
 func recentrer() -> void:
 	if cible == null:
 		return
+	# (Un changement de salle remet aussi le zoom normal.)
+	_aller_au_zoom(1.0, 0.0)
 	global_position = cible.global_position + decalage_actif
 	# On prévient Godot que ce saut est voulu, pour qu'il ne l'adoucisse pas.
 	reset_physics_interpolation()
@@ -99,6 +105,27 @@ static func suivre_un_point(depuis: Node, point: Node3D) -> void:
 	var camera := depuis.get_viewport().get_camera_3d() as CameraSuiveuse
 	if camera != null:
 		camera.point_suivi = point
+
+
+# La caméra de la scène va peu à peu à ce zoom, en « duree » secondes de temps réel (0 = tout de
+# suite) : 0,5 = deux fois plus près, 1 = normal.
+static func zoomer(depuis: Node, facteur: float, duree: float) -> void:
+	var camera := depuis.get_viewport().get_camera_3d() as CameraSuiveuse
+	if camera != null:
+		camera._aller_au_zoom(facteur, duree)
+
+
+func _aller_au_zoom(facteur: float, duree: float) -> void:
+	if animation_zoom != null:
+		animation_zoom.kill()
+		animation_zoom = null
+	if duree <= 0.0 or not is_inside_tree():
+		zoom = facteur
+		return
+	# set_ignore_time_scale : le ralenti (Ressenti) ne ralentit pas le zoom.
+	animation_zoom = create_tween().set_ignore_time_scale(true)
+	animation_zoom.tween_property(self, "zoom", facteur, duree) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
 # Fait trembler l'image (appelée par l'autoload Ressenti) ; les tremblements s'additionnent.
@@ -128,7 +155,7 @@ func _physics_process(delta: float) -> void:
 		suivi = point_suivi
 	if suivi == null:
 		return
-	var position_voulue: Vector3 = suivi.global_position + decalage_actif
+	var position_voulue: Vector3 = suivi.global_position + decalage_actif * zoom
 	# lerp() = « se rapprocher d'une fraction du chemin restant ».
 	# À chaque pas, la caméra parcourt une partie de la distance qui la sépare
 	# de sa position idéale : rapide quand elle est loin, douce à l'arrivée.

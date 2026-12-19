@@ -10,8 +10,6 @@ extends StaticBody3D
 
 const TITRE: String = "Marché noir"
 const REPLIQUES: Array[String] = ["…", "…", "!!!"]
-const COULEUR_ANNONCE := Color(0.75, 0.45, 1.0)
-const TAILLE_ANNONCE: int = 40
 
 ## La boîte de dialogue (interface/boite_dialogue.tscn).
 @export var scene_dialogue: PackedScene
@@ -94,9 +92,7 @@ func _commencer_le_combat() -> void:
 			boss.rotation.y = atan2(-vers.x, -vers.z)
 	boss.reset_physics_interpolation()
 	boss.points_de_vie.mort.connect(_quand_boss_vaincu)
-	var hud := get_tree().get_first_node_in_group(&"hud") as Hud
-	if hud != null:
-		hud.annoncer("Le Marché noir attaque !", COULEUR_ANNONCE, TAILLE_ANNONCE)
+	# (Son entrée en scène, avec son grand titre, est jouée par le boss : MiseEnSceneMarcheNoir.)
 
 
 # Vaincu : la partie pose son butin et fait apparaître les portes.

@@ -18,6 +18,8 @@
 # d'autre ne peut l'étourdir.
 # À TOUT MOMENT : quand le héros lance un sort qui part en projectile, il fait sortir un MUR DE
 # PIERRE de 3 m entre eux (MurPierre), qui arrête le projectile.
+# MISE EN SCÈNE (étapes 409 et suivantes) : MiseEnSceneMarcheNoir, son nœud enfant (entrée en
+# scène où tout se fige, yeux violets...).
 # Jamais en coop (la salle n'y est pas proposée) ; un miroir ne pense pas, comme tout boss.
 class_name MarcheNoirBoss
 extends Boss
@@ -45,6 +47,9 @@ const PAUSE_MESSAGE_AIR: float = 0.7
 ## Vitesse (m/s) à laquelle il s'élève et se pose.
 const VITESSE_VOL: float = 4.0
 
+@export_group("Mise en scène")
+## Son entrée en scène au début du combat (tout se fige 2,6 s : zoom, titre...).
+@export var presentation: bool = true
 @export_group("Combo")
 ## Les 3 coups de son combo, enchaînés.
 @export var attaques_combo: Array[Attaque] = []
@@ -96,6 +101,9 @@ var temps_avant_message_air: float = 0.0
 var direction_ruee_orage: Vector3 = Vector3.FORWARD
 var cible_ruee: Node3D = null
 var lanceur_ecoute: LanceurSort = null
+## Vrai pendant son entrée en scène : il attend (MiseEnSceneMarcheNoir).
+var en_presentation: bool = false
+var mise_en_scene := MiseEnSceneMarcheNoir.new()
 
 
 func _ready() -> void:
@@ -106,6 +114,12 @@ func _ready() -> void:
 		attaque_ruee_orage = attaque_ruee_orage.duplicate() as Attaque
 	vie_avant = points_de_vie.actuels
 	_ecouter_les_sorts.call_deferred()
+	add_child(mise_en_scene)
+	# call_deferred : une fois posé et tourné vers le héros (MarcheNoirDuel le fait après add_child).
+	if presentation and not miroir:
+		mise_en_scene.presenter.call_deferred()
+	else:
+		mise_en_scene.allumer_les_yeux.call_deferred()
 
 
 func _physics_process(delta: float) -> void:
@@ -127,7 +141,7 @@ func _physics_process(delta: float) -> void:
 # --- Le choix des actions ------------------------------------------------------------------
 
 func _choisir_attaque(distance: float) -> Attaque:
-	if temps_avant_action > 0.0:
+	if temps_avant_action > 0.0 or en_presentation:
 		return null
 	if actions_faites >= ACTIONS_AVANT_KIRIN and attaque_kirin != null:
 		actions_faites = 0
@@ -176,6 +190,14 @@ func _tirer_action(de_loin: bool) -> int:
 # Vers son mur pour le frapper ; sinon il poursuit sa cible normalement (et le Kirin passe
 # avant le mur quand ses 4 actions sont faites).
 func _poursuivre(delta: float) -> Vector3:
+	# Pendant son entrée en scène, il attend, tourné vers sa cible.
+	if en_presentation:
+		if cible != null:
+			var vers_cible := cible.global_position - global_position
+			vers_cible.y = 0.0
+			if vers_cible.length() > 0.01:
+				_regarder_vers(vers_cible.normalized())
+		return Vector3.ZERO
 	if prochaine_action != Action.MUR or actions_faites >= ACTIONS_AVANT_KIRIN:
 		return super(delta)
 	if not is_instance_valid(mur_vise) or mur_vise.tombe:
