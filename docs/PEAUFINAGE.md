@@ -514,3 +514,11 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   sauver le héros du foudroiement de Kirin (laissé ainsi). Jamais en coop (à faire si on le veut).
 - **Envol du Marché noir (étape 408)** : 8 tirs toutes les 1,1 s = environ **10 s hors d'atteinte** à chaque Boule de
   feu niv. 3 (montée, tirs, dernier tir qui tombe, descente). À raccourcir si c'est trop long (intervalle 0,8 s ?).
+- **Mise en scène du Marché noir (étapes 409 à 412)** : durées et forces choisies par Claude, à régler en jouant :
+  entrée en scène 2,6 s (trop longue à la 2e partie ? la passer d'un toucher ?), zoom 0,5 / envol 1,3 / break 0,65,
+  ralenti du break 0,5 s à × 0,25, éclairs de Kirin toutes les 0,6 à 1,5 s (le flash peut gêner : à adoucir ?),
+  compteur en haut de l'écran (20 %). Place des yeux violets calculée sur le modèle du voleur à capuche (à vérifier en
+  jeu). **Retour à l'envoyeur** : 5 pierres × 60 dégâts (+ bonus du héros) : peut-être trop fort si on enchaîne sort à
+  projectile → mur → attaque chargée ; pas d'étourdissement (à ajouter ?).
+- **Arène du Marché noir (idée 8)** : à faire avec l'atelier 3D (étals, tapis, lanternes violettes, marchands
+  fantômes), puis un plan de salle ou un décor à lui.

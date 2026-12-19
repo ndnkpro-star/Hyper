@@ -275,6 +275,14 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 407 : duel du 🪙 Marché noir après 7 salles parfaites (6000 PV, murs de pierre, pierre traqueuse,
     Ruée d'orage, Boule de feu niv. 3, Kirin 2 canalisé et sa barre de break).
   - [x] Étape 408 : Marché noir plus théâtral (1) : envol 2 fois plus haut, 8 tirs du ciel, hors d'atteinte en l'air.
+  - [x] Étape 409 : entrée en scène du Marché noir (tout se fige, zoom, salle assombrie, yeux violets, grand titre).
+  - [x] Étape 410 : noms de ses attaques en grand + envol spectaculaire (ombre, cercle de feu, recul de la caméra,
+    onde de choc visuelle à l'atterrissage).
+  - [x] Étape 411 : BREAK magistral (ralenti, zoom, « BREAK ! » énorme, nuage en gouttes) + Kirin dramatique (noir,
+    éclairs, grand compteur).
+  - [x] Étape 412 : ses murs de pierre retournés contre lui (attaque chargée ou spéciale).
+  - [ ] Arène du Marché noir (bazar de nuit : étals, tapis, lanternes violettes, marchands fantômes) : modèles à faire
+    dans l'atelier 3D, puis à intégrer.
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

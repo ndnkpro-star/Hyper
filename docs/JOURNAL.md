@@ -7057,3 +7057,48 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 1. Salle d'essai, menu des outils : « Marche Noir Boss » (ou poser le PNJ « Marche Noir Duel » et lui parler).
 2. Dès le début, il s'envole bien plus haut et 8 cercles rouges tombent l'un après l'autre sur toi.
 3. Le frapper pendant qu'il est en l'air : « Hors d'atteinte », aucun dégât. Une fois posé, il reprend les coups.
+
+## Étapes 409 à 412 : le Marché noir plus théâtral (2), mise en scène et murs retournés (19/12/2026)
+
+**Ce qu'on a fait**
+- **Entrée en scène** (étape 409) : quand le combat commence, tout se fige 2,6 s. La caméra s'approche du Marché noir,
+  la salle s'assombrit, ses yeux s'allument en violet, et un grand titre traverse l'écran : « LE MARCHÉ NOIR — Tout a
+  un prix », avec des bandes noires de cinéma. Puis la Boule de feu d'ouverture part.
+- **Noms des attaques** (étape 410) : le nom de chaque action s'écrit en grand au-dessus de lui (« Pluie de feu ! »,
+  « Coupe-bourse ! »...).
+- **Envol spectaculaire** (étape 410) : une ombre au sol, un cercle magique de feu qui tourne sous lui, la caméra qui
+  recule pendant la pluie de feu, et une onde de choc (sans dégâts) quand il se pose.
+- **BREAK magistral et Kirin dramatique** (étape 411) : pendant Kirin, la salle plonge dans le noir, des éclairs
+  l'illuminent, et un grand compteur « 23 / 50 » s'affiche. Au BREAK : ralenti, zoom, écran qui tremble, « BREAK ! »
+  énorme, et le nuage éclate en gouttes.
+- **Retour à l'envoyeur** (étape 412) : une attaque chargée ou la spéciale sur un de ses murs de pierre envoie les
+  pierres vers LUI.
+- L'arène à lui (bazar de nuit) attend des modèles de l'atelier 3D.
+
+**Notions apprises**
+- **Un nœud « metteur en scène »** : tout ce qui se VOIT est dans un script à part (`MiseEnSceneMarcheNoir`), enfant du
+  boss. Les règles du combat restent dans `marche_noir_boss.gd` : chaque script garde un seul rôle, et reste lisible.
+- **Figer un nœud** : `process_mode = PROCESS_MODE_DISABLED` arrête le héros ET tous ses enfants (son modèle, ses sorts,
+  Buddy...). `PROCESS_MODE_INHERIT` le remet en marche.
+- **Un CanvasLayer** dessine par-dessus la 3D, à l'écran (titres, compteur, flash). Plus son `layer` est grand, plus il
+  est au-dessus (HUD 1, nos textes 5, boîtes de dialogue 6, rideau 90).
+- **Le temps réel** : `create_tween().set_ignore_time_scale(true)` : l'animation ne ralentit pas pendant le ralenti du
+  break (`Engine.time_scale`). Les gouttes du nuage, elles, tombent au ralenti, exprès.
+- **Accrocher un objet à un os** : `BoneAttachment3D` (avec le nom de l'os) suit la tête dans toutes ses animations ;
+  les yeux sont ses enfants. Leur place a été mesurée dans le fichier `.glb` du modèle (hauteur du visage, avant de la
+  capuche).
+- **Un zoom de caméra** : la caméra garde sa direction ; on multiplie seulement sa distance au point suivi (`zoom`).
+- **Toujours tout remettre** : `_exit_tree()` (appelée quand un nœud quitte la scène, quelle qu'en soit la raison) rend
+  la lumière, la caméra et le héros, même si le boss disparaît au milieu d'un effet.
+
+**Comment tester (éditeur Godot)**
+1. FERME Godot avant le Pull, puis rouvre-le (nouvelles classes : `TexteEcran`, `MiseEnSceneMarcheNoir`).
+2. Salle d'essai, menu des outils : « Marche Noir Boss » (ou poser le PNJ « Marche Noir Duel » et lui parler).
+3. Entrée en scène : le héros ne bouge plus, la caméra s'approche, la salle s'assombrit, ses yeux violets s'allument,
+   le titre traverse l'écran ; au bout de 2,6 s tout reprend et « Pluie de feu ! » s'écrit au-dessus de lui.
+4. Pendant l'envol : ombre ronde sous lui, cercle de feu qui tourne, la caméra recule ; quand il se pose, l'onde et
+   l'écran qui tremble (aucun dégât).
+5. Lancer un sort à projectile : « Mur de pierre ! ». Frapper ce mur avec une attaque CHARGÉE (garder le bouton) ou la
+   spéciale : « Retour à l'envoyeur ! », les pierres partent vers lui et le blessent. Un coup normal : « Bloqué ».
+6. Après 4 actions, « Kirin 2 ! » : salle dans le noir, éclairs, grand compteur en haut. Lui faire 2000 dégâts :
+   ralenti, zoom, « BREAK ! » énorme, le nuage éclate en gouttes, il est étourdi 3 s.

@@ -1047,6 +1047,15 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Étape 408 : envol de sa Boule de feu niv. 3 = `hauteur_vol` 3,2, `nombre_tirs` 8, phase active finie par `_tirer_du_ciel()`
   (durée de la scène = sécurité) ; `en_l_air()` (> `HAUTEUR_HORS_D_ATTEINTE`) → `peut_etre_touche()` faux et `recevoir_coup`
   ignoré ; le nœud `statuts` monte avec lui.
+  Étapes 409 à 412 (mise en scène) : `MiseEnSceneMarcheNoir` (`acteurs/ennemis/mise_en_scene_marche_noir.gd`, Node3D enfant
+  du boss, ne change pas les règles : `presenter()` = héros figé (`process_mode` DISABLED), `MarcheNoirBoss.en_presentation`,
+  `allumer_les_yeux()` (BoneAttachment3D sur `os_tete`), `nommer(texte, couleur)` (Label3D, police unique), envol suivi dans
+  `_process` (ombre, cercle, zoom, `_atterrir()`), `montrer_le_break()`) ; `TexteEcran` (`interface/texte_ecran.gd`,
+  CanvasLayer 5 ajouté à la racine : `titre()`, `choc()`, `compteur()` + `changer()` / `fermer()`, tailles FIXES) ;
+  `CameraSuiveuse.zoomer(depuis, facteur, duree)` (`zoom`, remis à 1 par `recentrer()`) ; `KirinMarcheNoir` assombrit la salle,
+  flash d'éclairs (CanvasLayer + ColorRect additif), compteur `TexteEcran`, tout rendu dans `_exit_tree()` ;
+  `MurPierre.retourner()` / `MurPierre.ebrecher(corps, attaque, partie)` (appelé par `Projectile`) : `Arme.Partie.CHARGEE` ou
+  `SPECIALE` → pierres du HÉROS vers le boss (`attaque_retour`, `scene_pierre_retour` donnés par le boss).
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
   « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`

@@ -1832,6 +1832,26 @@ héros :
       arrive quand même **50**. À 50 orbes (ou au bout des 10 s) : **foudroiement** → le héros **meurt** (sauf
       invincible). Une **barre de break violette** apparaît sous lui : **2000 dégâts** pendant la canalisation la brisent
       → « BREAK ! », le sort s'arrête et il est **étourdi 3 s fixes** (il ne peut pas être étourdi pendant la canalisation).
+    - **Mise en scène (étapes 409 à 411, idées choisies par la personne le 19/12/2026)** :
+      - **Entrée en scène** (choix : « tout se fige ») : 2,6 s où le héros est figé et le boss attend ; la caméra
+        s'approche (deux fois plus près), la salle tombe à 30 % de lumière, ses **yeux s'allument en violet** (ils le
+        restent tout le combat) et un **grand titre traverse l'écran** avec des bandes de cinéma : « LE MARCHÉ NOIR —
+        Tout a un prix ». Puis la Boule de feu d'ouverture.
+      - **Nom de chaque action en grand** au-dessus de lui : « Pluie de feu ! » (Boule de feu niv. 3), « Pierre
+        traqueuse ! », « Ruée d'orage ! », « Coupe-bourse ! » (le combo), « Éboulement ! » (il frappe son mur),
+        « Mur de pierre ! », « Kirin 2 ! ».
+      - **Envol** : ombre ronde au sol sous lui, **cercle magique de feu** qui tourne, la caméra recule (× 1,3)
+        pendant les tirs, et une **onde de choc à l'atterrissage** (choix : « visuelle seulement » : aucun dégât).
+      - **Kirin 2** : la salle plonge dans le noir (15 %), de grands éclairs tombent avec un flash sur tout l'écran,
+        et un **grand compteur « N / 50 »** s'affiche en haut de l'écran (pas au centre exact : il cacherait le héros).
+      - **BREAK** : ralenti de 0,5 s (vitesse × 0,25), zoom sur lui, écran qui tremble, énorme « BREAK ! », le nuage
+        éclate en gouttes.
+    - **Retour à l'envoyeur (étape 412, idée 14)** (choix : « chargée ou spéciale ») : une **attaque chargée** ou la
+      **spéciale** du héros sur un de ses murs (de près, ou un projectile de ces coups) le fait éclater, et ses
+      **5 pierres** filent vers LUI (60 dégâts chacune ; ce sont les pierres du héros : ses bonus comptent, elles
+      remplissent la barre de break). En l'air, il reste hors d'atteinte.
+    - **Arène à lui (idée 8)** : un bazar de nuit (étals, tapis, lanternes violettes, marchands fantômes qui regardent).
+      Choix : **avec des modèles de l'atelier 3D**, donc plus tard (une session dans l'atelier, puis l'intégration).
 
 ---
 
