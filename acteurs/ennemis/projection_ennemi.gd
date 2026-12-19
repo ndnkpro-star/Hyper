@@ -1,0 +1,135 @@
+# projection_ennemi.gd
+# Un ennemi PROJETÉ (étape 406, demande du 19/12/2026), pareil pour TOUS les ennemis : il s'envole
+# loin du coup, en ligne droite sur « distance » m, sonné le temps du vol (statut Projeté), en
+# faisant un saut en l'air (dessin seulement). Les murs l'arrêtent (c'est la physique de
+# l'ennemi qui le déplace : son recul, Ennemi.repousser).
+# Qui projette : un coup dont l'attaque a « projection » > 0 (la Boule de feu : ReactionCoup
+# appelle projeter() après le coup), et la Ruée d'orage (l'ennemi traîné est lancé à la fin).
+# Les boss, mini-boss et morceaux de boss ne sont pas projetés... sauf si le coup les a achevés :
+# un ennemi vaincu est toujours projeté (son corps vole, sans physique, jusqu'au 1er mur).
+# Un nœud « ProjectionEnnemi » est ajouté à l'ennemi la 1re fois (puis réutilisé).
+class_name ProjectionEnnemi
+extends Node
+
+const NOM_NOEUD: String = "ProjectionEnnemi"
+const STATUT_PROJETE: Statut = preload("res://donnees/statuts/projete.tres")
+## Hauteur (m) du saut : tant par mètre de vol, entre un minimum et un maximum.
+const HAUTEUR_PAR_METRE: float = 0.3
+const HAUTEUR_MIN: float = 0.5
+const HAUTEUR_MAX: float = 1.6
+## Un corps vaincu s'arrête à cette distance (m) d'un mur.
+const MARGE_MUR: float = 0.5
+## Hauteur (m) du rayon qui cherche les murs devant un corps vaincu.
+const HAUTEUR_RAYON: float = 0.6
+
+var ennemi: Ennemi = null
+var temps: float = 0.0
+var duree: float = 0.5
+var hauteur: float = 1.0
+# La hauteur posée sur son dessin à l'image d'avant (retirée ensuite).
+var hauteur_posee: float = 0.0
+# Un ennemi vaincu : son corps vole de « depart » à « arrivee » (sans physique).
+var vaincu: bool = false
+var depart: Vector3 = Vector3.ZERO
+var arrivee: Vector3 = Vector3.ZERO
+
+
+# Peut-on projeter cet ennemi ? Vaincu : oui (sauf un morceau de boss) ; vivant : pas un boss.
+static func peut_projeter(cible: Ennemi) -> bool:
+	if not is_instance_valid(cible):
+		return false
+	if cible is AnneauSerpent or cible is StatueEcho or cible is MiroirGivre:
+		return false
+	if cible.etat == Ennemi.Etat.MORT:
+		return true
+	return not cible is Boss and cible.peut_etre_touche()
+
+
+# Projette « cible » dans le sens « sens » (au sol), sur « distance » m.
+static func projeter(cible: Ennemi, sens: Vector3, distance: float, source: Node3D = null) -> void:
+	if distance <= 0.0 or not peut_projeter(cible):
+		return
+	var direction := Vector3(sens.x, 0.0, sens.z)
+	if direction.length() < 0.01:
+		direction = -cible.direction_regard()
+	var noeud := cible.get_node_or_null(NOM_NOEUD) as ProjectionEnnemi
+	if noeud == null:
+		noeud = ProjectionEnnemi.new()
+		noeud.name = NOM_NOEUD
+		noeud.ennemi = cible
+		cible.add_child(noeud)
+	noeud._commencer(direction.normalized(), distance, source)
+
+
+func _commencer(direction: Vector3, distance: float, source: Node3D) -> void:
+	temps = 0.0
+	hauteur = clampf(distance * HAUTEUR_PAR_METRE, HAUTEUR_MIN, HAUTEUR_MAX)
+	vaincu = ennemi.etat == Ennemi.Etat.MORT
+	# La vitesse qui fait parcourir « distance » m avant que le freinage du recul l'arrête
+	# (distance = vitesse² / (2 × freinage)), et le temps que ça prend.
+	var vitesse := sqrt(2.0 * Ennemi.FREINAGE_RECUL * distance)
+	duree = maxf(vitesse / Ennemi.FREINAGE_RECUL, 0.3)
+	if vaincu:
+		depart = ennemi.global_position
+		arrivee = _point_d_arrivee(direction, distance)
+	else:
+		ennemi.repousser(direction * vitesse, source)
+		# Sonné pendant le vol (il n'attaque pas, ne marche pas).
+		var en_plus := duree + 0.15 - STATUT_PROJETE.duree
+		ennemi.statuts.appliquer(STATUT_PROJETE, null, null, 1, en_plus)
+	set_physics_process(true)
+
+
+# Un corps vaincu : jusqu'où il vole (un peu avant le 1er mur sur son chemin).
+func _point_d_arrivee(direction: Vector3, distance: float) -> Vector3:
+	var haut := Vector3.UP * HAUTEUR_RAYON
+	var espace := ennemi.get_world_3d().direct_space_state
+	var requete := PhysicsRayQueryParameters3D.create(
+		depart + haut, depart + direction * distance + haut)
+	var exclus: Array[RID] = [ennemi.get_rid()]
+	var jusqu_ou := distance
+	# On ne garde que les murs et obstacles (pas les ennemis, ni le héros, ni le sol).
+	for i in 8:
+		requete.exclude = exclus
+		var choc := espace.intersect_ray(requete)
+		if choc.is_empty():
+			break
+		var corps := choc["collider"] as Node3D
+		if corps != null and Projectile.est_un_obstacle(corps):
+			var point: Vector3 = choc["position"]
+			jusqu_ou = maxf(depart.distance_to(Vector3(point.x, depart.y, point.z)) - MARGE_MUR, 0.0)
+			break
+		exclus.append(choc["rid"])
+	return depart + direction * jusqu_ou
+
+
+func _physics_process(delta: float) -> void:
+	if not is_instance_valid(ennemi):
+		queue_free()
+		return
+	temps += delta
+	var t := clampf(temps / duree, 0.0, 1.0)
+	if vaincu:
+		# (1 - (1 - t)²) : il part vite et ralentit.
+		ennemi.global_position = depart.lerp(arrivee, 1.0 - (1.0 - t) * (1.0 - t))
+	# Le saut : une parabole (0 au départ, « hauteur » au milieu, 0 à l'arrivée).
+	_poser_hauteur(4.0 * hauteur * t * (1.0 - t))
+	if t >= 1.0:
+		_poser_hauteur(0.0)
+		set_physics_process(false)
+
+
+# Le dessin de l'ennemi (son modèle 3D, sinon son corps) est levé de « valeur » m.
+func _poser_hauteur(valeur: float) -> void:
+	var dessin: Node3D = ennemi.modele_anime
+	if dessin == null:
+		dessin = ennemi.corps
+	if dessin == null:
+		return
+	dessin.position.y += valeur - hauteur_posee
+	hauteur_posee = valeur
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(ennemi):
+		_poser_hauteur(0.0)

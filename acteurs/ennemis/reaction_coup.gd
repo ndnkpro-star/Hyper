@@ -9,6 +9,7 @@
 #    forme simple glisse un peu en arrière ; puis il revient, comme un ressort ;
 # 4. un TREMBLEMENT très bref.
 # Le recul « physique » (l'ennemi est poussé : Ennemi.recul) existait déjà : ceci est visuel.
+# Étape 406 : un coup qui projette (Attaque.projection) lance aussi ProjectionEnnemi.
 # Un nœud « ReactionCoup » est ajouté à l'ennemi au 1er coup reçu (puis réutilisé) : il anime le
 # corps, puis s'endort (set_process(false)) jusqu'au coup suivant.
 # Pour ne gêner aucune autre animation : sur un modèle 3D, on ne touche qu'à l'instance du
@@ -72,6 +73,16 @@ static func reagir(cible: Ennemi, coup: Coup) -> void:
 		noeud.ennemi = cible
 		cible.add_child(noeud)
 	noeud.commencer(direction, _force_contre(cible, coup))
+	# Un coup qui PROJETTE (la Boule de feu, étape 406) : après le coup (dégâts et recul posés,
+	# l'ennemi peut-être vaincu), il s'envole (ProjectionEnnemi).
+	if coup.projection > 0.0:
+		noeud._projeter_apres_le_coup.call_deferred(direction, coup.projection, coup.source)
+
+
+# (Différé : le coup est fini.) La source a pu disparaître entre-temps : Variant.
+func _projeter_apres_le_coup(direction: Vector3, distance: float, source: Variant) -> void:
+	var lanceur: Node3D = source as Node3D if is_instance_valid(source) else null
+	ProjectionEnnemi.projeter(ennemi, direction, distance, lanceur)
 
 
 # D'où vient le coup : sa direction, sinon du frappeur vers l'ennemi.

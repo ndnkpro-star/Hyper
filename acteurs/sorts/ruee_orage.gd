@@ -7,6 +7,9 @@
 # Niveaux 2 et 3 (étape 300) : pendant la ruée, chaque ennemi à moins de « rayon_eclairs » m
 # du héros reçoit aussi UN éclair (« attaque_eclairs » = l'Éclair : 30 dégâts, 1 charge de foudre).
 # Niveau 3 : « statut_traversee » (Étourdi) est posé sur les ennemis traversés.
+# Étape 406 (demande du 19/12/2026) : le PREMIER ennemi touché est ATTRAPÉ : il est traîné devant
+# le héros jusqu'au bout de la ruée, puis PROJETÉ (« projection_fin » m, ProjectionEnnemi). Pas
+# un boss (ni mini-boss)... sauf si le coup l'a achevé : son corps est alors traîné et lancé.
 class_name RueeOrage
 extends EffetSort
 
@@ -20,6 +23,10 @@ const HAUTEUR_TRAIT: float = 0.9
 const RAYON_TRAVERSEE: float = 1.2
 ## Taille (m) de la boule de foudre autour du héros pendant la ruée.
 const TAILLE_BOULE: float = 1.4
+## L'ennemi attrapé est traîné à cette distance (m) devant le héros.
+const DISTANCE_PRISE: float = 0.9
+## ... et jamais à moins de tant (m) d'un mur.
+const MARGE_PRISE: float = 0.5
 
 ## Distance (m) de la ruée.
 @export var distance: float = 7.0
@@ -34,6 +41,8 @@ const TAILLE_BOULE: float = 1.4
 @export var attaque_eclairs: Attaque = null
 ## Distance (m) au héros sous laquelle un ennemi reçoit l'éclair (une fois par ruée).
 @export var rayon_eclairs: float = 1.0
+## Distance (m) dont l'ennemi attrapé est projeté à la fin de la ruée (0 = personne n'est attrapé).
+@export var projection_fin: float = 5.0
 
 var depart: Vector3 = Vector3.ZERO
 var arrivee: Vector3 = Vector3.ZERO
@@ -47,6 +56,10 @@ var deja_foudroyes: Dictionary = {}
 # Les ennemis que le héros traverse (exceptions de collision, retirées à la fin).
 var corps_traverses: Array[PhysicsBody3D] = []
 var boule: MeshInstance3D = null
+# L'ennemi attrapé (traîné, puis projeté), ou null.
+var prise: Ennemi = null
+# Jusqu'où (m depuis le départ) l'ennemi traîné peut aller avant le mur.
+var place_libre: float = INF
 
 
 func commencer() -> void:
@@ -81,6 +94,7 @@ func _physics_process(delta: float) -> void:
 	if is_instance_valid(boule):
 		boule.scale = Vector3.ONE * (0.8 + 0.3 * sin(temps * 60.0))
 	_toucher_en_chemin()
+	_trainer_la_prise()
 	if avancee >= 1.0:
 		_exploser()
 
@@ -105,6 +119,7 @@ func _point_d_arrivee() -> Vector3:
 			var point: Vector3 = choc["position"]
 			var jusqu_au_mur := Vector2(point.x - depart.x, point.z - depart.z).length()
 			jusqu_ou = maxf(jusqu_au_mur - MARGE_MUR, 0.0)
+			place_libre = maxf(jusqu_au_mur - MARGE_PRISE, 0.0)
 			break
 		exclus.append(choc["rid"])
 	var fin := depart + direction * jusqu_ou
@@ -140,7 +155,33 @@ func _toucher_en_chemin() -> void:
 			continue
 		deja_touches[cle] = true
 		frapper_ennemi(ennemi, attaque_traversee, ici - direction)
+		# Le 1er ennemi qu'on peut projeter est attrapé (un boss seulement si le coup l'a achevé).
+		if prise == null and projection_fin > 0.0 and ProjectionEnnemi.peut_projeter(ennemi):
+			_attraper(ennemi)
 	_foudroyer_les_voisins(ici)
+
+
+func _attraper(ennemi: Ennemi) -> void:
+	prise = ennemi
+	if ennemi.etat != Ennemi.Etat.MORT:
+		# Il ne fait plus rien tant qu'il est traîné (statut Projeté jusqu'à la fin de la ruée).
+		var statut := ProjectionEnnemi.STATUT_PROJETE
+		ennemi.statuts.appliquer(statut, null, null, 1, duree_ruee + 0.2 - statut.duree)
+
+
+# L'ennemi attrapé suit le héros, devant lui (pas dans le mur).
+func _trainer_la_prise() -> void:
+	if prise == null:
+		return
+	if not is_instance_valid(prise):
+		prise = null
+		return
+	var parcouru := depart.distance_to(Vector3(joueur.global_position.x, depart.y,
+		joueur.global_position.z))
+	var place := depart + direction * minf(parcouru + DISTANCE_PRISE, place_libre)
+	prise.global_position = Vector3(place.x, prise.global_position.y, place.z)
+	prise.velocity = Vector3.ZERO
+	prise.recul = Vector3.ZERO
 
 
 # Niveaux 2 et 3 : un éclair tombe du ciel sur chaque ennemi tout près du héros (une fois).
@@ -162,6 +203,10 @@ func _exploser() -> void:
 	_redevenir_solide()
 	for ennemi in ennemis_autour(arrivee, rayon_explosion):
 		frapper_ennemi(ennemi, sort.attaque, arrivee)
+	# L'ennemi traîné est lancé loin devant (vaincu par l'explosion : son corps vole aussi).
+	if prise != null and is_instance_valid(prise):
+		ProjectionEnnemi.projeter(prise, direction, projection_fin, joueur)
+	prise = null
 	var parent := lieu_des_effets()
 	var haut := Vector3.UP * HAUTEUR_TRAIT
 	TraitLumineux.eclair(parent, depart + haut, arrivee + haut, COULEUR)

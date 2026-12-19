@@ -33,6 +33,10 @@ const RAYON_CIBLE: float = 0.4
 ## 6 m en arrière, en ligne droite. S'il heurte un obstacle (mur, pilier... pas un ennemi), il tombe
 ## et reste étourdi 1 s ; sinon il glisse et se rattrape (voir ProjectionJoueur).
 @export var poussee: bool = false
+## Coup qui PROJETTE les ennemis (étape 406, demande du 19/12/2026 : la Boule de feu) : distance
+## (m) du vol de l'ennemi touché, loin du coup (0 = non). Pas les boss, sauf si le coup les
+## achève (voir ProjectionEnnemi).
+@export var projection: float = 0.0
 
 @export_group("Zone touchée")
 ## Distance maximale du coup, en mètres.
@@ -337,6 +341,7 @@ func creer_coup(lanceur: Node3D, direction: Vector3) -> Coup:
 		coup.recul += element.recul_bonus
 	coup.recul *= facteur_recul
 	coup.poussee = poussee
+	coup.projection = projection
 	coup.direction = direction
 	coup.elements = elements.duplicate()
 	if cumuls_en_plus > 0:

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://dyc8nirwjnctx"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Projeté"
+tag = &"projete"
+couleur = Color(1, 0.62, 0.3, 1)
+duree = 0.8
+immobilise = true
