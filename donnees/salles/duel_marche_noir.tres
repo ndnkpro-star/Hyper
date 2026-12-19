@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TypeSalle" format=3 uid="uid://b4kq31wilqcl4"]
+
+[ext_resource type="Script" uid="uid://pbybprju14" path="res://systemes/partie/type_salle.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://b62om7um6hvt3" path="res://niveaux/salles/arene_ouverte.tscn" id="2_arene_ouverte"]
+[ext_resource type="PackedScene" uid="uid://d0mnunt6t1rby" path="res://acteurs/pnj/marche_noir_duel.tscn" id="3_duel"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Le Marché noir"
+description = "Un duel t'attend..."
+couleur = Color(0.55, 0.25, 0.85, 1)
+plans = Array[PackedScene]([ExtResource("2_arene_ouverte")])
+scene_pnj = ExtResource("3_duel")
+poids = 0.0
+chance_speciale = 0.0

@@ -27,6 +27,7 @@
 [ext_resource type="Resource" uid="uid://b400ldj62mct6" path="res://donnees/salles/loterie.tres" id="92_loterie"]
 [ext_resource type="Script" uid="uid://d2312dxcuwtc1" path="res://systemes/visuel/environnement_reglable.gd" id="99_environnement"]
 [ext_resource type="Resource" uid="uid://dll8rqothoqe2" path="res://donnees/salles/antichambre.tres" id="93_antichambre"]
+[ext_resource type="Resource" uid="uid://b4kq31wilqcl4" path="res://donnees/salles/duel_marche_noir.tres" id="94_duel"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ciel"]
 sky_top_color = Color(0.32, 0.42, 0.62, 1)
@@ -56,6 +57,7 @@ scene_coffre_midas = ExtResource("91_coffre_midas")
 types_speciaux = Array[ExtResource("16_type_salle")]([ExtResource("17_midas"), ExtResource("18_parieur"), ExtResource("20_frere_de_sang")])
 type_loterie = ExtResource("92_loterie")
 type_antichambre = ExtResource("93_antichambre")
+type_duel_marche_noir = ExtResource("94_duel")
 chance_boutique = 0.3
 scene_marche_noir = ExtResource("22_marche_noir")
 joueur = NodePath("Joueur")

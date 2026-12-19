@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cx4exce2es0xj"]
+
+[ext_resource type="Script" uid="uid://trsvdtkqvko8" path="res://acteurs/projectiles/projectile.gd" id="1_script"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_zone"]
+radius = 0.32
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pierre"]
+albedo_color = Color(0.56, 0.52, 0.47, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_pierre"]
+material = SubResource("StandardMaterial3D_pierre")
+size = Vector3(0.42, 0.34, 0.46)
+
+[node name="EclatPierre" type="Area3D"]
+script = ExtResource("1_script")
+
+[node name="Zone" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_zone")
+
+[node name="Forme" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8660254, 0.25, -0.4330127, 0, 0.8660254, 0.5, 0.5, -0.4330127, 0.75, 0, 0, 0)
+mesh = SubResource("BoxMesh_pierre")

@@ -37,6 +37,9 @@ const RAYON_CIBLE: float = 0.4
 ## (m) du vol de l'ennemi touché, loin du coup (0 = non). Pas les boss, sauf si le coup les
 ## achève (voir ProjectionEnnemi).
 @export var projection: float = 0.0
+## Coup IMPARABLE (étape 407, le Marché noir) : ni la Substitution, ni le Bouclier d'Âme sœur ne
+## l'arrêtent (la roulade, elle, l'évite toujours).
+@export var imparable: bool = false
 
 @export_group("Zone touchée")
 ## Distance maximale du coup, en mètres.
@@ -342,6 +345,7 @@ func creer_coup(lanceur: Node3D, direction: Vector3) -> Coup:
 	coup.recul *= facteur_recul
 	coup.poussee = poussee
 	coup.projection = projection
+	coup.imparable = imparable
 	coup.direction = direction
 	coup.elements = elements.duplicate()
 	if cumuls_en_plus > 0:

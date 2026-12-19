@@ -1,0 +1,199 @@
+[gd_scene format=3 uid="uid://c05x25bw4bop3"]
+
+[ext_resource type="PackedScene" uid="uid://bm33e1qy6k5gr" path="res://acteurs/ennemis/boss.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://dooh5uthw8f60" path="res://acteurs/ennemis/marche_noir_boss.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="3_attaque"]
+[ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="4_element"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="5_feu"]
+[ext_resource type="PackedScene" uid="uid://cx4exce2es0xj" path="res://acteurs/projectiles/eclat_pierre.tscn" id="6_eclat"]
+[ext_resource type="Resource" uid="uid://bdecwbfrlbr4f" path="res://donnees/modeles/marche_noir_boss.tres" id="95_modele"]
+
+[sub_resource type="Resource" id="Attaque_entaille"]
+script = ExtResource("3_attaque")
+nom = "Entaille"
+geste = 1
+degats = 14.0
+recul = 4.0
+portee = 2.6
+angle = 110.0
+duree_preparation = 0.45
+duree_active = 0.15
+duree_recuperation = 0.25
+avancee = 0.6
+couleur = Color(0.75, 0.45, 1, 1)
+
+[sub_resource type="Resource" id="Attaque_revers"]
+script = ExtResource("3_attaque")
+nom = "Revers"
+geste = 2
+degats = 14.0
+recul = 4.0
+portee = 2.6
+angle = 130.0
+duree_preparation = 0.3
+duree_active = 0.15
+duree_recuperation = 0.25
+avancee = 0.6
+couleur = Color(0.75, 0.45, 1, 1)
+
+[sub_resource type="Resource" id="Attaque_estoc"]
+script = ExtResource("3_attaque")
+nom = "Estoc"
+geste = 3
+degats = 22.0
+recul = 8.0
+portee = 3.2
+angle = 40.0
+duree_preparation = 0.4
+duree_active = 0.15
+duree_recuperation = 0.7
+avancee = 1.2
+couleur = Color(0.75, 0.45, 1, 1)
+
+[sub_resource type="Resource" id="Attaque_pierre"]
+script = ExtResource("3_attaque")
+nom = "Pierre traqueuse"
+geste = 7
+degats = 0.0
+recul = 0.0
+portee = 1.0
+angle = 360.0
+duree_preparation = 0.7
+duree_active = 6.0
+duree_recuperation = 0.5
+avancee = 0.0
+couleur = Color(0.6, 0.56, 0.5, 1)
+
+[sub_resource type="Resource" id="Attaque_ruee"]
+script = ExtResource("3_attaque")
+nom = "Ruée d'orage"
+geste = 3
+degats = 30.0
+recul = 6.0
+poussee = true
+imparable = true
+portee = 1.6
+angle = 360.0
+duree_preparation = 0.35
+duree_active = 0.3
+duree_recuperation = 0.8
+avancee = 6.0
+couleur = Color(0.45, 0.75, 1, 1)
+
+[sub_resource type="Resource" id="Attaque_boule"]
+script = ExtResource("3_attaque")
+nom = "Boule de feu"
+geste = 7
+degats = 0.0
+recul = 0.0
+portee = 1.0
+angle = 360.0
+duree_preparation = 0.7
+duree_active = 3.6
+duree_recuperation = 0.6
+avancee = 0.0
+couleur = Color(1, 0.45, 0.1, 1)
+
+[sub_resource type="Resource" id="Attaque_tir"]
+script = ExtResource("3_attaque")
+nom = "Boule de feu"
+degats = 30.0
+recul = 6.0
+portee = 2.2
+angle = 360.0
+elements = Array[ExtResource("4_element")]([ExtResource("5_feu")])
+couleur = Color(1, 0.45, 0.1, 1)
+
+[sub_resource type="Resource" id="Attaque_frappe_mur"]
+script = ExtResource("3_attaque")
+nom = "Brise-mur"
+geste = 1
+degats = 0.0
+recul = 0.0
+portee = 1.0
+angle = 360.0
+duree_preparation = 0.5
+duree_active = 0.1
+duree_recuperation = 0.5
+avancee = 0.0
+couleur = Color(0.6, 0.56, 0.5, 1)
+
+[sub_resource type="Resource" id="Attaque_eclats"]
+script = ExtResource("3_attaque")
+nom = "Éclats de pierre"
+degats = 12.0
+recul = 5.0
+vitesse_projectile = 15.0
+portee_projectile = 16.0
+couleur = Color(0.6, 0.56, 0.5, 1)
+
+[sub_resource type="Resource" id="Attaque_kirin"]
+script = ExtResource("3_attaque")
+nom = "Kirin 2"
+geste = 7
+degats = 0.0
+recul = 0.0
+portee = 1.0
+angle = 360.0
+duree_preparation = 0.6
+duree_active = 20.0
+duree_recuperation = 0.8
+avancee = 0.0
+couleur = Color(1, 0.12, 0.2, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_marche"]
+radius = 0.55
+height = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_marche"]
+albedo_color = Color(0.22, 0.12, 0.3, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_marche"]
+material = SubResource("StandardMaterial3D_marche")
+radius = 0.5
+height = 1.9
+
+[node name="MarcheNoirBoss" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+modele = ExtResource("95_modele")
+vitesse = 3.6
+vitesse_rotation = 8.0
+couleur = Color(0.22, 0.12, 0.3, 1)
+or_donne = 60
+essence_donnee = 8
+experience_donnee = 150.0
+resistance_recul = 0.7
+attaque_balayage = null
+attaque_charge = null
+attaque_onde = null
+attaque_invocation = null
+creatures = Array[PackedScene]([])
+nom_annonce = "Le Marché noir"
+seuil_colere = 0.0
+nom_bestiaire = "Le Marché noir"
+attaques_combo = Array[ExtResource("3_attaque")]([SubResource("Attaque_entaille"), SubResource("Attaque_revers"), SubResource("Attaque_estoc")])
+attaque_pierre = SubResource("Attaque_pierre")
+attaque_ruee_orage = SubResource("Attaque_ruee")
+attaque_boule_de_feu = SubResource("Attaque_boule")
+attaque_tir_du_ciel = SubResource("Attaque_tir")
+attaque_frappe_mur = SubResource("Attaque_frappe_mur")
+attaque_eclats_mur = SubResource("Attaque_eclats")
+scene_eclat_pierre = ExtResource("6_eclat")
+attaque_kirin = SubResource("Attaque_kirin")
+
+[node name="Collision" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_marche")
+
+[node name="Corps" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+mesh = SubResource("CapsuleMesh_marche")
+
+[node name="Yeux" parent="Corps"]
+transform = Transform3D(0.6, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.45)
+
+[node name="PointsDeVie" parent="."]
+maximum = 6000.0
+
+[node name="Statuts" parent="."]
+hauteur_textes = 2.6

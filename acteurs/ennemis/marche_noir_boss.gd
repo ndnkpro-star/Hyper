@@ -1,0 +1,509 @@
+# marche_noir_boss.gd
+# LE MARCHÉ NOIR, en duel (étape 407, demande du 19/12/2026). Après 7 salles parfaites, sa salle
+# est la seule porte proposée ; le héros lui parle (« … », « … », « !!! ») et le combat commence.
+# 6000 PV (toujours : ils ne suivent pas la difficulté de la partie).
+# Il fait des ACTIONS, l'une après l'autre (jamais deux fois la même d'affilée) :
+# - le COMBO : 3 coups de dague, de près ;
+# - la PIERRE TRAQUEUSE (PierreTraqueuse) : il la guide, immobile, et elle poursuit sa cible à
+#   80 % de la vitesse maximale du héros. Touchée, la cible est PÉTRIFIÉE (ni la Substitution ni
+#   le Bouclier d'Âme sœur ne l'évitent) : il lance aussitôt la RUÉE D'ORAGE sur elle, qui la
+#   PROJETTE (poussée). Personne de touché après 2 s : des rochers sortent devant le héros 3 s ;
+# - la BOULE DE FEU niv. 3 : il s'envole et fait tomber 3 boules de feu du ciel sur sa cible
+#   (c'est aussi ce qu'il fait en premier, dès que le combat commence) ;
+# - frapper un de ses MURS DE PIERRE (s'il y en a un) : le mur éclate en pierres vers le héros.
+# Les sorts et le combo complet comptent chacun pour UNE action. Après 4 actions, il canalise
+# KIRIN 2 pendant 10 s (KirinMarcheNoir) : des orbes d'eau rouges le rejoignent ; à 50, le héros
+# est foudroyé et meurt... sauf s'il remplit la BARRE DE BREAK (2000 dégâts pendant la
+# canalisation) : elle est brisée et il est étourdi 3 s tout rond. Pendant la canalisation, rien
+# d'autre ne peut l'étourdir.
+# À TOUT MOMENT : quand le héros lance un sort qui part en projectile, il fait sortir un MUR DE
+# PIERRE de 3 m entre eux (MurPierre), qui arrête le projectile.
+# Jamais en coop (la salle n'y est pas proposée) ; un miroir ne pense pas, comme tout boss.
+class_name MarcheNoirBoss
+extends Boss
+
+enum Action { COMBO, PIERRE, BOULE_DE_FEU, MUR }
+
+const ACTIONS_AVANT_KIRIN: int = 4
+const DUREE_ETOURDI_BREAK: float = 3.0
+const COULEUR_TEXTE := Color(0.75, 0.45, 1.0)
+const COULEUR_ORAGE := Color(0.45, 0.75, 1.0)
+## Il marche ce temps (s) entre deux actions.
+const PAUSE_MIN: float = 0.5
+const PAUSE_MAX: float = 1.1
+## Trop longtemps sans pouvoir donner son combo (le héros fuit) : il change d'action.
+const APPROCHE_MAX: float = 3.5
+## Il se place à cette distance (m) derrière son mur avant de le frapper.
+const RECUL_DEVANT_MUR: float = 1.3
+## Le héros doit être au moins à cette distance (m) de plus que le mur pour qu'il le fasse sortir.
+const MARGE_MUR_HEROS: float = 1.2
+const MURS_MAX: int = 2
+
+@export_group("Combo")
+## Les 3 coups de son combo, enchaînés.
+@export var attaques_combo: Array[Attaque] = []
+@export var distance_combo: float = 2.4
+@export_group("Pierre traqueuse et Ruée d'orage")
+## Il guide la pierre (sa phase active est coupée par la pierre : touchée ou disparue).
+@export var attaque_pierre: Attaque
+## La ruée sur la cible pétrifiée (une attaque de poussée, imparable).
+@export var attaque_ruee_orage: Attaque
+@export var longueur_ruee_max: float = 14.0
+@export_group("Boule de feu niv. 3")
+## L'envol (préparation) et les tirs (phase active) ; la récupération = il se pose.
+@export var attaque_boule_de_feu: Attaque
+## Chaque boule de feu qui tombe du ciel (ses dégâts, son recul, son élément).
+@export var attaque_tir_du_ciel: Attaque
+@export var nombre_tirs: int = 3
+@export var intervalle_tirs: float = 1.1
+@export var rayon_tir: float = 2.2
+@export var delai_tir: float = 1.0
+@export var hauteur_vol: float = 1.6
+@export_group("Murs de pierre")
+## Le coup sur son mur ; et chaque pierre qui en jaillit.
+@export var attaque_frappe_mur: Attaque
+@export var attaque_eclats_mur: Attaque
+@export var scene_eclat_pierre: PackedScene
+@export var nombre_eclats: int = 5
+@export var distance_mur: float = 2.2
+@export var recharge_mur: float = 2.5
+@export var duree_mur: float = 8.0
+@export_group("Kirin 2")
+## La canalisation (sa phase active est coupée par le Kirin : foudroiement ou break).
+@export var attaque_kirin: Attaque
+
+var actions_faites: int = 0
+var derniere_action: int = -1
+var prochaine_action: int = Action.BOULE_DE_FEU
+var temps_avant_action: float = 0.0
+var temps_approche: float = 0.0
+var temps_avant_mur: float = 0.0
+var mur_vise: MurPierre = null
+var pierre: PierreTraqueuse = null
+var kirin: KirinMarcheNoir = null
+var etourdi_force: float = 0.0
+var vie_avant: float = 0.0
+var tirs_restants: int = 0
+var temps_avant_tir: float = 0.0
+var hauteur_actuelle: float = 0.0
+var direction_ruee_orage: Vector3 = Vector3.FORWARD
+var cible_ruee: Node3D = null
+var lanceur_ecoute: LanceurSort = null
+
+
+func _ready() -> void:
+	super()
+	add_to_group(BarreBoss.GROUPE)
+	# Sa ruée change de longueur à chaque fois : il a sa propre copie de l'attaque.
+	if attaque_ruee_orage != null:
+		attaque_ruee_orage = attaque_ruee_orage.duplicate() as Attaque
+	vie_avant = points_de_vie.actuels
+	_ecouter_les_sorts.call_deferred()
+
+
+func _physics_process(delta: float) -> void:
+	if miroir or etat == Etat.MORT:
+		super(delta)
+		return
+	temps_avant_action = maxf(temps_avant_action - delta, 0.0)
+	temps_avant_mur = maxf(temps_avant_mur - delta, 0.0)
+	if etat == Etat.POURSUITE:
+		temps_approche += delta
+	_tenir_l_etourdissement(delta)
+	super(delta)
+	_tirer_du_ciel(delta)
+	_animer_le_vol(delta)
+	_eclairs_de_ruee()
+
+
+# --- Le choix des actions ------------------------------------------------------------------
+
+func _choisir_attaque(distance: float) -> Attaque:
+	if temps_avant_action > 0.0:
+		return null
+	if actions_faites >= ACTIONS_AVANT_KIRIN and attaque_kirin != null:
+		actions_faites = 0
+		ChiffreDegats.afficher_texte(self, "Kirin 2...", KirinMarcheNoir.COULEUR_ORBE, 40)
+		return attaque_kirin
+	match prochaine_action:
+		Action.COMBO:
+			if distance <= distance_combo and not attaques_combo.is_empty():
+				return _debuter(attaques_combo[0])
+			if temps_approche > APPROCHE_MAX:
+				prochaine_action = _tirer_action(true)
+		Action.PIERRE:
+			return _debuter(attaque_pierre)
+		Action.BOULE_DE_FEU:
+			return _debuter(attaque_boule_de_feu)
+	return null
+
+
+# Une action commence : elle compte (le Kirin vient après 4).
+func _debuter(attaque_choisie: Attaque) -> Attaque:
+	if attaque_choisie == null:
+		prochaine_action = _tirer_action(false)
+		return null
+	actions_faites += 1
+	derniere_action = prochaine_action
+	prochaine_action = -1
+	return attaque_choisie
+
+
+# La prochaine action, au hasard, jamais la même que la dernière. Frapper un mur passe en
+# priorité quand il y en a un. « de_loin » : seulement ce qui se fait à distance.
+func _tirer_action(de_loin: bool) -> int:
+	temps_approche = 0.0
+	mur_vise = _mur_le_plus_proche()
+	if mur_vise != null and derniere_action != Action.MUR and randf() < 0.6:
+		return Action.MUR
+	var possibles: Array[int] = [Action.PIERRE, Action.BOULE_DE_FEU]
+	if not de_loin:
+		possibles.append(Action.COMBO)
+	if mur_vise != null:
+		possibles.append(Action.MUR)
+	possibles.erase(derniere_action)
+	return possibles.pick_random()
+
+
+# Vers son mur pour le frapper ; sinon il poursuit sa cible normalement (et le Kirin passe
+# avant le mur quand ses 4 actions sont faites).
+func _poursuivre(delta: float) -> Vector3:
+	if prochaine_action != Action.MUR or actions_faites >= ACTIONS_AVANT_KIRIN:
+		return super(delta)
+	if not is_instance_valid(mur_vise) or mur_vise.tombe:
+		mur_vise = null
+		prochaine_action = _tirer_action(false)
+		return Vector3.ZERO
+	var point := mur_vise.global_position - mur_vise.global_transform.basis.z * RECUL_DEVANT_MUR
+	var ecart := point - global_position
+	ecart.y = 0.0
+	if ecart.length() <= 0.6 or temps_approche > APPROCHE_MAX:
+		if temps_avant_action > 0.0:
+			return Vector3.ZERO
+		var vers_mur := mur_vise.global_position - global_position
+		vers_mur.y = 0.0
+		if vers_mur.length() > 0.01:
+			_regarder_vers(vers_mur.normalized())
+		attaque_en_cours = _debuter(attaque_frappe_mur)
+		if attaque_en_cours != null:
+			_changer_etat(Etat.PREPARATION)
+		return Vector3.ZERO
+	var direction := direction_vers(point, delta)
+	if direction.length() > 0.01:
+		_regarder_vers(direction)
+	return direction * vitesse
+
+
+func _mur_le_plus_proche() -> MurPierre:
+	var meilleur: MurPierre = null
+	var meilleure_distance := INF
+	for noeud in get_tree().get_nodes_in_group(MurPierre.GROUPE):
+		var mur := noeud as MurPierre
+		if mur == null or mur.tombe or mur.source != self:
+			continue
+		var distance := mur.global_position.distance_to(global_position)
+		if distance < meilleure_distance:
+			meilleure_distance = distance
+			meilleur = mur
+	return meilleur
+
+
+# --- Le déroulé des attaques ----------------------------------------------------------------
+
+func _debut_attaque_active() -> void:
+	if attaque_en_cours == attaque_pierre:
+		_lancer_la_pierre()
+	elif attaque_en_cours == attaque_boule_de_feu:
+		tirs_restants = nombre_tirs
+		temps_avant_tir = 0.0
+	elif attaque_en_cours == attaque_frappe_mur:
+		if is_instance_valid(mur_vise):
+			mur_vise.eclater(attaque_eclats_mur, scene_eclat_pierre, nombre_eclats, cible)
+		mur_vise = null
+	elif attaque_en_cours == attaque_kirin:
+		_canaliser_kirin()
+	elif attaque_en_cours == attaque_ruee_orage:
+		if is_instance_valid(cible_ruee):
+			add_collision_exception_with(cible_ruee)
+	else:
+		super()
+
+
+# Seuls le combo et la ruée frappent autour de lui.
+func _toucher_les_cibles() -> void:
+	if not (attaque_en_cours in attaques_combo or attaque_en_cours == attaque_ruee_orage):
+		return
+	super()
+	# La cible pétrifiée est libérée par la ruée : elle part, projetée.
+	if attaque_en_cours == attaque_ruee_orage:
+		for touche in cibles_touchees:
+			var ses_statuts := touche.get("statuts") as Statuts
+			if ses_statuts != null:
+				ses_statuts.retirer(PierreTraqueuse.STATUT_PETRIFIE.tag)
+
+
+func _changer_etat(nouvel_etat: Etat) -> void:
+	# Pendant la canalisation de Kirin, rien ne l'étourdit (seule la barre de break l'arrête).
+	if nouvel_etat == Etat.ETOURDI and _canalise():
+		return
+	# Le combo : un coup fini, le suivant se prépare aussitôt.
+	var index := attaques_combo.find(attaque_en_cours)
+	if etat == Etat.ACTIVE and nouvel_etat == Etat.RECUPERATION and index >= 0 \
+		and index < attaques_combo.size() - 1:
+		attaque_en_cours = attaques_combo[index + 1]
+		super(Etat.PREPARATION)
+		return
+	_quitter_l_action(nouvel_etat)
+	super(nouvel_etat)
+	# De retour à la poursuite : il marche un instant avant sa prochaine action.
+	if nouvel_etat == Etat.POURSUITE:
+		if prochaine_action < 0:
+			prochaine_action = _tirer_action(false)
+		temps_avant_action = randf_range(PAUSE_MIN, PAUSE_MAX)
+
+
+# Ce qui doit s'arrêter quand il quitte une attaque (vaincu, étourdi...). Rien quand une
+# attaque commence (PREPARATION) ou passe à sa phase active.
+func _quitter_l_action(nouvel_etat: Etat) -> void:
+	if nouvel_etat == Etat.ACTIVE or nouvel_etat == Etat.PREPARATION:
+		return
+	if attaque_en_cours == attaque_ruee_orage and is_instance_valid(cible_ruee):
+		remove_collision_exception_with(cible_ruee)
+		TraitLumineux.eclair(get_parent(), global_position + Vector3.UP,
+			global_position - direction_ruee_orage * 3.0 + Vector3.UP, COULEUR_ORAGE)
+		cible_ruee = null
+	if attaque_en_cours == attaque_boule_de_feu:
+		tirs_restants = 0
+	if attaque_en_cours == attaque_kirin and is_instance_valid(kirin):
+		kirin.queue_free()
+		kirin = null
+
+
+# Pendant la ruée, il garde sa ligne (il ne se tourne plus vers sa cible).
+func _tourner_vers_cible(delta: float) -> void:
+	if attaque_en_cours == attaque_ruee_orage and (etat == Etat.PREPARATION or etat == Etat.ACTIVE):
+		_regarder_vers(direction_ruee_orage)
+		return
+	super(delta)
+
+
+# Pas de zone au sol pour ce qui agit ailleurs (pierre, boules de feu, mur, Kirin).
+func _mettre_a_jour_visuel() -> void:
+	super()
+	var ailleurs := attaque_en_cours != null and attaque_en_cours in [
+		attaque_pierre, attaque_boule_de_feu, attaque_frappe_mur, attaque_kirin
+	]
+	if ailleurs and (etat == Etat.PREPARATION or etat == Etat.ACTIVE):
+		visuel_arc.cacher()
+
+
+# --- La pierre traqueuse et la Ruée d'orage -------------------------------------------------
+
+func _lancer_la_pierre() -> void:
+	if cible == null:
+		_changer_etat(Etat.RECUPERATION)
+		return
+	pierre = PierreTraqueuse.new()
+	pierre.cible = cible
+	pierre.source = self
+	pierre.quand_touche = _quand_pierre_touche
+	pierre.quand_finie = _quand_pierre_finie
+	pierre.position = global_position + Vector3.UP * 1.6 + direction_regard() * 0.8
+	get_parent().add_child(pierre)
+
+
+# La pierre a pétrifié sa cible : la Ruée d'orage part sur elle (sauf s'il est étourdi).
+func _quand_pierre_touche(touchee: Node3D) -> void:
+	pierre = null
+	if etat == Etat.MORT or etat == Etat.ETOURDI or not is_instance_valid(touchee):
+		return
+	cible_ruee = touchee
+	var vers := touchee.global_position - global_position
+	vers.y = 0.0
+	direction_ruee_orage = vers.normalized() if vers.length() > 0.01 else direction_regard()
+	# Il fonce jusqu'un peu au-delà de sa cible (pas plus loin que le premier mur).
+	var longueur := clampf(vers.length() + 1.5, 2.0, longueur_ruee_max)
+	longueur = minf(longueur, _distance_libre(direction_ruee_orage, longueur))
+	attaque_ruee_orage.avancee = longueur
+	_regarder_vers(direction_ruee_orage)
+	TraitLumineux.tracer(get_parent(), global_position + Vector3.UP * 0.2,
+		global_position + direction_ruee_orage * longueur + Vector3.UP * 0.2, COULEUR_ORAGE)
+	ChiffreDegats.afficher_texte(self, attaque_ruee_orage.nom + " !", COULEUR_ORAGE, 36)
+	attaque_en_cours = attaque_ruee_orage
+	_changer_etat(Etat.PREPARATION)
+
+
+# Personne de pétrifié : il arrête de guider la pierre.
+func _quand_pierre_finie() -> void:
+	pierre = null
+	if attaque_en_cours == attaque_pierre and etat == Etat.ACTIVE:
+		_changer_etat(Etat.RECUPERATION)
+
+
+# La place (m) devant lui dans cette direction avant un mur, un pilier...
+func _distance_libre(direction: Vector3, longueur: float) -> float:
+	var depart := global_position + Vector3.UP * 1.0
+	var requete := PhysicsRayQueryParameters3D.create(depart, depart + direction * longueur)
+	requete.exclude = [get_rid()]
+	var etat_physique := get_world_3d().direct_space_state
+	for essai in 6:
+		var resultat := etat_physique.intersect_ray(requete)
+		if resultat.is_empty():
+			return longueur
+		var corps := resultat["collider"] as Node3D
+		if Projectile.est_un_obstacle(corps):
+			return maxf(depart.distance_to(resultat["position"]) - 1.0, 0.5)
+		var exclus := requete.exclude
+		exclus.append(resultat["rid"])
+		requete.exclude = exclus
+	return longueur
+
+
+# Des éclairs bleus le suivent pendant sa ruée.
+func _eclairs_de_ruee() -> void:
+	if attaque_en_cours != attaque_ruee_orage or etat != Etat.ACTIVE or randf() > 0.35:
+		return
+	var depart := global_position + Vector3(randf_range(-0.5, 0.5), 1.0, randf_range(-0.5, 0.5))
+	TraitLumineux.petit_eclair(get_parent(), depart, depart - direction_ruee_orage * 1.2,
+		COULEUR_ORAGE)
+
+
+# --- La Boule de feu niv. 3 -----------------------------------------------------------------
+
+# En vol : une boule de feu tombe du ciel sur sa cible toutes les « intervalle_tirs » secondes.
+func _tirer_du_ciel(delta: float) -> void:
+	if tirs_restants <= 0 or attaque_en_cours != attaque_boule_de_feu or etat != Etat.ACTIVE:
+		return
+	temps_avant_tir -= delta
+	if temps_avant_tir > 0.0 or cible == null:
+		return
+	temps_avant_tir = intervalle_tirs
+	tirs_restants -= 1
+	var meteore := MeteoreVolcan.new()
+	meteore.attaque = attaque_tir_du_ciel
+	meteore.source = self
+	meteore.rayon = rayon_tir
+	meteore.delai = delai_tir
+	meteore.couleur = attaque_tir_du_ciel.couleur
+	meteore.duree_rocher = 0.0
+	meteore.top_level = true
+	meteore.position = Vector3(cible.global_position.x, 0.0, cible.global_position.z)
+	get_parent().add_child(meteore)
+
+
+# Il s'élève pendant l'envol, reste en l'air pendant les tirs, et se pose ensuite.
+func _animer_le_vol(delta: float) -> void:
+	var voulue := 0.0
+	if attaque_en_cours == attaque_boule_de_feu and attaque_boule_de_feu != null:
+		if etat == Etat.PREPARATION or etat == Etat.ACTIVE:
+			voulue = hauteur_vol
+	if is_equal_approx(voulue, hauteur_actuelle):
+		return
+	hauteur_actuelle = move_toward(hauteur_actuelle, voulue, 4.0 * delta)
+	corps.position.y = hauteur_corps + hauteur_actuelle
+	if modele_anime != null:
+		modele_anime.position.y = hauteur_actuelle
+
+
+# --- Kirin 2 et la barre de break -----------------------------------------------------------
+
+func _canaliser_kirin() -> void:
+	kirin = KirinMarcheNoir.new()
+	kirin.source = self
+	kirin.quand_brise = _quand_kirin_brise
+	kirin.quand_finie = _quand_kirin_fini
+	kirin.position = global_position
+	get_parent().add_child(kirin)
+
+
+func _canalise() -> bool:
+	return attaque_en_cours == attaque_kirin and etat == Etat.ACTIVE and is_instance_valid(kirin)
+
+
+func _quand_kirin_fini() -> void:
+	kirin = null
+	if attaque_en_cours == attaque_kirin and etat == Etat.ACTIVE:
+		_changer_etat(Etat.RECUPERATION)
+
+
+# La barre de break est pleine : il est étourdi 3 s tout rond.
+func _quand_kirin_brise() -> void:
+	kirin = null
+	etourdi_force = DUREE_ETOURDI_BREAK
+	_changer_etat(Etat.ETOURDI)
+	ChiffreDegats.afficher_texte(self, "Étourdi !", COULEUR_TEXTE, 36)
+
+
+# L'étourdissement du break dure exactement 3 s : ni moins (son compte est tenu à 0), ni plus
+# (à la fin, les statuts qui l'immobilisent encore sont retirés).
+func _tenir_l_etourdissement(delta: float) -> void:
+	if etourdi_force <= 0.0:
+		return
+	etourdi_force -= delta
+	if etourdi_force > 0.0:
+		if etat == Etat.ETOURDI:
+			temps_dans_etat = 0.0
+		return
+	for tag: StringName in statuts.actifs.keys():
+		var actif := statuts.actifs[tag] as Statuts.StatutActif
+		if actif != null and actif.statut.immobilise:
+			statuts.retirer(tag)
+	if etat == Etat.ETOURDI:
+		temps_dans_etat = duree_etourdissement
+
+
+# Ses PV baissent : pendant la canalisation, ces dégâts remplissent la barre de break.
+func _quand_points_changent(actuels: float, maximum: float) -> void:
+	super(actuels, maximum)
+	if actuels < vie_avant and is_instance_valid(kirin):
+		kirin.ajouter_degats(vie_avant - actuels)
+	vie_avant = actuels
+
+
+# --- Les murs de pierre ---------------------------------------------------------------------
+
+# Il guette les sorts du héros (le signal du lanceur de sorts).
+func _ecouter_les_sorts() -> void:
+	var joueur := get_tree().get_first_node_in_group(GROUPE_CIBLES) as Joueur
+	if joueur == null or joueur.lanceur_sort == null:
+		return
+	lanceur_ecoute = joueur.lanceur_sort
+	lanceur_ecoute.sort_lance.connect(_quand_sort_lance)
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(lanceur_ecoute) and lanceur_ecoute.sort_lance.is_connected(_quand_sort_lance):
+		lanceur_ecoute.sort_lance.disconnect(_quand_sort_lance)
+
+
+# Un sort qui part en projectile : un mur de pierre sort du sol entre le héros et lui.
+func _quand_sort_lance(sort: Sort) -> void:
+	if etat == Etat.MORT or etat == Etat.ETOURDI or temps_avant_mur > 0.0:
+		return
+	if sort == null or sort.attaque == null or sort.attaque.scene_projectile == null \
+		or sort.scene_effet != null:
+		return
+	if get_tree().get_nodes_in_group(MurPierre.GROUPE).size() >= MURS_MAX:
+		return
+	var joueur := lanceur_ecoute.joueur if is_instance_valid(lanceur_ecoute) else null
+	if joueur == null:
+		return
+	var vers := joueur.global_position - global_position
+	vers.y = 0.0
+	if vers.length() < distance_mur + MARGE_MUR_HEROS:
+		return
+	temps_avant_mur = recharge_mur
+	var mur := MurPierre.creer(get_parent(), global_position + vers.normalized() * distance_mur,
+		vers.normalized(), self)
+	if mur != null:
+		mur.duree = duree_mur
+		ChiffreDegats.afficher_texte(self, "Mur de pierre !", MurPierre.COULEUR.lightened(0.3))
+
+
+func _mourir() -> void:
+	_quitter_l_action(Etat.MORT)
+	hauteur_actuelle = 0.0
+	corps.position.y = hauteur_corps
+	if modele_anime != null:
+		modele_anime.position.y = 0.0
+	super()

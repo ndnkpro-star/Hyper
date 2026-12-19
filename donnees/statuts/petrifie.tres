@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://klptkycebf3w"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Pétrifié"
+tag = &"petrifie"
+couleur = Color(0.68, 0.64, 0.58, 1)
+duree = 2.5
+immobilise = true
+montre_sur_le_heros = true

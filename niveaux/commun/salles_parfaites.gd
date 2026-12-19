@@ -20,6 +20,9 @@ const DEGATS_NEGLIGEABLES: float = 0.01
 
 ## Nombre de salles parfaites d'affilée (remis à 0 par une salle de combat où l'on est touché).
 var serie: int = 0
+## Nombre de salles parfaites depuis le début de la partie (étape 407 : à 7, le duel du
+## Marché noir est proposé, voir partie._proposer_duel).
+var total: int = 0
 ## La salle en cours a-t-elle des ennemis ? Et les dégâts reçus (depuis le début de la partie)
 ## au moment où le joueur y est entré.
 var salle_de_combat: bool = false
@@ -45,6 +48,7 @@ func terminer(joueur: Joueur, hud: Hud) -> bool:
 		serie = 0
 		return false
 	serie += 1
+	total += 1
 	if hud != null:
 		hud.annoncer(texte_annonce(serie), COULEUR, TAILLE_ANNONCE)
 	# Les anneaux (Midas : or ; précurseur : part de l'expérience gagnée dans la salle).
