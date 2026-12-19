@@ -89,8 +89,8 @@ recul = 0.0
 portee = 1.0
 angle = 360.0
 duree_preparation = 0.7
-duree_active = 3.6
-duree_recuperation = 0.6
+duree_active = 20.0
+duree_recuperation = 0.9
 avancee = 0.0
 couleur = Color(1, 0.45, 0.1, 1)
 

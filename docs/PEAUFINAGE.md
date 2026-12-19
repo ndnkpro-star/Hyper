@@ -512,3 +512,5 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   Kirin réutilisé) : de vrais modèles plus tard (atelier 3D). La carte de navigation n'est pas recalculée autour des
   murs de pierre (les ennemis les contournent mal ; il n'y a que le Marché noir dans la salle). Le Second souffle peut
   sauver le héros du foudroiement de Kirin (laissé ainsi). Jamais en coop (à faire si on le veut).
+- **Envol du Marché noir (étape 408)** : 8 tirs toutes les 1,1 s = environ **10 s hors d'atteinte** à chaque Boule de
+  feu niv. 3 (montée, tirs, dernier tir qui tombe, descente). À raccourcir si c'est trop long (intervalle 0,8 s ?).

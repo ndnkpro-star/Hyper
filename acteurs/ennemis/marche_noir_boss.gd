@@ -8,8 +8,8 @@
 #   80 % de la vitesse maximale du héros. Touchée, la cible est PÉTRIFIÉE (ni la Substitution ni
 #   le Bouclier d'Âme sœur ne l'évitent) : il lance aussitôt la RUÉE D'ORAGE sur elle, qui la
 #   PROJETTE (poussée). Personne de touché après 2 s : des rochers sortent devant le héros 3 s ;
-# - la BOULE DE FEU niv. 3 : il s'envole et fait tomber 3 boules de feu du ciel sur sa cible
-#   (c'est aussi ce qu'il fait en premier, dès que le combat commence) ;
+# - la BOULE DE FEU niv. 3 : il s'envole (3,2 m) et fait tomber 8 boules de feu du ciel sur sa
+#   cible ; en l'air il est HORS D'ATTEINTE (étape 408). C'est aussi ce qu'il fait en premier ;
 # - frapper un de ses MURS DE PIERRE (s'il y en a un) : le mur éclate en pierres vers le héros.
 # Les sorts et le combo complet comptent chacun pour UNE action. Après 4 actions, il canalise
 # KIRIN 2 pendant 10 s (KirinMarcheNoir) : des orbes d'eau rouges le rejoignent ; à 50, le héros
@@ -38,6 +38,12 @@ const RECUL_DEVANT_MUR: float = 1.3
 ## Le héros doit être au moins à cette distance (m) de plus que le mur pour qu'il le fasse sortir.
 const MARGE_MUR_HEROS: float = 1.2
 const MURS_MAX: int = 2
+## Au-dessus de cette hauteur (m), il est hors d'atteinte (envol de la Boule de feu niv. 3).
+const HAUTEUR_HORS_D_ATTEINTE: float = 1.0
+## « Hors d'atteinte » s'écrit au plus une fois par tant de secondes.
+const PAUSE_MESSAGE_AIR: float = 0.7
+## Vitesse (m/s) à laquelle il s'élève et se pose.
+const VITESSE_VOL: float = 4.0
 
 @export_group("Combo")
 ## Les 3 coups de son combo, enchaînés.
@@ -54,11 +60,11 @@ const MURS_MAX: int = 2
 @export var attaque_boule_de_feu: Attaque
 ## Chaque boule de feu qui tombe du ciel (ses dégâts, son recul, son élément).
 @export var attaque_tir_du_ciel: Attaque
-@export var nombre_tirs: int = 3
+@export var nombre_tirs: int = 8
 @export var intervalle_tirs: float = 1.1
 @export var rayon_tir: float = 2.2
 @export var delai_tir: float = 1.0
-@export var hauteur_vol: float = 1.6
+@export var hauteur_vol: float = 3.2
 @export_group("Murs de pierre")
 ## Le coup sur son mur ; et chaque pierre qui en jaillit.
 @export var attaque_frappe_mur: Attaque
@@ -86,6 +92,7 @@ var vie_avant: float = 0.0
 var tirs_restants: int = 0
 var temps_avant_tir: float = 0.0
 var hauteur_actuelle: float = 0.0
+var temps_avant_message_air: float = 0.0
 var direction_ruee_orage: Vector3 = Vector3.FORWARD
 var cible_ruee: Node3D = null
 var lanceur_ecoute: LanceurSort = null
@@ -107,6 +114,7 @@ func _physics_process(delta: float) -> void:
 		return
 	temps_avant_action = maxf(temps_avant_action - delta, 0.0)
 	temps_avant_mur = maxf(temps_avant_mur - delta, 0.0)
+	temps_avant_message_air = maxf(temps_avant_message_air - delta, 0.0)
 	if etat == Etat.POURSUITE:
 		temps_approche += delta
 	_tenir_l_etourdissement(delta)
@@ -371,14 +379,21 @@ func _eclairs_de_ruee() -> void:
 # --- La Boule de feu niv. 3 -----------------------------------------------------------------
 
 # En vol : une boule de feu tombe du ciel sur sa cible toutes les « intervalle_tirs » secondes.
+# Quand la dernière est tombée, il se pose (sa phase active n'a pas de durée fixe : étape 408).
 func _tirer_du_ciel(delta: float) -> void:
-	if tirs_restants <= 0 or attaque_en_cours != attaque_boule_de_feu or etat != Etat.ACTIVE:
+	if attaque_en_cours != attaque_boule_de_feu or etat != Etat.ACTIVE:
 		return
 	temps_avant_tir -= delta
-	if temps_avant_tir > 0.0 or cible == null:
+	if temps_avant_tir > 0.0:
 		return
-	temps_avant_tir = intervalle_tirs
+	if tirs_restants <= 0:
+		_changer_etat(Etat.RECUPERATION)
+		return
+	if cible == null:
+		return
 	tirs_restants -= 1
+	# Après le dernier tir, il attend qu'il soit tombé avant de redescendre.
+	temps_avant_tir = intervalle_tirs if tirs_restants > 0 else delai_tir + 0.3
 	var meteore := MeteoreVolcan.new()
 	meteore.attaque = attaque_tir_du_ciel
 	meteore.source = self
@@ -399,10 +414,32 @@ func _animer_le_vol(delta: float) -> void:
 			voulue = hauteur_vol
 	if is_equal_approx(voulue, hauteur_actuelle):
 		return
-	hauteur_actuelle = move_toward(hauteur_actuelle, voulue, 4.0 * delta)
+	hauteur_actuelle = move_toward(hauteur_actuelle, voulue, VITESSE_VOL * delta)
 	corps.position.y = hauteur_corps + hauteur_actuelle
 	if modele_anime != null:
 		modele_anime.position.y = hauteur_actuelle
+	# Les noms de ses statuts montent avec lui.
+	statuts.position.y = hauteur_actuelle
+
+
+# En l'air, il est hors d'atteinte : ni les coups, ni les tirs, ni les sorts ne le touchent.
+func en_l_air() -> bool:
+	return hauteur_actuelle > HAUTEUR_HORS_D_ATTEINTE
+
+
+# Les projectiles et les attaques du héros le demandent avant de le viser.
+func peut_etre_touche() -> bool:
+	return super() and not en_l_air()
+
+
+# Un coup qui l'atteint quand même (une explosion, un éclair...) passe sous lui.
+func recevoir_coup(coup: Coup) -> void:
+	if en_l_air():
+		if temps_avant_message_air <= 0.0:
+			temps_avant_message_air = PAUSE_MESSAGE_AIR
+			ChiffreDegats.afficher_texte(self, "Hors d'atteinte", COULEUR_TEXTE)
+		return
+	super(coup)
 
 
 # --- Kirin 2 et la barre de break -----------------------------------------------------------

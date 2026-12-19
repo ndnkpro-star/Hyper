@@ -1812,7 +1812,10 @@ héros :
     3 boîtes de dialogue « … », « … », « !!! » puis le combat. **Le Marché noir** : **6000 PV** (fixes, pas renforcés par
     la difficulté ; ses dégâts, eux, suivent la salle), jamais en colère, **pas de sortie tant qu'il vit**. Butin quand il
     tombe : **comme M le Maudit** (choix de la personne : rangée de coffres, puis 3 bonus généraux), puis les portes.
-    - **Ouverture** : il lance **Boule de feu niv. 3** (il s'envole, 3 tirs du ciel annoncés au sol).
+    - **Ouverture** : il lance **Boule de feu niv. 3** (il s'envole, tirs du ciel annoncés au sol). Étape 408 (demande
+      du 19/12/2026, « plus théâtral ») : il s'envole **2 fois plus haut** (3,2 m), fait tomber **8 tirs** (3 + 5) et
+      reste en l'air jusqu'à ce que le dernier soit tombé ; **en l'air (au-dessus de 1 m) il est hors d'atteinte** :
+      coups, tirs et sorts passent sous lui (« Hors d'atteinte ») ; les malus déjà posés continuent d'agir.
     - Ensuite il choisit au hasard (jamais 2 fois la même d'affilée) : **combo** au corps à corps (Entaille, Revers,
       Estoc = UNE action), **pierre traqueuse**, **Boule de feu niv. 3**, ou aller **frapper son mur** s'il en a un.
       Choix de la personne : **après 4 actions** (sorts et combo complet = 1 action chacun, l'ouverture compte), il lance

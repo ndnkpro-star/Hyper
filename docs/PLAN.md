@@ -274,6 +274,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     s'ils en meurent).
   - [x] Étape 407 : duel du 🪙 Marché noir après 7 salles parfaites (6000 PV, murs de pierre, pierre traqueuse,
     Ruée d'orage, Boule de feu niv. 3, Kirin 2 canalisé et sa barre de break).
+  - [x] Étape 408 : Marché noir plus théâtral (1) : envol 2 fois plus haut, 8 tirs du ciel, hors d'atteinte en l'air.
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

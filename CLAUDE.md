@@ -1044,6 +1044,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   callables `quand_touche` / `quand_finie`, rochers `RocherMeteore`) ; `KirinMarcheNoir` (`acteurs/effets/kirin_marche_noir.gd` :
   50 orbes rouges remplacées si attrapées, 5 PV chacune, foudroiement mortel, `ajouter_degats()` → break à 2000, `quand_brise`).
   Pas encore de coop pour ce boss (le duel n'est jamais proposé en coop).
+  Étape 408 : envol de sa Boule de feu niv. 3 = `hauteur_vol` 3,2, `nombre_tirs` 8, phase active finie par `_tirer_du_ciel()`
+  (durée de la scène = sécurité) ; `en_l_air()` (> `HAUTEUR_HORS_D_ATTEINTE`) → `peut_etre_touche()` faux et `recevoir_coup`
+  ignoré ; le nœud `statuts` monte avec lui.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
   « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`

@@ -7035,3 +7035,25 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
    Pétrifié puis Ruée d'orage). Après 4 actions : Kirin, orbes rouges, barre violette sous lui : frapper fort
    (2000 dégâts) pour « BREAK ! ».
 5. Dans une vraie partie : après 7 salles parfaites, la seule porte proposée est « Le Marché noir ».
+
+## Étape 408 : le Marché noir plus théâtral (1), l'envol (19/12/2026)
+
+**Ce qu'on a fait**
+- Pour sa Boule de feu niv. 3, le Marché noir s'élève **2 fois plus haut** (3,2 m) et fait tomber **8 boules de feu**
+  au lieu de 3. Il ne se pose que quand la dernière est tombée.
+- **En l'air, il est hors d'atteinte** : les coups, les tirs et les sorts du héros passent sous lui (« Hors d'atteinte »).
+
+**Notions apprises**
+- **Remplacer une « question » de la classe de base** : les attaques et projectiles du héros demandent à chaque ennemi
+  `peut_etre_touche()`. Le Marché noir la remplace : `return super() and not en_l_air()` = « oui comme d'habitude, sauf
+  en l'air ». `super()` appelle la version de la classe parente, puis on ajoute notre condition.
+- **Un filet de sécurité** : certains coups touchent sans demander (explosions...). `recevoir_coup` est donc aussi
+  remplacé : en l'air, le coup est ignoré.
+- **Une phase sans durée fixe** : la phase active de l'envol dure « jusqu'à ce que le dernier tir soit tombé ». La durée
+  écrite dans la scène (20 s) n'est plus qu'une sécurité ; c'est le code qui dit quand il redescend.
+- **Les textes suivent le corps** : le nœud `Statuts` (noms des brûlures, etc.) est monté avec lui.
+
+**Comment tester (éditeur Godot)**
+1. Salle d'essai, menu des outils : « Marche Noir Boss » (ou poser le PNJ « Marche Noir Duel » et lui parler).
+2. Dès le début, il s'envole bien plus haut et 8 cercles rouges tombent l'un après l'autre sur toi.
+3. Le frapper pendant qu'il est en l'air : « Hors d'atteinte », aucun dégât. Une fois posé, il reprend les coups.
