@@ -9,6 +9,9 @@ extends Control
 ## Chaque carré a la couleur du statut ; le nombre de cumuls est écrit dessus (s'il y en a
 ## plusieurs) ; il se vide par le haut avec le temps qui reste, et clignote juste avant la fin.
 ## (Avant, leurs noms étaient écrits au-dessus de la tête du héros : Statuts.textes_au_dessus.)
+## Étape 405 : après les malus, les INVOCATIONS mortes qui vont revenir (Buddy, The Lover, The
+## Loved, Âme sœur ; voir RetoursInvocations) : un carré de leur couleur, bordé de clair, avec
+## les secondes avant leur retour ; il se remplit par le bas jusqu'à leur retour.
 ## Nœud du HUD : il trouve lui-même le héros (groupe « joueur »). Tout est dessiné dans _draw().
 
 const COTE: float = 16.0
@@ -94,6 +97,13 @@ func _draw() -> void:
 	var lignes_bonus := maxi(ceili(bonus.size() / float(par_ligne)), 1)
 	_dessiner_les_carres(bonus, 0, par_ligne, police)
 	_dessiner_les_carres(malus, lignes_bonus, par_ligne, police)
+	# Les invocations qui attendent leur retour : sur la ligne qui suit les malus.
+	var lignes_malus := ceili(malus.size() / float(par_ligne))
+	var retours := RetoursInvocations.du_heros(joueur)
+	for rang in retours.size():
+		var ligne := lignes_bonus + lignes_malus + floori(rang / float(par_ligne))
+		var coin := Vector2((rang % par_ligne) * (COTE + ECART), ligne * (COTE + ECART))
+		_dessiner_retour(Rect2(coin, Vector2.ONE * COTE), retours[rang], police)
 
 
 # Une suite de carrés, à partir de la ligne « premiere_ligne », « par_ligne » par ligne.
@@ -124,3 +134,23 @@ func _dessiner_carre(carre: Rect2, actif: Statuts.StatutActif, police: Font) -> 
 		draw_string_outline(police, base, texte, HORIZONTAL_ALIGNMENT_CENTER, carre.size.x, 12, 4,
 			COULEUR_CADRE)
 		draw_string(police, base, texte, HORIZONTAL_ALIGNMENT_CENTER, carre.size.x, 12, Color.WHITE)
+
+
+# Une invocation qui revient bientôt : un carré de sa couleur, qui se remplit par le bas, avec
+# les secondes qui restent (bordure claire : ce n'est pas un statut).
+func _dessiner_retour(carre: Rect2, retour: Dictionary, police: Font) -> void:
+	var couleur: Color = retour["couleur"]
+	var restant: float = retour["restant"]
+	var duree: float = retour["duree"]
+	draw_rect(carre.grow(2.5), COULEUR_CADRE)
+	draw_rect(carre.grow(1.5), couleur.lightened(0.5))
+	draw_rect(carre, couleur.darkened(0.7))
+	var part := clampf(1.0 - restant / maxf(duree, 0.01), 0.0, 1.0)
+	var hauteur := carre.size.y * part
+	draw_rect(Rect2(carre.position.x, carre.end.y - hauteur, carre.size.x, hauteur),
+		Color(couleur, 0.75))
+	var base := Vector2(carre.position.x, carre.end.y - 3.0)
+	var texte := str(ceili(restant))
+	draw_string_outline(police, base, texte, HORIZONTAL_ALIGNMENT_CENTER, carre.size.x, 11, 4,
+		COULEUR_CADRE)
+	draw_string(police, base, texte, HORIZONTAL_ALIGNMENT_CENTER, carre.size.x, 11, Color.WHITE)
