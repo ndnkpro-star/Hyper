@@ -252,8 +252,9 @@ func _ennemi_le_plus_proche() -> Ennemi:
 	return meilleur
 
 
-# Nouvelle salle, ou trop loin du héros : il le rejoint d'un coup. Après un changement de
-# salle, il est caché et attend que l'écran se rallume (comme Buddy). Vrai pendant l'attente.
+# Nouvelle salle, ou trop loin du héros (sauf The Loved) : il le rejoint d'un coup.
+# Après un changement de salle, il est caché et attend que l'écran se rallume (comme Buddy).
+# Vrai pendant l'attente.
 func _rejoindre_le_joueur_si_besoin(delta: float) -> bool:
 	var salle := get_tree().get_first_node_in_group(Salle.GROUPE)
 	if salle != salle_connue:
@@ -268,7 +269,8 @@ func _rejoindre_le_joueur_si_besoin(delta: float) -> bool:
 			return true
 		_rejoindre()
 		return false
-	if global_position.distance_to(joueur.global_position) > DISTANCE_TELEPORTATION:
+	if _se_teleporte_si_trop_loin() \
+			and global_position.distance_to(joueur.global_position) > DISTANCE_TELEPORTATION:
 		_rejoindre()
 	return false
 
@@ -276,6 +278,12 @@ func _rejoindre_le_joueur_si_besoin(delta: float) -> bool:
 # Crochet : la salle change (chacun arrête ce qu'il faisait).
 func _quand_la_salle_change() -> void:
 	pass
+
+
+# Crochet : vrai s'il rejoint le héros d'un coup quand il est trop loin (The Loved : jamais,
+# étape 404 ; il marche jusqu'à lui).
+func _se_teleporte_si_trop_loin() -> bool:
+	return true
 
 
 func _rejoindre() -> void:

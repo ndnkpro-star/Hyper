@@ -6,7 +6,8 @@
 #    et il ne prend que la moitié des dégâts (bulle rose autour de lui) ;
 # 2. ZONE DE SOIN (6 s) : il pose autour de lui un disque de 3 m de diamètre (ZoneSoinAmour) :
 #    chaque seconde, le héros et ses alliés qui sont dedans regagnent 30 PV. Il y reste.
-# Le reste du temps, il suit le héros. Tous ses réglages sont dans sa carte (AmeliorationTheLoved).
+# Le reste du temps, il suit le héros, à pied (étape 404 : jamais de téléportation, même loin).
+# Tous ses réglages sont dans sa carte (AmeliorationTheLoved).
 class_name TheLoved
 extends CompagnonAmour
 
@@ -108,6 +109,12 @@ func _degats_recus(degats: float) -> float:
 func _quand_la_salle_change() -> void:
 	_finir_la_provocation()
 	_changer_etat(Etat.SUIVI)
+
+
+# Il ne se téléporte jamais parce que le héros est loin (étape 404) : il marche jusqu'à lui
+# (il ne rejoint le héros d'un coup qu'en changeant de salle).
+func _se_teleporte_si_trop_loin() -> bool:
+	return false
 
 
 func _avant_de_partir() -> void:

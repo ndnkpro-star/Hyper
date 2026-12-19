@@ -5,7 +5,7 @@
 # - LIEN D'AMOUR (2 s de canalisation) : un lien rose le relie pendant 6 s à l'allié le plus
 #   blessé ; cet allié et lui regagnent 10 PV par seconde, et l'allié fait +20 % de dégâts ;
 # - quand le héros et lui ont tous leurs PV : FLÈCHE DU CATACLYSME (3 s de canalisation), une
-#   flèche-cœur de 3 m lancée sur l'ennemi qui a le plus de PV.
+#   flèche-cœur de 3 m lancée sur l'ennemi qui a le plus de PV (dégâts = 2 × PV max du héros).
 # Elle ne peut pas être prise avec The Loved (et inversement).
 # Ce fichier ne contient que les RÉGLAGES (lus par The Lover).
 class_name AmeliorationTheLover
@@ -30,8 +30,11 @@ extends AmeliorationCompagnon
 @export_group("Flèche du cataclysme")
 ## Temps (s) de canalisation avant le tir.
 @export var canalisation_fleche: float = 3.0
-## L'attaque de la flèche (donnees/attaques/fleche_cataclysme.tres : 150 dégâts, feu + eau).
+## L'attaque de la flèche (donnees/attaques/fleche_cataclysme.tres : feu + eau, recul).
 @export var attaque_fleche: Attaque
+## Dégâts de la flèche = PV max du héros × ce nombre (étape 404 : 2, soit 200 % de ses PV max ;
+## 0 = les dégâts écrits dans l'attaque). × l'Os du compagnon et le Lien d'amour s'il l'a.
+@export var part_vie_heros_fleche: float = 2.0
 ## Longueur (m) de la flèche.
 @export var longueur_fleche: float = 3.0
 ## Temps (s) de repos après chaque lien ou flèche.

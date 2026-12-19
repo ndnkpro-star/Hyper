@@ -7,6 +7,9 @@
 # (× 1,1, puis × 1,21...) : environ le niveau 30 à la fin du monde 5 (voir docs/DESIGN.md).
 # Étape 299 (demande du 18/12/2026) : 19 % de plus par niveau au lieu de 10 %, pour finir une
 # partie (fin du Volcan) vers le niveau 24 au lieu de 27 ; le début ne change pas (niveau 13).
+# Étape 404 (demande du 19/12/2026) : les PREMIERS niveaux coûtent plus (+60 XP au niveau 1,
+# un peu moins à chaque niveau, plus rien au niveau 13) : environ 2 niveaux de moins à la fin
+# du monde 1 (≈ 7,5 au lieu de 9,5), et la fin de partie ne bouge presque pas (≈ 23,6).
 class_name Experience
 extends Node
 
@@ -21,6 +24,9 @@ signal niveau_gagne(niveau: int)
 @export var niveau_debut_croissance: int = 13
 ## ... de cette part en plus, qui se cumule à chaque niveau (0,19 : × 1,19, puis × 1,42...).
 @export var croissance_par_niveau: float = 0.19
+## Expérience demandée EN PLUS pour passer du niveau 1 au niveau 2 ; ce supplément diminue à
+## chaque niveau et disparaît au niveau « Niveau Debut Croissance » (60 : +60, +55, +50... +5).
+@export var experience_en_plus_au_debut: float = 60.0
 ## Points de vie maximum gagnés à chaque nouveau niveau (rendus tout de suite).
 @export var vie_par_niveau: float = 5.0
 
@@ -33,11 +39,15 @@ func necessaire() -> float:
 	return necessaire_au_niveau(niveau)
 
 
-# L'expérience à atteindre pour passer d'un niveau donné au suivant (ex. niveau 13 : 260 ;
-# niveau 14 : 280 × 1,19 = 333 ; niveau 19 : 380 × 1,19^6 = 1079 ;
-# niveau 23 : 460 × 1,19^10 = 2620).
+# L'expérience à atteindre pour passer d'un niveau donné au suivant (ex. niveau 1 : 20 + 60 = 80 ;
+# niveau 7 : 140 + 30 = 170 ; niveau 13 : 260 ; niveau 14 : 280 × 1,19 = 333 ;
+# niveau 19 : 380 × 1,19^6 = 1079 ; niveau 23 : 460 × 1,19^10 = 2620).
 func necessaire_au_niveau(un_niveau: int) -> float:
 	var de_base := experience_base + experience_par_niveau * (un_niveau - 1)
+	# Le supplément du début : entier au niveau 1, puis de moins en moins, 0 au niveau 13.
+	if un_niveau < niveau_debut_croissance and niveau_debut_croissance > 1:
+		var reste := 1.0 - float(un_niveau - 1) / float(niveau_debut_croissance - 1)
+		de_base += experience_en_plus_au_debut * reste
 	# pow(a, b) = a multiplié b fois par lui-même (pow(1.1, 2) = 1,21).
 	var niveaux_en_plus := maxi(un_niveau - niveau_debut_croissance, 0)
 	return de_base * pow(1.0 + croissance_par_niveau, niveaux_en_plus)

@@ -13,6 +13,7 @@ couleur = Color(0.85, 0.6, 1, 1)
 
 [resource]
 script = ExtResource("1_sort")
+une_seule_utilisation = true
 nom = "Âme sœur"
 description = "Âme sœur : combo de 4 coups, Bouclier, Météorite (500) toutes les 15 s et 2 Sanctuaires (8 s sans perdre de vie dedans) toutes les 20 s."
 couleur = Color(0.85, 0.6, 1, 1)

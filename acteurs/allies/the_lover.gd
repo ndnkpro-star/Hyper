@@ -266,7 +266,13 @@ func _tirer_la_fleche(r: AmeliorationTheLover) -> void:
 	if cible == null or r.attaque_fleche == null:
 		return
 	var depart := global_position + Vector3.UP * HAUTEUR_POITRINE
-	FlecheCataclysme.tirer(self, cible, r.attaque_fleche, depart, r.longueur_fleche, _force())
+	# Étape 404 : ses dégâts valent 2 × les PV max du héros (le multiplicateur ramène les
+	# dégâts écrits dans l'attaque à ce montant).
+	var multiplicateur := _force()
+	if r.part_vie_heros_fleche > 0.0 and r.attaque_fleche.degats > 0.0:
+		var voulus := joueur.points_de_vie.maximum * r.part_vie_heros_fleche
+		multiplicateur *= voulus / r.attaque_fleche.degats
+	FlecheCataclysme.tirer(self, cible, r.attaque_fleche, depart, r.longueur_fleche, multiplicateur)
 
 
 # --- Dessin ----------------------------------------------------------------------------------
