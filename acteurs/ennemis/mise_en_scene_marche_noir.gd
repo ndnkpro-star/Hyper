@@ -87,10 +87,10 @@ func _exit_tree() -> void:
 	# Le boss disparaît en pleine entrée en scène (on quitte la partie...) : tout revient.
 	if en_presentation:
 		_finir_la_presentation(0.0)
-	# (La caméra revient toujours à la normale : envol, break...)
+	# (La caméra revient toujours à son zoom normal : envol, break... Le point qu'elle suivait,
+	# enfant de ce nœud, disparaît avec lui : elle revient alors d'elle-même sur le héros.)
 	if is_inside_tree():
 		CameraSuiveuse.zoomer(self, 1.0, 0.0)
-		CameraSuiveuse.suivre_un_point(self, null)
 
 
 func _process(delta: float) -> void:
