@@ -11,6 +11,8 @@
 # - la BOULE DE FEU niv. 3 : il s'envole (3,2 m) et fait tomber 8 boules de feu du ciel sur sa
 #   cible ; en l'air il est HORS D'ATTEINTE (étape 408). C'est aussi ce qu'il fait en premier ;
 # - frapper un de ses MURS DE PIERRE (s'il y en a un) : le mur éclate en pierres vers le héros.
+#   Mais une attaque CHARGÉE ou la SPÉCIALE du héros sur un de ses murs le RETOURNE contre lui :
+#   les pierres partent vers lui (étape 412, MurPierre.retourner).
 # Les sorts et le combo complet comptent chacun pour UNE action. Après 4 actions, il canalise
 # KIRIN 2 pendant 10 s (KirinMarcheNoir) : des orbes d'eau rouges le rejoignent ; à 50, le héros
 # est foudroyé et meurt... sauf s'il remplit la BARRE DE BREAK (2000 dégâts pendant la
@@ -76,6 +78,9 @@ const NOM_COMBO: String = "Coupe-bourse"
 ## Le coup sur son mur ; et chaque pierre qui en jaillit.
 @export var attaque_frappe_mur: Attaque
 @export var attaque_eclats_mur: Attaque
+## Les pierres d'un de ses murs RETOURNÉ contre lui (attaque chargée ou spéciale du héros sur le
+## mur, étape 412) : chacune, vers lui (ce sont les pierres du héros).
+@export var attaque_eclats_retournes: Attaque
 @export var scene_eclat_pierre: PackedScene
 @export var nombre_eclats: int = 5
 @export var distance_mur: float = 2.2
@@ -562,6 +567,8 @@ func _quand_sort_lance(sort: Sort) -> void:
 		vers.normalized(), self)
 	if mur != null:
 		mur.duree = duree_mur
+		mur.attaque_retour = attaque_eclats_retournes
+		mur.scene_pierre_retour = scene_eclat_pierre
 		mise_en_scene.nommer("Mur de pierre !", MurPierre.COULEUR.lightened(0.3))
 
 

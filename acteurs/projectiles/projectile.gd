@@ -145,6 +145,7 @@ func _quand_un_corps_entre(corps: Node3D) -> void:
 		if groupe_cibles == &"ennemis":
 			MurGlace.ebrecher(corps, attaque)
 			RempartDalle.ebrecher(corps, attaque, partie)
+			MurPierre.ebrecher(corps, attaque, partie)  # Étape 412 : mur du Marché noir retourné.
 		if attaque.rayon_explosion > 0.0:
 			_exploser()
 		_apres_impact(null)

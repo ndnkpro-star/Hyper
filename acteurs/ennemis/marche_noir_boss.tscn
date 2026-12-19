@@ -127,6 +127,15 @@ vitesse_projectile = 15.0
 portee_projectile = 16.0
 couleur = Color(0.6, 0.56, 0.5, 1)
 
+[sub_resource type="Resource" id="Attaque_eclats_retournes"]
+script = ExtResource("3_attaque")
+nom = "Retour à l'envoyeur"
+degats = 60.0
+recul = 2.0
+vitesse_projectile = 18.0
+portee_projectile = 18.0
+couleur = Color(1, 0.85, 0.5, 1)
+
 [sub_resource type="Resource" id="Attaque_kirin"]
 script = ExtResource("3_attaque")
 nom = "Kirin 2"
@@ -178,6 +187,7 @@ attaque_boule_de_feu = SubResource("Attaque_boule")
 attaque_tir_du_ciel = SubResource("Attaque_tir")
 attaque_frappe_mur = SubResource("Attaque_frappe_mur")
 attaque_eclats_mur = SubResource("Attaque_eclats")
+attaque_eclats_retournes = SubResource("Attaque_eclats_retournes")
 scene_eclat_pierre = ExtResource("6_eclat")
 attaque_kirin = SubResource("Attaque_kirin")
 

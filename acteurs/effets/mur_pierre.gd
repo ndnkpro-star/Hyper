@@ -7,6 +7,9 @@
 #   vers le héros (eclater), et disparaît.
 # - Le héros peut le briser en COUPS_POUR_BRISER coups de son arme (CombatJoueur appelle
 #   frapper(), car il est dans le groupe FrappeAuSol.GROUPE_FRAPPABLES).
+# - Le RETOURNER contre le Marché noir (étape 412) : une attaque CHARGÉE ou la SPÉCIALE du héros
+#   (de près, ou un projectile de ces coups : Projectile appelle ebrecher) le fait éclater, et les
+#   pierres partent vers LUI (retourner). Ce sont les pierres du héros : ses bonus comptent.
 # - Il s'enfonce dans le sol tout seul après « duree » secondes, ou si le Marché noir est vaincu
 #   (groupe de ses effets).
 # Tout est fabriqué par le code (aucun fichier à importer).
@@ -23,6 +26,10 @@ const COUPS_POUR_BRISER: int = 4
 # Il sort du sol en ce temps (s) ; il s'y enfonce en ce temps à la fin.
 const DUREE_SORTIE: float = 0.12
 const DUREE_ENFONCEMENT: float = 0.5
+## Les pierres renvoyées vers le Marché noir.
+const NOMBRE_PIERRES_RETOUR: int = 5
+const PORTEE_RETOUR: float = 18.0
+const COULEUR_RETOUR := Color(1.0, 0.85, 0.5)
 const SCENE_POUSSIERE: PackedScene = preload("res://acteurs/effets/sorts/fumee_substitution.tscn")
 
 # La forme et le matériau, partagés par tous les murs.
@@ -33,6 +40,9 @@ static var _materiau: StandardMaterial3D = null
 var duree: float = 8.0
 ## Le Marché noir qui l'a fait sortir.
 var source: Ennemi = null
+## L'attaque et la scène des pierres renvoyées vers lui (données par le Marché noir).
+var attaque_retour: Attaque = null
+var scene_pierre_retour: PackedScene = null
 
 var temps: float = 0.0
 var coups_restants: int = COUPS_POUR_BRISER
@@ -84,9 +94,13 @@ func _physics_process(delta: float) -> void:
 		_s_enfoncer()
 
 
-# Un coup de l'arme du héros (CombatJoueur) : un coup de moins avant qu'il ne se brise.
-func frapper(_attaque_recue: Attaque, _partie: int = -1) -> void:
+# Un coup de l'arme du héros (CombatJoueur) : un coup de moins avant qu'il ne se brise. Une
+# attaque chargée ou la spéciale le retourne contre le Marché noir.
+func frapper(_attaque_recue: Attaque, partie: int = -1) -> void:
 	if tombe:
+		return
+	if _peut_retourner(partie):
+		retourner()
 		return
 	coups_restants -= 1
 	if coups_restants <= 0:
@@ -97,6 +111,53 @@ func frapper(_attaque_recue: Attaque, _partie: int = -1) -> void:
 	secoue.tween_property(visuel, "position:x", 0.07, 0.04)
 	secoue.tween_property(visuel, "position:x", -0.07, 0.06)
 	secoue.tween_property(visuel, "position:x", 0.0, 0.04)
+
+
+# Un projectile du héros s'écrase sur ce corps : si c'est un mur de pierre, et que le tir vient
+# d'une attaque chargée ou de la spéciale, le mur se retourne contre le Marché noir.
+static func ebrecher(corps: Node3D, _attaque_recue: Attaque, partie: int) -> void:
+	var mur := corps as MurPierre
+	if mur != null and not mur.tombe and mur._peut_retourner(partie):
+		mur.retourner()
+
+
+func _peut_retourner(partie: int) -> bool:
+	if partie != Arme.Partie.CHARGEE and partie != Arme.Partie.SPECIALE:
+		return false
+	return attaque_retour != null and scene_pierre_retour != null and is_instance_valid(source) \
+		and source.etat != Ennemi.Etat.MORT
+
+
+# Retour à l'envoyeur : le mur éclate et ses pierres filent vers le Marché noir (chacune vise
+# droit sur lui). Elles appartiennent au héros (ses bonus de dégâts comptent) ; si le Marché noir
+# est en l'air, elles passent sous lui.
+func retourner() -> void:
+	var lieu := get_parent()
+	if lieu == null or not is_instance_valid(source):
+		briser()
+		return
+	var heros := get_tree().get_first_node_in_group(Ennemi.GROUPE_CIBLES) as Node3D
+	var but := source.global_position + Vector3.UP * 1.0
+	var centre := global_position + Vector3.UP * 1.0
+	var cote := global_transform.basis.x
+	for i in NOMBRE_PIERRES_RETOUR:
+		var part := -1.0 + 2.0 * i / maxf(NOMBRE_PIERRES_RETOUR - 1, 1)
+		var depart := centre + cote * part * LARGEUR * 0.45
+		var vers := but - depart
+		vers.y = 0.0
+		var pierre := scene_pierre_retour.instantiate() as Projectile
+		pierre.attaque = attaque_retour
+		pierre.source = heros
+		pierre.groupe_cibles = &"ennemis"
+		pierre.direction = vers.normalized() if vers.length() > 0.01 else global_transform.basis.z
+		pierre.traverse_les_murs = true
+		pierre.portee_imposee = PORTEE_RETOUR
+		lieu.add_child(pierre)
+		pierre.global_position = depart
+		pierre.reset_physics_interpolation()
+	ChiffreDegats.afficher_texte(self, "Retour à l'envoyeur !", COULEUR_RETOUR, 40)
+	Ressenti.secouer(0.4)
+	briser(false)
 
 
 # Le Marché noir le frappe : il éclate en « nombre » pierres lancées vers « cible » (en éventail).
@@ -129,15 +190,16 @@ func eclater(attaque: Attaque, scene_pierre: PackedScene, nombre: int, cible: No
 	briser()
 
 
-# Il se brise : de la poussière, et il disparaît.
-func briser() -> void:
+# Il se brise : de la poussière, et il disparaît (« avec_texte » : « Brisé ! » au-dessus de lui).
+func briser(avec_texte: bool = true) -> void:
 	if tombe:
 		return
 	tombe = true
 	_retirer()
 	EffetPonctuel.creer(SCENE_POUSSIERE, get_parent(), global_position + Vector3.UP * 1.0,
 		2.0, COULEUR)
-	ChiffreDegats.afficher_texte(self, "Brisé !", COULEUR.lightened(0.3))
+	if avec_texte:
+		ChiffreDegats.afficher_texte(self, "Brisé !", COULEUR.lightened(0.3))
 	Ressenti.quand_explosion()
 	queue_free()
 
