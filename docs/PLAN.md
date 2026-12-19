@@ -267,6 +267,13 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     (Étapes 301 à 400 : réservées à la copie de Nicolas.)
   - [x] Étape 402 : élément 🔥💧 Ébullition (Feu 7 + Eau 7) et carte 🏹 The Lover (Lien d'amour, Flèche du cataclysme).
   - [x] Étape 403 : carte 🛡 The Loved (provocation 8 m, zone de soin 30 PV/s), incompatible avec The Lover.
+  - [x] Étape 404 : réglages du 19/12 (Combat doré +100 or, flèche-cœur = 2 × PV max, The Loved sans téléportation,
+    Âme sœur 1 seule utilisation, premiers niveaux plus lents ≈ 2 niveaux de moins à la fin du monde 1).
+  - [x] Étape 405 : carré coloré + chrono des invocations mortes, à côté des statuts du héros.
+  - [x] Étape 406 : ennemis PROJETÉS (Boule de feu 4 m ; Ruée d'orage attrape, traîne et projette 5 m ; boss seulement
+    s'ils en meurent).
+  - [x] Étape 407 : duel du 🪙 Marché noir après 7 salles parfaites (6000 PV, murs de pierre, pierre traqueuse,
+    Ruée d'orage, Boule de feu niv. 3, Kirin 2 canalisé et sa barre de break).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

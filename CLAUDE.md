@@ -1018,6 +1018,32 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   tout allié qui a des PV doit avoir `vie`, `vie_max`, `soigner(montant)` et `statuts`. Provocation : `Provocation`
   (static, meta `provoque_par` sur l'ennemi, lue au début d'`Ennemi._choisir_cible()`) : tout nouveau choix de cible
   d'un ennemi doit la respecter.
+- Lot du 19/12/2026 (étapes 404 à 407) :
+  `Sort.une_seule_utilisation` (Âme sœur : `LanceurSort.charges_max()` = 1, objets ignorés) ; `Experience.experience_en_plus_au_debut`
+  (60 XP au niveau 1, fondus jusqu'au niveau 13, dans `necessaire_au_niveau`) ; crochet `CompagnonAmour._se_teleporte_si_trop_loin()`
+  (faux pour The Loved) ; `AmeliorationTheLover.part_vie_heros_fleche` (2,0 × PV max du héros).
+  Retours des invocations (étape 405) : `RetoursInvocations.du_heros(joueur)` (`interface/retours_invocations.gd`, static, lu à
+  chaque image par `StatutsHeros` : carrés couleur + chrono) : toute nouvelle invocation qui revient après sa mort doit y être ajoutée.
+  Ennemis PROJETÉS (étape 406) : `Attaque.projection` (m) → `Coup.projection` → `ReactionCoup` (différé) →
+  `ProjectionEnnemi.projeter(cible, sens, distance, source)` (`acteurs/ennemis/projection_ennemi.gd`, nœud ajouté à
+  l'ennemi la 1re fois ; vol = `Ennemi.repousser`, statut `projete.tres` ; `peut_projeter(ennemi)` : pas les boss, mini-boss
+  ni morceaux de boss SAUF vaincus, dont le corps vole sans physique jusqu'au 1er mur). Boule de feu (3 niveaux) 4 m ;
+  `RueeOrage` : `prise` (1er ennemi, traîné à `DISTANCE_PRISE` devant le héros), `projection_fin` 5 m.
+  `Attaque.imparable` → `Coup.imparable` : `Joueur.recevoir_coup` ne tente alors ni `Substitution.tenter` ni `BouclierAme.absorber`.
+  Duel du Marché noir (étape 407) : `Partie.type_duel_marche_noir` (`donnees/salles/duel_marche_noir.tres`, `scene_pnj` =
+  `acteurs/pnj/marche_noir_duel.tscn`, `MarcheNoirDuel` : 3 répliques puis `scene_boss`), `salles_parfaites_pour_duel` (7,
+  compte `SallesParfaites.total`, pas la série), `duel_visite` ; `partie._ouvrir_les_portes_suivantes()` (portes normales)
+  puis `_proposer_duel(types)` (remplace TOUTES les portes, même avant le boss ; jamais en coop) ; la salle ne compte pas,
+  pas de Maudit, `_quand_salle_terminee` n'ouvre rien : c'est `Partie.finir_le_duel(lieu)` (appelé à la mort du boss) qui
+  donne le butin (`_poser_le_butin(lieu)`, partagé avec `recompenser_maudit`), les portes et 3 bonus généraux.
+  Boss = `MarcheNoirBoss extends Boss` (`acteurs/ennemis/marche_noir_boss.gd/.tscn`, 6000 PV FIXES, groupe `BarreBoss.GROUPE`,
+  `Action` COMBO / PIERRE / BOULE_DE_FEU / MUR, Kirin après `ACTIONS_AVANT_KIRIN` (4), ETOURDI ignoré pendant Kirin,
+  `_quand_points_changent` → barre de break) ; effets : `MurPierre` (`acteurs/effets/mur_pierre.gd`, StaticBody3D 3 m, groupe
+  `MurPierre.GROUPE` + `FrappeAuSol.GROUPE_FRAPPABLES`, `creer()`, `frapper()`, `eclater(...)`) posé sur `LanceurSort.sort_lance`
+  (sort à projectile, pas à effet) ; `PierreTraqueuse` (80 % de la vitesse du héros, statut `petrifie.tres` posé DIRECTEMENT,
+  callables `quand_touche` / `quand_finie`, rochers `RocherMeteore`) ; `KirinMarcheNoir` (`acteurs/effets/kirin_marche_noir.gd` :
+  50 orbes rouges remplacées si attrapées, 5 PV chacune, foudroiement mortel, `ajouter_degats()` → break à 2000, `quand_brise`).
+  Pas encore de coop pour ce boss (le duel n'est jamais proposé en coop).
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
   « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`

@@ -500,3 +500,15 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   serveur, qui ne connaît pas The Loved), et les ennemis ne visent pas les compagnons des autres joueurs ; les
   coéquipiers les voient (reflets) mais pas leurs soins. Le Lien d'amour vise l'allié qui a la plus petite PART de
   ses PV (pas le plus petit nombre de PV).
+- **Courbe d'XP du début (étape 404)** : +60 XP au niveau 1, qui fondent jusqu'au niveau 13 (estimation de Claude pour
+  ≈ 2 niveaux de moins à la fin du 1er monde) : à vérifier sur de vraies parties.
+- **Ennemis projetés (étape 406)** : distances choisies par Claude (Boule de feu 4 m, fin de la Ruée d'orage 5 m) ;
+  un ennemi traîné par la Ruée d'orage passe à travers les autres ennemis. En COOP : l'ennemi traîné reste placé par
+  le serveur (il n'est pas vraiment traîné, seule la projection finale passe, comme un recul), et les coéquipiers ne
+  voient pas le saut en l'air.
+- **Duel du Marché noir (étape 407)** : chiffres choisis par Claude, à régler en jouant : dégâts du combo (14/14/22),
+  Ruée d'orage 30, tirs du ciel 30, éclats du mur 12 × 5 pierres, mur 4 coups pour casser, rochers toutes les 0,45 s,
+  ouverture de la Ruée trop courte à voir venir ? (0,35 s). Formes simples (mur et pierre en boîtes/boules, nuage de
+  Kirin réutilisé) : de vrais modèles plus tard (atelier 3D). La carte de navigation n'est pas recalculée autour des
+  murs de pierre (les ennemis les contournent mal ; il n'y a que le Marché noir dans la salle). Le Second souffle peut
+  sauver le héros du foudroiement de Kirin (laissé ainsi). Jamais en coop (à faire si on le veut).

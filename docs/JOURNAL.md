@@ -6989,3 +6989,49 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
    ennemis : « Provocation ! », une onde rouge, un « ! » sur chaque ennemi, qui ne vise plus que lui (bulle rose) ;
    4 s plus tard, un disque rose de soin au sol pendant 6 s.
 5. Dans une vraie partie : un Combat doré donne « +200 🪙 » à la fin ; au Volcan, la salle est plus claire.
+
+## Étapes 404 à 407 : le lot du 19/12/2026
+
+**Ce qu'on a fait**
+- **Étape 404 (réglages)** : Combat doré = +100 or ; la flèche-cœur de The Lover fait 2 fois les PV max du héros ;
+  The Loved ne se téléporte plus quand le héros s'éloigne ; l'Âme sœur n'a qu'une seule utilisation ; les premiers
+  niveaux demandent un peu plus d'XP (≈ 2 niveaux de moins à la fin du 1er monde).
+- **Étape 405** : une invocation morte (Buddy, The Lover / The Loved, Âme sœur) laisse un **carré de sa couleur** avec
+  le chrono de son retour, à côté des carrés des statuts du héros.
+- **Étape 406** : les ennemis peuvent être **projetés** : la Boule de feu les envoie à 4 m ; la Ruée d'orage attrape
+  le 1er ennemi, le traîne jusqu'au bout et le projette à 5 m. Pas les boss, sauf si le coup les achève.
+- **Étape 407** : le **duel du 🪙 Marché noir**, proposé comme seule porte après 7 salles parfaites : un vrai boss
+  (6000 PV) qui pare les sorts avec des murs de pierre, lance une pierre traqueuse qui pétrifie, utilise la Ruée
+  d'orage et la Boule de feu niv. 3, et canalise Kirin 2 (50 orbes = foudroiement, sauf si on le « break » avec 2000
+  dégâts). Butin comme M le Maudit.
+
+**Notions apprises**
+- **Un « crochet » qu'on remplace pour changer un comportement** : `CompagnonAmour._se_teleporte_si_trop_loin()`
+  renvoie vrai ; The Loved le remplace par une fonction qui renvoie faux. Une seule ligne, sans toucher au reste.
+- **Demander plutôt que prévenir** : `RetoursInvocations.du_heros()` regarde à chaque image qui est mort et combien de
+  temps il reste (Buddy, compagnon, Âme sœur). Pas besoin que chaque invocation « prévienne » l'interface.
+- **Un petit nœud ajouté à la demande** : `ProjectionEnnemi` n'existe sur un ennemi que la 1re fois qu'il est projeté,
+  puis il est réutilisé. Le vol utilise la physique du recul (`Ennemi.repousser`) : les murs l'arrêtent tout seuls.
+  Une formule de physique : pour parcourir d m en freinant de f, il faut partir à la vitesse √(2 × f × d).
+- **Un coup « imparable »** : `Attaque.imparable` → `Coup.imparable` ; le héros ne tente alors ni la Substitution ni
+  le Bouclier d'âme. Un réglage dans la donnée plutôt qu'un cas particulier dans le code.
+- **Une file d'actions avec un compteur** : le Marché noir tire une action au hasard (jamais 2 fois la même), compte
+  ses actions, et au bout de 4 lance Kirin. Un combo de 3 coups compte pour UNE action.
+- **Des fonctions qu'on passe en paramètre (Callable)** : la pierre traqueuse et le Kirin du boss reçoivent
+  `quand_touche`, `quand_finie`, `quand_brise` : ils ne connaissent pas le boss, ils l'appellent quand il le faut.
+- **Remplacer les portes** : `partie._ouvrir_les_portes_suivantes()` choisit les portes normales, puis
+  `_proposer_duel()` peut les remplacer toutes par la seule porte du duel.
+
+**Comment tester (éditeur Godot)**
+1. **Fermer Godot avant de récupérer la mise à jour** (nouvelles classes : `RetoursInvocations`, `ProjectionEnnemi`,
+   `MurPierre`, `PierreTraqueuse`, `KirinMarcheNoir`, `MarcheNoirBoss`, `MarcheNoirDuel`), puis le rouvrir.
+2. Salle d'essai, menu des outils : prendre la **Boule de feu** et la lancer sur un ennemi : il s'envole en arrière
+   (« Projeté »). Prendre la **Ruée d'orage** : le 1er ennemi touché est poussé devant le héros, puis lancé au bout.
+3. Prendre **Buddy**, le laisser se faire battre : un carré de sa couleur avec un chrono apparaît à droite de la barre
+   de vie. Pareil avec The Lover / The Loved et l'Âme sœur.
+4. Menu des outils : **« Poser : Marche Noir Duel »** pose le PNJ ; lui parler (E ou B) : « … », « … », « !!! »,
+   puis le combat commence. On peut aussi poser directement le boss (« Marche Noir Boss » dans la liste des ennemis).
+   Lancer un sort à projectile : un mur de pierre se dresse. Esquiver la pierre à lueur violette qui te suit (si elle touche :
+   Pétrifié puis Ruée d'orage). Après 4 actions : Kirin, orbes rouges, barre violette sous lui : frapper fort
+   (2000 dégâts) pour « BREAK ! ».
+5. Dans une vraie partie : après 7 salles parfaites, la seule porte proposée est « Le Marché noir ».

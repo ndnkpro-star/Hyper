@@ -1794,6 +1794,42 @@ héros :
     - En coop : les deux sont vus des coéquipiers (reflets) mais la provocation ne change rien aux ennemis du serveur
       (voir PEAUFINAGE).
 
+- **Lot du 19/12/2026 (étapes 404 à 407)** :
+  - **Réglages (étape 404)** : Combat doré = **+100 or** à la fin de la salle ; la **flèche-cœur** de The Lover fait
+    **2 × les PV max du héros** (au lieu de 150) ; **The Loved ne se téléporte jamais** quand le héros s'éloigne (il le
+    rejoint à pied ; The Lover garde la téléportation) ; **l'Âme sœur n'a qu'UNE utilisation** (`Sort.une_seule_utilisation` :
+    les objets et cartes qui en ajoutent ne changent rien). **Courbe d'XP** (choix de la personne : « ≈ 2 niveaux de moins ») :
+    les premiers niveaux demandent **60 XP de plus** au niveau 1, ce surplus diminue jusqu'à 0 au niveau 13.
+  - **Retour des invocations (étape 405)** : quand une invocation meurt (Buddy K.O., The Lover / The Loved, Âme sœur),
+    un **carré de sa couleur** avec le **chrono** avant son retour s'affiche à côté des carrés des statuts du héros.
+  - **Ennemis projetés (étape 406)** : `Attaque.projection` (m). La **Boule de feu** (3 niveaux) projette chaque ennemi
+    touché à **4 m** ; la **Ruée d'orage** ATTRAPE le 1er ennemi touché, le **traîne** jusqu'au bout de la ruée, puis le
+    projette à **5 m**. Pendant le vol : statut **Projeté** (sonné). Les **boss, mini-boss et morceaux de boss** ne sont
+    ni attrapés ni projetés, **sauf si le coup les achève** (leur corps vole alors jusqu'au 1er mur).
+  - **🪙 Duel du Marché noir (étape 407)** : après **7 salles parfaites** dans la partie (pas forcément d'affilée), la
+    seule porte suivante mène à la salle « Le Marché noir » (même avant le boss ; une seule fois par partie ; jamais en
+    coop ; ne compte pas comme une salle ; jamais de M le Maudit). Le PNJ du marché noir est au milieu ; en lui parlant :
+    3 boîtes de dialogue « … », « … », « !!! » puis le combat. **Le Marché noir** : **6000 PV** (fixes, pas renforcés par
+    la difficulté ; ses dégâts, eux, suivent la salle), jamais en colère, **pas de sortie tant qu'il vit**. Butin quand il
+    tombe : **comme M le Maudit** (choix de la personne : rangée de coffres, puis 3 bonus généraux), puis les portes.
+    - **Ouverture** : il lance **Boule de feu niv. 3** (il s'envole, 3 tirs du ciel annoncés au sol).
+    - Ensuite il choisit au hasard (jamais 2 fois la même d'affilée) : **combo** au corps à corps (Entaille, Revers,
+      Estoc = UNE action), **pierre traqueuse**, **Boule de feu niv. 3**, ou aller **frapper son mur** s'il en a un.
+      Choix de la personne : **après 4 actions** (sorts et combo complet = 1 action chacun, l'ouverture compte), il lance
+      **Kirin 2** ; puis ça recommence (pas de boucle fixe).
+    - **Mur de pierre** : à tout moment, quand le héros lance un **sort à projectile** (pas un sort à effet), il dresse un
+      mur de **3 m** entre eux qui arrête les projectiles (2 murs au plus, 8 s). Le héros peut le casser (4 coups). Le
+      Marché noir peut le **frapper** : le mur éclate en **5 pierres** lancées vers le héros.
+    - **Pierre traqueuse** : suit le héros à **80 % de sa vitesse max**. Touché : **Pétrifié** (immobilisé, la
+      Substitution, le Bouclier d'âme et les contres ne marchent pas : `Attaque.imparable`) puis **Ruée d'orage** du
+      Marché noir sur lui, qui le **projette** (poussée). Pas touché au bout de **2 s** : pendant **3 s**, des **rochers**
+      surgissent devant le héros pour le ralentir ; puis rochers et pierre disparaissent.
+    - **Kirin 2 canalisé 10 s** : des **orbes d'eau rouges** naissent au hasard dans la salle et volent vers lui ; une orbe
+      qui touche le héros lui retire **5 PV**. Choix de la personne : une orbe attrapée est **remplacée** pour qu'il en
+      arrive quand même **50**. À 50 orbes (ou au bout des 10 s) : **foudroiement** → le héros **meurt** (sauf
+      invincible). Une **barre de break violette** apparaît sous lui : **2000 dégâts** pendant la canalisation la brisent
+      → « BREAK ! », le sort s'arrête et il est **étourdi 3 s fixes** (il ne peut pas être étourdi pendant la canalisation).
+
 ---
 
 ## À décider
