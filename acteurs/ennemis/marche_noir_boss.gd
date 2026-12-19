@@ -46,6 +46,8 @@ const HAUTEUR_HORS_D_ATTEINTE: float = 1.0
 const PAUSE_MESSAGE_AIR: float = 0.7
 ## Vitesse (m/s) à laquelle il s'élève et se pose.
 const VITESSE_VOL: float = 4.0
+## Le nom de son combo, écrit en grand au-dessus de lui (étape 410).
+const NOM_COMBO: String = "Coupe-bourse"
 
 @export_group("Mise en scène")
 ## Son entrée en scène au début du combat (tout se fige 2,6 s : zoom, titre...).
@@ -145,7 +147,7 @@ func _choisir_attaque(distance: float) -> Attaque:
 		return null
 	if actions_faites >= ACTIONS_AVANT_KIRIN and attaque_kirin != null:
 		actions_faites = 0
-		ChiffreDegats.afficher_texte(self, "Kirin 2...", KirinMarcheNoir.COULEUR_ORBE, 40)
+		mise_en_scene.nommer(attaque_kirin.nom + " !", KirinMarcheNoir.COULEUR_ORBE)
 		return attaque_kirin
 	match prochaine_action:
 		Action.COMBO:
@@ -168,6 +170,9 @@ func _debuter(attaque_choisie: Attaque) -> Attaque:
 	actions_faites += 1
 	derniere_action = prochaine_action
 	prochaine_action = -1
+	# Son nom s'écrit en grand au-dessus de lui (le combo entier n'a qu'un nom).
+	var titre := NOM_COMBO if attaque_choisie in attaques_combo else attaque_choisie.nom
+	mise_en_scene.nommer(titre + " !", attaque_choisie.couleur)
 	return attaque_choisie
 
 
@@ -358,7 +363,7 @@ func _quand_pierre_touche(touchee: Node3D) -> void:
 	_regarder_vers(direction_ruee_orage)
 	TraitLumineux.tracer(get_parent(), global_position + Vector3.UP * 0.2,
 		global_position + direction_ruee_orage * longueur + Vector3.UP * 0.2, COULEUR_ORAGE)
-	ChiffreDegats.afficher_texte(self, attaque_ruee_orage.nom + " !", COULEUR_ORAGE, 36)
+	mise_en_scene.nommer(attaque_ruee_orage.nom + " !", COULEUR_ORAGE)
 	attaque_en_cours = attaque_ruee_orage
 	_changer_etat(Etat.PREPARATION)
 
@@ -556,7 +561,7 @@ func _quand_sort_lance(sort: Sort) -> void:
 		vers.normalized(), self)
 	if mur != null:
 		mur.duree = duree_mur
-		ChiffreDegats.afficher_texte(self, "Mur de pierre !", MurPierre.COULEUR.lightened(0.3))
+		mise_en_scene.nommer("Mur de pierre !", MurPierre.COULEUR.lightened(0.3))
 
 
 func _mourir() -> void:

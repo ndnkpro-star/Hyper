@@ -77,7 +77,6 @@ func _ready() -> void:
 	GardeMateriaux.garder(materiau_orbe)
 	_creer_le_nuage()
 	_creer_la_barre()
-	ChiffreDegats.afficher_texte(self, "Kirin 2 !", COULEUR_ORBE)
 
 
 func _physics_process(delta: float) -> void:
