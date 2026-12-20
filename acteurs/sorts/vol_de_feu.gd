@@ -7,6 +7,7 @@
 # « tirs_max » tirs au plus (+1 tir et +1 s de vol par utilisation en plus du sort, étape 290 ;
 # la caméra suit le curseur pendant le vol). Après le dernier tir, ou à la fin du temps, le héros
 # redescend et le sort s'arrête : sa recharge ne démarre qu'à ce moment-là.
+# Étape 416 : pendant le vol (une canalisation), un cercle magique tourne au sol sous le héros.
 class_name VolDeFeu
 extends EffetSort
 
@@ -51,6 +52,7 @@ var curseur: Node3D = null
 var cercle: MeshInstance3D = null
 # Les boules de feu qui restent à tirer, au-dessus de la tête du héros.
 var reserve: Array[MeshInstance3D] = []
+var cercle_heros: CercleCanalisation = null
 
 
 func commencer() -> void:
@@ -67,6 +69,8 @@ func commencer() -> void:
 	# Pendant le vol, la caméra suit le curseur (étape 290).
 	CameraSuiveuse.suivre_un_point(self, curseur)
 	EffetPonctuel.creer(SCENE_ECLAT, lieu_des_effets(), joueur.global_position, 1.5, COULEUR)
+	cercle_heros = CercleCanalisation.poser(joueur, COULEUR, CercleCanalisation.DIAMETRE_HEROS,
+		self)
 
 
 func _physics_process(delta: float) -> void:
@@ -179,6 +183,8 @@ func _tirer() -> void:
 
 func _redescendre() -> void:
 	debut_descente = temps
+	CercleCanalisation.enlever(cercle_heros)
+	cercle_heros = null
 	# La caméra revient sur le héros.
 	CameraSuiveuse.suivre_un_point(self, null)
 	if is_instance_valid(curseur):

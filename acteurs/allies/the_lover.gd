@@ -10,6 +10,8 @@
 #   une flèche-cœur de 3 m (FlecheCataclysme) sur l'ennemi qui a le plus de PV.
 # Après chaque lien ou flèche, il se repose 1 s. Tous ses réglages sont dans sa carte
 # (AmeliorationTheLover).
+# Étape 416 : pendant une canalisation, un cercle magique tourne sous lui et sous sa cible
+# (l'allié qui va être lié, ou l'ennemi visé par la flèche) : CercleCanalisation.
 class_name TheLover
 extends CompagnonAmour
 
@@ -40,8 +42,11 @@ var temps_total: float = 0.0
 var rayon_lien: MeshInstance3D
 var boule: MeshInstance3D
 var materiau_boule: StandardMaterial3D
-var anneau: MeshInstance3D
 var ailes: Array[MeshInstance3D] = []
+# Les cercles magiques de la canalisation : sous lui, et sous sa cible (étape 416).
+var cercle_lanceur: CercleCanalisation = null
+var cercle_cible: CercleCanalisation = null
+var cible_du_cercle: Node3D = null
 
 
 func _agir(delta: float) -> Vector3:
@@ -62,6 +67,7 @@ func _agir(delta: float) -> Vector3:
 			var cible := _ennemi_le_plus_solide()
 			if cible != null:
 				_tourner_vers(cible.global_position - global_position, delta)
+			_marquer_la_cible(cible, COULEUR_OR)
 			if temps_etat >= r.canalisation_fleche:
 				_tirer_la_fleche(r)
 				_changer_etat(Etat.REPOS)
@@ -162,9 +168,11 @@ func _commencer(action: Etat) -> void:
 		cible_lien = SoinAllies.le_plus_blesse(joueur, self)
 		_montrer_la_canalisation(COULEUR_LIEN, r.canalisation_lien)
 		ChiffreDegats.afficher_texte(self, "Lien d'amour…", _couleur())
+		_marquer_la_cible(cible_lien, COULEUR_LIEN)
 	else:
 		_montrer_la_canalisation(COULEUR_OR, r.canalisation_fleche)
 		ChiffreDegats.afficher_texte(self, "Flèche du cataclysme…", COULEUR_OR)
+		_marquer_la_cible(_ennemi_le_plus_solide(), COULEUR_OR)
 
 
 func _changer_etat(nouvel_etat: Etat) -> void:
@@ -173,7 +181,23 @@ func _changer_etat(nouvel_etat: Etat) -> void:
 	temps_sans_abri = 0.0
 	if etat != Etat.CANALISE_LIEN and etat != Etat.CANALISE_FLECHE:
 		boule.visible = false
-		anneau.visible = false
+		CercleCanalisation.enlever(cercle_lanceur)
+		CercleCanalisation.enlever(cercle_cible)
+		cercle_lanceur = null
+		cercle_cible = null
+		cible_du_cercle = null
+
+
+# Le cercle magique sous la cible de la canalisation (il change de place si la cible change).
+func _marquer_la_cible(cible: Node3D, couleur: Color) -> void:
+	if cible == cible_du_cercle and is_instance_valid(cercle_cible):
+		return
+	CercleCanalisation.enlever(cercle_cible)
+	cible_du_cercle = cible
+	cercle_cible = null
+	if cible != null and cible != self:
+		cercle_cible = CercleCanalisation.poser(cible, Color(couleur, 1.0),
+			CercleCanalisation.DIAMETRE_CIBLE, self)
 
 
 # --- Le Lien d'amour -------------------------------------------------------------------------
@@ -289,15 +313,14 @@ func _mettre_a_jour_visuel(delta: float) -> void:
 		var duree := r.canalisation_lien if etat == Etat.CANALISE_LIEN else r.canalisation_fleche
 		var avancee := clampf(temps_etat / maxf(duree, 0.01), 0.0, 1.0)
 		boule.scale = Vector3.ONE * lerpf(0.3, 1.6, avancee)
-		anneau.rotation.y += delta * 3.0
-		anneau.scale = Vector3.ONE * lerpf(1.4, 0.8, avancee)
 
 
 func _montrer_la_canalisation(couleur: Color, _duree: float) -> void:
 	materiau_boule.albedo_color = Color(couleur, 1.0)
 	boule.visible = true
 	boule.scale = Vector3.ONE * 0.3
-	anneau.visible = true
+	CercleCanalisation.enlever(cercle_lanceur)
+	cercle_lanceur = CercleCanalisation.poser(self, Color(couleur, 1.0), 1.8)
 
 
 func _construire_corps() -> void:
@@ -324,18 +347,13 @@ func _construire_corps() -> void:
 		var forme := _ajouter_forme(aile, COULEUR_AILES, Vector3(0.2 * cote, 0.9, 0.22))
 		forme.scale = Vector3(0.9, 1.0, 0.3)
 		ailes.append(forme)
-	# La boule qui grossit pendant une canalisation, et l'anneau au sol.
+	# La boule qui grossit pendant une canalisation (le cercle magique au sol : CercleCanalisation).
 	var forme_boule := SphereMesh.new()
 	forme_boule.radius = 0.12
 	forme_boule.height = 0.24
 	boule = _ajouter_forme(forme_boule, COULEUR_LIEN, Vector3(0.0, 0.95, -0.4), true)
 	materiau_boule = boule.material_override as StandardMaterial3D
 	boule.visible = false
-	var forme_anneau := TorusMesh.new()
-	forme_anneau.inner_radius = 0.5
-	forme_anneau.outer_radius = 0.58
-	anneau = _ajouter_forme(forme_anneau, COULEUR_OR, Vector3(0.0, 0.05, 0.0), true)
-	anneau.visible = false
 	_construire_le_lien()
 
 
@@ -386,4 +404,5 @@ func _avant_de_partir() -> void:
 	if etat == Etat.LIEN:
 		_finir_le_lien()
 	boule.visible = false
-	anneau.visible = false
+	CercleCanalisation.enlever(cercle_lanceur)
+	CercleCanalisation.enlever(cercle_cible)

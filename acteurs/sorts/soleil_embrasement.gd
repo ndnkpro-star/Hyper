@@ -97,6 +97,8 @@ var materiau_flamme: StandardMaterial3D = null
 # Brûlures sont avalées. On retient ce qu'on lui a déjà pris (n° de l'ennemi -> Brûlures), pour ne
 # pas les avaler deux fois.
 var pris_aux_miroirs: Dictionary = {}
+# Le cercle magique sous le héros tant qu'il forme le soleil (une canalisation, étape 416).
+var cercle_heros: CercleCanalisation = null
 
 
 func commencer() -> void:
@@ -110,6 +112,8 @@ func commencer() -> void:
 	if joueur.modele_anime != null:
 		joueur.modele_anime.figer(POSE_BRAS_LEVES, PART_POSE, duree_formation + DUREE_MONTEE)
 	EffetPonctuel.creer(SCENE_ECLAT, lieu_des_effets(), joueur.global_position, 1.5, COULEUR)
+	cercle_heros = CercleCanalisation.poser(joueur, COULEUR, CercleCanalisation.DIAMETRE_HEROS,
+		self)
 
 
 func _physics_process(delta: float) -> void:
@@ -248,6 +252,8 @@ func _flamme_arrivee(flamme: MeshInstance3D, nombre: int) -> void:
 # Le soleil part vers le cercle ; le héros redescend.
 func _lancer() -> void:
 	moment_lancer = temps
+	CercleCanalisation.enlever(cercle_heros)
+	cercle_heros = null
 	depart_chute = soleil.global_position
 	centre_chute = curseur.global_position
 	compte.visible = false

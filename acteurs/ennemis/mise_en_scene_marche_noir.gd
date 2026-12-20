@@ -71,6 +71,8 @@ var cercle := Node3D.new()
 var anneau_interieur := Node3D.new()
 var animation_cercle: Tween = null
 var en_envol: bool = false
+# Le cercle magique sous la cible de ses tirs, pendant l'envol (étape 416).
+var cercle_cible: CercleCanalisation = null
 var hauteur_avant: float = 0.0
 
 
@@ -219,6 +221,11 @@ func _suivre_l_envol(hauteur: float) -> void:
 	if envol != en_envol:
 		en_envol = envol
 		_montrer_le_cercle(envol)
+		CercleCanalisation.enlever(cercle_cible)
+		cercle_cible = null
+		if envol and is_instance_valid(boss.cible):
+			cercle_cible = CercleCanalisation.poser(boss.cible, COULEUR_FEU,
+				CercleCanalisation.DIAMETRE_HEROS, self)
 		CameraSuiveuse.zoomer(self, ZOOM_ENVOL if envol else 1.0, 0.9 if envol else 0.7)
 	ombre.visible = hauteur > 0.05
 	if ombre.visible:

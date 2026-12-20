@@ -10,6 +10,8 @@
 #   Après cela, la pierre et les rochers disparaissent (quand_finie).
 # Elle est dans le groupe des effets du Marché noir : elle disparaît s'il est vaincu.
 # Étape 414 (demande du 20/12/2026) : une TRAÎNÉE de poussière et d'éclats de pierre la suit.
+# Étape 416 : tant qu'elle vole, un cercle magique violet tourne sous le Marché noir (il la guide :
+# c'est une canalisation) et sous sa cible (CercleCanalisation).
 class_name PierreTraqueuse
 extends Node3D
 
@@ -35,6 +37,7 @@ const MARGE_OBSTACLE: float = 1.1
 ## La traînée : poussière beige qui gonfle et s'efface, éclats de pierre qui retombent.
 const COULEUR_POUSSIERE := Color(0.8, 0.74, 0.62, 0.55)
 const COULEUR_ECLATS := Color(0.5, 0.44, 0.38)
+const COULEUR_CERCLE := Color(0.7, 0.45, 1.0)
 const DUREE_POUSSIERE: float = 0.9
 const DUREE_ECLATS: float = 0.7
 
@@ -78,6 +81,11 @@ func _ready() -> void:
 	pierre.material_override = materiau
 	visuel.add_child(pierre)
 	_creer_la_trainee()
+	# Les cercles s'en vont d'eux-mêmes quand la pierre disparaît (elle est leur « lanceur »).
+	if is_instance_valid(source):
+		CercleCanalisation.poser(source, COULEUR_CERCLE, CercleCanalisation.DIAMETRE_BOSS, self)
+	if is_instance_valid(cible):
+		CercleCanalisation.poser(cible, COULEUR_CERCLE, CercleCanalisation.DIAMETRE_HEROS, self)
 
 
 # La traînée : les particules restent là où elles sont nées (local_coords faux), derrière la pierre.

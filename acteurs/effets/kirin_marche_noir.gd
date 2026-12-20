@@ -74,6 +74,8 @@ var forme_remplissage: QuadMesh = null
 var forme_orbe := SphereMesh.new()
 var materiau_orbe := StandardMaterial3D.new()
 var materiau_nuage := StandardMaterial3D.new()
+# Les cercles magiques de la canalisation (étape 416) : sous lui et sous chaque héros visé.
+var cercles: Array = []
 
 
 func _ready() -> void:
@@ -93,6 +95,19 @@ func _ready() -> void:
 	ObscuriteSalle.assombrir(self, LUMIERE_SALLE, 0.8)
 	compteur = TexteEcran.compteur(self, "0 / %d" % ORBES_REQUISES, _couleur_compteur(0.0),
 		HAUTEUR_COMPTEUR)
+	_poser_les_cercles()
+
+
+# Un cercle magique rouge sous lui (il canalise) et sous chaque héros (la cible du foudroiement).
+func _poser_les_cercles() -> void:
+	if is_instance_valid(source):
+		cercles.append(CercleCanalisation.poser(source, COULEUR_ORBE,
+			CercleCanalisation.DIAMETRE_BOSS, self))
+	for noeud in get_tree().get_nodes_in_group(Ennemi.GROUPE_CIBLES):
+		var joueur := noeud as Joueur
+		if joueur != null and not joueur.est_mort:
+			cercles.append(CercleCanalisation.poser(joueur, COULEUR_ECLAIR,
+				CercleCanalisation.DIAMETRE_HEROS, self))
 
 
 # Quoi qu'il arrive (break, foudroiement, Marché noir vaincu...) : la lumière revient et le
@@ -101,6 +116,9 @@ func _exit_tree() -> void:
 	if is_instance_valid(compteur):
 		compteur.fermer()
 	compteur = null
+	for cercle: Variant in cercles:
+		CercleCanalisation.enlever(cercle)
+	cercles.clear()
 	ObscuriteSalle.eclaircir(self, 0.6)
 
 
