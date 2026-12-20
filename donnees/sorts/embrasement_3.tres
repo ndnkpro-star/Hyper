@@ -18,11 +18,11 @@ couleur = Color(1, 0.42, 0.12, 1)
 [resource]
 script = ExtResource("1_sort")
 nom = "Embrasement"
-description = "Les Brûlures (9 m) s'embrasent sans s'éteindre : 30 dégâts + 9 par Brûlure ; chaque ennemi qui brûlait explose sur ses voisins."
+description = "Envol 3 s : un soleil avale les Brûlures de la salle (50 au plus) puis tombe sur le cercle que tu diriges : jusqu'à 300 dégâts sur 5 m."
 couleur = Color(1, 0.42, 0.12, 1)
 icone = "🔥"
 attaque = SubResource("Resource_attaque")
 recharge = 10.0
 scene_effet = ExtResource("5_effet")
 niveau = 3
-description_amelioration = "Les Brûlures ne s'éteignent plus, et chaque ennemi qui brûlait explose sur ses voisins (3 m)."
+description_amelioration = "Tu t'envoles et formes un soleil qui avale les Brûlures de toute la salle, puis tu le lances sur un cercle."
