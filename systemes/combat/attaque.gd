@@ -218,6 +218,9 @@ const RAYON_CIBLE: float = 0.4
 @export var animation: String = ""
 
 @export_group("Technique (Taijutsu)")
+## Rafale (étape 418, attaque chargée) : part dès qu'elle est chargée, puis sa phase active
+## recommence tant que le bouton reste appuyé. Le héros reste planté (le joystick le tourne).
+@export var repetee_tant_que_tenue: bool = false
 ## Ce que le coup fait en plus de ses réglages (étape 417) : une scène dont la racine hérite de
 ## TechniqueCoup (saisir un ennemi, bondir, poser une marque...). Créée quand le coup part, posée
 ## sur le héros, retirée quand il finit.

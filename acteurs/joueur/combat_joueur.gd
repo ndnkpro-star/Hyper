@@ -221,7 +221,13 @@ func _lire_commandes(delta: float) -> void:
 
 	if en_charge:
 		charge += delta * joueur.facteur_vitesse_attaque
-		if not Input.is_action_pressed("attaque"):
+		var chargee := arme.attaque_chargee
+		if chargee != null and chargee.repetee_tant_que_tenue and charge >= _duree_charge():
+			# La Rafale (étape 418) part dès qu'elle est chargée, bouton toujours appuyé.
+			en_charge = false
+			index_combo = 0
+			_lancer(chargee, false, Arme.Partie.CHARGEE)
+		elif not Input.is_action_pressed("attaque"):
 			# Le bouton vient d'être relâché.
 			en_charge = false
 			if charge >= _duree_charge() and arme.attaque_chargee != null:
@@ -332,7 +338,7 @@ func _lancer(attaque: Attaque, enchainable: bool, partie: Arme.Partie) -> void:
 # La vitesse de marche permise pendant ce coup (voir DEPLACEMENT_EN_ATTAQUE). Une Traversée garde
 # son réglage : c'est le coup lui-même qui fait foncer le héros.
 func _facteur_deplacement(attaque: Attaque) -> float:
-	if attaque.traverse_la_cible:
+	if attaque.traverse_la_cible or attaque.repetee_tant_que_tenue:
 		return attaque.facteur_deplacement
 	return maxf(attaque.facteur_deplacement, DEPLACEMENT_EN_ATTAQUE)
 
@@ -361,8 +367,9 @@ func _avancer_attaque(delta: float) -> void:
 			if temps_dans_etat >= attaque.duree_preparation:
 				if traversee_en_cours:
 					_retourner_apres_traversee()
-				# Le coup part : on fige l'orientation pendant qu'il frappe.
-				joueur.peut_tourner = false
+				# Le coup part : on fige l'orientation pendant qu'il frappe (sauf la Rafale : le
+				# joystick tourne le héros, planté sur place).
+				joueur.peut_tourner = attaque.repetee_tant_que_tenue
 				_changer_etat(Etat.ACTIVE)
 				frappe_lancee.emit(attaque, partie_en_cours, numero_coup)
 				# La Potion : soin, statuts sur le joueur, zone sous ses pieds.
@@ -385,7 +392,9 @@ func _avancer_attaque(delta: float) -> void:
 			if attaque.est_au_corps_a_corps():
 				_passer_a_la_frappe_suivante(attaque)
 				_toucher_les_cibles()
-			if temps_dans_etat >= attaque.duree_active:
+			if temps_dans_etat >= attaque.duree_active and _rafale_continue(attaque):
+				_relancer_la_rafale(attaque)
+			elif temps_dans_etat >= attaque.duree_active:
 				joueur.elan = Vector3.ZERO
 				joueur.peut_tourner = true
 				_finir_traversee()
@@ -395,6 +404,21 @@ func _avancer_attaque(delta: float) -> void:
 				_lancer_coup_du_combo()
 			elif temps_dans_etat >= attaque.duree_recuperation:
 				_terminer_attaque()
+
+
+# La Rafale du Taijutsu (étape 418) : tant que le bouton reste appuyé, les coups repartent.
+func _rafale_continue(attaque: Attaque) -> bool:
+	return attaque.repetee_tant_que_tenue and Input.is_action_pressed("attaque") \
+		and joueur.peut_agir()
+
+
+func _relancer_la_rafale(attaque: Attaque) -> void:
+	temps_dans_etat = 0.0
+	frappe_en_cours = 0
+	cibles_touchees.clear()
+	# (Le modèle rejoue le geste, chez les coéquipiers aussi. Pas de nouveau « frappe_lancee » :
+	# le rayon du Plasma, les orbes de la spéciale... ne partent qu'une fois par Rafale.)
+	attaque_lancee.emit(attaque)
 
 
 func _terminer_attaque() -> void:
