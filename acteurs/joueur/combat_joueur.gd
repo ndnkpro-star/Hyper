@@ -117,6 +117,8 @@ var en_ombre: bool = false
 # et la force de ses dégâts (les objets du joueur, comme pour une autre attaque). Voir Substitution.
 var attaque_substitution: Attaque = null
 var multiplicateur_substitution: float = 1.0
+# La technique du coup en cours (étape 417, Taijutsu : voir TechniqueCoup), ou null.
+var technique: TechniqueCoup = null
 var materiau_lame := StandardMaterial3D.new()
 # Vrai quand le héros a un modèle 3D qui tient sa propre arme : la lame n'est plus
 # qu'une traînée lumineuse, visible seulement quand le coup balaie ou pendant la charge.
@@ -285,6 +287,10 @@ func _lancer_speciale() -> void:
 	joueur.elan = Vector3.ZERO
 	joueur.peut_tourner = true
 	_lancer(arme.attaque_speciale, false, Arme.Partie.SPECIALE)
+	# Une technique qui retient la recharge (la Marque de rappel posée, étape 417) : prête aussitôt.
+	if is_instance_valid(technique) and technique.retient_la_recharge():
+		recharge_speciale = 0.0
+		coups_avant_speciale = 0
 
 
 func _lancer_coup_du_combo() -> void:
@@ -318,6 +324,7 @@ func _lancer(attaque: Attaque, enchainable: bool, partie: Arme.Partie) -> void:
 	joueur.facteur_vitesse = _facteur_deplacement(attaque)
 	_changer_etat(Etat.PREPARATION)
 	attaque_lancee.emit(attaque)
+	technique = TechniqueCoup.remplacer(technique, self, attaque)
 	if attaque.traverse_la_cible:
 		_commencer_traversee(attaque)
 
@@ -392,6 +399,7 @@ func _avancer_attaque(delta: float) -> void:
 
 func _terminer_attaque() -> void:
 	_finir_traversee()
+	technique = TechniqueCoup.remplacer(technique, null, null)
 	_changer_etat(Etat.LIBRE)
 	attaque_en_cours = null
 	joueur.facteur_vitesse = 1.0
@@ -534,6 +542,8 @@ func _quand_projectile_touche(cible: Node3D, lancer: Dictionary) -> void:
 # achève l'ennemi est prête aussitôt.
 func quand_coup_porte(ennemi: Ennemi, coup: Coup) -> void:
 	compter_coup_pour_la_speciale(coup)
+	if is_instance_valid(technique):
+		technique.quand_coup_porte(ennemi, coup)
 	if coup.partie != Arme.Partie.SPECIALE or coup.attaque == null:
 		return
 	if not coup.attaque.recharge_rendue_si_victoire or ennemi.etat != Ennemi.Etat.MORT:

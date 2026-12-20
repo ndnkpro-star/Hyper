@@ -52,6 +52,10 @@ const NOMS_PARTIES: Dictionary = {
 @export var attaque_speciale: Attaque
 ## Temps (s) avant de pouvoir réutiliser l'attaque spéciale.
 @export var recharge_speciale: float = 2.5
+## Emoji et texte de la spéciale de base chez le maître d'armes (vides = texte calculé
+## d'après son attaque ; étape 417 : la Marque de rappel du Taijutsu ne fait pas de dégâts).
+@export var icone_speciale: String = ""
+@export_multiline var description_speciale: String = ""
 ## Les AUTRES spéciales qu'on peut choisir à la place chez le maître d'armes (étape 214,
 ## ex. la Potion de l'épée). Celle réglée juste au-dessus reste la spéciale « de base ».
 ## Une fois choisie, une spéciale est sauvegardée par le chemin de son fichier : ne pas
@@ -121,6 +125,8 @@ func speciale_de_base() -> SpecialeArme:
 	var base := SpecialeArme.new()
 	base.attaque = attaque_speciale
 	base.recharge = recharge_speciale
+	base.icone = icone_speciale
+	base.description = description_speciale
 	return base
 
 

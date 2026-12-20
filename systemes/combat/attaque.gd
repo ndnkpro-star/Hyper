@@ -8,8 +8,12 @@ class_name Attaque
 extends Resource
 
 ## Le geste du personnage (son animation) quand il lance ce coup. Chaque modèle 3D dit quelle
-## animation correspond à chaque geste (voir DescriptionModele).
-enum Geste { AUTOMATIQUE, TAILLE, BALAYAGE, ESTOC, TOURNOIEMENT, LANCER, ECRASEMENT, INVOCATION }
+## animation correspond à chaque geste (voir DescriptionModele). (Étape 417 : coup de poing et
+## coup de pied, pour l'arme Taijutsu ; toujours AJOUTER à la fin : les scènes gardent des numéros.)
+enum Geste {
+	AUTOMATIQUE, TAILLE, BALAYAGE, ESTOC, TOURNOIEMENT, LANCER, ECRASEMENT, INVOCATION,
+	COUP_DE_POING, COUP_DE_PIED,
+}
 
 # Rayon approximatif d'un personnage : une cible est touchée dès que son
 # bord entre dans la zone, pas seulement son centre.
@@ -208,6 +212,16 @@ const RAYON_CIBLE: float = 0.4
 ## Le geste du personnage qui lance ce coup (son animation). Automatique = choisi selon la zone :
 ## tour complet = tournoiement, projectile = lancer, zone étroite = estoc, large = balayage.
 @export var geste: Geste = Geste.AUTOMATIQUE
+## L'animation du héros propre à ce coup (étape 417, ex. « Taijutsu_Uppercut » : faite par l'atelier
+## 3D, voir DescriptionModele.animations_en_plus). Jouée si son modèle l'a ; sinon, celle du geste.
+## Le coup doit y porter au « moment du coup » de la fiche (40 % de l'animation).
+@export var animation: String = ""
+
+@export_group("Technique (Taijutsu)")
+## Ce que le coup fait en plus de ses réglages (étape 417) : une scène dont la racine hérite de
+## TechniqueCoup (saisir un ennemi, bondir, poser une marque...). Créée quand le coup part, posée
+## sur le héros, retirée quand il finit.
+@export var scene_technique: PackedScene
 
 # Cumuls en plus pour un élément précis : { Element -> nombre }. Rempli pendant la partie
 # par les niveaux du combo (ex. Combo d'eau 2 : { eau -> 1 } sur le dernier coup).

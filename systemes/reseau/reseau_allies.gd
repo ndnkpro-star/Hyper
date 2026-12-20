@@ -269,7 +269,8 @@ func _ecouter_le_heros(joueur: Joueur) -> void:
 		var fiche := joueur.modele
 		var coup_au := fiche.moment_du_coup if fiche != null else 0.5
 		var duree := moment / coup_au / maxf(joueur.facteur_vitesse_attaque, 0.01)
-		_action.rpc("attaque", str(int(attaque.geste_reel())), duree))
+		# (« geste|animation » : l'animation propre au coup du Taijutsu, étape 417, si elle existe.)
+		_action.rpc("attaque", "%d|%s" % [int(attaque.geste_reel()), attaque.animation], duree))
 	joueur.lanceur_sort.sort_lance.connect(func(_sort: Sort) -> void: _action.rpc("sort", "", 0.45))
 	# Projeté par une poussée (étape 295) : le départ, puis le choc contre un mur (la chute).
 	joueur.projete.connect(func(phase: int) -> void: _action.rpc("projection", "", float(phase)))

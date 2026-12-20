@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://by20854jvbffy"]
+
+[ext_resource type="Script" uid="uid://kgb13wyoqolo" path="res://acteurs/joueur/taijutsu/technique_rappel.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://cvpm354m0iabl" path="res://acteurs/effets/sorts/fumee_substitution.tscn" id="2_fumee"]
+[ext_resource type="PackedScene" uid="uid://ctgv2edbxhfll" path="res://acteurs/effets/sorts/lancer_sort.tscn" id="3_eclat"]
+
+[node name="Rappel" type="Node3D"]
+script = ExtResource("1_script")
+scene_disparition = ExtResource("2_fumee")
+scene_apparition = ExtResource("3_eclat")
+couleur = Color(0.55, 0.85, 1, 1)

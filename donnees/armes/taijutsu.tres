@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="Arme" format=3 uid="uid://dbrou4g321mfs"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_attaque"]
+[ext_resource type="Script" uid="uid://blbvxkkqidc52" path="res://systemes/combat/arme.gd" id="2_arme"]
+[ext_resource type="Script" uid="uid://dfvf64ti6u17x" path="res://systemes/combat/coup_deblocable.gd" id="3_coup_deblocable"]
+[ext_resource type="Resource" uid="uid://d3gt40xgq0672" path="res://donnees/armes/taijutsu/double_jab.tres" id="4_double_jab"]
+[ext_resource type="Resource" uid="uid://ch6xo1lckmvo2" path="res://donnees/armes/taijutsu/balayage_lunaire.tres" id="5_balayage"]
+[ext_resource type="Resource" uid="uid://bbfssf45evpe" path="res://donnees/armes/taijutsu/poing_canon.tres" id="6_poing_canon"]
+[ext_resource type="PackedScene" uid="uid://by20854jvbffy" path="res://acteurs/joueur/taijutsu/rappel.tscn" id="7_rappel"]
+
+[sub_resource type="Resource" id="Coup_double_jab"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("4_double_jab")
+utilisations_requises = 0
+
+[sub_resource type="Resource" id="Coup_balayage"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("5_balayage")
+utilisations_requises = 0
+
+[sub_resource type="Resource" id="Coup_poing_canon"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("6_poing_canon")
+utilisations_requises = 0
+
+[sub_resource type="Resource" id="Resource_rafale"]
+script = ExtResource("1_attaque")
+nom = "Rafale"
+degats = 4.5
+recul = 1.0
+portee = 1.7
+angle = 70.0
+duree_preparation = 0.05
+duree_active = 0.24
+duree_recuperation = 0.2
+nombre_frappes = 2
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.7, 0.3, 1)
+geste = 8
+animation = "Taijutsu_Rafale"
+
+[sub_resource type="Resource" id="Resource_marque"]
+script = ExtResource("1_attaque")
+nom = "Marque de rappel"
+degats = 0.0
+recul = 0.0
+portee = 0.0
+angle = 0.0
+duree_preparation = 0.08
+duree_active = 0.05
+duree_recuperation = 0.15
+avancee = 0.0
+facteur_deplacement = 0.6
+couleur = Color(0.55, 0.85, 1, 1)
+geste = 7
+animation = "Taijutsu_Marque"
+scene_technique = ExtResource("7_rappel")
+
+[resource]
+script = ExtResource("2_arme")
+nom = "Taijutsu"
+description = "À mains nues : poings et pieds rapides, rafale de coups (appui long), marque de rappel."
+identifiant = "taijutsu"
+combo = Array[ExtResource("1_attaque")]([ExtResource("4_double_jab"), ExtResource("5_balayage"), ExtResource("6_poing_canon")])
+coups = Array[ExtResource("3_coup_deblocable")]([SubResource("Coup_double_jab"), SubResource("Coup_balayage"), SubResource("Coup_poing_canon")])
+delai_enchainement = 0.6
+attaque_chargee = SubResource("Resource_rafale")
+duree_charge = 0.35
+attaque_speciale = SubResource("Resource_marque")
+recharge_speciale = 6.0
+icone_speciale = "🌀"
+description_speciale = "1er appui : pose une marque au sol. 2e appui : te téléporte dessus (recharge 6 s)."
+taille_lame = Vector3(0.16, 0.16, 0.45)
+couleur_lame = Color(1, 0.85, 0.5, 1)

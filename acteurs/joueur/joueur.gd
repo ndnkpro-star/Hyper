@@ -680,8 +680,14 @@ func _animer_modele(delta: float, teinte: Color) -> void:
 	# Le saut périlleux arrière d'une attaque (Parchemin explosif) : un tour vers l'arrière, en l'air
 	# (sin(PI × avancée) : 0 au départ, 1 au milieu, 0 à l'arrivée).
 	var saut := combat.avancee_saut_perilleux()
-	# Un sort qui pilote le héros le soulève (le saut de l'Envol, le vol...).
+	# Un coup qui a sa propre animation (Taijutsu, faite par l'atelier 3D) fait lui-même sa figure.
+	if saut >= 0.0 and modele_anime.a_l_animation(combat.attaque_en_cours.animation):
+		saut = -1.0
+	# Un sort qui pilote le héros le soulève (le saut de l'Envol, le vol...), ou la technique d'un coup
+	# (un bond du Taijutsu, étape 417).
 	var levee_pilote := pilote.hauteur_du_heros() if is_instance_valid(pilote) else 0.0
+	if is_instance_valid(combat.technique):
+		levee_pilote = maxf(levee_pilote, combat.technique.hauteur_du_heros())
 	# Projeté par une poussée (étape 295) : penché en arrière en vol, puis la chute à plat ventre.
 	if projection != null:
 		projection.poser(modele_anime)

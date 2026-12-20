@@ -47,6 +47,7 @@ const ARMES: String = "res://donnees/armes/catalogue.tres"
 const SORTS: String = "res://donnees/sorts/catalogue.tres"
 const SCENES_DES_COUPS: Array[String] = [
 	"scene_projectile", "scene_posee", "scene_marque", "scene_trainee", "scene_zone_impact",
+	"scene_technique",
 ]
 const CONSTRUCTEUR: String = "res://systemes/visuel/constructeur_decor.gd"
 const PLEIN_AIR: String = "res://systemes/visuel/constructeur_plein_air.gd"

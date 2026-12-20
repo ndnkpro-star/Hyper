@@ -115,8 +115,13 @@ func jouer(nom_geste: String, chemin: String, valeur: float) -> void:
 		return
 	match nom_geste:
 		"attaque":
-			# « chemin » est ici le numéro du geste (coup d'épée, estoc...).
-			anime.jouer_action(anime.description.animation_du_geste(int(chemin) as Attaque.Geste), valeur)
+			# « chemin » est ici « numéro du geste|animation du coup » (l'animation propre à un coup du
+			# Taijutsu, étape 417, jouée si son modèle l'a ; sinon le geste : coup d'épée, estoc...).
+			var morceaux := chemin.split("|")
+			var nom := morceaux[1] if morceaux.size() > 1 else ""
+			if not anime.a_l_animation(nom):
+				nom = anime.description.animation_du_geste(int(morceaux[0]) as Attaque.Geste)
+			anime.jouer_action(nom, valeur)
 		"roulade":
 			anime.jouer_action(anime.description.anim_roulade, valeur)
 		"sort":

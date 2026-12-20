@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://c8ewx8orvq0ft"]
+
+[ext_resource type="Script" uid="uid://trsvdtkqvko8" path="res://acteurs/projectiles/projectile.gd" id="1_script"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_zone"]
+radius = 0.55
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_poing"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.82, 0.4, 0.85)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_halo"]
+transparency = 1
+shading_mode = 0
+cull_mode = 2
+albedo_color = Color(1, 0.95, 0.75, 0.55)
+
+[sub_resource type="SphereMesh" id="SphereMesh_poing"]
+material = SubResource("StandardMaterial3D_poing")
+radius = 0.28
+height = 0.5
+radial_segments = 12
+rings = 6
+
+[sub_resource type="BoxMesh" id="BoxMesh_doigts"]
+material = SubResource("StandardMaterial3D_poing")
+size = Vector3(0.42, 0.16, 0.2)
+
+[sub_resource type="TorusMesh" id="TorusMesh_halo"]
+material = SubResource("StandardMaterial3D_halo")
+inner_radius = 0.38
+outer_radius = 0.5
+rings = 20
+ring_segments = 4
+
+[sub_resource type="Gradient" id="Gradient_rond"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rond"]
+gradient = SubResource("Gradient_rond")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trainee"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_rond")
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_trainee"]
+material = SubResource("StandardMaterial3D_trainee")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="Curve" id="Curve_trainee"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.15), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_trainee"]
+offsets = PackedFloat32Array(0.00, 0.50, 1.00)
+colors = PackedColorArray(1.0, 0.9, 0.55, 0.6, 1.0, 0.7, 0.3, 0.3, 1.0, 0.55, 0.2, 0.0)
+
+[node name="PoingEnergie" type="Area3D"]
+script = ExtResource("1_script")
+
+[node name="Zone" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_zone")
+
+[node name="Forme" type="Node3D" parent="."]
+
+[node name="Poing" type="MeshInstance3D" parent="Forme"]
+cast_shadow = 0
+mesh = SubResource("SphereMesh_poing")
+
+[node name="Doigts" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, -0.2)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_doigts")
+
+[node name="Halo" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.15)
+cast_shadow = 0
+mesh = SubResource("TorusMesh_halo")
+
+[node name="Trainee" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 16
+lifetime = 0.22
+lifetime_randomness = 0.3
+mesh = SubResource("QuadMesh_trainee")
+emission_shape = 1
+emission_sphere_radius = 0.3
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.0
+initial_velocity_max = 0.1
+scale_amount_min = 0.6
+scale_amount_max = 1.0
+scale_amount_curve = SubResource("Curve_trainee")
+color_ramp = SubResource("Gradient_trainee")

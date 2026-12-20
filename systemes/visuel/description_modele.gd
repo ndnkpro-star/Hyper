@@ -26,6 +26,18 @@ extends Resource
 ## Le moment où le coup porte dans les animations d'attaque (0,4 = aux 40 % de l'animation) :
 ## sert à caler l'animation sur le moment où l'attaque touche vraiment.
 @export_range(0.1, 0.9) var moment_du_coup: float = 0.4
+## Les objets du modèle à cacher avec une arme : { identifiant de l'arme : noms des objets }.
+## Par défaut (étape 417) : les boucliers des chevaliers KayKit, cachés avec le Taijutsu
+## (mains nues).
+@export var objets_caches_par_arme: Dictionary = {
+	"taijutsu": PackedStringArray([
+		"Round_Shield", "Badge_Shield", "Rectangle_Shield", "Spike_Shield",
+	]),
+}
+## Des fichiers d'animations EN PLUS (étape 417) : un .glb fait sur le même squelette (armature
+## « Rig », mêmes os), ex. les coups du Taijutsu faits par l'atelier 3D. Leurs animations
+## s'ajoutent à celles du modèle (un fichier absent est ignoré : le jeu garde ses gestes).
+@export_file("*.glb", "*.gltf", "*.tscn") var animations_en_plus: PackedStringArray = []
 
 @export_group("Objets ajoutés")
 ## Un objet à part (fichier .glb) tenu dans la main droite (vide = rien). Ex. l'épée d'un squelette.
@@ -76,6 +88,10 @@ extends Resource
 @export var anim_lancer: String = "Throw"
 ## Un gros coup de haut en bas.
 @export var anim_ecrasement: String = "2H_Melee_Attack_Chop"
+## Un coup de poing (Attaque.Geste.COUP_DE_POING, arme Taijutsu, étape 417).
+@export var anim_coup_de_poing: String = "Unarmed_Melee_Attack_Punch_A"
+## Un coup de pied (vide = celle du coup de poing : les modèles KayKit n'en ont pas).
+@export var anim_coup_de_pied: String = ""
 
 
 # Le nom de l'animation qui correspond à ce geste d'attaque.
@@ -94,4 +110,8 @@ func animation_du_geste(geste: Attaque.Geste) -> String:
 			nom = anim_ecrasement
 		Attaque.Geste.INVOCATION:
 			nom = anim_invocation if not anim_invocation.is_empty() else anim_sort
+		Attaque.Geste.COUP_DE_POING:
+			nom = anim_coup_de_poing
+		Attaque.Geste.COUP_DE_PIED:
+			nom = anim_coup_de_pied if not anim_coup_de_pied.is_empty() else anim_coup_de_poing
 	return nom

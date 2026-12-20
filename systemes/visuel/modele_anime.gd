@@ -19,6 +19,8 @@ const TAILLE_EN_BOULE: float = 0.7
 # oublierait un modèle dès que le dernier ennemi qui l'utilise disparaît, et devrait le relire
 # (un petit à-coup) à chaque nouvelle vague.
 static var _scenes_chargees: Dictionary = {}
+# Les animations en plus déjà lues (étape 417) : chemin du fichier -> sa bibliothèque d'animations.
+static var _animations_chargees: Dictionary = {}
 
 # La fiche de ce modèle.
 var description: DescriptionModele
@@ -102,11 +104,50 @@ func _preparer(instance: Node3D) -> void:
 		return
 	if description.course_bras_en_arriere:
 		bras_en_arriere = CourseBrasEnArriere.creer(instance)
+	_ajouter_les_animations_en_plus()
 	# Les animations de déplacement tournent en boucle (les autres se jouent une fois).
 	for nom in [description.anim_repos, description.anim_marche, description.anim_course]:
 		if lecteur.has_animation(nom):
 			lecteur.get_animation(nom).loop_mode = Animation.LOOP_LINEAR
 	_jouer(description.anim_repos, 1.0)
+
+
+# Les animations en plus de la fiche (étape 417 : les coups du Taijutsu, faits par l'atelier 3D sur
+# le squelette du chevalier) s'ajoutent à celles du modèle. Une animation qu'il a déjà garde
+# la sienne.
+# (La bibliothèque du modèle est partagée par tous ceux qui viennent du même fichier : les
+# animations n'y sont ajoutées qu'une fois.)
+func _ajouter_les_animations_en_plus() -> void:
+	if description.animations_en_plus.is_empty() or not lecteur.has_animation_library(&""):
+		return
+	var principale := lecteur.get_animation_library(&"")
+	for fichier in description.animations_en_plus:
+		var bibliotheque := _bibliotheque_de(fichier)
+		if bibliotheque == null:
+			continue
+		for nom in bibliotheque.get_animation_list():
+			if not principale.has_animation(nom):
+				principale.add_animation(nom, bibliotheque.get_animation(nom))
+
+
+# La bibliothèque d'animations d'un fichier (lue une seule fois), ou null s'il manque.
+static func _bibliotheque_de(fichier: String) -> AnimationLibrary:
+	if not _animations_chargees.has(fichier):
+		var bibliotheque: AnimationLibrary = null
+		var scene := _charger(fichier)
+		if scene != null:
+			var instance := scene.instantiate()
+			var lecteur_du_fichier := instance.find_child("AnimationPlayer", true, false) as AnimationPlayer
+			if lecteur_du_fichier != null and lecteur_du_fichier.has_animation_library(&""):
+				bibliotheque = lecteur_du_fichier.get_animation_library(&"")
+			instance.free()
+		_animations_chargees[fichier] = bibliotheque
+	return _animations_chargees[fichier] as AnimationLibrary
+
+
+# Vrai si le modèle a cette animation (ex. celle d'un coup du Taijutsu, livrée par l'atelier).
+func a_l_animation(nom: String) -> bool:
+	return lecteur != null and not nom.is_empty() and lecteur.has_animation(nom)
 
 
 # Ajoute un objet à part (une épée, un bouclier, des oreilles...) sur un os du squelette
@@ -164,6 +205,13 @@ func _preparer_materiaux(instance: Node3D) -> void:
 func montrer_objets(identifiant_arme: String) -> void:
 	for nom in description.objets_caches:
 		_montrer(nom, false)
+	# Ceux à cacher avec certaines armes (les boucliers avec le Taijutsu : mains nues, étape 417).
+	var caches_avec_l_arme: PackedStringArray = description.objets_caches_par_arme.get(
+		identifiant_arme, PackedStringArray())
+	for liste: PackedStringArray in description.objets_caches_par_arme.values():
+		for nom in liste:
+			if not nom in description.objets_caches:
+				_montrer(nom, not nom in caches_avec_l_arme)
 	for identifiant in description.objets_des_armes:
 		_montrer(str(description.objets_des_armes[identifiant]), identifiant == identifiant_arme)
 	# Deux armes peuvent tenir le même objet : on remontre à la fin celui de l'arme du moment.
@@ -266,7 +314,11 @@ func jouer_attaque(attaque: Attaque, vitesse_attaque: float = 1.0) -> void:
 		return
 	var moment := attaque.duree_preparation + attaque.duree_active / 2.0
 	var duree := moment / description.moment_du_coup / maxf(vitesse_attaque, 0.01)
-	jouer_action(description.animation_du_geste(attaque.geste_reel()), duree)
+	# L'animation propre au coup (Taijutsu, étape 417) s'il l'a, sinon celle de son geste.
+	var nom := attaque.animation
+	if not a_l_animation(nom):
+		nom = description.animation_du_geste(attaque.geste_reel())
+	jouer_action(nom, duree)
 
 
 # Il apparaît : son animation d'apparition (ex. un squelette qui sort de terre), sinon

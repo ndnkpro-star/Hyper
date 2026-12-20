@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://bbfssf45evpe"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://c8ewx8orvq0ft" path="res://acteurs/projectiles/poing_energie.tscn" id="2_projectile"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Poing-canon"
+description = "Un poing d'énergie part de ton poing et traverse tout (6 m)."
+degats = 15.0
+recul = 5.0
+portee = 1.0
+angle = 40.0
+duree_preparation = 0.14
+duree_active = 0.1
+duree_recuperation = 0.3
+avancee = 0.0
+facteur_deplacement = 0.25
+vitesse_projectile = 22.0
+portee_projectile = 6.0
+perforant = true
+couleur = Color(1, 0.82, 0.4, 1)
+geste = 8
+animation = "Taijutsu_Poing_Canon"
+scene_projectile = ExtResource("2_projectile")
