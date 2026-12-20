@@ -20,6 +20,9 @@ couleur = Color(1, 0.45, 0.1, 1)
 balayage_inverse = false
 
 [node name="BossRuines" instance=ExtResource("1_base")]
+nom_annonce = "Le Boss des Ruines"
+sous_titre_entree = "Gardien des pierres oubliées"
+couleur_entree = Color(1, 0.55, 0.2, 1)
 attaque_tourbillon = SubResource("Resource_tourbillon")
 distance_tourbillon = 9.0
 recharge_tourbillon = 12.0

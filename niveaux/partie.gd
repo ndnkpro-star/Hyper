@@ -731,12 +731,14 @@ func _salle_a_une_fontaine() -> bool:
 	return false
 
 
-# Les portes disparaissent, l'annonce s'affiche en grand et en rouge, et M surgit loin du
-# joueur. Ses PV suivent ceux des ennemis de la salle (monde, difficulté qui monte), + 20 %
-# comme tous les boss (Salle.FACTEUR_VIE_BOSS).
+# Les portes disparaissent, M surgit loin du joueur et fait son entrée en scène (son nom en
+# grand ; en coop, une annonce en rouge). Ses PV suivent ceux des ennemis de la salle (monde,
+# difficulté qui monte), + 20 % comme tous les boss (Salle.FACTEUR_VIE_BOSS).
 func _lancer_maudit() -> void:
 	retirer_portes()
-	hud.annoncer("« M le Maudit » vous attaque !", COULEUR_MAUDIT, TAILLE_ANNONCE_MAUDIT)
+	# En solo, son entrée en scène (EntreeBoss, étape 415) écrit son nom en grand à la place.
+	if Reseau.en_coop():
+		hud.annoncer("« M le Maudit » vous attaque !", COULEUR_MAUDIT, TAILLE_ANNONCE_MAUDIT)
 	_afficher("%s  —  M le Maudit surgit !" % _titre_salle())
 	Statistiques.noter_salle(numero_salle, false, "%s · M le Maudit" % _nom_salle())
 	# Coop : sur un téléphone, M vient du serveur (il préviendra quand il est vaincu).

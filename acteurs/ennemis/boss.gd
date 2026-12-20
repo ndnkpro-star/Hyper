@@ -34,8 +34,15 @@ const MARGE_LIGNE_RUEE: float = 1.0
 ## Temps (s) minimum entre deux charges.
 @export var recharge_charge: float = 4.0
 
+@export_group("Entrée en scène (boss de monde, M le Maudit)")
+## La phrase sous son nom quand il entre en scène (EntreeBoss, étape 415). Vide = pas d'entrée
+## en scène (mini-boss, Marché noir qui a la sienne).
+@export var sous_titre_entree: String = ""
+## La couleur de son titre et de l'onde au sol de son entrée en scène.
+@export var couleur_entree: Color = Color(1.0, 0.8, 0.35)
+
 @export_group("Colère (à la moitié de sa vie)")
-## Son nom dans l'annonce « ... s'énerve ! ».
+## Son nom dans l'annonce « ... s'énerve ! » (et dans le titre de son entrée en scène).
 @export var nom_annonce: String = "Le mini-boss"
 ## Part de sa vie en dessous de laquelle il s'énerve (0,5 = la moitié ; 0 = jamais).
 @export_range(0.0, 1.0) var seuil_colere: float = 0.5
@@ -147,6 +154,8 @@ func _ready() -> void:
 	super()
 	points_de_vie.points_changes.connect(_quand_points_changent)
 	hauteur_corps = corps.position.y
+	# Boss de monde ou M le Maudit : son entrée en scène (étape 415).
+	EntreeBoss.preparer(self)
 	# Il laisse quelques secondes avant sa première invocation.
 	if invocation_des_le_debut:
 		temps_avant_invocation = 6.0
