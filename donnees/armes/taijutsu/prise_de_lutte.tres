@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="SpecialeArme" format=3 uid="uid://8rioxkjpg0b7"]
+
+[ext_resource type="Script" uid="uid://d2nslux2r5fay" path="res://systemes/combat/speciale_arme.gd" id="1_speciale"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+[ext_resource type="PackedScene" uid="uid://bqts3ynqf6p35" path="res://acteurs/joueur/taijutsu/prise.tscn" id="3_technique"]
+
+[sub_resource type="Resource" id="Attaque_prise"]
+script = ExtResource("2_attaque")
+nom = "Prise de lutte"
+description = "Saisit un ennemi et le lance sur un autre."
+degats = 20.0
+recul = 0.0
+portee = 0.0
+angle = 0.0
+duree_preparation = 0.1
+duree_active = 0.6
+duree_recuperation = 0.3
+avancee = 0.0
+facteur_deplacement = 0.3
+geste = 7
+animation = "Taijutsu_Prise"
+scene_technique = ExtResource("3_technique")
+couleur = Color(1, 0.75, 0.4, 1)
+
+[resource]
+script = ExtResource("1_speciale")
+icone = "🤼"
+description = "Saisit l'ennemi le plus proche et le lance sur un autre : 20 dégâts et Sonné à l'arrivée (2 m). Boss : coup × 3."
+attaque = SubResource("Attaque_prise")
+recharge = 8.0
