@@ -1,6 +1,7 @@
 # projection_joueur.gd
 # Les attaques de POUSSÉE des ennemis (étape 295, demande du 18/12/2026) : un coup d'une attaque
-# « poussee » (Attaque.poussee) projette le héros 6 m en arrière, en ligne droite.
+# « poussee » (Attaque.poussee) projette le héros 6 m en arrière, en ligne droite (ou plus loin :
+# Attaque.distance_poussee, étape 414 : 12 m pour la Ruée d'orage du Marché noir).
 # - Sans obstacle : il glisse sur ses pieds, ralentit et se rattrape (ni chute, ni étourdissement).
 # - S'il heurte un obstacle qu'il ne peut pas traverser (mur, pilier, rocher... mais PAS un
 #   ennemi) : il s'écrase dos au mur, tombe en avant à plat ventre (animation d'EXACTEMENT 0,5 s),
@@ -14,9 +15,10 @@ extends RefCounted
 
 enum Phase { VOL, CHOC, AU_SOL, RELEVE }
 
-## Distance (m) de la projection, en ligne droite.
+## Distance (m) de la projection par défaut, en ligne droite.
 const DISTANCE: float = 6.0
-## Durée (s) du vol : il part très vite et ralentit jusqu'à l'arrêt, au bout des 6 m.
+## Durée (s) du vol de 6 m : il part très vite et ralentit jusqu'à l'arrêt, au bout des 6 m.
+## Un vol plus long dure plus (× racine du rapport des distances : 12 m ≈ 1 s).
 const DUREE_VOL: float = 0.7
 ## Part du vol passée en l'air (ensuite, il glisse sur ses pieds).
 const PART_EN_L_AIR: float = 0.55
@@ -68,6 +70,9 @@ var sens: Vector3 = Vector3.ZERO
 var levee_au_choc: float = 0.0
 # La phase déjà montrée sur le modèle (pour lancer l'animation qui va avec, une seule fois).
 var phase_posee: int = -1
+# La longueur (m) et la durée (s) de CE vol (voir Attaque.distance_poussee).
+var distance: float = DISTANCE
+var duree_vol: float = DUREE_VOL
 
 
 # Ce coup pousse-t-il le héros ? (une attaque de poussée, ou le bouton d'essai de la salle d'essai)
@@ -84,6 +89,9 @@ static func commencer(joueur: Joueur, coup: Coup) -> ProjectionJoueur:
 		sens_du_coup = -joueur.direction_regard()
 		sens_du_coup.y = 0.0
 	projection.sens = sens_du_coup.normalized()
+	if coup.distance_poussee > 0.0:
+		projection.distance = coup.distance_poussee
+		projection.duree_vol = DUREE_VOL * sqrt(projection.distance / DISTANCE)
 	joueur.roulade.arreter()
 	joueur.combat.interrompre()
 	joueur.elan = Vector3.ZERO
@@ -110,13 +118,13 @@ static func vue_de_loin(ancienne: ProjectionJoueur, nouvelle_phase: int) -> Proj
 
 
 # La vitesse du héros pendant ce pas de physique (avant move_and_slide) : il ralentit de façon
-# régulière, de 2 × 6 / 0,7 ≈ 17 m/s jusqu'à 0, et parcourt ainsi exactement 6 m.
+# régulière, de 2 × 6 / 0,7 ≈ 17 m/s jusqu'à 0, et parcourt ainsi exactement 6 m (ou sa distance).
 func vitesse(delta: float) -> Vector3:
 	if phase != Phase.VOL:
 		return Vector3.ZERO
-	var depart := 2.0 * DISTANCE / DUREE_VOL
+	var depart := 2.0 * distance / duree_vol
 	# La vitesse au milieu du pas : la distance parcourue tombe juste.
-	var reste := 1.0 - (temps + delta / 2.0) / DUREE_VOL
+	var reste := 1.0 - (temps + delta / 2.0) / duree_vol
 	return sens * depart * maxf(reste, 0.0)
 
 
@@ -135,7 +143,7 @@ func avancer_le_temps(delta: float) -> bool:
 	match phase:
 		Phase.VOL:
 			# Pas de mur : il a glissé et s'est rattrapé, sans chute.
-			return temps >= DUREE_VOL
+			return temps >= duree_vol
 		Phase.CHOC:
 			if temps >= DUREE_CHOC:
 				phase = Phase.AU_SOL
@@ -155,7 +163,7 @@ func poser(anime: ModeleAnime) -> void:
 		return
 	if phase == Phase.VOL:
 		if phase_posee != Phase.VOL:
-			anime.jouer_action(anime.description.anim_touche, DUREE_VOL)
+			anime.jouer_action(anime.description.anim_touche, duree_vol)
 	else:
 		# Choc, chute, au sol, relevé : on montre nous-mêmes l'image voulue, à chaque image.
 		var image := _image_figee(anime.description.anim_touche)
@@ -195,7 +203,7 @@ func _heurter(joueur: Joueur) -> void:
 func _pose() -> Vector3:
 	match phase:
 		Phase.VOL:
-			var avancee := clampf(temps / DUREE_VOL, 0.0, 1.0)
+			var avancee := clampf(temps / duree_vol, 0.0, 1.0)
 			var en_l_air := avancee / PART_EN_L_AIR
 			var levee := HAUTEUR_VOL * sin(PI * en_l_air) if en_l_air < 1.0 else 0.0
 			# Il se penche en arrière d'un coup (1/8 du vol), puis se redresse en ralentissant.

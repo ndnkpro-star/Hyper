@@ -9,6 +9,7 @@
 #   rochers sortent du sol DEVANT le héros pour le ralentir (la pierre le poursuit toujours).
 #   Après cela, la pierre et les rochers disparaissent (quand_finie).
 # Elle est dans le groupe des effets du Marché noir : elle disparaît s'il est vaincu.
+# Étape 414 (demande du 20/12/2026) : une TRAÎNÉE de poussière et d'éclats de pierre la suit.
 class_name PierreTraqueuse
 extends Node3D
 
@@ -31,6 +32,15 @@ const DISTANCE_OBSTACLE: float = 2.6
 const RAYON_OBSTACLE: float = 0.45
 ## Pas de rocher à moins de cette distance (m) du héros ou d'un allié (ni dans un mur).
 const MARGE_OBSTACLE: float = 1.1
+## La traînée : poussière beige qui gonfle et s'efface, éclats de pierre qui retombent.
+const COULEUR_POUSSIERE := Color(0.8, 0.74, 0.62, 0.55)
+const COULEUR_ECLATS := Color(0.5, 0.44, 0.38)
+const DUREE_POUSSIERE: float = 0.9
+const DUREE_ECLATS: float = 0.7
+
+# Formes et matériaux de la traînée, partagés par toutes les pierres.
+static var _forme_poussiere: QuadMesh = null
+static var _forme_eclat: BoxMesh = null
 
 ## Ce qu'elle poursuit, et le Marché noir qui l'a lancée.
 var cible: Node3D = null
@@ -44,6 +54,7 @@ var temps_avant_obstacle: float = 0.0
 var finie: bool = false
 var rochers: Array[RocherMeteore] = []
 var visuel := Node3D.new()
+var trainees: Array[CPUParticles3D] = []
 
 
 func _ready() -> void:
@@ -66,6 +77,70 @@ func _ready() -> void:
 	pierre.mesh = forme
 	pierre.material_override = materiau
 	visuel.add_child(pierre)
+	_creer_la_trainee()
+
+
+# La traînée : les particules restent là où elles sont nées (local_coords faux), derrière la pierre.
+func _creer_la_trainee() -> void:
+	if _forme_poussiere == null:
+		_forme_poussiere = QuadMesh.new()
+		_forme_poussiere.size = Vector2(0.7, 0.7)
+		var materiau := MateriauxEffets.materiau_lumineux(
+			MateriauxEffets.image_ronde(), Color.WHITE, false, false)
+		materiau.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+		materiau.vertex_color_use_as_albedo = true
+		_forme_poussiere.material = materiau
+		GardeMateriaux.garder(materiau)
+		_forme_eclat = BoxMesh.new()
+		_forme_eclat.size = Vector3(0.11, 0.08, 0.1)
+		var materiau_eclat := StandardMaterial3D.new()
+		materiau_eclat.albedo_color = COULEUR_ECLATS
+		StyleToon.rendre_toon(materiau_eclat)
+		_forme_eclat.material = materiau_eclat
+		GardeMateriaux.garder(materiau_eclat)
+	var poussiere := _nouvelle_trainee(_forme_poussiere, 30, DUREE_POUSSIERE)
+	poussiere.emission_sphere_radius = 0.3
+	poussiere.direction = Vector3.UP
+	poussiere.spread = 180.0
+	poussiere.gravity = Vector3(0.0, 0.25, 0.0)
+	poussiere.initial_velocity_min = 0.1
+	poussiere.initial_velocity_max = 0.5
+	poussiere.damping_min = 0.6
+	poussiere.damping_max = 1.2
+	poussiere.scale_amount_min = 0.5
+	poussiere.scale_amount_max = 1.0
+	var grossit := Curve.new()
+	grossit.add_point(Vector2(0.0, 0.5))
+	grossit.add_point(Vector2(1.0, 1.6))
+	poussiere.scale_amount_curve = grossit
+	var efface := Gradient.new()
+	efface.set_color(0, COULEUR_POUSSIERE)
+	efface.set_color(1, Color(COULEUR_POUSSIERE, 0.0))
+	poussiere.color_ramp = efface
+	var eclats := _nouvelle_trainee(_forme_eclat, 16, DUREE_ECLATS)
+	eclats.emission_sphere_radius = 0.25
+	eclats.direction = Vector3.UP
+	eclats.spread = 70.0
+	eclats.gravity = Vector3(0.0, -12.0, 0.0)
+	eclats.initial_velocity_min = 1.5
+	eclats.initial_velocity_max = 3.0
+	eclats.angular_velocity_min = -360.0
+	eclats.angular_velocity_max = 360.0
+	eclats.scale_amount_min = 0.6
+	eclats.scale_amount_max = 1.4
+
+
+func _nouvelle_trainee(forme: Mesh, nombre: int, duree: float) -> CPUParticles3D:
+	var trainee := CPUParticles3D.new()
+	trainee.mesh = forme
+	trainee.amount = nombre
+	trainee.lifetime = duree
+	trainee.local_coords = false
+	trainee.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	trainee.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(trainee)
+	trainees.append(trainee)
+	return trainee
 
 
 func _physics_process(delta: float) -> void:
@@ -175,6 +250,11 @@ func _finir(touchee: bool) -> void:
 	var lieu := get_parent()
 	if lieu != null:
 		EffetPonctuel.creer(SCENE_POUSSIERE, lieu, global_position, 0.9, COULEUR)
+		# La traînée reste dans la salle le temps que ses dernières particules s'effacent.
+		for trainee in trainees:
+			trainee.emitting = false
+			trainee.reparent(lieu)
+			get_tree().create_timer(trainee.lifetime + 0.1).timeout.connect(trainee.queue_free)
 	if touchee and quand_touche.is_valid():
 		quand_touche.call(cible)
 	elif not touchee and quand_finie.is_valid():

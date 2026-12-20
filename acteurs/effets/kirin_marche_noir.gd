@@ -3,21 +3,21 @@
 # pendant DUREE secondes (10 s). Un nuage rouge sombre gronde au-dessus de lui.
 # - Des ORBES D'EAU ROUGES apparaissent au hasard sur le sol et filent vers lui. Une orbe qui
 #   touche le héros lui fait perdre DEGATS_ORBE PV (5) et disparaît... mais une autre apparaît
-#   aussitôt pour la remplacer : il en accumule toujours ORBES_REQUISES (50) à la fin.
-# - À 50 orbes accumulées, le nuage FOUDROIE le héros : il meurt.
+#   aussitôt pour la remplacer : il en accumule toujours ORBES_REQUISES (100, étape 414) à la fin.
+# - À 100 orbes accumulées, le nuage FOUDROIE le héros : il meurt.
 # - Le seul moyen de l'arrêter : la BARRE DE BREAK violette, sous lui. Elle se remplit avec les
 #   dégâts qu'il reçoit pendant la canalisation ; à SEUIL_BREAK (2000) dégâts, la canalisation est
 #   brisée (quand_brise : il est alors étourdi 3 s).
 # Le Marché noir le crée (MarcheNoirBoss) et le prévient de ses dégâts (ajouter_degats).
 # Plus DRAMATIQUE (étape 411) : la salle plonge dans le noir, des éclairs l'illuminent par moments
-# (un flash sur tout l'écran), et un grand compteur « 23 / 50 » s'affiche en haut de l'écran
+# (un flash sur tout l'écran), et un grand compteur « 23 / 100 » s'affiche en haut de l'écran
 # (TexteEcran). Au BREAK, le nuage éclate en gouttes.
 # Tout est fabriqué par le code. Il est dans le groupe des effets du Marché noir.
 class_name KirinMarcheNoir
 extends Node3D
 
 const DUREE: float = 10.0
-const ORBES_REQUISES: int = 50
+const ORBES_REQUISES: int = 100
 const DEGATS_ORBE: float = 5.0
 const SEUIL_BREAK: float = 2000.0
 ## Chaque orbe met ce temps (s) à le rejoindre ; elles apparaissent jusqu'à DUREE - TRAJET.
@@ -135,7 +135,7 @@ func ajouter_degats(montant: float) -> void:
 
 # --- Les orbes ---------------------------------------------------------------------------
 
-# Elles apparaissent régulièrement jusqu'à DUREE - TRAJET (les 50 arrivent ainsi vers 10 s) ;
+# Elles apparaissent régulièrement jusqu'à DUREE - TRAJET (les 100 arrivent ainsi vers 10 s) ;
 # une orbe attrapée par le héros est remplacée tout de suite (voir _deplacer_les_orbes).
 func _faire_apparaitre_les_orbes() -> void:
 	var periode := maxf(DUREE - TRAJET, 0.1)
@@ -225,7 +225,7 @@ func _blesser(joueur: Joueur) -> void:
 	ChiffreDegats.afficher(joueur, DEGATS_ORBE, COULEUR_ORBE)
 
 
-# La fin des 10 s : les orbes encore en vol le rejoignent d'un coup (il en a toujours 50).
+# La fin des 10 s : les orbes encore en vol le rejoignent d'un coup (il en a toujours 100).
 func _rassembler_les_dernieres() -> void:
 	for orbe in orbes:
 		(orbe["forme"] as MeshInstance3D).queue_free()

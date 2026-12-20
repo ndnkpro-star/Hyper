@@ -7,14 +7,17 @@
 # - la PIERRE TRAQUEUSE (PierreTraqueuse) : il la guide, immobile, et elle poursuit sa cible à
 #   80 % de la vitesse maximale du héros. Touchée, la cible est PÉTRIFIÉE (ni la Substitution ni
 #   le Bouclier d'Âme sœur ne l'évitent) : il lance aussitôt la RUÉE D'ORAGE sur elle, qui la
-#   PROJETTE (poussée). Personne de touché après 2 s : des rochers sortent devant le héros 3 s ;
-# - la BOULE DE FEU niv. 3 : il s'envole (3,2 m) et fait tomber 8 boules de feu du ciel sur sa
-#   cible ; en l'air il est HORS D'ATTEINTE (étape 408). C'est aussi ce qu'il fait en premier ;
+#   PROJETTE 12 m (poussée). Étape 414 : la ruée va TOUJOURS jusqu'à sa cible (plus de longueur
+#   maximale ; il traverse les obstacles en éclair). Personne de touché après 2 s : des rochers
+#   sortent devant le héros 3 s ;
+# - la BOULE DE FEU niv. 3 : il s'envole (3,2 m) et LANCE 8 boules de feu depuis le ciel sur sa
+#   cible, une toutes les 0,5 s (étape 414 : elles partent de lui, 30 % plus vite que celles du
+#   héros) ; en l'air il est HORS D'ATTEINTE (étape 408). C'est aussi ce qu'il fait en premier ;
 # - frapper un de ses MURS DE PIERRE (s'il y en a un) : le mur éclate en pierres vers le héros.
 #   Mais une attaque CHARGÉE ou la SPÉCIALE du héros sur un de ses murs le RETOURNE contre lui :
 #   les pierres partent vers lui (étape 412, MurPierre.retourner).
 # Les sorts et le combo complet comptent chacun pour UNE action. Après 4 actions, il canalise
-# KIRIN 2 pendant 10 s (KirinMarcheNoir) : des orbes d'eau rouges le rejoignent ; à 50, le héros
+# KIRIN 2 pendant 10 s (KirinMarcheNoir) : des orbes d'eau rouges le rejoignent ; à 100, le héros
 # est foudroyé et meurt... sauf s'il remplit la BARRE DE BREAK (2000 dégâts pendant la
 # canalisation) : elle est brisée et il est étourdi 3 s tout rond. Pendant la canalisation, rien
 # d'autre ne peut l'étourdir.
@@ -50,6 +53,16 @@ const PAUSE_MESSAGE_AIR: float = 0.7
 const VITESSE_VOL: float = 4.0
 ## Le nom de son combo, écrit en grand au-dessus de lui (étape 410).
 const NOM_COMBO: String = "Coupe-bourse"
+## La ruée garde au moins ce temps (s) de phase active, et ne va pas plus vite que VITESSE_RUEE_MAX
+## (m/s) : sur une longue ruée, il ne « saute » pas par-dessus sa cible entre deux images.
+const DUREE_RUEE_MIN: float = 0.3
+const VITESSE_RUEE_MAX: float = 50.0
+## Il s'arrête à cette distance (m) après sa cible, ou juste sur elle si ce point est hors du sol.
+const DEPASSEMENT_RUEE: float = 1.5
+## Après sa dernière boule de feu, il attend ce temps (s) en l'air avant de se poser.
+const ATTENTE_APRES_DERNIER_TIR: float = 0.6
+## Ses boules de feu partent à cette hauteur (m) au-dessus de ses pieds (de ses mains levées).
+const HAUTEUR_TIR: float = 1.3
 
 @export_group("Mise en scène")
 ## Son entrée en scène au début du combat (tout se fige 2,6 s : zoom, titre...).
@@ -61,18 +74,17 @@ const NOM_COMBO: String = "Coupe-bourse"
 @export_group("Pierre traqueuse et Ruée d'orage")
 ## Il guide la pierre (sa phase active est coupée par la pierre : touchée ou disparue).
 @export var attaque_pierre: Attaque
-## La ruée sur la cible pétrifiée (une attaque de poussée, imparable).
+## La ruée sur la cible pétrifiée (une attaque de poussée, imparable ; sa « distance de poussée »
+## règle la projection : 12 m).
 @export var attaque_ruee_orage: Attaque
-@export var longueur_ruee_max: float = 14.0
 @export_group("Boule de feu niv. 3")
 ## L'envol (préparation) et les tirs (phase active) ; la récupération = il se pose.
 @export var attaque_boule_de_feu: Attaque
-## Chaque boule de feu qui tombe du ciel (ses dégâts, son recul, son élément).
-@export var attaque_tir_du_ciel: Attaque
+## Chaque boule de feu qu'il lance de là-haut (sa scène de projectile, sa vitesse, son explosion,
+## ses dégâts, son élément).
+@export var attaque_tir: Attaque
 @export var nombre_tirs: int = 8
-@export var intervalle_tirs: float = 1.1
-@export var rayon_tir: float = 2.2
-@export var delai_tir: float = 1.0
+@export var intervalle_tirs: float = 0.5
 @export var hauteur_vol: float = 3.2
 @export_group("Murs de pierre")
 ## Le coup sur son mur ; et chaque pierre qui en jaillit.
@@ -107,6 +119,9 @@ var hauteur_actuelle: float = 0.0
 var temps_avant_message_air: float = 0.0
 var direction_ruee_orage: Vector3 = Vector3.FORWARD
 var cible_ruee: Node3D = null
+# Pendant la ruée, il traverse les obstacles sur son chemin (exceptions de collision : le sol, lui,
+# le porte toujours).
+var obstacles_traverses: Array[PhysicsBody3D] = []
 var lanceur_ecoute: LanceurSort = null
 ## Vrai pendant son entrée en scène : il attend (MiseEnSceneMarcheNoir).
 var en_presentation: bool = false
@@ -265,6 +280,8 @@ func _debut_attaque_active() -> void:
 	elif attaque_en_cours == attaque_ruee_orage:
 		if is_instance_valid(cible_ruee):
 			add_collision_exception_with(cible_ruee)
+		# Un éclair : rien ne l'arrête jusqu'à sa cible (ni mur, ni pilier, ni rocher).
+		_traverser_les_obstacles(attaque_ruee_orage.avancee)
 	else:
 		super()
 
@@ -307,6 +324,10 @@ func _changer_etat(nouvel_etat: Etat) -> void:
 func _quitter_l_action(nouvel_etat: Etat) -> void:
 	if nouvel_etat == Etat.ACTIVE or nouvel_etat == Etat.PREPARATION:
 		return
+	for obstacle in obstacles_traverses:
+		if is_instance_valid(obstacle):
+			remove_collision_exception_with(obstacle)
+	obstacles_traverses.clear()
 	if attaque_en_cours == attaque_ruee_orage and is_instance_valid(cible_ruee):
 		remove_collision_exception_with(cible_ruee)
 		TraitLumineux.eclair(get_parent(), global_position + Vector3.UP,
@@ -361,10 +382,15 @@ func _quand_pierre_touche(touchee: Node3D) -> void:
 	var vers := touchee.global_position - global_position
 	vers.y = 0.0
 	direction_ruee_orage = vers.normalized() if vers.length() > 0.01 else direction_regard()
-	# Il fonce jusqu'un peu au-delà de sa cible (pas plus loin que le premier mur).
-	var longueur := clampf(vers.length() + 1.5, 2.0, longueur_ruee_max)
-	longueur = minf(longueur, _distance_libre(direction_ruee_orage, longueur))
+	# Étape 414 : il fonce TOUJOURS jusqu'à sa cible, aussi loin soit-elle (il traverse les
+	# obstacles), et un peu au-delà si ce point est sur le sol (sinon il s'arrête sur elle).
+	var longueur := maxf(vers.length() + DEPASSEMENT_RUEE, 2.0)
+	var arrivee := global_position + direction_ruee_orage * longueur
+	var au_sol := _au_sol_le_plus_proche(arrivee)
+	if Vector2(au_sol.x - arrivee.x, au_sol.z - arrivee.z).length() > 0.3:
+		longueur = maxf(vers.length(), 2.0)
 	attaque_ruee_orage.avancee = longueur
+	attaque_ruee_orage.duree_active = maxf(DUREE_RUEE_MIN, longueur / VITESSE_RUEE_MAX)
 	_regarder_vers(direction_ruee_orage)
 	TraitLumineux.tracer(get_parent(), global_position + Vector3.UP * 0.2,
 		global_position + direction_ruee_orage * longueur + Vector3.UP * 0.2, COULEUR_ORAGE)
@@ -380,23 +406,28 @@ func _quand_pierre_finie() -> void:
 		_changer_etat(Etat.RECUPERATION)
 
 
-# La place (m) devant lui dans cette direction avant un mur, un pilier...
-func _distance_libre(direction: Vector3, longueur: float) -> float:
-	var depart := global_position + Vector3.UP * 1.0
-	var requete := PhysicsRayQueryParameters3D.create(depart, depart + direction * longueur)
-	requete.exclude = [get_rid()]
+# Les obstacles (murs, piliers, rochers...) sur le chemin de la ruée : il passe à travers. Trois
+# rayons (au milieu et de chaque côté de son corps), jusqu'au bout de la ruée.
+func _traverser_les_obstacles(longueur: float) -> void:
+	var cote := direction_ruee_orage.cross(Vector3.UP).normalized() * 0.45
 	var etat_physique := get_world_3d().direct_space_state
-	for essai in 6:
-		var resultat := etat_physique.intersect_ray(requete)
-		if resultat.is_empty():
-			return longueur
-		var corps := resultat["collider"] as Node3D
-		if Projectile.est_un_obstacle(corps):
-			return maxf(depart.distance_to(resultat["position"]) - 1.0, 0.5)
-		var exclus := requete.exclude
-		exclus.append(resultat["rid"])
-		requete.exclude = exclus
-	return longueur
+	for decalage: Vector3 in [Vector3.ZERO, cote, -cote]:
+		var depart := global_position + Vector3.UP * 1.0 + decalage
+		var requete := PhysicsRayQueryParameters3D.create(depart,
+			depart + direction_ruee_orage * (longueur + 0.6))
+		requete.exclude = [get_rid()]
+		for essai in 8:
+			var resultat := etat_physique.intersect_ray(requete)
+			if resultat.is_empty():
+				break
+			var corps := resultat["collider"] as PhysicsBody3D
+			if corps != null and Projectile.est_un_obstacle(corps) \
+					and not corps in obstacles_traverses:
+				add_collision_exception_with(corps)
+				obstacles_traverses.append(corps)
+			var exclus := requete.exclude
+			exclus.append(resultat["rid"])
+			requete.exclude = exclus
 
 
 # Des éclairs bleus le suivent pendant sa ruée.
@@ -410,8 +441,9 @@ func _eclairs_de_ruee() -> void:
 
 # --- La Boule de feu niv. 3 -----------------------------------------------------------------
 
-# En vol : une boule de feu tombe du ciel sur sa cible toutes les « intervalle_tirs » secondes.
-# Quand la dernière est tombée, il se pose (sa phase active n'a pas de durée fixe : étape 408).
+# En vol : il lance une boule de feu sur sa cible toutes les « intervalle_tirs » secondes (étape
+# 414 : elle part de lui, de là-haut, et explose là où était sa cible ; un pilier l'arrête). Après
+# la dernière, il se pose (sa phase active n'a pas de durée fixe : étape 408).
 func _tirer_du_ciel(delta: float) -> void:
 	if attaque_en_cours != attaque_boule_de_feu or etat != Etat.ACTIVE:
 		return
@@ -424,18 +456,34 @@ func _tirer_du_ciel(delta: float) -> void:
 	if cible == null:
 		return
 	tirs_restants -= 1
-	# Après le dernier tir, il attend qu'il soit tombé avant de redescendre.
-	temps_avant_tir = intervalle_tirs if tirs_restants > 0 else delai_tir + 0.3
-	var meteore := MeteoreVolcan.new()
-	meteore.attaque = attaque_tir_du_ciel
-	meteore.source = self
-	meteore.rayon = rayon_tir
-	meteore.delai = delai_tir
-	meteore.couleur = attaque_tir_du_ciel.couleur
-	meteore.duree_rocher = 0.0
-	meteore.top_level = true
-	meteore.position = Vector3(cible.global_position.x, 0.0, cible.global_position.z)
-	get_parent().add_child(meteore)
+	temps_avant_tir = intervalle_tirs if tirs_restants > 0 else ATTENTE_APRES_DERNIER_TIR
+	_lancer_une_boule_de_feu()
+
+
+# Une boule de feu part de lui (là-haut) vers sa cible, à hauteur de poitrine : elle explose en
+# arrivant, ou sur le premier qu'elle touche en chemin.
+func _lancer_une_boule_de_feu() -> void:
+	if attaque_tir == null or attaque_tir.scene_projectile == null:
+		return
+	var arrivee := cible.global_position + Vector3.UP * 1.0
+	var depart := global_position + Vector3.UP * (hauteur_actuelle + HAUTEUR_TIR)
+	var vers := arrivee - depart
+	if Vector2(vers.x, vers.z).length() < 0.3:
+		depart -= direction_regard() * 0.6
+		vers = arrivee - depart
+	depart += vers.normalized() * 0.6
+	vers = arrivee - depart
+	var projectile := attaque_tir.scene_projectile.instantiate() as Projectile
+	projectile.attaque = attaque_tir
+	projectile.source = self
+	projectile.direction = vers.normalized()
+	projectile.groupe_cibles = GROUPE_CIBLES
+	projectile.portee_imposee = vers.length()
+	projectile.explose_en_fin_de_course = true
+	get_parent().add_child(projectile)
+	projectile.global_position = depart
+	projectile.reset_physics_interpolation()
+	_regarder_vers(Vector3(vers.x, 0.0, vers.z).normalized())
 
 
 # Il s'élève pendant l'envol, reste en l'air pendant les tirs, et se pose ensuite.

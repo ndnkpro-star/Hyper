@@ -17,6 +17,8 @@ var degats: float = 0.0
 var recul: float = 0.0
 ## Coup de POUSSÉE (Attaque.poussee, étape 295) : le héros touché est projeté (ProjectionJoueur).
 var poussee: bool = false
+## Longueur (m) du vol de la poussée (Attaque.distance_poussee, étape 414).
+var distance_poussee: float = 6.0
 ## Coup qui projette les ennemis (Attaque.projection, étape 406) : distance (m), 0 = non.
 var projection: float = 0.0
 ## Coup imparable (Attaque.imparable, étape 407) : ni Substitution, ni Bouclier d'Âme sœur.

@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="4_element"]
 [ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="5_feu"]
 [ext_resource type="PackedScene" uid="uid://cx4exce2es0xj" path="res://acteurs/projectiles/eclat_pierre.tscn" id="6_eclat"]
+[ext_resource type="PackedScene" uid="uid://b2kb18ct73ngx" path="res://acteurs/projectiles/boule_de_feu.tscn" id="7_boule"]
 [ext_resource type="Resource" uid="uid://bdecwbfrlbr4f" path="res://donnees/modeles/marche_noir_boss.tres" id="95_modele"]
 
 [sub_resource type="Resource" id="Attaque_entaille"]
@@ -71,6 +72,7 @@ geste = 3
 degats = 30.0
 recul = 6.0
 poussee = true
+distance_poussee = 12.0
 imparable = true
 portee = 1.6
 angle = 360.0
@@ -103,6 +105,10 @@ portee = 2.2
 angle = 360.0
 elements = Array[ExtResource("4_element")]([ExtResource("5_feu")])
 couleur = Color(1, 0.45, 0.1, 1)
+scene_projectile = ExtResource("7_boule")
+vitesse_projectile = 20.8
+portee_projectile = 30.0
+rayon_explosion = 2.2
 
 [sub_resource type="Resource" id="Attaque_frappe_mur"]
 script = ExtResource("3_attaque")
@@ -184,7 +190,7 @@ attaques_combo = Array[ExtResource("3_attaque")]([SubResource("Attaque_entaille"
 attaque_pierre = SubResource("Attaque_pierre")
 attaque_ruee_orage = SubResource("Attaque_ruee")
 attaque_boule_de_feu = SubResource("Attaque_boule")
-attaque_tir_du_ciel = SubResource("Attaque_tir")
+attaque_tir = SubResource("Attaque_tir")
 attaque_frappe_mur = SubResource("Attaque_frappe_mur")
 attaque_eclats_mur = SubResource("Attaque_eclats")
 attaque_eclats_retournes = SubResource("Attaque_eclats_retournes")
