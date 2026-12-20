@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://hhh1806rwenb"]
+
+[ext_resource type="Script" uid="uid://c56042q5e852w" path="res://acteurs/effets/en_l_air.gd" id="1_script"]
+
+[node name="EnLAir" type="Node"]
+script = ExtResource("1_script")

@@ -7,6 +7,11 @@
 [ext_resource type="Resource" uid="uid://ch6xo1lckmvo2" path="res://donnees/armes/taijutsu/balayage_lunaire.tres" id="5_balayage"]
 [ext_resource type="Resource" uid="uid://bbfssf45evpe" path="res://donnees/armes/taijutsu/poing_canon.tres" id="6_poing_canon"]
 [ext_resource type="PackedScene" uid="uid://by20854jvbffy" path="res://acteurs/joueur/taijutsu/rappel.tscn" id="7_rappel"]
+[ext_resource type="Resource" uid="uid://dury7tsudndgh" path="res://donnees/armes/taijutsu/uppercut_celeste.tres" id="8_uppercut"]
+[ext_resource type="Resource" uid="uid://dq281tahy0p4p" path="res://donnees/armes/taijutsu/paume_du_dragon.tres" id="9_paume"]
+[ext_resource type="Resource" uid="uid://o7qf55vyb5cb" path="res://donnees/armes/taijutsu/crochet_tornade.tres" id="10_crochet"]
+[ext_resource type="Resource" uid="uid://bfwdd4roi311y" path="res://donnees/armes/taijutsu/salto_fouette.tres" id="11_salto"]
+[ext_resource type="Resource" uid="uid://cl6mxoaxjrymr" path="res://donnees/armes/taijutsu/retourne_acrobatique.tres" id="12_retourne"]
 
 [sub_resource type="Resource" id="Coup_double_jab"]
 script = ExtResource("3_coup_deblocable")
@@ -18,15 +23,40 @@ script = ExtResource("3_coup_deblocable")
 attaque = ExtResource("5_balayage")
 utilisations_requises = 0
 
+[sub_resource type="Resource" id="Coup_paume"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("9_paume")
+utilisations_requises = 0
+
+[sub_resource type="Resource" id="Coup_uppercut"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("8_uppercut")
+utilisations_requises = 30
+
 [sub_resource type="Resource" id="Coup_poing_canon"]
 script = ExtResource("3_coup_deblocable")
 attaque = ExtResource("6_poing_canon")
-utilisations_requises = 0
+utilisations_requises = 80
+
+[sub_resource type="Resource" id="Coup_crochet"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("10_crochet")
+utilisations_requises = 150
+
+[sub_resource type="Resource" id="Coup_salto"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("11_salto")
+utilisations_requises = 250
+
+[sub_resource type="Resource" id="Coup_retourne"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("12_retourne")
+utilisations_requises = 350
 
 [sub_resource type="Resource" id="Resource_rafale"]
 script = ExtResource("1_attaque")
 nom = "Rafale"
-description = "Garde le bouton appuyé : poings en rafale, sur place."
+description = "Maintenu : poings en rafale, sur place."
 degats = 4.5
 recul = 1.0
 portee = 1.7
@@ -65,8 +95,8 @@ script = ExtResource("2_arme")
 nom = "Taijutsu"
 description = "À mains nues : poings et pieds rapides, rafale de coups (appui long), marque de rappel."
 identifiant = "taijutsu"
-combo = Array[ExtResource("1_attaque")]([ExtResource("4_double_jab"), ExtResource("5_balayage"), ExtResource("6_poing_canon")])
-coups = Array[ExtResource("3_coup_deblocable")]([SubResource("Coup_double_jab"), SubResource("Coup_balayage"), SubResource("Coup_poing_canon")])
+combo = Array[ExtResource("1_attaque")]([ExtResource("4_double_jab"), ExtResource("5_balayage"), ExtResource("9_paume")])
+coups = Array[ExtResource("3_coup_deblocable")]([SubResource("Coup_double_jab"), SubResource("Coup_balayage"), SubResource("Coup_paume"), SubResource("Coup_uppercut"), SubResource("Coup_poing_canon"), SubResource("Coup_crochet"), SubResource("Coup_salto"), SubResource("Coup_retourne")])
 delai_enchainement = 0.6
 attaque_chargee = SubResource("Resource_rafale")
 duree_charge = 0.35

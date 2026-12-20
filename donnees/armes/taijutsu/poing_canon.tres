@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Poing-canon"
-description = "Un poing d'énergie part de ton poing et traverse tout (6 m)."
+description = "Poing d'énergie qui traverse (6 m)."
 degats = 15.0
 recul = 5.0
 portee = 1.0

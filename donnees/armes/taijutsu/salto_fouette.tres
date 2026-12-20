@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://bfwdd4roi311y"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://cg1he6a2bs3sa" path="res://acteurs/joueur/taijutsu/salto.tscn" id="2_technique"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Salto fouetté"
+description = "Salto arrière : ennemis en l'air."
+degats = 15.0
+recul = 2.0
+portee = 2.0
+angle = 140.0
+duree_preparation = 0.08
+duree_active = 0.28
+duree_recuperation = 0.3
+avancee = -2.0
+facteur_deplacement = 0.2
+saut_perilleux = true
+couleur = Color(0.75, 0.9, 1, 1)
+geste = 9
+animation = "Taijutsu_Salto"
+scene_technique = ExtResource("2_technique")

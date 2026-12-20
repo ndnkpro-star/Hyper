@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dopvc344ssn2m"]
+
+[ext_resource type="Script" uid="uid://xx84p7uk6rwn" path="res://acteurs/joueur/taijutsu/technique_en_l_air.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://d0wbo8wvte246" path="res://donnees/statuts/en_l_air.tres" id="2_statut"]
+
+[node name="Uppercut" type="Node3D"]
+script = ExtResource("1_script")
+statut = ExtResource("2_statut")

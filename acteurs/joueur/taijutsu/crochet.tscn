@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bcx8joone5jbj"]
+
+[ext_resource type="Script" uid="uid://ja08uevy6hnu" path="res://acteurs/joueur/taijutsu/technique_crochet.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://dq6epf124sy4j" path="res://acteurs/effets/sorts/impact_eau.tscn" id="2_effet"]
+
+[node name="Crochet" type="Node3D"]
+script = ExtResource("1_script")
+scene_effet = ExtResource("2_effet")

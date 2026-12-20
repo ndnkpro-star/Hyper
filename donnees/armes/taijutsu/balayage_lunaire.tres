@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Balayage lunaire"
-description = "Balayage bas de la jambe, tout autour de toi."
+description = "Balayage bas, tout autour de toi."
 degats = 12.0
 recul = 4.0
 portee = 2.0
