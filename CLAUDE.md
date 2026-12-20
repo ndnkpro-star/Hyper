@@ -1073,6 +1073,25 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `acteurs/effets/cercle_canalisation.gd`, forme et matériaux partagés, retiré tout seul si le lanceur suivi disparaît) :
   TOUTE nouvelle canalisation (sort, ennemi, allié) pose un cercle sous le lanceur (`DIAMETRE_HEROS` / `DIAMETRE_BOSS`) et
   sous sa cible (`DIAMETRE_CIBLE`), et les enlève quand elle s'arrête.
+- Arme Taijutsu (étapes 417 à 421, `donnees/armes/taijutsu.tres`, coups dans `donnees/armes/taijutsu/`, règles dans DESIGN.md) :
+  TECHNIQUES de coup : `Attaque.scene_technique` = une scène dont la racine hérite de `TechniqueCoup`
+  (`acteurs/joueur/technique_coup.gd`, scènes et scripts dans `acteurs/joueur/taijutsu/`) : créée sur le héros quand le coup
+  part (`TechniqueCoup.remplacer()` dans `CombatJoueur._lancer`, `CombatJoueur.technique`), retirée à `_terminer_attaque()` ;
+  crochets `commencer()`, `frapper()` (signal `frappe_lancee`), `quand_coup_porte()`, `terminer()` (TOUT ce qu'elle change y
+  est rendu), `retient_la_recharge()` (spéciale), `hauteur_du_heros()` ; outils `ennemis_autour()`, `ennemi_devant()`,
+  `ennemi_le_plus_proche()`, `frapper_ennemi()`, `finir_la_frappe()`, `tourner_vers()`, `jouer_animation(nom, geste, duree)`.
+  Une attaque de portée 0 avec technique ne frappe que par sa technique (Pied volant, Ricochet, Prise de lutte).
+  `Attaque.repetee_tant_que_tenue` (Rafale : part dès la charge pleine, phase active relancée tant que le bouton est tenu,
+  `frappe_lancee` émis une seule fois ; héros planté, `peut_tourner`). Statut `en_l_air.tres` (scène `EnLAir`, tag
+  `EnLAir.TAG`, `TechniqueEnLAir`) ; projections qui se cognent = `TechniqueProjection` + `ChocTaijutsu` (solo seulement) ;
+  `MarqueRappel` (groupe `pieges`, recopiée par les reflets) ; Prise de lutte = `TechniquePrise` + `ChuteLutte` (nœud
+  ajouté à l'ennemi lancé). Toute projection ou mise en l'air d'un ennemi passe par `ProjectionEnnemi.peut_projeter()`.
+  ANIMATIONS EN PLUS : `Attaque.animation` (nom d'animation, prioritaire sur `geste` si le modèle l'a,
+  `ModeleAnime.a_l_animation()`), fichiers d'animations seules `DescriptionModele.animations_en_plus` (fiches du héros :
+  `res://modeles/animations/taijutsu.glb`, à faire par l'atelier 3D, commande `docs/ANIMATIONS_TAIJUTSU.md` ; absent = ignoré),
+  gestes `Attaque.Geste.COUP_DE_POING` / `COUP_DE_PIED` (`anim_coup_de_poing` / `anim_coup_de_pied`) ; objets cachés selon
+  l'arme : `DescriptionModele.objets_caches_par_arme` (« taijutsu » : bouclier et épée). Coop : `_action` envoie
+  « geste|animation ». Spéciale de base d'une arme : `Arme.icone_speciale` / `description_speciale`.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
   « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`

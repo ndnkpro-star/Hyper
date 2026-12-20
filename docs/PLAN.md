@@ -287,6 +287,14 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     de ses mains toutes les 0,5 s (+30 % de vitesse), traînée de la Pierre traqueuse, Kirin 2 à 100 orbes.
   - [x] Étape 415 : entrée en scène des 8 boss de monde et de M le Maudit (héros figé, zoom, titre et phrase).
   - [x] Étape 416 : cercle magique sous ceux qui canalisent et sous leur cible.
+  - [x] Étape 417 : 🥋 nouvelle arme Taijutsu (mains nues), Marque de rappel (spéciale de base), animations à part.
+  - [x] Étape 418 : attaque chargée Rafale (planté sur place, orienté au joystick, poings en boucle tant qu'on tient).
+  - [x] Étape 419 : coups Double jab, Balayage lunaire, Paume du dragon, Uppercut céleste, Poing-canon,
+    Crochet-tornade, Salto fouetté, Retourné acrobatique (statut En l'air, ennemis projetés qui se cognent).
+  - [x] Étape 420 : coups Pied volant et Ricochet.
+  - [x] Étape 421 : 2e spéciale du Taijutsu, la Prise de lutte.
+  - [ ] Animations du Taijutsu (15, commande dans `docs/ANIMATIONS_TAIJUTSU.md`) : à faire dans l'atelier 3D
+    (`modeles/animations/taijutsu.glb`).
   - [ ] Animation « bras levés » du héros (Embrasement niv. 3) : à faire dans l'atelier 3D (pose provisoire « Cheer »).
   - [ ] Arène du Marché noir (bazar de nuit : étals, tapis, lanternes violettes, marchands fantômes) : modèles à faire
     dans l'atelier 3D, puis à intégrer.

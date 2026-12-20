@@ -7152,3 +7152,55 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
    (« Titan Magma ») n'en a pas.
 5. **Cercles** : The Lover (carte d'Ébullition) : cercle rose sous lui et sous l'allié lié pendant le Lien, cercle
    doré sous l'ennemi visé pendant la Flèche.
+
+## Étapes 417 à 421 : le Taijutsu, une arme à mains nues (20/12/2026)
+
+**Ce qu'on a fait**
+- **Nouvelle arme : le Taijutsu** 🥋 (étape 417) : le héros se bat à mains nues (bouclier et épée cachés). À débloquer
+  chez la Collectionneuse (80 Essence, après avoir vaincu 150 ennemis), puis à choisir chez le maître d'armes.
+- **Rafale** (étape 418, attaque chargée) : tant qu'on garde le bouton appuyé, le héros reste planté sur place, le
+  joystick le tourne seulement, et il enchaîne les coups de poing sans s'arrêter.
+- **10 coups** (étapes 419 et 420) : Double jab éclair, Balayage lunaire (sans la chute) et Paume du dragon (le combo
+  de départ), puis à débloquer : Uppercut céleste (ennemi En l'air), Poing-canon (poing d'énergie qui traverse),
+  Crochet-tornade (attire puis frappe autour), Salto fouetté, Retourné acrobatique (« la retournette » : ciseau
+  retourné comme au foot, projette à 9 m), Pied volant (bond de 5 m) et Ricochet (rebondit sur 3 ennemis).
+- **Spéciales** (étapes 417 et 421) : la **Marque de rappel** (1er appui : une marque au sol ; 2e appui : téléporté
+  dessus) et, au choix chez le maître d'armes, la **Prise de lutte** (saisir un ennemi et le lancer sur un autre).
+- **Animations** : chaque coup a déjà son nom d'animation (« Taijutsu_Uppercut »...). L'atelier 3D les fera toutes dans
+  un seul fichier, `modeles/animations/taijutsu.glb` (commande : `docs/ANIMATIONS_TAIJUTSU.md`) ; en attendant, le
+  héros fait un geste de secours.
+
+**Notions apprises**
+- **Une scène qui « s'accroche » à un coup** : un coup du Taijutsu peut avoir une `scene_technique`. Quand le coup part,
+  le jeu crée cette scène sur le héros ; quand il finit, il la retire. Chaque technique (`TechniqueCoup`) ne remplace
+  que les « crochets » qui l'intéressent (`frapper()`, `terminer()`...), comme les ennemis avec `_poursuivre()`. Ainsi,
+  un coup spécial = un petit script à part, sans toucher au gros script du combat.
+- **Rendre ce qu'on a changé** : une technique peut être coupée à tout moment (roulade, changement de salle...). Tout ce
+  qu'elle change (héros invulnérable, collisions retirées, ennemi tenu) est rendu dans `terminer()`, appelé dans tous
+  les cas.
+- **Une boucle tant qu'un bouton est tenu** : à la fin de chaque frappe de la Rafale, on regarde si le bouton est encore
+  appuyé ; si oui, on remet le chrono de la frappe à 0 au lieu de finir le coup.
+- **Des animations rangées à part** : un fichier `.glb` peut ne contenir QUE des animations. Le jeu les ajoute à celles
+  du modèle (`animations_en_plus`), à condition que le squelette ait les mêmes noms d'os.
+- **Un nœud qui suit un ennemi** : `ChuteLutte` est ajouté comme enfant de l'ennemi lancé ; il passe donc juste après
+  lui à chaque image et voit s'il a heurté quelque chose (`get_slide_collision`), puis se retire tout seul.
+
+**Comment tester (éditeur Godot)**
+1. FERME Godot avant le Pull, puis rouvre-le (nouvelles classes : `TechniqueCoup`, `TechniqueRappel`, `MarqueRappel`,
+   `EnLAir`, `TechniqueEnLAir`, `TechniqueProjection`, `ChocTaijutsu`, `TechniqueCrochet`, `TechniquePiedVolant`,
+   `TechniqueRicochet`, `TechniquePrise`, `ChuteLutte`).
+2. **Débloquer l'arme** : au hub, chez la Collectionneuse, onglet Armes : « Taijutsu » (80 Essence ; « ??? » tant que
+   150 ennemis n'ont pas été vaincus). Puis chez le maître d'armes : choisir « Taijutsu ».
+3. **Combo** : salle d'essai, poser quelques ennemis (menu des outils). Taper : jab, balayage tout autour, paume qui
+   projette (si l'ennemi projeté en heurte un autre : chiffres + Sonné).
+4. **Rafale** : garder l'attaque appuyée : le héros ne marche plus, le joystick (ou ZQSD) le tourne, les poings partent
+   en boucle jusqu'à ce qu'on lâche.
+5. **Marque de rappel** : spéciale une 1re fois (cercle bleu au sol), s'éloigner, spéciale une 2e fois : fumée, et le
+   héros revient sur la marque.
+6. **Prise de lutte** : chez le maître d'armes, choisir la spéciale « Prise de lutte ». Près de deux ennemis : le héros
+   saisit le plus proche et le lance sur l'autre (chiffres + Sonné autour). Contre un boss : un gros chiffre, pas de
+   lancer. Sans personne autour : « Personne à saisir », la spéciale reste prête.
+7. **Les coups à débloquer** (30 à 600 utilisations) : pour les essayer tout de suite, ouvre
+   `donnees/armes/taijutsu.tres` dans l'Inspecteur, section Coups, et mets « Utilisations Requises » à 0 pour le coup
+   voulu ; le choisir chez le maître d'armes. **Ne sauvegarde pas ce changement** (ou annule-le avant le prochain
+   commit) : ce sont les vrais seuils du jeu.

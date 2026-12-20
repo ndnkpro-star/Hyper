@@ -539,3 +539,14 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Cercles magiques (étape 416)** : tailles et couleurs choisies par Claude. Pendant le vol de la Boule de feu niv. 3
   du héros, le cercle s'ajoute à la lueur qui existait déjà. En coop, le cercle sous un compagnon (The Lover) n'est
   pas forcément vu par les coéquipiers.
+- **Taijutsu (étapes 417 à 421)** : tous les chiffres sont de Claude (dégâts 7 à 22, seuils 30 à 600 utilisations,
+  80 Essence, exploit « 150 ennemis », recharges 6 s et 8 s) : à régler en jouant. Combo de départ choisi par Claude
+  (Double jab, Balayage lunaire, Paume du dragon). **Rafale** sans limite de durée tant qu'on tient (trop forte ?
+  une jauge ?). « La retournette » comprise comme un **ciseau retourné** (Retourné acrobatique, projette à 9 m) : à
+  changer si ce n'était pas ça. La **Marque de rappel** s'efface au changement de salle. Les coups « en l'air » (Uppercut,
+  Salto) n'arrêtent pas les boss (ils ne sont pas soulevés, comme pour les projections).
+  **Animations provisoires** : tant que `modeles/animations/taijutsu.glb` n'existe pas (commande :
+  `docs/ANIMATIONS_TAIJUTSU.md`), gestes de secours de KayKit.
+  **Coop** : l'ennemi soulevé (En l'air) ne monte que chez le joueur qui l'a frappé ; le choc d'un ennemi projeté contre
+  un autre (Paume, Retourné) ne compte qu'en solo ; pendant la Prise de lutte, l'ennemi tiré contre le héros n'est pas
+  déplacé chez le serveur (seul le lancer l'est).

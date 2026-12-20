@@ -234,6 +234,46 @@ enroulée et anneau, shuriken géant à anneau rouge, kunai explosif avec un pap
 d'étincelles, piège = kunai planté la pointe en bas dans un cercle. Le héros tient un **kunai** en main
 (au lieu de rien) quand l'arme de jet est équipée.
 
+### Troisième arme : le Taijutsu (`donnees/armes/taijutsu.tres`, étapes 417 à 421, demande du 20/12/2026)
+Combat **à mains nues** : coups de poing et coups de pied rapides, dynamiques et « graphiques ». Le héros ne tient
+rien en main (bouclier et épée cachés, `DescriptionModele.objets_caches_par_arme`). Débloqué chez la Collectionneuse
+(**80 Essence**, exploit « Vaincre 150 ennemis »). Coups choisis par la personne parmi 15 propositions de Claude
+(n° 1, 2, 3, 5, 6, 8 sans la chute, 9, 12, 14) + un **retourné acrobatique** (« la retournette », ciseau retourné
+comme au foot, qui projette l'ennemi). Chiffres de Claude (à régler au peaufinage) :
+| Coup | Débloqué à | Effet |
+|---|---|---|
+| 👊 Double jab éclair | dès le départ (combo 1) | 2 jabs éclair (7 dégâts chacun), le 2e avance |
+| 🦶 Balayage lunaire | dès le départ (combo 2) | balayage bas tout autour (12) ; **sans la chute** (choix de la personne) |
+| 🐉 Paume du dragon | dès le départ (combo 3) | projette l'ennemi à 6 m (16) ; s'il en heurte un autre : 10 dégâts et Sonné aux deux |
+| Uppercut céleste | 30 utilisations | l'ennemi est **En l'air** 1 s (immobile, +25 % de dégâts reçus) (14) |
+| Poing-canon | 80 | un poing d'énergie qui traverse tout sur 6 m (15) |
+| Crochet-tornade | 150 | attire les ennemis à 5 m pendant la préparation, puis frappe tout autour (13) |
+| Salto fouetté | 250 | salto arrière (le héros recule), les ennemis devant passent En l'air (15) |
+| Retourné acrobatique | 350 | ciseau retourné : projette à 9 m (22) ; choc contre un ennemi = 14 dégâts et Sonné |
+| Pied volant | 450 | bond de 5 m sur le 1er ennemi devant, le projette à 6 m (18), puis rebond en arrière |
+| Ricochet | 600 | rebondit d'un ennemi à l'autre (3 rebonds, 5 m), sans toucher terre, invulnérable ; +20 % par rebond (12) |
+
+**Attaque chargée : la Rafale** (idée de la personne) : tant que le bouton est **maintenu**, le héros reste
+**planté sur place** (il ne marche plus), le joystick sert seulement à **l'orienter**, et il enchaîne des coups de
+poing en boucle (2 frappes de 4,5 dégâts toutes les 0,24 s, sur 1,7 m devant lui). La rafale part dès que la charge
+est pleine (0,35 s) et dure tant qu'on tient, sans limite (`Attaque.repetee_tant_que_tenue`).
+
+**Spéciale de base : la Marque de rappel** 🌀 (idée de la personne) : 1er appui = une **marque** lumineuse au sol, à
+ses pieds (la spéciale reste prête) ; 2e appui = il est **téléporté sur la marque** (fumée au départ et à l'arrivée),
+puis la recharge (6 s) part. Une seule marque ; changer de salle l'efface.
+
+**2e spéciale (au choix chez le maître d'armes) : la Prise de lutte** 🤼 (idée D de Claude, choisie par la personne) :
+le héros **saisit** l'ennemi le plus proche devant lui (2,6 m ; sinon tout autour, 2 m), le tire contre lui (0,25 s),
+puis le **lance sur l'ennemi le plus proche** (8 m, devant de préférence ; sinon droit devant, 5 m). À l'arrivée (choc
+contre un mur ou un ennemi, ou fin du vol) : **20 dégâts et Sonné** à tous les ennemis à 2,2 m, le lancé compris.
+Un boss (ou mini-boss) ne se soulève pas : il prend un coup **× 3**. Personne à saisir : la spéciale est rendue.
+Recharge 8 s.
+
+**Animations** : chaque coup a son nom d'animation (`Attaque.animation`, ex. « Taijutsu_Uppercut »), à faire dans
+**l'atelier 3D** sur le squelette du chevalier, toutes dans `res://modeles/animations/taijutsu.glb`
+(`DescriptionModele.animations_en_plus`). Tant que ce fichier n'existe pas, le héros joue un geste de secours
+(coup de poing, coup de pied, lancer...).
+
 ### Maîtrise des armes (progression permanente)
 - Chaque arme compte ses **utilisations** : une attaque (combo, chargée ou spéciale) qui touche
   **au moins un ennemi pendant une partie** (le mannequin du hub ne compte pas).
@@ -373,6 +413,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | Contenu | Prix (Essence) |
   |---|---|
   | Arme de jet | 60 |
+  | Taijutsu | 80 |
   | Sort Bourrasque | 30 |
   | Coupe du vainqueur | 15 |
   | Œil du cyclone, Roulade tempête | 20 |
@@ -441,6 +482,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   |---|---|
   | Coupe du vainqueur, Œil du cyclone, Roulade tempête, Braises tenaces, Conducteur, Siphon, Boucle d'Enel, Mjölnir, Coup de grâce, Transformateur (35 Essence) | aucun (dès le départ) |
   | Arme de jet (Kunai explosif) | vaincre un boss ou un mini-boss |
+  | Taijutsu | vaincre 150 ennemis |
   | Sort Bourrasque | repousser ou attirer 50 ennemis |
   | Sort Surcharge | poser 100 charges de foudre |
   | Sort Torrent | mouiller des ennemis 100 fois |
