@@ -1056,6 +1056,23 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   flash d'éclairs (CanvasLayer + ColorRect additif), compteur `TexteEcran`, tout rendu dans `_exit_tree()` ;
   `MurPierre.retourner()` / `MurPierre.ebrecher(corps, attaque, partie)` (appelé par `Projectile`) : `Arme.Partie.CHARGEE` ou
   `SPECIALE` → pierres du HÉROS vers le boss (`attaque_retour`, `scene_pierre_retour` donnés par le boss).
+- Lot du 20/12/2026 (étapes 413 à 416) :
+  Embrasement niv. 3 = `SoleilEmbrasement extends EffetSort` (`acteurs/sorts/soleil_embrasement.gd`, `embrasement_3.tscn` :
+  héros piloté, pose provisoire `ModeleAnime.figer("Cheer", ...)`, soleil formé en `duree_formation` 3 s qui avale les
+  Brûlures (ennemis + `ZoneElement` de feu du héros, `brulures_max` 50), dégâts lerp(attaque → `degats_max` 300), rayon
+  lerp(`rayon_min` → `rayon_max` 5 m) = taille du soleil, cercle dirigé par `Joueur.direction_commandes()`, bouton = lancer
+  plus tôt). Marché noir (étape 414) : Ruée d'orage jusqu'à la cible à travers les obstacles (`_traverser_les_obstacles()`,
+  exceptions de collision rendues par `_quitter_l_action`), `Attaque.distance_poussee` (6 m par défaut → `Coup` →
+  `ProjectionJoueur.distance` / `duree_vol`) ; `attaque_tir` (boules `boule_de_feu.tscn` lancées de lui,
+  `_lancer_une_boule_de_feu()`, `intervalle_tirs` 0,5) ; traînée de `PierreTraqueuse` (2 CPUParticles3D confiés à la salle) ;
+  `KirinMarcheNoir.ORBES_REQUISES` = 100. Entrée des boss (étape 415) : `EntreeBoss` (`acteurs/ennemis/entree_boss.gd`,
+  `EntreeBoss.preparer(boss)` appelé par `Boss._ready()` : boss de monde (`fin_de_salle_a_sa_mort`), `Maudit` ou groupe
+  `BarreBoss.GROUPE` ; jamais miroir, coop ni invocation ; il faut `Boss.sous_titre_entree` non vide (+ `couleur_entree`) :
+  le remplir pour TOUT nouveau boss de monde ; attente = `temps_apparition` + 2,8 s, héros figé). Cercles (étape 416) :
+  `CercleCanalisation.poser(porteur, couleur, diametre, lanceur_suivi)` / `enlever(cercle)` (static,
+  `acteurs/effets/cercle_canalisation.gd`, forme et matériaux partagés, retiré tout seul si le lanceur suivi disparaît) :
+  TOUTE nouvelle canalisation (sort, ennemi, allié) pose un cercle sous le lanceur (`DIAMETRE_HEROS` / `DIAMETRE_BOSS`) et
+  sous sa cible (`DIAMETRE_CIBLE`), et les enlève quand elle s'arrête.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
   « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`

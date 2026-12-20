@@ -282,7 +282,7 @@ d'étincelles, piège = kunai planté la pointe en bas dans un cercle. Le héros
 | 💧 **Torrent** | Jet d'eau : **30 dégâts** (15 avant l'étape 208, 10 avant l'étape 198) et **Mouillé**. **2 utilisations** d'affilée (elles reviennent une par une) | **7 s** (4 s avant l'étape 228) |
 | 🌩 **Surcharge** | Sort d'amélioration (foudre) : **+30 % de vitesse de déplacement et d'attaque pendant 5 s** (le personnage prend une teinte violette). Depuis l'étape 102, pendant la Surcharge, **chaque coup pose 1 charge de foudre en plus** (ou la foudre, si le coup n'en avait pas). Depuis l'étape 127 (demande du 02/12/2026), **tous les coups gagnent 10 % de la vitesse de déplacement en dégâts** : dégâts × (1 + 0,1 × vitesse par rapport à la normale) ; ex. +30 % de vitesse → +13 % de dégâts (niveau 3 : +14 % ; plus avec l'Agilité ou la Fureur). **Étape 209** (demande du 05/12/2026), à tous les niveaux : la **zone touchée par les coups de l'arme est 2 fois plus grande** (portée et largeur ×2, même angle ; projectiles et pièges de l'arme 2 fois plus gros) ; quand un coup frappe, la zone au sol **s'illumine** (couleur de la Surcharge, clignote) et **crépite de petits éclairs**, et la lame (ou sa traînée) s'allonge pendant l'attaque. Pas les sorts | 16 s (12 avant l'étape 56) |
 | 🌟 **Fouet de l'Osa** (étape 219, demande du 06/12/2026) | **Sort neutre** (sans élément, sous-onglet « ⭐ Neutre » du maître d'armes) d'amélioration : à chaque lancer, **soigne de 10 % de la vie maximum**, puis pendant **7 s** : **+10 % de vitesse d'attaque**, **+10 % de vitesse de déplacement**, **+10 % de dégâts** (statut « Fouet de l'Osa » : `facteur_vitesse_attaque`, `facteur_vitesse`, `facteur_degats_infliges` ; soin par `Sort.part_soin_lanceur`). Choix du 06/12/2026 : 7 s, 30 s de recharge. Pas encore de niveaux 2 et 3. **Étape 234 (demande du 07/12/2026, choix « Bonus et soin »)** : le bonus ET le soin vont aussi à **tous les alliés présents** (Buddy, pas s'il est K.O.), chacun soigné de 10 % de **sa** vie maximum (`Sort.aux_allies`) | **30 s** |
-| 🔥 **Embrasement** (étape 282, demande du 16/12/2026) | Les **Brûlures** des ennemis à moins de **7 m** s'embrasent d'un coup : chaque ennemi subit **20 dégâts + 6 par cumul de Brûlure** qu'il porte ; ses Brûlures sont **consumées**, puis l'explosion lui en pose **2** neuves. **Niv. 2** : 9 m, 30 dégâts + 9 par Brûlure, 3 Brûlures posées. **Niv. 3** : les Brûlures **ne s'éteignent plus**, et chaque ennemi qui brûlait **explose 0,3 s après sur ses voisins** (3 m : 20 dégâts, 2 Brûlures). Exploit : 1 500 dégâts de brûlure ; 40 Essence | 10 s |
+| 🔥 **Embrasement** (étape 282, demande du 16/12/2026) | Les **Brûlures** des ennemis à moins de **7 m** s'embrasent d'un coup : chaque ennemi subit **20 dégâts + 6 par cumul de Brûlure** qu'il porte ; ses Brûlures sont **consumées**, puis l'explosion lui en pose **2** neuves. **Niv. 2** : 9 m, 30 dégâts + 9 par Brûlure, 3 Brûlures posées. **Niv. 3** (refait à l'étape 413, demande du 20/12/2026) : le héros **s'envole** (2,5 m), les **bras levés** au-dessus de la tête (pose provisoire : une image de l'animation « Cheer », la vraie animation viendra de l'atelier 3D), et un **soleil de feu** se forme au-dessus de lui pendant **3 s** : il **avale les Brûlures de toute la salle** (les cumuls quittent les ennemis et volent vers lui en petites flammes ; une zone de feu du héros au sol compte pour 2 Brûlures et s'éteint), **50 au plus**. Plus il en avale, plus il grossit : ses **dégâts** vont de **30** (aucune Brûlure) à **300** (50 Brûlures), son **rayon** de **1,5 m** à **5 m**, et le soleil a **la taille de la zone qu'il va frapper**. Pendant ce temps, les commandes de déplacement dirigent un **cercle au sol** (choix de la personne : « cercle à diriger ») ; le bouton du sort le lance plus tôt (après 0,6 s). Au bout des 3 s, il tombe sur le cercle et explose (Brûlure posée). Le héros est intouchable pendant le sort. Exploit : 1 500 dégâts de brûlure ; 40 Essence | 10 s |
 | 💧 **Résurgence** (étape 283, demande du 16/12/2026) | Une **source** jaillit du sol, là où est le joueur, pour **8 s** : une flaque de **3 m** ; les ennemis dans l'eau prennent **1 Mouillé par seconde**, et la source **crache une orbe d'eau toutes les 2 s** (elle retombe dans la flaque : soin si on la ramasse, et elle blesse l'ennemi qui la touche ; Kirin et Typhon s'en servent comme des autres). **Niv. 2** : 10 s, 4 m, une orbe toutes les 1,5 s. **Niv. 3** : à la fin, la source **jaillit** : **40 dégâts et 3 Mouillé** à tous les ennemis dans l'eau. Pas de dégâts directs avant (le Mouillé à 5 cumuls fait jaillir ses gouttes). Exploit : ramasser 80 orbes d'eau ; 40 Essence | 14 s |
 | ⚡ **Paratonnerre** (étape 284, demande du 16/12/2026) | Une tige de métal plantée là où est le joueur, pour **8 s** : **chaque seconde**, la foudre tombe dessus et **saute sur les 3 ennemis les plus proches** (7 m) : **10 dégâts + 1 charge de foudre** chacun (5 charges = étourdi). **Frapper le paratonnerre avec l'arme** fait tomber **un éclair de plus** tout de suite (0,3 s au moins entre deux). Un cercle au sol montre sa portée. **Niv. 2** : 10 s, 4 ennemis, 14 dégâts. **Niv. 3** : un éclair toutes les **0,75 s**, sur 5 ennemis. Exploit : étourdir 30 ennemis avec la foudre ; 40 Essence | 14 s |
 | 💨 **Envol** (étape 285, demande du 16/12/2026) | Un **bond de 8 m** (0,55 s) dans la direction du sort, **par-dessus les ennemis et les obstacles** : on retombe sur le sol où l'on peut marcher le plus proche du point visé. **Intouchable** pendant le saut (ni coups, ni projectiles, ni dégâts des malus). À l'atterrissage, une **onde de vent de 4 m** : **20 dégâts** et un grand recul (élément Vent : chaque ennemi repoussé compte pour Vent arrière, Collision...). **Niv. 2** : 10 m, onde de 5 m, 30 dégâts. **Niv. 3** : **deux bonds** d'affilée (2 utilisations). Exploit : faire 400 roulades ; 40 Essence | 8 s |
@@ -292,6 +292,12 @@ d'étincelles, piège = kunai planté la pointe en bas dans un cercle. Le héros
 - **Sorts « à effet »** (étape 282) : un sort peut poser une scène qui fait tout le travail (`Sort.scene_effet`,
   classe `EffetSort`) au lieu d'une simple zone ou d'un projectile. Base des sorts de la demande du 16/12/2026
   (Embrasement, Résurgence, Paratonnerre, Envol, Ruée d'orage, vol de la Boule de feu niv. 3, Rouquine, Âme sœur).
+- **Cercle magique des canalisations** (étape 416, demande du 20/12/2026) : tout sort, ennemi ou allié qui
+  **canalise** (il reste occupé un moment à préparer ou tenir un sort) a un **cercle magique** qui tourne au sol sous
+  lui, et **sa cible** en a un aussi (plus petit), de la couleur du sort ; ils disparaissent quand la canalisation
+  s'arrête. Aujourd'hui : The Lover (Lien d'amour, Flèche du cataclysme), le Marché noir (Kirin 2, Pierre traqueuse ;
+  sous le héros pendant son envol), le héros (soleil d'Embrasement niv. 3, vol de la Boule de feu niv. 3). **Règle :
+  toute nouvelle canalisation pose ces cercles.**
 - **Images** : chaque sort et chaque objet a un **emoji** (cartes, menus, bouton tactile du sort).
 - **Niveaux des sorts** (étapes 58 à 62, demandés le 30/11/2026) : niveau 2 au niveau 10 du joueur, niveau 3 au
   niveau 20 (voir « Amélioration du sort » plus bas).
@@ -1257,6 +1263,20 @@ porte**, « Vers le donjon », vers la 1re salle du 1er monde. Deux personnages 
   simple combat. Une annonce d'événement : son nom seul (« MAISON DE MONSTRES ! »). Les personnages disent
   l'essentiel en deux lignes.
 
+### Entrée en scène des boss (étape 415, demande du 20/12/2026)
+- « Comme pour le Marché noir » : **les 8 boss de monde et M le Maudit** (choix de la personne : pas les mini-boss)
+  ont une entrée théâtrale. Le héros est **figé**, le boss **attend** (rien ne le touche) ; la caméra s'approche de lui
+  et la salle s'assombrit ; quand il apparaît, une **onde au sol** de sa couleur, de la poussière, l'écran qui tremble,
+  son geste de sort, et un **grand titre** : son nom + une phrase à lui (`Boss.sous_titre_entree`, `couleur_entree`).
+  Au bout de 2,6 s, tout reprend.
+- Phrases : Boss des Ruines « Gardien des pierres oubliées », Écho des Ruines « Chaque coup revient », Vampire « La
+  nuit a soif », Dame aux Cierges « N'éteins pas la dernière flamme », Loup-garou « La lune est pleine », Valseuse de
+  givre « Une dernière danse ? », Roi des cendres « Tout finit en poussière », Serpent des braises « La lave a des
+  crocs », M le Maudit « Tu n'aurais pas dû toucher cette porte ».
+- Pas en coop (chacun bloquerait les autres) ; le Marché noir garde la sienne. Aussi dans la salle d'essai.
+- Le Boss des Ruines a enfin son nom sur sa barre de vie (« Le Boss des Ruines » au lieu de « Le mini-boss »).
+- En solo, l'annonce rouge « M le Maudit vous attaque ! » est retirée (le titre la remplace) ; gardée en coop.
+
 ### Mini-boss
 - **Récompense du boss d'un monde** (étape 125, demande du 02/12/2026) : à sa mort, en plus du portail vers le
   monde suivant, un **coffre de statistique** apparaît devant le portail : **un bonus général au choix**
@@ -1832,6 +1852,17 @@ héros :
       arrive quand même **50**. À 50 orbes (ou au bout des 10 s) : **foudroiement** → le héros **meurt** (sauf
       invincible). Une **barre de break violette** apparaît sous lui : **2000 dégâts** pendant la canalisation la brisent
       → « BREAK ! », le sort s'arrête et il est **étourdi 3 s fixes** (il ne peut pas être étourdi pendant la canalisation).
+    - **Réglages de l'étape 414 (demande du 20/12/2026)** :
+      - **Ruée d'orage** (après la pierre traqueuse) : la ruée a **toujours la portée pour toucher le héros** (elle va
+        jusqu'à lui, et 1,5 m plus loin, à travers les obstacles : murs de pierre, piliers ; 50 m/s au plus) ; la
+        **projection est doublée** : **12 m** au lieu de 6 (`Attaque.distance_poussee`, le vol dure un peu plus
+        longtemps).
+      - **Boule de feu niv. 3** : les boules **partent de lui** (de ses mains, en l'air) vers le héros au lieu de
+        tomber du ciel ; une **toutes les 0,5 s** (8 boules) ; **30 % plus rapides** (20,8 m/s) ; elles explosent à
+        l'impact ou en fin de course (2,2 m).
+      - **Pierre traqueuse** : une **traînée de pierre et de poussière** derrière elle.
+      - **Kirin 2** : il faut **100 orbes** (au lieu de 50) pour le foudroiement, qui reste **toujours mortel** (choix
+        de la personne).
     - **Mise en scène (étapes 409 à 411, idées choisies par la personne le 19/12/2026)** :
       - **Entrée en scène** (choix : « tout se fige ») : 2,6 s où le héros est figé et le boss attend ; la caméra
         s'approche (deux fois plus près), la salle tombe à 30 % de lumière, ses **yeux s'allument en violet** (ils le

@@ -281,6 +281,13 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 411 : BREAK magistral (ralenti, zoom, « BREAK ! » énorme, nuage en gouttes) + Kirin dramatique (noir,
     éclairs, grand compteur).
   - [x] Étape 412 : ses murs de pierre retournés contre lui (attaque chargée ou spéciale).
+  - [x] Étape 413 : 🔥 Embrasement niv. 3 = envol, bras levés, soleil qui avale les Brûlures de la salle (50 au plus)
+    pendant 3 s, puis tombe sur un cercle dirigé (jusqu'à 300 dégâts sur 5 m).
+  - [x] Étape 414 : Marché noir : Ruée d'orage qui atteint toujours le héros et projette à 12 m, boules de feu lancées
+    de ses mains toutes les 0,5 s (+30 % de vitesse), traînée de la Pierre traqueuse, Kirin 2 à 100 orbes.
+  - [x] Étape 415 : entrée en scène des 8 boss de monde et de M le Maudit (héros figé, zoom, titre et phrase).
+  - [x] Étape 416 : cercle magique sous ceux qui canalisent et sous leur cible.
+  - [ ] Animation « bras levés » du héros (Embrasement niv. 3) : à faire dans l'atelier 3D (pose provisoire « Cheer »).
   - [ ] Arène du Marché noir (bazar de nuit : étals, tapis, lanternes violettes, marchands fantômes) : modèles à faire
     dans l'atelier 3D, puis à intégrer.
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du

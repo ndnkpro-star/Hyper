@@ -7102,3 +7102,53 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
    spéciale : « Retour à l'envoyeur ! », les pierres partent vers lui et le blessent. Un coup normal : « Bloqué ».
 6. Après 4 actions, « Kirin 2 ! » : salle dans le noir, éclairs, grand compteur en haut. Lui faire 2000 dégâts :
    ralenti, zoom, « BREAK ! » énorme, le nuage éclate en gouttes, il est étourdi 3 s.
+
+## Étapes 413 à 416 : Embrasement niv. 3, Marché noir, entrée des boss, cercles magiques (20/12/2026)
+
+**Ce qu'on a fait**
+- **Embrasement niveau 3** (étape 413) : le héros s'envole, les bras levés (pose provisoire : une image figée de
+  l'animation « Cheer », en attendant la vraie animation de l'atelier 3D). Un soleil de feu se forme au-dessus de sa
+  tête pendant 3 s et avale les Brûlures de toute la salle (50 au plus) : petites flammes qui volent des ennemis vers
+  lui, compte affiché. Plus il en avale, plus il grossit (sa taille = la zone qu'il frappera, jusqu'à 5 m) et plus il
+  frappe fort (30 à 300 dégâts). Le joystick dirige un cercle au sol ; le bouton du sort le lance plus tôt.
+- **Marché noir** (étape 414) : sa Ruée d'orage va toujours jusqu'au héros (à travers ses murs et les piliers) et le
+  projette 2 fois plus loin (12 m) ; ses boules de feu partent de lui (plus du ciel), une toutes les 0,5 s, 30 % plus
+  vite ; la Pierre traqueuse laisse une traînée de poussière et d'éclats ; Kirin 2 demande 100 orbes, et le
+  foudroiement reste mortel.
+- **Entrée en scène des boss** (étape 415) : les 8 boss de monde et M le Maudit arrivent comme le Marché noir : héros
+  figé, caméra qui s'approche, salle assombrie, onde au sol, titre avec le nom du boss et une phrase à lui.
+- **Cercles magiques** (étape 416) : un cercle qui tourne au sol sous ceux qui canalisent (The Lover, le Marché noir
+  pendant Kirin et la Pierre traqueuse, le héros pendant le soleil et le vol de la Boule de feu niv. 3), et un plus
+  petit sous leur cible.
+
+**Notions apprises**
+- **Une valeur entre deux valeurs** : `lerp(a, b, part)` donne `a` quand `part` = 0, `b` quand `part` = 1, et entre
+  les deux sinon. Le soleil s'en sert : `part` = Brûlures avalées / 50, pour ses dégâts comme pour sa taille.
+- **Faire attendre un ennemi sans toucher à son code** : tant que son `temps_apparition` est plus grand que 0, un
+  ennemi « apparaît » encore (il ne bouge pas, ne frappe pas, ne peut pas être touché). L'entrée des boss lui ajoute
+  2,8 s, puis remet 0 : une seule ligne pour tous les boss.
+- **Une fonction `static` qui « s'invite »** : `EntreeBoss.preparer(boss)` décide toute seule si ce boss a droit à une
+  entrée (boss de monde ou Maudit, pas en coop, phrase remplie), et s'ajoute à lui. `boss.gd` n'a qu'une ligne en plus.
+- **Passer à travers un mur sans tomber du sol** : au lieu de couper toutes les collisions (le boss tomberait à travers
+  le sol), on dit « ignore CE corps-là » (`add_collision_exception_with`) pour chaque obstacle sur sa route, et on
+  rend les collisions ensuite.
+- **Formes et matériaux partagés** : les cercles magiques et les grains de poussière utilisent une seule forme
+  (`static var`) et un matériau par couleur : 50 cercles ne coûtent presque rien de plus qu'un seul.
+- **Une traînée qui reste après le projectile** : des particules en `local_coords = false` restent où elles sont
+  nées ; à la fin, on les confie à la salle et on arrête d'en créer, puis elles s'effacent toutes seules.
+
+**Comment tester (éditeur Godot)**
+1. FERME Godot avant le Pull, puis rouvre-le (nouvelles classes : `SoleilEmbrasement`, `EntreeBoss`,
+   `CercleCanalisation`).
+2. **Embrasement niv. 3** : salle d'essai, pupitre → donner le sort Embrasement, puis « Améliorer le sort » 2 fois.
+   Poser quelques ennemis et les brûler (sort Boule de feu ou cartes de feu). Lancer le sort : le héros s'envole bras
+   levés, un cercle magique sous lui, les flammes volent vers le soleil qui grossit ; bouger le joystick (ou ZQSD) :
+   le cercle rouge au sol bouge. Au bout de 3 s (ou en appuyant de nouveau sur le sort), le soleil tombe et explose.
+3. **Marché noir** : menu des outils → « Marche Noir Boss ». Les boules de feu partent de lui en l'air ; sa Pierre
+   traqueuse laisse une traînée, avec un cercle violet sous lui et sous le héros tant qu'elle chasse ; se laisser toucher : la Ruée
+   d'orage arrive toujours, même de loin, et projette loin. Kirin : compteur « N / 100 ».
+4. **Entrée des boss** : menu des outils → poser un boss (« Roi Cendres », « Vampire »...) ou « Maudit » : le héros
+   est figé, la caméra s'approche, onde au sol, grand titre avec sa phrase ; 2,6 s après, tout reprend. Un mini-boss
+   (« Titan Magma ») n'en a pas.
+5. **Cercles** : The Lover (carte d'Ébullition) : cercle rose sous lui et sous l'allié lié pendant le Lien, cercle
+   doré sous l'ennemi visé pendant la Flèche.
