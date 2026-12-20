@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://lfjrh8lwdrt1"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://d1n76jslq4yq7" path="res://acteurs/joueur/taijutsu/pied_volant.tscn" id="2_technique"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Pied volant"
+description = "Bondit (5 m) et projette le 1er ennemi."
+degats = 18.0
+recul = 0.0
+projection = 6.0
+portee = 0.0
+angle = 40.0
+duree_preparation = 0.1
+duree_active = 0.5
+duree_recuperation = 0.3
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.8, 0.45, 1)
+geste = 9
+animation = "Taijutsu_Pied_Volant"
+scene_technique = ExtResource("2_technique")

@@ -12,6 +12,8 @@
 [ext_resource type="Resource" uid="uid://o7qf55vyb5cb" path="res://donnees/armes/taijutsu/crochet_tornade.tres" id="10_crochet"]
 [ext_resource type="Resource" uid="uid://bfwdd4roi311y" path="res://donnees/armes/taijutsu/salto_fouette.tres" id="11_salto"]
 [ext_resource type="Resource" uid="uid://cl6mxoaxjrymr" path="res://donnees/armes/taijutsu/retourne_acrobatique.tres" id="12_retourne"]
+[ext_resource type="Resource" uid="uid://lfjrh8lwdrt1" path="res://donnees/armes/taijutsu/pied_volant.tres" id="13_pied_volant"]
+[ext_resource type="Resource" uid="uid://b83coktqidn8g" path="res://donnees/armes/taijutsu/ricochet.tres" id="14_ricochet"]
 
 [sub_resource type="Resource" id="Coup_double_jab"]
 script = ExtResource("3_coup_deblocable")
@@ -52,6 +54,16 @@ utilisations_requises = 250
 script = ExtResource("3_coup_deblocable")
 attaque = ExtResource("12_retourne")
 utilisations_requises = 350
+
+[sub_resource type="Resource" id="Coup_pied_volant"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("13_pied_volant")
+utilisations_requises = 450
+
+[sub_resource type="Resource" id="Coup_ricochet"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("14_ricochet")
+utilisations_requises = 600
 
 [sub_resource type="Resource" id="Resource_rafale"]
 script = ExtResource("1_attaque")
@@ -96,7 +108,7 @@ nom = "Taijutsu"
 description = "À mains nues : poings et pieds rapides, rafale de coups (appui long), marque de rappel."
 identifiant = "taijutsu"
 combo = Array[ExtResource("1_attaque")]([ExtResource("4_double_jab"), ExtResource("5_balayage"), ExtResource("9_paume")])
-coups = Array[ExtResource("3_coup_deblocable")]([SubResource("Coup_double_jab"), SubResource("Coup_balayage"), SubResource("Coup_paume"), SubResource("Coup_uppercut"), SubResource("Coup_poing_canon"), SubResource("Coup_crochet"), SubResource("Coup_salto"), SubResource("Coup_retourne")])
+coups = Array[ExtResource("3_coup_deblocable")]([SubResource("Coup_double_jab"), SubResource("Coup_balayage"), SubResource("Coup_paume"), SubResource("Coup_uppercut"), SubResource("Coup_poing_canon"), SubResource("Coup_crochet"), SubResource("Coup_salto"), SubResource("Coup_retourne"), SubResource("Coup_pied_volant"), SubResource("Coup_ricochet")])
 delai_enchainement = 0.6
 attaque_chargee = SubResource("Resource_rafale")
 duree_charge = 0.35

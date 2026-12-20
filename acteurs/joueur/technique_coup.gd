@@ -134,6 +134,34 @@ func frapper_ennemi(
 	cible.call("recevoir_coup", coup)
 
 
+# L'ennemi le plus proche DEVANT le héros (dans un cône de « angle » degrés), à moins de
+# « rayon » m ; null s'il n'y en a pas.
+func ennemi_devant(rayon: float, angle: float, exclus: Array = []) -> Ennemi:
+	var devant := _au_sol(joueur.direction_regard()).normalized()
+	var cosinus := cos(deg_to_rad(angle / 2.0))
+	for ennemi in ennemis_autour(joueur.global_position, rayon):
+		var vers := _au_sol(ennemi.global_position - joueur.global_position)
+		if ennemi in exclus:
+			continue
+		if vers.length() < 0.5 or vers.normalized().dot(devant) >= cosinus:
+			return ennemi
+	return null
+
+
+# Coupe court la phase active du coup en cours (ex. le Pied volant a touché : il rebondit
+# déjà) : le combat passe à la récupération à l'image suivante.
+func finir_la_frappe() -> void:
+	if combat != null and combat.technique == self and combat.etat == CombatJoueur.Etat.ACTIVE:
+		combat.temps_dans_etat = attaque.duree_active
+
+
+# Tourne le héros vers ce point (vu de dessus).
+func tourner_vers(point: Vector3) -> void:
+	var vers := _au_sol(point - joueur.global_position)
+	if vers.length() > 0.01:
+		joueur.rotation.y = atan2(-vers.x, -vers.z)
+
+
 # Le point du sol où l'on peut marcher le plus proche de ce point (carte de navigation de la
 # salle) : pour ne rien poser, ni personne, dans un mur ou un pilier.
 func au_sol(point: Vector3) -> Vector3:

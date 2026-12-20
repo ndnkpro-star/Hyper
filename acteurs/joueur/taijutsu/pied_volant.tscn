@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://d1n76jslq4yq7"]
+
+[ext_resource type="Script" uid="uid://bv2ghrlx4uxs4" path="res://acteurs/joueur/taijutsu/technique_pied_volant.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://b0lm0x0rx1ubc" path="res://donnees/statuts/sonne.tres" id="2_statut"]
+
+[node name="PiedVolant" type="Node3D"]
+script = ExtResource("1_script")
+degats_choc = 10.0
+statut_choc = ExtResource("2_statut")
