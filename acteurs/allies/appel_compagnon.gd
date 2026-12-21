@@ -72,7 +72,7 @@ func _quand_sort_lance(_sort: Sort) -> void:
 func _changer_de_carte(ses_reglages: AmeliorationCompagnon) -> void:
 	if ses_reglages == reglages:
 		return
-	var meme_compagnon := ses_reglages.get_script() == reglages.get_script()
+	var meme_compagnon: bool = ses_reglages.get_script() == reglages.get_script()
 	reglages = ses_reglages
 	if meme_compagnon:
 		if compagnon != null and is_instance_valid(compagnon):
