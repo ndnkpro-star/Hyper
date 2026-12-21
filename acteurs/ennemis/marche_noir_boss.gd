@@ -51,6 +51,8 @@ const HAUTEUR_HORS_D_ATTEINTE: float = 1.0
 const PAUSE_MESSAGE_AIR: float = 0.7
 ## Vitesse (m/s) à laquelle il s'élève et se pose.
 const VITESSE_VOL: float = 4.0
+## Bras levés pendant l'envol (redemandés à chaque image) : il les baisse ce temps (s) après.
+const DUREE_BRAS_LEVES: float = 0.25
 ## Le nom de son combo, écrit en grand au-dessus de lui (étape 410).
 const NOM_COMBO: String = "Coupe-bourse"
 ## La ruée garde au moins ce temps (s) de phase active, et ne va pas plus vite que VITESSE_RUEE_MAX
@@ -492,6 +494,10 @@ func _animer_le_vol(delta: float) -> void:
 	if attaque_en_cours == attaque_boule_de_feu and attaque_boule_de_feu != null:
 		if etat == Etat.PREPARATION or etat == Etat.ACTIVE:
 			voulue = hauteur_vol
+	# Comme le héros avec la Boule de feu niv. 3 : les bras levés tant qu'il vole (animation
+	# « bras levés » de l'atelier 3D, étape 423).
+	if voulue > 0.0 and modele_anime != null:
+		modele_anime.lever_les_bras(DUREE_BRAS_LEVES)
 	if is_equal_approx(voulue, hauteur_actuelle):
 		return
 	hauteur_actuelle = move_toward(hauteur_actuelle, voulue, VITESSE_VOL * delta)

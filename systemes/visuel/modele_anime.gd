@@ -14,6 +14,10 @@ const FONDU: float = 0.12
 ## Pendant une roulade (pivoter_en_avant), le modèle se ramasse en boule : au milieu du tour,
 ## il ne fait plus que 70 % de sa taille (sa tête ne passe pas sous le sol).
 const TAILLE_EN_BOULE: float = 0.7
+## Bras levés sans l'animation de l'atelier (lever_les_bras) : cette image (part de sa longueur)
+## de l'animation « Cheer », figée.
+const POSE_BRAS_LEVES_SECOURS: String = "Cheer"
+const PART_POSE_SECOURS: float = 0.3
 
 # Les fichiers de modèles déjà chargés (chemin -> PackedScene). Sans cette mémoire, Godot
 # oublierait un modèle dès que le dernier ennemi qui l'utilise disparaît, et devrait le relire
@@ -304,6 +308,21 @@ func jouer_en_boucle(nom: String, duree_d_un_tour: float, duree: float) -> void:
 	action = nom
 	temps_action = duree
 	_jouer(nom, clampf(animation.length / maxf(duree_d_un_tour, 0.01), 0.4, 4.0))
+
+
+# Il lève les bras au-dessus de la tête pendant « duree » secondes (il tient une boule de feu, un
+# soleil...) : l'animation « bras levés » de l'atelier 3D, en boucle (étape 423) ; sinon une image
+# figée de « Cheer ». Redemandé alors qu'il les lève déjà : seule la durée change.
+func lever_les_bras(duree: float) -> void:
+	if lecteur == null or est_mort:
+		return
+	var nom := description.anim_bras_leves
+	if a_l_animation(nom):
+		jouer_en_boucle(nom, lecteur.get_animation(nom).length, duree)
+	elif action == POSE_BRAS_LEVES_SECOURS:
+		temps_action = duree
+	else:
+		figer(POSE_BRAS_LEVES_SECOURS, PART_POSE_SECOURS, duree)
 
 
 # Fige le modèle dans une pose : l'image de l'animation « nom » prise à « part » de sa longueur

@@ -68,6 +68,9 @@ func commencer() -> void:
 	curseur.global_position = _garder_le_curseur(joueur.global_position + direction * DISTANCE_DEPART)
 	# Pendant le vol, la caméra suit le curseur (étape 290).
 	CameraSuiveuse.suivre_un_point(self, curseur)
+	# Bras levés pendant tout le vol (animation « bras levés » de l'atelier 3D, étape 423).
+	if joueur.modele_anime != null:
+		joueur.modele_anime.lever_les_bras(duree_vol + DUREE_MONTEE)
 	EffetPonctuel.creer(SCENE_ECLAT, lieu_des_effets(), joueur.global_position, 1.5, COULEUR)
 	cercle_heros = CercleCanalisation.poser(joueur, COULEUR, CercleCanalisation.DIAMETRE_HEROS,
 		self)
@@ -183,6 +186,9 @@ func _tirer() -> void:
 
 func _redescendre() -> void:
 	debut_descente = temps
+	# Il baisse les bras pour redescendre (le vol peut finir avant la fin prévue : tout est tiré).
+	if joueur.modele_anime != null:
+		joueur.modele_anime.arreter_action()
 	CercleCanalisation.enlever(cercle_heros)
 	cercle_heros = null
 	# La caméra revient sur le héros.

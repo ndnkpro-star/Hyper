@@ -1,8 +1,7 @@
 # soleil_embrasement.gd
 # L'EMBRASEMENT niveau 3 (étape 413, demande du 20/12/2026) : le héros s'envole, les bras levés
-# au-dessus de la tête (en attendant sa vraie animation, faite plus tard dans l'atelier 3D : une
-# image figée de l'animation « Cheer »), et un SOLEIL DE FEU se forme au-dessus de lui pendant
-# « duree_formation » secondes (3 s).
+# au-dessus de la tête (animation « bras levés » de l'atelier 3D depuis l'étape 423), et un SOLEIL
+# DE FEU se forme au-dessus de lui pendant « duree_formation » secondes (3 s).
 # - Le soleil AVALE les Brûlures de toute la salle : chaque ennemi qui brûle perd ses cumuls, qui
 #   volent jusqu'au soleil en petites flammes (les zones de feu du héros au sol aussi : chacune
 #   compte pour « brulures_par_zone » Brûlures et s'éteint). « brulures_max » (50) au plus.
@@ -23,10 +22,6 @@ const SHADER_FEU: Shader = preload("res://systemes/visuel/feu.gdshader")
 const COULEUR: Color = Color(1.0, 0.42, 0.12)
 const COULEUR_FLAMME: Color = Color(1.0, 0.72, 0.28)
 const COULEUR_COMPTE: Color = Color(1.0, 0.92, 0.6)
-## La pose du héros, bras levés au-dessus de la tête, en attendant sa vraie animation : cette
-## image (part de sa longueur) de l'animation « Cheer ».
-const POSE_BRAS_LEVES: String = "Cheer"
-const PART_POSE: float = 0.3
 ## Hauteur (m) du vol ; temps (s) pour monter, et pour redescendre.
 const HAUTEUR_VOL: float = 2.5
 const DUREE_MONTEE: float = 0.4
@@ -110,7 +105,8 @@ func commencer() -> void:
 	CameraSuiveuse.suivre_un_point(self, point_camera)
 	CameraSuiveuse.zoomer(self, ZOOM, 0.5)
 	if joueur.modele_anime != null:
-		joueur.modele_anime.figer(POSE_BRAS_LEVES, PART_POSE, duree_formation + DUREE_MONTEE)
+		# Bras levés pendant toute la formation (animation de l'atelier 3D, étape 423).
+		joueur.modele_anime.lever_les_bras(duree_formation + DUREE_MONTEE)
 	EffetPonctuel.creer(SCENE_ECLAT, lieu_des_effets(), joueur.global_position, 1.5, COULEUR)
 	cercle_heros = CercleCanalisation.poser(joueur, COULEUR, CercleCanalisation.DIAMETRE_HEROS,
 		self)

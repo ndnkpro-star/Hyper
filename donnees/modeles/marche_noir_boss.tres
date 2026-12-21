@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_script")
+animations_en_plus = PackedStringArray("res://modeles/animations/bras_leves.glb")
 fichier = "res://modeles/kaykit/voleur_capuche.glb"
 echelle = 1.05
 texture = "res://modeles/kaykit/voleur_noir_texture.png"

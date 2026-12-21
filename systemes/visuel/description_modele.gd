@@ -92,6 +92,10 @@ extends Resource
 @export var anim_coup_de_poing: String = "Unarmed_Melee_Attack_Punch_A"
 ## Un coup de pied (vide = celle du coup de poing : les modèles KayKit n'en ont pas).
 @export var anim_coup_de_pied: String = ""
+## Les bras levés au-dessus de la tête, en boucle (il tient une boule de feu, un soleil... :
+## animation de l'atelier 3D, fichier « bras_leves.glb » des animations en plus, étape 423).
+## Absente du modèle : une image figée de « Cheer » à la place (ModeleAnime.lever_les_bras).
+@export var anim_bras_leves: String = "Bras_leves"
 
 
 # Le nom de l'animation qui correspond à ce geste d'attaque.
