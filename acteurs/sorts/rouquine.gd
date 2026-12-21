@@ -18,6 +18,15 @@ extends EffetSort
 
 const SCENE_ECLAT: PackedScene = preload("res://acteurs/effets/sorts/lancer_sort.tscn")
 const SCENE_FEU: PackedScene = preload("res://acteurs/effets/sorts/impact_feu.tscn")
+# Effets de l'atelier 3D (étape 438, idées 11b et 11c) : la couronne de flammes de la relance
+# (autour de la fée : ModeleEffet, recopié en coop par les reflets), son éclat en braises quand
+# elle part, et la colonne de feu du niveau 3 (celle de l'Embrasement, haute de 4,5 m).
+const FICHIER_COURONNE: String = "res://modeles/effets/sorts/couronne_rouquine.glb"
+const SCENE_ECLAT_FEE: PackedScene = preload("res://acteurs/effets/sorts/eclat_rouquine.tscn")
+const SCENE_COLONNE: PackedScene = preload(
+	"res://acteurs/effets/sorts/colonne_embrasement.tscn")
+## La colonne de l'atelier : 1 m de haut et 0,8 m de large dans son fichier.
+const LARGEUR_COLONNE_ATELIER: float = 1.4
 const COULEUR: Color = Color(1.0, 0.5, 0.15)
 const COULEUR_CORPS: Color = Color(1.0, 0.85, 0.55)
 const COULEUR_CHEVEUX: Color = Color(1.0, 0.32, 0.08)
@@ -98,6 +107,7 @@ var ailes: Array[Node3D] = []
 var halo: MeshInstance3D = null
 # Les dessins qui durent un peu (anneaux des champs, colonnes) : [dessin, âge, durée, sorte].
 var dessins: Array = []
+var couronne: ModeleEffet = null
 
 
 func commencer() -> void:
@@ -145,6 +155,11 @@ func _relancer() -> void:
 	EffetPonctuel.creer(SCENE_ECLAT, lieu_des_effets(), global_position, 1.0, COULEUR)
 	if is_instance_valid(fee):
 		fee.scale = Vector3.ONE * (1.0 + GRANDIR_PAR_NIVEAU * (niveau_fee - 1))
+		# La couronne de flammes fait deux tours autour d'elle.
+		if couronne == null:
+			couronne = ModeleEffet.creer(fee, FICHIER_COURONNE)
+		if couronne != null:
+			couronne.jouer("Couronne")
 
 
 # Le rythme de ses attaques : Os du compagnon × la vitesse gagnée par les relances.
@@ -208,6 +223,12 @@ func _partir() -> void:
 		joueur.coup_recu.disconnect(_quand_le_heros_est_touche)
 	if is_instance_valid(fee):
 		fee.visible = false
+	# Elle éclate en braises (ou, sans le fichier, une petite gerbe d'étincelles).
+	var eclat := EffetAtelier.poser(SCENE_ECLAT_FEE, lieu_des_effets(), global_position)
+	if eclat != null and eclat.modele != null:
+		return
+	if eclat != null:
+		eclat.queue_free()
 	EffetPonctuel.creer(SCENE_ECLAT, lieu_des_effets(), global_position, 0.8, COULEUR)
 
 
@@ -345,8 +366,16 @@ func _ajouter_anneau(centre: Vector3) -> void:
 	dessins.append([anneau, 0.0, DUREE_CHAMP, &"anneau"])
 
 
-# Une colonne de feu (un grand cylindre orange et son cœur jaune) qui jaillit puis s'efface.
+# Une colonne de feu qui jaillit puis s'efface : celle de l'atelier, ou sinon un grand cylindre
+# orange et son cœur jaune.
 func _ajouter_colonne(pied: Vector3) -> void:
+	var flammes := EffetAtelier.poser(SCENE_COLONNE, lieu_des_effets(), pied)
+	if flammes != null and flammes.modele != null:
+		flammes.basis = Basis.from_scale(
+			Vector3(LARGEUR_COLONNE_ATELIER, HAUTEUR_COLONNE, LARGEUR_COLONNE_ATELIER))
+		return
+	if flammes != null:
+		flammes.queue_free()
 	var colonne := Node3D.new()
 	colonne.top_level = true
 	add_child(colonne)

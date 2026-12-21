@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cgdlo8qr8ytqm"]
+
+[ext_resource type="Script" uid="uid://bxk1yeep7g6ve" path="res://acteurs/effets/effet_atelier.gd" id="1_effet"]
+
+[node name="FlashEchange" type="Node3D"]
+script = ExtResource("1_effet")
+fichier = "res://modeles/effets/sorts/flash_echange.glb"
+animation = "Flash"
+duree = 0.4
+avec_onde = false

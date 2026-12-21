@@ -12,6 +12,13 @@ extends EffetSort
 
 const COULEUR: Color = Color(0.85, 0.6, 1.0)
 const SCENE_ECLAT: PackedScene = preload("res://acteurs/effets/sorts/lancer_sort.tscn")
+# L'échange de places de l'atelier 3D (étape 438, idée 12c) : un flash aux deux places et deux
+# traits de lumière qui se croisent (un de chaque place vers l'autre).
+const SCENE_FLASH: PackedScene = preload("res://acteurs/effets/sorts/flash_echange.tscn")
+const SCENE_TRAIT: PackedScene = preload("res://acteurs/effets/sorts/trait_echange.tscn")
+## Hauteur (m) des deux traits (un peu décalés : on les voit se croiser).
+const HAUTEUR_TRAITS: float = 1.0
+const ECART_TRAITS: float = 0.08
 
 ## Son combo à distance (4 coups neutres).
 @export var combo: Array[Attaque] = []
@@ -116,18 +123,39 @@ func attente_du_bouton() -> Vector2:
 func _echanger() -> void:
 	var place_heros := joueur.global_position
 	var place_ame := ame.global_position
-	EffetPonctuel.creer(SCENE_ECLAT, lieu_des_effets(), place_heros + Vector3.UP * 0.8, 1.0, COULEUR)
-	EffetPonctuel.creer(SCENE_ECLAT, lieu_des_effets(), place_ame + Vector3.UP * 0.8, 1.0, COULEUR)
+	_montrer_l_echange(place_heros, place_ame)
 	joueur.global_position = place_ame
 	joueur.velocity = Vector3.ZERO
 	joueur.reset_physics_interpolation()
 	ame.global_position = place_heros
 	ame.velocity = Vector3.ZERO
 	ame.reset_physics_interpolation()
-	TraitLumineux.tracer(
-		lieu_des_effets(), place_heros + Vector3.UP, place_ame + Vector3.UP, COULEUR
-	)
 	_exploser(place_heros)
+
+
+# Les effets de l'échange : ceux de l'atelier (flashs et traits croisés), ou sinon des éclats et
+# un trait de lumière.
+func _montrer_l_echange(place_heros: Vector3, place_ame: Vector3) -> void:
+	var lieu := lieu_des_effets()
+	var flash := EffetAtelier.poser(SCENE_FLASH, lieu, place_heros)
+	if flash == null or flash.modele == null:
+		if flash != null:
+			flash.queue_free()
+		EffetPonctuel.creer(SCENE_ECLAT, lieu, place_heros + Vector3.UP * 0.8, 1.0, COULEUR)
+		EffetPonctuel.creer(SCENE_ECLAT, lieu, place_ame + Vector3.UP * 0.8, 1.0, COULEUR)
+		TraitLumineux.tracer(lieu, place_heros + Vector3.UP, place_ame + Vector3.UP, COULEUR)
+		return
+	EffetAtelier.poser(SCENE_FLASH, lieu, place_ame)
+	var haut := Vector3.UP * (HAUTEUR_TRAITS + ECART_TRAITS)
+	var bas := Vector3.UP * (HAUTEUR_TRAITS - ECART_TRAITS)
+	_tracer_un_trait(lieu, place_heros + haut, place_ame + haut)
+	_tracer_un_trait(lieu, place_ame + bas, place_heros + bas)
+
+
+func _tracer_un_trait(lieu: Node, depart: Vector3, arrivee: Vector3) -> void:
+	var trait_lumiere := EffetAtelier.poser(SCENE_TRAIT, lieu, depart)
+	if trait_lumiere != null:
+		trait_lumiere.etirer(depart, arrivee)
 
 
 func _exploser(centre: Vector3) -> void:

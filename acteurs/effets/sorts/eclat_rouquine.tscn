@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://biur6g1y05knx"]
+
+[ext_resource type="Script" uid="uid://bxk1yeep7g6ve" path="res://acteurs/effets/effet_atelier.gd" id="1_effet"]
+
+[node name="EclatRouquine" type="Node3D"]
+script = ExtResource("1_effet")
+fichier = "res://modeles/effets/sorts/eclat_rouquine.glb"
+animation = "Eclat"
+duree = 0.8
+avec_onde = false

@@ -22,6 +22,8 @@ const NOM_NOEUD: String = "AmeSoeur"
 const COULEUR: Color = Color(0.85, 0.6, 1.0)
 const COULEUR_DEGATS_RECUS: Color = Color(1.0, 0.45, 0.4)
 const FICHE: DescriptionModele = preload("res://donnees/modeles/ame_soeur.tres")
+const SCENE_APPARITION: PackedScene = preload(
+	"res://acteurs/effets/sorts/apparition_ame_soeur.tscn")
 ## Sa place à côté du héros (de l'autre côté que Buddy).
 const DECALAGE_SUIVI: Vector3 = Vector3(-1.3, 0.0, 0.9)
 const DISTANCE_SUIVI: float = 1.8
@@ -626,11 +628,25 @@ func _faire_un_geste(nom: String) -> void:
 # --- Dessin --------------------------------------------------------------------------------
 
 # Elle apparaît (en arrivant, en rejoignant le héros) : un cercle lilas au sol.
+# Son apparition : le cercle magique de l'atelier 3D (étape 438, idée 12a), pendant que son
+# modèle sort du sol de bas en haut (de 0,3 à 0,8 s) ; sans le fichier, l'ancien petit cercle.
 func _apparaitre() -> void:
-	var cercle := CercleApparition.creer(COULEUR, 0.6)
-	add_child(cercle)
+	var lieu := joueur.get_parent()
+	var cercle_magique := EffetAtelier.poser(SCENE_APPARITION, lieu, global_position)
+	if cercle_magique == null or cercle_magique.modele == null:
+		if cercle_magique != null:
+			cercle_magique.queue_free()
+		add_child(CercleApparition.creer(COULEUR, 0.6))
+		if modele_anime != null:
+			modele_anime.apparaitre(0.6)
+		return
 	if modele_anime != null:
-		modele_anime.apparaitre(0.6)
+		var normale := modele_anime.echelle_normale
+		modele_anime.scale = Vector3(normale.x, normale.y * 0.02, normale.z)
+		var sortie := create_tween()
+		sortie.tween_interval(0.3)
+		sortie.tween_property(modele_anime, "scale", normale, 0.5) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 
 func _mettre_a_jour_visuel(delta: float) -> void:
