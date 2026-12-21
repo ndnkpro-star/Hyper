@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://qqhe8hy6pfq0"]
+
+[ext_resource type="Script" uid="uid://bxk1yeep7g6ve" path="res://acteurs/effets/effet_atelier.gd" id="1_effet"]
+
+[node name="EtoileFoudre" type="Node3D"]
+script = ExtResource("1_effet")
+fichier = "res://modeles/effets/sorts/etoile_foudre.glb"
+objets_fixes = PackedStringArray("Etoile")
+attente_fonte = 0.8
+duree_fonte = 1.2
+duree = 0.1
+avec_onde = false
