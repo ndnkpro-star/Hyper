@@ -6,6 +6,10 @@
 # lui ; il prend 50 % de dégâts en moins), puis pose une ZONE DE SOIN de 3 m de diamètre qui
 # rend 30 PV par seconde pendant 6 s au héros et aux alliés qui sont dedans.
 # Elle ne peut pas être prise avec The Lover (et inversement : écrit dans the_loved.tres).
+# THE LOVED 2 (étape 428, the_loved_2.tres) = même classe, réglages plus forts : la DERNIÈRE
+# carte prise règle The Loved. Zone de soin 2 fois plus large, et une CANALISATION : dès qu'il a
+# encaissé 200 dégâts, il canalise 3 s sur le héros (rien ne l'interrompt), puis le sort du
+# héros est rechargé (recharge réduite de 100 %).
 # Ce fichier ne contient que les RÉGLAGES (lus par The Loved).
 class_name AmeliorationTheLoved
 extends AmeliorationCompagnon
@@ -27,6 +31,14 @@ extends AmeliorationCompagnon
 @export var soin_par_seconde: float = 30.0
 ## Durée (s) de la zone.
 @export var duree_soin: float = 6.0
+
+@export_group("Canalisation (The Loved 2)")
+## Dégâts qu'il doit encaisser pour lancer la canalisation (0 = jamais : The Loved 1).
+@export var degats_pour_canalisation: float = 0.0
+## Durée (s) de la canalisation sur le héros (rien ne l'interrompt).
+@export var duree_canalisation: float = 3.0
+## Part de la recharge du sort du héros retirée à la fin (1 = sort rechargé d'un coup).
+@export var part_recharge_rendue: float = 1.0
 
 
 func vient_au_sort() -> bool:

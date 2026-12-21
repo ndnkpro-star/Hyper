@@ -11,6 +11,8 @@
 # Étape 425 : son modèle de l'atelier 3D (the_loved.glb : ours de 2,5 m, cœur sur le ventre,
 # petites ailes, auréole) : Idle, Walking_A / Running_A, Cheer (provocation), Spellcast_Long
 # (zone de soin), Hit_A, Death_A. Plus grand : collision, bulle et barre de vie suivent.
+# Étape 428 : THE LOVED 2 (même classe, carte the_loved_2.tres) : zone de soin 2 fois plus large,
+# et une canalisation de 3 s sur le héros tous les 200 dégâts encaissés (CanalisationLoved).
 class_name TheLoved
 extends CompagnonAmour
 
@@ -43,6 +45,8 @@ var temps_total: float = 0.0
 var bulle: MeshInstance3D
 var onde: MeshInstance3D
 var temps_onde: float = -1.0
+# La canalisation de The Loved 2 (rien tant que sa carte ne la règle pas).
+var canalisation: CanalisationLoved
 
 
 func _agir(delta: float) -> Vector3:
@@ -50,6 +54,10 @@ func _agir(delta: float) -> Vector3:
 	temps_etat += delta
 	temps_total += delta
 	avant_cycle -= delta
+	# The Loved 2 : pendant sa canalisation, il reste sur place, tourné vers le héros.
+	var canalise := canalisation.avancer(delta, r)
+	if canalise:
+		_tourner_vers(joueur.global_position - global_position, delta)
 	match etat:
 		Etat.PROVOCATION:
 			# Les ennemis qui s'approchent pendant la provocation sont provoqués aussi.
@@ -58,7 +66,7 @@ func _agir(delta: float) -> Vector3:
 				avant_rappel = INTERVALLE_RAPPEL
 				Provocation.provoquer(self, global_position, r.rayon_provocation)
 			var proche := _ennemi_le_plus_proche()
-			if proche != null:
+			if proche != null and not canalise:
 				_tourner_vers(proche.global_position - global_position, delta)
 			if temps_etat >= r.duree_provocation:
 				_poser_la_zone_de_soin(r)
@@ -67,6 +75,8 @@ func _agir(delta: float) -> Vector3:
 			if temps_etat >= r.duree_soin:
 				_changer_etat(Etat.SUIVI)
 			return Vector3.ZERO
+	if canalise:
+		return Vector3.ZERO
 	if avant_cycle <= 0.0 and _un_ennemi_proche(r):
 		_provoquer(r)
 		return Vector3.ZERO
@@ -114,11 +124,13 @@ func _changer_etat(nouvel_etat: Etat) -> void:
 	temps_etat = 0.0
 
 
-# Pendant sa provocation, il ne prend que la moitié des dégâts.
+# Pendant sa provocation, il ne prend que la moitié des dégâts. The Loved 2 les compte pour sa
+# canalisation.
 func _degats_recus(degats: float) -> float:
-	if provoque:
-		return degats * (1.0 - (reglages as AmeliorationTheLoved).reduction_degats)
-	return degats
+	var r := reglages as AmeliorationTheLoved
+	var recus := degats * (1.0 - r.reduction_degats) if provoque else degats
+	canalisation.encaisser(recus, r)
+	return recus
 
 
 func _quand_la_salle_change() -> void:
@@ -136,6 +148,7 @@ func _se_teleporte_si_trop_loin() -> bool:
 
 func _avant_de_partir() -> void:
 	_finir_la_provocation()
+	canalisation.arreter()
 
 
 # --- Dessin ----------------------------------------------------------------------------------
@@ -199,6 +212,7 @@ func _construire_effets() -> void:
 	onde = _ajouter_forme(forme_onde, COULEUR_PROVOQUES, Vector3(0.0, 0.08, 0.0), true)
 	onde.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	onde.visible = false
+	canalisation = CanalisationLoved.new(self)
 
 
 # Le bouclier en cœur, devant lui : deux boules et un cône, aplatis.

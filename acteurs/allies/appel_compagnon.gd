@@ -65,12 +65,19 @@ func _quand_sort_lance(_sort: Sort) -> void:
 	_faire_venir()
 
 
-# Une autre carte de compagnon (seulement au bac à sable : les deux cartes sont incompatibles) :
-# l'ancien compagnon s'en va, le nouveau peut venir tout de suite.
+# Une autre carte de compagnon. Le même compagnon en mieux (The Loved 2, étape 428) : il garde
+# sa place, ses PV et son délai de retour, avec ses nouveaux réglages. Un autre compagnon
+# (seulement au bac à sable : The Lover et The Loved sont incompatibles) : l'ancien s'en va, le
+# nouveau peut venir tout de suite.
 func _changer_de_carte(ses_reglages: AmeliorationCompagnon) -> void:
 	if ses_reglages == reglages:
 		return
+	var meme_compagnon := ses_reglages.get_script() == reglages.get_script()
 	reglages = ses_reglages
+	if meme_compagnon:
+		if compagnon != null and is_instance_valid(compagnon):
+			compagnon.reglages = ses_reglages
+		return
 	if compagnon != null and is_instance_valid(compagnon):
 		compagnon.renvoyer()
 	compagnon = null

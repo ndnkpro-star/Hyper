@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="AmeliorationTheLoved" format=3 uid="uid://xkengn2fj2b"]
+
+[ext_resource type="Script" uid="uid://cfky2by8ke3vm" path="res://systemes/objets/amelioration_the_loved.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://tthyrb33i0oa" path="res://donnees/elements/ebullition.tres" id="2_ebullition"]
+[ext_resource type="Resource" uid="uid://c5x4eeml3ak7m" path="res://donnees/bonus/the_lover.tres" id="3_the_lover"]
+[ext_resource type="Resource" uid="uid://cuw352w4vo5rj" path="res://donnees/modeles/the_loved.tres" id="4_modele"]
+[ext_resource type="Resource" uid="uid://4l4v7awku2m1" path="res://donnees/bonus/the_loved.tres" id="5_the_loved"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="6_feu"]
+[ext_resource type="Resource" uid="uid://bak0drucnkglq" path="res://donnees/elements/eau.tres" id="7_eau"]
+
+[resource]
+script = ExtResource("1_script")
+modele = ExtResource("4_modele")
+rayon_provocation = 8.0
+duree_provocation = 4.0
+reduction_degats = 0.5
+intervalle_cycle = 15.0
+rayon_soin = 3.0
+soin_par_seconde = 30.0
+duree_soin = 6.0
+degats_pour_canalisation = 200.0
+duree_canalisation = 3.0
+part_recharge_rendue = 1.0
+part_vie = 0.6
+delai_retour = 30.0
+element_requis = ExtResource("2_ebullition")
+nom = "The Loved 2"
+description = "Zone de soin 2 fois plus large (6 m). Tous les 200 dégâts encaissés, The Loved canalise 3 s sur toi, puis ton sort est rechargé."
+couleur = Color(1, 0.55, 0.7, 1)
+icone = "🛡"
+bonus_requis = ExtResource("5_the_loved")
+element_des_bonus_requis = ExtResource("6_feu")
+nombre_bonus_element_requis = 10
+autre_element_des_bonus_requis = ExtResource("7_eau")
+bonus_incompatibles = Array[Resource]([ExtResource("3_the_lover")])
