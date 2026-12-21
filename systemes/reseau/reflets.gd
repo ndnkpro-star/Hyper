@@ -3,7 +3,9 @@
 # mystique, épée de Damoclès, tornade de feu, zones au sol, rayon du Plasma) se voient chez les
 # autres joueurs. Le téléphone du joueur décrit leurs formes 3D simples (sphère, cylindre,
 # anneau..., avec leurs couleurs), puis envoie leur position 15 fois par seconde ; les autres
-# affichent une copie qui bouge pareil, SANS aucun effet de jeu. Les éclairs (TraitLumineux) sont
+# affichent une copie qui bouge pareil, SANS aucun effet de jeu. Un modèle 3D animé (ModeleAnime,
+# ex. The Lover et The Loved, étapes 424-425) est décrit par sa fiche : les autres le recréent et
+# suivent son animation. Les éclairs (TraitLumineux) sont
 # partagés à part : chaque éclair tracé est retracé. C'est un enfant de l'autoload Reseau («
 # /root/Reseau/Reflets », même chemin partout pour les @rpc).
 class_name RefletsReseau
@@ -63,29 +65,53 @@ func envoyer() -> void:
 			_description.rpc(lieu, numero, _decrire(formes))
 		var etat: Array = []
 		for forme in formes:
-			var mesh_instance := forme as MeshInstance3D
-			etat.append([mesh_instance.global_transform, mesh_instance.is_visible_in_tree(),
-					_couleur(mesh_instance)])
+			etat.append(_etat_de(forme))
 		_positions.rpc(lieu, numero, etat)
 	_nettoyer()
 
 
-# Les formes simples d'un effet (les maillages faits en code : sphère, cylindre, boîte...).
+# Où est une forme, si elle se voit, sa couleur ; pour un modèle animé : son animation du moment,
+# où elle en est et sa vitesse.
+static func _etat_de(forme: Node) -> Array:
+	var noeud := forme as Node3D
+	var etat: Array = [noeud.global_transform, noeud.is_visible_in_tree()]
+	var modele := forme as ModeleAnime
+	if modele == null:
+		etat.append(_couleur(forme as MeshInstance3D))
+		return etat
+	etat.append(Color.WHITE)
+	var lecteur := modele.lecteur
+	if lecteur != null and lecteur.is_playing():
+		etat.append_array([lecteur.current_animation, lecteur.current_animation_position,
+				lecteur.speed_scale])
+	return etat
+
+
+# Les formes simples d'un effet (les maillages faits en code : sphère, cylindre, boîte...) et
+# ses modèles animés (pas les maillages qui sont DANS un modèle : le modèle entier est recréé).
 func _formes(effet: Node) -> Array[Node]:
 	var formes: Array[Node] = []
-	var candidats: Array[Node] = effet.find_children("*", "MeshInstance3D", true, false)
-	if effet is MeshInstance3D:
+	var candidats: Array[Node] = effet.find_children("*", "Node3D", true, false)
+	if effet is Node3D:
 		candidats.push_front(effet)
+	var modeles: Array = candidats.filter(
+		func(candidat: Node) -> bool: return candidat is ModeleAnime)
 	for noeud in candidats:
-		var mesh_instance := noeud as MeshInstance3D
-		if mesh_instance.mesh is PrimitiveMesh:
-			formes.append(mesh_instance)
+		if noeud is ModeleAnime:
+			formes.append(noeud)
+		elif noeud is MeshInstance3D and (noeud as MeshInstance3D).mesh is PrimitiveMesh \
+				and not modeles.any(func(modele: Node) -> bool: return modele.is_ancestor_of(noeud)):
+			formes.append(noeud)
 	return formes
 
 
 func _decrire(formes: Array[Node]) -> Array:
 	var description: Array = []
 	for noeud in formes:
+		if noeud is ModeleAnime:
+			var fiche := (noeud as ModeleAnime).description
+			description.append(["ModeleAnime", {"fiche": fiche.resource_path}, {}])
+			continue
 		var mesh_instance := noeud as MeshInstance3D
 		var proprietes := {}
 		for propriete in mesh_instance.mesh.get_property_list():
@@ -130,6 +156,9 @@ func _description(lieu: String, numero: int, description: Array) -> void:
 	racine.name = "Reflet"
 	racine.set_meta(&"reflet", true)
 	for donnees: Array in description:
+		if str(donnees[0]) == "ModeleAnime":
+			_recreer_le_modele(racine, donnees[1] as Dictionary)
+			continue
 		var mesh_instance := MeshInstance3D.new()
 		mesh_instance.top_level = true
 		var mesh := ClassDB.instantiate(str(donnees[0])) as PrimitiveMesh
@@ -150,6 +179,22 @@ func _description(lieu: String, numero: int, description: Array) -> void:
 	nouvelles[cle] = Time.get_ticks_msec()
 
 
+# Le reflet d'un modèle animé : le même modèle, recréé d'après sa fiche (un nœud vide à sa place
+# si elle ne se charge pas : les formes gardent leur numéro).
+static func _recreer_le_modele(racine: Node3D, proprietes: Dictionary) -> void:
+	var chemin := str(proprietes.get("fiche", ""))
+	var fiche: DescriptionModele = null
+	if chemin.begins_with("res://") and ResourceLoader.exists(chemin):
+		fiche = load(chemin) as DescriptionModele
+	var modele := ModeleAnime.creer(racine, fiche)
+	if modele == null:
+		var vide := Node3D.new()
+		vide.top_level = true
+		racine.add_child(vide)
+		return
+	modele.top_level = true
+
+
 @rpc("any_peer", "call_remote", "unreliable_ordered")
 func _positions(lieu: String, numero: int, etat: Array) -> void:
 	var cle := "%d:%d" % [multiplayer.get_remote_sender_id(), numero]
@@ -159,11 +204,17 @@ func _positions(lieu: String, numero: int, etat: Array) -> void:
 	nouvelles[cle] = Time.get_ticks_msec()
 	var formes := (racine as Node).get_children()
 	for i in mini(formes.size(), etat.size()):
-		var mesh_instance := formes[i] as MeshInstance3D
+		var noeud := formes[i] as Node3D
 		var donnees := etat[i] as Array
-		mesh_instance.global_transform = donnees[0] as Transform3D
-		mesh_instance.visible = bool(donnees[1])
-		(mesh_instance.material_override as StandardMaterial3D).albedo_color = donnees[2] as Color
+		noeud.global_transform = donnees[0] as Transform3D
+		noeud.visible = bool(donnees[1])
+		if noeud is ModeleAnime:
+			if donnees.size() >= 6:
+				(noeud as ModeleAnime).suivre_a_distance(str(donnees[3]), float(donnees[4]),
+						float(donnees[5]))
+		elif noeud is MeshInstance3D:
+			var materiau := (noeud as MeshInstance3D).material_override as StandardMaterial3D
+			materiau.albedo_color = donnees[2] as Color
 
 
 @rpc("any_peer", "call_remote", "reliable")

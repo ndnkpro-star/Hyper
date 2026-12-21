@@ -18,6 +18,8 @@ const TAILLE_EN_BOULE: float = 0.7
 ## de l'animation « Cheer », figée.
 const POSE_BRAS_LEVES_SECOURS: String = "Cheer"
 const PART_POSE_SECOURS: float = 0.3
+## Le reflet d'un modèle en coop (suivre_a_distance) se recale au-delà de cet écart (s).
+const ECART_REFLET_MAX: float = 0.2
 
 # Les fichiers de modèles déjà chargés (chemin -> PackedScene). Sans cette mémoire, Godot
 # oublierait un modèle dès que le dernier ennemi qui l'utilise disparaît, et devrait le relire
@@ -382,6 +384,18 @@ func faire_briller(couleur: Color, force: float) -> void:
 		materiau.emission_enabled = force > 0.0
 		materiau.emission = couleur
 		materiau.emission_energy_multiplier = force
+
+
+# Le reflet d'un modèle chez un coéquipier (coop, RefletsReseau) : il joue l'animation « nom »
+# reçue, à cette vitesse, et se recale s'il s'est écarté de « position » (s) de plus d'un instant.
+func suivre_a_distance(nom: String, position_animation: float, vitesse: float) -> void:
+	if lecteur == null or not a_l_animation(nom):
+		return
+	lecteur.speed_scale = vitesse
+	if lecteur.current_animation != nom:
+		lecteur.play(nom, FONDU)
+	if absf(lecteur.current_animation_position - position_animation) > ECART_REFLET_MAX:
+		lecteur.seek(position_animation, true)
 
 
 # Arrête l'action en cours : il reprend tout de suite ses déplacements.

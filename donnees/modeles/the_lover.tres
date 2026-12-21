@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://canhowdq35dr5"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/allies/the_lover.glb"
+objets_caches_par_arme = {}
+anim_repos = "Vol"
+anim_marche = "Deplacement"
+anim_course = "Deplacement"
+vitesse_marche = 6.0
+vitesse_course = 9.5
+anim_roulade = ""
+anim_touche = "Touche"
+anim_mort = "Mort"
+anim_sort = "Tir"

@@ -1,5 +1,5 @@
 # the_lover.gd
-# THE LOVER (carte de l'élément Ébullition, étape 402) : un petit ange rose, allié du héros,
+# THE LOVER (carte de l'élément Ébullition, étape 402) : un petit ange qui vole, allié du héros,
 # appelé par le lancer du sort (AppelCompagnon). Il ne frappe pas au corps à corps : il cherche
 # d'abord un ABRI (l'ennemi le plus proche à au moins 5 m ; au bout de 4 s, il agit quand même),
 # puis :
@@ -12,6 +12,9 @@
 # (AmeliorationTheLover).
 # Étape 416 : pendant une canalisation, un cercle magique tourne sous lui et sous sa cible
 # (l'allié qui va être lié, ou l'ennemi visé par la flèche) : CercleCanalisation.
+# Étape 424 : son modèle de l'atelier 3D (the_lover.glb : ange blanc, ailes qui battent, arc doré)
+# et ses animations : Vol (repos), Deplacement, Tir (calé sur la flèche), Lien, Lien_tenu, Touche,
+# Mort.
 class_name TheLover
 extends CompagnonAmour
 
@@ -28,6 +31,18 @@ const RAYONS_ABRI: Array[float] = [3.0, 6.0]
 const DIRECTIONS_ABRI: int = 10
 const HAUTEUR_POITRINE: float = 0.9
 const PLEINE_VIE: float = 0.999
+# Avec son modèle : il vole (l'auréole monte vers 2 m) : sa barre de vie est au-dessus.
+const HAUTEUR_BARRE_MODELE: float = 2.2
+# Ses animations (modèle de l'atelier 3D, étape 424) et le moment où elles agissent : la flèche
+# part à 3,0 s de « Tir » (3,5 s en tout), la main se tend vers l'allié à 2,0 s de « Lien ».
+const ANIM_TIR: String = "Tir"
+const ANIM_LIEN: String = "Lien"
+const ANIM_LIEN_TENU: String = "Lien_tenu"
+const MOMENT_TIR: float = 3.0
+const MOMENT_LIEN: float = 2.0
+# Au lâcher, la pointe de la flèche du modèle : 1,25 m de haut, 0,59 m devant lui, 0,23 m sur
+# sa droite (mesuré par l'atelier) : la flèche du jeu part de là.
+const DEPART_FLECHE_MODELE: Vector3 = Vector3(0.23, 1.25, -0.59)
 
 var etat: Etat = Etat.ABRI
 var temps_etat: float = 0.0
@@ -169,10 +184,21 @@ func _commencer(action: Etat) -> void:
 		_montrer_la_canalisation(COULEUR_LIEN, r.canalisation_lien)
 		ChiffreDegats.afficher_texte(self, "Lien d'amour…", _couleur())
 		_marquer_la_cible(cible_lien, COULEUR_LIEN)
+		_jouer_cale(ANIM_LIEN, MOMENT_LIEN, r.canalisation_lien)
 	else:
 		_montrer_la_canalisation(COULEUR_OR, r.canalisation_fleche)
 		ChiffreDegats.afficher_texte(self, "Flèche du cataclysme…", COULEUR_OR)
 		_marquer_la_cible(_ennemi_le_plus_solide(), COULEUR_OR)
+		_jouer_cale(ANIM_TIR, MOMENT_TIR, r.canalisation_fleche)
+
+
+# Joue une animation de son modèle, accélérée ou ralentie pour que son « moment » (la flèche
+# lâchée, la main tendue) tombe à la fin de la canalisation, même si son réglage change.
+func _jouer_cale(nom: String, moment: float, canalisation: float) -> void:
+	if modele_anime == null or not modele_anime.a_l_animation(nom):
+		return
+	var longueur := modele_anime.lecteur.get_animation(nom).length
+	modele_anime.jouer_action(nom, longueur * canalisation / moment)
 
 
 func _changer_etat(nouvel_etat: Etat) -> void:
@@ -215,6 +241,10 @@ func _former_le_lien(r: AmeliorationTheLover) -> void:
 	_changer_etat(Etat.LIEN)
 	rayon_lien.visible = true
 	_placer_le_rayon()
+	# Il garde la main tendue vers l'allié lié pendant tout le lien.
+	if modele_anime != null and modele_anime.a_l_animation(ANIM_LIEN_TENU):
+		var tour := modele_anime.lecteur.get_animation(ANIM_LIEN_TENU).length
+		modele_anime.jouer_en_boucle(ANIM_LIEN_TENU, tour, r.duree_lien)
 
 
 # Un soin chaque seconde (à l'allié lié et à lui), jusqu'à la fin du lien.
@@ -240,6 +270,8 @@ func _finir_le_lien() -> void:
 			ses_statuts.retirer(r.statut_lien.tag)
 	cible_lien = null
 	rayon_lien.visible = false
+	if modele_anime != null and modele_anime.action == ANIM_LIEN_TENU:
+		modele_anime.arreter_action()
 	if not est_mort:
 		_changer_etat(Etat.REPOS)
 
@@ -290,6 +322,9 @@ func _tirer_la_fleche(r: AmeliorationTheLover) -> void:
 	if cible == null or r.attaque_fleche == null:
 		return
 	var depart := global_position + Vector3.UP * HAUTEUR_POITRINE
+	if modele_anime != null:
+		# La flèche part de la pointe de celle de son arc (lui-même regarde vers -Z).
+		depart = global_transform * DEPART_FLECHE_MODELE
 	# Étape 404 : ses dégâts valent 2 × les PV max du héros (le multiplicateur ramène les
 	# dégâts écrits dans l'attaque à ce montant).
 	var multiplicateur := _force()
@@ -303,11 +338,12 @@ func _tirer_la_fleche(r: AmeliorationTheLover) -> void:
 
 func _mettre_a_jour_visuel(delta: float) -> void:
 	super(delta)
-	# Il flotte et bat des ailes.
-	pivot.position.y = 0.12 + 0.06 * sin(temps_total * 3.0)
-	for i in ailes.size():
-		var cote := -1.0 if i == 0 else 1.0
-		ailes[i].rotation.y = cote * (0.5 + 0.3 * sin(temps_total * 10.0))
+	# Formes simples : il flotte et bat des ailes (son modèle le fait dans ses animations).
+	if modele_anime == null:
+		pivot.position.y = 0.12 + 0.06 * sin(temps_total * 3.0)
+		for i in ailes.size():
+			var cote := -1.0 if i == 0 else 1.0
+			ailes[i].rotation.y = cote * (0.5 + 0.3 * sin(temps_total * 10.0))
 	if boule.visible:
 		var r := reglages as AmeliorationTheLover
 		var duree := r.canalisation_lien if etat == Etat.CANALISE_LIEN else r.canalisation_fleche
@@ -347,6 +383,9 @@ func _construire_corps() -> void:
 		var forme := _ajouter_forme(aile, COULEUR_AILES, Vector3(0.2 * cote, 0.9, 0.22))
 		forme.scale = Vector3(0.9, 1.0, 0.3)
 		ailes.append(forme)
+
+
+func _construire_effets() -> void:
 	# La boule qui grossit pendant une canalisation (le cercle magique au sol : CercleCanalisation).
 	var forme_boule := SphereMesh.new()
 	forme_boule.radius = 0.12
@@ -355,6 +394,10 @@ func _construire_corps() -> void:
 	materiau_boule = boule.material_override as StandardMaterial3D
 	boule.visible = false
 	_construire_le_lien()
+
+
+func _hauteur_barre() -> float:
+	return HAUTEUR_BARRE_MODELE if modele_anime != null else HAUTEUR_BARRE
 
 
 # Le lien rose (caché tant qu'il n'y a pas de lien) : un cylindre posé en « top_level ».
@@ -398,6 +441,8 @@ func _quand_la_salle_change() -> void:
 		_finir_le_lien()
 	_changer_etat(Etat.ABRI)
 	a_un_point_abri = false
+	if modele_anime != null:
+		modele_anime.arreter_action()
 
 
 func _avant_de_partir() -> void:

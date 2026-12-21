@@ -12,6 +12,9 @@ extends Amelioration
 @export var part_vie: float = 0.4
 ## Temps (s) après sa mort avant qu'il puisse revenir.
 @export var delai_retour: float = 30.0
+## Son modèle 3D animé (étapes 424-425, fait par l'atelier 3D). Vide, ou fichier absent : il garde
+## ses formes simples.
+@export var modele: DescriptionModele
 
 
 func appliquer(joueur: Joueur) -> void:

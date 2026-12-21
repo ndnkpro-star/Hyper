@@ -2,11 +2,13 @@
 # La BASE des deux compagnons de l'élément Ébullition (Feu 7 + Eau 7, étape 402) : The Lover
 # (TheLover) et The Loved (TheLoved). Comme Âme sœur, c'est un corps (CharacterBody3D) ajouté
 # au joueur en « top_level » : il le suit de salle en salle, jusqu'à sa mort. Les ennemis
-# peuvent le viser et le frapper (groupe des alliés). Formes simples (capsules) pour l'instant.
+# peuvent le viser et le frapper (groupe des alliés). Son corps : le modèle 3D animé de sa carte
+# (AmeliorationCompagnon.modele, fait par l'atelier 3D, étapes 424-425), sinon des formes simples.
 # Ce script fait tout ce qui est commun : sa vie (une part des PV max du héros, × l'Os du
 # compagnon), sa barre, son nom, ses statuts, les coups reçus, sa mort, le suivi du héros, le
 # changement de salle et le chemin à prendre. Chaque compagnon remplace les « crochets » :
-# _agir(delta) (ce qu'il fait ; rend sa vitesse voulue), _construire_corps(), _degats_recus().
+# _agir(delta) (ce qu'il fait ; rend sa vitesse voulue), _construire_corps() (formes simples, sans
+# modèle), _construire_effets(), _taille_du_corps(), _hauteur_barre(), _degats_recus().
 # Sa mort est vue par AppelCompagnon (sur le joueur), qui le fait revenir 30 s plus tard.
 class_name CompagnonAmour
 extends CharacterBody3D
@@ -23,6 +25,10 @@ const INTERVALLE_CHEMIN: float = 0.3
 const DUREE_FLASH: float = 0.12
 const HAUTEUR_BARRE: float = 1.85
 const LARGEUR_BARRE: float = 0.8
+# Le voile posé sur son modèle quand il est touché (comme le flash des formes simples).
+const COULEUR_FLASH: Color = Color(1.0, 1.0, 1.0, 0.6)
+# Avec un modèle : il reste couché ce temps (s) après la fin de sa chute, avant de disparaître.
+const PAUSE_APRES_CHUTE: float = 0.5
 
 static var _materiau_flash: StandardMaterial3D = null
 
@@ -47,6 +53,8 @@ var etiquette: Label3D
 var statuts: Statuts
 # Les formes de son corps (pour le flash blanc quand il est touché).
 var formes: Array[MeshInstance3D] = []
+# Son modèle 3D animé (null : il n'a que ses formes simples).
+var modele_anime: ModeleAnime = null
 
 
 func _ready() -> void:
@@ -100,9 +108,24 @@ func _decalage_suivi() -> Vector3:
 	return Vector3(1.3, 0.0, 0.9)
 
 
-# Ses formes (sous « pivot ») : à remplir avec _ajouter_forme().
+# Ses formes simples (sous « pivot ») quand il n'a pas de modèle : à remplir avec _ajouter_forme().
 func _construire_corps() -> void:
 	pass
+
+
+# Ce qu'il a en plus de son corps, modèle ou pas (boule de canalisation, lien, bulle...).
+func _construire_effets() -> void:
+	pass
+
+
+# Sa forme de collision : rayon et hauteur (m) de sa capsule.
+func _taille_du_corps() -> Vector2:
+	return Vector2(0.3, 1.2)
+
+
+# La hauteur (m) de sa barre de vie (son nom est juste au-dessus).
+func _hauteur_barre() -> float:
+	return HAUTEUR_BARRE
 
 
 # Les dégâts qu'il reçoit vraiment (The Loved : -50 % pendant sa provocation).
@@ -171,6 +194,9 @@ func _subir(degats: float) -> void:
 	_mettre_a_jour_barre()
 	if vie <= 0.0:
 		_mourir()
+	elif modele_anime != null:
+		# Il recule sous le coup, sans couper ce qu'il est en train de faire (un tir, un lien...).
+		modele_anime.jouer_action(modele_anime.description.anim_touche, -1.0, false)
 
 
 # Il tombe et disparaît ; AppelCompagnon le voit (est_mort) et le fera revenir plus tard.
@@ -184,10 +210,24 @@ func _mourir() -> void:
 	etiquette.visible = false
 	ChiffreDegats.afficher_texte(joueur, "%s est tombé" % _nom(), _couleur())
 	var animation := create_tween()
-	animation.tween_property(pivot, "rotation:x", -PI * 0.5, 0.4)
-	animation.tween_interval(0.4)
+	if modele_anime != null:
+		# Son animation de mort (il tombe), un instant couché, puis il disparaît.
+		modele_anime.voiler(Color.TRANSPARENT)
+		modele_anime.mourir()
+		animation.tween_interval(_duree_de_la_chute() + PAUSE_APRES_CHUTE)
+	else:
+		animation.tween_property(pivot, "rotation:x", -PI * 0.5, 0.4)
+		animation.tween_interval(0.4)
 	animation.tween_property(pivot, "scale", Vector3.ONE * 0.01, 0.3)
 	animation.tween_callback(queue_free)
+
+
+# La durée (s) de l'animation de mort de son modèle.
+func _duree_de_la_chute() -> float:
+	var nom := modele_anime.description.anim_mort
+	if modele_anime.a_l_animation(nom):
+		return modele_anime.lecteur.get_animation(nom).length
+	return 0.4
 
 
 func _vie_max_voulue() -> float:
@@ -345,7 +385,11 @@ func _apparaitre() -> void:
 	add_child(CercleApparition.creer(_couleur(), 0.6))
 
 
-func _mettre_a_jour_visuel(_delta: float) -> void:
+func _mettre_a_jour_visuel(delta: float) -> void:
+	if modele_anime != null:
+		# Repos, ou déplacement selon sa vitesse (vol pour The Lover, marche ou course pour The Loved).
+		modele_anime.mettre_a_jour(delta, Vector2(velocity.x, velocity.z).length())
+		modele_anime.voiler(COULEUR_FLASH if temps_flash > 0.0 else Color.TRANSPARENT)
 	var voile: Material = _flash() if temps_flash > 0.0 else null
 	for forme in formes:
 		if forme.material_overlay != voile:
@@ -389,29 +433,34 @@ static func _flash() -> StandardMaterial3D:
 	return _materiau_flash
 
 
-# La fabrique : sa forme de collision, son corps, son nom, sa barre de vie, ses statuts.
+# La fabrique : son corps (modèle ou formes simples), sa forme de collision, son nom, sa barre
+# de vie, ses statuts.
 func _construire() -> void:
-	var forme := CapsuleShape3D.new()
-	forme.radius = 0.3
-	forme.height = 1.2
-	collision = CollisionShape3D.new()
-	collision.shape = forme
-	collision.position.y = 0.6
-	add_child(collision)
 	pivot = Node3D.new()
 	add_child(pivot)
-	_construire_corps()
+	modele_anime = ModeleAnime.creer(pivot, reglages.modele if reglages != null else null)
+	if modele_anime == null:
+		_construire_corps()
+	_construire_effets()
+	var taille := _taille_du_corps()
+	var forme := CapsuleShape3D.new()
+	forme.radius = taille.x
+	forme.height = taille.y
+	collision = CollisionShape3D.new()
+	collision.shape = forme
+	collision.position.y = taille.y / 2.0
+	add_child(collision)
 	_construire_barre()
 	statuts = Statuts.new()
 	statuts.name = "Statuts"
-	statuts.hauteur_textes = HAUTEUR_BARRE + 0.55
+	statuts.hauteur_textes = _hauteur_barre() + 0.55
 	add_child(statuts)
 	add_to_group(Ennemi.GROUPE_ALLIES)
 
 
 func _construire_barre() -> void:
 	barre = Node3D.new()
-	barre.position.y = HAUTEUR_BARRE
+	barre.position.y = _hauteur_barre()
 	add_child(barre)
 	var fond := MeshInstance3D.new()
 	var forme_fond := QuadMesh.new()
@@ -433,5 +482,5 @@ func _construire_barre() -> void:
 	etiquette.pixel_size = 0.01
 	etiquette.modulate = _couleur()
 	etiquette.text = _nom()
-	etiquette.position.y = HAUTEUR_BARRE + 0.22
+	etiquette.position.y = _hauteur_barre() + 0.22
 	add_child(etiquette)
