@@ -229,6 +229,9 @@ const RAYON_CIBLE: float = 0.4
 # Cumuls en plus pour un élément précis : { Element -> nombre }. Rempli pendant la partie
 # par les niveaux du combo (ex. Combo d'eau 2 : { eau -> 1 } sur le dernier coup).
 var cumuls_par_element: Dictionary = {}
+# Le fichier de l'attaque d'origine, pour une copie (qui n'a pas de fichier à elle) : en coop,
+# le serveur envoie ce chemin pour la copie plus rapide d'un boss en colère (étape 426).
+var chemin_original: String = ""
 
 
 # Le geste à jouer : celui choisi dans l'Inspecteur, sinon deviné d'après la zone touchée.
@@ -252,6 +255,7 @@ func copier() -> Attaque:
 	copie.elements = elements.duplicate()
 	copie.statuts_lanceur = statuts_lanceur.duplicate()
 	copie.cumuls_par_element = cumuls_par_element.duplicate()
+	copie.chemin_original = resource_path if not resource_path.is_empty() else chemin_original
 	return copie
 
 

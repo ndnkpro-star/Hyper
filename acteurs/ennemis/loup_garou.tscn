@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dlj54hnswvttj" path="res://acteurs/ennemis/loup_glaces.tscn" id="5_loup"]
 [ext_resource type="Resource" uid="uid://b3xxxbt204i2h" path="res://donnees/statuts/fureur.tres" id="6_fureur"]
 [ext_resource type="Resource" uid="uid://cxbu12xjeka5q" path="res://donnees/modeles/loup_garou.tres" id="7_modele"]
+[ext_resource type="Script" uid="uid://vffc47n7tr4" path="res://acteurs/effets/souffle_givre_loup.gd" id="8_souffle"]
 
 [sub_resource type="Resource" id="Attaque_morsure"]
 script = ExtResource("2_attaque")
@@ -131,3 +132,7 @@ mesh = SubResource("CapsuleMesh_loup_garou")
 
 [node name="PointsDeVie" parent="."]
 maximum = 4666.0
+
+[node name="SouffleGivre" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+script = ExtResource("8_souffle")

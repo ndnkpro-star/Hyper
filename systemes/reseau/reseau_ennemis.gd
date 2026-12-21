@@ -175,6 +175,9 @@ func _serveur_envoyer_ennemis() -> void:
 		var menace := ennemi.etat == Ennemi.Etat.PREPARATION or ennemi.etat == Ennemi.Etat.ACTIVE
 		if menace and ennemi.attaque_en_cours != null:
 			chemin_attaque = ennemi.attaque_en_cours.resource_path
+			# (La copie plus rapide d'un boss en colère n'a pas de fichier : celui de l'original.)
+			if chemin_attaque.is_empty():
+				chemin_attaque = ennemi.attaque_en_cours.chemin_original
 		# Ses statuts (communs à tous les joueurs) : [chemin, cumuls, temps restant].
 		var statuts_vrai: Array = []
 		for valeur in ennemi.statuts.actifs.values():

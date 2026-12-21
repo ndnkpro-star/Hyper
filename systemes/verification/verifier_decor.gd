@@ -90,6 +90,7 @@ func _verifier() -> void:
 		printerr("VERIF partie, ", salle.name, " : ", _decrire(salle))
 	await _essayer_les_boss()
 	await _essayer_les_compagnons()
+	_verifier_le_souffle_du_loup()
 	_pas_a_pas(MONDES[0], PLEIN_AIR, ETAPES_PLEIN_AIR)
 	_pas_a_pas(MONDES[1], CONSTRUCTEUR, ETAPES_DONJON)
 	for chemin_monde in MONDES:
@@ -400,6 +401,23 @@ func _essayer_les_compagnons() -> void:
 		if is_instance_valid(compagnon):
 			compagnon.queue_free()
 	await get_tree().process_frame
+
+
+# Le souffle de glace du Loup-garou (étape 426) : le fichier de l'atelier se charge-t-il, avec
+# ses 2 animations ? (Le boss le joue lui-même pendant « VERIF boss ».)
+func _verifier_le_souffle_du_loup() -> void:
+	var scene := load("res://modeles/effets/souffle_glace.glb") as PackedScene
+	if scene == null:
+		printerr("VERIF souffle du loup-garou : fichier introuvable")
+		return
+	var effet := scene.instantiate()
+	var animations: Array[String] = []
+	for noeud in effet.find_children("*", "AnimationPlayer", true, false):
+		for nom in (noeud as AnimationPlayer).get_animation_list():
+			animations.append(str(nom))
+	var formes := effet.find_children("*", "MeshInstance3D", true, false).size()
+	printerr("VERIF souffle du loup-garou : ", formes, " formes, animations ", animations)
+	effet.free()
 
 
 # Toutes ses recharges (« temps_avant_... ») à 0 : il choisit tout de suite une autre attaque.
