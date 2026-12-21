@@ -300,6 +300,11 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 424 : modèle 3D de The Lover (atelier 3D : ange qui vole, arc, 7 animations calées sur ses canalisations).
   - [x] Étape 425 : modèle 3D de The Loved (atelier 3D : gros ours rose de 2,5 m).
   - [x] Étape 426 : souffle de glace du Loup-garou (effet visuel de l'atelier 3D).
+  - [x] Étape 427 : Marché noir (0,7 s entre ses boules de feu), duel après 15 salles parfaites.
+  - [x] Étape 428 : carte The Loved 2 (zone de soin × 2, canalisation de 3 s qui recharge le sort du héros).
+  - [x] Étape 429 : Taijutsu (Rafale à la vitesse d'attaque, rectangle 2 × 1 m, Poing final 40 ; Double jab 2 m ;
+    chocs « au billard » de la Prise de lutte).
+  - [x] Étape 430 : 3e spéciale du Taijutsu, la Poursuite lunaire.
   - [ ] Arène du Marché noir (bazar de nuit : étals, tapis, lanternes violettes, marchands fantômes) : modèles à faire
     dans l'atelier 3D, puis à intégrer.
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du

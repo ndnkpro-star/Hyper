@@ -554,3 +554,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   dans les passages étroits. En coop, les coéquipiers voient les vrais modèles par les « reflets » (animation recalée si
   elle dérive de plus de 0,2 s) : de petits décalages sont possibles. Le souffle du Loup-garou fait des ombres au sol
   (elles aident à voir le nuage descendre) : les couper si le téléphone rame pendant le combat.
+- **Notes du 21/12/2026 (étapes 427 à 430)** : chiffres de Claude à régler en jouant : The Loved 2 (200 dégâts encaissés
+  pour la canalisation ; « réduit de 100 % » compris comme « sort rechargé d'un coup ») ; Poing final (40, 5 m) ;
+  chocs de la Prise de lutte (rebond 0,3, masse = taille × 1,5 pour une élite, chaque ennemi frappé une fois par
+  lancer ; en coop, les chocs en chaîne ne se font que chez le joueur qui a lancé) ; Poursuite lunaire (ennemi projeté
+  depuis 3 s au plus, réapparition à 1,3 m derrière lui : près d'un pilier, le héros peut atterrir de l'autre côté).

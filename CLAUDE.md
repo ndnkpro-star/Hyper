@@ -1018,6 +1018,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   tout allié qui a des PV doit avoir `vie`, `vie_max`, `soigner(montant)` et `statuts`. Provocation : `Provocation`
   (static, meta `provoque_par` sur l'ennemi, lue au début d'`Ennemi._choisir_cible()`) : tout nouveau choix de cible
   d'un ennemi doit la respecter.
+  The Loved 2 (étape 428) : même classe `AmeliorationTheLoved` (`degats_pour_canalisation`, `duree_canalisation`,
+  `part_recharge_rendue`) ; `AppelCompagnon._changer_de_carte` garde le compagnon si le script est le même (réglages
+  seulement) ; canalisation = `CanalisationLoved` (`acteurs/allies/canalisation_loved.gd`, RefCounted gardé par
+  `TheLoved.canalisation`, cercles `CercleCanalisation`). Prérequis « l'un OU l'autre » : `Bonus.autre_element_des_bonus_requis`.
   Modèles de l'atelier 3D (étapes 424-426) : `AmeliorationCompagnon.modele` (fiche `donnees/modeles/the_lover.tres` /
   `the_loved.tres`, fichiers `modeles/allies/`) → `CompagnonAmour.modele_anime` (sous `pivot` ; sans fichier, formes
   simples de `_construire_corps()`) ; crochets `_construire_effets()` (bulle, lien, boule : avec ou sans modèle),
@@ -1108,6 +1112,15 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   « geste|animation|durée d'un tour ». Étape 423 : `ModeleAnime.lever_les_bras(duree)` (`DescriptionModele.anim_bras_leves`
   « Bras_leves », sinon « Cheer » figé) : `SoleilEmbrasement`, `VolDeFeu`, envol de `MarcheNoirBoss` (sa fiche a aussi
   `bras_leves.glb`). Tout nouveau .glb d'animations seules : `modeles/animations/` + `.import` + texture à côté.
+  Étape 429 : `CombatJoueur.vitesse_du_coup()` (statuts × Cadence pour le combo et la Rafale) = LA vitesse d'un coup du
+  héros (jeu, animation `jouer_attaque`, coop `_action`) ; `Attaque.attaque_finale` (lancée en CHARGEE quand la Rafale
+  s'arrête, comptée par `Arme.attaques_de_la_partie`) ; `combat_joueur.gd` est à 994 lignes : nouveau comportement
+  ailleurs. Chocs de la Lutte : `ChocsPhysiques` (`acteurs/ennemis/chocs_physiques.gd`, static : `masse(ennemi)`,
+  `apres_le_choc(...)`, `distance_de_vol(vitesse)`) ; `ChuteLutte` relance l'ennemi heurté (dictionnaire `frappes`
+  partagé : un coup par ennemi et par lancer). Étape 430 : `ProjectionEnnemi` retient `lanceur`, `moment`, `par_un_combo`
+  (`ReactionCoup` passe `par_combo`) ; `ProjectionEnnemi.dernier_projete(joueur, memoire)` / `arreter(cible)` (coop :
+  `Reseau.envoyer_recul` à zéro) ; Poursuite lunaire = `TechniquePoursuite` (`poursuite.tscn`, spéciale
+  `poursuite_lunaire.tres`).
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
   « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`

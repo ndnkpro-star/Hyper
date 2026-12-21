@@ -7283,3 +7283,54 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
    provoquer, puis lance un sort pour sa zone de soin.
 3. **Souffle** : menu des outils, section des ennemis, bouton du Loup-garou. Éloigne-toi un peu (plus de 3,5 m) : quand
    il prépare son Souffle de givre, des flocons tournent autour de sa tête ; puis le nuage de neige part vers toi.
+
+## Étapes 427 à 430 : tes notes (The Loved 2, Marché noir, Taijutsu) (21/12/2026)
+
+**Ce qu'on a fait**
+- **Étape 427** : le Marché noir laisse **0,2 s de plus** entre ses boules de feu (une toutes les 0,7 s au lieu de 0,5) ;
+  la salle du **duel du Marché noir** n'apparaît plus qu'après **15 salles parfaites** dans la partie (7 avant).
+- **Étape 428** : nouvelle carte **The Loved 2** (après The Loved + Feu **ou** Eau niveau 10). C'est le même ours, mieux
+  réglé : sa **zone de soin est 2 fois plus grande** (6 m), et quand il a **encaissé 200 dégâts**, il se plante et lance
+  une **canalisation de 3 s** vers le héros (cercles magiques, rayon rose), que rien n'interrompt : à la fin, **ton sort
+  est rechargé** d'un coup.
+- **Étape 429** : Taijutsu.
+  - La **Rafale** suit toute ta **vitesse d'attaque** (Cadence comprise) ; sa zone est un **rectangle de 2 m sur 1 m** ;
+    quand tu **lâches** le bouton, elle finit par un **Poing final** (40 dégâts, projette à 5 m).
+  - Le **Double jab** fonce de **2 m** (au lieu de 1).
+  - La **Prise de lutte** joue au **billard** : si l'ennemi lancé en heurte un autre, **dégâts × 2**, et **les deux
+    continuent de voler** (le plus lourd bouge moins ; un boss ne bouge pas).
+- **Étape 430** : 3e spéciale du Taijutsu, la **Poursuite lunaire** 🌙 (recharge 4 s) : téléportation **derrière le
+  dernier ennemi que tu as projeté** (d'abord un ennemi projeté par un coup du combo), il **s'arrête net**, et tu
+  enchaînes un **Balayage lunaire × 3** (36 dégâts tout autour).
+
+**Notions apprises**
+- **Une petite physique de billard** : quand deux boules se cognent, on garde la **quantité de mouvement** (masse ×
+  vitesse) : le choc se calcule seulement le long de la ligne qui relie les deux centres. Avec un **coefficient de
+  rebond** (0 = elles restent collées, 1 = rebond parfait ; ici 0,3), la boule lourde bouge peu, la légère part loin.
+  Un boss a une masse « infinie » : c'est un mur qui renvoie le lancé.
+- **D'une vitesse à une distance** : un ennemi projeté freine de 20 m/s chaque seconde ; il parcourt donc
+  vitesse² ÷ (2 × 20) mètres. C'est ce qui permet de transformer la vitesse d'après le choc en « distance de vol ».
+- **Retenir qui a fait quoi** : pour savoir quel ennemi poursuivre, chaque ennemi projeté garde une petite fiche (qui l'a
+  projeté, à quelle heure, par quel coup). La spéciale lit ces fiches et choisit.
+- **Une carte « 2 » qui améliore sans remplacer** : The Loved 2 garde le même ours (place, PV, chrono de retour) et
+  change seulement ses **réglages**.
+
+**Comment tester (éditeur Godot)**
+1. FERME Godot avant le Pull, puis rouvre-le (nouvelles classes : `CanalisationLoved`, `ChocsPhysiques`,
+   `TechniquePoursuite`).
+2. **The Loved 2** : salle d'essai, menu des outils, section des cartes : prends « The Loved » puis « The Loved 2 » (la
+   salle d'essai ne demande pas le niveau 10 ; si elle refuse la carte, prends d'abord des cartes de Feu et d'Eau :
+   l'Ébullition demande Feu 7 + Eau 7). Pose quelques ennemis : quand l'ours a pris 200 dégâts, il s'arrête, un
+   rayon rose va de lui à toi avec deux cercles magiques ; 3 s plus tard : « Sort rechargé ! » (lance ton sort avant pour
+   le voir). Sa zone de soin doit être 2 fois plus large qu'avant.
+3. **Taijutsu** : au hub, maître d'armes, choisis « Taijutsu », puis va dans la salle d'essai.
+   - **Rafale** : tiens le bouton d'attaque : poings en boucle, puis lâche : un gros **Poing final** qui projette.
+     Prends la carte **Cadence** : les poings vont plus vite.
+   - **Double jab** : le 2e jab te fait avancer de 2 m.
+   - **Prise de lutte** (maître d'armes) : pose 3 ou 4 ennemis en ligne ; lance-en un sur les autres : « Choc ×2 ! », et
+     ceux qui sont heurtés volent à leur tour.
+   - **Poursuite lunaire** (maître d'armes) : projette un ennemi (Paume du dragon, Poing final…), puis appuie aussitôt
+     sur la spéciale : tu apparais derrière lui, il s'arrête net et prend le balayage. Sans ennemi projeté : « Aucun
+     ennemi projeté » et la spéciale reste prête.
+4. **Marché noir** : menu des outils, liste des ennemis, le boss « Marché noir » : pendant son envol, ses boules partent une par
+   une, un peu plus espacées.

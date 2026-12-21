@@ -242,7 +242,7 @@ rien en main (bouclier et épée cachés, `DescriptionModele.objets_caches_par_a
 comme au foot, qui projette l'ennemi). Chiffres de Claude (à régler au peaufinage) :
 | Coup | Débloqué à | Effet |
 |---|---|---|
-| 👊 Double jab éclair | dès le départ (combo 1) | 2 jabs éclair (7 dégâts chacun), le 2e avance |
+| 👊 Double jab éclair | dès le départ (combo 1) | 2 jabs éclair (7 dégâts chacun), le 2e fonce de **2 m** (1 m avant l'étape 429) |
 | 🦶 Balayage lunaire | dès le départ (combo 2) | balayage bas tout autour (12) ; **sans la chute** (choix de la personne) |
 | 🐉 Paume du dragon | dès le départ (combo 3) | projette l'ennemi à 6 m (16) ; s'il en heurte un autre : 10 dégâts et Sonné aux deux |
 | Uppercut céleste | 30 utilisations | l'ennemi est **En l'air** 1 s (immobile, +25 % de dégâts reçus) (14) |
@@ -257,6 +257,11 @@ comme au foot, qui projette l'ennemi). Chiffres de Claude (à régler au peaufin
 **planté sur place** (il ne marche plus), le joystick sert seulement à **l'orienter**, et il enchaîne des coups de
 poing en boucle (2 frappes de 4,5 dégâts toutes les 0,24 s, sur 1,7 m devant lui). La rafale part dès que la charge
 est pleine (0,35 s) et dure tant qu'on tient, sans limite (`Attaque.repetee_tant_que_tenue`).
+**Étape 429 (demande du 21/12/2026)** : le rythme des poings suit **toute la vitesse d'attaque du héros** (statuts,
+Transformateur… et maintenant aussi la carte Cadence : `CombatJoueur.vitesse_du_coup()`, la même pour le jeu,
+l'animation et les coéquipiers) ; la zone est un **rectangle de 2 m de long sur 1 m de large** devant lui ; quand on
+**lâche** le bouton, la rafale finit par un **Poing final** : **40 dégâts**, projette l'ennemi à **5 m**
+(`Attaque.attaque_finale`, compté comme l'attaque chargée).
 
 **Spéciale de base : la Marque de rappel** 🌀 (idée de la personne) : 1er appui = une **marque** lumineuse au sol, à
 ses pieds (la spéciale reste prête) ; 2e appui = il est **téléporté sur la marque** (fumée au départ et à l'arrivée),
@@ -268,6 +273,18 @@ puis le **lance sur l'ennemi le plus proche** (8 m, devant de préférence ; sin
 contre un mur ou un ennemi, ou fin du vol) : **20 dégâts et Sonné** à tous les ennemis à 2,2 m, le lancé compris.
 Un boss (ou mini-boss) ne se soulève pas : il prend un coup **× 3**. Personne à saisir : la spéciale est rendue.
 Recharge 8 s.
+**Étape 429 (demande du 21/12/2026) : chocs « au billard »** : si le lancé **heurte un ennemi en vol**, c'est un
+**CHOC** : dégâts **× 2** (40) et Sonné autour, et **les deux continuent d'être projetés**. Petite physique
+(`ChocsPhysiques`) : chaque ennemi a une **masse** (sa taille ; × 1,5 pour une élite ; plus lourd s'il résiste au
+recul ; un boss = immobile), et le choc échange l'élan comme deux boules (rebond 0,3) : le heurté part devant, le
+lancé le suit plus lentement (ou rebondit sur un boss). Le heurté peut à son tour en heurter un autre (chaîne).
+Chaque ennemi n'est frappé **qu'une fois par lancer** (pas de dégâts sans fin).
+
+**3e spéciale (au choix) : la Poursuite lunaire** 🌙 (étape 430, demande du 21/12/2026) : le héros se **téléporte
+derrière le dernier ennemi qu'il a projeté** (depuis moins de 3 s ; s'il y en a plusieurs, **d'abord celui qu'un coup
+du combo a projeté**, puis le plus récent), l'**arrête net** dans son vol, puis enchaîne aussitôt le **Balayage
+lunaire × 3** (36 dégâts, tout autour, sans recul). Recharge **4 s**. Aucun ennemi projeté : message « Aucun ennemi
+projeté » et la spéciale reste prête. Qui a projeté, quand et par quel coup : retenu par `ProjectionEnnemi`.
 
 **Animations** : chaque coup a son nom d'animation (`Attaque.animation`, ex. « Taijutsu_Uppercut »), faites dans
 **l'atelier 3D** sur le squelette du chevalier, toutes dans `res://modeles/animations/taijutsu.glb`
@@ -1859,6 +1876,12 @@ héros :
       de diamètre autour de lui : **30 PV/s pendant 6 s** au héros et aux alliés dedans (il y reste).
     - En coop : les deux sont vus des coéquipiers (reflets) mais la provocation ne change rien aux ennemis du serveur
       (voir PEAUFINAGE).
+    - **🛡 The Loved 2** (étape 428, demande du 21/12/2026) : après **The Loved** + **Feu OU Eau niveau 10** (nouveau
+      prérequis `Bonus.autre_element_des_bonus_requis` : « l'un ou l'autre »). C'est le MÊME Loved, mieux réglé (la
+      carte remplace ses réglages sans le renvoyer) : **zone de soin 2 fois plus grande** (6 m de diamètre) ; et quand
+      il a **encaissé 200 dégâts**, il lance une **canalisation de 3 s, ininterrompable** (cercles sous lui et sous le
+      héros, rayon rose de lui au héros) : à la fin, **le sort du héros est rechargé** (« réduit de 100 % » : prêt
+      tout de suite ; s'il l'était déjà, rien). Pendant ce temps, il reste sur place (provocation en pause).
 
 - **Lot du 19/12/2026 (étapes 404 à 407)** :
   - **Réglages (étape 404)** : Combat doré = **+100 or** à la fin de la salle ; la **flèche-cœur** de The Lover fait
