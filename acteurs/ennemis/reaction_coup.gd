@@ -76,13 +76,16 @@ static func reagir(cible: Ennemi, coup: Coup) -> void:
 	# Un coup qui PROJETTE (la Boule de feu, étape 406) : après le coup (dégâts et recul posés,
 	# l'ennemi peut-être vaincu), il s'envole (ProjectionEnnemi).
 	if coup.projection > 0.0:
-		noeud._projeter_apres_le_coup.call_deferred(direction, coup.projection, coup.source)
+		var par_combo := coup.partie == Arme.Partie.COMBO and coup.source is Joueur
+		noeud._projeter_apres_le_coup.call_deferred(direction, coup.projection, coup.source,
+			par_combo)
 
 
 # (Différé : le coup est fini.) La source a pu disparaître entre-temps : Variant.
-func _projeter_apres_le_coup(direction: Vector3, distance: float, source: Variant) -> void:
+func _projeter_apres_le_coup(direction: Vector3, distance: float, source: Variant,
+		par_combo: bool) -> void:
 	var lanceur: Node3D = source as Node3D if is_instance_valid(source) else null
-	ProjectionEnnemi.projeter(ennemi, direction, distance, lanceur)
+	ProjectionEnnemi.projeter(ennemi, direction, distance, lanceur, par_combo)
 
 
 # D'où vient le coup : sa direction, sinon du frappeur vers l'ennemi.

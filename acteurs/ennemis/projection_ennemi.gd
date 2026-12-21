@@ -8,6 +8,9 @@
 # Les boss, mini-boss et morceaux de boss ne sont pas projetés... sauf si le coup les a achevés :
 # un ennemi vaincu est toujours projeté (son corps vole, sans physique, jusqu'au 1er mur).
 # Un nœud « ProjectionEnnemi » est ajouté à l'ennemi la 1re fois (puis réutilisé).
+# Étape 430 : il retient QUI l'a projeté, QUAND, et si c'était un coup du combo du héros : la
+# Poursuite lunaire (spéciale du Taijutsu) cherche ainsi le dernier ennemi projeté par le héros
+# (dernier_projete()), et l'arrête net (arreter()).
 class_name ProjectionEnnemi
 extends Node
 
@@ -32,6 +35,10 @@ var hauteur_posee: float = 0.0
 var vaincu: bool = false
 var depart: Vector3 = Vector3.ZERO
 var arrivee: Vector3 = Vector3.ZERO
+# Qui l'a projeté, quand (Time.get_ticks_msec), et si c'était un coup du combo (étape 430).
+var lanceur: Node3D = null
+var moment: int = 0
+var par_un_combo: bool = false
 
 
 # Peut-on projeter cet ennemi ? Vaincu : oui (sauf un morceau de boss) ; vivant : pas un boss.
@@ -45,8 +52,10 @@ static func peut_projeter(cible: Ennemi) -> bool:
 	return not cible is Boss and cible.peut_etre_touche()
 
 
-# Projette « cible » dans le sens « sens » (au sol), sur « distance » m.
-static func projeter(cible: Ennemi, sens: Vector3, distance: float, source: Node3D = null) -> void:
+# Projette « cible » dans le sens « sens » (au sol), sur « distance » m. « par_combo » : c'est un
+# coup du combo du héros qui l'a projeté (ReactionCoup le dit).
+static func projeter(cible: Ennemi, sens: Vector3, distance: float, source: Node3D = null,
+		par_combo: bool = false) -> void:
 	if distance <= 0.0 or not peut_projeter(cible):
 		return
 	var direction := Vector3(sens.x, 0.0, sens.z)
@@ -58,7 +67,51 @@ static func projeter(cible: Ennemi, sens: Vector3, distance: float, source: Node
 		noeud.name = NOM_NOEUD
 		noeud.ennemi = cible
 		cible.add_child(noeud)
+	noeud.lanceur = source
+	noeud.moment = Time.get_ticks_msec()
+	noeud.par_un_combo = par_combo
 	noeud._commencer(direction.normalized(), distance, source)
+
+
+## Le dernier ennemi (encore debout) projeté par « joueur » depuis moins de « memoire » secondes,
+## en préférant ceux qu'un coup de son COMBO a projetés ; null s'il n'y en a pas.
+static func dernier_projete(joueur: Node3D, memoire: float) -> Ennemi:
+	var meilleur: ProjectionEnnemi = null
+	var maintenant := Time.get_ticks_msec()
+	for objet in joueur.get_tree().get_nodes_in_group(TechniqueCoup.GROUPE_CIBLES):
+		var ennemi := objet as Ennemi
+		if ennemi == null or ennemi.etat == Ennemi.Etat.MORT or not ennemi.peut_etre_touche():
+			continue
+		var noeud := ennemi.get_node_or_null(NOM_NOEUD) as ProjectionEnnemi
+		if noeud == null or noeud.lanceur != joueur or noeud.moment == 0:
+			continue
+		if maintenant - noeud.moment > memoire * 1000.0:
+			continue
+		if meilleur == null or noeud._passe_avant(meilleur):
+			meilleur = noeud
+	return meilleur.ennemi if meilleur != null else null
+
+
+## Arrête net le vol de « cible » (s'il vole) : plus d'élan, il retombe sur place.
+static func arreter(cible: Ennemi) -> void:
+	if not is_instance_valid(cible):
+		return
+	cible.recul = Vector3.ZERO
+	# Coop : le vrai ennemi (sur le serveur) s'arrête aussi.
+	if cible.miroir:
+		Reseau.envoyer_recul(cible, Vector3.ZERO)
+	var noeud := cible.get_node_or_null(NOM_NOEUD) as ProjectionEnnemi
+	if noeud != null and not noeud.vaincu:
+		noeud.temps = noeud.duree
+		noeud._poser_hauteur(0.0)
+		noeud.set_physics_process(false)
+
+
+# Ce vol-ci passe-t-il avant « autre » ? Un coup du combo d'abord, puis le plus récent.
+func _passe_avant(autre: ProjectionEnnemi) -> bool:
+	if par_un_combo != autre.par_un_combo:
+		return par_un_combo
+	return moment > autre.moment
 
 
 func _commencer(direction: Vector3, distance: float, source: Node3D) -> void:

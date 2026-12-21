@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="SpecialeArme" format=3 uid="uid://b7qku616f4vb1"]
+
+[ext_resource type="Script" uid="uid://d2nslux2r5fay" path="res://systemes/combat/speciale_arme.gd" id="1_speciale"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+[ext_resource type="PackedScene" uid="uid://ch3uinyqxfmub" path="res://acteurs/joueur/taijutsu/poursuite.tscn" id="3_technique"]
+
+[sub_resource type="Resource" id="Attaque_poursuite"]
+script = ExtResource("2_attaque")
+nom = "Poursuite lunaire"
+description = "Téléporté derrière l'ennemi projeté."
+degats = 36.0
+recul = 0.0
+portee = 2.0
+angle = 360.0
+duree_preparation = 0.12
+duree_active = 0.2
+duree_recuperation = 0.28
+avancee = 0.0
+facteur_deplacement = 0.2
+couleur = Color(0.75, 0.85, 1, 1)
+geste = 9
+animation = "Taijutsu_Balayage"
+scene_technique = ExtResource("3_technique")
+
+[resource]
+script = ExtResource("1_speciale")
+icone = "🌙"
+description = "Te téléporte derrière le dernier ennemi que tu as projeté (d'abord ceux du combo), l'arrête net et enchaîne un Balayage lunaire × 3 (36)."
+attaque = SubResource("Attaque_poursuite")
+recharge = 4.0
