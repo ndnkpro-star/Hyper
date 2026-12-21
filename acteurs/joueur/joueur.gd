@@ -164,6 +164,8 @@ var roulait: bool = false
 var marche_glissee: Vector3 = Vector3.ZERO
 # Vrai si le modèle faisait un saut périlleux à l'image d'avant (pour le remettre droit après).
 var sautait: bool = false
+# Le geste pendant la charge de l'attaque chargée (le Tourbillon de l'épée, étape 431).
+var geste_charge: GesteCharge = GesteCharge.new()
 
 @onready var points_de_vie: PointsDeVie = $PointsDeVie
 @onready var corps: MeshInstance3D = $Corps
@@ -677,6 +679,7 @@ func _animer_modele(delta: float, teinte: Color) -> void:
 		modele_anime.arreter_action()
 	roulait = roulade.en_cours
 	modele_anime.mettre_a_jour(delta, Vector2(velocity.x, velocity.z).length())
+	geste_charge.suivre(self, delta)
 	# Le saut périlleux arrière d'une attaque (Parchemin explosif) : un tour vers l'arrière, en l'air
 	# (sin(PI × avancée) : 0 au départ, 1 au milieu, 0 à l'arrivée).
 	var saut := combat.avancee_saut_perilleux()

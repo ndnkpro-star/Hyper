@@ -413,6 +413,17 @@ func _auras(chemins: PackedStringArray) -> void:
 		coequipier.montrer_auras(chemins)
 
 
+# Un geste du héros joué hors d'un coup (la charge du Tourbillon, étape 431), montré aux autres
+# joueurs : « tour » > 0 = en boucle (un tour toutes les « tour » secondes), pendant « duree » s.
+func partager_geste(animation: String, tour: float, duree: float) -> void:
+	if not est_connecte():
+		return
+	var texte := "%d|%s" % [int(Attaque.Geste.AUTOMATIQUE), animation]
+	if tour > 0.0:
+		texte += "|%.3f" % tour
+	_action.rpc("attaque", texte, duree)
+
+
 @rpc("any_peer", "call_remote", "reliable")
 func _action(nom: String, chemin: String, valeur: float) -> void:
 	var coequipier := _coequipier(multiplayer.get_remote_sender_id())

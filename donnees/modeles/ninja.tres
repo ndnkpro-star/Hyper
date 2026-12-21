@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_script")
-animations_en_plus = PackedStringArray("res://modeles/animations/taijutsu.glb", "res://modeles/animations/bras_leves.glb")
+animations_en_plus = PackedStringArray("res://modeles/animations/taijutsu.glb", "res://modeles/animations/bras_leves.glb", "res://modeles/animations/epee.glb")
 anim_coup_de_poing = "Taijutsu_Poing"
 anim_coup_de_pied = "Taijutsu_Pied"
 fichier = "res://modeles/kaykit/voleur_capuche.glb"

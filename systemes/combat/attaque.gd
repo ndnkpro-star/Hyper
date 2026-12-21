@@ -216,6 +216,11 @@ const RAYON_CIBLE: float = 0.4
 ## 3D, voir DescriptionModele.animations_en_plus). Jouée si son modèle l'a ; sinon, celle du geste.
 ## Le coup doit y porter au « moment du coup » de la fiche (40 % de l'animation).
 @export var animation: String = ""
+## Pendant qu'on CHARGE cette attaque chargée (étape 431, le Tourbillon de l'épée : animations de
+## l'atelier 3D) : l'animation de la charge (calée pour finir quand la charge est pleine), puis
+## celle de la charge tenue, en boucle, tant que le bouton reste appuyé (GesteCharge).
+@export var animation_charge: String = ""
+@export var animation_charge_tenue: String = ""
 
 @export_group("Technique (Taijutsu)")
 ## Rafale (étape 418, attaque chargée) : part dès qu'elle est chargée, puis sa phase active

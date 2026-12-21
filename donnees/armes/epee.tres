@@ -92,6 +92,9 @@ avancee = 0.0
 facteur_deplacement = 0.0
 couleur = Color(1, 0.55, 0.1, 1)
 balayage_inverse = false
+animation = "Epee_Tourbillon"
+animation_charge = "Epee_Tourbillon_Charge"
+animation_charge_tenue = "Epee_Tourbillon_Charge_Tenue"
 
 [sub_resource type="Resource" id="Resource_estoc"]
 script = ExtResource("1_attaque")
