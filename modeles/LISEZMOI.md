@@ -68,6 +68,13 @@
     sa petite texture à côté (`<nom>_texture.png`, le fichier y renvoie) et ses `.import` (comme `loup_garou.glb`) :
     - `taijutsu.glb` : les 17 coups du Taijutsu (`Taijutsu_Uppercut`, `Taijutsu_Rafale`...), fiches du héros ;
     - `bras_leves.glb` : `Bras_leves` (bras levés au-dessus de la tête, en boucle), fiches du héros et du Marché noir.
+  - `allies/` (étapes 424 et 425) : les compagnons de l'Ébullition, à leur taille du jeu (échelle 1), fiches
+    `donnees/modeles/the_lover.tres` et `the_loved.tres` (posées dans la carte : `AmeliorationCompagnon.modele`) :
+    - `the_lover.glb` : petit ange blanc qui vole, SON squelette (15 os) et 7 animations (`Vol`, `Deplacement`,
+      `Tir` = flèche lâchée à 3,0 s, `Lien` = main tendue à 2,0 s, `Lien_tenu` en boucle, `Touche`, `Mort`) ;
+    - `the_loved.glb` : gros ours rose (2,5 m) sur le squelette du chevalier agrandi (les 20 animations du chevalier).
+  - `effets/souffle_glace.glb` (étape 426) : le souffle du Loup-garou (83 petites formes, sans squelette, sans texture),
+    animations `Preparation` et `Souffle` ; hors animation tout est minuscule (0,001). Joué par `SouffleGivreLoup`.
 
 Ces modèles sont provisoires : ils seront remplacés par ceux faits dans Blender.
 

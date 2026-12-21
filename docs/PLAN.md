@@ -297,6 +297,9 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     Rafale en boucle.
   - [x] Étape 423 : animation « bras levés » de l'atelier 3D (Embrasement niv. 3, Boule de feu niv. 3, envol du
     Marché noir).
+  - [x] Étape 424 : modèle 3D de The Lover (atelier 3D : ange qui vole, arc, 7 animations calées sur ses canalisations).
+  - [x] Étape 425 : modèle 3D de The Loved (atelier 3D : gros ours rose de 2,5 m).
+  - [x] Étape 426 : souffle de glace du Loup-garou (effet visuel de l'atelier 3D).
   - [ ] Arène du Marché noir (bazar de nuit : étals, tapis, lanternes violettes, marchands fantômes) : modèles à faire
     dans l'atelier 3D, puis à intégrer.
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du

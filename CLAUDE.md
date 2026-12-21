@@ -1018,6 +1018,17 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   tout allié qui a des PV doit avoir `vie`, `vie_max`, `soigner(montant)` et `statuts`. Provocation : `Provocation`
   (static, meta `provoque_par` sur l'ennemi, lue au début d'`Ennemi._choisir_cible()`) : tout nouveau choix de cible
   d'un ennemi doit la respecter.
+  Modèles de l'atelier 3D (étapes 424-426) : `AmeliorationCompagnon.modele` (fiche `donnees/modeles/the_lover.tres` /
+  `the_loved.tres`, fichiers `modeles/allies/`) → `CompagnonAmour.modele_anime` (sous `pivot` ; sans fichier, formes
+  simples de `_construire_corps()`) ; crochets `_construire_effets()` (bulle, lien, boule : avec ou sans modèle),
+  `_taille_du_corps()`, `_hauteur_barre()` ; mort = `ModeleAnime.mourir()` puis `_duree_de_la_chute()`. The Lover cale
+  ses animations sur ses canalisations (`_jouer_cale(nom, moment, duree)` : `MOMENT_TIR` 3,0 s, `MOMENT_LIEN` 2,0 s ;
+  `Lien_tenu` en boucle), flèche lâchée depuis `DEPART_FLECHE_MODELE`. Reflets en coop : un `ModeleAnime` est décrit
+  par le chemin de sa fiche et recréé chez les autres, animation recalée par `ModeleAnime.suivre_a_distance(nom,
+  position, vitesse)` (tout nouvel allié au modèle animé passe ainsi). Souffle du Loup-garou = `SouffleGivreLoup`
+  (`acteurs/effets/souffle_givre_loup.gd`, nœud `SouffleGivre` de `loup_garou.tscn` seulement, demi-tour en Y) : lit
+  `etat` / `attaque_en_cours.nom` du boss (aussi sur un miroir), vitesse = durées de l'attaque / `facteur_vitesse_attaque`.
+  `Attaque.chemin_original` (rempli par `copier()`) : envoyé aux miroirs pour une copie sans fichier (boss en colère).
 - Lot du 19/12/2026 (étapes 404 à 407) :
   `Sort.une_seule_utilisation` (Âme sœur : `LanceurSort.charges_max()` = 1, objets ignorés) ; `Experience.experience_en_plus_au_debut`
   (60 XP au niveau 1, fondus jusqu'au niveau 13, dans `necessaire_au_niveau`) ; crochet `CompagnonAmour._se_teleporte_si_trop_loin()`

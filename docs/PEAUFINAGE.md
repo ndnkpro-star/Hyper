@@ -550,3 +550,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   **Coop** : l'ennemi soulevé (En l'air) ne monte que chez le joueur qui l'a frappé ; le choc d'un ennemi projeté contre
   un autre (Paume, Retourné) ne compte qu'en solo ; pendant la Prise de lutte, l'ennemi tiré contre le héros n'est pas
   déplacé chez le serveur (seul le lancer l'est).
+- **Modèles de l'atelier (étapes 424 à 426)** : The Loved fait 2,5 m (collision de 0,7 m de rayon) : il peut se coincer
+  dans les passages étroits. En coop, les coéquipiers voient les vrais modèles par les « reflets » (animation recalée si
+  elle dérive de plus de 0,2 s) : de petits décalages sont possibles. Le souffle du Loup-garou fait des ombres au sol
+  (elles aident à voir le nuage descendre) : les couper si le téléphone rame pendant le combat.

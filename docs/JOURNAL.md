@@ -7246,3 +7246,40 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 5. **Marché noir** : dans le menu des outils, section des ennemis, bouton « Marche Noir Boss » : quand il s'envole
    pour tirer ses boules de feu, il lève les bras.
 
+## Étapes 424 à 426 : The Lover, The Loved et le souffle du Loup-garou (atelier 3D, 21/12/2026)
+
+**Ce qu'on a fait**
+- **Étape 424** : The Lover a son vrai modèle, fait dans l'atelier 3D : un petit ange blanc qui vole (ailes qui battent,
+  auréole et arc dorés). Ses animations sont **calées** sur ses canalisations : il bande son arc pendant les 3 s de la
+  Flèche du cataclysme et la lâche pile quand elle part ; il pose la main sur son cœur puis la tend pendant le Lien
+  d'amour, et la garde tendue tant que le lien dure. La flèche part de son arc.
+- **Étape 425** : The Loved devient un gros ours rose de 2,5 m (cœur rouge sur le ventre, petites ailes, auréole). Il
+  lève les bras quand il provoque, et lance un sort quand il pose sa zone de soin. Sa bulle et sa barre de vie sont
+  agrandies à sa taille.
+- **Étape 426** : le Loup-garou a un vrai **souffle de glace** : pendant qu'il prépare son Souffle de givre, des flocons
+  tournent autour de sa tête et une boule de givre grossit dans sa gueule ; quand le coup part, un nuage de neige jaillit
+  et s'étale jusqu'au sol, puis fond. L'effet suit le rythme de ses attaques (plus rapide avec la Fureur) et s'arrête net
+  s'il est étourdi ou vaincu.
+- **Coop** : les coéquipiers voient les vrais modèles des compagnons (les « reflets » savent maintenant recopier un
+  modèle animé : quelle animation, à quel moment) ; le souffle se joue aussi chez eux.
+- La vérification automatique (GitHub) fait venir chaque compagnon, le touche et le fait tomber (« VERIF compagnon ... »),
+  et charge le souffle (« VERIF souffle du loup-garou ... »).
+
+**Notions apprises**
+- **Caler une animation sur le jeu** : The Lover lâche sa flèche à 3,0 s de son animation « Tir », mais sa canalisation
+  dure 3 s… ou moins si on la change. On règle donc la **vitesse de lecture** pour que l'instant du tir tombe juste.
+- **Un effet visuel sans squelette** : le souffle est fait de 83 petites formes animées une par une. Hors animation,
+  elles sont minuscules (0,001), donc invisibles. Si on coupe l'animation au milieu, il faut aussi **cacher** l'effet,
+  sinon des bouffées restent figées en l'air.
+- **Un enfant qui tourne avec son parent** : le souffle est posé sur le Loup-garou lui-même (pas sur son modèle, agrandi
+  1,57 fois) : il se tourne avec lui vers sa cible sans grandir.
+
+**Comment tester (éditeur Godot)**
+1. FERME Godot avant le Pull, puis rouvre-le : Godot va **importer** les nouveaux fichiers de `modeles/allies/` et
+   `modeles/effets/souffle_glace.glb`. S'il modifie des fichiers `.import`, committe-les.
+2. **The Lover / The Loved** : salle d'essai (menu des outils), section des cartes : prends « The Lover » (ou « The Loved »).
+   The Lover apparaît quand tu lances ton sort ; The Loved tout de suite. Blesse-toi un peu (pose un ennemi) : The Lover
+   doit tendre la main (Lien d'amour), puis, une fois soignés, bander son arc 3 s et tirer. The Loved lève les bras pour
+   provoquer, puis lance un sort pour sa zone de soin.
+3. **Souffle** : menu des outils, section des ennemis, bouton du Loup-garou. Éloigne-toi un peu (plus de 3,5 m) : quand
+   il prépare son Souffle de givre, des flocons tournent autour de sa tête ; puis le nuage de neige part vers toi.

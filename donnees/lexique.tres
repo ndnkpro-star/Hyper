@@ -566,7 +566,7 @@ script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "Le Loup-garou"
 icone = "🌙"
-texte = "L'un des deux boss du Glacier (l'autre : la Valseuse de givre). Il appelle des loups dès le début (puis de nouveau toutes les 14 s, 4 au plus) ; chaque loup vaincu lui donne 1 Fureur (il va plus vite). Morsure (de près) et Souffle de givre (de loin, il pose de la Gelure). À la moitié de sa vie, il s'énerve : il court en cercle autour de la salle, puis bondit sur toi en ligne droite (la ruée). Il enchaîne la course et la ruée de 1 à 3 fois de suite : reste prêt à rouler après la première !"
+texte = "L'un des deux boss du Glacier (l'autre : la Valseuse de givre). Il appelle des loups dès le début (puis de nouveau toutes les 14 s, 4 au plus) ; chaque loup vaincu lui donne 1 Fureur (il va plus vite). Morsure (de près) et Souffle de givre (de loin : une boule de givre grossit dans sa gueule, puis un blizzard de neige jaillit ; il pose de la Gelure). À la moitié de sa vie, il s'énerve : il court en cercle autour de la salle, puis bondit sur toi en ligne droite (la ruée). Il enchaîne la course et la ruée de 1 à 3 fois de suite : reste prêt à rouler après la première !"
 
 [sub_resource type="Resource" id="Entree_78"]
 script = ExtResource("2_entree")
@@ -846,7 +846,7 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "The Lover"
 icone = "🏹"
-texte = "Carte des 🔥💧 Ébullition (combinaison Feu 7 + Eau 7, proposée seule ; jamais avec The Loved). Quand tu lances ton sort, The Lover arrive : un petit ange rose allié, qui te suit de salle en salle jusqu'à sa mort (40 % de tes PV max). Mort, il ne peut pas revenir avant 30 s (relance ton sort ensuite). Il cherche d'abord un abri (aucun ennemi à moins de 5 m ; au bout de 4 s, il agit quand même), puis (un cercle magique sous lui et sous sa cible pendant qu'il canalise) : si toi ou lui êtes blessés, il canalise 2 s le LIEN D'AMOUR : un lien rose le relie pendant 6 s à l'allié qui a la plus petite part de ses PV (toi, Buddy, Âme sœur...) : cet allié et The Lover regagnent 10 PV par seconde, et l'allié fait +20 % de dégâts. Si vous avez tous les deux tous vos PV, il canalise 3 s la FLÈCHE DU CATACLYSME : une flèche-cœur de lumière de 3 m tirée sur l'ennemi qui a le plus de PV (dégâts = 2 fois tes PV max, Feu + Eau) ; elle traverse les murs et transperce tous les ennemis sur son passage."
+texte = "Carte des 🔥💧 Ébullition (combinaison Feu 7 + Eau 7, proposée seule ; jamais avec The Loved). Quand tu lances ton sort, The Lover arrive : un petit ange blanc qui vole (grandes ailes, auréole et arc dorés), allié, qui te suit de salle en salle jusqu'à sa mort (40 % de tes PV max). Mort, il ne peut pas revenir avant 30 s (relance ton sort ensuite). Il cherche d'abord un abri (aucun ennemi à moins de 5 m ; au bout de 4 s, il agit quand même), puis (un cercle magique sous lui et sous sa cible pendant qu'il canalise) : si toi ou lui êtes blessés, il canalise 2 s le LIEN D'AMOUR : un lien rose le relie pendant 6 s à l'allié qui a la plus petite part de ses PV (toi, Buddy, Âme sœur...) : cet allié et The Lover regagnent 10 PV par seconde, et l'allié fait +20 % de dégâts. Si vous avez tous les deux tous vos PV, il canalise 3 s la FLÈCHE DU CATACLYSME : une flèche-cœur de lumière de 3 m tirée sur l'ennemi qui a le plus de PV (dégâts = 2 fois tes PV max, Feu + Eau) ; elle traverse les murs et transperce tous les ennemis sur son passage."
 
 [sub_resource type="Resource" id="Entree_118"]
 script = ExtResource("2_entree")
@@ -860,7 +860,7 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "The Loved"
 icone = "🛡"
-texte = "Carte des 🔥💧 Ébullition (combinaison Feu 7 + Eau 7, proposée seule ; jamais avec The Lover). Dès que tu la prends, The Loved arrive à côté de toi : un gardien rose au bouclier en cœur, qui te suit de salle en salle (60 % de tes PV max). Il ne se téléporte jamais quand tu t'éloignes : il te rejoint à pied. Mort, il revient tout seul 30 s plus tard. Toutes les 15 s, dès qu'un ennemi est proche : PROVOCATION : tous les ennemis à moins de 8 m ne visent plus que lui pendant 4 s, et il prend 50 % de dégâts en moins (bulle rose) ; puis ZONE DE SOIN : un disque rose de 3 m de diamètre autour de lui, pendant 6 s : chaque seconde, toi et tes alliés qui êtes dedans regagnez 30 PV."
+texte = "Carte des 🔥💧 Ébullition (combinaison Feu 7 + Eau 7, proposée seule ; jamais avec The Lover). Dès que tu la prends, The Loved arrive à côté de toi : un gros ours rose de 2,5 m (cœur rouge sur le ventre, petites ailes, auréole dorée), qui te suit de salle en salle (60 % de tes PV max). Il ne se téléporte jamais quand tu t'éloignes : il te rejoint à pied. Mort, il revient tout seul 30 s plus tard. Toutes les 15 s, dès qu'un ennemi est proche : PROVOCATION : tous les ennemis à moins de 8 m ne visent plus que lui pendant 4 s, et il prend 50 % de dégâts en moins (bulle rose) ; puis ZONE DE SOIN : un disque rose de 3 m de diamètre autour de lui, pendant 6 s : chaque seconde, toi et tes alliés qui êtes dedans regagnez 30 PV."
 
 [sub_resource type="Resource" id="Entree_120"]
 script = ExtResource("2_entree")
