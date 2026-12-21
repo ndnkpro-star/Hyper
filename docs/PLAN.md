@@ -307,8 +307,16 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 430 : 3e spéciale du Taijutsu, la Poursuite lunaire.
   - [ ] Arène du Marché noir (bazar de nuit : étals, tapis, lanternes violettes, marchands fantômes) : modèles à faire
     dans l'atelier 3D, puis à intégrer.
-  - [ ] Effets graphiques des sorts (17 idées retenues le 21/12/2026, commande `docs/EFFETS_SORTS.md`) : à faire dans
-    l'atelier 3D, puis à intégrer (silhouettes de la Surcharge et de la Ruée d'orage : en code).
+  - [x] Effets graphiques des sorts (17 idées retenues le 21/12/2026, commande `docs/EFFETS_SORTS.md`) : faits par
+    l'atelier 3D et intégrés (étapes 434 à 438 ; silhouettes de la Surcharge et de la Ruée d'orage : en code).
+  - [x] Étape 431 : Ippon de la Prise de lutte et charge animée du Tourbillon (animations de l'atelier).
+  - [x] Étape 432 : nouveau coup d'épée, le Saut en vrille (animation de l'atelier).
+  - [x] Étape 433 : tenue Boxeur thaï (héros du Taijutsu de l'atelier) chez Zango.
+  - [x] Étape 434 : effets de l'atelier pour la Boule de feu (impact, colonne du tir du ciel) et le Torrent (gerbe).
+  - [x] Étape 435 : Surcharge (éclair, étincelles des pas, silhouettes) et Ruée d'orage (silhouettes, sillon).
+  - [x] Étape 436 : Fouet de l'Osa (claquement, fils vers les alliés) et Embrasement (colonnes, anneau).
+  - [x] Étape 437 : tige du Paratonnerre (chute, grésillement) et étoiles de foudre au sol.
+  - [x] Étape 438 : Rouquine (couronne, éclat en braises, colonne) et Âme sœur (cercle d'apparition, échange).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

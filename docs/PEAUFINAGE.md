@@ -559,3 +559,11 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   chocs de la Prise de lutte (rebond 0,3, masse = taille × 1,5 pour une élite, chaque ennemi frappé une fois par
   lancer ; en coop, les chocs en chaîne ne se font que chez le joueur qui a lancé) ; Poursuite lunaire (ennemi projeté
   depuis 3 s au plus, réapparition à 1,3 m derrière lui : près d'un pilier, le héros peut atterrir de l'autre côté).
+- **Livraisons de l'atelier (étapes 431 à 438, 21/12/2026)** : à regarder en jouant. Tenue **Boxeur thaï** : son modèle
+  est à l'échelle 1,0 (le chevalier 0,82) ; avec cette tenue, l'aura de Buddy niv. 3 paraît environ 22 % plus grande.
+  **Silhouettes** (Surcharge, Ruée d'orage) : celles de la Ruée d'orage ne sont pas vues par les coéquipiers en coop
+  (celles de la Surcharge, si). **Paratonnerre** en coop : vitesse du grésillement approximative chez les coéquipiers.
+  Les colonnes, étoiles et étincelles comptent dans la limite de 14 effets à la fois : avec beaucoup d'ennemis, certaines
+  ne s'affichent pas. L'éclat de la **Rouquine** joue à chaque départ (touché, fin du temps). L'éclair de la
+  **Surcharge** ne tombe qu'au premier lancer (pas quand on la relance pendant qu'elle dure). Colonnes de
+  l'**Embrasement** sur chaque ennemi touché, même sans Brûlure (1 m) : trop chargé à l'écran ?

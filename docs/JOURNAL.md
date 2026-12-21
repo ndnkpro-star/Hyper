@@ -7334,3 +7334,62 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
      ennemi projeté » et la spéciale reste prête.
 4. **Marché noir** : menu des outils, liste des ennemis, le boss « Marché noir » : pendant son envol, ses boules partent une par
    une, un peu plus espacées.
+
+## Étapes 431 à 438 : ce que l'atelier 3D a livré, dans le jeu (21/12/2026)
+
+**Ce qu'on a fait**
+- **Étape 431** : nouvelles animations de l'atelier. **Prise de lutte** du Taijutsu : un vrai **ippon** (l'ennemi est
+  amené dans ton dos, chargé sur l'épaule puis jeté devant toi). **Tourbillon** de l'épée : le héros se prépare
+  pendant la charge, garde la pose (en boucle) tant que tu tiens, puis fait son tour quand tu lâches.
+- **Étape 432** : nouveau coup d'épée, le **Saut en vrille** (maître d'armes, 1 100 utilisations) : bond de 4 m couché
+  à l'horizontale, 2 tours l'épée tendue, 2 frappes de 18 tout autour.
+- **Étape 433** : nouvelle tenue **Boxeur thaï** chez Zango (Sapologie) : le héros du Taijutsu de l'atelier (torse nu,
+  short rouge, gants noirs). Il marche avec toutes les armes.
+- **Étapes 434 à 438** : les **17 effets de sorts** commandés à l'atelier (`docs/EFFETS_SORTS.md`) sont dans le jeu :
+  Boule de feu (impact, trace noircie, colonnes du niv. 3), Torrent (gerbe, flaque), Surcharge (éclair au lancer,
+  étincelles à chaque pas, silhouettes), Ruée d'orage (silhouettes, sillon brûlé), Fouet de l'Osa (claquement doré,
+  fils vers les alliés), Embrasement (colonnes, anneau), Paratonnerre (tige qui tombe et grésille, étoiles de foudre),
+  Rouquine (couronne de flammes, éclat en braises, colonne de feu), Âme sœur (cercle d'apparition, flash et traits de
+  l'échange).
+
+**Notions apprises**
+- **Un « effet » fabriqué ailleurs** : l'atelier livre un fichier `.glb` (formes + animation). Le jeu le charge, le
+  pose, joue son animation puis l'efface. Une seule classe (`EffetAtelier`) sert pour TOUS ces effets : chaque effet
+  n'est qu'une petite scène qui dit quel fichier et quelle animation jouer. Une nouveauté = un nouveau fichier.
+- **Étirer un effet** : un effet fait pour 1 m de long peut couvrir n'importe quelle distance en multipliant sa
+  **base** (son repère) dans une seule direction. C'est ainsi que le sillon de la Ruée d'orage va pile du départ à
+  l'arrivée, et que la colonne de l'Embrasement grandit avec les Brûlures.
+- **Une silhouette « cuite »** : pour laisser une image du héros derrière lui, on demande à Godot la forme du corps
+  **dans la pose de l'instant** (`bake_mesh_from_current_skeleton_pose`), puis on la peint d'une couleur transparente
+  qui pâlit. Le héros continue de bouger, la silhouette reste figée.
+- **Vitesse et boucle d'une animation** : on peut rejouer une animation en boucle (le grésillement de la tige) et
+  changer sa vitesse en cours de route (plus vite après chaque éclair).
+- **Des traces qui fondent** : certaines parties d'un effet (la trace noircie, l'étoile de foudre) restent au sol puis
+  disparaissent doucement, quand l'animation est finie.
+- **Toujours un plan B** : si un fichier de l'atelier manque, chaque sort garde son ancien effet fait en code. Le jeu
+  ne casse jamais.
+- **En coop**, l'orientation et l'étirement d'un effet sont envoyés avec lui, pour que les coéquipiers le voient
+  pareil.
+
+**Comment tester (éditeur Godot)**
+1. **FERME Godot avant le Pull**, puis rouvre-le (nouvelles classes : `GesteCharge`, `ModeleEffet`, `EffetAtelier`,
+   `SilhouetteRemanente`). Laisse-le finir d'importer les nouveaux fichiers (`modeles/effets/sorts/`,
+   `modeles/heros/`), puis **committe les `.import`** que l'éditeur aurait créés.
+2. **Tenue** : au hub, Zango, onglet Sapologie : choisis « Boxeur thaï ». Essaie l'épée, puis le Taijutsu (mains nues).
+3. **Épée** : maître d'armes, épée : le **Saut en vrille** apparaît dans les coups (« ??? » tant qu'il est verrouillé).
+   Charge l'attaque (Tourbillon) : le héros se prépare, garde la pose, puis tourne quand tu lâches.
+4. **Taijutsu** : la **Prise de lutte** sur un ennemi : il passe par-dessus ton épaule.
+5. **Sorts** (salle d'essai, menu des outils, choisis le sort et son niveau, pose quelques ennemis) :
+   - **Boule de feu** : explosion avec onde et braises, trace noire au sol qui fond. Niv. 3 : une colonne de lumière
+     annonce chaque tir du ciel.
+   - **Torrent** : gerbe d'eau puis flaque à l'impact.
+   - **Surcharge** : un éclair tombe sur toi ; cours : étincelles à chaque pas et silhouettes violettes derrière toi.
+   - **Ruée d'orage** : silhouettes tout le long du chemin, sillon brûlé qui grésille du départ à l'arrivée.
+   - **Fouet de l'Osa** : ruban doré qui claque devant toi ; avec Buddy, un fil de lumière va jusqu'à lui.
+   - **Embrasement** : colonne de flammes sur chaque ennemi touché (plus haute s'il a des Brûlures), anneau de chaleur.
+   - **Paratonnerre** : la tige tombe et se plante (l'écran tremble), grésille de plus en plus vite ; une étoile noire
+     et violette reste sous chaque ennemi foudroyé.
+   - **Rouquine** : relance le sort pendant qu'elle est là : couronne de flammes autour d'elle ; fais-toi toucher :
+     elle part dans un éclat de braises. Niv. 3 : grandes colonnes de feu.
+   - **Âme sœur** : cercle magique, elle sort du sol ; appuie sur le bouton du sort : flash aux deux places et deux
+     traits qui se croisent.

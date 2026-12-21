@@ -1121,6 +1121,33 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   (`ReactionCoup` passe `par_combo`) ; `ProjectionEnnemi.dernier_projete(joueur, memoire)` / `arreter(cible)` (coop :
   `Reseau.envoyer_recul` à zéro) ; Poursuite lunaire = `TechniquePoursuite` (`poursuite.tscn`, spéciale
   `poursuite_lunaire.tres`).
+- Lot du 21/12/2026 (étapes 431 à 438, livraisons de l'atelier 3D) :
+  Charge animée : `Attaque.animation_charge` / `animation_charge_tenue` (Tourbillon de l'épée) → `GesteCharge`
+  (`acteurs/joueur/geste_charge.gd`, RefCounted gardé par `Joueur.geste_charge`, `suivre()` dans `_animer_modele()` :
+  charge calée sur `_duree_charge`, puis tenue en boucle) ; coop : `Reseau.partager_geste(animation, tour, duree)`.
+  Animations du héros relivrées : `modeles/animations/epee.glb` (fiches du héros) et `taijutsu.glb` (+ `Taijutsu_Ippon`,
+  Prise de lutte). Saut en vrille = coup du combo de l'épée (`donnees/armes/epee/saut_en_vrille.tres`, 1 100 utilisations).
+  Tenue Boxeur thaï (étape 433) : `donnees/tenues/boxeur.tres` → fiche `donnees/modeles/heros_taijutsu.tres`
+  (`modeles/heros/heros_taijutsu.glb`, échelle 1,0) ; épée en main = `modeles/armes/epee_en_main.tscn` (+ `epee_chevalier.obj`).
+  EFFETS DE L'ATELIER (étapes 434 à 438, commande `docs/EFFETS_SORTS.md`) : fichiers `modeles/effets/sorts/*.glb` (regardent
+  vers +Z : `Basis(Vector3.UP, angle_du_heros + PI)`). `ModeleEffet` (`systemes/visuel/modele_effet.gd`, Node3D : `creer(parent,
+  chemin, force_lueur, ombres)` = null sans fichier, `jouer(nom, duree, en_boucle)`, `changer_vitesse()`, `faire_fondre()` ;
+  toon sans contour ; recopié par `RefletsReseau` dans un `EffetSort`). `EffetAtelier extends EffetPonctuel`
+  (`acteurs/effets/effet_atelier.gd`, scènes `acteurs/effets/sorts/*.tscn` : exports `fichier`, `animation`, `duree_animation`,
+  `objets_fixes` + `attente_fonte` / `duree_fonte` (traces qui fondent)) : `EffetAtelier.poser(scene, parent, lieu, taille,
+  duree)` (null si `EffetPonctuel.NOMBRE_MAX`), `etirer(depart, arrivee)`. RÈGLE : si `poser()` rend un effet sans `modele`
+  (fichier absent) → le libérer et jouer l'ancien effet fait en code. Tout nouvel effet de l'atelier = une scène
+  `EffetAtelier` (ou un `ModeleEffet` DANS un `EffetSort`, jamais un `EffetAtelier` enfant d'un `EffetSort`). Coop : un
+  `EffetPonctuel` est envoyé avec sa taille, sa teinte et sa `global_basis` (`_effet_allie`) : étirer/tourner juste après `poser()`.
+  Boule de feu du JOUEUR = `acteurs/projectiles/boule_de_feu_sort.tscn` (impact de l'atelier ; `boule_de_feu.tscn` reste
+  pour le Pyromancien, le Marché noir et la Rouquine). `SilhouetteRemanente.laisser(modele_anime, parent, couleur, duree)`
+  (`acteurs/effets/silhouette_remanente.gd`, pose cuite par `bake_mesh_from_current_skeleton_pose()`, 10 au plus) : Surcharge
+  (`AuraElectrique` : exports `scene_eclair`, `scene_pas`, `couleur_silhouettes` (alpha 0 = aucune), aussi sur un
+  `Coequipier`) et `RueeOrage`. `Sort.scene_au_lancer` / `scene_fil_allies` (Fouet de l'Osa, posés par
+  `LanceurSort._poser_les_effets_au_lancer()`). Embrasement : colonne par ennemi touché (`_faire_jaillir_la_colonne`) et
+  anneau ; Paratonnerre : tige `ModeleEffet` (`Chute` puis `Gresille` en boucle) + `etoile_foudre.tscn` ; Rouquine : couronne
+  (`ModeleEffet` sur la fée), `eclat_rouquine.tscn`, colonne niv. 3 ; Âme sœur : `apparition_ame_soeur.tscn`,
+  `flash_echange.tscn`, `trait_echange.tscn`.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
   « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`

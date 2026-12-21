@@ -923,7 +923,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Prise de lutte"
 icone = "🤼"
-texte = "2e spéciale du Taijutsu (au choix chez le maître d'armes). Tu saisis l'ennemi le plus proche et le lances sur un autre : à l'arrivée, 20 dégâts et Sonné à tous ceux autour (2 m). S'il HEURTE un ennemi en vol : CHOC, dégâts × 2 (40) et Sonné autour, et les deux continuent de voler, comme au billard : le heurté part devant, le lancé le suit plus lentement (un ennemi lourd ou une élite bouge moins ; un boss ne bouge pas, le lancé rebondit dessus). Le heurté peut à son tour en heurter un autre. Chaque ennemi n'est frappé qu'une fois par lancer. Un boss ne se soulève pas : il prend un coup × 3. Recharge 8 s."
+texte = "2e spéciale du Taijutsu (au choix chez le maître d'armes). Tu saisis l'ennemi le plus proche, le charges sur ton épaule et le jettes par-dessus toi (ippon !) sur un autre : à l'arrivée, 20 dégâts et Sonné à tous ceux autour (2 m). S'il HEURTE un ennemi en vol : CHOC, dégâts × 2 (40) et Sonné autour, et les deux continuent de voler, comme au billard : le heurté part devant, le lancé le suit plus lentement (un ennemi lourd ou une élite bouge moins ; un boss ne bouge pas, le lancé rebondit dessus). Le heurté peut à son tour en heurter un autre. Chaque ennemi n'est frappé qu'une fois par lancer. Un boss ne se soulève pas : il prend un coup × 3. Recharge 8 s."
 
 [sub_resource type="Resource" id="Entree_129"]
 script = ExtResource("2_entree")

@@ -75,6 +75,15 @@
     - `the_loved.glb` : gros ours rose (2,5 m) sur le squelette du chevalier agrandi (les 20 animations du chevalier).
   - `effets/souffle_glace.glb` (étape 426) : le souffle du Loup-garou (83 petites formes, sans squelette, sans texture),
     animations `Preparation` et `Souffle` ; hors animation tout est minuscule (0,001). Joué par `SouffleGivreLoup`.
+  - `animations/taijutsu.glb` relivré (étape 431 : + `Taijutsu_Ippon`, la Prise de lutte) et `animations/epee.glb`
+    (étapes 431-432 : `Epee_Tourbillon_Charge`, `Epee_Tourbillon_Charge_Tenue` en boucle, `Epee_Tourbillon`,
+    `Epee_Saut_Vrille`), fiches du héros.
+  - `heros/heros_taijutsu.glb` (étape 433) : le héros Boxeur thaï (squelette du chevalier, échelle 1,0), fiche
+    `donnees/modeles/heros_taijutsu.tres`, tenue `donnees/tenues/boxeur.tres`. Il n'a pas d'épée : `armes/epee_chevalier.obj`
+    (l'épée sortie de `chevalier.glb`) est posée dans sa main par `armes/epee_en_main.tscn`.
+  - `effets/sorts/` (étapes 434 à 438) : les 17 effets de sorts commandés (`docs/EFFETS_SORTS.md`), sans squelette, une
+    animation chacun ; joués par `EffetAtelier` (scènes `acteurs/effets/sorts/*.tscn`) ou par `ModeleEffet` (tige du
+    Paratonnerre, couronne de la Rouquine). Ils regardent vers +Z (le héros vers -Z : tourner d'un demi-tour).
 
 Ces modèles sont provisoires : ils seront remplacés par ceux faits dans Blender.
 

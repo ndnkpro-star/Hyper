@@ -5,6 +5,11 @@
 > l'atelier 3D (dépôt `hyper-atelier-3d`). Rien n'est encore fait dans le jeu : chaque livraison de l'atelier
 > (`livraison/<nom>/` + `FICHE.md`) sera ensuite intégrée par une étape du jeu.
 > Idées NON retenues : 1a, 3a, 3b, 4a, 7a, 7b, 9a, 9b, 10c, 11a, 12b.
+>
+> **LIVRÉ ET INTÉGRÉ (21/12/2026, étapes 434 à 438)** : les 17 effets ont été livrés par l'atelier (9 lots
+> `livraison/effets_<sort>/`, fichiers dans `res://modeles/effets/sorts/`) et sont dans le jeu : scènes
+> `acteurs/effets/sorts/*.tscn` (classe `EffetAtelier`) ou modèles posés dans un sort à effet (`ModeleEffet`) ;
+> silhouettes de 2b et 10b faites en code (`SilhouetteRemanente`). Détail par sort dans `docs/JOURNAL.md`.
 
 But : rendre les sorts plus **dynamiques**. Un effet peut **remplacer** l'effet actuel d'un sort s'il est mieux.
 

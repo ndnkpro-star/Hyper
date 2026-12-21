@@ -376,6 +376,19 @@ jouerait un geste de secours (coup de poing, coup de pied, lancer...).
   l'Embrasement, chute et grésillement du Paratonnerre, sillon et silhouettes de la Ruée d'orage, couronne et éclat de
   la Rouquine, apparition et échange d'Âme sœur). Elles sont **faites dans l'atelier 3D** (la personne lui transmet
   la commande `docs/EFFETS_SORTS.md`), puis intégrées dans le jeu ; les silhouettes (2b, 10b) seront faites en code.
+  **Intégrées le 21/12/2026 (étapes 434 à 438)** : la Boule de feu (les 3 niveaux) a son propre projectile
+  (`boule_de_feu_sort.tscn`, impact de l'atelier) ; le Pyromancien, le Marché noir et la Rouquine gardent l'ancienne
+  boule. L'éclair et les étincelles de la Surcharge ne sont que pour la Surcharge (pas l'aura du Plasma). Les
+  silhouettes (couleur du sort, 0,35 à 0,4 s, plus pâles et plus petites en s'effaçant) : une toutes les 0,1 s quand
+  le héros court en Surcharge, une toutes les 0,04 s pendant la Ruée d'orage. Colonne de l'Embrasement : sur chaque
+  ennemi touché, 1 m (sans Brûlure) à 3 m (10 Brûlures). L'éclat en braises de la Rouquine joue à chaque départ de la
+  fée (héros touché, fin du temps). Sans un fichier de l'atelier, chaque sort garde son ancien effet.
+- **Tenue Boxeur thaï (21/12/2026, étape 433)** : le héros du Taijutsu fait par l'atelier (torse nu, short rouge, gants
+  et bandeau noirs) est une **tenue** de plus chez Zango (onglet Sapologie), utilisable avec **toutes les armes** (il
+  tient l'épée du chevalier et le kunai). Choix de la personne.
+- **Saut en vrille (21/12/2026, étape 432)** : l'animation de l'atelier devient un **nouveau coup du combo de l'épée**
+  (débloqué chez le maître d'armes après 1 100 utilisations) : 2 frappes, 18 dégâts chacune, le héros avance de 4 m.
+  Choix de la personne.
 
 ### Objets
 - Passifs, gardés jusqu'à la fin de la partie (tout repart à zéro au hub). Un objet ne se possède qu'une fois.
