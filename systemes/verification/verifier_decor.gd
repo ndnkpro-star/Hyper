@@ -278,7 +278,8 @@ func _verifier_tenues() -> void:
 		printerr(
 			"VERIF tenue ", tenue.get("nom"), " : texture ",
 			texture.is_empty() or load(texture) != null, ", ornement ",
-			ornement.is_empty() or load(ornement) != null, ", objets d'arme ", objets_ok
+			ornement.is_empty() or load(ornement) != null, ", objets d'arme ", objets_ok,
+			", animations en plus ", _animations_en_plus(fiche)
 		)
 		# Les modèles de Buddy avec cette tenue (étape 265 : les grenouilles de la tenue Ninja).
 		var modeles_buddy: Array = tenue.get("modeles_buddy")
@@ -291,6 +292,22 @@ func _verifier_tenues() -> void:
 				"VERIF tenue ", tenue.get("nom"), " : modèles de Buddy chargés ", charges,
 				" sur ", modeles_buddy.size()
 			)
+
+
+# Le nombre d'animations lues dans les fichiers d'animations en plus d'une fiche (celles de
+# l'atelier 3D : Taijutsu, bras levés, étape 422). 0 si un fichier manque ou ne se lit pas.
+func _animations_en_plus(fiche: Resource) -> int:
+	var nombre := 0
+	for fichier: String in fiche.get("animations_en_plus"):
+		var scene := load(fichier) as PackedScene
+		if scene == null:
+			return 0
+		var instance := scene.instantiate()
+		var lecteur := instance.find_child("AnimationPlayer", true, false) as AnimationPlayer
+		if lecteur != null:
+			nombre += lecteur.get_animation_list().size()
+		instance.free()
+	return nombre
 
 
 # Les boss de chaque monde (étape 251 : deux par monde) : chacun est posé un instant dans la

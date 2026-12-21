@@ -119,6 +119,10 @@ func jouer(nom_geste: String, chemin: String, valeur: float) -> void:
 			# Taijutsu, étape 417, jouée si son modèle l'a ; sinon le geste : coup d'épée, estoc...).
 			var morceaux := chemin.split("|")
 			var nom := morceaux[1] if morceaux.size() > 1 else ""
+			# La Rafale (« |durée d'un tour » en plus) : en boucle, sans repartir du début (étape 422).
+			if morceaux.size() > 2 and anime.a_l_animation(nom):
+				anime.jouer_en_boucle(nom, float(morceaux[2]), valeur)
+				return
 			if not anime.a_l_animation(nom):
 				nom = anime.description.animation_du_geste(int(morceaux[0]) as Attaque.Geste)
 			anime.jouer_action(nom, valeur)

@@ -293,6 +293,19 @@ func jouer_action(nom: String, duree: float = -1.0, prioritaire: bool = true) ->
 		lecteur.seek(0.0, true)
 
 
+# Joue une animation EN BOUCLE (la Rafale du Taijutsu, étape 422) : un tour toutes les
+# « duree_d_un_tour » secondes, pendant « duree » secondes. Redemandée alors qu'elle tourne déjà
+# (chaque relance de la Rafale), elle continue sans repartir du début : seule sa durée s'allonge.
+func jouer_en_boucle(nom: String, duree_d_un_tour: float, duree: float) -> void:
+	if lecteur == null or est_mort or not a_l_animation(nom):
+		return
+	var animation := lecteur.get_animation(nom)
+	animation.loop_mode = Animation.LOOP_LINEAR
+	action = nom
+	temps_action = duree
+	_jouer(nom, clampf(animation.length / maxf(duree_d_un_tour, 0.01), 0.4, 4.0))
+
+
 # Fige le modèle dans une pose : l'image de l'animation « nom » prise à « part » de sa longueur
 # (0 = début, 1 = fin), gardée « duree » secondes (ex. couché après une poussée, étape 295).
 func figer(nom: String, part: float, duree: float) -> void:
@@ -313,7 +326,14 @@ func jouer_attaque(attaque: Attaque, vitesse_attaque: float = 1.0) -> void:
 	if attaque == null:
 		return
 	var moment := attaque.duree_preparation + attaque.duree_active / 2.0
-	var duree := moment / description.moment_du_coup / maxf(vitesse_attaque, 0.01)
+	var rythme := maxf(vitesse_attaque, 0.01)
+	var duree := moment / description.moment_du_coup / rythme
+	# Un coup répété tant que le bouton est tenu (la Rafale) : son animation tourne en boucle, un
+	# tour par phase active (étape 422), jusqu'à la fin de la récupération.
+	if attaque.repetee_tant_que_tenue and a_l_animation(attaque.animation):
+		var toutes := attaque.duree_preparation + attaque.duree_active + attaque.duree_recuperation
+		jouer_en_boucle(attaque.animation, attaque.duree_active / rythme, toutes / rythme)
+		return
 	# L'animation propre au coup (Taijutsu, étape 417) s'il l'a, sinon celle de son geste.
 	var nom := attaque.animation
 	if not a_l_animation(nom):

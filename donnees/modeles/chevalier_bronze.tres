@@ -5,6 +5,8 @@
 [resource]
 script = ExtResource("1_script")
 animations_en_plus = PackedStringArray("res://modeles/animations/taijutsu.glb")
+anim_coup_de_poing = "Taijutsu_Poing"
+anim_coup_de_pied = "Taijutsu_Pied"
 fichier = "res://modeles/kaykit/chevalier.glb"
 echelle = 0.82
 texture = "res://modeles/kaykit/chevalier_bronze_texture.png"
