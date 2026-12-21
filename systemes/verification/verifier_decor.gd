@@ -32,6 +32,13 @@ const GROUPES_SUIVIS: Array[StringName] = [
 	&"ennemis", &"effets_ennemis", &"projectiles", &"pieges", &"orbes", &"invocations",
 ]
 const CLASSES_ECRITES: int = 10
+## Les compagnons de l'élément Ébullition (étapes 424-425) : script, carte, et temps (s) de chaque
+## moment de leur essai (posé, touché, tombé).
+const COMPAGNONS: Array[Array] = [
+	["res://acteurs/allies/the_lover.gd", "res://donnees/bonus/the_lover.tres"],
+	["res://acteurs/allies/the_loved.gd", "res://donnees/bonus/the_loved.tres"],
+]
+const DUREE_MOMENT_COMPAGNON: float = 1.2
 ## Les constructeurs de décor, et les étapes de leur construire(), essayées une à une :
 ## la version publiée de Godot n'écrit pas les erreurs de script (la fonction s'arrête
 ## sans rien dire), alors on écrit le résultat de chaque étape.
@@ -82,6 +89,7 @@ func _verifier() -> void:
 	for salle in get_tree().get_nodes_in_group(&"salle"):
 		printerr("VERIF partie, ", salle.name, " : ", _decrire(salle))
 	await _essayer_les_boss()
+	await _essayer_les_compagnons()
 	_pas_a_pas(MONDES[0], PLEIN_AIR, ETAPES_PLEIN_AIR)
 	_pas_a_pas(MONDES[1], CONSTRUCTEUR, ETAPES_DONJON)
 	for chemin_monde in MONDES:
@@ -353,6 +361,44 @@ func _essayer_le_boss(scene: PackedScene, salle: Node3D, joueur: Node3D) -> void
 	for groupe: StringName in [&"ennemis", &"effets_ennemis", &"projectiles"]:
 		for noeud in get_tree().get_nodes_in_group(groupe):
 			noeud.queue_free()
+	await get_tree().process_frame
+
+
+# The Lover et The Loved (étapes 424-425) : chacun vient à côté du héros avec son modèle de
+# l'atelier 3D, est touché (animation du coup reçu), puis tombe (animation de mort).
+func _essayer_les_compagnons() -> void:
+	var joueur := get_tree().get_first_node_in_group(&"joueur") as Node3D
+	if joueur == null:
+		printerr("VERIF compagnons : pas de héros")
+		return
+	for compagnon_et_carte: Array in COMPAGNONS:
+		var script := load(str(compagnon_et_carte[0])) as Script
+		var carte: Resource = load(str(compagnon_et_carte[1]))
+		if script == null or not script.can_instantiate() or carte == null:
+			printerr("VERIF compagnon ", compagnon_et_carte[0], " : script ou carte en erreur")
+			continue
+		var compagnon := script.new() as Node3D
+		compagnon.set("joueur", joueur)
+		compagnon.set("reglages", carte)
+		compagnon.top_level = true
+		joueur.add_child(compagnon)
+		await get_tree().create_timer(DUREE_MOMENT_COMPAGNON, true, false, true).timeout
+		var modele: Node = compagnon.get("modele_anime") if is_instance_valid(compagnon) else null
+		var lecteur: AnimationPlayer = modele.get("lecteur") if modele != null else null
+		var animations := lecteur.get_animation_list().size() if lecteur != null else 0
+		if is_instance_valid(compagnon):
+			compagnon.call("_subir", 1.0)
+		await get_tree().create_timer(DUREE_MOMENT_COMPAGNON, true, false, true).timeout
+		if is_instance_valid(compagnon):
+			compagnon.call("_mourir")
+		await get_tree().create_timer(DUREE_MOMENT_COMPAGNON / 2.0, true, false, true).timeout
+		var en_cours := lecteur.current_animation if is_instance_valid(lecteur) else ""
+		printerr(
+			"VERIF compagnon ", carte.get("nom"), " : modèle ", modele != null, ", animations ",
+			animations, ", animation de sa chute « ", en_cours, " »"
+		)
+		if is_instance_valid(compagnon):
+			compagnon.queue_free()
 	await get_tree().process_frame
 
 

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://cuw352w4vo5rj"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/allies/the_loved.glb"
+objets_caches_par_arme = {}
+vitesse_marche = 5.9
+vitesse_course = 12.4
+anim_sort = "Spellcast_Long"
+anim_invocation = "Cheer"

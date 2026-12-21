@@ -3,9 +3,11 @@
 [ext_resource type="Script" uid="uid://cfky2by8ke3vm" path="res://systemes/objets/amelioration_the_loved.gd" id="1_script"]
 [ext_resource type="Resource" uid="uid://tthyrb33i0oa" path="res://donnees/elements/ebullition.tres" id="2_ebullition"]
 [ext_resource type="Resource" uid="uid://c5x4eeml3ak7m" path="res://donnees/bonus/the_lover.tres" id="3_the_lover"]
+[ext_resource type="Resource" uid="uid://cuw352w4vo5rj" path="res://donnees/modeles/the_loved.tres" id="4_modele"]
 
 [resource]
 script = ExtResource("1_script")
+modele = ExtResource("4_modele")
 rayon_provocation = 8.0
 duree_provocation = 4.0
 reduction_degats = 0.5

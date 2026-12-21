@@ -1,6 +1,6 @@
 # the_loved.gd
-# THE LOVED (carte de l'élément Ébullition, étape 403) : un gardien rose au bouclier en cœur,
-# allié du héros. Il arrive dès qu'on prend la carte (AppelCompagnon), reste jusqu'à sa mort,
+# THE LOVED (carte de l'élément Ébullition, étape 403) : un gros ours rose gardien, allié du
+# héros. Il arrive dès qu'on prend la carte (AppelCompagnon), reste jusqu'à sa mort,
 # et revient tout seul 30 s après. Toutes les 15 s, dès qu'un ennemi est proche :
 # 1. PROVOCATION (4 s) : tous les ennemis à moins de 8 m ne visent plus que lui (Provocation),
 #    et il ne prend que la moitié des dégâts (bulle rose autour de lui) ;
@@ -8,6 +8,9 @@
 #    chaque seconde, le héros et ses alliés qui sont dedans regagnent 30 PV. Il y reste.
 # Le reste du temps, il suit le héros, à pied (étape 404 : jamais de téléportation, même loin).
 # Tous ses réglages sont dans sa carte (AmeliorationTheLoved).
+# Étape 425 : son modèle de l'atelier 3D (the_loved.glb : ours de 2,5 m, cœur sur le ventre,
+# petites ailes, auréole) : Idle, Walking_A / Running_A, Cheer (provocation), Spellcast_Long
+# (zone de soin), Hit_A, Death_A. Plus grand : collision, bulle et barre de vie suivent.
 class_name TheLoved
 extends CompagnonAmour
 
@@ -21,6 +24,13 @@ const COULEUR_BULLE: Color = Color(1.0, 0.45, 0.65, 0.28)
 const COULEUR_PROVOQUES: Color = Color(1.0, 0.35, 0.35)
 const INTERVALLE_RAPPEL: float = 1.0
 const DUREE_ONDE: float = 0.45
+# Avec son modèle (2,5 m, 2,78 m avec l'auréole) : sa collision, sa bulle et sa barre de vie.
+const TAILLE_CORPS_MODELE: Vector2 = Vector2(0.7, 2.5)
+const HAUTEUR_BARRE_MODELE: float = 3.0
+const RAYON_BULLE_MODELE: float = 1.7
+const CENTRE_BULLE_MODELE: float = 1.3
+const RAYON_BULLE: float = 0.95
+const CENTRE_BULLE: float = 0.8
 
 # Vrai pendant sa provocation (lu par Provocation.est_provoque()).
 var provoque: bool = false
@@ -77,6 +87,9 @@ func _provoquer(r: AmeliorationTheLoved) -> void:
 	bulle.visible = true
 	temps_onde = 0.0
 	onde.visible = true
+	# Il lève les bras (« venez ! »), puis reprend sa garde (Idle).
+	if modele_anime != null:
+		modele_anime.jouer_action(modele_anime.description.anim_invocation)
 	ChiffreDegats.afficher_texte(self, "Provocation !", _couleur())
 	for ennemi in Provocation.provoquer(self, global_position, r.rayon_provocation):
 		ChiffreDegats.afficher_texte(ennemi, "!", COULEUR_PROVOQUES)
@@ -86,6 +99,8 @@ func _poser_la_zone_de_soin(r: AmeliorationTheLoved) -> void:
 	_finir_la_provocation()
 	_changer_etat(Etat.SOIN)
 	ZoneSoinAmour.poser(joueur, global_position, r.rayon_soin, r.soin_par_seconde, r.duree_soin)
+	if modele_anime != null:
+		modele_anime.jouer_action(modele_anime.description.anim_sort)
 	ChiffreDegats.afficher_texte(self, "Zone de soin", ZoneSoinAmour.COULEUR_BORD)
 
 
@@ -109,6 +124,8 @@ func _degats_recus(degats: float) -> float:
 func _quand_la_salle_change() -> void:
 	_finir_la_provocation()
 	_changer_etat(Etat.SUIVI)
+	if modele_anime != null:
+		modele_anime.arreter_action()
 
 
 # Il ne se téléporte jamais parce que le héros est loin (étape 404) : il marche jusqu'à lui
@@ -138,6 +155,14 @@ func _mettre_a_jour_visuel(delta: float) -> void:
 			onde.visible = false
 
 
+func _taille_du_corps() -> Vector2:
+	return TAILLE_CORPS_MODELE if modele_anime != null else super()
+
+
+func _hauteur_barre() -> float:
+	return HAUTEUR_BARRE_MODELE if modele_anime != null else HAUTEUR_BARRE
+
+
 func _construire_corps() -> void:
 	var corps := CapsuleMesh.new()
 	corps.radius = 0.32
@@ -152,11 +177,16 @@ func _construire_corps() -> void:
 	couronne.outer_radius = 0.18
 	_ajouter_forme(couronne, COULEUR_OR, Vector3(0.0, 1.47, 0.0), true)
 	_construire_le_bouclier()
-	# La bulle de la provocation (cachée le reste du temps).
+
+
+func _construire_effets() -> void:
+	# La bulle de la provocation (cachée le reste du temps), autour de son corps.
+	var rayon := RAYON_BULLE_MODELE if modele_anime != null else RAYON_BULLE
+	var centre := CENTRE_BULLE_MODELE if modele_anime != null else CENTRE_BULLE
 	var forme_bulle := SphereMesh.new()
-	forme_bulle.radius = 0.95
-	forme_bulle.height = 1.9
-	bulle = _ajouter_forme(forme_bulle, COULEUR_BULLE, Vector3(0.0, 0.8, 0.0), true)
+	forme_bulle.radius = rayon
+	forme_bulle.height = rayon * 2.0
+	bulle = _ajouter_forme(forme_bulle, COULEUR_BULLE, Vector3(0.0, centre, 0.0), true)
 	(bulle.material_override as StandardMaterial3D).transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	bulle.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	bulle.visible = false
