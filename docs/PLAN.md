@@ -307,6 +307,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 430 : 3e spéciale du Taijutsu, la Poursuite lunaire.
   - [ ] Arène du Marché noir (bazar de nuit : étals, tapis, lanternes violettes, marchands fantômes) : modèles à faire
     dans l'atelier 3D, puis à intégrer.
+  - [ ] Effets graphiques des sorts (17 idées retenues le 21/12/2026, commande `docs/EFFETS_SORTS.md`) : à faire dans
+    l'atelier 3D, puis à intégrer (silhouettes de la Surcharge et de la Ruée d'orage : en code).
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

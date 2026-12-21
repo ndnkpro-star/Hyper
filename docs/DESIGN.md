@@ -370,6 +370,13 @@ jouerait un geste de secours (coup de poing, coup de pied, lancer...).
   | 💨 Bourrasque | Vent sur **180°**, **200 %** des dégâts (64 depuis l'étape 208) ; puis le vent **souffle encore 2 fois** (1 par seconde, devant le joueur, 100 % = 32 dégâts, dissipe aussi les projectiles) | Vent sur **160°**, **300 %** (96) ; puis **3 souffles** (1 par seconde, 200 % = 64) |
   | 💧 Torrent | **2 cumuls** de Mouillé par jet ; **1 orbe d'eau derrière** le joueur au lancer, et **2 à côté de l'ennemi touché** | **4 cumuls** ; 1 orbe derrière, **3 autour** de l'ennemi touché ; **3 s après chaque lancer, toutes les orbes d'eau explosent**, chacune en **3 gouttes** (12 dégâts depuis l'étape 225) vers les ennemis les plus proches |
 
+- **Effets graphiques des sorts (choix du 21/12/2026)** : sur les propositions du jour, la personne a retenu **17 idées**
+  (**1b, 1c, 2a, 2b, 4b, 5a, 5b, 6a, 6b, 8a, 8b, 10a, 10b, 11b, 11c, 12a, 12c** : impact et colonne de la Boule de feu,
+  éclair et silhouettes de la Surcharge, gerbe du Torrent, fouet et fils du Fouet de l'Osa, colonnes et anneau de
+  l'Embrasement, chute et grésillement du Paratonnerre, sillon et silhouettes de la Ruée d'orage, couronne et éclat de
+  la Rouquine, apparition et échange d'Âme sœur). Elles sont **faites dans l'atelier 3D** (la personne lui transmet
+  la commande `docs/EFFETS_SORTS.md`), puis intégrées dans le jeu ; les silhouettes (2b, 10b) seront faites en code.
+
 ### Objets
 - Passifs, gardés jusqu'à la fin de la partie (tout repart à zéro au hub). Un objet ne se possède qu'une fois.
 - On les trouve dans les **trésors** et chez le **Shopper** (prix en or ci-dessous, **doublés** à l'étape 39).
