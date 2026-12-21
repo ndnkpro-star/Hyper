@@ -393,7 +393,7 @@ func _essayer_les_compagnons() -> void:
 		if is_instance_valid(compagnon):
 			compagnon.call("_mourir")
 		await get_tree().create_timer(DUREE_MOMENT_COMPAGNON / 2.0, true, false, true).timeout
-		var en_cours := lecteur.current_animation if is_instance_valid(lecteur) else ""
+		var en_cours: String = str(lecteur.current_animation) if is_instance_valid(lecteur) else ""
 		printerr(
 			"VERIF compagnon ", carte.get("nom"), " : modèle ", modele != null, ", animations ",
 			animations, ", animation de sa chute « ", en_cours, " »"
