@@ -4,6 +4,11 @@
 # « Etincelles ») et une lueur pulse à ses pieds.
 # Posée sur le joueur par le composant Statuts (voir Statut.scene_pendant) ; elle disparaît
 # avec le statut.
+# Étape 435 (effets de l'atelier 3D, idées 2a et 2b) : un éclair tombe sur le héros quand l'aura
+# apparaît (« scene_eclair »), une gerbe d'étincelles jaillit à chaque pas (« scene_pas ») et il
+# laisse des silhouettes violettes en courant (SilhouetteRemanente). L'éclair et les étincelles ne
+# sont posés que pour NOTRE héros (Joueur) : la coop les recopie chez les autres ; les silhouettes
+# sont faites par chaque appareil (aussi sur la copie d'un coéquipier, Coequipier).
 class_name AuraElectrique
 extends Node3D
 
@@ -33,11 +38,30 @@ const HAUTEUR_LUEUR: float = 0.07
 ## Rayon (m) de la lueur au sol.
 @export var rayon_lueur: float = 1.0
 
+@export_group("Effets de l'atelier")
+## L'éclair qui tombe sur le héros quand l'aura apparaît (vide = aucun).
+@export var scene_eclair: PackedScene = null
+## La petite gerbe d'étincelles laissée à chaque pas (vide = aucune).
+@export var scene_pas: PackedScene = null
+## Distance (m) parcourue entre deux pas.
+@export var distance_pas: float = 0.9
+## Couleur des silhouettes laissées en courant (« a » = opacité au départ ; 0 = aucune).
+@export var couleur_silhouettes: Color = Color(0.8, 0.7, 1.0, 0.0)
+## Temps (s) entre deux silhouettes, tant que le héros court.
+@export var intervalle_silhouettes: float = 0.1
+
 # Chaque éclair : un nœud avec ses morceaux (halo et cœur pour chaque morceau du zigzag).
 var _eclairs: Array[Node3D] = []
 var _avant_changement: float = 0.0
 var _temps: float = 0.0
 var _lueur: MeshInstance3D
+# Le porteur (le héros, ou la copie d'un coéquipier), là où il était à l'image d'avant, ce qu'il
+# a parcouru depuis le dernier pas, le pied du prochain pas et l'attente avant une silhouette.
+var _porteur: Node3D = null
+var _dernier_point: Vector3 = Vector3.ZERO
+var _parcouru: float = 0.0
+var _pied_gauche: bool = true
+var _avant_silhouette: float = 0.0
 
 
 func _ready() -> void:
@@ -67,10 +91,16 @@ func _ready() -> void:
 	_lueur.position.y = HAUTEUR_LUEUR
 	add_child(_lueur)
 	_changer_les_eclairs()
+	_porteur = get_parent() as Node3D
+	if _porteur != null:
+		_dernier_point = _porteur.global_position
+		if _porteur is Joueur:
+			_poser_effet.call_deferred(scene_eclair, _porteur.global_position)
 
 
 func _process(delta: float) -> void:
 	_temps += delta
+	_suivre_les_pas(delta)
 	_avant_changement -= delta
 	if _avant_changement <= 0.0:
 		_changer_les_eclairs()
@@ -144,3 +174,40 @@ func _placer_morceau(morceau: Node3D, depart: Vector3, arrivee: Vector3, epaisse
 	morceau.transform = Transform3D(
 		base * Basis.from_scale(Vector3(epaisseur, epaisseur, longueur)), (depart + arrivee) / 2.0
 	)
+
+
+# Les pas du porteur : une gerbe d'étincelles tous les « distance_pas » m (notre héros seulement),
+# et une silhouette toutes les « intervalle_silhouettes » s tant qu'il court.
+func _suivre_les_pas(delta: float) -> void:
+	if _porteur == null or not is_instance_valid(_porteur):
+		return
+	var ici := _porteur.global_position
+	var pas := Vector2(ici.x - _dernier_point.x, ici.z - _dernier_point.z).length()
+	_dernier_point = ici
+	_avant_silhouette -= delta
+	# Un grand saut (téléportation, changement de salle) n'est pas un pas.
+	if pas > 2.0 or delta <= 0.0 or pas / delta < 1.5:
+		return
+	_parcouru += pas
+	if _parcouru >= distance_pas:
+		_parcouru = 0.0
+		_pied_gauche = not _pied_gauche
+		if _porteur is Joueur:
+			var cote := _porteur.global_basis.x.normalized() * (0.12 if _pied_gauche else -0.12)
+			_poser_effet(scene_pas, ici + cote)
+	if couleur_silhouettes.a > 0.0 and _avant_silhouette <= 0.0:
+		_avant_silhouette = intervalle_silhouettes
+		SilhouetteRemanente.laisser(_modele_du_porteur(), _porteur.get_parent(), couleur_silhouettes)
+
+
+func _poser_effet(scene: PackedScene, lieu: Vector3) -> void:
+	if scene != null and is_instance_valid(_porteur):
+		EffetAtelier.poser(scene, _porteur.get_parent(), lieu)
+
+
+func _modele_du_porteur() -> ModeleAnime:
+	if _porteur is Joueur:
+		return (_porteur as Joueur).modele_anime
+	if _porteur is Coequipier:
+		return (_porteur as Coequipier).anime
+	return null

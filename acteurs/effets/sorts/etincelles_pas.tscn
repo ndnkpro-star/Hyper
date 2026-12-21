@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ci8kwhnc62drp"]
+
+[ext_resource type="Script" uid="uid://bxk1yeep7g6ve" path="res://acteurs/effets/effet_atelier.gd" id="1_effet"]
+
+[node name="EtincellesPas" type="Node3D"]
+script = ExtResource("1_effet")
+fichier = "res://modeles/effets/sorts/etincelles_pas.glb"
+animation = "Etincelle"
+duree = 0.3
+avec_onde = false

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cma4awtn8j5nv"]
+
+[ext_resource type="Script" uid="uid://bxk1yeep7g6ve" path="res://acteurs/effets/effet_atelier.gd" id="1_effet"]
+
+[node name="EclairSurcharge" type="Node3D"]
+script = ExtResource("1_effet")
+fichier = "res://modeles/effets/sorts/eclair_surcharge.glb"
+animation = "Frappe"
+duree = 0.4
+avec_onde = false

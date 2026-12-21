@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://baaxwi8u7hymg"]
+
+[ext_resource type="Script" uid="uid://bxk1yeep7g6ve" path="res://acteurs/effets/effet_atelier.gd" id="1_effet"]
+
+[node name="SillonOrage" type="Node3D"]
+script = ExtResource("1_effet")
+fichier = "res://modeles/effets/sorts/sillon_orage.glb"
+animation = "Gresille"
+duree = 1.5
+avec_onde = false

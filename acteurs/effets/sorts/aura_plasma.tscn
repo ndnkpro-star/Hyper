@@ -8,6 +8,9 @@ colors = PackedColorArray(1, 1, 0.75, 1, 1, 0.8, 0.25, 1, 1, 0.25, 0.08, 0)
 
 [node name="AuraPlasma" instance=ExtResource("1_base")]
 couleur = Color(1, 0.75, 0.25, 1)
+scene_eclair = null
+scene_pas = null
+couleur_silhouettes = Color(1, 0.75, 0.25, 0)
 
 [node name="Etincelles" parent="." index="0"]
 color_ramp = SubResource("Gradient_plasma")

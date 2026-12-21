@@ -10,10 +10,19 @@
 # Étape 406 (demande du 19/12/2026) : le PREMIER ennemi touché est ATTRAPÉ : il est traîné devant
 # le héros jusqu'au bout de la ruée, puis PROJETÉ (« projection_fin » m, ProjectionEnnemi). Pas
 # un boss (ni mini-boss)... sauf si le coup l'a achevé : son corps est alors traîné et lancé.
+# Étape 435 (effets de l'atelier 3D, idées 10a et 10b) : le héros laisse des silhouettes violettes
+# sur son chemin (SilhouetteRemanente) et, à l'arrivée, un SILLON de terre brûlée qui grésille
+# (sillon_orage.glb, étiré du départ à l'arrivée ; sans le fichier, l'ancien trait de foudre).
 class_name RueeOrage
 extends EffetSort
 
 const SCENE_ECLAT: PackedScene = preload("res://acteurs/effets/sorts/lancer_sort.tscn")
+const SCENE_SILLON: PackedScene = preload("res://acteurs/effets/sorts/sillon_orage.tscn")
+## Couleur des silhouettes laissées pendant la ruée (« a » = opacité au départ).
+const COULEUR_SILHOUETTES: Color = Color(0.7, 0.6, 1.0, 0.55)
+## Temps (s) entre deux silhouettes, et le temps qu'elles mettent à s'effacer.
+const INTERVALLE_SILHOUETTES: float = 0.04
+const DUREE_SILHOUETTES: float = 0.4
 const COULEUR: Color = Color(0.7, 0.6, 1.0)
 ## Le héros s'arrête à cette distance (m) avant un mur.
 const MARGE_MUR: float = 0.6
@@ -60,6 +69,7 @@ var boule: MeshInstance3D = null
 var prise: Ennemi = null
 # Jusqu'où (m depuis le départ) l'ennemi traîné peut aller avant le mur.
 var place_libre: float = INF
+var avant_silhouette: float = 0.0
 
 
 func commencer() -> void:
@@ -95,8 +105,18 @@ func _physics_process(delta: float) -> void:
 		boule.scale = Vector3.ONE * (0.8 + 0.3 * sin(temps * 60.0))
 	_toucher_en_chemin()
 	_trainer_la_prise()
+	_laisser_une_silhouette(delta)
 	if avancee >= 1.0:
 		_exploser()
+
+
+# Une silhouette du héros toutes les « INTERVALLE_SILHOUETTES » s (pas recopiées en coop).
+func _laisser_une_silhouette(delta: float) -> void:
+	avant_silhouette -= delta
+	if avant_silhouette <= 0.0:
+		avant_silhouette = INTERVALLE_SILHOUETTES
+		SilhouetteRemanente.laisser(joueur.modele_anime, lieu_des_effets(), COULEUR_SILHOUETTES,
+			DUREE_SILHOUETTES)
 
 
 # Là où il s'arrête : « distance » m devant lui, ou un peu avant le premier mur sur le chemin.
@@ -209,7 +229,13 @@ func _exploser() -> void:
 	prise = null
 	var parent := lieu_des_effets()
 	var haut := Vector3.UP * HAUTEUR_TRAIT
-	TraitLumineux.eclair(parent, depart + haut, arrivee + haut, COULEUR)
+	# Le sillon de terre brûlée, du départ à l'arrivée (ou l'ancien trait de foudre).
+	var sillon := EffetAtelier.poser(SCENE_SILLON, parent, depart)
+	if sillon != null and sillon.modele != null:
+		var au_ras := Vector3.UP * 0.02
+		sillon.etirer(depart + au_ras, Vector3(arrivee.x, depart.y, arrivee.z) + au_ras)
+	else:
+		TraitLumineux.eclair(parent, depart + haut, arrivee + haut, COULEUR)
 	TraitLumineux.eclair(parent, arrivee + Vector3.UP * Eclair.HAUTEUR_CIEL, arrivee, COULEUR)
 	DisqueExplosion.afficher(parent, arrivee, rayon_explosion, COULEUR)
 	EffetPonctuel.creer(SCENE_ECLAT, parent, arrivee, rayon_explosion, COULEUR)
