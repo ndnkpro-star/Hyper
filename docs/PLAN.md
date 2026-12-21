@@ -293,9 +293,10 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     Crochet-tornade, Salto fouetté, Retourné acrobatique (statut En l'air, ennemis projetés qui se cognent).
   - [x] Étape 420 : coups Pied volant et Ricochet.
   - [x] Étape 421 : 2e spéciale du Taijutsu, la Prise de lutte.
-  - [ ] Animations du Taijutsu (15, commande dans `docs/ANIMATIONS_TAIJUTSU.md`) : à faire dans l'atelier 3D
-    (`modeles/animations/taijutsu.glb`).
-  - [ ] Animation « bras levés » du héros (Embrasement niv. 3) : à faire dans l'atelier 3D (pose provisoire « Cheer »).
+  - [x] Étape 422 : animations du Taijutsu faites par l'atelier 3D (`modeles/animations/taijutsu.glb`, 17 animations),
+    Rafale en boucle.
+  - [x] Étape 423 : animation « bras levés » de l'atelier 3D (Embrasement niv. 3, Boule de feu niv. 3, envol du
+    Marché noir).
   - [ ] Arène du Marché noir (bazar de nuit : étals, tapis, lanternes violettes, marchands fantômes) : modèles à faire
     dans l'atelier 3D, puis à intégrer.
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du

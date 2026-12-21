@@ -7204,3 +7204,45 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
    `donnees/armes/taijutsu.tres` dans l'Inspecteur, section Coups, et mets « Utilisations Requises » à 0 pour le coup
    voulu ; le choisir chez le maître d'armes. **Ne sauvegarde pas ce changement** (ou annule-le avant le prochain
    commit) : ce sont les vrais seuils du jeu.
+
+## Étapes 422 et 423 : les animations de l'atelier 3D dans le jeu (21/12/2026)
+
+**Ce qu'on a fait**
+- **Étape 422** : les 17 animations du Taijutsu faites dans l'atelier 3D (`modeles/animations/taijutsu.glb`) sont
+  copiées dans le jeu avec leur petite texture et leurs fichiers d'import. Chaque coup joue maintenant son vrai geste.
+  La **Rafale** tourne **en boucle** : à chaque nouvelle frappe, l'animation continue au lieu de repartir du début
+  (chez les coéquipiers aussi). Le **Salto** et le **Retourné** font toute leur figure dans l'animation (le jeu ne
+  fait plus tourner le héros). Les gestes de secours « coup de poing » et « coup de pied » des fiches du héros sont
+  maintenant `Taijutsu_Poing` et `Taijutsu_Pied`.
+- **Étape 423** : l'animation **« bras levés »** (`modeles/animations/bras_leves.glb`) : le héros lève les bras
+  pendant le vol de la **Boule de feu niv. 3** et pendant que le soleil de l'**Embrasement niv. 3** se forme (avant :
+  une image figée de « Cheer »). Le **Marché noir** (même squelette que le héros) lève aussi les bras pendant son envol.
+- La vérification automatique (GitHub) écrit le nombre d'animations en plus de chaque tenue (« VERIF tenue ... ,
+  animations en plus 18 »).
+
+**Notions apprises**
+- **Un même squelette, des animations partagées** : une animation ne bouge que des os, désignés par leur NOM. Si deux
+  modèles ont les mêmes noms d'os (le chevalier, le voleur, le Marché noir...), une animation faite pour l'un marche
+  sur l'autre.
+- **Animation en boucle** (`Animation.LOOP_LINEAR`) : à la fin, elle repart du début toute seule, sans à-coup. On ne
+  la relance pas à chaque frappe : on allonge seulement le temps pendant lequel elle doit tourner.
+- **Une texture à côté** : un `.glb` peut contenir son image, ou seulement son NOM (« taijutsu_texture.png ») ; il
+  faut alors mettre cette image juste à côté, sinon Godot ne la trouve pas.
+- **Un plan B** : si un modèle n'a pas l'animation « bras levés », le jeu prend une image figée de « Cheer » à la
+  place (`ModeleAnime.lever_les_bras`). Rien ne casse si un fichier manque.
+
+**Comment tester (éditeur Godot)**
+1. FERME Godot avant le Pull, puis rouvre-le : Godot va **importer** les nouveaux fichiers de `modeles/animations/`
+   (quelques secondes). S'il modifie des fichiers `.import`, committe-les.
+2. **Taijutsu** : au hub, chez le maître d'armes, choisis « Taijutsu » (s'il est débloqué), puis va dans la salle
+   d'essai (menu des outils) et pose quelques ennemis. Le combo de départ doit montrer 3 gestes différents (double jab,
+   balayage au ras du sol, paume poussée).
+3. **Rafale** : garde l'attaque appuyée : les poings doivent s'enchaîner en continu, sans « sauter » toutes les
+   frappes ; lâche le bouton : le héros reprend sa pose normale juste après.
+4. **Bras levés** : dans le menu des outils, section des trésors, prends la carte du sort **Boule de feu**, puis
+   clique deux fois sur « Améliorer le sort » (niveau 3). Lance-le : le héros s'envole bras levés pendant tout le vol,
+   puis les baisse pour redescendre. Même chose avec l'**Embrasement** niveau 3 (bras levés pendant que le soleil
+   grossit).
+5. **Marché noir** : dans le menu des outils, section des ennemis, bouton « Marche Noir Boss » : quand il s'envole
+   pour tirer ses boules de feu, il lève les bras.
+

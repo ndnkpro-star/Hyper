@@ -62,6 +62,12 @@
   - `porte_dalle.glb` + `porte_dalle_dalle.glb` (étape 297) : le Porte-dalle des Ruines (boule de poils
     aux yeux jaunes) et sa dalle, posée par la fiche sur l'os `dalle` (`objet_main_gauche`).
   - `phoque_belier.glb` (étape 298) : le Phoque-bélier de la Crypte.
+  - `animations/` (étapes 422 et 423) : des fichiers qui ne servent que pour leurs **animations**, faites sur le
+    squelette du chevalier (armature « Rig », mêmes 41 os que `chevalier.glb` et `voleur_capuche.glb`). Le jeu les
+    ajoute à celles du modèle grâce à `animations_en_plus` dans la fiche (`donnees/modeles/*.tres`). Chacun garde
+    sa petite texture à côté (`<nom>_texture.png`, le fichier y renvoie) et ses `.import` (comme `loup_garou.glb`) :
+    - `taijutsu.glb` : les 17 coups du Taijutsu (`Taijutsu_Uppercut`, `Taijutsu_Rafale`...), fiches du héros ;
+    - `bras_leves.glb` : `Bras_leves` (bras levés au-dessus de la tête, en boucle), fiches du héros et du Marché noir.
 
 Ces modèles sont provisoires : ils seront remplacés par ceux faits dans Blender.
 

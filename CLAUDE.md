@@ -1058,7 +1058,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `SPECIALE` → pierres du HÉROS vers le boss (`attaque_retour`, `scene_pierre_retour` donnés par le boss).
 - Lot du 20/12/2026 (étapes 413 à 416) :
   Embrasement niv. 3 = `SoleilEmbrasement extends EffetSort` (`acteurs/sorts/soleil_embrasement.gd`, `embrasement_3.tscn` :
-  héros piloté, pose provisoire `ModeleAnime.figer("Cheer", ...)`, soleil formé en `duree_formation` 3 s qui avale les
+  héros piloté, bras levés `ModeleAnime.lever_les_bras(duree)` (étape 423), soleil formé en `duree_formation` 3 s qui avale les
   Brûlures (ennemis + `ZoneElement` de feu du héros, `brulures_max` 50), dégâts lerp(attaque → `degats_max` 300), rayon
   lerp(`rayon_min` → `rayon_max` 5 m) = taille du soleil, cercle dirigé par `Joueur.direction_commandes()`, bouton = lancer
   plus tôt). Marché noir (étape 414) : Ruée d'orage jusqu'à la cible à travers les obstacles (`_traverser_les_obstacles()`,
@@ -1088,10 +1088,15 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   ajouté à l'ennemi lancé). Toute projection ou mise en l'air d'un ennemi passe par `ProjectionEnnemi.peut_projeter()`.
   ANIMATIONS EN PLUS : `Attaque.animation` (nom d'animation, prioritaire sur `geste` si le modèle l'a,
   `ModeleAnime.a_l_animation()`), fichiers d'animations seules `DescriptionModele.animations_en_plus` (fiches du héros :
-  `res://modeles/animations/taijutsu.glb`, à faire par l'atelier 3D, commande `docs/ANIMATIONS_TAIJUTSU.md` ; absent = ignoré),
+  `res://modeles/animations/taijutsu.glb` + `bras_leves.glb`, livrés par l'atelier 3D aux étapes 422-423 ; absent = ignoré),
   gestes `Attaque.Geste.COUP_DE_POING` / `COUP_DE_PIED` (`anim_coup_de_poing` / `anim_coup_de_pied`) ; objets cachés selon
   l'arme : `DescriptionModele.objets_caches_par_arme` (« taijutsu » : bouclier et épée). Coop : `_action` envoie
   « geste|animation ». Spéciale de base d'une arme : `Arme.icone_speciale` / `description_speciale`.
+  Étape 422 : `ModeleAnime.jouer_en_boucle(nom, duree_d_un_tour, duree)` (animation en LOOP, redemandée = durée allongée
+  sans repartir du début) : Rafale (`Attaque.repetee_tant_que_tenue`, dans `jouer_attaque`) ; coop : `_action` envoie
+  « geste|animation|durée d'un tour ». Étape 423 : `ModeleAnime.lever_les_bras(duree)` (`DescriptionModele.anim_bras_leves`
+  « Bras_leves », sinon « Cheer » figé) : `SoleilEmbrasement`, `VolDeFeu`, envol de `MarcheNoirBoss` (sa fiche a aussi
+  `bras_leves.glb`). Tout nouveau .glb d'animations seules : `modeles/animations/` + `.import` + texture à côté.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
   « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`

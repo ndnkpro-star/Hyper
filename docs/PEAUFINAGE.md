@@ -526,8 +526,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   maximum » a été lue comme : son RAYON va jusqu'à 5 m (10 m de large), comme la zone frappée. Si c'est trop gros
   au-dessus du héros, on peut garder la zone de 5 m et dessiner un soleil plus petit. Autres chiffres de Claude :
   envol 2,5 m, 1,5 m de rayon sans Brûlure, une zone de feu au sol = 2 Brûlures, lancer plus tôt possible après 0,6 s,
-  caméra qui recule × 1,3. **Pose « bras levés » provisoire** (image figée de « Cheer ») : la vraie animation est à
-  faire dans l'atelier 3D. En COOP : les Brûlures avalées sur les ennemis d'un téléphone ne sont pas retirées chez le
+  caméra qui recule × 1,3. Bras levés : vraie animation de l'atelier depuis l'étape 423 (les coéquipiers, en coop,
+  ne la voient pas : ils voient le héros au repos). En COOP : les Brûlures avalées sur les ennemis d'un téléphone ne sont pas retirées chez le
   serveur (comme l'Embrasement niv. 1-2 avant) ; à faire si on le veut.
 - **Marché noir (étape 414)** : la Ruée d'orage traverse ses murs de pierre et les piliers pour atteindre le héros
   (choix de Claude pour « elle a toujours la portée ») ; projection 12 m (le vol dure √2 fois plus longtemps). Ses
@@ -545,8 +545,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   une jauge ?). « La retournette » comprise comme un **ciseau retourné** (Retourné acrobatique, projette à 9 m) : à
   changer si ce n'était pas ça. La **Marque de rappel** s'efface au changement de salle. Les coups « en l'air » (Uppercut,
   Salto) n'arrêtent pas les boss (ils ne sont pas soulevés, comme pour les projections).
-  **Animations provisoires** : tant que `modeles/animations/taijutsu.glb` n'existe pas (commande :
-  `docs/ANIMATIONS_TAIJUTSU.md`), gestes de secours de KayKit.
+  **Animations** (livrées par l'atelier, étape 422) : à regarder en jouant (vitesse de la Rafale : un tour de
+  l'animation par frappe ; impact à 40 % de chaque coup) ; à redemander à l'atelier si un geste ne va pas.
   **Coop** : l'ennemi soulevé (En l'air) ne monte que chez le joueur qui l'a frappé ; le choc d'un ennemi projeté contre
   un autre (Paume, Retourné) ne compte qu'en solo ; pendant la Prise de lutte, l'ennemi tiré contre le héros n'est pas
   déplacé chez le serveur (seul le lancer l'est).
