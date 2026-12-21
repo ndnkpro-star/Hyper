@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Tenue" format=3 uid="uid://u613457to3f8"]
+
+[ext_resource type="Script" uid="uid://dj4mwusgr5ms8" path="res://systemes/visuel/tenue.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://dkn1pkc44nv36" path="res://donnees/modeles/heros_taijutsu.tres" id="2_modele"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Boxeur thaï"
+icone = "👊"
+description = "Torse nu, short rouge, gants noirs et bandeau sur les yeux : le héros taillé pour le Taijutsu. Il garde l'épée du chevalier et le kunai."
+modele = ExtResource("2_modele")

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bh58j1pa4hady"]
+
+[ext_resource type="Mesh" uid="uid://nmgy68iu4kl1" path="res://modeles/armes/epee_chevalier.obj" id="1_forme"]
+[ext_resource type="Texture2D" uid="uid://bh8k82gog541b" path="res://modeles/kaykit/chevalier_texture.png" id="2_couleurs"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_contour"]
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(0.07, 0.05, 0.1, 1)
+grow = true
+grow_amount = 0.073
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_epee"]
+next_pass = SubResource("StandardMaterial3D_contour")
+diffuse_mode = 3
+specular_mode = 2
+albedo_texture = ExtResource("2_couleurs")
+roughness = 0.08
+metallic_specular = 0.0
+
+[node name="EpeeEnMain" type="Node3D"]
+
+[node name="Forme" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.82, 0, 0, 0, 0.82, 0, 0, 0, -0.82, 0, 0.0273, 0)
+mesh = ExtResource("1_forme")
+surface_material_override/0 = SubResource("StandardMaterial3D_epee")
