@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://ytt60yt7xycp"]
+
+[ext_resource type="Script" uid="uid://bxk1yeep7g6ve" path="res://acteurs/effets/effet_atelier.gd" id="1_effet"]
+[ext_resource type="Script" uid="uid://lg56roe4i58e" path="res://acteurs/effets/boule_explosion.gd" id="2_boule"]
+[ext_resource type="Mesh" uid="uid://ds6ht3rowv0vd" path="res://modeles/effets/explosion_feu.obj" id="3_forme"]
+[ext_resource type="Shader" uid="uid://nsb4ejx5x6a3" path="res://systemes/visuel/feu.gdshader" id="4_feu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_feu"]
+render_priority = 0
+shader = ExtResource("4_feu")
+shader_parameter/axe = Vector3(0, 1, 0)
+shader_parameter/cote_chaud = -0.3
+shader_parameter/cote_froid = 1.8
+shader_parameter/ondulation = 0.08
+
+[node name="ImpactBouleFeu" type="Node3D"]
+script = ExtResource("1_effet")
+fichier = "res://modeles/effets/sorts/impact_boule_feu.glb"
+animation = "Impact"
+objets_fixes = PackedStringArray("Trace")
+attente_fonte = 0.8
+duree_fonte = 2.2
+duree = 1.0
+part_flash = 0.55
+couleur_flash = Color(1, 0.9, 0.6, 0.95)
+duree_flash = 0.22
+avec_onde = false
+part_lueur = 0.9
+couleur_lueur = Color(1, 0.45, 0.12, 0.55)
+duree_lueur = 0.6
+
+[node name="BouleDeFeu" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("3_forme")
+surface_material_override/0 = SubResource("ShaderMaterial_feu")
+script = ExtResource("2_boule")
+taille = 0.34

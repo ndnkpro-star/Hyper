@@ -12,6 +12,8 @@ class_name VolDeFeu
 extends EffetSort
 
 const SCENE_ECLAT: PackedScene = preload("res://acteurs/effets/sorts/lancer_sort.tscn")
+# Étape 434 : la colonne de lumière qui annonce chaque tir au sol (atelier 3D, idée 1c).
+const SCENE_COLONNE: PackedScene = preload("res://acteurs/effets/sorts/colonne_tir_ciel.tscn")
 const COULEUR: Color = Color(1.0, 0.42, 0.12)
 ## Hauteur (m) du vol.
 const HAUTEUR_VOL: float = 3.0
@@ -182,6 +184,9 @@ func _tirer() -> void:
 	projectile.reset_physics_interpolation()
 	projectile.creer_satellites()
 	EffetPonctuel.creer(SCENE_ECLAT, lieu_des_effets(), depart, 1.0, COULEUR)
+	# La colonne descend du ciel sur le curseur et se resserre quand le tir arrive.
+	var vol := vers.length() / maxf(attaque.vitesse_projectile, 0.1)
+	EffetAtelier.poser(SCENE_COLONNE, lieu_des_effets(), curseur.global_position, -1.0, vol)
 
 
 func _redescendre() -> void:

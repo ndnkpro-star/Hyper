@@ -5,7 +5,8 @@
 # anneau..., avec leurs couleurs), puis envoie leur position 15 fois par seconde ; les autres
 # affichent une copie qui bouge pareil, SANS aucun effet de jeu. Un modèle 3D animé (ModeleAnime,
 # ex. The Lover et The Loved, étapes 424-425) est décrit par sa fiche : les autres le recréent et
-# suivent son animation. Les éclairs (TraitLumineux) sont
+# suivent son animation ; de même un modèle d'effet de l'atelier 3D (ModeleEffet, étape 434 : la
+# tige du Paratonnerre...), décrit par son fichier. Les éclairs (TraitLumineux) sont
 # partagés à part : chaque éclair tracé est retracé. C'est un enfant de l'autoload Reseau («
 # /root/Reseau/Reflets », même chemin partout pour les @rpc).
 class_name RefletsReseau
@@ -75,12 +76,15 @@ func envoyer() -> void:
 static func _etat_de(forme: Node) -> Array:
 	var noeud := forme as Node3D
 	var etat: Array = [noeud.global_transform, noeud.is_visible_in_tree()]
-	var modele := forme as ModeleAnime
-	if modele == null:
+	var lecteur: AnimationPlayer = null
+	if forme is ModeleAnime:
+		lecteur = (forme as ModeleAnime).lecteur
+	elif forme is ModeleEffet:
+		lecteur = (forme as ModeleEffet).lecteur
+	else:
 		etat.append(_couleur(forme as MeshInstance3D))
 		return etat
 	etat.append(Color.WHITE)
-	var lecteur := modele.lecteur
 	if lecteur != null and lecteur.is_playing():
 		etat.append_array([lecteur.current_animation, lecteur.current_animation_position,
 				lecteur.speed_scale])
@@ -95,9 +99,9 @@ func _formes(effet: Node) -> Array[Node]:
 	if effet is Node3D:
 		candidats.push_front(effet)
 	var modeles: Array = candidats.filter(
-		func(candidat: Node) -> bool: return candidat is ModeleAnime)
+		func(candidat: Node) -> bool: return candidat is ModeleAnime or candidat is ModeleEffet)
 	for noeud in candidats:
-		if noeud is ModeleAnime:
+		if noeud is ModeleAnime or noeud is ModeleEffet:
 			formes.append(noeud)
 		elif noeud is MeshInstance3D and (noeud as MeshInstance3D).mesh is PrimitiveMesh \
 				and not modeles.any(func(modele: Node) -> bool: return modele.is_ancestor_of(noeud)):
@@ -111,6 +115,9 @@ func _decrire(formes: Array[Node]) -> Array:
 		if noeud is ModeleAnime:
 			var fiche := (noeud as ModeleAnime).description
 			description.append(["ModeleAnime", {"fiche": fiche.resource_path}, {}])
+			continue
+		if noeud is ModeleEffet:
+			description.append(["ModeleEffet", {"fichier": (noeud as ModeleEffet).fichier}, {}])
 			continue
 		var mesh_instance := noeud as MeshInstance3D
 		var proprietes := {}
@@ -159,6 +166,9 @@ func _description(lieu: String, numero: int, description: Array) -> void:
 		if str(donnees[0]) == "ModeleAnime":
 			_recreer_le_modele(racine, donnees[1] as Dictionary)
 			continue
+		if str(donnees[0]) == "ModeleEffet":
+			_recreer_l_effet(racine, donnees[1] as Dictionary)
+			continue
 		var mesh_instance := MeshInstance3D.new()
 		mesh_instance.top_level = true
 		var mesh := ClassDB.instantiate(str(donnees[0])) as PrimitiveMesh
@@ -195,6 +205,18 @@ static func _recreer_le_modele(racine: Node3D, proprietes: Dictionary) -> void:
 	modele.top_level = true
 
 
+# Le reflet d'un modèle d'effet de l'atelier (un nœud vide à sa place s'il ne se charge pas).
+static func _recreer_l_effet(racine: Node3D, proprietes: Dictionary) -> void:
+	var chemin := str(proprietes.get("fichier", ""))
+	var effet: Node3D = null
+	if chemin.begins_with("res://"):
+		effet = ModeleEffet.creer(racine, chemin)
+	if effet == null:
+		effet = Node3D.new()
+		racine.add_child(effet)
+	effet.top_level = true
+
+
 @rpc("any_peer", "call_remote", "unreliable_ordered")
 func _positions(lieu: String, numero: int, etat: Array) -> void:
 	var cle := "%d:%d" % [multiplayer.get_remote_sender_id(), numero]
@@ -211,6 +233,10 @@ func _positions(lieu: String, numero: int, etat: Array) -> void:
 		if noeud is ModeleAnime:
 			if donnees.size() >= 6:
 				(noeud as ModeleAnime).suivre_a_distance(str(donnees[3]), float(donnees[4]),
+						float(donnees[5]))
+		elif noeud is ModeleEffet:
+			if donnees.size() >= 6:
+				(noeud as ModeleEffet).suivre_a_distance(str(donnees[3]), float(donnees[4]),
 						float(donnees[5]))
 		elif noeud is MeshInstance3D:
 			var materiau := (noeud as MeshInstance3D).material_override as StandardMaterial3D

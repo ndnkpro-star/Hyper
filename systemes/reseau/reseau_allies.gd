@@ -341,12 +341,13 @@ func _tirs_allies(endroit: String, liste: Array) -> void:
 func _envoyer_effet_allie(effet: EffetPonctuel) -> void:
 	if is_instance_valid(effet) and not effet.scene_file_path.is_empty():
 		_effet_allie.rpc(_lieu(), effet.scene_file_path, effet.global_position, effet.taille,
-				effet.teinte)
+				effet.teinte, effet.global_basis)
 
 
+# « base » (étape 434) : l'orientation et l'étirement de l'effet (un fil, un sillon de l'atelier).
 @rpc("any_peer", "call_remote", "unreliable")
 func _effet_allie(endroit: String, chemin: String, lieu: Vector3, taille: float,
-		teinte: Color) -> void:
+		teinte: Color, base: Basis) -> void:
 	var partie := get_tree().get_first_node_in_group(&"partie")
 	if multiplayer.is_server() or endroit != _lieu() or partie == null:
 		return
@@ -362,6 +363,7 @@ func _effet_allie(endroit: String, chemin: String, lieu: Vector3, taille: float,
 	effet.top_level = true
 	effet.position = lieu
 	partie.add_child(effet)
+	effet.basis = base
 
 
 # Le souffle de la Bourrasque (un simple visuel) : recréé chez les autres joueurs.

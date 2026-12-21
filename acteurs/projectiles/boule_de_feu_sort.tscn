@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dqy173lc8pl4g"]
+
+[ext_resource type="PackedScene" uid="uid://b2kb18ct73ngx" path="res://acteurs/projectiles/boule_de_feu.tscn" id="1_boule"]
+[ext_resource type="PackedScene" uid="uid://ytt60yt7xycp" path="res://acteurs/effets/sorts/impact_boule_feu.tscn" id="2_impact"]
+
+[node name="BouleDeFeu" instance=ExtResource("1_boule")]
+scene_impact = ExtResource("2_impact")
