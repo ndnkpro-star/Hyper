@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Double jab éclair"
-description = "2 jabs éclair ; le 2e avance."
+description = "2 jabs éclair, en fonçant de 2 m."
 degats = 7.0
 recul = 2.0
 portee = 1.6
@@ -14,7 +14,7 @@ duree_preparation = 0.05
 duree_active = 0.2
 duree_recuperation = 0.16
 nombre_frappes = 2
-avancee = 1.0
+avancee = 2.0
 facteur_deplacement = 0.3
 couleur = Color(1, 0.86, 0.55, 1)
 geste = 8

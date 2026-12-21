@@ -25,6 +25,6 @@ couleur = Color(1, 0.75, 0.4, 1)
 [resource]
 script = ExtResource("1_speciale")
 icone = "🤼"
-description = "Saisit l'ennemi le plus proche et le lance sur un autre : 20 dégâts et Sonné à l'arrivée (2 m). Boss : coup × 3."
+description = "Saisit l'ennemi le plus proche et le lance : 20 dégâts et Sonné à l'arrivée (2 m). S'il heurte un ennemi : × 2, et les deux volent. Boss : × 3."
 attaque = SubResource("Attaque_prise")
 recharge = 8.0

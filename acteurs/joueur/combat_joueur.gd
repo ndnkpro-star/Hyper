@@ -352,12 +352,7 @@ func _avancer_attaque(delta: float) -> void:
 	if etat == Etat.LIBRE:
 		temps_depuis_attaque += delta
 		return
-	# Une vitesse d'attaque plus grande (sort Surcharge, Transformateur...) fait passer les
-	# phases plus vite.
-	var vitesse_attaque := joueur.facteur_vitesse_attaque
-	# Le bonus général « Cadence » accélère les coups du combo.
-	if partie_en_cours == Arme.Partie.COMBO:
-		vitesse_attaque *= 1.0 + joueur.bonus_vitesse_combo
+	var vitesse_attaque := vitesse_du_coup()
 	temps_dans_etat += delta * vitesse_attaque
 	var attaque := attaque_en_cours
 	match etat:
@@ -394,6 +389,9 @@ func _avancer_attaque(delta: float) -> void:
 				_toucher_les_cibles()
 			if temps_dans_etat >= attaque.duree_active and _rafale_continue(attaque):
 				_relancer_la_rafale(attaque)
+			elif temps_dans_etat >= attaque.duree_active and _coup_final_pret(attaque):
+				# La Rafale s'arrête sur son coup final (étape 429 : 40 dégâts, projette).
+				_lancer(attaque.attaque_finale, false, Arme.Partie.CHARGEE)
 			elif temps_dans_etat >= attaque.duree_active:
 				joueur.elan = Vector3.ZERO
 				joueur.peut_tourner = true
@@ -410,6 +408,21 @@ func _avancer_attaque(delta: float) -> void:
 func _rafale_continue(attaque: Attaque) -> bool:
 	return attaque.repetee_tant_que_tenue and Input.is_action_pressed("attaque") \
 		and joueur.peut_agir()
+
+
+func _coup_final_pret(attaque: Attaque) -> bool:
+	return attaque.attaque_finale != null and joueur.peut_agir()
+
+
+# La vitesse d'attaque du coup en cours : les statuts et objets du héros (Surcharge,
+# Transformateur...), × le bonus « Cadence » pour le combo et la Rafale (étape 429 : ses poings
+# s'enchaînent aussi vite que le héros attaque). Lue aussi par son modèle (animations).
+func vitesse_du_coup() -> float:
+	var vitesse := joueur.facteur_vitesse_attaque
+	var rafale := attaque_en_cours != null and attaque_en_cours.repetee_tant_que_tenue
+	if partie_en_cours == Arme.Partie.COMBO or rafale:
+		vitesse *= 1.0 + joueur.bonus_vitesse_combo
+	return vitesse
 
 
 func _relancer_la_rafale(attaque: Attaque) -> void:

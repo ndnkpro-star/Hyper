@@ -723,7 +723,7 @@ func _quand_arme_chargee(arme: Arme) -> void:
 
 
 func _quand_attaque_lancee(attaque: Attaque) -> void:
-	modele_anime.jouer_attaque(attaque, facteur_vitesse_attaque)
+	modele_anime.jouer_attaque(attaque, combat.vitesse_du_coup())
 
 
 func _quand_sort_lance(_sort: Sort) -> void:

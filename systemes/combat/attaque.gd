@@ -221,6 +221,10 @@ const RAYON_CIBLE: float = 0.4
 ## Rafale (étape 418, attaque chargée) : part dès qu'elle est chargée, puis sa phase active
 ## recommence tant que le bouton reste appuyé. Le héros reste planté (le joystick le tourne).
 @export var repetee_tant_que_tenue: bool = false
+## Le COUP FINAL d'une Rafale (étape 429) : lancé quand elle s'arrête (bouton relâché).
+## Vide = aucun.
+## (Les cartes qui renforcent l'attaque chargée le renforcent aussi : Arme.attaques_de_la_partie.)
+@export var attaque_finale: Attaque
 ## Ce que le coup fait en plus de ses réglages (étape 417) : une scène dont la racine hérite de
 ## TechniqueCoup (saisir un ennemi, bondir, poser une marque...). Créée quand le coup part, posée
 ## sur le héros, retirée quand il finit.
@@ -256,6 +260,8 @@ func copier() -> Attaque:
 	copie.statuts_lanceur = statuts_lanceur.duplicate()
 	copie.cumuls_par_element = cumuls_par_element.duplicate()
 	copie.chemin_original = resource_path if not resource_path.is_empty() else chemin_original
+	if attaque_finale != null:
+		copie.attaque_finale = attaque_finale.copier()
 	return copie
 
 

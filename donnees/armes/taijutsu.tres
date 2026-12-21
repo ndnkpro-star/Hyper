@@ -67,14 +67,34 @@ script = ExtResource("3_coup_deblocable")
 attaque = ExtResource("14_ricochet")
 utilisations_requises = 600
 
+[sub_resource type="Resource" id="Resource_poing_final"]
+script = ExtResource("1_attaque")
+nom = "Poing final"
+description = "Clôt la Rafale : 40 dégâts, projette."
+degats = 40.0
+recul = 3.0
+projection = 5.0
+portee = 2.0
+angle = 40.0
+largeur_rectangle = 1.2
+duree_preparation = 0.12
+duree_active = 0.12
+duree_recuperation = 0.35
+avancee = 0.5
+facteur_deplacement = 0.0
+couleur = Color(1, 0.55, 0.2, 1)
+geste = 8
+animation = "Taijutsu_Poing_Canon"
+
 [sub_resource type="Resource" id="Resource_rafale"]
 script = ExtResource("1_attaque")
 nom = "Rafale"
-description = "Maintenu : poings en rafale, sur place."
+description = "Poings en rafale, puis Poing final."
 degats = 4.5
 recul = 1.0
-portee = 1.7
+portee = 2.0
 angle = 70.0
+largeur_rectangle = 1.0
 duree_preparation = 0.05
 duree_active = 0.24
 duree_recuperation = 0.2
@@ -86,6 +106,7 @@ facteur_ressenti = 0.35
 geste = 8
 animation = "Taijutsu_Rafale"
 repetee_tant_que_tenue = true
+attaque_finale = SubResource("Resource_poing_final")
 
 [sub_resource type="Resource" id="Resource_marque"]
 script = ExtResource("1_attaque")

@@ -268,12 +268,12 @@ func _ecouter_le_heros(joueur: Joueur) -> void:
 		var moment := attaque.duree_preparation + attaque.duree_active / 2.0
 		var fiche := joueur.modele
 		var coup_au := fiche.moment_du_coup if fiche != null else 0.5
-		var duree := moment / coup_au / maxf(joueur.facteur_vitesse_attaque, 0.01)
+		var duree := moment / coup_au / maxf(joueur.combat.vitesse_du_coup(), 0.01)
 		# (« geste|animation » : l'animation propre au coup du Taijutsu, étape 417, si elle existe ;
 		# « |durée d'un tour » en plus pour la Rafale, jouée en boucle, étape 422.)
 		var texte := "%d|%s" % [int(attaque.geste_reel()), attaque.animation]
 		if attaque.repetee_tant_que_tenue:
-			var vitesse := maxf(joueur.facteur_vitesse_attaque, 0.01)
+			var vitesse := maxf(joueur.combat.vitesse_du_coup(), 0.01)
 			texte += "|%.3f" % (attaque.duree_active / vitesse)
 			duree = (attaque.duree_preparation + attaque.duree_active \
 					+ attaque.duree_recuperation) / vitesse

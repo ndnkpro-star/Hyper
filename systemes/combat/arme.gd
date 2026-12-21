@@ -99,6 +99,9 @@ func attaques_de_la_partie(partie: Partie) -> Array[Attaque]:
 		Partie.CHARGEE:
 			if attaque_chargee != null:
 				resultat.append(attaque_chargee)
+				# Le coup final de la Rafale (étape 429) fait partie de l'attaque chargée.
+				if attaque_chargee.attaque_finale != null:
+					resultat.append(attaque_chargee.attaque_finale)
 		Partie.SPECIALE:
 			if attaque_speciale != null:
 				resultat.append(attaque_speciale)

@@ -902,14 +902,14 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Le Taijutsu"
 icone = "🥋"
-texte = "Arme à mains nues (Collectionneuse, 80 Essence, après 150 ennemis vaincus). Combo : Double jab, Balayage lunaire, Paume du dragon ; 7 coups de plus à débloquer chez le maître d'armes (Uppercut céleste, Poing-canon, Crochet-tornade, Salto fouetté, Retourné acrobatique, Pied volant, Ricochet). Attaque chargée : la Rafale. Spéciales : Marque de rappel ou Prise de lutte."
+texte = "Arme à mains nues (Collectionneuse, 80 Essence, après 150 ennemis vaincus). Combo : Double jab, Balayage lunaire, Paume du dragon ; 7 coups de plus à débloquer chez le maître d'armes (Uppercut céleste, Poing-canon, Crochet-tornade, Salto fouetté, Retourné acrobatique, Pied volant, Ricochet). Attaque chargée : la Rafale, qui finit par un Poing final. Spéciales : Marque de rappel ou Prise de lutte."
 
 [sub_resource type="Resource" id="Entree_126"]
 script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Rafale (Taijutsu)"
 icone = "👊"
-texte = "Attaque chargée du Taijutsu : garde le bouton appuyé. Tu restes planté sur place (le joystick te tourne seulement) et tu enchaînes les coups de poing tant que tu tiens."
+texte = "Attaque chargée du Taijutsu : garde le bouton appuyé. Tu restes planté sur place (le joystick te tourne seulement) et tu enchaînes les coups de poing tant que tu tiens, dans un rectangle devant toi (2 m de long, 1 m de large). Plus ta vitesse d'attaque est grande (Surcharge, Fureur, Cadence...), plus les poings s'enchaînent vite. Quand tu relâches : POING FINAL, un gros coup de 40 dégâts qui projette les ennemis (5 m)."
 
 [sub_resource type="Resource" id="Entree_127"]
 script = ExtResource("2_entree")
@@ -923,7 +923,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Prise de lutte"
 icone = "🤼"
-texte = "2e spéciale du Taijutsu (au choix chez le maître d'armes). Tu saisis l'ennemi le plus proche et le lances sur un autre : à l'arrivée, 20 dégâts et Sonné à tous ceux autour (2 m). Un boss ne se soulève pas : il prend un coup × 3. Recharge 8 s."
+texte = "2e spéciale du Taijutsu (au choix chez le maître d'armes). Tu saisis l'ennemi le plus proche et le lances sur un autre : à l'arrivée, 20 dégâts et Sonné à tous ceux autour (2 m). S'il HEURTE un ennemi en vol : CHOC, dégâts × 2 (40) et Sonné autour, et les deux continuent de voler, comme au billard : le heurté part devant, le lancé le suit plus lentement (un ennemi lourd ou une élite bouge moins ; un boss ne bouge pas, le lancé rebondit dessus). Le heurté peut à son tour en heurter un autre. Chaque ennemi n'est frappé qu'une fois par lancer. Un boss ne se soulève pas : il prend un coup × 3. Recharge 8 s."
 
 [sub_resource type="Resource" id="Entree_129"]
 script = ExtResource("2_entree")
