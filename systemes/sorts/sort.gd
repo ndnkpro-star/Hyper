@@ -65,6 +65,12 @@ extends Resource
 ## Sort À EFFET (étape 282) : une scène EffetSort posée au lancer, qui fait tout le travail
 ## (Embrasement, Résurgence...). Son attaque donne alors les dégâts et les éléments des coups.
 @export var scene_effet: PackedScene
+## Effet de l'atelier 3D (EffetAtelier, étape 436) posé aux pieds du héros au lancer, tourné
+## comme lui (le claquement du Fouet de l'Osa). Vide = aucun.
+@export var scene_au_lancer: PackedScene
+## Sort « aux_allies » : un fil de lumière (EffetAtelier étiré) du héros vers chaque allié qui
+## reçoit le bonus (Buddy, coéquipiers proches). Vide = aucun.
+@export var scene_fil_allies: PackedScene
 
 @export_group("Niveaux")
 ## Son niveau (1, 2 ou 3). Chaque niveau est un fichier à part (ex. boule_de_feu_2.tres).

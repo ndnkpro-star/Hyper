@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c6fo8c86f4rrb"]
+
+[ext_resource type="Script" uid="uid://bxk1yeep7g6ve" path="res://acteurs/effets/effet_atelier.gd" id="1_effet"]
+
+[node name="AnneauEmbrasement" type="Node3D"]
+script = ExtResource("1_effet")
+fichier = "res://modeles/effets/sorts/anneau_embrasement.glb"
+animation = "Onde"
+duree = 0.5
+avec_onde = false

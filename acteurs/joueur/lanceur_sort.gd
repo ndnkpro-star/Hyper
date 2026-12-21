@@ -14,6 +14,8 @@ signal sort_lance(sort: Sort)
 
 # L'éclat de lumière à chaque sort lancé (un anneau et des étincelles de la couleur du sort).
 const SCENE_ECLAT_LANCER: PackedScene = preload("res://acteurs/effets/sorts/lancer_sort.tscn")
+## Hauteur (m) de la poitrine du héros (départ des fils du Fouet de l'Osa).
+const HAUTEUR_POITRINE: float = 1.0
 ## Couleur du chiffre d'un soin donné par le sort (Fouet de l'Osa).
 const COULEUR_SOIN: Color = Color(0.35, 1.0, 0.55)
 ## Visée automatique des sorts (étape 226, option du menu Pause) : on cherche un ennemi à moins
@@ -188,6 +190,7 @@ func lancer() -> void:
 	# Fouet de l'Osa : le même bonus et le même soin pour tous les alliés présents.
 	if sort.aux_allies:
 		_donner_aux_allies()
+	_poser_les_effets_au_lancer()
 	var attaque := sort.attaque
 	if attaque == null:
 		return
@@ -450,3 +453,41 @@ func _donner_aux_allies() -> void:
 			Reseau.bilan.noter_soutien(allie.vie - avant)
 	# Coop (étape 248) : les coéquipiers proches reçoivent aussi le bonus et le soin.
 	Reseau.bilan.donner_soutien(sort.statut_lanceur, sort.part_soin_lanceur, joueur.global_position)
+
+
+# Les effets de l'atelier 3D posés au lancer (étape 436) : le claquement du Fouet de l'Osa aux
+# pieds du héros (tourné comme lui : le fichier regarde vers +Z, le héros vers -Z), puis un fil de
+# lumière de sa poitrine vers celle de chaque allié qui reçoit le bonus. Ce sont des
+# EffetPonctuel : la coop les recrée chez les coéquipiers.
+func _poser_les_effets_au_lancer() -> void:
+	var lieu := joueur.get_parent()
+	if sort.scene_au_lancer != null:
+		var effet := EffetAtelier.poser(sort.scene_au_lancer, lieu, joueur.global_position)
+		if effet != null:
+			effet.basis = Basis(Vector3.UP, joueur.global_rotation.y + PI)
+	if sort.scene_fil_allies == null or not sort.aux_allies:
+		return
+	var depart := joueur.global_position + Vector3.UP * HAUTEUR_POITRINE
+	for arrivee in _poitrines_des_allies():
+		var fil := EffetAtelier.poser(sort.scene_fil_allies, lieu, depart)
+		if fil != null:
+			fil.etirer(depart, arrivee)
+
+
+# Où arrivent les fils : Buddy (pas K.O.), et les coéquipiers proches (coop), pas à terre.
+func _poitrines_des_allies() -> Array[Vector3]:
+	var points: Array[Vector3] = []
+	for noeud in get_tree().get_nodes_in_group(Ennemi.GROUPE_ALLIES):
+		var allie := noeud as Buddy
+		if allie != null and allie.peut_etre_touche():
+			points.append(allie.global_position + Vector3.UP * HAUTEUR_POITRINE * 0.7)
+	for valeur: Variant in Reseau.coequipiers.values():
+		if not is_instance_valid(valeur):
+			continue
+		var coequipier := valeur as Coequipier
+		if coequipier == null or coequipier.a_terre or not coequipier.is_visible_in_tree():
+			continue
+		var distance := coequipier.global_position.distance_to(joueur.global_position)
+		if distance <= BilanCoop.PORTEE_SOUTIEN:
+			points.append(coequipier.global_position + Vector3.UP * HAUTEUR_POITRINE)
+	return points

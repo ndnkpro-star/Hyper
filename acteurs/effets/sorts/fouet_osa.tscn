@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ck6e0eieqwm7w"]
+
+[ext_resource type="Script" uid="uid://bxk1yeep7g6ve" path="res://acteurs/effets/effet_atelier.gd" id="1_effet"]
+
+[node name="FouetOsa" type="Node3D"]
+script = ExtResource("1_effet")
+fichier = "res://modeles/effets/sorts/fouet_osa.glb"
+animation = "Claquement"
+duree = 0.5
+avec_onde = false

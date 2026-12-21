@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cgerpykqxlw5p" path="res://systemes/sorts/sort.gd" id="1_script"]
 [ext_resource type="Resource" uid="uid://bsowpm5nockr7" path="res://donnees/statuts/fouet_de_l_osa.tres" id="2_statut"]
+[ext_resource type="PackedScene" uid="uid://ck6e0eieqwm7w" path="res://acteurs/effets/sorts/fouet_osa.tscn" id="3_fouet"]
+[ext_resource type="PackedScene" uid="uid://bhp7rk1a7as0p" path="res://acteurs/effets/sorts/fil_osa.tscn" id="4_fil"]
 
 [resource]
 script = ExtResource("1_script")
@@ -13,3 +15,5 @@ statut_lanceur = ExtResource("2_statut")
 part_soin_lanceur = 0.1
 aux_allies = true
 recharge = 30.0
+scene_au_lancer = ExtResource("3_fouet")
+scene_fil_allies = ExtResource("4_fil")

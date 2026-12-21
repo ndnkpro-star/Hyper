@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dk4fprmsr1ke3"]
+
+[ext_resource type="Script" uid="uid://bxk1yeep7g6ve" path="res://acteurs/effets/effet_atelier.gd" id="1_effet"]
+
+[node name="ColonneEmbrasement" type="Node3D"]
+script = ExtResource("1_effet")
+fichier = "res://modeles/effets/sorts/colonne_embrasement.glb"
+animation = "Jaillir"
+duree = 0.8
+avec_onde = false
