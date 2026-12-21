@@ -86,7 +86,7 @@ const HAUTEUR_TIR: float = 1.3
 ## ses dégâts, son élément).
 @export var attaque_tir: Attaque
 @export var nombre_tirs: int = 8
-@export var intervalle_tirs: float = 0.5
+@export var intervalle_tirs: float = 0.7
 @export var hauteur_vol: float = 3.2
 @export_group("Murs de pierre")
 ## Le coup sur son mur ; et chaque pierre qui en jaillit.

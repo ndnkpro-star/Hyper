@@ -82,7 +82,7 @@ const DUREE_OUVERTURE_MONDE: float = 0.4
 ## Le duel du Marché noir (étape 407) : proposé seul, une fois par partie, quand le joueur a fait
 ## « salles_parfaites_pour_duel » salles parfaites (jamais en coop).
 @export var type_duel_marche_noir: TypeSalle
-@export var salles_parfaites_pour_duel: int = 7
+@export var salles_parfaites_pour_duel: int = 15
 @export_group("M le Maudit (embuscade au départ d'une salle)")
 ## Le boss qui surgit parfois quand on touche une porte pour partir.
 @export var scene_maudit: PackedScene

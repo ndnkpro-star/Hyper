@@ -1872,7 +1872,7 @@ héros :
     touché à **4 m** ; la **Ruée d'orage** ATTRAPE le 1er ennemi touché, le **traîne** jusqu'au bout de la ruée, puis le
     projette à **5 m**. Pendant le vol : statut **Projeté** (sonné). Les **boss, mini-boss et morceaux de boss** ne sont
     ni attrapés ni projetés, **sauf si le coup les achève** (leur corps vole alors jusqu'au 1er mur).
-  - **🪙 Duel du Marché noir (étape 407)** : après **7 salles parfaites** dans la partie (pas forcément d'affilée), la
+  - **🪙 Duel du Marché noir (étape 407)** : après **15 salles parfaites** dans la partie (7 avant l'étape 427 ; pas forcément d'affilée), la
     seule porte suivante mène à la salle « Le Marché noir » (même avant le boss ; une seule fois par partie ; jamais en
     coop ; ne compte pas comme une salle ; jamais de M le Maudit). Le PNJ du marché noir est au milieu ; en lui parlant :
     3 boîtes de dialogue « … », « … », « !!! » puis le combat. **Le Marché noir** : **6000 PV** (fixes, pas renforcés par
@@ -1904,7 +1904,7 @@ héros :
         **projection est doublée** : **12 m** au lieu de 6 (`Attaque.distance_poussee`, le vol dure un peu plus
         longtemps).
       - **Boule de feu niv. 3** : les boules **partent de lui** (de ses mains, en l'air) vers le héros au lieu de
-        tomber du ciel ; une **toutes les 0,5 s** (8 boules) ; **30 % plus rapides** (20,8 m/s) ; elles explosent à
+        tomber du ciel ; une **toutes les 0,7 s** (0,5 s avant l'étape 427 ; 8 boules) ; **30 % plus rapides** (20,8 m/s) ; elles explosent à
         l'impact ou en fin de course (2,2 m).
       - **Pierre traqueuse** : une **traînée de pierre et de poussière** derrière elle.
       - **Kirin 2** : il faut **100 orbes** (au lieu de 50) pour le foudroiement, qui reste **toujours mortel** (choix
