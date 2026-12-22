@@ -25,8 +25,16 @@ const ENNEMIS: String = "res://acteurs/ennemis/"
 const BRULURE: Statut = preload("res://donnees/statuts/brulure.tres")
 ## Les scènes de chaque monde (0 = les Ruines).
 const SCENES: Array[Array] = [
-	["boule_de_feu", "taijutsu"], ["loup_garou", "tempete_de_fuego"],
-	["soleil", "kirin", "blaster"], ["roi_des_cendres", "ruee_d_orage"],
+	["taijutsu", "boule_de_feu"], ["loup_garou", "tempete_de_fuego"],
+	["soleil", "kirin", "blaster"], ["ruee_d_orage", "roi_des_cendres"],
+]
+## Le ciel de chaque monde, à l'horizon puis tout en haut. (Dans le jeu, il est de la couleur de la
+## brume, d'un seul ton : la caméra ne le montre presque pas.)
+const CIELS: Array[Array] = [
+	[Color(0.86, 0.9, 0.84), Color(0.3, 0.58, 0.84)],
+	[Color(0.55, 0.74, 0.92), Color(0.12, 0.22, 0.52)],
+	[Color(0.34, 0.27, 0.52), Color(0.07, 0.06, 0.18)],
+	[Color(0.72, 0.28, 0.12), Color(0.16, 0.04, 0.06)],
 ]
 ## Le grand repère derrière la salle (étape 458), choisi pour chaque scène.
 const REPERES: Dictionary = {
@@ -39,13 +47,13 @@ const REPERES: Dictionary = {
 const CADRES: Dictionary = {
 	"boule_de_feu": ["derriere", "derriere", 5.0, 1.0, 1.1],
 	"taijutsu": ["cote", "cote", -6.0, 0.8, 0.95],
-	"loup_garou": ["derriere", "derriere", -5.0, 1.0, 1.15],
+	"loup_garou": ["haut", "cote", -5.0, 0.85, 0.85],
 	"tempete_de_fuego": ["haut", "derriere", 4.0, 1.0, 1.3],
-	"blaster": ["haut", "derriere", -6.0, 1.0, 1.1],
+	"blaster": ["haut", "haut", -6.0, 1.0, 0.9],
 	"kirin": ["cote", "cote", 4.0, 1.0, 1.0],
-	"soleil": ["derriere", "derriere", 5.0, 1.0, 1.1],
-	"roi_des_cendres": ["haut", "cote", -4.0, 1.0, 0.95],
-	"ruee_d_orage": ["haut", "cote", 5.0, 1.0, 1.0],
+	"soleil": ["derriere", "cote", 5.0, 1.0, 0.9],
+	"roi_des_cendres": ["haut", "derriere", -4.0, 0.95, 1.1],
+	"ruee_d_orage": ["haut", "cote", 5.0, 1.0, 1.2],
 }
 ## Le ciel des photos : un dégradé selon la hauteur du regard.
 const CODE_CIEL: String = """shader_type spatial;
@@ -249,7 +257,7 @@ func _scene_loup_garou() -> void:
 	sujet = loup.global_position
 	hauteur_sujet = 1.9
 	_attaquer(loup, loup.attaque_charge)
-	await _attendre_le_coup(loup, 5)
+	await _attendre_le_coup(loup, 13)
 	pose_finale = func() -> void: joueur.modele_anime.figer(POSE_EPEE, 0.3, 30.0)
 
 
@@ -344,9 +352,9 @@ func _scene_roi_des_cendres() -> void:
 	sujet = roi.global_position
 	hauteur_sujet = 2.0
 	_attaquer(roi, roi.attaque_meteores)
-	# On attend que plusieurs météores tombent en même temps ; il brandit son marteau au ciel.
+	# On attend qu'un météore approche du sol ; le Roi brandit son marteau au ciel.
 	var tours := 0
-	while _meteores_en_l_air() < 2 and tours < 300:
+	while _meteores_en_l_air() < 1 and tours < 300:
 		await _images(1)
 		tours += 1
 	pose_finale = func() -> void:
@@ -358,7 +366,7 @@ func _meteores_en_l_air() -> int:
 	var nombre := 0
 	for noeud in joueur.get_parent().find_children("*", "Node3D", true, false):
 		var meteore := noeud as MeteoreVolcan
-		if meteore != null and meteore.boule.visible and meteore.boule.position.y < 8.0:
+		if meteore != null and meteore.boule.visible and meteore.boule.position.y < 5.5:
 			nombre += 1
 	return nombre
 
@@ -390,7 +398,7 @@ func _photographier(numero: int, nom: String) -> void:
 		for feuilles in partie.salle_actuelle.find_children("*", "CPUParticles3D", true, false):
 			if feuilles is ParticulesAmbiance:
 				(feuilles as Node3D).visible = false
-	_peindre_le_ciel()
+	_peindre_le_ciel(CIELS[numero])
 	var racine := "%d-%s" % [numero, nom]
 	var cadre: Array = CADRES[nom]
 	if OS.get_cmdline_user_args().has("--angles"):
@@ -425,13 +433,8 @@ func _affiner_les_contours() -> void:
 			"epaisseur", epaisseur * FINESSE_CONTOUR)
 
 
-# Dans le jeu, la caméra ne voit presque pas le ciel : il est d'une seule couleur. Ici on en voit
-# beaucoup : un dégradé, de la couleur du lieu (à l'horizon) à la même, plus profonde (en haut),
-# peint à l'intérieur d'une très grande boule autour de la caméra.
-func _peindre_le_ciel() -> void:
-	var lieu := get_viewport().find_world_3d().environment
-	if lieu == null:
-		return
+# Un dégradé (CIELS), peint à l'intérieur d'une très grande boule autour de la caméra.
+func _peindre_le_ciel(couleurs: Array) -> void:
 	if ciel == null:
 		var forme := SphereMesh.new()
 		forme.radius = 900.0
@@ -445,11 +448,9 @@ func _peindre_le_ciel() -> void:
 		ciel.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		ciel.top_level = true
 		camera.add_child(ciel)
-	var couleur := lieu.background_color
-	var haut := Color.from_hsv(couleur.h, minf(couleur.s * 1.5 + 0.12, 1.0), couleur.v * 0.55)
 	var peinture := ciel.material_override as ShaderMaterial
-	peinture.set_shader_parameter("horizon", couleur)
-	peinture.set_shader_parameter("haut", haut)
+	peinture.set_shader_parameter("horizon", couleurs[0])
+	peinture.set_shader_parameter("haut", couleurs[1])
 
 
 # Place la caméra : « derriere » l'épaule du héros, tout en bas (« contre_plongee »), de « cote »,
