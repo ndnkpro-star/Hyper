@@ -46,8 +46,10 @@ func _essayer() -> void:
 	DisplayServer.window_set_size(PORTRAIT)
 	await _attendre(3.0)
 	var numeros := _mondes_a_essayer()
+	# Le hub sert d'étalon : les ordinateurs de GitHub ne vont pas tous à la même vitesse. On divise
+	# les temps d'une machine par celui de SON hub avant de les comparer.
+	await _mesurer("hub")
 	if numeros.is_empty() or numeros.has(0):
-		await _mesurer("hub")
 		await _capturer("hub")
 	Jeu.commencer_partie()
 	while partie == null:

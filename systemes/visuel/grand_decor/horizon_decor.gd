@@ -53,6 +53,7 @@ func _etendre_la_mer(parent: Node3D) -> void:
 		"couleur_fissures": fiche.mer_fissures, "couleur_loin": fiche.mer_loin,
 		"echelle": fiche.echelle_mer, "vitesse": fiche.vitesse_mer,
 		"fissures": fiche.fissures, "force_fissures": fiche.force_fissures,
+		"seuil_fissures": fiche.seuil_fissures,
 		"milieu": boite.get_center(),
 	})
 	var mer := FormesDecor.montrer(parent, plan)

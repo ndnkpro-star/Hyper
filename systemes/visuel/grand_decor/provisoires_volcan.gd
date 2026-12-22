@@ -84,7 +84,7 @@ static func _volcan(f: FormesDecor, lave: FormesDecor) -> void:
 			var s := (k + 1) % cotes
 			var a := anneaux[etage][k]
 			var c := anneaux[etage + 1][s]
-			var teinte := ROCHE.lerp(ROCHE_CLAIRE, 0.5 + 0.5 * sin(k * 3.1 + etage))
+			var teinte := ROCHE.lerp(ROCHE_CLAIRE, 0.5 + 0.5 * sin(k * 3.1 + etage)).darkened(0.4)
 			f.carre(a, anneaux[etage][s], c, anneaux[etage + 1][k], (a + c) *
 			Vector3(1.0, 0.1, 1.0), teinte)
 	# Le cratère : un lac de lave.
@@ -105,7 +105,7 @@ static func _volcan(f: FormesDecor, lave: FormesDecor) -> void:
 					place - floorf(place))
 			chemin.append(point * Vector3(1.012, 1.0, 1.012) + Vector3(0.0, 0.06, 0.1))
 		for i in chemin.size() - 1:
-			var large := Vector3.RIGHT * (0.2 + 0.12 * i)
+			var large := Vector3.RIGHT * (0.14 + 0.07 * i)
 			lave.carre_degrade(chemin[i] - large, chemin[i] + large, chemin[i + 1] + large * 1.3,
 				chemin[i + 1] - large * 1.3, Vector3(0.0, 0.5, 1.0), LAVE_VIVE if i == 0 else LAVE,
 				LAVE if i < 2 else LAVE_SOMBRE)

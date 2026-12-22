@@ -24,10 +24,10 @@ void fragment() {
 	vec2 place = lieu.xz - courant * TIME;
 	float vague = texture(bruit, place * 0.09).r;
 	// Les reflets : le réseau clair du bruit, déformé par une autre vague.
-	vec2 tordu = place * 0.17 + vec2(vague * 0.12, sin(TIME * 0.5 + vague * 6.0) * 0.02);
-	float reflet = smoothstep(0.66, 0.74, texture(bruit, tordu).g);
+	vec2 tordu = place * 0.17 + vec2(vague * 0.3, sin(TIME * 0.5 + vague * 6.0) * 0.05);
+	float reflet = smoothstep(0.88, 0.96, texture(bruit, tordu).g);
 	vec3 couleur = mix(couleur_bord, couleur_fond, smoothstep(0.1, 0.75, profond + (vague - 0.5) * 0.3));
-	couleur = mix(couleur, couleur_reflet, reflet * (0.25 + 0.45 * profond));
+	couleur = mix(couleur, couleur_reflet, reflet * (0.18 + 0.32 * profond));
 	// L'écume : un trait clair, un peu irrégulier, tout au bord.
 	float ecume = 1.0 - smoothstep(0.05, 0.12, profond + (vague - 0.5) * 0.08);
 	couleur = mix(couleur, couleur_reflet, ecume * 0.7);

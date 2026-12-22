@@ -17,7 +17,7 @@ const HAUTEUR_AURORE: float = 8.5
 @export_group("Aurore boréale")
 @export var aurore_verte: Color = Color(0.16, 1.0, 0.55)
 @export var aurore_violette: Color = Color(0.55, 0.25, 1.0)
-@export var force_aurore: float = 0.85
+@export var force_aurore: float = 0.62
 
 @export_group("Pris dans la glace")
 @export var grands_blocs: PackedStringArray = ["bloc_mammouth", "bloc_navire"]

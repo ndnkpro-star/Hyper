@@ -22,6 +22,8 @@ const SHADER_MER: Shader = preload("res://systemes/visuel/grand_decor/mer_decor.
 @export var mer_loin: Color = Color(0.45, 0.6, 0.8)
 @export_range(0.0, 1.0, 0.05) var fissures: float = 1.0
 @export var force_fissures: float = 1.0
+## Plus il est grand, plus les fissures sont fines (0,86 : environ un sixième de la surface).
+@export_range(0.0, 1.0, 0.01) var seuil_fissures: float = 0.86
 @export var echelle_mer: float = 0.03
 @export var vitesse_mer: float = 0.004
 

@@ -9,7 +9,7 @@ uniform sampler2D palette : source_color, filter_linear_mipmap;
 uniform sampler2D lueurs : source_color, filter_linear_mipmap, hint_default_black;
 uniform sampler2D bruit : repeat_enable, filter_linear_mipmap;
 uniform float force_lueurs = 2.0;
-uniform vec3 couleur_neige : source_color = vec3(0.94, 0.97, 1.0);
+uniform vec3 couleur_neige : source_color = vec3(0.76, 0.85, 0.95);
 // La pierre est un peu assombrie et bleuie : la neige se détache.
 uniform vec3 teinte_pierre : source_color = vec3(0.74, 0.83, 0.93);
 uniform float quantite : hint_range(0.0, 1.0) = 1.0;
@@ -29,9 +29,11 @@ void fragment() {
 	vec3 taches = texture(bruit, lieu.xz * 0.055).rgb;
 	float grain = texture(bruit, lieu.xz * 0.31).b;
 	float en_hauteur = smoothstep(0.12, 0.6, lieu.y);
-	float seuil = mix(0.56, 0.12, en_hauteur) + (1.0 - quantite);
+	float seuil = mix(0.6, 0.12, en_hauteur) + (1.0 - quantite);
 	float neige = smoothstep(seuil, seuil + 0.05, taches.r * 0.75 + grain * 0.25);
 	neige *= smoothstep(0.5, 0.7, dessus.y);
+	// Au sol, on devine les dalles sous la neige : les attaques annoncées y restent lisibles.
+	neige *= mix(0.72, 1.0, en_hauteur);
 	ALBEDO = mix(texture(palette, UV).rgb * teinte_pierre, couleur_neige, neige);
 	float onde = 0.5 + 0.5 * sin(lieu.x * 0.16 + TIME * 0.3 + taches.b * 2.5);
 	vec3 aurore = mix(aurore_verte, aurore_violette, onde);

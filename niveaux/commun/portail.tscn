@@ -54,4 +54,4 @@ no_depth_test = true
 modulate = Color(0.75, 0.95, 1, 1)
 text = "Portail"
 font_size = 36
-outline_size = 8
+outline_size = 14

@@ -62,6 +62,8 @@ var ombres := OmbresContact.new()
 var qualite_minimum: int = 0
 # Les formes que la neige recouvre (clé de « copies » -> matériau enneigé, voir DecorMonde.neige).
 var enneigees: Dictionary = {}
+# Les clés des pièces rares, à coller ensemble (FusionDecor) : clé -> vrai.
+var a_fusionner: Dictionary = {}
 # Les ombres des pièces du grand décor : cachées avec elles en qualité Économe.
 var ombres_en_plus := OmbresContact.new()
 # Les places prises sur les murs (x, z, rayon), et les endroits du dehors où l'on ne plante rien
@@ -724,6 +726,8 @@ func _ajouter(piece: PieceDecor, place: Transform3D, contour: bool, ombre: bool)
 				if decor.neige > 0.0 and piece.kit == decor.kit:
 					enneigees[cle] = _materiau_enneige(contour)
 			materiaux_des_formes[cle] = matiere
+			if piece.kit == KIT_PROVISOIRE or piece.kit == decor.kit_atelier:
+				a_fusionner[cle] = true
 		(copies[cle] as Array).append(place * piece.places[i])
 	for repere in piece.lumieres:
 		flammes.append(place * repere)
@@ -795,18 +799,34 @@ func _materiau_enneige(contour: bool) -> ShaderMaterial:
 func _creer_les_formes() -> Node3D:
 	var conteneur := SelonQualite.creer("Decor", Options.Qualite.ECONOME)
 	var boites: Dictionary = {int(Options.Qualite.ECONOME): conteneur}
+	var fusions: Dictionary = {}
 	for cle: Array in copies:
 		var qualite := int(cle[2])
 		if not boites.has(qualite):
 			boites[qualite] = SelonQualite.creer("DecorEnPlus%d" % qualite, qualite)
 			conteneur.add_child(boites[qualite] as Node)
 		var boite := boites[qualite] as SelonQualite
+		if a_fusionner.has(cle):
+			# Même matière, même ombre, même qualité : collées dans la même forme.
+			var groupe := [materiaux_des_formes[cle], cle[1], qualite]
+			if not fusions.has(groupe):
+				fusions[groupe] = FusionDecor.new()
+			(fusions[groupe] as FusionDecor).ajouter(cle[0] as Mesh, copies[cle] as Array)
+			continue
 		var dessin := _creer_un_dessin(cle)
 		if cle[1]:
 			boite.avec_ombre.append(dessin)
 		if enneigees.has(cle):
 			boite.deux_matieres.append([dessin, materiaux_des_formes[cle], enneigees[cle]])
 		boite.add_child(dessin)
+	for groupe: Array in fusions:
+		var boite := boites[int(groupe[2])] as SelonQualite
+		var forme := (fusions[groupe] as FusionDecor).fermer()
+		forme.surface_set_material(0, groupe[0] as Material)
+		var dessin := FormesDecor.montrer(boite, forme, bool(groupe[1]))
+		dessin.name = "PiecesRares"
+		if groupe[1]:
+			boite.avec_ombre.append(dessin)
 	# Ajouté à la fin : ses listes sont remplies quand il règle ses formes (SelonQualite._ready).
 	salle.add_child(conteneur)
 	return conteneur

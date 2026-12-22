@@ -310,6 +310,8 @@ func fermer(materiau: Material) -> ArrayMesh:
 	var forme := ArrayMesh.new()
 	forme.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, listes)
 	forme.surface_set_material(0, materiau)
+	# Gardées pour pouvoir la coller à d'autres (FusionDecor) sans relire la carte graphique.
+	forme.set_meta(FusionDecor.NOTE, listes)
 	return forme
 
 

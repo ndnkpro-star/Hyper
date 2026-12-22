@@ -53,11 +53,11 @@ static func _glace() -> StandardMaterial3D:
 	var glace := StandardMaterial3D.new()
 	StyleToon.rendre_toon(glace)
 	glace.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	glace.albedo_color = Color(0.62, 0.86, 1.0, 0.5)
+	glace.albedo_color = Color(0.5, 0.76, 0.96, 0.34)
 	glace.vertex_color_use_as_albedo = true
 	glace.vertex_color_is_srgb = true
 	glace.emission_enabled = true
-	glace.emission = Color(0.1, 0.22, 0.34)
+	glace.emission = Color(0.05, 0.14, 0.24)
 	return glace
 
 

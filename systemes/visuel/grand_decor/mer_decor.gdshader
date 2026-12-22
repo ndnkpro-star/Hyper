@@ -16,6 +16,8 @@ uniform float vitesse = 0.004;
 // 0 = pas de fissures ; 1 = des fissures franches. Force > 1 : elles brillent (lave).
 uniform float fissures : hint_range(0.0, 1.0) = 1.0;
 uniform float force_fissures = 1.0;
+// Plus il est grand (0 à 1), plus les fissures sont fines : 0,86 = environ 1/6 de la surface.
+uniform float seuil_fissures : hint_range(0.0, 1.0) = 0.86;
 // Le milieu de la salle (x, z), et à quelles distances (m) la couleur devient celle du lointain.
 uniform vec2 milieu = vec2(0.0);
 uniform float debut_loin = 18.0;
@@ -35,7 +37,7 @@ void fragment() {
 	// Deux marches de couleur (style dessin animé) au lieu d'un dégradé.
 	float taches = step(0.42, grand.r) * 0.45 + step(0.6, fin.b) * 0.55;
 	vec3 couleur = mix(couleur_sombre, couleur_claire, taches);
-	float fissure = smoothstep(0.62, 0.72, fin.g) * fissures;
+	float fissure = smoothstep(seuil_fissures, seuil_fissures + 0.07, fin.g) * fissures;
 	float battement = 0.8 + 0.2 * sin(TIME * 1.1 + grand.b * 9.0);
 	couleur = mix(couleur, couleur_fissures * force_fissures * battement, fissure);
 	float loin = smoothstep(debut_loin, fin_loin, distance(lieu.xz, milieu));
