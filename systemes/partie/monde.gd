@@ -28,6 +28,10 @@ extends Resource
 ## la difficulté qui monte à chaque salle (étape 299 : Volcan 1,2 = + 20 %).
 @export var multiplicateur_degats_ennemis: float = 1.0
 
+## La règle de ce monde (étape 461) : ce qu'elle pose dans chaque salle (tapis roulants...). Vide =
+## pas de règle.
+@export var regle: RegleMonde
+
 @export_group("Décor")
 ## Matériaux qui remplacent ceux des plans de salle (vide = garder ceux du plan).
 @export var materiau_sol: Material
@@ -53,6 +57,9 @@ func habiller(salle: Node) -> void:
 	# Style toon : un contour sombre autour des murs et des obstacles (pas du sol).
 	StyleToon.contourer(salle.get_node_or_null("Murs"))
 	StyleToon.contourer(salle.get_node_or_null("Obstacles"))
+	# La règle du monde d'abord : le décor se range autour de ce qu'elle pose.
+	if regle != null and salle is Node3D:
+		regle.installer(salle as Node3D, int(salle.get(&"graine_regle")))
 	# Le décor en pièces 3D (il cache les boîtes qu'il remplace, mais garde leurs collisions).
 	if decor != null:
 		decor.construire(salle)

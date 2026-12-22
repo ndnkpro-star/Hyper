@@ -343,6 +343,8 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	# Coop (serveur) : la salle est plus dure à plusieurs.
 	Reseau.serveur_renforcer_salle(salle_actuelle)
 	# Les couleurs du monde (le Glacier : sol et murs de glace...).
+	if monde.regle != null:
+		salle_actuelle.graine_regle = hasard.randi()
 	monde.habiller(salle_actuelle)
 	conteneur_salle.add_child(salle_actuelle)
 	salle_actuelle.vague_lancee.connect(_quand_vague_lancee)

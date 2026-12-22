@@ -89,6 +89,8 @@ func _physics_process(delta: float) -> void:
 		return
 	var pas := attaque.vitesse_projectile * delta
 	global_position += direction * pas
+	# Au-dessus d'un tapis roulant (Horlogerie, étape 461), il est emporté un peu de côté.
+	global_position += SolMouvant.vitesse_sous(global_position) * delta
 	distance_parcourue += pas
 	# Trop loin : il disparaît (ou explose, s'il visait un point).
 	var portee := portee_imposee if portee_imposee >= 0.0 else attaque.portee_projectile

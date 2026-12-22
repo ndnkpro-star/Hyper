@@ -234,6 +234,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		var mouvement_voulu := Vector3(velocity.x, 0.0, velocity.z)
 		move_and_slide()
+		SolMouvant.transporter(self, delta)
 		# 5 bis. Les ennemis heurtés sont poussés doucement : encerclé, on n'est jamais bloqué.
 		_pousser_les_ennemis(mouvement_voulu)
 		# 5 ter. Projeté : a-t-il heurté un mur ? (vrai quand il reprend la main)
@@ -545,6 +546,7 @@ func recevoir_coup(coup: Coup) -> void:
 	# Le coup se sent : micro-pause et tremblement de l'écran (voir Ressenti).
 	Ressenti.quand_joueur_touche(coup.degats)
 	coup_recu.emit(coup)
+	SolMouvant.quand_coup_recu(global_position, coup)
 	var sens := Vector3(coup.direction.x, 0.0, coup.direction.z).normalized()
 	recul = sens * coup.recul
 	# Une attaque de poussée (étape 295) : il est projeté 6 m en arrière (à la place du recul).

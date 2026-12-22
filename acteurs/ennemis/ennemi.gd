@@ -281,6 +281,7 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor() and not traverse_les_obstacles:
 		velocity += get_gravity() * delta
 	move_and_slide()
+	SolMouvant.transporter(self, delta)
 	if traverse_les_obstacles:
 		_rester_dans_la_salle()
 	else:

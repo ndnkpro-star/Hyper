@@ -418,6 +418,10 @@ func _reserver_les_places() -> void:
 		var point := _place_dans_salle(depart).origin
 		places_prises.append(Vector3(point.x, point.z, RAYON_DEPART))
 	places_prises.append(Vector3(centre.x, centre.z, RAYON_CENTRE))
+	# Les tapis roulants et les roues de l'Horlogerie (étape 461) : rien de posé dessus.
+	for enfant in salle.get_children():
+		if enfant is SolMouvant:
+			places_prises.append_array((enfant as SolMouvant).places())
 
 
 # Les objets accrochés aux murs du fond et des côtés (torches, bannières), à peu près

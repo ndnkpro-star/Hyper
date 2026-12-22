@@ -64,6 +64,8 @@ static func reagir(cible: Ennemi, coup: Coup) -> void:
 	if cible.modele_anime != null and cible.modele != null and cible.etat == Ennemi.Etat.POURSUITE:
 		cible.modele_anime.jouer_action(cible.modele.anim_touche, 0.4, false)
 	var direction := _sens_du_coup(cible, coup)
+	# La foudre inverse le tapis roulant sous lui (Horlogerie, étape 461).
+	SolMouvant.quand_coup_recu(cible.global_position, coup)
 	if coup.degats > 0.0:
 		_etinceler(cible, direction, coup.elements)
 	var noeud := cible.get_node_or_null(NOM_NOEUD) as ReactionCoup

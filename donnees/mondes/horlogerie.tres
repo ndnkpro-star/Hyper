@@ -9,6 +9,7 @@
 [ext_resource type="Resource" uid="uid://dm6e6sycyf4mw" path="res://donnees/salles/horlogerie/combat_dore.tres" id="8_combat_dore"]
 [ext_resource type="Resource" uid="uid://bssvs4yqo7ey2" path="res://donnees/decors/horlogerie.tres" id="30_decor"]
 [ext_resource type="Resource" uid="uid://chupqa8ng4kx2" path="res://donnees/ambiances/horlogerie.tres" id="31_ambiance"]
+[ext_resource type="Resource" uid="uid://w73osys2tx2g" path="res://donnees/mondes/regle_tapis.tres" id="32_regle"]
 
 [sub_resource type="StandardMaterial3D" id="Materiau_sol"]
 albedo_color = Color(0.32, 0.38, 0.41, 1)
@@ -52,3 +53,4 @@ environnement = SubResource("Environnement_horlogerie")
 couleur_lumiere = Color(1, 0.88, 0.7, 1)
 decor = ExtResource("30_decor")
 ambiance = ExtResource("31_ambiance")
+regle = ExtResource("32_regle")

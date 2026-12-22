@@ -58,6 +58,8 @@ var vagues_lancees: int = 0
 # Le temps (s) depuis l'arrivée de la dernière vague.
 var temps_depuis_vague: float = 0.0
 var est_terminee: bool = false
+# Le tirage de ce que la règle du monde pose dans la salle (réglé par la partie ; étape 461).
+var graine_regle: int = 0
 # Vrai pendant que la partie prépare la salle derrière l'écran noir (étape 211) :
 # les vagues d'ennemis attendent.
 var en_attente: bool = false

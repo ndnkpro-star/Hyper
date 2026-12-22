@@ -92,6 +92,7 @@ func _foudroyer() -> void:
 	var ciel := haut + Vector3(0.6, Eclair.HAUTEUR_CIEL, 0.4)
 	TraitLumineux.eclair(lieu_des_effets(), ciel, haut, COULEUR)
 	eclat = 0.25
+	SolMouvant.foudroyer(global_position)
 	for ennemi in _les_plus_proches():
 		TraitLumineux.eclair(lieu_des_effets(), haut, ennemi.global_position + Vector3.UP, COULEUR)
 		DisqueExplosion.afficher(

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="RegleTapis" format=3 uid="uid://w73osys2tx2g"]
+
+[ext_resource type="Script" uid="uid://dedj30s5erlwe" path="res://systemes/partie/regle_tapis.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nombre_roues = 1
+nombre_tapis = 3
+vitesse = 2.2

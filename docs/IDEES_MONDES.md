@@ -102,3 +102,40 @@ Le feu brûle les ronces et ouvre des passages.
 ## Conseil
 **La Citadelle des orages** et **l'Horlogerie** : ce sont celles qui changent le plus la façon de jouer (jeter les ennemis dans le vide ; le boss
 qui rejoue tes coups), qui réutilisent le plus de choses déjà faites, et dont les couleurs ne ressemblent à aucun des 4 mondes actuels.
+
+## Les mécaniques d'ennemis proposées, et le choix (22/12/2026)
+Liste de 27 mécaniques proposée pour l'Horlogerie et le Cirque ; **la personne a gardé : 1, 2, 3, 13, 15, 18, 19, 25**. Et : « J'adore
+la mécanique d'être *remonté* : la moitié au moins des ennemis du monde de l'horloge auront cette mécanique ; certains ne seront
+vulnérables qu'une fois qu'ils devront être remontés, d'autres ne seront qu'affaiblis dans ce cas ».
+
+| N° | Mécanique | Gardée |
+|---|---|---|
+| 1 | Ressort : très rapide, puis s'arrête (Soldat à clé) | **oui** |
+| 2 | Remontage : court remonter les autres (Remonteur) | **oui** |
+| 3 | Horaire fixe : sort tirer à heure fixe (Coucou) | **oui** |
+| 4 | Bombe à retardement (Souris-bombe) | non |
+| 5 | Retour en arrière (Rembobineur) | non |
+| 6 | Patate chaude (bombe collée au héros, à refiler) | non |
+| 7 | Poupée gigogne (3 tailles) | non |
+| 8 | Métronome (accélère les autres) | non |
+| 9 | Rouille (eau ralentit, foudre surcharge) | non |
+| 10 | Aimant (attire le héros, dévie ses tirs) | non |
+| 11 | Balles rebondissantes (Jongleur) | non |
+| 12 | Marionnettes (Marionnettiste) | non |
+| 13 | Vrai ou faux (Illusionniste) | **oui** |
+| 14 | Boulet humain (Homme-canon) | non |
+| 15 | Échasses (3 coups dans les jambes le font tomber) | **oui** |
+| 16 | Boîte à surprise (faux cadeau) | non |
+| 17 | Trapéziste (touchable au plus bas) | non |
+| 18 | Imitateur (recopie le dernier sort du héros) | **oui** |
+| 19 | Lanceur de couteaux (silhouette au sol) | **oui** |
+| 20 | Lien (deux ennemis enchaînés) | non |
+| 21 | Voleur (vole l'or et s'enfuit) | non |
+| 22 | Garde du corps | non |
+| 23 | Grappin (la roulade casse la corde) | non |
+| 24 | Parasite (la roulade le décroche) | non |
+| 25 | Fusion (deux ennemis n'en font plus qu'un) | **oui** |
+| 26 | Meute peureuse | non |
+| 27 | Pondeur (des œufs) | non |
+
+Les « non » restent des idées pour d'autres mondes.
