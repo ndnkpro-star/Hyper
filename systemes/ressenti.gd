@@ -8,6 +8,10 @@
 # Les durées sont comptées en temps RÉEL (Time.get_ticks_msec), pas en temps du jeu.
 extends Node
 
+## Émis à chaque coup direct du héros de ce joueur qui fait des dégâts à un ennemi (ou au
+## mannequin) : le compteur de combo l'écoute (CompteurCombo, étape 456).
+signal coup_porte(coup: Coup)
+
 # Pendant une micro-pause, le jeu va 20 fois moins vite (presque figé).
 const ECHELLE_MICRO_PAUSE: float = 0.05
 # Depuis l'étape 106, la micro-pause et le tremblement dépendent des DÉGÂTS du coup :
@@ -51,6 +55,8 @@ func _process(_delta: float) -> void:
 # Un coup du joueur touche un ennemi : plus il fait de dégâts, plus le jeu se fige et plus
 # l'écran tremble (rien pour les petits coups).
 func quand_coup_porte(coup: Coup) -> void:
+	if coup.degats > 0.0 and coup.source is Joueur:
+		coup_porte.emit(coup)
 	var force := _force_selon_degats(coup.degats, DEGATS_SEUIL, DEGATS_TRES_GROS)
 	# Certaines attaques secouent moins (ex. l'Éclair : Attaque.facteur_ressenti).
 	if coup.attaque != null:

@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://88yg5qx01o51" path="res://interface/barre_boss.gd" id="28_barre_boss"]
 [ext_resource type="Script" uid="uid://bg08x4gvyt0nf" path="res://interface/statuts_heros.gd" id="29_statuts_heros"]
 [ext_resource type="Script" uid="uid://cgjurefv1qvu8" path="res://interface/case_option.gd" id="30_case_option"]
+[ext_resource type="Script" uid="uid://l1r3wvwsj31k" path="res://interface/compteur_combo.gd" id="31_combo"]
 
 [node name="Hud" type="CanvasLayer"]
 process_mode = 3
@@ -60,6 +61,16 @@ offset_right = 968.0
 offset_bottom = 68.0
 mouse_filter = 2
 script = ExtResource("28_barre_boss")
+
+[node name="CompteurCombo" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+offset_left = 512.0
+offset_top = 204.0
+offset_right = 702.0
+offset_bottom = 324.0
+mouse_filter = 2
+script = ExtResource("31_combo")
 
 [node name="Aide" type="Label" parent="."]
 anchors_preset = 2
