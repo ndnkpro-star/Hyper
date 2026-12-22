@@ -28,7 +28,7 @@ MONDES = {
     'cirque': {
         (0, 0): ((0.15, 0.06, 0.12), (0.32, 0.14, 0.22)),   # haut des murs : pourpre sombre
         (1, 0): ((0.36, 0.07, 0.12), (0.72, 0.17, 0.20)),   # murs : toile cramoisie
-        (5, 0): ((0.21, 0.14, 0.27), (0.42, 0.30, 0.46)),   # sol : planches violettes
+        (5, 0): ((0.20, 0.155, 0.21), (0.43, 0.35, 0.41)),   # sol : planches prune, un peu grises
         (6, 0): ((0.36, 0.25, 0.19), (0.62, 0.46, 0.31)),   # terre : sciure de la piste
         (2, 0): ((0.38, 0.22, 0.10), (0.74, 0.51, 0.22)),   # bois : doré
         (4, 0): ((0.30, 0.10, 0.14), (0.56, 0.20, 0.22)),   # bois peint en rouge
