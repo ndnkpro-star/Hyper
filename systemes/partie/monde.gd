@@ -7,6 +7,9 @@
 class_name Monde
 extends Resource
 
+## « graine_regle » d'une salle où la règle du monde n'est pas installée (étape 471).
+const SANS_REGLE: int = -1
+
 @export var nom: String = "Monde"
 ## Nombre de salles avant le boss du monde.
 @export var nombre_salles: int = 6
@@ -58,7 +61,7 @@ func habiller(salle: Node) -> void:
 	StyleToon.contourer(salle.get_node_or_null("Murs"))
 	StyleToon.contourer(salle.get_node_or_null("Obstacles"))
 	# La règle du monde d'abord : le décor se range autour de ce qu'elle pose.
-	if regle != null and salle is Node3D:
+	if regle != null and salle is Node3D and int(salle.get(&"graine_regle")) != SANS_REGLE:
 		regle.installer(salle as Node3D, int(salle.get(&"graine_regle")))
 	# Le décor en pièces 3D (il cache les boîtes qu'il remplace, mais garde leurs collisions).
 	if decor != null:

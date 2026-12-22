@@ -108,7 +108,7 @@ func _verifier() -> void:
 	_quitter()
 
 
-# Les mondes où aucun portail ne mène encore (la liste est dans jeu.gd).
+# Les mondes à part, l'Horlogerie et le Cirque (la liste est dans jeu.gd).
 func _mondes_a_part() -> Array[String]:
 	var liste: Array[String] = []
 	liste.assign(get_node(^"/root/Jeu").get("MONDES_A_PART"))
@@ -489,11 +489,9 @@ func _traverser_les_mondes() -> void:
 		return
 	joueur.set("invulnerable", true)
 	_noter_la_memoire("avant la traversée")
+	# Avec les mondes à part (étape 471), à la place qu'ils prennent dans une vraie partie.
+	_ouvrir_les_mondes_a_part(partie)
 	var mondes: Array = partie.get("mondes")
-	# Et les mondes à part (étape 460), où aucun portail ne mène encore.
-	for chemin: String in _mondes_a_part():
-		if load(chemin) != null:
-			mondes.append(load(chemin))
 	var salles_avant := 0
 	for index in mondes.size():
 		var monde: Resource = mondes[index]
@@ -509,6 +507,8 @@ func _traverser_les_mondes() -> void:
 				a_visiter.append(type)
 		if monde.get("type_boss") != null:
 			a_visiter.append(monde.get("type_boss"))
+		else:
+			_verifier_la_fin_sans_boss(partie, monde)
 		for type in a_visiter:
 			partie.call("_changer_de_salle", type)
 			await _attendre_le_changement(partie)
@@ -517,6 +517,33 @@ func _traverser_les_mondes() -> void:
 		salles_avant += int(monde.get("nombre_salles"))
 	if is_instance_valid(joueur):
 		joueur.set("invulnerable", false)
+
+
+# Étape 471 : avec 13 salles parfaites, rien ne change ; avec 14, après le boss du 2e monde,
+# l'Horlogerie puis le Cirque se glissent dans la liste.
+func _ouvrir_les_mondes_a_part(partie: Node) -> void:
+	var parfaites: Object = partie.get("salles_parfaites")
+	partie.set("index_monde", 1)
+	for nombre: int in [13, 14]:
+		parfaites.set("total", nombre)
+		partie.call("_ajouter_les_mondes_a_part")
+		var noms: Array[String] = []
+		for monde: Resource in partie.get("mondes"):
+			noms.append(str(monde.get("nom")))
+		printerr("VERIF mondes, ", nombre, " salles parfaites : ", " > ".join(noms))
+	partie.set("index_monde", 0)
+	parfaites.set("total", 0)
+
+
+# La dernière salle d'un monde qui n'a pas encore de boss doit ouvrir le portail du monde suivant.
+func _verifier_la_fin_sans_boss(partie: Node, monde: Resource) -> void:
+	partie.set("numero_salle", monde.get("nombre_salles"))
+	partie.call("_ouvrir_les_portes_suivantes")
+	var textes: Array[String] = []
+	for noeud in (partie.get("salle_actuelle") as Node).get_children():
+		if noeud is Portail:
+			textes.append((noeud as Portail).texte.replace("\n", " "))
+	printerr("VERIF fin de ", monde.get("nom"), " : ", textes)
 
 
 # Les décors livrés par l'atelier 3D (étape 453) : combien de pièces ont été lues dans chaque kit,

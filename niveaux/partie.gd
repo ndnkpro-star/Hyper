@@ -5,7 +5,9 @@
 # - quand une salle est terminée, 2 portes s'ouvrent, chacune annonçant le type
 #   de la salle suivante (combat, combat difficile, fontaine de soin, trésor) ;
 # - après le nombre de salles prévu, une seule porte mène au boss du monde ;
-# - le boss vaincu, un portail mène au monde suivant ; après le dernier monde, c'est la victoire.
+# - le boss vaincu, un portail mène au monde suivant ; après le dernier monde, c'est la victoire ;
+# - avec 14 salles parfaites, l'Horlogerie puis le Cirque des cauchemars se glissent juste après le
+#   monde en cours (étape 471, _ajouter_les_mondes_a_part), puis la partie reprend son ordre.
 # Le joueur, la caméra et le HUD restent les mêmes d'une salle (et d'un monde) à l'autre :
 # seul le décor change. Ainsi, le niveau, l'expérience, l'or et les objets suivent le joueur.
 extends Node3D
@@ -15,6 +17,8 @@ const COULEUR_MAUDIT: Color = Color(1.0, 0.15, 0.15)
 const TAILLE_ANNONCE_MAUDIT: int = 40
 # La prime d'or du Combat doré, annoncée en jaune d'or.
 const COULEUR_OR_FIN_DE_SALLE: Color = Color(1.0, 0.82, 0.25)
+# Le passage vers les mondes à part, annoncé en violet.
+const COULEUR_PASSAGE: Color = Color(0.85, 0.65, 1.0)
 ## Nombre de derniers plans de salle qu'on évite de reprendre (s'il en reste d'autres).
 const PLANS_A_EVITER: int = 4
 # Le rideau noir entre deux salles (étape 211) : fondu au noir, puis retour (secondes).
@@ -83,6 +87,10 @@ const DUREE_OUVERTURE_MONDE: float = 0.4
 ## « salles_parfaites_pour_duel » salles parfaites (jamais en coop).
 @export var type_duel_marche_noir: TypeSalle
 @export var salles_parfaites_pour_duel: int = 15
+## Les mondes à part (étape 471 ; Jeu.MONDES_A_PART : l'Horlogerie, puis le Cirque) : avec ce nombre
+## de salles parfaites dans la partie, ils viennent juste après le boss du monde en cours (jamais en
+## coop). Pour essayer : mets 1 ici, le temps du test.
+@export var salles_parfaites_pour_mondes_a_part: int = 14
 @export_group("M le Maudit (embuscade au départ d'une salle)")
 ## Le boss qui surgit parfois quand on touche une porte pour partir.
 @export var scene_maudit: PackedScene
@@ -133,6 +141,10 @@ var salle_loterie: int = 0
 var loterie_visitee: bool = false
 # Le duel du Marché noir a déjà été proposé (une fois par partie).
 var duel_visite: bool = false
+# Les mondes à part, chargés d'avance (_charger_les_mondes_a_part), et : ont-ils été ajoutés à la
+# partie (une seule fois) ?
+var mondes_a_part: Array[Monde] = []
+var mondes_a_part_ajoutes: bool = false
 # L'écran noir des changements de salle et de monde (construit en code, voir rideau.gd).
 var rideau: Rideau = null
 # Vrai si on visite un monde à part depuis la salle d'essai (étape 460).
@@ -323,11 +335,11 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	var progression := salles_traversees
 	if compte:
 		salles_traversees += 1
-	salle_actuelle.multiplicateur_vie = monde.multiplicateur_vie_ennemis \
+	salle_actuelle.multiplicateur_vie = _reglage_du_monde(&"multiplicateur_vie_ennemis") \
 		* (1.0 + bonus_vie_par_salle * progression)
 	salle_actuelle.multiplicateur_degats = _multiplicateur_degats_apres(progression) \
-		* monde.multiplicateur_degats_ennemis
-	salle_actuelle.multiplicateur_experience = monde.multiplicateur_experience
+		* _reglage_du_monde(&"multiplicateur_degats_ennemis")
+	salle_actuelle.multiplicateur_experience = _reglage_du_monde(&"multiplicateur_experience")
 	if type != monde.type_boss and salles_par_ennemi_en_plus > 0:
 		# floori : on arrondit vers le bas (0 à 4 salles : 0 ; 5 à 9 : 1...).
 		salle_actuelle.ennemis_en_plus_par_vague = floori(progression / float(salles_par_ennemi_en_plus))
@@ -342,9 +354,16 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 		salle_actuelle.mini_boss = monde.mini_boss
 	# Coop (serveur) : la salle est plus dure à plusieurs.
 	Reseau.serveur_renforcer_salle(salle_actuelle)
+	# Chez le boss, le passage vers les mondes à part peut s'ouvrir (en comptant cette salle).
+	if type == monde.type_boss and not mondes_a_part_ajoutes \
+			and salles_parfaites.total + 1 >= salles_parfaites_pour_mondes_a_part:
+		_charger_les_mondes_a_part()
 	# Les couleurs du monde (le Glacier : sol et murs de glace...).
 	if monde.regle != null:
 		salle_actuelle.graine_regle = hasard.randi()
+		# (Rien au sol pendant le duel du Marché noir : son combat est déjà bien rempli.)
+		if type == type_duel_marche_noir:
+			salle_actuelle.graine_regle = Monde.SANS_REGLE
 	monde.habiller(salle_actuelle)
 	conteneur_salle.add_child(salle_actuelle)
 	salle_actuelle.vague_lancee.connect(_quand_vague_lancee)
@@ -433,21 +452,24 @@ func _quand_salle_terminee() -> void:
 		_afficher("%s : parle au Marché noir..." % _titre_salle())
 		return
 	# Finie sans perdre un PV ? « Salle parfaite ! » (étape 279).
-	salles_parfaites.terminer(joueur, hud)
+	var parfaite := salles_parfaites.terminer(joueur, hud)
+	if parfaite and salles_parfaites.total == salles_parfaites_pour_mondes_a_part \
+			and not en_visite and not Reseau.en_coop():
+		var quand := "s'ouvre !" if type_actuel == monde.type_boss else "s'ouvrira après le boss..."
+		hud.annoncer("%d salles parfaites !\nUn passage secret %s" % [salles_parfaites.total, quand],
+			COULEUR_PASSAGE)
 	# Les améliorations qui agissent à la fin d'une salle (ex. Combativité : +20 PV).
 	if not joueur.est_mort:
 		Amelioration.notifier_salle_terminee(joueur)
 		_donner_l_or_de_fin_de_salle()
 	if type_actuel == monde.type_boss:
+		_ajouter_les_mondes_a_part()
 		if index_monde < mondes.size() - 1:
 			# La récompense du boss : 3 bonus généraux au choix (en plus de son coffre).
 			hud.offrir_bonus_general()
-			_ouvrir_portail_monde_suivant()
+			_ouvrir_portail_monde_suivant(true)
 		else:
-			_afficher("Victoire !   Prime : +%d Essence" % prime_victoire)
-			Progression.ajouter_essence(prime_victoire)
-			Statistiques.noter_prime_victoire(prime_victoire)
-			hud.afficher_victoire()
+			_gagner_la_partie()
 		return
 	# L'antichambre : une seule porte, vers la 1re salle du donjon (ni trésor, ni boutique).
 	if type_actuel == type_antichambre:
@@ -459,28 +481,87 @@ func _quand_salle_terminee() -> void:
 	_ouvrir_les_portes_suivantes()
 
 
-# Quels types derrière les portes ? Le boss à la fin du monde, sinon 2 salles au hasard (avec
-# parfois une salle spéciale ou la Loterie) ; et le duel du Marché noir, seul, s'il est mérité.
+# Quels types derrière les portes ? Le boss à la fin du monde (ou la fin du monde, s'il n'a pas
+# encore de boss), sinon 2 salles au hasard (avec parfois une salle spéciale ou la Loterie) ; et le
+# duel du Marché noir, seul, s'il est mérité.
 func _ouvrir_les_portes_suivantes() -> void:
 	var types: Array[TypeSalle] = []
-	if numero_salle >= monde.nombre_salles and monde.type_boss == null:
-		# Un monde sans boss (pas encore fait) : une seule porte, vers le hub (ouvrir_portes).
-		_afficher("Fin de la visite : son boss n'existe pas encore.")
-		types_portes = types
-		ouvrir_portes()
-		return
-	if numero_salle >= monde.nombre_salles:
+	var fin_du_monde := numero_salle >= monde.nombre_salles
+	if fin_du_monde and monde.type_boss != null:
 		types.append(monde.type_boss)
 		_afficher("Salle terminée ! %s t'attend." % monde.type_boss.nom)
-	else:
+	elif not fin_du_monde:
 		types = _tirer_types(2)
 		_ajouter_salles_speciales(types)
 		_proposer_loterie(types)
 		_afficher("Salle terminée ! Choisis une porte.")
 	if _proposer_duel(types):
 		_afficher("Salle terminée ! Le Marché noir t'attend...")
+	elif types.is_empty() and not en_visite:
+		_finir_un_monde_sans_boss()
+		return
+	elif types.is_empty():
+		_afficher("Fin de la visite : son boss n'existe pas encore.")
 	types_portes = types
 	ouvrir_portes()
+
+
+# La dernière salle d'un monde dont le boss n'est pas encore fait (l'Horlogerie, le Cirque) : le
+# portail du monde suivant s'ouvre tout de suite ; après le dernier monde, c'est la victoire.
+func _finir_un_monde_sans_boss() -> void:
+	types_portes = []
+	if index_monde < mondes.size() - 1:
+		_ouvrir_portail_monde_suivant(false)
+	else:
+		_gagner_la_partie()
+
+
+# Le dernier monde est fini : la prime, puis l'écran de victoire.
+func _gagner_la_partie() -> void:
+	_afficher("Victoire !   Prime : +%d Essence" % prime_victoire)
+	Progression.ajouter_essence(prime_victoire)
+	Statistiques.noter_prime_victoire(prime_victoire)
+	hud.afficher_victoire()
+
+
+# Les mondes à part (étape 471) : le boss vient d'être vaincu, et la partie compte assez de salles
+# parfaites : l'Horlogerie puis le Cirque passent juste après le monde en cours. Ensuite, la partie
+# reprend son ordre normal. Une fois par partie, jamais en coop (ces mondes n'y sont pas prêts).
+func _ajouter_les_mondes_a_part() -> void:
+	if mondes_a_part_ajoutes or en_visite or Reseau.en_coop() \
+			or salles_parfaites.total < salles_parfaites_pour_mondes_a_part:
+		return
+	mondes_a_part_ajoutes = true
+	_charger_les_mondes_a_part()
+	# On travaille sur une COPIE de la liste : l'originale sert aussi aux parties suivantes.
+	var liste: Array[Monde] = []
+	liste.assign(mondes)
+	var place := index_monde + 1
+	for a_part in mondes_a_part:
+		if not a_part in liste:
+			liste.insert(place, a_part)
+			place += 1
+	mondes = liste
+
+
+# Charge les fiches des mondes à part. Appelé en entrant chez un boss, derrière l'écran noir : à sa
+# mort, le jeu ne se fige pas pour les lire.
+func _charger_les_mondes_a_part() -> void:
+	if not mondes_a_part.is_empty():
+		return
+	for chemin in Jeu.MONDES_A_PART:
+		var a_part := load(chemin) as Monde
+		if a_part != null:
+			mondes_a_part.append(a_part)
+
+
+# Un réglage de difficulté du monde actuel (PV, dégâts, expérience), jamais plus bas que dans les
+# mondes déjà traversés : un monde à part peut arriver tard dans la partie, ses ennemis suivent.
+func _reglage_du_monde(nom: StringName) -> float:
+	var valeur: float = monde.get(nom)
+	for i in index_monde:
+		valeur = maxf(valeur, float(mondes[i].get(nom)))
+	return valeur
 
 
 # Combat doré (étape 299) : une prime d'or fixe quand la salle est terminée.
@@ -657,17 +738,21 @@ func _placer_marchand(scene: PackedScene, lieu: Vector3) -> bool:
 	return true
 
 
-# Le boss d'un monde est vaincu (et ce n'est pas le dernier monde) : un portail
-# mène au monde suivant.
-func _ouvrir_portail_monde_suivant() -> void:
+# Un monde est fini (et ce n'est pas le dernier) : un portail mène au monde suivant.
+# « boss_vaincu » : faux pour un monde qui n'a pas encore de boss (pas de coffre de boss).
+func _ouvrir_portail_monde_suivant(boss_vaincu: bool) -> void:
 	var suivant := mondes[index_monde + 1]
-	var texte := "Boss vaincu ! Le portail mène à : %s."
+	var texte := "Boss vaincu ! Le portail mène à : %s." if boss_vaincu \
+		else "Monde terminé ! Le portail mène à : %s."
 	_afficher(texte % suivant.nom)
 	var positions := salle_actuelle.positions_portes()
 	var porte := scene_portail.instantiate() as Portail
 	porte.destination = Portail.Destination.SALLE
 	porte.texte = "Vers : %s" % suivant.nom
 	porte.couleur = Color(0.6, 0.9, 1.0)
+	if suivant.resource_path in Jeu.MONDES_A_PART:
+		porte.texte = "Passage secret\n%s" % suivant.nom
+		porte.couleur = COULEUR_PASSAGE
 	porte.delai_activation = 1.0
 	salle_actuelle.add_child(porte)
 	porte.global_position = positions[0] if not positions.is_empty() else Vector3(0.0, 0.0, -6.0)
@@ -675,7 +760,7 @@ func _ouvrir_portail_monde_suivant() -> void:
 	porte.habiller(PorteMonde.creer(suivant.decor, porte.couleur))
 	porte.franchi.connect(_quand_portail_monde_franchi)
 	# La récompense du boss : un coffre de statistique (un bonus général au choix), devant le portail.
-	if scene_coffre_boss != null:
+	if scene_coffre_boss != null and boss_vaincu:
 		var coffre := scene_coffre_boss.instantiate() as Node3D
 		salle_actuelle.add_child(coffre)
 		coffre.global_position = porte.global_position + Vector3(0.0, 0.0, 3.5)
@@ -781,7 +866,7 @@ func _lancer_maudit() -> void:
 	maudit = scene_maudit.instantiate() as Ennemi
 	maudit.renforcer_vie(salle_actuelle.multiplicateur_vie * Salle.FACTEUR_VIE_BOSS)
 	maudit.multiplicateur_degats = salle_actuelle.multiplicateur_degats
-	maudit.experience_donnee *= monde.multiplicateur_experience
+	maudit.experience_donnee *= salle_actuelle.multiplicateur_experience
 	salle_actuelle.add_child(maudit)
 	maudit.global_position = salle_actuelle.point_loin_de(joueur.global_position)
 	maudit.reset_physics_interpolation()
@@ -842,9 +927,15 @@ func _poser_le_butin(lieu: Vector3) -> void:
 		coffre.global_position = Vector3(lieu.x - demi_rangee + i * ecart, 0.0, lieu.z)
 
 
+# Le message du lieu, lu dans le menu Pause, avec le compte des salles parfaites (tant que le
+# passage vers les mondes à part n'est pas ouvert).
 func _afficher(texte: String) -> void:
-	if message != null:
-		message.text = texte
+	if message == null:
+		return
+	message.text = texte
+	if not en_visite and not mondes_a_part_ajoutes and not Reseau.en_coop():
+		message.text += "\nSalles parfaites : %d / %d" \
+			% [salles_parfaites.total, salles_parfaites_pour_mondes_a_part]
 
 
 # Multiplicateur des dégâts des ennemis après « progression » salles traversées (étape 247) : il
