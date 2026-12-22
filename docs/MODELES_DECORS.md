@@ -146,3 +146,104 @@ Ces pièces sont posées sur un piton de roche au-dessus de la mer de lave ; la 
 | `orgues_basalte` | 10 × 7,5 × 6 m | De **grandes colonnes à six pans**, serrées comme des tuyaux d'orgue, une cascade de lave au milieu, une pierre gravée de runes. | `Lave` |
 
 **Ordre conseillé** : les Ruines d'abord (tout le monde les voit), puis Crypte, Volcan, Glacier.
+
+---
+
+# 3e commande : l'Horlogerie et le Cirque des cauchemars (22/12/2026, étapes 460 à 465)
+
+> 🔨 **À transmettre à l'atelier 3D.** Deux mondes tout neufs. Le jeu montre **déjà** une version simple de chaque pièce,
+> faite en code. Dès qu'un kit existe, ses pièces remplacent les simples toutes seules, **une par une** : on peut livrer
+> dans l'ordre qu'on veut, et relivrer le même fichier avec plus de pièces.
+
+**Deux nouveaux kits** : `decor_horlogerie.glb` et `decor_cirque.glb` (rangés dans `modeles/decors/`). Mêmes règles que
+les deux premières commandes : une pièce = un objet à la racine avec son **nom exact**, mètres du jeu, **origine au sol et
+au milieu**, devant vers **+Z**, une palette par kit, un seul matériau.
+
+Objets enfants à part : **`Lueur`** (tout ce qui brille : ampoules, fenêtres, feux, yeux ; le jeu lui donne sa couleur) et
+**`Grille`** (dans les portes : ce qui se lève quand la porte s'ouvre).
+
+Les murs vont par **pans de 4 m** posés bout à bout : leurs bords gauche et droit doivent se raccorder avec n'importe quel
+autre pan. Leur face visible regarde +Z ; le mur est épais de 1 m, centré sur l'origine.
+
+Triangles : murs ≤ 900 (il y en a beaucoup à l'écran), obstacles et portes ≤ 1 200, petits objets ≤ 500, grands repères
+≤ 3 000.
+
+## L'Horlogerie (`decor_horlogerie.glb`)
+Une usine de cuivre, de laiton et d'acier bleuté : engrenages, tuyaux, vapeur, cadrans. **Couleurs** : cuivre orangé, laiton
+doré, acier gris-bleu, émail crème pour les cadrans, un peu de rouge.
+
+### Murs, piliers, porte
+| Pièce | Taille (L × H × P) | Ce qu'on voit | Objets à part |
+|---|---|---|---|
+| `mur_cuivre` | 4 × 4 × 1 m | Le pan de mur courant : plaques de cuivre rivetées, une poutre d'acier en haut et en bas. | — |
+| `mur_tuyaux` | 4 × 4 × 1 m | Le même, parcouru de gros tuyaux avec un manomètre et une vanne rouge. | — |
+| `mur_rouages` | 4 × 4 × 1 m | Le même, avec un renfoncement où l'on voit trois roues dentées. | — |
+| `pilier_pendule` | 1,5 × 3 × 1,6 m | Un pilier de la salle : une grande horloge de parquet en bois, cadran, balancier. | — |
+| `pilier_chaudiere` | 1,5 × 3 × 1,6 m | Un pilier de la salle : une chaudière ronde rivetée, hublot de feu, tuyau. | `Lueur` (hublot) |
+| `porte_horlogerie` | 3,7 × 3,6 × 1 m | Une porte prise dans un **grand engrenage**, cadran au-dessus. Ouverture libre : 1,8 × 2,6 m. | `Grille` (deux roues dentées qui ferment le passage) |
+
+### Objets
+| Pièce | Taille (L × H × P) | Ce qu'on voit | Objets à part |
+|---|---|---|---|
+| `cadran_mural` | 2,2 × 3,3 × 0,3 m | Une horloge accrochée au mur, poids et chaînes. **Dos à z = 0**, y = 0 = le sol. | — |
+| `reverbere_horlogerie` | 0,6 × 2,7 × 0,6 m | Un réverbère de laiton à ampoule. | `Lueur` (ampoule) |
+| `rouages_poses` | 2 × 1,5 × 0,8 m | Trois roues dentées appuyées contre le mur. | — |
+| `tas_rouages` | 1,2 × 0,6 × 1,2 m | Un tas de pièces : roues, écrous, ressorts. | — |
+| `cle_geante` | 1,3 × 1,5 × 0,8 m | Une clé de jouet mécanique, énorme, posée debout. | — |
+| `pendulette` | 0,9 × 1,4 × 0,7 m | Une pendulette ronde sur pieds, deux cloches dessus. | — |
+| `ressort_geant` | 0,9 × 1,2 × 0,9 m | Un gros ressort d'acier debout. | — |
+| `cheminee_vapeur` | 0,8 × 1,5 × 0,8 m | Une petite cheminée de cuivre (le jeu y met de la vapeur). | — |
+| `petit_rouage`, `petit_ressort`, `ecrou` | 0,4 × 0,1 × 0,4 / 0,2 × 0,3 × 0,2 / 0,2 m | De petites pièces perdues par terre. | — |
+
+### Grands repères derrière le mur du fond
+| Pièce | Taille (L × H × P) | Ce qu'on voit | Objets à part |
+|---|---|---|---|
+| `grande_horloge` | 9 × 14 × 5 m | Une **tour de l'horloge** façon Big Ben, cadran énorme. | `Lueur` (cadran, fenêtres) |
+| `rouages_geants` | 11,6 × 8,4 × 2,8 m | Des **engrenages grands comme des maisons**, pris les uns dans les autres. | — |
+| `automate_geant` | 9,4 × 9,5 × 5,7 m | Un **automate géant** assis, éteint, une clé dans le dos. | `Lueur` (yeux) |
+| `fonderie_vapeur` | 11 × 13,7 × 5,5 m | Une **fonderie** : cheminées, cuves, passerelles. | `Lueur` (fenêtres, fours) |
+
+## Le Cirque des cauchemars (`decor_cirque.glb`)
+Un chapiteau la nuit, joyeux et inquiétant. **Couleurs** : toile rouge et ivoire rayée, violet profond, doré ; un peu de bleu
+vif. Le côté cauchemar vient des sourires, des yeux et des toiles déchirées : **pas de sang**.
+
+### Murs, piliers, porte
+| Pièce | Taille (L × H × P) | Ce qu'on voit | Objets à part |
+|---|---|---|---|
+| `mur_toile` | 4 × 4 × 1 m | Le pan courant : toile rayée tendue, déchirée par endroits, une plinthe à étoiles, un bord en dents. | — |
+| `mur_rideau` | 4 × 4 × 1 m | Un lourd rideau rouge à glands dorés, entrouvert sur du noir ; deux yeux dedans. | `Lueur` (yeux) |
+| `mur_miroirs` | 4 × 4 × 1 m | Un palais des glaces : trois miroirs déformants dans des cadres dorés. | — |
+| `mat_chapiteau` | 1,7 × 3,2 × 1,7 m | Un pilier de la salle : un mât rayé sur son socle à étoiles, haut doré. | — |
+| `caisse_magique` | 1,5 × 3 × 1,5 m | Un pilier de la salle : la caisse du magicien, percée d'épées (qui dépassent jusqu'à 2,4 m). | — |
+| `porte_cirque` | 4 × 4 × 1,2 m | Une **bouche de clown géante** : on entre entre ses dents. Ouverture libre : 1,8 × 2,6 m. | `Grille` (dents du bas et barreaux), `Lueur` (yeux) |
+
+### Objets
+| Pièce | Taille (L × H × P) | Ce qu'on voit | Objets à part |
+|---|---|---|---|
+| `masque_clown` | 2,2 × 1,8 × 1,2 m | Un masque de clown accroché au mur, **son milieu à y = 2,15**. Dos à z = 0. | `Lueur` (yeux) |
+| `affiche` | 1,4 × 1,9 × 0,1 m | Une affiche de cirque à moitié décollée. Dos à z = 0. | — |
+| `guirlande_ampoules` | 3,8 × 0,6 × 0,2 m | Une guirlande qui pend entre deux clous, à y ≈ 3,3. Dos à z = 0. | `Lueur` (ampoules) |
+| `guirlande_fanions` | 3,8 × 0,8 × 0,1 m | La même en fanions de couleur. | — |
+| `lampadaire_cirque` | 0,6 × 2,8 × 0,6 m | Un poteau en sucre d'orge avec une grosse ampoule. | `Lueur` |
+| `ballon_etoile` | 1,3 × 1,25 × 1,3 m | Un gros ballon d'acrobate à étoiles. | — |
+| `boite_surprise` | 1,1 × 2 × 1,3 m | Une boîte ouverte, un clown à ressort dehors. | `Lueur` (yeux) |
+| `cage_fauve` | 1,9 × 2 × 1,4 m | Une cage à roulettes ; deux yeux dedans. | `Lueur` (yeux) |
+| `cheval_manege` | 1,9 × 2,4 × 0,9 m | Un cheval de bois sur sa barre, un peu cassé. | — |
+| `tambour` | 1,15 × 0,7 × 1,15 m | Un tambour rouge et doré. | — |
+| `canon_cirque` | 1,8 × 1,6 × 1 m | Le canon de l'homme-canon, à roues et étoiles. | — |
+| `quille`, `balle_jongle`, `carte_jouer` | 0,2 × 0,5 × 0,2 / 0,24 / 0,4 × 0,04 × 0,4 m | De petites choses perdues par terre. | — |
+
+### Grands repères derrière le mur du fond
+| Pièce | Taille (L × H × P) | Ce qu'on voit | Objets à part |
+|---|---|---|---|
+| `grand_chapiteau` | 11,6 × 12,2 × 8,5 m | Le **grand chapiteau** rayé et ses guirlandes ; l'entrée est noire. | `Lueur` (ampoules) |
+| `grande_roue` | 12 × 13 × 3,6 m | Une **grande roue** arrêtée, une nacelle qui pend de travers. | `Lueur` (ampoules) |
+| `montagnes_russes` | 12,2 × 10 × 3,2 m | Des **montagnes russes** en bois, une boucle, des rails coupés. | `Lueur` (ampoules) |
+| `clown_geant` | 9 × 11 × 7,6 m | Un **clown géant** qui se penche par-dessus le mur et sourit. | `Lueur` (yeux) |
+
+## Ce que le jeu fait en code (rien à livrer)
+Le sol et la piste, les tapis roulants, la grande roue dentée du sol, les projecteurs et leurs cônes de lumière, la vapeur,
+les confettis, les silhouettes à l'horizon.
+
+**Ordre conseillé** : les portes et les murs (on les voit tout le temps), puis les piliers, puis les grands repères, puis les
+objets. **Les ennemis** de ces deux mondes sont dans un autre fichier : `docs/MODELES_ENNEMIS.md`.

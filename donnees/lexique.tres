@@ -1002,7 +1002,105 @@ titre = "Combo"
 icone = "🔥"
 texte = "À droite de l'écran : le nombre de coups que TU as portés d'affilée (arme, sort, projectile, éclair). Les dégâts qui durent (Brûlure...) et les coups de tes alliés (Buddy, Âme sœur...) ne comptent pas. Le combo revient à zéro si tu es touché, ou après 5 s sans infliger de dégâts directs (la barre sous le nombre montre le temps qui reste). Il change de couleur à 10, 25, 50 et 100 coups. En coop, chacun a le sien."
 
+[sub_resource type="Resource" id="Entree_140"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "L'Horlogerie"
+icone = "🗝"
+texte = "Un monde à part, dans une usine de cuivre et de rouages. Au sol, des tapis roulants et une grande roue dentée transportent tout ce qui est dessus : toi, les ennemis, et ils dévient les tirs. Les flèches montrent le sens. La FOUDRE inverse leur sens. Pas encore dans une partie : pour le visiter, salle d'essai > pupitre > « Visiter un monde à part »."
+
+[sub_resource type="Resource" id="Entree_141"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "Le Cirque des cauchemars"
+icone = "⭐"
+texte = "Un monde à part, un chapiteau la nuit. Trois projecteurs se promènent dans chaque salle. Celui qui est dans la lumière est la Vedette : 30 % de dégâts en plus, toi comme les ennemis. Attire-les hors de la lumière et restes-y ! Pas encore dans une partie : pour le visiter, salle d'essai > pupitre > « Visiter un monde à part »."
+
+[sub_resource type="Resource" id="Entree_142"]
+script = ExtResource("2_entree")
+categorie = "Statuts"
+titre = "Vedette"
+icone = "⭐"
+texte = "Dans la lumière d'un projecteur du Cirque des cauchemars : 30 % de dégâts en plus. Les ennemis aussi peuvent être la Vedette. L'effet s'arrête dès qu'on quitte la lumière."
+
+[sub_resource type="Resource" id="Entree_143"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "Le ressort des automates"
+icone = "🗝"
+texte = "Beaucoup d'ennemis de l'Horlogerie ont une clé dans le dos. Tant qu'elle tourne, ils sont remontés. Le ressort s'use avec le temps, plus vite quand ils attaquent. Vide, il lâche de la vapeur : c'est le moment de frapper ! L'automate se remonte seul après quelques secondes, ou tout de suite si un Remonteur l'atteint."
+
+[sub_resource type="Resource" id="Entree_144"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "Le Soldat à clé"
+icone = "🗝"
+texte = "Automate de l'Horlogerie. Remonté (6 s), il est rapide et enchaîne les coups de sabre, de moins en moins vite. Ressort vide : il s'arrête net 3,5 s et reçoit le DOUBLE de dégâts."
+
+[sub_resource type="Resource" id="Entree_145"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "Le Garde de cuivre"
+icone = "🛡"
+texte = "Automate de l'Horlogerie, avec une hallebarde. Tant qu'il est remonté (9 s), aucun coup ne le blesse (« Bloqué »). Mais chaque coup bloqué use son ressort ; une attaque chargée ou spéciale l'use beaucoup plus. Ressort vide : vulnérable pendant 4,5 s."
+
+[sub_resource type="Resource" id="Entree_146"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "L'Arbalétrier à ressort"
+icone = "🏹"
+texte = "Automate de l'Horlogerie. Remonté (8 s), il tire de loin ; chaque tir use son ressort. Vide, il n'est qu'affaibli pendant 5 s : il marche lentement, ne tire plus et reçoit 50 % de dégâts en plus."
+
+[sub_resource type="Resource" id="Entree_147"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "Le Remonteur"
+icone = "🗝"
+texte = "Petit mécanicien de l'Horlogerie. Il ne se bat pas : il court remonter les automates vides avec sa grande clé (1,3 s, un cercle s'allume). Un coup l'interrompt. À vaincre en premier ! Quand il n'y a plus d'automate, il se décourage."
+
+[sub_resource type="Resource" id="Entree_148"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "Le Coucou"
+icone = "🎯"
+texte = "Une horloge vivante de l'Horlogerie. Fermée, rien ne la blesse. Toutes les 6,5 s, l'aiguille arrive en haut et l'oiseau sort 2,6 s en crachant des rouages : c'est là qu'il faut frapper."
+
+[sub_resource type="Resource" id="Entree_149"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "L'Illusionniste"
+icone = "✨"
+texte = "Ennemi du Cirque. Il lance trois cartes en éventail. Son tour : trois Illusionnistes t'entourent, un seul est vrai. Le vrai a une OMBRE au sol. Frappe-le : les copies disparaissent et il reste sonné. Un faux frappé te lance une carte et part en fumée."
+
+[sub_resource type="Resource" id="Entree_150"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "L'Échassier"
+icone = "👊"
+texte = "Ennemi du Cirque, perché sur de hautes échasses. En haut, il ne reçoit que 20 % des dégâts et t'écrase d'un grand pas (cercle au sol). Trois coups dans les échasses le font tomber : à terre 4 s, il reçoit 50 % de dégâts en plus."
+
+[sub_resource type="Resource" id="Entree_151"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "L'Imitateur"
+icone = "🔮"
+texte = "Ennemi du Cirque, un mime au miroir. Quand tu lances un sort, son miroir en prend la couleur, et il te renvoie sa version : boules de feu, jets d'eau, bourrasque ou éclairs. Un sort neutre le soigne. Un coup pendant qu'il se prépare l'interrompt."
+
+[sub_resource type="Resource" id="Entree_152"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "Le Lanceur de couteaux"
+icone = "🗡"
+texte = "Ennemi du Cirque, aux yeux bandés. Il dessine ta silhouette au sol, trois fois de suite : sors du contour avant que les couteaux ne s'y plantent."
+
+[sub_resource type="Resource" id="Entree_153"]
+script = ExtResource("2_entree")
+categorie = "Salles"
+titre = "Les Acrobates"
+icone = "🤼"
+texte = "Ennemis du Cirque, toujours par deux. Au bout d'un moment (ou si l'un est blessé), l'un saute sur les épaules de l'autre : le porteur est plus solide, celui du haut est intouchable et jette des balles. Une attaque chargée ou spéciale, une projection ou un étourdissement les sépare et les sonne."
+
 [resource]
 script = ExtResource("1_lexique")
 elements = Array[ExtResource("3_element")]([ExtResource("4_feu"), ExtResource("5_foudre"), ExtResource("6_vent"), ExtResource("7_eau"), ExtResource("9_vents_ardents"), ExtResource("10_njord"), ExtResource("11_aquafulgur"), ExtResource("12_supersub"), ExtResource("13_plasma"), ExtResource("14_ebullition")])
-entrees = Array[ExtResource("2_entree")]([SubResource("Entree_0"), SubResource("Entree_1"), SubResource("Entree_2"), SubResource("Entree_3"), SubResource("Entree_4"), SubResource("Entree_5"), SubResource("Entree_96"), SubResource("Entree_69"), SubResource("Entree_6"), SubResource("Entree_7"), SubResource("Entree_8"), SubResource("Entree_9"), SubResource("Entree_109"), SubResource("Entree_113"), SubResource("Entree_10"), SubResource("Entree_11"), SubResource("Entree_12"), SubResource("Entree_13"), SubResource("Entree_14"), SubResource("Entree_58"), SubResource("Entree_59"), SubResource("Entree_74"), SubResource("Entree_75"), SubResource("Entree_15"), SubResource("Entree_54"), SubResource("Entree_16"), SubResource("Entree_17"), SubResource("Entree_18"), SubResource("Entree_19"), SubResource("Entree_20"), SubResource("Entree_21"), SubResource("Entree_70"), SubResource("Entree_22"), SubResource("Entree_23"), SubResource("Entree_24"), SubResource("Entree_25"), SubResource("Entree_26"), SubResource("Entree_52"), SubResource("Entree_27"), SubResource("Entree_28"), SubResource("Entree_29"), SubResource("Entree_30"), SubResource("Entree_68"), SubResource("Entree_31"), SubResource("Entree_55"), SubResource("Entree_32"), SubResource("Entree_33"), SubResource("Entree_34"), SubResource("Entree_35"), SubResource("Entree_36"), SubResource("Entree_37"), SubResource("Entree_38"), SubResource("Entree_39"), SubResource("Entree_40"), SubResource("Entree_53"), SubResource("Entree_41"), SubResource("Entree_42"), SubResource("Entree_43"), SubResource("Entree_44"), SubResource("Entree_45"), SubResource("Entree_46"), SubResource("Entree_47"), SubResource("Entree_66"), SubResource("Entree_67"), SubResource("Entree_48"), SubResource("Entree_49"), SubResource("Entree_50"), SubResource("Entree_56"), SubResource("Entree_51"), SubResource("Entree_57"), SubResource("Entree_60"), SubResource("Entree_61"), SubResource("Entree_62"), SubResource("Entree_63"), SubResource("Entree_64"), SubResource("Entree_65"), SubResource("Entree_88"), SubResource("Entree_89"), SubResource("Entree_90"), SubResource("Entree_91"), SubResource("Entree_92"), SubResource("Entree_97"), SubResource("Entree_98"), SubResource("Entree_99"), SubResource("Entree_100"), SubResource("Entree_101"), SubResource("Entree_102"), SubResource("Entree_103"), SubResource("Entree_104"), SubResource("Entree_105"), SubResource("Entree_106"), SubResource("Entree_107"), SubResource("Entree_108"), SubResource("Entree_93"), SubResource("Entree_94"), SubResource("Entree_76"), SubResource("Entree_110"), SubResource("Entree_111"), SubResource("Entree_112"), SubResource("Entree_77"), SubResource("Entree_71"), SubResource("Entree_78"), SubResource("Entree_72"), SubResource("Entree_83"), SubResource("Entree_84"), SubResource("Entree_85"), SubResource("Entree_86"), SubResource("Entree_87"), SubResource("Entree_73"), SubResource("Entree_79"), SubResource("Entree_80"), SubResource("Entree_81"), SubResource("Entree_82"), SubResource("Entree_95"), SubResource("Entree_114"), SubResource("Entree_115"), SubResource("Entree_116"), SubResource("Entree_117"), SubResource("Entree_118"), SubResource("Entree_119"), SubResource("Entree_120"), SubResource("Entree_121"), SubResource("Entree_122"), SubResource("Entree_123"), SubResource("Entree_124"), SubResource("Entree_125"), SubResource("Entree_126"), SubResource("Entree_127"), SubResource("Entree_128"), SubResource("Entree_129"), SubResource("Entree_130"), SubResource("Entree_131"), SubResource("Entree_132"), SubResource("Entree_133"), SubResource("Entree_134"), SubResource("Entree_135"), SubResource("Entree_136"), SubResource("Entree_137"), SubResource("Entree_138"), SubResource("Entree_139")])
+entrees = Array[ExtResource("2_entree")]([SubResource("Entree_0"), SubResource("Entree_1"), SubResource("Entree_2"), SubResource("Entree_3"), SubResource("Entree_4"), SubResource("Entree_5"), SubResource("Entree_96"), SubResource("Entree_69"), SubResource("Entree_6"), SubResource("Entree_7"), SubResource("Entree_8"), SubResource("Entree_9"), SubResource("Entree_109"), SubResource("Entree_113"), SubResource("Entree_10"), SubResource("Entree_11"), SubResource("Entree_12"), SubResource("Entree_13"), SubResource("Entree_14"), SubResource("Entree_58"), SubResource("Entree_59"), SubResource("Entree_74"), SubResource("Entree_75"), SubResource("Entree_15"), SubResource("Entree_54"), SubResource("Entree_16"), SubResource("Entree_17"), SubResource("Entree_18"), SubResource("Entree_19"), SubResource("Entree_20"), SubResource("Entree_21"), SubResource("Entree_70"), SubResource("Entree_22"), SubResource("Entree_23"), SubResource("Entree_24"), SubResource("Entree_25"), SubResource("Entree_26"), SubResource("Entree_52"), SubResource("Entree_27"), SubResource("Entree_28"), SubResource("Entree_29"), SubResource("Entree_30"), SubResource("Entree_68"), SubResource("Entree_31"), SubResource("Entree_55"), SubResource("Entree_32"), SubResource("Entree_33"), SubResource("Entree_34"), SubResource("Entree_35"), SubResource("Entree_36"), SubResource("Entree_37"), SubResource("Entree_38"), SubResource("Entree_39"), SubResource("Entree_40"), SubResource("Entree_53"), SubResource("Entree_41"), SubResource("Entree_42"), SubResource("Entree_43"), SubResource("Entree_44"), SubResource("Entree_45"), SubResource("Entree_46"), SubResource("Entree_47"), SubResource("Entree_66"), SubResource("Entree_67"), SubResource("Entree_48"), SubResource("Entree_49"), SubResource("Entree_50"), SubResource("Entree_56"), SubResource("Entree_51"), SubResource("Entree_57"), SubResource("Entree_60"), SubResource("Entree_61"), SubResource("Entree_62"), SubResource("Entree_63"), SubResource("Entree_64"), SubResource("Entree_65"), SubResource("Entree_88"), SubResource("Entree_89"), SubResource("Entree_90"), SubResource("Entree_91"), SubResource("Entree_92"), SubResource("Entree_97"), SubResource("Entree_98"), SubResource("Entree_99"), SubResource("Entree_100"), SubResource("Entree_101"), SubResource("Entree_102"), SubResource("Entree_103"), SubResource("Entree_104"), SubResource("Entree_105"), SubResource("Entree_106"), SubResource("Entree_107"), SubResource("Entree_108"), SubResource("Entree_93"), SubResource("Entree_94"), SubResource("Entree_76"), SubResource("Entree_110"), SubResource("Entree_111"), SubResource("Entree_112"), SubResource("Entree_77"), SubResource("Entree_71"), SubResource("Entree_78"), SubResource("Entree_72"), SubResource("Entree_83"), SubResource("Entree_84"), SubResource("Entree_85"), SubResource("Entree_86"), SubResource("Entree_87"), SubResource("Entree_73"), SubResource("Entree_79"), SubResource("Entree_80"), SubResource("Entree_81"), SubResource("Entree_82"), SubResource("Entree_95"), SubResource("Entree_114"), SubResource("Entree_115"), SubResource("Entree_116"), SubResource("Entree_117"), SubResource("Entree_118"), SubResource("Entree_119"), SubResource("Entree_120"), SubResource("Entree_121"), SubResource("Entree_122"), SubResource("Entree_123"), SubResource("Entree_124"), SubResource("Entree_125"), SubResource("Entree_126"), SubResource("Entree_127"), SubResource("Entree_128"), SubResource("Entree_129"), SubResource("Entree_130"), SubResource("Entree_131"), SubResource("Entree_132"), SubResource("Entree_133"), SubResource("Entree_134"), SubResource("Entree_135"), SubResource("Entree_136"), SubResource("Entree_137"), SubResource("Entree_138"), SubResource("Entree_139"), SubResource("Entree_140"), SubResource("Entree_141"), SubResource("Entree_142"), SubResource("Entree_143"), SubResource("Entree_144"), SubResource("Entree_145"), SubResource("Entree_146"), SubResource("Entree_147"), SubResource("Entree_148"), SubResource("Entree_149"), SubResource("Entree_150"), SubResource("Entree_151"), SubResource("Entree_152"), SubResource("Entree_153")])

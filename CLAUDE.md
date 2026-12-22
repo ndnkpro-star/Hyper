@@ -1212,6 +1212,22 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `photos.yml`) : une fonction `_scene_<nom>()` par image, jeu figé, caméra à part dans un `SubViewport`. Refaire une image =
   changer sa scène ou son angle (`CADRES`), pousser, puis `outils/essais/lire_captures.py` et `outils/essais/ranger_images.py`.
   Traces au sol d'un `EffetAtelier` (`objets_fixes`) : posées à `HAUTEUR_TRACE` même si l'effet éclate en l'air.
+- Mondes à part (étapes 460 à 467, 22/12/2026, règles dans DESIGN.md) : `Jeu.MONDES_A_PART` (`donnees/mondes/horlogerie.tres`,
+  `cirque.tres` ; PAS dans `partie.tscn` ni chez Zango : la personne donnera la règle pour y aller), visités par `Jeu.visiter(monde)`
+  (pupitre de la salle d'essai, `Partie.en_visite` ; fin de visite à la place du boss : `type_boss` et `mini_boss` vides).
+  RÈGLE D'UN MONDE : `Monde.regle` = `RegleMonde` (`systemes/partie/regle_monde.gd` : `installer(salle, graine)`, `sols_de(salle)`) →
+  `RegleTapis` / `RegleProjecteurs`. Sol qui bouge : `SolMouvant` (`niveaux/commun/`, static `transporter(corps, delta)` = héros, ennemis,
+  alliés ; `vitesse_sous(point)` = tirs ; `foudroyer(point)`) ; bases `TapisRoulant`, `GrandeRoue`. Projecteurs : `Projecteur` pose le statut
+  `vedette.tres`. Tout nouvel allié qui marche doit appeler `SolMouvant.transporter`.
+  ENNEMIS : corps provisoires faits en code = nœud `CorpsProvisoire` (`systemes/visuel/ennemis/corps_provisoire.gd`, `nom` →
+  `CorpsHorlogerie.creer` / `CorpsCirque.creer`, `creer_bras`, `place_du_bras` ; dort dès que `Ennemi.modele` est rempli : il faudra alors
+  rebrancher clé, aiguille, échasses, miroir). « Être remonté » = nœud `Corps/Ressort` (`Ressort`, `acteurs/ennemis/ressort.gd`, réglages
+  par scène : `duree`, `duree_vide`, `usure_attaque`, `allure_vide`, `degats_recus_vide`, `bloque_les_coups` ; groupe `ressorts`, `remonter()`) :
+  un nouvel automate = une scène avec ce nœud, sans script. Remonteur, Coucou (`peut_etre_touche()` = dehors), Illusionniste (`faux`,
+  `original`, `copies`), Échassier (`est_au_sol()`), Imitateur (`LanceurSort.sort_lance`), LanceurCouteaux (`SilhouetteCouteaux extends
+  FrappeAuSol`), Acrobate (par deux). `ProjectionEnnemi.peut_projeter()` refuse l'Échassier perché et les faux Illusionnistes.
+  Pas de coop dans ces mondes. Banc d'essai : `essai_ennemis.gd` joue chaque ennemi du monde (lignes « ENNEMI », photos `N-ennemi-*`).
+  Commandes à l'atelier : 3e partie de `docs/MODELES_DECORS.md` et `docs/MODELES_ENNEMIS.md`.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
   « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`

@@ -1,6 +1,8 @@
 # Idées de nouveaux mondes (demande du 22/12/2026)
 
-La personne veut **2 nouveaux mondes**. Voici 5 thèmes ; rien n'est décidé ni codé tant qu'elle n'a pas choisi.
+La personne veut **2 nouveaux mondes**. **Choisis et construits (étapes 460 à 467)** : l'Horlogerie (2) et le Cirque des
+cauchemars (5), sans boss ni portail pour l'instant ; leurs règles exactes sont dans `docs/DESIGN.md`. Les 3 autres thèmes, et les
+ennemis et boss décrits plus bas qui ne sont pas dans le jeu, restent des idées.
 Chaque monde suit le modèle des autres : une règle de décor, 4 ou 5 ennemis, 1 mini-boss, 2 boss de monde (un seul par partie).
 « Repris de » = ce qui existe déjà dans le jeu et qu'on réutilise.
 

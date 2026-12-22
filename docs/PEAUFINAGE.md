@@ -583,3 +583,10 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   - **Eau des Ruines** : le bassin est au ras du sol et le héros marche dessus (pas d'éclaboussures, pas de ralentissement).
   - **Carte postale** : 2,9 s à chaque monde ; pas en coop (les autres joueurs n'attendraient pas).
   - **Traces de pas** (Glacier) : celles du héros seulement, 9 s.
+- **Horlogerie et Cirque (étapes 460 à 467)**, à régler en jouant :
+  - **Difficulté** : × 1,5 pour les PV et l'expérience, valeur provisoire en attendant de savoir quand on y va.
+  - **Formes provisoires** des ennemis et des décors, en attendant l'atelier 3D ; elles restent en secours ensuite.
+  - **Coop** : ces mondes ne sont pas prêts pour la coop (tapis, projecteurs, ressorts, copies de l'Illusionniste...).
+  - **Zango** : leurs ennemis ne sont pas encore dans son bestiaire (il liste les mondes de la partie).
+  - **Loterie, marché, duel** : comme dans une partie normale pendant la visite ; à décider avec la règle pour y aller.
+  - **Images de chargement** : aucune ne montre encore ces deux mondes.

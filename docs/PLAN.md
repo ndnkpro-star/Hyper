@@ -339,7 +339,17 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 458 : 17 grands repères d'arrière-plan, différents d'une salle à l'autre.
   - [x] Étape 459 : images de vrais moments du jeu pendant les chargements.
   - [ ] Les vrais modèles des 17 repères (atelier 3D, 2e commande de `docs/MODELES_DECORS.md`).
-  - [ ] Deux nouveaux mondes : thèmes à choisir par la personne.
+  - [x] Étape 460 : l'Horlogerie, un monde à part (décor, ambiance, salles ; visite depuis la salle d'essai).
+  - [x] Étape 461 : sa règle, le sol bouge (tapis roulants, grande roue, inversés par la foudre).
+  - [x] Étape 462 : les automates à ressort (Soldat à clé, Garde de cuivre, Arbalétrier).
+  - [x] Étape 463 : le Remonteur et le Coucou.
+  - [x] Étape 464 : le Cirque des cauchemars, un monde à part (décor, ambiance, salles).
+  - [x] Étape 465 : sa règle, les projecteurs (+ 30 % de dégâts dans la lumière, pour tous).
+  - [x] Étape 466 : Illusionniste, Échassier, Lanceur de couteaux.
+  - [x] Étape 467 : Imitateur et Acrobates.
+  - [ ] Les modèles 3D de ces deux mondes (atelier 3D : `docs/MODELES_DECORS.md` 3e commande, `docs/MODELES_ENNEMIS.md`).
+  - [ ] Leurs boss et mini-boss (à inventer avec la personne).
+  - [ ] La règle spéciale pour y aller (à donner par la personne), puis leur difficulté et la coop.
   - [ ] Les autres idées de `docs/IDEES_GRAPHIQUES.md` : la personne choisit.
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.

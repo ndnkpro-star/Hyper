@@ -2050,6 +2050,43 @@ héros :
   - **Images de chargement** : de vrais moments du jeu, titre + une phrase d'aide courte. Au moins 1,8 s à l'entrée d'un monde.
     Le fondu au noir entre deux salles reste sans image.
 
+- **Deux mondes à part : l'Horlogerie et le Cirque des cauchemars (étapes 460 à 467, demande du 22/12/2026)**. Choisis par la
+  personne parmi 5 thèmes (`docs/IDEES_MONDES.md`). Règles :
+  - **Pas reliés aux portails** : « une règle spéciale pour y aller arrivera ». En attendant : hub → salle d'essai → pupitre →
+    « Visiter un monde à part ». La visite se finit au bout des 8 salles, sans boss, et ramène au hub.
+  - **Pas de boss ni de mini-boss** : on les inventera ensemble.
+  - PV et expérience des ennemis **× 1,5** : provisoire, à revoir quand on saura à quel moment on y va.
+  - **Pas en coop** pour l'instant.
+  - **Modèles** : la personne voit avec l'atelier 3D. Le jeu montre des formes simples faites en code ; commandes :
+    3e partie de `docs/MODELES_DECORS.md` (décors) et `docs/MODELES_ENNEMIS.md` (ennemis).
+  - **Mécaniques retenues** par la personne, sur 27 proposées : 1, 2, 3 (Horlogerie), 13, 15, 18, 19, 25 (Cirque). Les autres
+    restent des idées pour d'autres mondes.
+
+  **L'Horlogerie. Sa règle : le sol bouge.** 3 tapis roulants et 1 grande roue dentée par salle (2,2 m/s) : ils transportent le
+  héros, les ennemis, les alliés, et dévient les tirs. **La foudre inverse leur sens** (toutes les 2,5 s au plus). En l'air,
+  on n'est pas transporté.
+  **« Être remonté »** (demande de la personne : au moins la moitié des ennemis de ce monde) : une clé dans le dos. Remonté, il
+  agit ; le ressort s'use avec le temps et à chaque attaque ; vide, il est vulnérable, à sa façon ; puis il se remonte seul.
+
+  | Ennemi | PV | Comportement | Ressort |
+  |---|---|---|---|
+  | **Soldat à clé** | 95 | Rapide, sabre 11 dégâts. | 6 s, puis **arrêté** 3,5 s : dégâts reçus × 2. |
+  | **Garde de cuivre** | 150 | Lent, hallebarde 18. **Rien ne le blesse tant qu'il est remonté** : un coup bloqué use 0,35 s de ressort, une chargée ou une spéciale 2 s. | 9 s, puis vulnérable 4,5 s (× 1,25). |
+  | **Arbalétrier à ressort** | 68 | Tire de loin, 12. Un tir use 1 s. | 8 s, puis **affaibli** 5 s : lent (45 %), ne tire plus, × 1,5. |
+  | **Remonteur** | 62 | Ne se bat pas. Remonte les automates vides (1,3 s, cercle, interrompu par un coup). Fuit le héros. Sans automate : découragé. | — |
+  | **Coucou** | 72 | Horloge fixe contre un mur, **intouchable fermée**. Toutes les 6,5 s, l'oiseau sort 2,6 s : 3 salves de 3 rouages (9). Tous les coucous sonnent ensemble. | — |
+
+  **Le Cirque des cauchemars. Sa règle : les projecteurs.** 3 ronds de lumière (rayon 2,5 m) se promènent dans chaque salle. Dans la
+  lumière, on est **Vedette** : + 30 % de dégâts, pour le héros comme pour les ennemis.
+
+  | Ennemi | PV | Comportement | Comment le battre |
+  |---|---|---|---|
+  | **Illusionniste** (13) | 82 | 3 cartes en éventail (9). Toutes les 6 s environ : 3 Illusionnistes à 5 m du héros, pendant 8 s. | Seul le **vrai a une ombre**. Vrai frappé : copies parties, sonné 2,2 s. Faux frappé : une carte, puis fumée (pas de récompense). |
+  | **Échassier** (15) | 100 | Pas écrasant annoncé (cercle de 1,6 m, 17). Perché : dégâts reçus × 0,2. | **3 coups** dans les échasses : à terre 4 s, × 1,5. |
+  | **Imitateur** (18) | 88 | Gifle (10). Copie le **dernier sort du héros** selon son élément : feu 3 boules, eau 3 jets, vent bourrasque, foudre 3 éclairs annoncés ; neutre : se soigne de 20 %. | Un coup pendant qu'il se prépare (1 s, cercle) l'interrompt. |
+  | **Lanceur de couteaux** (19) | 80 | 3 silhouettes au sol à la suite, sous le héros (14 chacune). | Sortir du contour en 0,95 s. |
+  | **Acrobates** (25) | 2 × 54 | Toujours par deux. L'un saute sur l'autre (blessé sous 70 %, ou après 8 s) : porteur × 0,55, « Double culbute » (16) ; celui du haut est intouchable et jette des balles (8). | Chargée, spéciale, projection ou étourdissement : séparés et sonnés 1,2 s. |
+
 ---
 
 ## À décider

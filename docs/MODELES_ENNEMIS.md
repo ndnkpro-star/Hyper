@@ -1,0 +1,65 @@
+# Commande de modèles pour l'atelier 3D : les ennemis de l'Horlogerie et du Cirque (22/12/2026)
+
+> 🔨 **À transmettre à l'atelier 3D** (dépôt `hyper-atelier-3d`). Les 10 ennemis sont **déjà dans le jeu** (étapes 462, 463,
+> 466, 467), avec un corps simple fait en code et animé comme une marionnette. Leurs mécaniques sont réglées : il manque
+> leurs vrais modèles. Chaque livraison remplacera un corps provisoire par une petite étape du jeu. L'ordre est libre.
+> **Pas de boss dans cette commande** : la personne les inventera plus tard avec le projet du jeu.
+
+## Règles communes
+- **Un `.glb` par ennemi** + sa texture à côté (`<nom>_texture.png`), comme `porte_dalle` et `phoque_belier`. **Mètres du jeu,
+  échelle 1**, **origine au sol entre les pieds**, l'avant vers **+Z** (le jeu fait le demi-tour).
+- Style de la bible (`STYLE.md`) : low-poly arrondi, grosses formes, têtes un peu grosses, pas d'ombre peinte ; le jeu ajoute
+  le toon et le contour. **≤ 6 000 triangles** (jusqu'à 7 ennemis à la fois sur un téléphone).
+- La caméra regarde **d'en haut** : chapeaux, épaules et dos comptent plus que les pieds. On doit reconnaître chaque ennemi
+  **à sa silhouette** en une seconde.
+- Squelette au choix : celui du chevalier (toutes ses animations servent) ou un squelette à lui.
+- **Animations de base** pour tous : `Repos` (boucle), `Marche` (boucle), `Touche` (≈ 0,4 s), `Mort` (≈ 1 s, reste au sol).
+  Dans une animation de coup, dire dans la `FICHE.md` **à quel moment le coup porte** (ex. 40 %) : le jeu cale la vitesse.
+- **Parties mobiles** demandées ci-dessous (clé, aiguille, miroir...) : un **os à part** du nom indiqué, ou un **objet enfant** du
+  même nom. Le jeu les fait bouger ou change leur couleur.
+- Tailles : largeur × hauteur × profondeur, armes comprises. Pour comparer : le héros fait 2 m.
+
+## L'Horlogerie : « être remonté »
+Des **automates de cuivre, de laiton et d'acier**, avec des articulations visibles. Les trois premiers ont une **clé de jouet
+mécanique plantée dans le dos**, bien visible d'en haut : quand elle tourne, l'automate agit ; quand elle s'arrête, il est
+vide. C'est **la** chose à voir en jeu : la clé doit être grosse et claire.
+
+Animations en plus pour ces trois-là : **`Vide`** (boucle : tête basse, bras ballants, corps affaissé) et **`Remonte`** (≈ 0,6 s :
+il se redresse d'un coup, en vibrant).
+
+| Fichier | Taille | Qui est-ce ? | Parties mobiles | Animations en plus |
+|---|---|---|---|---|
+| `soldat_cle.glb` | 0,9 × 2,1 × 1,4 m | Un **soldat de plomb** : haut shako, veste rouge à boutons dorés, moustache peinte, joues roses, sabre. Vif et saccadé. | `cle` (dos, y ≈ 1 m, ⌀ 0,7 m) : tourne sur son axe avant-arrière | `Sabre` (≈ 0,9 s), `Vide`, `Remonte` |
+| `garde_cuivre.glb` | 1,7 × 2,7 × 1,2 m (corps ≈ 1,8 m) | Une **grosse armure ronde de cuivre**, sans cou, une fente lumineuse pour les yeux, hallebarde. Lourd, sûr de lui : rien ne le blesse tant qu'il est remonté. | `cle` (dos) | `Hallebarde` (≈ 1,8 s, grand arc devant lui), `Bloque` (≈ 0,3 s : le coup ricoche), `Vide`, `Remonte` |
+| `arbaletrier.glb` | 0,8 × 1,9 × 1,1 m | Un **tireur mince** au chapeau à plume, manteau vert, une arbalète à ressort dont l'arc est une lame d'acier. | `cle` (dos, plus petite) | `Tir` (≈ 1,1 s : il vise puis tire), `Vide` (il marche encore, très lentement : prévoir `Marche_vide`), `Remonte` |
+| `remonteur.glb` | 0,7 × 1,2 × 1,4 m | Un **petit mécanicien** à lunettes rondes, tablier de cuir, qui porte une **clé aussi grande que lui**. Peureux, pressé, drôle. | — | `Course` (boucle), `Tourne_la_cle` (boucle : il remonte un automate), `Decourage` (boucle : il se traîne) |
+| `coucou.glb` | 1,6 × 2,5 × 0,8 m | Une **horloge-coucou vivante** : un petit chalet de bois, cadran au milieu, balancier, poids en pommes de pin. Elle ne marche pas. | `aiguille` (centre du cadran : tourne), `volets` (s'ouvrent), `oiseau` (0,6 × 0,4 × 1,2 m, au bout d'un ressort en accordéon : sort de 1 m vers l'avant) | `Sortie` (≈ 0,3 s), `Dehors` (boucle : il crache des rouages), `Rentree` (≈ 0,3 s) ; `Repos` = tic-tac |
+
+## Le Cirque des cauchemars
+Des **artistes de cirque inquiétants** : visages d'ivoire peints, sourires trop larges, yeux jaunes qui brillent. Couleurs vives,
+rayures, étoiles. Pas de sang.
+
+| Fichier | Taille | Qui est-ce ? | Parties mobiles | Animations en plus |
+|---|---|---|---|---|
+| `illusionniste.glb` | 1 × 2,2 × 1,4 m | Un **magicien** en frac violet, haut-de-forme, cape doublée de rouge, baguette. Le jeu en montre parfois **trois identiques** : seul le vrai a une ombre (faite par le jeu). | — | `Cartes` (≈ 1 s : il lance trois cartes en éventail), `Tour` (≈ 0,8 s : grand geste de cape, il disparaît dans la fumée), `Demasque` (≈ 0,8 s puis boucle : penaud, sonné) |
+| `echassier.glb` | 1,4 × 1,9 × 0,9 m + échasses de 1,7 m | Un **clown triste et maigre** au très long pantalon rayé, sur de **hautes échasses**. | `echasse_gauche`, `echasse_droite` : **objets à part** (0,2 × 1,7 × 0,3 m, origine en haut), car il les perd en tombant | `Marche` (sur échasses, grands pas), `Pas_ecrasant` (≈ 1 s : il lève une échasse et l'abat devant), `Chute` (≈ 0,6 s), `A_terre` (boucle : assis, sonné), `Remontee` (≈ 0,8 s) |
+| `imitateur.glb` | 0,9 × 1,7 × 0,6 m | Un **mime** en marinière, visage blanc, gants, qui tient un **miroir à main** presque aussi grand que lui. | `miroir` (0,8 × 1,3 × 0,1 m) avec la **vitre dans un objet à part `verre`** : le jeu lui donne la couleur du sort copié | `Gifle` (≈ 0,8 s), `Copie` (boucle : miroir tendu, il canalise), `Renvoi` (≈ 0,5 s : il pousse le miroir en avant) |
+| `lanceur_couteaux.glb` | 1,2 × 1,7 × 1 m | Un **lanceur de couteaux** costaud, **yeux bandés**, moustache en guidon, bandoulière de couteaux, un éventail de lames dans chaque main. | — | `Lancer` (≈ 0,6 s, répété trois fois de suite : bras droit puis gauche) |
+| `acrobate.glb` | 0,8 × 1,5 × 0,4 m | Un **acrobate** en justaucorps à losanges, bonnet à grelots. Toujours par **deux** ; un seul modèle, deux couleurs (**deux textures** : `acrobate_rouge_texture.png`, `acrobate_bleu_texture.png`). | — | `Coup_de_pied` (≈ 0,7 s), `Saute_sur` (≈ 0,5 s : il bondit sur les épaules de l'autre), `Porteur` (boucle : jambes fléchies, il tient les chevilles ; épaules à **1,02 m**), `Porteur_marche` (boucle), `Double_culbute` (≈ 1 s : le duo tourne sur lui-même), `En_haut` (boucle : debout sur les épaules, il jongle), `Jette` (≈ 0,4 s) |
+
+## Les projectiles (sans animation)
+Dans un seul fichier `projectiles_mondes.glb`, un objet à la racine par projectile, **origine au milieu**, pointe vers +Z.
+
+| Objet | Taille | Ce qu'on voit |
+|---|---|---|
+| `rouage` | ⌀ 0,45 × 0,12 m | Une roue dentée de laiton (le Coucou). |
+| `carte` | 0,44 × 0,03 × 0,6 m | Une carte à jouer, dos à étoile, bords tranchants (l'Illusionniste). |
+| `couteau` | 0,12 × 0,05 × 0,6 m | Un couteau de lancer (le Lanceur de couteaux : ils se plantent au sol, pointe en bas). |
+| `balle_jongle` | ⌀ 0,38 m | Une balle de jonglage rayée (les Acrobates). |
+
+## Ce que le jeu fait en code (rien à livrer)
+La clé qui tourne et ralentit, la vapeur, les cercles au sol, la silhouette du Lanceur de couteaux, la fumée des
+disparitions, les ombres, la couleur du miroir, les chutes et les projections.
+
+**Ordre conseillé** : Soldat à clé, Garde de cuivre et Arbalétrier ensemble (même famille, même clé), puis Illusionniste,
+Échassier, Coucou, Remonteur, Acrobate, Imitateur, Lanceur de couteaux.

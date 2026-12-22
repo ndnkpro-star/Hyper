@@ -7556,3 +7556,41 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
    aussi dos à un mur.
 5. **Arrière-plans** : monte vers le mur du fond de chaque salle et regarde derrière.
 6. **Glacier** : compte les ennemis de la 1re vague : 1 ou 2 au lieu de 2 ou 3.
+
+## Étapes 460 à 467 : deux nouveaux mondes, l'Horlogerie et le Cirque des cauchemars (22/12/2026)
+
+**Ce qu'on a fait**
+- **460-461, l'Horlogerie** : une usine de cuivre et de rouages. Des **tapis roulants** et une **grande roue** transportent tout ce qui est
+  dessus ; la foudre inverse leur sens.
+- **462-463, ses 5 ennemis** : le Soldat à clé, le Garde de cuivre et l'Arbalétrier ont une **clé dans le dos** ; quand elle s'arrête, c'est
+  le moment de frapper. Le Remonteur court les remonter. Le Coucou n'est touchable que quand son oiseau est dehors.
+- **464-465, le Cirque des cauchemars** : un chapiteau la nuit. Des **projecteurs** se promènent ; dans la lumière, tout le monde fait
+  30 % de dégâts en plus.
+- **466-467, ses 5 ennemis** : Illusionniste (trouve le vrai), Échassier (fais-le tomber), Imitateur (il copie ton sort), Lanceur de
+  couteaux (quitte ta silhouette), Acrobates (sépare-les).
+- Pas de boss, et pas de portail : on les visite depuis la salle d'essai.
+- Deux **listes pour l'atelier 3D** : `docs/MODELES_DECORS.md` (3e commande) et `docs/MODELES_ENNEMIS.md`.
+
+**Notions apprises**
+- **Un composant** : le ressort est UN petit morceau de code (`Ressort`) posé sur trois ennemis. Chacun n'a que ses réglages (durée,
+  dégâts reçus quand il est vide...). Pour un 4e automate : pas de code, juste le même composant avec d'autres nombres.
+- **Une règle de monde** : chaque monde peut avoir une « règle » qu'il ajoute à ses salles (tapis, projecteurs). La salle ne sait pas
+  laquelle c'est : elle dit seulement « installe-toi ».
+- **Le hasard avec une graine** : les tapis et les projecteurs sont placés « au hasard », mais à partir d'un nombre de départ (la
+  graine). La même graine redonne toujours la même salle : pratique pour retrouver un défaut.
+- **Écouter un signal** : l'Imitateur écoute le signal « le héros a lancé un sort ». Il n'espionne pas le héros en permanence : on le
+  prévient.
+- **Tricher honnêtement** : les faux Illusionnistes sont de vrais ennemis, sauf qu'ils n'ont pas d'ombre. Un bon tour donne toujours au
+  joueur un moyen de deviner.
+
+**Comment tester (éditeur Godot)**
+1. **FERME Godot avant le Pull**, puis rouvre-le (beaucoup de nouvelles classes).
+2. Lance le jeu (F5), va dans la **salle d'essai**, parle au **pupitre** : en haut, « **Visiter un monde à part** » → « L'Horlogerie ».
+3. **Tapis** : reste immobile sur les flèches : tu avances tout seul. Avec un sort de foudre, touche un ennemi dessus : les flèches
+   changent de sens.
+4. **Soldat à clé** : recule 6 s et regarde sa clé ralentir. « À l'arrêt ! » : frappe, les nombres doublent.
+5. **Garde de cuivre** : tes coups font « Bloqué ». Une attaque chargée use vite son ressort. « Vulnérable ! » : à toi.
+6. Reviens au pupitre → « Le Cirque des cauchemars ». Entre dans un rond de lumière : « Vedette » s'écrit au-dessus de toi.
+7. **Illusionniste** : « Vrai ou faux ? » : cherche celui qui a une ombre au sol.
+8. **Imitateur** : lance un sort devant lui et regarde son miroir changer de couleur. Frappe-le avant qu'il réponde.
+9. Pour voir un seul ennemi : pupitre → « Ennemis » : les 10 nouveaux sont dans la liste.
