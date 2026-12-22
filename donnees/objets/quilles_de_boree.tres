@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ObjetProjectionEnChaine" format=3 uid="uid://cwmo43qdpqhm7"]
+
+[ext_resource type="Script" uid="uid://e41ruow4pgey" path="res://systemes/objets/objet_projection_en_chaine.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+[ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="3_vent"]
+
+[sub_resource type="Resource" id="Attaque_quilles"]
+script = ExtResource("2_attaque")
+nom = "Quilles de Borée"
+degats = 50.0
+recul = 0.0
+facteur_ressenti = 0.6
+couleur = Color(0.7, 1, 0.85, 1)
+
+[resource]
+script = ExtResource("1_script")
+degats = 50.0
+distance = 2.0
+attaque = SubResource("Attaque_quilles")
+famille = ExtResource("3_vent")
+prix = 90
+nom = "Quilles de Borée"
+description = "Un ennemi touché par un ennemi projeté prend 50 dégâts et s'envole à son tour (2 m)."
+couleur = Color(0.7, 1, 0.85, 1)
+icone = "🎳"

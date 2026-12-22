@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ObjetSpecialeRenforcee" format=3 uid="uid://c68hvkpbfg8w2"]
+
+[ext_resource type="Script" uid="uid://bphduc0i4qiiu" path="res://systemes/objets/objet_speciale_renforcee.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://ds7fkmqqprdmi" path="res://donnees/statuts/speciale_renforcee.tres" id="2_statut"]
+
+[resource]
+script = ExtResource("1_script")
+numero_du_coup = 3
+coups_necessaires = 3
+bonus = 0.3
+statut = ExtResource("2_statut")
+prix = 80
+nom = "Médaille du maître d'armes"
+description = "Tous les 3 troisièmes coups de ton combo qui touchent, ta prochaine spéciale fait +30 % de dégâts."
+couleur = Color(0.95, 0.88, 0.65, 1)
+icone = "🏅"

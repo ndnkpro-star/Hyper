@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://ds7fkmqqprdmi"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Spéciale renforcée"
+tag = &"speciale_renforcee"
+couleur = Color(1, 0.82, 0.3, 1)
+duree = 3600.0

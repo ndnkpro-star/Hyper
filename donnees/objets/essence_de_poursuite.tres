@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ObjetEssencePoursuite" format=3 uid="uid://csrlat7pys776"]
+
+[ext_resource type="Script" uid="uid://bmuxspsmk55fg" path="res://systemes/objets/objet_essence_poursuite.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://b7qku616f4vb1" path="res://donnees/armes/taijutsu/poursuite_lunaire.tres" id="2_poursuite"]
+[ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="3_foudre"]
+
+[resource]
+script = ExtResource("1_script")
+speciale = ExtResource("2_poursuite")
+famille = ExtResource("3_foudre")
+prix = 90
+nom = "Essence de poursuite"
+description = "La 1re projection d'un ennemi ou d'un boss étourdi déclenche ta Poursuite lunaire (36 dégâts), avec toutes les armes."
+couleur = Color(0.7, 0.6, 1, 1)
+icone = "🌙"

@@ -789,7 +789,8 @@ func peut_etre_interrompu() -> bool:
 func interrompre() -> void:
 	# Une spéciale coupée AVANT de frapper (une roulade pendant sa préparation) est rendue :
 	# sinon la Potion, par exemple, serait perdue pour 2 minutes sans avoir soigné.
-	if etat == Etat.PREPARATION and partie_en_cours == Arme.Partie.SPECIALE:
+	# (Pas la Poursuite offerte par l'Essence de poursuite : la vraie spéciale n'a pas servi.)
+	if etat == Etat.PREPARATION and attaque_en_cours == arme.attaque_speciale:
 		recharge_speciale = 0.0
 		coups_avant_speciale = 0
 	en_charge = false
@@ -826,7 +827,7 @@ func _commencer_traversee(attaque: Attaque) -> void:
 		vers_cible.y = 0.0
 		direction_traversee = vers_cible.normalized()
 		# On atterrit au-delà de l'ennemi : son centre, puis son rayon, puis un peu plus.
-		distance_traversee = vers_cible.length() + _rayon_au_sol(cible) + DISTANCE_DERRIERE
+		distance_traversee = vers_cible.length() + ChocsPhysiques.rayon(cible) + DISTANCE_DERRIERE
 	# Danse des ombres : toujours la même longueur, à travers tous les ennemis du chemin.
 	if attaque.traverse_tout:
 		distance_traversee = attaque.roulade_sans_cible
@@ -907,7 +908,7 @@ func _planter_les_marques(attaque: Attaque, vitesse_attaque: float) -> void:
 			continue
 		var vers := ennemi.global_position - joueur.global_position
 		vers.y = 0.0
-		if vers.length() > _rayon_au_sol(ennemi) + DISTANCE_MARQUE:
+		if vers.length() > ChocsPhysiques.rayon(ennemi) + DISTANCE_MARQUE:
 			continue
 		ennemis_marques.append(ennemi)
 		var marque := attaque.scene_marque.instantiate() as ParcheminExplosif
@@ -972,23 +973,3 @@ func _ennemi_a_traverser(portee: float, angle_cone: float = ANGLE_TRAVERSEE) -> 
 			distance_min = distance
 			meilleur = ennemi
 	return meilleur
-
-
-# Le rayon d'un ennemi au sol, lu dans sa forme de collision (nœud « Collision ») :
-# un boss est plus large, on atterrit plus loin. 0,5 m si on ne trouve rien.
-func _rayon_au_sol(corps: Node3D) -> float:
-	var collision := corps.get_node_or_null("Collision") as CollisionShape3D
-	if collision == null or collision.shape == null:
-		return 0.5
-	var echelle := collision.global_transform.basis.get_scale().x
-	var forme := collision.shape
-	if forme is CapsuleShape3D:
-		return (forme as CapsuleShape3D).radius * echelle
-	if forme is SphereShape3D:
-		return (forme as SphereShape3D).radius * echelle
-	if forme is CylinderShape3D:
-		return (forme as CylinderShape3D).radius * echelle
-	if forme is BoxShape3D:
-		var taille := (forme as BoxShape3D).size
-		return maxf(taille.x, taille.z) / 2.0 * echelle
-	return 0.5

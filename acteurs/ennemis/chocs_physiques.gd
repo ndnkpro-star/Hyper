@@ -61,3 +61,23 @@ static func apres_le_choc(position_a: Vector3, vitesse_a: Vector3, masse_a: floa
 ## l'arrête (distance = vitesse² / (2 × freinage)).
 static func distance_de_vol(vitesse: float) -> float:
 	return vitesse * vitesse / (2.0 * Ennemi.FREINAGE_RECUL)
+
+
+## Le rayon d'un ennemi au sol, lu dans sa forme de collision (nœud « Collision ») :
+## un boss est plus large. 0,5 m si on ne trouve rien.
+static func rayon(corps: Node3D) -> float:
+	var collision := corps.get_node_or_null("Collision") as CollisionShape3D
+	if collision == null or collision.shape == null:
+		return 0.5
+	var echelle := collision.global_transform.basis.get_scale().x
+	var forme := collision.shape
+	if forme is CapsuleShape3D:
+		return (forme as CapsuleShape3D).radius * echelle
+	if forme is SphereShape3D:
+		return (forme as SphereShape3D).radius * echelle
+	if forme is CylinderShape3D:
+		return (forme as CylinderShape3D).radius * echelle
+	if forme is BoxShape3D:
+		var taille := (forme as BoxShape3D).size
+		return maxf(taille.x, taille.z) / 2.0 * echelle
+	return 0.5

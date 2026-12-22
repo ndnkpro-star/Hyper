@@ -116,7 +116,7 @@ static func _reapparaitre_derriere(joueur: Joueur, attaquant: Node3D, impact: Ve
 	if sens.length() < 0.05:
 		sens = joueur.direction_regard()
 	sens = sens.normalized()
-	var ecart := joueur.combat._rayon_au_sol(attaquant) + CombatJoueur.DISTANCE_DERRIERE
+	var ecart := ChocsPhysiques.rayon(attaquant) + CombatJoueur.DISTANCE_DERRIERE
 	var point := attaquant.global_position + sens * ecart
 	var carte := joueur.get_world_3d().navigation_map
 	if not NavigationServer3D.map_get_regions(carte).is_empty():

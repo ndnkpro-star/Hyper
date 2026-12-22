@@ -13,6 +13,9 @@
 # Étape 430 : il retient QUI l'a projeté, QUAND, et si c'était un coup du combo du héros : la
 # Poursuite lunaire (spéciale du Taijutsu) cherche ainsi le dernier ennemi projeté par le héros
 # (dernier_projete()), et l'arrête net (arreter()).
+# Étape 441 : deux objets du héros réagissent ici : les Quilles de Borée (l'ennemi projeté blesse
+# et projette ceux qu'il touche : _heurter_les_voisins) et l'Essence de poursuite (la 1re
+# projection d'un ennemi étourdi : ObjetEssencePoursuite.quand_projete).
 class_name ProjectionEnnemi
 extends Node
 
@@ -30,6 +33,8 @@ const TAG_ETOURDI: StringName = &"etourdi"
 const TAGS_SONNE: Array[StringName] = [&"sonne", &"groggy"]
 ## Hauteur (m) du rayon qui cherche les murs devant un corps vaincu.
 const HAUTEUR_RAYON: float = 0.6
+## Quilles de Borée : il touche un voisin quand leurs corps sont à moins de cette distance (m).
+const MARGE_CONTACT: float = 0.35
 
 var ennemi: Ennemi = null
 var temps: float = 0.0
@@ -45,6 +50,12 @@ var arrivee: Vector3 = Vector3.ZERO
 var lanceur: Node3D = null
 var moment: int = 0
 var par_un_combo: bool = false
+# Quilles de Borée : l'objet du héros (null : il ne l'a pas), le héros, le sens du vol, et les
+# ennemis déjà touchés par cette réaction en chaîne.
+var quilles: ObjetProjectionEnChaine = null
+var heros: Joueur = null
+var sens_du_vol: Vector3 = Vector3.ZERO
+var deja_heurtes: Array = []
 
 
 # Peut-on projeter cet ennemi ? Vaincu : oui (sauf un morceau de boss) ; un boss vivant :
@@ -82,9 +93,10 @@ static func etourdi_restant(cible: Ennemi) -> float:
 
 # Projette « cible » dans le sens « sens » (au sol), sur « distance » m. « par_combo » : c'est un
 # coup du combo du héros qui l'a projeté (ReactionCoup le dit). « tenu » : le héros le tenait déjà
-# (Prise de lutte, Ruée d'orage) : il part même si son étourdissement vient de finir.
+# (Prise de lutte, Ruée d'orage) : il part même si son étourdissement vient de finir. « heurtes » :
+# les ennemis déjà pris dans la même réaction en chaîne (Quilles de Borée).
 static func projeter(cible: Ennemi, sens: Vector3, distance: float, source: Node3D = null,
-		par_combo: bool = false, tenu: bool = false) -> void:
+		par_combo: bool = false, tenu: bool = false, heurtes: Array = []) -> void:
 	if distance <= 0.0 or not is_instance_valid(cible):
 		return
 	if not peut_projeter(cible) and not (tenu and cible.peut_etre_touche()):
@@ -101,7 +113,20 @@ static func projeter(cible: Ennemi, sens: Vector3, distance: float, source: Node
 	noeud.lanceur = source
 	noeud.moment = Time.get_ticks_msec()
 	noeud.par_un_combo = par_combo
+	noeud.heros = _heros_derriere(source)
+	noeud.quilles = ObjetProjectionEnChaine.de(noeud.heros)
+	noeud.deja_heurtes = heurtes if not heurtes.is_empty() else [cible]
+	ObjetEssencePoursuite.quand_projete(noeud.heros, cible)
 	noeud._commencer(direction.normalized(), distance, source)
+
+
+# Le héros à qui on doit cette projection : lui-même, ou celui d'un allié (Âme sœur, Buddy...).
+static func _heros_derriere(source: Node3D) -> Joueur:
+	if not is_instance_valid(source):
+		return null
+	if source is Joueur:
+		return source as Joueur
+	return source.get(&"joueur") as Joueur
 
 
 ## Le dernier ennemi (encore debout) projeté par « joueur » depuis moins de « memoire » secondes,
@@ -148,6 +173,7 @@ func _passe_avant(autre: ProjectionEnnemi) -> bool:
 func _commencer(direction: Vector3, distance: float, source: Node3D) -> void:
 	temps = 0.0
 	hauteur = clampf(distance * HAUTEUR_PAR_METRE, HAUTEUR_MIN, HAUTEUR_MAX)
+	sens_du_vol = direction
 	vaincu = ennemi.etat == Ennemi.Etat.MORT
 	# La vitesse qui fait parcourir « distance » m avant que le freinage du recul l'arrête
 	# (distance = vitesse² / (2 × freinage)), et le temps que ça prend.
@@ -200,11 +226,29 @@ func _physics_process(delta: float) -> void:
 	if vaincu:
 		# (1 - (1 - t)²) : il part vite et ralentit.
 		ennemi.global_position = depart.lerp(arrivee, 1.0 - (1.0 - t) * (1.0 - t))
+	if quilles != null and is_instance_valid(heros):
+		_heurter_les_voisins()
 	# Le saut : une parabole (0 au départ, « hauteur » au milieu, 0 à l'arrivée).
 	_poser_hauteur(4.0 * hauteur * t * (1.0 - t))
 	if t >= 1.0:
 		_poser_hauteur(0.0)
 		set_physics_process(false)
+
+
+# Quilles de Borée : les ennemis qu'il touche en volant (devant lui) sont blessés et projetés.
+func _heurter_les_voisins() -> void:
+	var rayon := ChocsPhysiques.rayon(ennemi) + MARGE_CONTACT
+	for objet in get_tree().get_nodes_in_group(TechniqueCoup.GROUPE_CIBLES):
+		var autre := objet as Ennemi
+		if autre == null or autre in deja_heurtes or not autre.peut_etre_touche():
+			continue
+		var vers := autre.global_position - ennemi.global_position
+		vers.y = 0.0
+		if vers.length() > rayon + ChocsPhysiques.rayon(autre) or vers.dot(sens_du_vol) < 0.0:
+			continue
+		quilles.heurter(heros, autre, sens_du_vol + vers.normalized(), deja_heurtes)
+		if not is_instance_valid(ennemi) or not is_inside_tree():
+			return
 
 
 # Le dessin de l'ennemi (son modèle 3D, sinon son corps) est levé de « valeur » m.

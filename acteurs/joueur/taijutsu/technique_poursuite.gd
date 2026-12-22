@@ -4,9 +4,14 @@
 # qu'un coup du COMBO a projeté ; voir ProjectionEnnemi.dernier_projete), l'ARRÊTE net dans son
 # vol, puis enchaîne aussitôt le Balayage lunaire : c'est l'attaque de la spéciale elle-même
 # (Balayage lunaire × 3 : 36 dégâts, tout autour, sans recul).
+# L'objet Essence de poursuite (étape 441) la déclenche tout seul, avec un ennemi précis : il est
+# donné par « cible_imposee » (voir PoursuiteImposee).
 # Aucun ennemi projeté depuis « memoire » secondes : rien ne se passe, la spéciale est rendue.
 class_name TechniquePoursuite
 extends TechniqueCoup
+
+# L'ennemi imposé par l'Essence de poursuite, rempli juste avant de lancer le coup (sinon null).
+static var cible_imposee: Ennemi = null
 
 ## Depuis combien de temps (s) au plus l'ennemi doit avoir été projeté.
 @export var memoire: float = 3.0
@@ -23,7 +28,9 @@ var cible: Ennemi = null
 
 
 func commencer() -> void:
-	cible = ProjectionEnnemi.dernier_projete(joueur, memoire)
+	cible = cible_imposee
+	if cible == null:
+		cible = ProjectionEnnemi.dernier_projete(joueur, memoire)
 	if cible == null:
 		ChiffreDegats.afficher_texte(joueur, "Aucun ennemi projeté", couleur)
 		# Le coup est coupé avant de frapper : CombatJoueur.interrompre() rend la spéciale.
