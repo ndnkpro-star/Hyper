@@ -204,6 +204,10 @@ func _entrer_dans_monde(index: int) -> void:
 	if joueur != null and joueur.combat != null:
 		sources.append(joueur.combat.arme)
 	await _finir_le_changement(_modeles_du_monde(), DUREE_OUVERTURE_MONDE, sources)
+	# La carte postale (étape 452) : la caméra survole l'horizon, le nom du monde s'écrit.
+	var place := "Monde %d sur %d" % [index + 1, mondes.size()]
+	CartePostale.jouer(camera, joueur, salle_actuelle, monde.nom.to_upper(), place,
+		monde.couleur_lumiere.lightened(0.3))
 
 
 # Passe dans la salle suivante : fondu au noir, construction de la salle, retour.

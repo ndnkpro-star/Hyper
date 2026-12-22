@@ -575,4 +575,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
     bonus de dégâts du héros (comme les autres coups d'objet) ; en coop, les chocs ne se comptent que chez le joueur qui projette.
   - **Salles + 30 %** : la surface augmente de 69 %. Trop vides ? On peut ajouter des ennemis ou des obstacles, ou
     descendre `AGRANDISSEMENT` à 1,15 (surface + 32 %). Plus de décor à dessiner : surveiller les images par seconde.
-- **Mondes plus beaux** : 34 idées numérotées dans `docs/IDEES_GRAPHIQUES.md` (la personne choisit).
+- **Mondes plus beaux** : 34 idées numérotées dans `docs/IDEES_GRAPHIQUES.md`. Faites aux étapes 445 à 452 : 1, 3, 8, 9, 11,
+  13, 14, 15, 17, 19, 22, 24, 25, 28 ; les autres attendent (la personne choisit).
+- **Idée 34, gardée pour le peaufinage (demande du 22/12/2026)** : **le village grandit**, de nouveaux décors
+  apparaissent au hub à chaque boss de monde vaincu.

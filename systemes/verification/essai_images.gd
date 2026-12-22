@@ -63,6 +63,13 @@ func _essayer_le_monde(index: int) -> void:
 	partie.hasard.seed = 1000 + index
 	partie.plans_recents.clear()
 	partie._entrer_dans_monde(index)
+	# La carte postale : une image au tout début du survol, une au milieu.
+	while not CartePostale.en_cours:
+		await get_tree().process_frame
+	await _attendre(0.7)
+	await _capturer("%d-carte_postale" % index)
+	await _attendre(0.9)
+	await _capturer("%d-carte_postale_suite" % index)
 	await _attendre_la_salle()
 	await _capturer("%d-arrivee" % index)
 	for qualite in _qualites():
@@ -145,7 +152,8 @@ func _aller_a(lieu: Vector3) -> void:
 
 # Attend la fin du changement de salle ; les vagues, elles, attendent (Salle.en_attente).
 func _attendre_la_salle() -> void:
-	while partie.changement_en_cours or partie.salle_actuelle == null:
+	while (partie.changement_en_cours or partie.salle_actuelle == null
+			or CartePostale.en_cours):
 		await get_tree().process_frame
 	salle = partie.salle_actuelle
 	salle.en_attente = true
