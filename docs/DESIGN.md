@@ -2033,6 +2033,23 @@ héros :
   - **Carte postale (8)** : 2,9 s à l'entrée de chaque monde, héros figé et ennemis en attente ; un appui la passe. Pas en
     coop.
 
+- **Combo, chutes, arrière-plans, images de chargement (étapes 455 à 459, demande du 22/12/2026)** :
+  - **Glacier (monde 2)** : un ennemi de moins par vague : combat, combat doré et trésor [1, 2] ; combat difficile [2, 2, 3].
+    La maison de monstres multiplie toujours ces nombres.
+  - **Combo** : + 1 par coup **direct** du héros (arme, sort, projectile, éclair). Ne comptent pas : les dégâts qui durent, les
+    alliés. Remis à zéro si le héros est **touché** (un coup esquivé ou évité ne compte pas), ou après **5 s** sans dégâts
+    directs. Le temps s'arrête quand le joueur ne peut rien faire (menu, choix, entrée d'un boss, changement de salle).
+    Montré à partir de 2 coups ; couleurs à 10, 25, 50 et 100. **Personnel en coop.** Il ne donne aucun bonus pour l'instant.
+  - **Chute des ennemis projetés** : vol en vrille (1 tour dès 2,5 m, 2 dès 7,5 m ; les gros basculent d'un bloc), impact
+    (poussière, sol fissuré, l'écran tremble un peu), un rebond, puis il se relève. Contre un mur : plaqué, puis il glisse. Il ne
+    peut pas attaquer couché : environ 0,5 s de plus hors de combat qu'avant.
+  - **Repères d'arrière-plan** : un par salle (deux au Glacier), jamais deux fois de suite le même : Ruines = temple, tour de
+    guet, moulin, amphithéâtre, colosse ; Glacier = mammouth, drakkar, phare, igloos, palais, dragon ; Crypte = cathédrale,
+    colline de tombes, clocher, faucheuse ; Volcan = forge, crâne de dragon, citadelle, orgues. La personne les a validés tels
+    quels (« super, garde-les »). L'atelier 3D en fera les vrais modèles.
+  - **Images de chargement** : de vrais moments du jeu, titre + une phrase d'aide courte. Au moins 1,8 s à l'entrée d'un monde.
+    Le fondu au noir entre deux salles reste sans image.
+
 ---
 
 ## À décider

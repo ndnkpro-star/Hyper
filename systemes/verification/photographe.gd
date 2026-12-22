@@ -19,6 +19,8 @@ const TAILLE_ESSAI := Vector2i(432, 768)
 const AGRANDI: int = 2
 # La grande arène, sans rien au milieu.
 const ARENE: String = "res://niveaux/salles/arene_boss.tscn"
+## Le geste du héros sur plusieurs photos : un grand coup d'épée.
+const POSE_EPEE: String = "1H_Melee_Attack_Slice_Diagonal"
 const ENNEMIS: String = "res://acteurs/ennemis/"
 const BRULURE: Statut = preload("res://donnees/statuts/brulure.tres")
 ## Les scènes de chaque monde (0 = les Ruines).
@@ -32,21 +34,35 @@ const REPERES: Dictionary = {
 	"tempete_de_fuego": "phare_gele", "blaster": "cathedrale", "kirin": "clocher_brise",
 	"soleil": "faucheuse", "roi_des_cendres": "citadelle_noire", "ruee_d_orage": "crane_dragon",
 }
-## L'angle choisi pour chaque scène : écran debout, écran couché, et de combien de degrés la
-## caméra se penche (une image un peu penchée a l'air de bouger).
+## L'angle choisi pour chaque scène : écran debout, écran couché, de combien de degrés la caméra se
+## penche (une image un peu penchée a l'air de bouger), et sa distance debout, puis couché.
 const CADRES: Dictionary = {
-	"boule_de_feu": ["derriere", "derriere", 5.0], "taijutsu": ["cote", "cote", -6.0],
-	"loup_garou": ["derriere", "derriere", -5.0], "tempete_de_fuego": ["haut", "derriere", 4.0],
-	"blaster": ["haut", "derriere", -6.0], "kirin": ["cote", "cote", 4.0],
-	"soleil": ["derriere", "derriere", 5.0], "roi_des_cendres": ["haut", "cote", -4.0],
-	"ruee_d_orage": ["haut", "cote", 5.0],
+	"boule_de_feu": ["derriere", "derriere", 5.0, 1.0, 1.1],
+	"taijutsu": ["cote", "cote", -6.0, 0.8, 0.95],
+	"loup_garou": ["derriere", "derriere", -5.0, 1.0, 1.15],
+	"tempete_de_fuego": ["haut", "derriere", 4.0, 1.0, 1.3],
+	"blaster": ["haut", "derriere", -6.0, 1.0, 1.1],
+	"kirin": ["cote", "cote", 4.0, 1.0, 1.0],
+	"soleil": ["derriere", "derriere", 5.0, 1.0, 1.1],
+	"roi_des_cendres": ["haut", "cote", -4.0, 1.0, 0.95],
+	"ruee_d_orage": ["haut", "cote", 5.0, 1.0, 1.0],
 }
+## Le ciel des photos : un dégradé selon la hauteur du regard.
+const CODE_CIEL: String = """shader_type spatial;
+render_mode unshaded, cull_disabled, fog_disabled, shadows_disabled;
+uniform vec3 horizon : source_color;
+uniform vec3 haut : source_color;
+varying float montee;
+void vertex() { montee = normalize(VERTEX).y; }
+void fragment() { ALBEDO = mix(horizon, haut, smoothstep(0.02, 0.75, montee)); }
+"""
 ## Vu d'aussi près, le contour noir des personnages est trop épais : on l'affine.
 const FINESSE_CONTOUR: float = 0.45
 
 var partie: ScriptPartie = null
 var joueur: Joueur = null
 var vue := SubViewport.new()
+var ciel: MeshInstance3D = null
 var camera := Camera3D.new()
 var centre := Vector3.ZERO
 # Le personnage principal de la photo, à part le héros (un boss, un ennemi, un point).
@@ -192,18 +208,18 @@ func _scene_boule_de_feu() -> void:
 	await _images(50)
 	sujet = centre + Vector3(0.6, 0.0, -2.0)
 	_lancer_le_sort("boule_de_feu_2")
-	# On attend que la boule parte, puis qu'elle éclate.
-	for volante: bool in [true, false]:
-		var tours := 0
-		while _une_boule_vole() != volante and tours < 120:
-			await _images(1)
-			tours += 1
-	await _images(11)
-
-
-func _une_boule_vole() -> bool:
-	return get_tree().get_nodes_in_group(Projectile.GROUPE).any(
-		func(tir: Node) -> bool: return not tir.is_queued_for_deletion())
+	# On attend que la boule parte, puis qu'elle éclate (les éclats qui en sortent ne comptent pas).
+	var boule: Node = null
+	var tours := 0
+	while boule == null and tours < 120:
+		await _images(1)
+		tours += 1
+		boule = get_tree().get_first_node_in_group(Projectile.GROUPE)
+	while is_instance_valid(boule) and not boule.is_queued_for_deletion() and tours < 300:
+		await _images(1)
+		tours += 1
+	await _images(8)
+	pose_finale = func() -> void: joueur.modele_anime.figer("Spellcast_Shoot", 0.45, 30.0)
 
 
 func _scene_taijutsu() -> void:
@@ -233,9 +249,8 @@ func _scene_loup_garou() -> void:
 	sujet = loup.global_position
 	hauteur_sujet = 1.9
 	_attaquer(loup, loup.attaque_charge)
-	await _attendre_le_coup(loup, 6)
-	_frapper("epee/taille")
-	await _images(5)
+	await _attendre_le_coup(loup, 5)
+	pose_finale = func() -> void: joueur.modele_anime.figer(POSE_EPEE, 0.3, 30.0)
 
 
 func _scene_tempete_de_fuego() -> void:
@@ -257,13 +272,12 @@ func _scene_tempete_de_fuego() -> void:
 	for noeud in get_tree().get_nodes_in_group(&"ennemis"):
 		(noeud as Ennemi).statuts.appliquer(BRULURE, joueur, null, 6)
 	await _images(45)
-	_lancer_le_sort("bourrasque")
-	await _images(14)
 	for noeud in get_tree().get_nodes_in_group(&"ennemis"):
 		var loup := noeud as Ennemi
 		var sens := loup.global_position - sujet
 		ProjectionEnnemi.projeter(loup, Vector3(sens.x, 0.0, sens.z).normalized(), 4.0, joueur)
 	await _images(9)
+	pose_finale = func() -> void: joueur.modele_anime.figer(POSE_EPEE, 0.5, 30.0)
 
 
 func _scene_blaster() -> void:
@@ -330,9 +344,23 @@ func _scene_roi_des_cendres() -> void:
 	sujet = roi.global_position
 	hauteur_sujet = 2.0
 	_attaquer(roi, roi.attaque_meteores)
-	await _attendre_le_coup(roi, 45)
-	# Le marteau levé au-dessus de la tête, juste avant de frapper.
-	pose_finale = func() -> void: roi.modele_anime.figer("2H_Melee_Attack_Chop", 0.34, 30.0)
+	# On attend que plusieurs météores tombent en même temps ; il brandit son marteau au ciel.
+	var tours := 0
+	while _meteores_en_l_air() < 2 and tours < 300:
+		await _images(1)
+		tours += 1
+	pose_finale = func() -> void:
+		roi.modele_anime.figer("Cheer", 0.2, 30.0)
+		joueur.modele_anime.figer(POSE_EPEE, 0.3, 30.0)
+
+
+func _meteores_en_l_air() -> int:
+	var nombre := 0
+	for noeud in joueur.get_parent().find_children("*", "Node3D", true, false):
+		var meteore := noeud as MeteoreVolcan
+		if meteore != null and meteore.boule.visible and meteore.boule.position.y < 8.0:
+			nombre += 1
+	return nombre
 
 
 func _scene_ruee_d_orage() -> void:
@@ -367,12 +395,12 @@ func _photographier(numero: int, nom: String) -> void:
 	var cadre: Array = CADRES[nom]
 	if OS.get_cmdline_user_args().has("--angles"):
 		for angle in ["derriere", "contre_plongee", "cote", "haut"]:
-			await _prendre(racine + "-" + angle, TAILLE_ESSAI, angle, cadre[2])
+			await _prendre(racine + "-" + angle, TAILLE_ESSAI, angle, cadre)
 			await _prendre(racine + "-" + angle + "-l", Vector2i(TAILLE_ESSAI.y, TAILLE_ESSAI.x),
-				angle, cadre[2])
+				angle, cadre)
 	else:
-		await _prendre(nom + "_debout", TAILLE, cadre[0], cadre[2])
-		await _prendre(nom + "_couche", Vector2i(TAILLE.y, TAILLE.x), cadre[1], cadre[2])
+		await _prendre(nom + "_debout", TAILLE, cadre[0], cadre)
+		await _prendre(nom + "_couche", Vector2i(TAILLE.y, TAILLE.x), cadre[1], cadre)
 	get_tree().paused = false
 	await _images(2)
 
@@ -398,39 +426,42 @@ func _affiner_les_contours() -> void:
 
 
 # Dans le jeu, la caméra ne voit presque pas le ciel : il est d'une seule couleur. Ici on en voit
-# beaucoup : un dégradé, de la couleur du lieu (à l'horizon) à la même, plus profonde (en haut).
+# beaucoup : un dégradé, de la couleur du lieu (à l'horizon) à la même, plus profonde (en haut),
+# peint à l'intérieur d'une très grande boule autour de la caméra.
 func _peindre_le_ciel() -> void:
 	var lieu := get_viewport().find_world_3d().environment
 	if lieu == null:
 		return
+	if ciel == null:
+		var forme := SphereMesh.new()
+		forme.radius = 900.0
+		forme.height = 1800.0
+		var materiau := ShaderMaterial.new()
+		materiau.shader = Shader.new()
+		materiau.shader.code = CODE_CIEL
+		ciel = MeshInstance3D.new()
+		ciel.mesh = forme
+		ciel.material_override = materiau
+		ciel.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		ciel.top_level = true
+		camera.add_child(ciel)
 	var couleur := lieu.background_color
 	var haut := Color.from_hsv(couleur.h, minf(couleur.s * 1.5 + 0.12, 1.0), couleur.v * 0.55)
-	var ciel := ProceduralSkyMaterial.new()
-	ciel.sky_horizon_color = couleur
-	ciel.sky_top_color = haut
-	ciel.sky_curve = 0.35
-	ciel.ground_horizon_color = couleur
-	ciel.ground_bottom_color = couleur
-	ciel.sun_angle_max = 0.0
-	var reglage := lieu.duplicate() as Environment
-	reglage.sky = Sky.new()
-	reglage.sky.sky_material = ciel
-	reglage.background_mode = Environment.BG_SKY
-	reglage.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
-	reglage.fog_sky_affect = 0.0
-	camera.environment = reglage
+	var peinture := ciel.material_override as ShaderMaterial
+	peinture.set_shader_parameter("horizon", couleur)
+	peinture.set_shader_parameter("haut", haut)
 
 
 # Place la caméra : « derriere » l'épaule du héros, tout en bas (« contre_plongee »), de « cote »,
 # ou de « haut ». Le héros est au premier plan, son sujet au milieu.
-func _cadrer(angle: String, debout: bool, penche: float) -> void:
+func _cadrer(angle: String, debout: bool, cadre: Array) -> void:
 	var heros := joueur.global_position
 	var vers := sujet - heros
 	vers.y = 0.0
 	var longueur := maxf(vers.length(), 2.5)
 	vers = vers.normalized()
 	var droite := vers.cross(Vector3.UP)
-	var recul := 1.25 if debout else 1.0
+	var recul := (1.25 if debout else 1.0) * float(cadre[3] if debout else cadre[4])
 	var milieu := heros.lerp(sujet, 0.55) + Vector3.UP * hauteur_sujet
 	camera.fov = 58.0 if debout else 46.0
 	match angle:
@@ -442,15 +473,16 @@ func _cadrer(angle: String, debout: bool, penche: float) -> void:
 		"cote":
 			camera.position = heros.lerp(sujet, 0.5) + Vector3.UP * 1.8 \
 				+ (droite - vers * 0.75).normalized() * (longueur * 0.9 + 3.6) \
-				* (1.35 if debout else 0.9)
+				* recul * (1.08 if debout else 0.9)
 		_:
 			camera.position = heros - vers * 4.5 * recul + droite * 2.5 + Vector3.UP * 6.0
 	camera.look_at(milieu, Vector3.UP)
-	camera.rotate_object_local(Vector3.BACK, deg_to_rad(penche))
+	ciel.position = camera.position
+	camera.rotate_object_local(Vector3.BACK, deg_to_rad(cadre[2]))
 
 
-func _prendre(nom: String, taille: Vector2i, angle: String, penche: float) -> void:
-	_cadrer(angle, taille.y > taille.x, penche)
+func _prendre(nom: String, taille: Vector2i, angle: String, cadre: Array) -> void:
+	_cadrer(angle, taille.y > taille.x, cadre)
 	vue.size = taille * AGRANDI
 	vue.world_3d = get_viewport().find_world_3d()
 	camera.current = true

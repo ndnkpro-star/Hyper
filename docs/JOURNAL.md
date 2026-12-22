@@ -7520,3 +7520,39 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 4. **Crypte** : les vitraux (calice, lune, rose) dessinent leurs couleurs au sol ; la herse de la porte se lève.
 5. **Volcan** : le grand cône et ses trois rivières de lave sont à l'horizon.
 6. Si une pièce te gêne ou cache le combat, dis-moi laquelle : on la déplace ou on la retire.
+
+## Étapes 455 à 459 : combo, chutes, arrière-plans et images de chargement (22/12/2026)
+
+**Ce qu'on a fait**
+- **455** : dans le Glacier (monde 2), **un ennemi de moins** à chaque vague.
+- **456** : le **compteur de combo**, à droite de l'écran. Il compte tes coups d'affilée ; il tombe si tu es touché ou après
+  5 s sans dégâts directs. En coop, chacun a le sien.
+- **457** : la **chute des ennemis projetés** : ils tournoient en l'air, s'écrasent dans un nuage de poussière qui fissure le
+  sol, rebondissent, puis se relèvent. Contre un mur, ils s'y plaquent puis glissent en bas.
+- **458** : de **grands bâtiments derrière les murs**, différents d'une salle à l'autre (tour de guet, moulin, amphithéâtre,
+  colosse, phare gelé, village d'igloos, palais de glace, dragon gelé, cathédrale, clocher, faucheuse, forge, crâne de dragon...).
+- **459** : pendant « Chargement… », une **image d'un vrai moment du jeu**, avec son nom et un conseil.
+- Un défaut corrigé, vu sur les photos : la tache noire de la Boule de feu flottait à un mètre du sol.
+
+**Notions apprises**
+- **Un signal** : quand le héros porte un coup, le jeu crie « coup porté ! ». Le compteur de combo écoute ce cri. Celui qui
+  frappe ne sait même pas que le compteur existe : on a pu l'ajouter sans toucher aux armes ni aux sorts.
+- **Une machine à états** : la chute d'un ennemi est une suite de moments (vol, impact, rebond, au sol, se relève). À chaque
+  instant il est dans UN seul état, et chaque état dit quel est le suivant.
+- **Un sac mélangé** : pour ne pas revoir deux fois de suite le même bâtiment (ou la même image), on met tout dans un sac, on
+  pioche sans remettre, et on ne remplit le sac que lorsqu'il est vide.
+- **Un photographe automatique** : un petit programme place le héros et les ennemis, lance l'attaque, met le jeu en pause au
+  bon instant et prend la photo. Pour refaire une image plus tard, il suffit de le relancer.
+- **Charger au bon moment** : une seule image est en mémoire à la fois, lue quand l'écran devient noir et oubliée quand il
+  s'ouvre.
+
+**Comment tester (éditeur Godot)**
+1. **FERME Godot avant le Pull**, puis rouvre-le (nouvelles classes, nouvelles images à importer).
+2. **Images** : lance le jeu (F5) et entre dans le portail du hub : l'image apparaît à la place de l'écran noir. Elle change à
+   chaque chargement.
+3. **Combo** : tape des ennemis : un nombre et « COMBO » montent à droite. Arrête-toi 5 s : la barre se vide et le nombre tombe. Recommence et
+   laisse-toi toucher : il tombe tout de suite.
+4. **Chutes** : salle d'essai, sort Boule de feu, sur un groupe d'ennemis : ils s'envolent, s'écrasent et se relèvent. Essaie
+   aussi dos à un mur.
+5. **Arrière-plans** : monte vers le mur du fond de chaque salle et regarde derrière.
+6. **Glacier** : compte les ennemis de la 1re vague : 1 ou 2 au lieu de 2 ou 3.

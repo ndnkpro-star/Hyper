@@ -1210,7 +1210,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   écrit ; liste `SCENES`, fichiers `interface/chargement/<scene>_debout.jpg` et `_couche.jpg`, `.import` pré-écrits en compression avec
   perte). Photos faites par le PHOTOGRAPHE : `-- --photos [--angles] --monde N` (`systemes/verification/photographe.gd`, workflow
   `photos.yml`) : une fonction `_scene_<nom>()` par image, jeu figé, caméra à part dans un `SubViewport`. Refaire une image =
-  changer sa scène, pousser, puis `outils/essais/lire_captures.py`.
+  changer sa scène ou son angle (`CADRES`), pousser, puis `outils/essais/lire_captures.py` et `outils/essais/ranger_images.py`.
+  Traces au sol d'un `EffetAtelier` (`objets_fixes`) : posées à `HAUTEUR_TRACE` même si l'effet éclate en l'air.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
   « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`

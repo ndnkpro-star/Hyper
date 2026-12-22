@@ -1,0 +1,104 @@
+# Idées de nouveaux mondes (demande du 22/12/2026)
+
+La personne veut **2 nouveaux mondes**. Voici 5 thèmes ; rien n'est décidé ni codé tant qu'elle n'a pas choisi.
+Chaque monde suit le modèle des autres : une règle de décor, 4 ou 5 ennemis, 1 mini-boss, 2 boss de monde (un seul par partie).
+« Repris de » = ce qui existe déjà dans le jeu et qu'on réutilise.
+
+## 1. La Citadelle des orages (vent et foudre)
+**Ambiance** : îles de pierre blanche et or au-dessus des nuages, ponts brisés, ciel d'orage, éclairs au loin.
+**La règle du monde : le vide.** Certains bords de salle n'ont pas de mur. Un ennemi projeté dans le vide est vaincu d'un coup.
+Si le héros tombe, il perd 15 % de ses PV et revient au bord.
+
+| Ennemi | Sa mécanique | Comment le battre | Repris de |
+|---|---|---|---|
+| **Harpie** | Vole trop haut pour l'épée, puis plonge en ligne droite (ligne annoncée). | L'esquiver : elle reste plantée au sol 1,5 s. | Ruée du loup, `en_l_air` |
+| **Porte-foudre** | Plante sa lance : la foudre tombe dessus toutes les 4 s, en cercle. | Frapper la lance : l'éclair suivant part vers les ennemis. | Paratonnerre |
+| **Joufflu** (nuage) | Souffle fort : pousse le héros vers le vide et renvoie ses tirs. | L'approcher par le côté, ou rouler au moment du souffle. | Attaques de poussée, Bourrasque |
+| **Sentinelles jumelles** | Un arc électrique les relie et balaie la salle. Si une seule meurt, l'autre la relève après 5 s. | Vaincre les deux presque en même temps. | Lien d'amour, Réaction en chaîne |
+| **Golem aimanté** | Change de pôle : bleu, il attire le héros et les tirs ; rouge, il les repousse. | L'attaquer en bleu, se servir du rouge pour lui échapper. | Aspiration |
+
+- **Mini-boss, le Griffon** : attrape le héros, s'envole et le lâche ; le frapper 5 fois en l'air le fait lâcher plus tôt.
+- **Boss A, le Dragon de l'orage** : tourne autour de l'île et souffle en ligne ; quand il se pose, ses ailes chargées de foudre se
+  brisent une par une (sans ailes, il ne vole plus).
+- **Boss B, le Juge des nuées** : il prononce une **interdiction** de 5 s (« Ne roule pas », « Ne lance pas de sort », « Ne frappe pas »).
+  Désobéir = foudre sur la tête. Lui faire manquer sa sentence le laisse étourdi.
+
+## 2. L'Horlogerie (le temps)
+**Ambiance** : ville de cuivre, engrenages géants, tuyaux, cadrans lumineux, vapeur.
+**La règle du monde : les engrenages.** Des tapis roulants et de grandes roues au sol déplacent tout ce qui est dessus (héros,
+ennemis, tirs). Un coup d'éclair en inverse le sens.
+
+| Ennemi | Sa mécanique | Comment le battre | Repris de |
+|---|---|---|---|
+| **Soldat à clé** | Très rapide, mais son ressort se vide en 6 s : il s'arrête et reçoit 2 fois plus de dégâts. | Survivre, puis frapper ; viser le Remonteur d'abord. | Statut `groggy` |
+| **Remonteur** | Court derrière les automates pour remonter leur clé ; ne combat pas. | Le vaincre en premier. | Archer qui fuit |
+| **Coucou** | Caché dans une horloge du mur ; il sort tirer à heure fixe. | Frapper l'horloge juste quand il sort. | Archer, statue d'écho |
+| **Souris-bombe** | Court vers le héros en faisant tic-tac, explose après 3 s. | La projeter sur les autres ennemis. | Squelette calciné, projection |
+| **Rembobineur** | Une fois par combat, revient où il était il y a 3 s, avec les PV d'alors. | L'étourdir, ou le vaincre d'un gros coup. | Écho des Ruines |
+
+- **Mini-boss, le Casse-Noisette** : sa mâchoire avale les tirs du héros et les recrache ; un coup chargé la coince ouverte.
+- **Boss A, le Grand Horloger** : l'arène est un cadran. Les aiguilles balaient le sol (il faut rouler au travers) et l'heure
+  annoncée allume les seules cases sûres.
+- **Boss B, ton Reflet d'hier** : il porte ta tenue et **rejoue tes propres coups** des 5 dernières secondes. Plus tu attaques
+  fort, plus il est dangereux : il faut lui faire « enregistrer » des gestes faciles à esquiver.
+
+## 3. Les Abysses (eau)
+**Ambiance** : cité engloutie, coraux lumineux, bulles, rayons de lumière, statues couvertes d'algues.
+**La règle du monde : les courants.** Des bandes d'eau au sol poussent tout dans leur sens, et changent de sens toutes les 15 s.
+
+| Ennemi | Sa mécanique | Comment le battre | Repris de |
+|---|---|---|---|
+| **Méduse** | Chaque coup reçu la charge ; elle lâche ensuite un anneau électrique (plus grand si on est Mouillé). | La frapper puis s'écarter, ou la projeter sur les autres. | Squelette calciné, Charge de foudre |
+| **Bernard-l'ermite** | Sa coquille arrête tout sauf un coup chargé ou spécial. Cassée, il court en chercher une autre. | Casser les coquilles vides posées dans la salle. | Porte-dalle |
+| **Murène** | Nage sous le sol (ombre), surgit en ligne et traîne le héros. | Se placer devant un mur : elle s'y assomme. | Serpent des braises, prise de la Ruée d'orage |
+| **Poisson-globe** | Souffle des bulles qui enferment le héros en l'air 1,5 s. | Renvoyer la bulle : elle enferme un ennemi. | `en_l_air`, renvoi du disque |
+| **Sirène** | Son chant attire le héros vers elle et protège les ennemis proches. | N'importe quel coup coupe son chant. | Aspiration, Lien d'amour |
+
+- **Mini-boss, le Crabe-forteresse** : marche de côté ; ses deux pinces ont leurs propres PV ; sans pinces, il se retourne sur le dos.
+- **Boss A, le Kraken** : au bord de la salle ; 6 tentacles frappent en ligne. En couper 3 fait descendre sa tête. Son encre plonge la
+  salle dans le noir.
+- **Boss B, la Reine des marées** : la mer monte et descend. Marée haute : on est lent mais ses vagues portent plus loin nos sorts d'eau ;
+  marée basse : les flaques conduisent la foudre (la sienne et la nôtre).
+
+## 4. La Forêt ensorcelée (nature)
+**Ambiance** : nuit turquoise et rose, champignons géants lumineux, lianes, lucioles, brume.
+**La règle du monde : les champignons.** Les gros font rebondir (le héros saute par-dessus les attaques), les petits lâchent des spores.
+Le feu brûle les ronces et ouvre des passages.
+
+| Ennemi | Sa mécanique | Comment le battre | Repris de |
+|---|---|---|---|
+| **Sporin** | En mourant, il laisse un nuage qui soigne les ennemis. | Le brûler : ses spores explosent à la place. | Zones d'élément |
+| **Ronce-mère** | Plantée ; ses lianes attrapent le héros et le tirent vers elle. | Trancher la liane pendant qu'elle tire. | Entravé, Aspiration |
+| **Dryade** | Soigne les autres par des racines visibles au sol. | Couper la racine d'un coup : elle est étourdie. | Lien d'amour |
+| **Tisseuse** | Ses toiles ralentissent ; elle court dessus très vite. | Le feu brûle les toiles, la foudre court le long. | Verglas, Réaction en chaîne |
+| **Mimique** | Se cache en faux coffre ou faux buisson. | Il bouge un peu : le frapper avant qu'il morde. | Coffres |
+
+- **Mini-boss, l'Ours moussu** : mange les champignons pour se soigner ; l'en empêcher, ou lui en faire manger un empoisonné.
+- **Boss A, le Vieux Chêne** : planté au milieu, il traverse les **4 saisons** : printemps (racines), été (ronces en feu), automne (pluie de
+  feuilles tranchantes), hiver (branches de glace). Chaque saison a sa faiblesse.
+- **Boss B, le Renard aux neuf queues** : chaque queue **copie un élément** que le héros utilise, et y résiste. Il faut varier ses attaques, et
+  couper les queues.
+
+## 5. Le Cirque des cauchemars (illusions)
+**Ambiance** : chapiteau rouge et or dans la nuit, guirlandes, miroirs déformants, rideaux.
+**La règle du monde : les projecteurs.** Dans la lumière, tout le monde frappe 30 % plus fort (le héros comme les ennemis).
+
+| Ennemi | Sa mécanique | Comment le battre | Repris de |
+|---|---|---|---|
+| **Jongleur** | Ses balles rebondissent sur les murs. | Renvoyer une balle le fait trébucher. | Disque à ricochets |
+| **Marionnettiste** | Dirige 3 pantins qui ne meurent jamais. | Couper ses fils, ou le vaincre lui. | Nécromancien |
+| **Illusionniste** | Se dédouble en 3 ; seul le vrai a une ombre. | Regarder le sol. | Substitution |
+| **Homme-canon** | Se tire lui-même à travers la salle et rebondit. | L'esquiver près d'un mur : il s'assomme. | Phoque-bélier |
+
+- **Mini-boss, le Dompteur** : fouette ses fauves pour les énerver ; un fauve projeté sur lui se retourne contre lui.
+- **Boss A, Monsieur Loyal** : fait tourner une roue (celle de la Loterie) : chaque case change les règles pour 15 s.
+- **Boss B, le Montreur d'ombres** : combat dans le noir ; on ne voit que son ombre, agrandie, sur les murs.
+
+## Où les placer ?
+- **A. À la suite** : la partie passe de 4 à 6 mondes (environ une fois et demie plus longue).
+- **B. En échange** : la partie garde 4 mondes, et certains sont tirés au sort entre deux (ex. monde 2 = Glacier **ou** le nouveau). Même durée, plus de
+  variété. *(conseillé)*
+
+## Conseil
+**La Citadelle des orages** et **l'Horlogerie** : ce sont celles qui changent le plus la façon de jouer (jeter les ennemis dans le vide ; le boss
+qui rejoue tes coups), qui réutilisent le plus de choses déjà faites, et dont les couleurs ne ressemblent à aucun des 4 mondes actuels.

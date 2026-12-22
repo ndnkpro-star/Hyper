@@ -57,7 +57,9 @@ func _frapper() -> void:
 	boule.visible = false
 	super()
 	if duree_rocher > 0.0 and _place_libre():
-		RocherMeteore.creer(get_parent(), global_position, rayon_rocher, duree_rocher, source)
+		# Le Roi peut avoir disparu pendant la chute.
+		var lanceur := source if is_instance_valid(source) else null
+		RocherMeteore.creer(get_parent(), global_position, rayon_rocher, duree_rocher, lanceur)
 
 
 # Personne sur la place du rocher (le joueur, ses alliés, les ennemis, le boss) ?

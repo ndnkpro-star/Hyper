@@ -333,6 +333,13 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 452 : carte postale à l'arrivée dans un monde.
   - [x] Étape 453 : les vrais modèles des décors, livrés par l'atelier 3D (4 kits, 34 pièces).
   - [x] Étape 454 : retouches vues sur les photos (glace plus lisible, lave plus douce, racines écartées).
+  - [x] Étape 455 : Glacier (monde 2), un ennemi de moins par vague.
+  - [x] Étape 456 : compteur de combo personnel (remis à zéro si touché, ou après 5 s sans dégâts directs).
+  - [x] Étape 457 : chute dramatique des ennemis projetés (vrille, impact, rebond, mur).
+  - [x] Étape 458 : 17 grands repères d'arrière-plan, différents d'une salle à l'autre.
+  - [x] Étape 459 : images de vrais moments du jeu pendant les chargements.
+  - [ ] Les vrais modèles des 17 repères (atelier 3D, 2e commande de `docs/MODELES_DECORS.md`).
+  - [ ] Deux nouveaux mondes : thèmes à choisir par la personne.
   - [ ] Les autres idées de `docs/IDEES_GRAPHIQUES.md` : la personne choisit.
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
@@ -352,7 +359,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
     (pluie qui soigne dès 10 orbes, foudroiements de 200 dégâts à 15, 20, 25, 30, 35 orbes, puis il se
     dissipe ; 30 s d'attente) ; Kirin 2 = nuage de 45 orbes, 300 dégâts, pluie de 10 PV/s (étape 216).
   - [x] Loups des glaces moins pressés : 1,6 s de récupération après le bond au lieu de 0,6 s (étape 217).
-  - [ ] Image de l'écran « Chargement… » (à choisir plus tard : voir PEAUFINAGE.md).
+  - [x] Image de l'écran « Chargement… » (étape 459 : 9 scènes du jeu).
   - [x] Réglages : Kirin 2 = nuage de 50 orbes ; Maîtrise élémentaire 3 fois au plus ; Cadence après 3 Agilité,
     Élan après 5, Épée de Damoclès après 7 Puissance ; Baguette vorace 10 % ; Lame ardente refaite (Bouclier de
     feu 3 s tous les 6 coups) (étape 218).
