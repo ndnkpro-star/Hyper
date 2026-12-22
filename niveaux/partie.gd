@@ -231,6 +231,8 @@ func _finir_le_changement(
 	salle.en_attente = true
 	await GardeMateriaux.prechauffer(camera, modeles, sources)
 	await get_tree().process_frame
+	# À l'entrée d'un monde : le temps de voir l'image du chargement (étape 459).
+	await rideau.laisser_voir_l_image()
 	if is_instance_valid(salle):
 		salle.en_attente = false
 	changement_en_cours = false

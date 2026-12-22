@@ -1195,6 +1195,22 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   PORTES (étape 448) : `PorteMonde.creer(decor, couleur)` → `Portail.habiller(porte)` (`niveaux/commun/porte_monde.gd`).
   CARTE POSTALE (étape 452) : `CartePostale.jouer(...)` (`niveaux/commun/carte_postale.gd`, 2e caméra, héros DISABLED,
   `Salle.en_attente`), à la fin de `partie._entrer_dans_monde()` ; jamais en coop ni sans écran ; `CartePostale.en_cours`.
+- Lot du 22/12/2026 (2) (étapes 455 à 459) :
+  COMBO : `CompteurCombo` (`interface/compteur_combo.gd`, nœud du HUD, tout en `_draw()`) lit `Ressenti.coup_porte(coup)` (émis par
+  `Ressenti.quand_coup_porte`, donc chaque coup DIRECT du héros de cet appareil) et `Joueur.coup_recu` ; `DELAI` 5 s, figé quand le
+  héros ne peut rien faire. Toute nouvelle façon de frapper qui doit compter passe par `Ressenti.quand_coup_porte`.
+  CHUTE des ennemis projetés : `ChuteProjetee` (`acteurs/ennemis/chute_projetee.gd`, RefCounted avancé par `ProjectionEnnemi` : VOL, MUR,
+  REBOND, AU_SOL, RELEVE ; dessine par un nœud `PivotChute` au-dessus du modèle) + `ImpactChute` (`acteurs/effets/impact_chute.gd`,
+  scène `sorts/impact_chute.tscn`, couleur = `DecorMonde.couleur_poussiere`) ; `DescriptionModele.quatre_pattes` = tombe sur le flanc.
+  REPÈRES d'arrière-plan (étape 458) : `GrandDecor.reperes` (noms de pièces) + `reperes_par_salle`, un sac par monde (`_sacs`), posés par
+  `_poser_les_reperes()` ; versions provisoires `ReperesClairs` / `ReperesSombres` (`systemes/visuel/grand_decor/`), partie spéciale
+  `Lueur` (sans ombre, couleur par pièce : `MatieresDecor.LUEURS`). Nouveau repère = une pièce du kit + son nom dans la fiche
+  `donnees/decors/grand_decor_*.tres`. `GrandDecor.repere_d_essai` : impose un repère (banc d'essai, photographe).
+  IMAGES DE CHARGEMENT (étape 459) : `ImagesChargement` (`interface/images_chargement.gd`, dans le `Rideau` quand « Chargement… » est
+  écrit ; liste `SCENES`, fichiers `interface/chargement/<scene>_debout.jpg` et `_couche.jpg`, `.import` pré-écrits en compression avec
+  perte). Photos faites par le PHOTOGRAPHE : `-- --photos [--angles] --monde N` (`systemes/verification/photographe.gd`, workflow
+  `photos.yml`) : une fonction `_scene_<nom>()` par image, jeu figé, caméra à part dans un `SubViewport`. Refaire une image =
+  changer sa scène, pousser, puis `outils/essais/lire_captures.py`.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
   « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`

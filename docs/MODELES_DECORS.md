@@ -89,3 +89,60 @@ neige posée sur les murs et les objets, les traces de pas, la lumière des vitr
 ## Ordre conseillé
 1. Les 4 **portes** (on les voit à chaque salle). 2. Le **Glacier** (4 blocs, 2 congères). 3. Les **Ruines** (arbre
 géant et temple d'abord). 4. La **Crypte** (vitraux d'abord). 5. Le **volcan lointain**.
+
+---
+
+# 2e commande : les grands repères de l'arrière-plan (22/12/2026, étape 458)
+
+> 🔨 **À transmettre à l'atelier 3D.** Demande de la personne : « Ajoute d'autres éléments à l'arrière-plan des mondes afin
+> qu'ils soient plus différents (ex. dans les ruines ajoute un autre bâtiment à la place des ruines avec les colonnes). »
+> Le jeu montre **déjà** une version simple de chacun, faite en code. Dès qu'une pièce du même nom existe dans
+> `decor_<monde>.glb`, elle la remplace toute seule. On peut livrer dans l'ordre qu'on veut.
+
+Chaque salle tire un grand repère au hasard (le Glacier : deux), posé **derrière le mur du fond**. On n'y va jamais : c'est
+un tableau vu de la salle, **d'en haut et du sud**. Donc :
+- **mêmes règles que la 1re commande** (repère au sol et au milieu, devant vers +Z, mètres, une palette par kit) ;
+- soigner la **face +Z et le dessus** ; le dos ne se voit jamais ;
+- une **silhouette reconnaissable** en une seconde, de loin : c'est elle qui rend deux salles différentes ;
+- **≤ 3 000 triangles** par pièce ;
+- ajouter ces pièces au kit **déjà livré** du monde (ne pas renommer ni enlever les anciennes).
+
+Parties à part (objets enfants), en plus de `Glace` et `Lave` : **`Lueur`** = tout ce qui brille dans le noir (fenêtres
+éclairées, lanternes, flammes, yeux). Le jeu lui donne une couleur vive sans ombre : une forme simple suffit.
+
+### Ruines (dans `decor_ruines.glb`)
+| Pièce | Taille (L × H × P) | Ce qu'on voit | Objets à part |
+|---|---|---|---|
+| `tour_guet` | 10 × 10,5 × 7 m | Une **tour de guet ronde éventrée** : le devant est tombé, on voit dedans (plancher de bois, escalier en colimaçon), les créneaux debout derrière, un drapeau rouge déchiré, un reste de rempart de chaque côté. | — |
+| `moulin_ruine` | 10 × 8 × 4 m | Un **moulin à eau** : bas en pierre, haut à colombages, toit de tuiles troué, cheminée, une charrette abandonnée. Laisser un axe à x = 1,4, y = 1,75 devant la façade (z de 1,7 à 3,3) : la roue s'y pose. | — |
+| `roue_moulin` | ⌀ 4 × 1,2 m | La **roue à aubes** du moulin, debout, face à +Z. **Origine en son centre** : le jeu la fait tourner. | — |
+| `amphitheatre` | 14 × 3,5 × 9 m | Un **amphithéâtre** : quatre rangs de gradins en demi-cercle, une scène ronde devant, des arcades derrière (deux sont tombées), un masque de théâtre en pierre par terre. | — |
+| `colosse_tombe` | 11 × 7,5 × 5 m | Un **géant de pierre englouti** par la prairie : sa tête casquée penchée, une main qui sort de terre, son épée plantée. | — |
+
+### Glacier (dans `decor_glacier.glb`)
+| Pièce | Taille (L × H × P) | Ce qu'on voit | Objets à part |
+|---|---|---|---|
+| `phare_gele` | 6 × 8,2 × 5 m | Un **phare rayé** rouge et blanc sur son rocher, un côté pris dans la glace, une barque renversée. Lanterne centrée à x = 0, z = 0, y = 6,8 : le jeu y pose un rayon qui tourne. | `Glace`, `Lueur` (lanterne, fenêtres) |
+| `village_igloos` | 9 × 4 × 7 m | **Trois igloos** autour d'un feu, un totem peint, un traîneau, du poisson qui sèche. | `Lueur` (feu, entrées) |
+| `palais_glace` | 9 × 9,5 × 6 m | Un **palais de glace** : six flèches serrées, un rempart, une porte en ogive, des marches. | `Glace` (cristaux au pied), `Lueur` (fenêtres bleues) |
+| `dragon_gele` | 10 × 5,5 × 6 m | Le **squelette d'un dragon** qui sort de la glace : colonne, côtes, crâne cornu, une aile dressée en lambeaux. | `Glace` |
+
+### Crypte (dans `decor_crypte.glb`)
+| Pièce | Taille (L × H × P) | Ce qu'on voit | Objets à part |
+|---|---|---|---|
+| `cathedrale` | 9 × 9,5 × 6,5 m | Une **cathédrale gothique** : deux tours (une a perdu sa flèche), une grande rosace, des arcs-boutants. | `Lueur` (rosace, vitraux, portail) |
+| `colline_tombes` | 10 × 7,5 × 7 m | Une **butte couverte de tombes** de travers, un arbre mort tordu, un petit mausolée entrouvert, une grille tordue. | `Lueur` (lanternes, porte du mausolée) |
+| `clocher_brise` | 7 × 10 × 6 m | Un **clocher penché** dont la chambre est ouverte : on voit la grosse cloche de bronze. Horloge arrêtée, corbeaux. | `Lueur` (fenêtre) |
+| `faucheuse` | 6 × 8 × 5 m | Une **statue géante de la Mort** : robe à capuche, faux, lanterne tendue, crânes à ses pieds. | `Lueur` (yeux, lanterne) |
+
+### Volcan (dans `decor_volcan.glb`)
+Ces pièces sont posées sur un piton de roche au-dessus de la mer de lave ; la lave peut tomber dans le vide devant (+Z).
+
+| Pièce | Taille (L × H × P) | Ce qu'on voit | Objets à part |
+|---|---|---|---|
+| `forge_titan` | 10 × 6 × 6 m | La **forge d'un titan** : une enclume grande comme une maison, un marteau posé, un four et deux cheminées. | `Lave` (four, rigole, chute), `Lueur` (lame rougie) |
+| `crane_dragon` | 9 × 5,5 × 7 m | Le **crâne d'un dragon** aux grandes cornes ; la lave coule de sa gueule. | `Lave`, `Lueur` (yeux) |
+| `citadelle_noire` | 9 × 8 × 7 m | Une **citadelle d'obsidienne** : cinq tours hérissées de lames, un pont, des douves de lave. | `Lave`, `Lueur` (meurtrières) |
+| `orgues_basalte` | 10 × 7,5 × 6 m | De **grandes colonnes à six pans**, serrées comme des tuyaux d'orgue, une cascade de lave au milieu, une pierre gravée de runes. | `Lave` |
+
+**Ordre conseillé** : les Ruines d'abord (tout le monde les voit), puis Crypte, Volcan, Glacier.

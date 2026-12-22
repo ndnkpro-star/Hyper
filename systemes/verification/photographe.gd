@@ -5,7 +5,7 @@
 # Lancé seulement par GitHub (« -- --photos --monde 2 », .github/workflows/photos.yml), jamais
 # pendant une vraie partie. Les photos sortent dans le journal, en texte, comme celles du banc
 # d'essai : outils/essais/lire_captures.py les retrouve.
-# Avec « --angles » : plusieurs petits essais par scène, pour choisir le meilleur angle.
+# Avec « --angles » : plusieurs petits essais par scène, pour choisir le meilleur angle (CADRES).
 extends Node
 
 const ScriptPartie := preload("res://niveaux/partie.gd")
@@ -17,13 +17,14 @@ const TAILLE := Vector2i(900, 1600)
 const TAILLE_ESSAI := Vector2i(432, 768)
 ## On dessine deux fois plus grand, puis on réduit : les bords sont lisses.
 const AGRANDI: int = 2
-const ARENE: String = "res://niveaux/salles/arene_boss_cour.tscn"
+# La grande arène, sans rien au milieu.
+const ARENE: String = "res://niveaux/salles/arene_boss.tscn"
 const ENNEMIS: String = "res://acteurs/ennemis/"
 const BRULURE: Statut = preload("res://donnees/statuts/brulure.tres")
 ## Les scènes de chaque monde (0 = les Ruines).
 const SCENES: Array[Array] = [
 	["boule_de_feu", "taijutsu"], ["loup_garou", "tempete_de_fuego"],
-	["blaster", "kirin", "soleil"], ["roi_des_cendres", "ruee_d_orage"],
+	["soleil", "kirin", "blaster"], ["roi_des_cendres", "ruee_d_orage"],
 ]
 ## Le grand repère derrière la salle (étape 458), choisi pour chaque scène.
 const REPERES: Dictionary = {
@@ -31,6 +32,17 @@ const REPERES: Dictionary = {
 	"tempete_de_fuego": "phare_gele", "blaster": "cathedrale", "kirin": "clocher_brise",
 	"soleil": "faucheuse", "roi_des_cendres": "citadelle_noire", "ruee_d_orage": "crane_dragon",
 }
+## L'angle choisi pour chaque scène : écran debout, écran couché, et de combien de degrés la
+## caméra se penche (une image un peu penchée a l'air de bouger).
+const CADRES: Dictionary = {
+	"boule_de_feu": ["derriere", "derriere", 5.0], "taijutsu": ["cote", "cote", -6.0],
+	"loup_garou": ["derriere", "derriere", -5.0], "tempete_de_fuego": ["haut", "derriere", 4.0],
+	"blaster": ["haut", "derriere", -6.0], "kirin": ["cote", "cote", 4.0],
+	"soleil": ["derriere", "derriere", 5.0], "roi_des_cendres": ["haut", "cote", -4.0],
+	"ruee_d_orage": ["haut", "cote", 5.0],
+}
+## Vu d'aussi près, le contour noir des personnages est trop épais : on l'affine.
+const FINESSE_CONTOUR: float = 0.45
 
 var partie: ScriptPartie = null
 var joueur: Joueur = null
@@ -40,6 +52,8 @@ var centre := Vector3.ZERO
 # Le personnage principal de la photo, à part le héros (un boss, un ennemi, un point).
 var sujet := Vector3.ZERO
 var hauteur_sujet: float = 1.2
+# Un dernier réglage de pose, fait juste avant la photo (vide = aucun).
+var pose_finale := Callable()
 
 
 func _ready() -> void:
@@ -56,6 +70,7 @@ func _travailler() -> void:
 	print("PHOTOS début")
 	await _images(30)
 	Options.definir_qualite(Options.Qualite.BELLE)
+	_affiner_les_contours()
 	Jeu.commencer_partie()
 	while partie == null:
 		await get_tree().process_frame
@@ -70,7 +85,7 @@ func _travailler() -> void:
 	for nom: String in SCENES[numero]:
 		await _preparer_la_salle(REPERES[nom])
 		await call("_scene_" + nom)
-		await _photographier("%d-%s" % [numero, nom])
+		await _photographier(numero, nom)
 	print("PHOTOS fin")
 	get_tree().quit()
 
@@ -104,6 +119,11 @@ func _preparer_la_salle(repere: String) -> void:
 	centre = Salle.limites_du_sol(partie.salle_actuelle.point_depart, 0.0).get_center().x \
 		* Vector3.RIGHT + Salle.limites_du_sol(partie.salle_actuelle.point_depart, 0.0) \
 		.get_center().y * Vector3.BACK
+	pose_finale = Callable()
+	hauteur_sujet = 1.2
+	var nuage := NuageKirin.de(joueur)
+	if nuage != null:
+		nuage.queue_free()
 	joueur.points_de_vie.maximum = 5000.0
 	joueur.points_de_vie.actuels = 5000.0
 	await _images(3)
@@ -122,6 +142,7 @@ func _poser(nom: String, lieu: Vector3, vie: float = 1.0) -> Ennemi:
 	var ennemi := (load(ENNEMIS + nom + ".tscn") as PackedScene).instantiate() as Ennemi
 	ennemi.duree_apparition = 0.05
 	ennemi.vitesse = 0.0
+	ennemi.distance_attaque = 0.0
 	ennemi.renforcer_vie(vie)
 	joueur.get_parent().add_child(ennemi)
 	ennemi.global_position = centre + lieu
@@ -167,41 +188,40 @@ func _scene_boule_de_feu() -> void:
 	var troupe: Array[Vector3] = [Vector3(0.6, 0.0, -2.0), Vector3(-0.9, 0.0, -2.9),
 		Vector3(2.0, 0.0, -3.0), Vector3(0.4, 0.0, -4.0), Vector3(2.5, 0.0, -1.2)]
 	for place in troupe:
-		_poser("squelette", place, 1.0)
+		_poser("squelette", place, 30.0)
 	await _images(50)
-	sujet = centre + Vector3(0.6, 0.0, -2.4)
+	sujet = centre + Vector3(0.6, 0.0, -2.0)
 	_lancer_le_sort("boule_de_feu_2")
-	var tours := 0
-	while _nombre_de_projetes() == 0 and tours < 90:
-		await _images(1)
-		tours += 1
-	await _images(9)
+	# On attend que la boule parte, puis qu'elle éclate.
+	for volante: bool in [true, false]:
+		var tours := 0
+		while _une_boule_vole() != volante and tours < 120:
+			await _images(1)
+			tours += 1
+	await _images(11)
 
 
-func _nombre_de_projetes() -> int:
-	var nombre := 0
-	for noeud in get_tree().get_nodes_in_group(&"ennemis"):
-		if noeud is Ennemi and (noeud as Ennemi).recul.length() > 3.0:
-			nombre += 1
-	return nombre
+func _une_boule_vole() -> bool:
+	return get_tree().get_nodes_in_group(Projectile.GROUPE).any(
+		func(tir: Node) -> bool: return not tir.is_queued_for_deletion())
 
 
 func _scene_taijutsu() -> void:
 	Options.definir_tenue("res://donnees/tenues/boxeur.tres")
 	joueur.combat.equiper_arme(load("res://donnees/armes/taijutsu.tres") as Arme)
 	_placer_le_heros(Vector3(-0.6, 0.0, 1.0), Vector3(0.6, 0.0, -0.6))
-	_poser("champion_ruines", Vector3(0.6, 0.0, -0.6), 5.0)
+	_poser("squelette", Vector3(0.6, 0.0, -0.6), 30.0)
 	for place: Vector3 in [Vector3(-3.0, 0.0, -2.5), Vector3(3.6, 0.0, -2.0), Vector3(0.6, 0.0, -4.0)]:
 		_poser("squelette", place)
 	await _images(50)
 	sujet = centre + Vector3(0.6, 0.0, -0.6)
-	hauteur_sujet = 1.6
+	hauteur_sujet = 1.7
 	_frapper("taijutsu/uppercut_celeste")
 	var tours := 0
 	while joueur.combat.etat != CombatJoueur.Etat.ACTIVE and tours < 120:
 		await _images(1)
 		tours += 1
-	await _images(11)
+	await _images(15)
 
 
 func _scene_loup_garou() -> void:
@@ -238,7 +258,7 @@ func _scene_tempete_de_fuego() -> void:
 		(noeud as Ennemi).statuts.appliquer(BRULURE, joueur, null, 6)
 	await _images(45)
 	_lancer_le_sort("bourrasque")
-	await _images(3)
+	await _images(14)
 	for noeud in get_tree().get_nodes_in_group(&"ennemis"):
 		var loup := noeud as Ennemi
 		var sens := loup.global_position - sujet
@@ -264,7 +284,7 @@ func _scene_blaster() -> void:
 		await _images(1)
 		tours += 1
 	plasma._tirer_rayon()
-	await _images(7)
+	await _images(12)
 
 
 func _scene_kirin() -> void:
@@ -286,7 +306,7 @@ func _scene_kirin() -> void:
 	_frapper("epee/taille")
 	await _images(4)
 	nuage._foudroyer()
-	await _images(4)
+	await _images(6)
 
 
 func _scene_soleil() -> void:
@@ -311,8 +331,8 @@ func _scene_roi_des_cendres() -> void:
 	hauteur_sujet = 2.0
 	_attaquer(roi, roi.attaque_meteores)
 	await _attendre_le_coup(roi, 45)
-	_attaquer(roi, roi.attaque_balayage)
-	await _attendre_le_coup(roi, 3)
+	# Le marteau levé au-dessus de la tête, juste avant de frapper.
+	pose_finale = func() -> void: roi.modele_anime.figer("2H_Melee_Attack_Chop", 0.34, 30.0)
 
 
 func _scene_ruee_d_orage() -> void:
@@ -330,23 +350,80 @@ func _scene_ruee_d_orage() -> void:
 # --- La photo ---------------------------------------------------------------------------
 
 # Tout se fige (la pause du jeu), les textes et les barres disparaissent, puis les photos.
-func _photographier(nom: String) -> void:
+func _photographier(numero: int, nom: String) -> void:
+	if pose_finale.is_valid():
+		pose_finale.call()
 	get_tree().paused = true
 	Engine.time_scale = 1.0
 	_cacher_les_textes(get_tree().root)
-	if joueur.modele_anime != null:
-		joueur.modele_anime.voiler(Color.TRANSPARENT)
+	_oter_les_eclats()
+	# Les grosses feuilles des Ruines passent juste devant l'objectif.
+	if numero == 0:
+		for feuilles in partie.salle_actuelle.find_children("*", "CPUParticles3D", true, false):
+			if feuilles is ParticulesAmbiance:
+				(feuilles as Node3D).visible = false
+	_peindre_le_ciel()
+	var racine := "%d-%s" % [numero, nom]
+	var cadre: Array = CADRES[nom]
 	if OS.get_cmdline_user_args().has("--angles"):
 		for angle in ["derriere", "contre_plongee", "cote", "haut"]:
-			await _prendre(nom + "-" + angle, TAILLE_ESSAI, angle)
-			await _prendre(nom + "-" + angle + "-l", Vector2i(TAILLE_ESSAI.y, TAILLE_ESSAI.x), angle)
+			await _prendre(racine + "-" + angle, TAILLE_ESSAI, angle, cadre[2])
+			await _prendre(racine + "-" + angle + "-l", Vector2i(TAILLE_ESSAI.y, TAILLE_ESSAI.x),
+				angle, cadre[2])
+	else:
+		await _prendre(nom + "_debout", TAILLE, cadre[0], cadre[2])
+		await _prendre(nom + "_couche", Vector2i(TAILLE.y, TAILLE.x), cadre[1], cadre[2])
 	get_tree().paused = false
 	await _images(2)
 
 
+# Les personnages touchés à l'instant sont tout blancs (l'éclat du coup) : on rend leurs couleurs.
+func _oter_les_eclats() -> void:
+	if joueur.modele_anime != null:
+		joueur.modele_anime.voiler(Color.TRANSPARENT)
+	for noeud in get_tree().get_nodes_in_group(&"ennemis"):
+		var ennemi := noeud as Ennemi
+		if ennemi != null and ennemi.modele_anime != null:
+			ennemi.modele_anime.voiler(Color.TRANSPARENT)
+
+
+func _affiner_les_contours() -> void:
+	StyleToon.contour()
+	StyleToon.contour_boite()
+	for materiau: StandardMaterial3D in StyleToon._contours.values():
+		materiau.grow_amount *= FINESSE_CONTOUR
+	for epaisseur: float in StyleToon._contours_boite:
+		(StyleToon._contours_boite[epaisseur] as ShaderMaterial).set_shader_parameter(
+			"epaisseur", epaisseur * FINESSE_CONTOUR)
+
+
+# Dans le jeu, la caméra ne voit presque pas le ciel : il est d'une seule couleur. Ici on en voit
+# beaucoup : un dégradé, de la couleur du lieu (à l'horizon) à la même, plus profonde (en haut).
+func _peindre_le_ciel() -> void:
+	var lieu := get_viewport().find_world_3d().environment
+	if lieu == null:
+		return
+	var couleur := lieu.background_color
+	var haut := Color.from_hsv(couleur.h, minf(couleur.s * 1.5 + 0.12, 1.0), couleur.v * 0.55)
+	var ciel := ProceduralSkyMaterial.new()
+	ciel.sky_horizon_color = couleur
+	ciel.sky_top_color = haut
+	ciel.sky_curve = 0.35
+	ciel.ground_horizon_color = couleur
+	ciel.ground_bottom_color = couleur
+	ciel.sun_angle_max = 0.0
+	var reglage := lieu.duplicate() as Environment
+	reglage.sky = Sky.new()
+	reglage.sky.sky_material = ciel
+	reglage.background_mode = Environment.BG_SKY
+	reglage.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
+	reglage.fog_sky_affect = 0.0
+	camera.environment = reglage
+
+
 # Place la caméra : « derriere » l'épaule du héros, tout en bas (« contre_plongee »), de « cote »,
 # ou de « haut ». Le héros est au premier plan, son sujet au milieu.
-func _cadrer(angle: String, debout: bool) -> void:
+func _cadrer(angle: String, debout: bool, penche: float) -> void:
 	var heros := joueur.global_position
 	var vers := sujet - heros
 	vers.y = 0.0
@@ -364,14 +441,16 @@ func _cadrer(angle: String, debout: bool) -> void:
 			milieu += Vector3.UP * 0.5
 		"cote":
 			camera.position = heros.lerp(sujet, 0.5) + Vector3.UP * 1.8 \
-				+ (droite - vers * 0.75).normalized() * (longueur * 0.9 + 3.6) * recul
+				+ (droite - vers * 0.75).normalized() * (longueur * 0.9 + 3.6) \
+				* (1.35 if debout else 0.9)
 		_:
 			camera.position = heros - vers * 4.5 * recul + droite * 2.5 + Vector3.UP * 6.0
 	camera.look_at(milieu, Vector3.UP)
+	camera.rotate_object_local(Vector3.BACK, deg_to_rad(penche))
 
 
-func _prendre(nom: String, taille: Vector2i, angle: String) -> void:
-	_cadrer(angle, taille.y > taille.x)
+func _prendre(nom: String, taille: Vector2i, angle: String, penche: float) -> void:
+	_cadrer(angle, taille.y > taille.x, penche)
 	vue.size = taille * AGRANDI
 	vue.world_3d = get_viewport().find_world_3d()
 	camera.current = true

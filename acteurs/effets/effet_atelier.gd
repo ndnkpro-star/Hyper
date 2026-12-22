@@ -13,6 +13,9 @@
 class_name EffetAtelier
 extends EffetPonctuel
 
+## Hauteur des traces au sol (m) : juste au-dessus, pour ne pas clignoter avec lui.
+const HAUTEUR_TRACE: float = 0.02
+
 @export_group("Fichier de l'atelier")
 ## Le fichier .glb (chemin TEXTE, chargé pendant le jeu : rien n'est montré s'il manque).
 @export_file("*.glb") var fichier: String = ""
@@ -65,7 +68,17 @@ func _ready() -> void:
 		if not objets_fixes.is_empty():
 			modele.faire_fondre(objets_fixes, attente_fonte, duree_fonte)
 			duree = maxf(duree, attente_fonte + duree_fonte + 0.05)
+			_poser_les_traces_au_sol()
 	super._ready()
+
+
+# Une boule qui éclate en l'air (à hauteur de main) laisse quand même sa trace SUR le sol, pas
+# à l'endroit où elle a éclaté (étape 459 : la tache noire flottait à un mètre de haut).
+func _poser_les_traces_au_sol() -> void:
+	for nom in objets_fixes:
+		var trace := modele.find_child(nom, true, false) as Node3D
+		if trace != null and trace.global_position.y > HAUTEUR_TRACE:
+			trace.global_position.y = HAUTEUR_TRACE
 
 
 # Étire l'effet de « depart » à « arrivee » (son +Z vers l'arrivée, longueur = la distance ;
