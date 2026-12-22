@@ -1,0 +1,51 @@
+# Le photographe (étape 459) : GitHub lance le jeu avec un écran virtuel, met en scène de vrais
+# moments du jeu et les prend en photo (systemes/verification/photographe.gd). Les photos sortent
+# dans le journal, en texte ; outils/essais/lire_captures.py les retrouve. Rien n'est publié.
+# « --fixed-fps 60 » : le temps du jeu avance d'une image à la fois, même si la machine est lente.
+name: Photos des écrans de chargement
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "systemes/verification/photographe.gd"
+      - ".github/workflows/photos.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: photos
+  cancel-in-progress: true
+
+jobs:
+  photographier:
+    name: Photographier (monde ${{ matrix.monde }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        monde: [0, 1, 2, 3]
+    container:
+      image: barichello/godot-ci:4.7.2
+    steps:
+      - name: Récupérer le projet
+        uses: actions/checkout@v4
+
+      - name: Installer l'écran virtuel et le dessin par le processeur
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq xvfb xauth libgl1 libgl1-mesa-dri libglx-mesa0 libegl1 \
+            libxcursor1 libxinerama1 libxrandr2 libxi6 libxkbcommon0 >/dev/null
+
+      - name: Importer le projet (première ouverture par Godot)
+        run: godot --headless --import > /dev/null 2>&1 || godot --headless --editor --quit
+
+      - name: Prendre les photos
+        run: |
+          timeout 1500 xvfb-run -a -s "-screen 0 1280x1280x24" \
+            godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 270x480 \
+            --fixed-fps 60 -- --photos --angles --monde ${{ matrix.monde }} 2>&1 \
+            | stdbuf -oL cut -c 1-4000

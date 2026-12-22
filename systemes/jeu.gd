@@ -16,6 +16,8 @@ const VERIFICATION: String = "res://systemes/verification/verifier_decor.gd"
 const PARTIE_AUTO: String = "res://outils/essais/partie_auto.gd"
 ## Le banc d'essai de l'image (étape 444 : images par seconde et captures, avec un écran virtuel).
 const ESSAI_IMAGES: String = "res://systemes/verification/essai_images.gd"
+## Le photographe (étape 459) : il prend les images des écrans de chargement.
+const PHOTOGRAPHE: String = "res://systemes/verification/photographe.gd"
 ## Changement de lieu (étape 249) : images attendues avant (pour que l'écran « Chargement… »
 ## soit bien affiché) et après (le temps que le nouveau lieu se construise), puis le fondu (s).
 const IMAGES_AVANT_CHANGEMENT: int = 2
@@ -38,7 +40,7 @@ func _ready() -> void:
 	# get_cmdline_user_args() = ce qui suit « -- » dans la commande.
 	var essais: Array[Array] = [
 		["--verifier-decor", VERIFICATION], ["--partie-auto", PARTIE_AUTO],
-		["--essai-images", ESSAI_IMAGES],
+		["--essai-images", ESSAI_IMAGES], ["--photos", PHOTOGRAPHE],
 	]
 	for essai in essais:
 		if OS.get_cmdline_user_args().has(str(essai[0])) and ResourceLoader.exists(str(essai[1])):
