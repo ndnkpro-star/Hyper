@@ -1,0 +1,193 @@
+# essai_images.gd
+# Le BANC D'ESSAI de l'image (étape 444), lancé par GitHub (jamais pendant une vraie partie) avec
+# « -- --essai-images ». Contrairement à verifier_decor.gd, le jeu tourne ici AVEC un écran (un
+# écran virtuel, dessiné par le processeur) : on peut mesurer et regarder.
+# Pour chaque monde, toujours les mêmes salles (graines fixes), à chaque qualité d'image :
+# - des lignes « MESURE » : images par seconde, temps d'une image (ms), dessins par image (« draw
+#   calls »), triangles, mémoire vidéo. Les images par seconde sont celles de la machine de GitHub
+#   (sans carte graphique, donc bien plus lente qu'un téléphone) : elles servent à COMPARER ;
+# - des captures d'écran, écrites dans le journal en texte (« base64 ») entre deux repères :
+#   outils/essais/lire_captures.py les retrouve.
+extends Node
+
+## Au bout de tant de secondes, on quitte quoi qu'il arrive.
+const DUREE_MAX: float = 1500.0
+## Images mesurées à chaque fois, après quelques images pour laisser le jeu se calmer.
+const IMAGES_CALME: int = 12
+const IMAGES_MESUREES: int = 50
+const PORTRAIT := Vector2i(540, 960)
+const PAYSAGE := Vector2i(1280, 720)
+## Le texte des captures est coupé en morceaux de cette longueur (une ligne du journal).
+const LIGNE_CAPTURE: int = 3000
+const QUALITE_JPG: float = 0.82
+const NOMS_QUALITES: Array[String] = ["Économe", "Normale", "Belle"]
+
+var partie: Partie = null
+var salle: Salle = null
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().create_timer(DUREE_MAX, true, false, true).timeout.connect(_quitter)
+	_essayer.call_deferred()
+
+
+func _quitter() -> void:
+	get_tree().quit()
+
+
+func _essayer() -> void:
+	print("ESSAI début")
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	Engine.max_fps = 0
+	DisplayServer.window_set_size(PORTRAIT)
+	await _attendre(3.0)
+	await _mesurer("hub")
+	await _capturer("hub")
+	Jeu.commencer_partie()
+	while partie == null:
+		await get_tree().process_frame
+		partie = get_tree().get_first_node_in_group(&"partie") as Partie
+	await _attendre_la_salle()
+	for index in partie.mondes.size():
+		await _essayer_le_monde(index)
+	print("ESSAI fin")
+	_quitter()
+
+
+# Un monde : son arrivée, puis la même salle à chaque qualité.
+func _essayer_le_monde(index: int) -> void:
+	var monde := partie.mondes[index]
+	partie.hasard.seed = 1000 + index
+	partie.plans_recents.clear()
+	partie._entrer_dans_monde(index)
+	await _attendre_la_salle()
+	await _capturer("%d-arrivee" % index)
+	for qualite in _qualites():
+		_choisir_la_qualite(qualite)
+		var nom := "%d-%s-q%d" % [index, monde.nom.to_lower().replace(" ", "_"), qualite]
+		await _refaire_la_salle(index, monde.types_au_choix[0])
+		await _regarder_la_salle(nom, qualite)
+
+
+# Les qualités essayées : toutes si le réglage existe, sinon l'image telle qu'elle est.
+func _qualites() -> Array[int]:
+	var liste: Array[int] = [0]
+	if Options.get(&"qualite") != null:
+		liste = [0, 1, 2]
+	return liste
+
+
+func _choisir_la_qualite(qualite: int) -> void:
+	if Options.get(&"qualite") != null:
+		Options.call(&"definir_qualite", qualite)
+
+
+# La même salle à chaque fois : le plan (hasard de la partie) et le décor (ConstructeurDecor)
+# sont tirés avec les mêmes graines.
+func _refaire_la_salle(index: int, type: TypeSalle) -> void:
+	partie.hasard.seed = 2000 + index
+	partie.plans_recents.clear()
+	ConstructeurDecor.graine_d_essai = 3000 + index
+	partie._changer_de_salle(type)
+	await _attendre_la_salle()
+	ConstructeurDecor.graine_d_essai = 0
+
+
+# Du fond de la salle (le mur du haut de l'écran), du côté gauche, puis des portes ouvertes.
+func _regarder_la_salle(nom: String, qualite: int) -> void:
+	var sol := Salle.limites_du_sol(salle.point_depart, 0.0)
+	var milieu := sol.get_center()
+	partie.hud.visible = false
+	await _aller_a(Vector3(milieu.x, 0.0, sol.position.y + 3.0))
+	await _mesurer(nom + " fond")
+	await _capturer(nom + "-fond")
+	await _aller_a(Vector3(sol.position.x + 2.5, 0.0, milieu.y))
+	await _capturer(nom + "-cote")
+	partie.types_portes = [partie.monde.types_au_choix[0], partie.monde.types_au_choix[1]]
+	partie.ouvrir_portes()
+	await _aller_a(Vector3(milieu.x, 0.0, milieu.y - 1.0))
+	await _attendre(1.6)
+	await _mesurer(nom + " milieu")
+	await _capturer(nom + "-milieu")
+	if qualite == _qualites()[-1] or qualite == 1:
+		DisplayServer.window_set_size(PAYSAGE)
+		await _attendre(0.6)
+		await _mesurer(nom + " paysage")
+		await _capturer(nom + "-paysage")
+		DisplayServer.window_set_size(PORTRAIT)
+		await _attendre(0.4)
+	partie.retirer_portes()
+	partie.hud.visible = true
+	await _mesurer_le_combat(nom)
+
+
+# Un combat : les vagues arrivent, le héros (invincible) reste au milieu.
+func _mesurer_le_combat(nom: String) -> void:
+	seed(4000)
+	salle.en_attente = false
+	await _attendre(5.0)
+	await _mesurer(nom + " combat (%d ennemis)" % get_tree().get_nodes_in_group(&"ennemis").size())
+	await _capturer(nom + "-combat")
+	salle.en_attente = true
+	get_tree().call_group(&"ennemis", "queue_free")
+
+
+func _aller_a(lieu: Vector3) -> void:
+	partie.joueur.invulnerable = true
+	partie.joueur.global_position = lieu
+	partie.joueur.reset_physics_interpolation()
+	partie.camera.recentrer()
+	await _attendre(0.5)
+
+
+# Attend la fin du changement de salle ; les vagues, elles, attendent (Salle.en_attente).
+func _attendre_la_salle() -> void:
+	while partie.changement_en_cours or partie.salle_actuelle == null:
+		await get_tree().process_frame
+	salle = partie.salle_actuelle
+	salle.en_attente = true
+	partie.joueur.invulnerable = true
+	await _attendre(0.8)
+
+
+func _attendre(duree: float) -> void:
+	await get_tree().create_timer(duree, true, false, true).timeout
+
+
+# Une ligne « MESURE » : la moyenne sur IMAGES_MESUREES images (en temps réel).
+func _mesurer(nom: String) -> void:
+	for _i in IMAGES_CALME:
+		await get_tree().process_frame
+	var debut := Time.get_ticks_usec()
+	var pire := 0
+	var precedente := debut
+	for _i in IMAGES_MESUREES:
+		await get_tree().process_frame
+		var maintenant := Time.get_ticks_usec()
+		pire = maxi(pire, maintenant - precedente)
+		precedente = maintenant
+	var duree_ms := (precedente - debut) / 1000.0 / IMAGES_MESUREES
+	print("MESURE %s | %.1f images/s | %.1f ms (pire %.0f) | %d dessins | %d triangles | %d Mo" % [
+		nom, 1000.0 / duree_ms, duree_ms, pire / 1000.0,
+		Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
+		Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),
+		roundi(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0),
+	])
+
+
+# Une capture d'écran dans le journal, en texte.
+func _capturer(nom: String) -> void:
+	await RenderingServer.frame_post_draw
+	var image := get_viewport().get_texture().get_image()
+	if image == null or image.is_empty():
+		print("CAPTURE impossible : ", nom)
+		return
+	image.convert(Image.FORMAT_RGB8)
+	var texte := Marshalls.raw_to_base64(image.save_jpg_to_buffer(QUALITE_JPG))
+	print("CAPTURE_DEBUT ", nom)
+	var place := 0
+	while place < texte.length():
+		print("CAPTURE_LIGNE ", texte.substr(place, LIGNE_CAPTURE))
+		place += LIGNE_CAPTURE
+	print("CAPTURE_FIN ", nom)

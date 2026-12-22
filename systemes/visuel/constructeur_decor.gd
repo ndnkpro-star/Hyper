@@ -20,6 +20,10 @@ const RAPPORT_MURET: float = 2.5
 ## Écart minimal (m) entre deux vraies lumières de flamme (sinon, une seule suffit).
 const ECART_LUMIERES: float = 4.0
 
+## Le banc d'essai de l'image (essai_images.gd) veut toujours le même décor : une graine fixe
+## (0 = au hasard, comme en jouant).
+static var graine_d_essai: int = 0
+
 # Les pièces déjà lues (nom -> PieceDecor), et les kits déjà lus (chemin -> vrai).
 static var _pieces: Dictionary = {}
 static var _kits_lus: Dictionary = {}
@@ -51,6 +55,8 @@ func _init(fiche: DecorMonde, lieu: Node3D) -> void:
 	decor = fiche
 	salle = lieu
 	hasard.randomize()
+	if graine_d_essai != 0:
+		hasard.seed = graine_d_essai
 
 
 # Construit tout le décor de la salle. Rien ne change si les pièces ne se chargent pas.

@@ -1,0 +1,53 @@
+# Banc d'essai de l'image (étape 444).
+# GitHub lance le jeu avec un écran virtuel (Xvfb) et un dessin fait par le processeur (Mesa),
+# dans le même rendu que la version web (Compatibility). Le jeu mesure ses images par seconde,
+# ses dessins et ses triangles dans chaque monde, à chaque qualité d'image, et écrit des captures
+# dans le journal (systemes/verification/essai_images.gd). Rien n'est publié.
+name: Banc d'essai de l'image
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "systemes/visuel/**"
+      - "systemes/verification/essai_images.gd"
+      - "donnees/decors/**"
+      - "donnees/ambiances/**"
+      - "modeles/**"
+      - "niveaux/**"
+      - ".github/workflows/essai_images.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: essai-images
+  cancel-in-progress: true
+
+jobs:
+  essayer:
+    name: Mesurer et photographier
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    container:
+      image: barichello/godot-ci:4.7.2
+    steps:
+      - name: Récupérer le projet
+        uses: actions/checkout@v4
+
+      - name: Installer l'écran virtuel et le dessin par le processeur
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq xvfb xauth libgl1 libgl1-mesa-dri libglx-mesa0 libegl1 \
+            libxcursor1 libxinerama1 libxrandr2 libxi6 libxkbcommon0 >/dev/null
+          nproc; free -m | head -2
+
+      - name: Importer le projet (première ouverture par Godot)
+        run: godot --headless --import > /dev/null 2>&1 || godot --headless --editor --quit
+
+      - name: Lancer le banc d'essai
+        run: |
+          timeout 2100 xvfb-run -a -s "-screen 0 1280x1280x24" \
+            godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 540x960 \
+            -- --essai-images 2>&1 | stdbuf -oL cut -c 1-4000
