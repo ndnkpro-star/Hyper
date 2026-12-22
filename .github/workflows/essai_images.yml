@@ -56,3 +56,9 @@ jobs:
           timeout 2100 xvfb-run -a -s "-screen 0 1280x1280x24" \
             godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 540x960 \
             -- --essai-images --monde ${{ matrix.monde }} 2>&1 | stdbuf -oL cut -c 1-4000
+
+      - name: Le même monde, l'écran couché
+        run: |
+          timeout 600 xvfb-run -a -s "-screen 0 1280x1280x24" \
+            godot --rendering-method gl_compatibility --audio-driver Dummy --resolution 1280x720 \
+            -- --essai-images --paysage --monde ${{ matrix.monde }} 2>&1 | stdbuf -oL cut -c 1-4000

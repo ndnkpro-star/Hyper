@@ -579,3 +579,11 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   13, 14, 15, 17, 19, 22, 24, 25, 28 ; les autres attendent (la personne choisit).
 - **Idée 34, gardée pour le peaufinage (demande du 22/12/2026)** : **le village grandit**, de nouveaux décors
   apparaissent au hub à chaque boss de monde vaincu.
+- **Mondes plus beaux (étapes 444 à 452)**, à régler en jouant :
+  - Les **images par seconde sur un vrai téléphone** n'ont pas été mesurées (le banc d'essai de GitHub dessine avec un
+    processeur, sans carte graphique : il compare, il ne prédit pas). À relever dans chaque monde, en Normale et en Économe.
+  - **Pièces provisoires** (racines de l'arbre géant, mammouth, navire, volcan...) : faites en code, en attendant l'atelier 3D
+    (`docs/MODELES_DECORS.md`).
+  - **Eau des Ruines** : le bassin est au ras du sol et le héros marche dessus (pas d'éclaboussures, pas de ralentissement).
+  - **Carte postale** : 2,9 s à chaque monde ; pas en coop (les autres joueurs n'attendraient pas).
+  - **Traces de pas** (Glacier) : celles du héros seulement, 9 s.

@@ -1168,8 +1168,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   modifier à la main ; `arene_couloirs` et `arene_piliers` ne servent pas. Une attaque de boss qui dépend de la taille de
   la salle doit lire `Salle.limites_du_sol()`. Idées graphiques : `docs/IDEES_GRAPHIQUES.md`.
 - Mondes plus beaux (étapes 444 à 452, 22/12/2026, règles dans DESIGN.md) :
-  BANC D'ESSAI (étape 444) : `-- --essai-images [--monde N]` (`systemes/verification/essai_images.gd`), lancé par GitHub avec
-  un écran virtuel (`.github/workflows/essai_images.yml`, une machine par monde) : lignes « MESURE » (images/s, ms, dessins,
+  BANC D'ESSAI (étape 444) : `-- --essai-images [--monde N] [--paysage]` (`systemes/verification/essai_images.gd`), lancé par GitHub avec
+  un écran virtuel (`.github/workflows/essai_images.yml`, une machine par monde, le hub en étalon) : lignes « MESURE » (images/s, ms, dessins,
   triangles, mémoire) et captures en texte, relues par `outils/essais/lire_captures.py <journal> <dossier>`. Les images/s sont
   celles d'un processeur sans carte graphique : elles servent à COMPARER, pas à prédire un téléphone.
   QUALITÉ (étape 445) : `Options.qualite` (`Options.Qualite` ECONOME / NORMALE / BELLE, signal `qualite_changee`) ;
@@ -1180,6 +1180,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   lu s'il existe) ; sinon `ConstructeurDecor._piece(nom)` prend la version provisoire de `PiecesProvisoires`
   (`systemes/visuel/grand_decor/provisoires_*.gd`, faite avec `FormesDecor`). Parties spéciales par le nom du nœud
   (`Glace`, `Lave`, `Verre`, `Grille`, `Fresque`, `Feuillage`) → `MatieresDecor`. `ConstructeurDecor.monter(nom)` = une pièce seule.
+  Pièces rares collées : `FusionDecor` (`fusion_decor.gd`) = un seul dessin par matière pour toutes les pièces provisoires et de
+  l'atelier (`ConstructeurDecor.a_fusionner`) ; les formes de `FormesDecor` gardent leurs listes de points en meta.
   GRAND DÉCOR : `DecorMonde.grand_decor` = une fiche `GrandDecor` (`donnees/decors/grand_decor_*.tres`, classes `GrandDecorRuines`
   / `Glacier` / `Crypte` / `Volcan`) : `preparer(chantier)` pose les pièces AVANT les autres objets (son propre hasard), réserve
   `places_prises`, `murs_pris`, `dehors_pris` ; `construire(chantier)` = `HorizonDecor` (mer, falaise, 3 plans de silhouettes : 3

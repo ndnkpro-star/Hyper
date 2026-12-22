@@ -2,7 +2,8 @@
 # Le BANC D'ESSAI de l'image (étape 444), lancé par GitHub (jamais pendant une vraie partie) avec
 # « -- --essai-images ». Contrairement à verifier_decor.gd, le jeu tourne ici AVEC un écran (un
 # écran virtuel, dessiné par le processeur) : on peut mesurer et regarder.
-# Avec « --monde 2 », seulement ce monde (0 = les Ruines, et le hub).
+# Avec « --monde 2 », seulement ce monde (0 = les Ruines, et le hub). Avec « --paysage » (et la
+# fenêtre lancée en 1280 x 720), l'écran couché : une seule qualité, sans combat.
 # Pour chaque monde, toujours les mêmes salles (graines fixes), à chaque qualité d'image :
 # - des lignes « MESURE » : images par seconde, temps d'une image (ms), dessins par image (« draw
 #   calls »), triangles, mémoire vidéo. Les images par seconde sont celles de la machine de GitHub
@@ -18,8 +19,6 @@ const DUREE_MAX: float = 1500.0
 ## Images mesurées à chaque fois, après quelques images pour laisser le jeu se calmer.
 const IMAGES_CALME: int = 12
 const IMAGES_MESUREES: int = 50
-const PORTRAIT := Vector2i(540, 960)
-const PAYSAGE := Vector2i(1280, 720)
 ## Le texte des captures est coupé en morceaux de cette longueur (une ligne du journal).
 const LIGNE_CAPTURE: int = 3000
 const QUALITE_JPG: float = 0.82
@@ -27,6 +26,7 @@ const NOMS_QUALITES: Array[String] = ["Économe", "Normale", "Belle"]
 
 var partie: ScriptPartie = null
 var salle: Salle = null
+var paysage: bool = false
 
 
 func _ready() -> void:
@@ -43,14 +43,15 @@ func _essayer() -> void:
 	print("ESSAI début")
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = 0
-	DisplayServer.window_set_size(PORTRAIT)
+	paysage = OS.get_cmdline_user_args().has("--paysage")
 	await _attendre(3.0)
+	print("ESSAI fenêtre ", get_window().size)
 	var numeros := _mondes_a_essayer()
 	# Le hub sert d'étalon : les ordinateurs de GitHub ne vont pas tous à la même vitesse. On divise
 	# les temps d'une machine par celui de SON hub avant de les comparer.
 	await _mesurer("hub")
 	if numeros.is_empty() or numeros.has(0):
-		await _capturer("hub")
+		await _capturer("hub-paysage" if paysage else "hub")
 	Jeu.commencer_partie()
 	while partie == null:
 		await get_tree().process_frame
@@ -83,22 +84,26 @@ func _essayer_le_monde(index: int) -> void:
 	while not CartePostale.en_cours:
 		await get_tree().process_frame
 	await _attendre(0.7)
-	await _capturer("%d-carte_postale" % index)
+	await _capturer("%d%s-carte_postale" % [index, "-paysage" if paysage else ""])
 	await _attendre(0.9)
-	await _capturer("%d-carte_postale_suite" % index)
+	await _capturer("%d%s-carte_postale_suite" % [index, "-paysage" if paysage else ""])
 	await _attendre_la_salle()
-	await _capturer("%d-arrivee" % index)
+	await _capturer("%d%s-arrivee" % [index, "-paysage" if paysage else ""])
 	for qualite in _qualites():
 		_choisir_la_qualite(qualite)
 		var nom := "%d-%s-q%d" % [index, monde.nom.to_lower().replace(" ", "_"), qualite]
+		if paysage:
+			nom += "-paysage"
 		await _refaire_la_salle(index, monde.types_au_choix[0])
-		await _regarder_la_salle(nom, qualite)
+		await _regarder_la_salle(nom)
 
 
 # Les qualités essayées : toutes si le réglage existe, sinon l'image telle qu'elle est.
 func _qualites() -> Array[int]:
 	var liste: Array[int] = [0]
-	if Options.get(&"qualite") != null:
+	if paysage:
+		liste = [1]
+	elif Options.get(&"qualite") != null:
 		liste = [0, 1, 2]
 	return liste
 
@@ -120,7 +125,7 @@ func _refaire_la_salle(index: int, type: TypeSalle) -> void:
 
 
 # Du fond de la salle (le mur du haut de l'écran), du côté gauche, puis des portes ouvertes.
-func _regarder_la_salle(nom: String, qualite: int) -> void:
+func _regarder_la_salle(nom: String) -> void:
 	var sol := Salle.limites_du_sol(salle.point_depart, 0.0)
 	var milieu := sol.get_center()
 	partie.hud.visible = false
@@ -135,16 +140,10 @@ func _regarder_la_salle(nom: String, qualite: int) -> void:
 	await _attendre(1.6)
 	await _mesurer(nom + " milieu")
 	await _capturer(nom + "-milieu")
-	if qualite == _qualites()[-1] or qualite == 1:
-		DisplayServer.window_set_size(PAYSAGE)
-		await _attendre(0.6)
-		await _mesurer(nom + " paysage")
-		await _capturer(nom + "-paysage")
-		DisplayServer.window_set_size(PORTRAIT)
-		await _attendre(0.4)
 	partie.retirer_portes()
 	partie.hud.visible = true
-	await _mesurer_le_combat(nom)
+	if not paysage:
+		await _mesurer_le_combat(nom)
 
 
 # Un combat : les vagues arrivent, le héros (invincible) reste au milieu.
