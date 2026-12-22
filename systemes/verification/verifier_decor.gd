@@ -104,6 +104,7 @@ func _verifier() -> void:
 		_essayer_le_monde(chemin_monde)
 	await _traverser_les_mondes()
 	_verifier_les_kits_de_l_atelier()
+	await _essayer_la_fin_de_la_partie()
 	printerr("VERIF fin")
 	_quitter()
 
@@ -553,6 +554,25 @@ func _verifier_la_fin_sans_boss(partie: Node, monde: Resource) -> void:
 		" ; fin de la partie après ce combat : ", partie.call("_dernier_combat"))
 	partie.call("retirer_portes")
 	partie.set("numero_salle", numero)
+
+
+# Étape 473 : le dernier combat du Cirque est gagné : aucune porte, et l'écran « Partie terminée ».
+# En dernier, car cet écran arrête le jeu. Prime à 0 : cet essai ne donne pas d'Essence.
+func _essayer_la_fin_de_la_partie() -> void:
+	var partie := get_tree().get_first_node_in_group(&"partie")
+	if partie == null:
+		return
+	var monde: Resource = partie.get("monde")
+	partie.call("_changer_de_salle", monde.get("type_premiere_salle"))
+	await _attendre_le_changement(partie)
+	partie.set("numero_salle", monde.get("nombre_salles"))
+	partie.set("prime_victoire", 0)
+	partie.call("_quand_salle_terminee")
+	await _attendre(2.5)
+	var hud: Object = partie.get("hud")
+	printerr("VERIF fin de la partie, ", monde.get("nom"), " : écran affiché = ",
+		(hud.get("ecran_fin") as Control).visible, ", titre « ", (hud.get("titre_fin") as Label).text,
+		" », jeu arrêté = ", get_tree().paused, ", portes ", _textes_des_portes(partie))
 
 
 func _textes_des_portes(partie: Node) -> Array[String]:
