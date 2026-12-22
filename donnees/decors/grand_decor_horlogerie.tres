@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="GrandDecorHorlogerie" format=3 uid="uid://dnaobibeiinmj"]
+
+[ext_resource type="Script" uid="uid://ddree2bkmuxkq" path="res://systemes/visuel/grand_decor/grand_decor_horlogerie.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+reperes = PackedStringArray("grande_horloge", "rouages_geants", "automate_geant", "fonderie_vapeur")
+avec_mer = true
+profondeur = 9.0
+mer_sombre = Color(0.42, 0.33, 0.3, 1)
+mer_claire = Color(0.66, 0.54, 0.44, 1)
+mer_fissures = Color(0.8, 0.68, 0.52, 1)
+mer_loin = Color(0.7, 0.52, 0.38, 1)
+fissures = 0.0
+echelle_mer = 0.02
+vitesse_mer = 0.009
+falaise_haut = Color(0.38, 0.24, 0.18, 1)
+falaise_bas = Color(0.46, 0.35, 0.3, 1)
+silhouette = 1
+silhouette_claire = Color(0.6, 0.4, 0.29, 1)
+silhouette_ombre = Color(0.38, 0.25, 0.23, 1)
+silhouette_sommet = Color(0.42, 0.52, 0.48, 1)
+sommets = Vector3(1.4, 2.8, 4.0)

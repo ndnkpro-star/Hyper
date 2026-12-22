@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="DecorMonde" format=3 uid="uid://bssvs4yqo7ey2"]
+
+[ext_resource type="Script" uid="uid://dy8is25l1dr3j" path="res://systemes/visuel/decor_monde.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://dnaobibeiinmj" path="res://donnees/decors/grand_decor_horlogerie.tres" id="2_grand"]
+
+[resource]
+script = ExtResource("1_script")
+palette = "res://modeles/kaykit/donjon/palette_horlogerie.png"
+dalles = PackedStringArray("dalle", "dalle", "dalle", "dalle", "dalle", "dalle", "dalle_cassee_a")
+murs = PackedStringArray("mur_cuivre", "mur_cuivre", "mur_tuyaux", "mur_rouages")
+piliers = PackedStringArray("pilier_pendule", "pilier_chaudiere", "pilier_chaudiere")
+objets_au_sol = PackedStringArray("rouages_poses", "tas_rouages", "tas_rouages", "cle_geante", "pendulette", "ressort_geant", "caisses", "tonneau", "reverbere_horlogerie", "reverbere_horlogerie")
+objets_par_10_m = 2.2
+objets_aux_murs = PackedStringArray("torche_murale")
+accroches_par_10_m = 1.0
+objets_epars = PackedStringArray("petit_rouage", "petit_ressort", "ecrou", "ecrou")
+nombre_epars = 9
+lueurs = "res://modeles/kaykit/donjon/lueurs_donjon.png"
+force_lueurs = 2.5
+couleur_lumieres = Color(1, 0.72, 0.36, 1)
+energie_lumieres = 1.2
+lumieres_max = 3
+kit_atelier = "res://modeles/decors/decor_horlogerie.glb"
+porte = "porte_horlogerie"
+couleur_ombres_contact = Color(0.08, 0.04, 0.05, 0.5)
+grand_decor = ExtResource("2_grand")
+couleur_poussiere = Color(0.8, 0.7, 0.56, 1)

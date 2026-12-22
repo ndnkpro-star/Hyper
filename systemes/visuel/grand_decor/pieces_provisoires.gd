@@ -17,9 +17,13 @@ static func creer(nom: String) -> Dictionary:
 		parties = ProvisoiresGlacier.creer(nom)
 	if parties.is_empty():
 		parties = ProvisoiresVolcan.creer(nom)
+	if parties.is_empty():
+		parties = ProvisoiresHorlogerie.creer(nom)
 	# Les grands repères de l'arrière-plan (étape 458).
 	if parties.is_empty():
 		parties = ReperesClairs.creer(nom)
 	if parties.is_empty():
 		parties = ReperesSombres.creer(nom)
+	if parties.is_empty():
+		parties = ReperesHorlogerie.creer(nom)
 	return parties

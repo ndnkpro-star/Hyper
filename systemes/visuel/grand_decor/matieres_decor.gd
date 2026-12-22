@@ -20,10 +20,14 @@ const OPACITE_BLOC: float = 0.34
 const OPACITE_PORTE: float = 0.72
 ## La couleur de la lueur de certaines pièces ; les autres : un jaune chaud.
 const LUEUR_CHAUDE := Color(1.0, 0.76, 0.36)
+const LUEUR_CADRAN := Color(1.0, 0.88, 0.6)
 const LUEURS: Dictionary = {
 	"phare_gele": Color(1.0, 0.93, 0.6), "palais_glace": Color(0.72, 0.97, 1.0),
 	"faucheuse": Color(0.45, 1.0, 0.62), "forge_titan": Color(1.0, 0.6, 0.22),
 	"crane_dragon": Color(1.0, 0.55, 0.15), "citadelle_noire": Color(1.0, 0.5, 0.16),
+	"cadran_mural": LUEUR_CADRAN, "pilier_pendule": LUEUR_CADRAN, "pendulette": LUEUR_CADRAN,
+	"porte_horlogerie": LUEUR_CADRAN, "grande_horloge": LUEUR_CADRAN,
+	"pilier_chaudiere": Color(1.0, 0.5, 0.14),
 }
 
 static var _faites: Dictionary = {}

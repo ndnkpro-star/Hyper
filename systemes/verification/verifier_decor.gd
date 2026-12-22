@@ -20,7 +20,7 @@ const MONDES: Array[String] = [
 ]
 const DOSSIER_PLANS: String = "res://niveaux/salles/"
 ## Au bout de tant de secondes, on quitte quoi qu'il arrive (même après une erreur).
-const DUREE_MAX: float = 215.0
+const DUREE_MAX: float = 265.0
 ## Chaque boss essayé dans la salle (étape 251) : temps (s) de chaque moment (calme, attaques
 ## prêtes, énervé).
 const DUREE_MOMENT_BOSS: float = 1.6
@@ -100,12 +100,19 @@ func _verifier() -> void:
 	_verifier_le_souffle_du_loup()
 	_pas_a_pas(MONDES[0], PLEIN_AIR, ETAPES_PLEIN_AIR)
 	_pas_a_pas(MONDES[1], CONSTRUCTEUR, ETAPES_DONJON)
-	for chemin_monde in MONDES:
+	for chemin_monde: String in MONDES + _mondes_a_part():
 		_essayer_le_monde(chemin_monde)
 	await _traverser_les_mondes()
 	_verifier_les_kits_de_l_atelier()
 	printerr("VERIF fin")
 	_quitter()
+
+
+# Les mondes où aucun portail ne mène encore (la liste est dans jeu.gd).
+func _mondes_a_part() -> Array[String]:
+	var liste: Array[String] = []
+	liste.assign(get_node(^"/root/Jeu").get("MONDES_A_PART"))
+	return liste
 
 
 func _quitter() -> void:
@@ -483,6 +490,10 @@ func _traverser_les_mondes() -> void:
 	joueur.set("invulnerable", true)
 	_noter_la_memoire("avant la traversée")
 	var mondes: Array = partie.get("mondes")
+	# Et les mondes à part (étape 460), où aucun portail ne mène encore.
+	for chemin: String in _mondes_a_part():
+		if load(chemin) != null:
+			mondes.append(load(chemin))
 	var salles_avant := 0
 	for index in mondes.size():
 		var monde: Resource = mondes[index]
@@ -496,7 +507,8 @@ func _traverser_les_mondes() -> void:
 		for type: Resource in monde.get("types_au_choix"):
 			if a_visiter.size() < SALLES_PAR_MONDE - 1:
 				a_visiter.append(type)
-		a_visiter.append(monde.get("type_boss"))
+		if monde.get("type_boss") != null:
+			a_visiter.append(monde.get("type_boss"))
 		for type in a_visiter:
 			partie.call("_changer_de_salle", type)
 			await _attendre_le_changement(partie)

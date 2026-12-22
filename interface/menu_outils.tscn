@@ -93,6 +93,17 @@ text = "Pupitre de la salle d'essai"
 horizontal_alignment = 1
 autowrap_mode = 3
 
+[node name="TitreMondes" type="Label" parent="Defilement/Centre/Panneau/Boite"]
+layout_mode = 2
+theme_type_variation = &"Section"
+theme_override_font_sizes/font_size = 19
+text = "Visiter un monde à part"
+
+[node name="Mondes" type="HFlowContainer" parent="Defilement/Centre/Panneau/Boite"]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
 [node name="TitreEnnemis" type="Label" parent="Defilement/Centre/Panneau/Boite"]
 layout_mode = 2
 theme_type_variation = &"Section"

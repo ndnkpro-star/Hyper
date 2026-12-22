@@ -33,6 +33,7 @@ const MARGES: float = 80.0
 var en_elite: bool = false
 
 @onready var boite: VBoxContainer = $Defilement/Centre/Panneau/Boite
+@onready var boite_mondes: HFlowContainer = $Defilement/Centre/Panneau/Boite/Mondes
 @onready var boite_ennemis: HFlowContainer = $Defilement/Centre/Panneau/Boite/Ennemis
 @onready var boite_elements: HFlowContainer = $Defilement/Centre/Panneau/Boite/Elements
 @onready var boite_tresors: HFlowContainer = $Defilement/Centre/Panneau/Boite/Tresors
@@ -79,7 +80,7 @@ func _joueur() -> Joueur:
 
 # Crée tous les boutons (on les recrée pour mettre à jour « Invincible : oui/non »).
 func _construire(message: String) -> void:
-	for boite in [boite_ennemis, boite_elements, boite_tresors, boite_joueur]:
+	for boite in [boite_mondes, boite_ennemis, boite_elements, boite_tresors, boite_joueur]:
 		for enfant in (boite as Node).get_children():
 			boite.remove_child(enfant)
 			enfant.queue_free()
@@ -98,6 +99,10 @@ func _construire(message: String) -> void:
 			continue
 		for bonus in catalogue.bonus:
 			_ajouter_bouton(boite_tresors, bonus.nom_avec_icone(), _donner.bind(bonus))
+	for chemin in Jeu.MONDES_A_PART:
+		var monde := load(chemin) as Monde
+		if monde != null:
+			_ajouter_bouton(boite_mondes, monde.nom, _visiter.bind(monde))
 	var joueur := _joueur()
 	var invincible := joueur != null and joueur.invincible
 	_ajouter_bouton(boite_joueur, "Soigner", _soigner)
@@ -121,6 +126,12 @@ func _ajouter_bouton(boite: HFlowContainer, texte: String, action: Callable) -> 
 	# call_deferred : l'action s'exécute juste après le clic (on peut ainsi recréer les boutons).
 	bouton.pressed.connect(func() -> void: action.call_deferred())
 	boite.add_child(bouton)
+
+
+# Un monde à part (étape 460) : aucun portail n'y mène encore, on le visite d'ici.
+func _visiter(monde: Monde) -> void:
+	fermer()
+	Jeu.visiter(monde)
 
 
 # « res://acteurs/ennemis/elementaire_feu.tscn » -> « Elementaire feu ».

@@ -57,6 +57,11 @@ func _essayer() -> void:
 		await get_tree().process_frame
 		partie = get_tree().get_first_node_in_group(&"partie") as ScriptPartie
 	await _attendre_la_salle()
+	# Les mondes à part (étape 460) ont les numéros suivants : 4, 5...
+	for chemin in Jeu.MONDES_A_PART:
+		var a_part := load(chemin) as Monde
+		if a_part != null:
+			partie.mondes.append(a_part)
 	for index in partie.mondes.size():
 		if numeros.is_empty() or numeros.has(index):
 			await _essayer_le_monde(index)
@@ -64,7 +69,7 @@ func _essayer() -> void:
 	_quitter()
 
 
-# « --monde 2 » : seulement ce monde (GitHub lance les 4 en même temps) ; sinon, tous (vide).
+# « --monde 2 » : seulement ce monde (GitHub les lance tous en même temps) ; sinon, tous (vide).
 func _mondes_a_essayer() -> Array[int]:
 	var mots := OS.get_cmdline_user_args()
 	var place := mots.find("--monde")

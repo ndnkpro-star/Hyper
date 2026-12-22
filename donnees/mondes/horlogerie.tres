@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="Monde" format=3 uid="uid://cl8c2ld87mk7d"]
+
+[ext_resource type="Script" uid="uid://bguahbqs61wvt" path="res://systemes/partie/monde.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://pbybprju14" path="res://systemes/partie/type_salle.gd" id="2_type_salle"]
+[ext_resource type="Resource" uid="uid://di37blfu1jp3a" path="res://donnees/salles/horlogerie/combat.tres" id="3_combat"]
+[ext_resource type="Resource" uid="uid://ji0u642gd2mc" path="res://donnees/salles/horlogerie/combat_difficile.tres" id="4_combat_difficile"]
+[ext_resource type="Resource" uid="uid://c21aaqqpa6lbl" path="res://donnees/salles/fontaine.tres" id="5_fontaine"]
+[ext_resource type="Resource" uid="uid://cjex8op8gg6h3" path="res://donnees/salles/horlogerie/tresor.tres" id="6_tresor"]
+[ext_resource type="Resource" uid="uid://dm6e6sycyf4mw" path="res://donnees/salles/horlogerie/combat_dore.tres" id="8_combat_dore"]
+[ext_resource type="Resource" uid="uid://bssvs4yqo7ey2" path="res://donnees/decors/horlogerie.tres" id="30_decor"]
+[ext_resource type="Resource" uid="uid://chupqa8ng4kx2" path="res://donnees/ambiances/horlogerie.tres" id="31_ambiance"]
+
+[sub_resource type="StandardMaterial3D" id="Materiau_sol"]
+albedo_color = Color(0.32, 0.38, 0.41, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Materiau_murs"]
+albedo_color = Color(0.5, 0.3, 0.2, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Materiau_obstacles"]
+albedo_color = Color(0.6, 0.38, 0.22, 1)
+roughness = 0.8
+
+[sub_resource type="ProceduralSkyMaterial" id="Ciel_horlogerie"]
+sky_top_color = Color(0.36, 0.24, 0.22, 1)
+sky_horizon_color = Color(0.8, 0.56, 0.36, 1)
+ground_bottom_color = Color(0.36, 0.24, 0.22, 1)
+ground_horizon_color = Color(0.8, 0.56, 0.36, 1)
+
+[sub_resource type="Sky" id="Sky_horlogerie"]
+sky_material = SubResource("Ciel_horlogerie")
+
+[sub_resource type="Environment" id="Environnement_horlogerie"]
+background_mode = 2
+sky = SubResource("Sky_horlogerie")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[resource]
+script = ExtResource("1_script")
+nom = "L'Horlogerie"
+nombre_salles = 8
+type_premiere_salle = ExtResource("3_combat")
+types_au_choix = Array[ExtResource("2_type_salle")]([ExtResource("3_combat"), ExtResource("4_combat_difficile"), ExtResource("5_fontaine"), ExtResource("6_tresor"), ExtResource("8_combat_dore")])
+multiplicateur_vie_ennemis = 1.5
+multiplicateur_experience = 1.5
+materiau_sol = SubResource("Materiau_sol")
+materiau_murs = SubResource("Materiau_murs")
+materiau_obstacles = SubResource("Materiau_obstacles")
+environnement = SubResource("Environnement_horlogerie")
+couleur_lumiere = Color(1, 0.88, 0.7, 1)
+decor = ExtResource("30_decor")
+ambiance = ExtResource("31_ambiance")

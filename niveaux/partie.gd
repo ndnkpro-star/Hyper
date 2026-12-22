@@ -135,6 +135,8 @@ var loterie_visitee: bool = false
 var duel_visite: bool = false
 # L'écran noir des changements de salle et de monde (construit en code, voir rideau.gd).
 var rideau: Rideau = null
+# Vrai si on visite un monde à part depuis la salle d'essai (étape 460).
+var en_visite: bool = false
 # Vrai pendant un changement de salle ou de monde : on ne part pas deux fois.
 var changement_en_cours: bool = false
 # Les salles parfaites (sans perdre un PV) et leur série (étape 279, voir SallesParfaites).
@@ -156,6 +158,12 @@ func _ready() -> void:
 		joueur.visible = false
 		joueur.collision_layer = 0
 		joueur.process_mode = Node.PROCESS_MODE_DISABLED
+	if Jeu.monde_visite != null:
+		# Un monde à part (étape 460) : on n'y joue que lui, sans passer par l'antichambre.
+		mondes = [Jeu.monde_visite]
+		type_antichambre = null
+		en_visite = true
+		Jeu.monde_visite = null
 	Statistiques.commencer(mondes[0].nombre_salles)
 	rideau = Rideau.new()
 	add_child(rideau)
@@ -205,7 +213,7 @@ func _entrer_dans_monde(index: int) -> void:
 		sources.append(joueur.combat.arme)
 	await _finir_le_changement(_modeles_du_monde(), DUREE_OUVERTURE_MONDE, sources)
 	# La carte postale (étape 452) : la caméra survole l'horizon, le nom du monde s'écrit.
-	var place := "Monde %d sur %d" % [index + 1, mondes.size()]
+	var place := "En visite" if en_visite else "Monde %d sur %d" % [index + 1, mondes.size()]
 	CartePostale.jouer(camera, joueur, salle_actuelle, monde.nom.to_upper(), place,
 		monde.couleur_lumiere.lightened(0.3))
 
@@ -453,6 +461,12 @@ func _quand_salle_terminee() -> void:
 # parfois une salle spéciale ou la Loterie) ; et le duel du Marché noir, seul, s'il est mérité.
 func _ouvrir_les_portes_suivantes() -> void:
 	var types: Array[TypeSalle] = []
+	if numero_salle >= monde.nombre_salles and monde.type_boss == null:
+		# Un monde sans boss (pas encore fait) : une seule porte, vers le hub (ouvrir_portes).
+		_afficher("Fin de la visite : son boss n'existe pas encore.")
+		types_portes = types
+		ouvrir_portes()
+		return
 	if numero_salle >= monde.nombre_salles:
 		types.append(monde.type_boss)
 		_afficher("Salle terminée ! %s t'attend." % monde.type_boss.nom)
@@ -527,6 +541,15 @@ func ouvrir_portes() -> void:
 	portes.clear()
 	var types := types_portes
 	var positions := salle_actuelle.positions_portes()
+	if types.is_empty() and not positions.is_empty():
+		var sortie := scene_portail.instantiate() as Portail
+		sortie.destination = Portail.Destination.HUB
+		sortie.texte = "Fin de la visite\nRetour au hub"
+		sortie.delai_activation = 1.0
+		salle_actuelle.add_child(sortie)
+		sortie.global_position = positions[0]
+		sortie.habiller(PorteMonde.creer(monde.decor, sortie.couleur))
+		portes.append(sortie)
 	for i in mini(types.size(), positions.size()):
 		var porte := scene_portail.instantiate() as Portail
 		porte.destination = Portail.Destination.SALLE

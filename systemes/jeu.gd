@@ -18,6 +18,12 @@ const PARTIE_AUTO: String = "res://outils/essais/partie_auto.gd"
 const ESSAI_IMAGES: String = "res://systemes/verification/essai_images.gd"
 ## Le photographe (étape 459) : il prend les images des écrans de chargement.
 const PHOTOGRAPHE: String = "res://systemes/verification/photographe.gd"
+## Les mondes à part (étapes 460 et 464) : construits, mais aucun portail n'y mène encore (la
+## règle pour y aller viendra plus tard). On les visite depuis le pupitre de la salle d'essai.
+const MONDES_A_PART: Array[String] = [
+	"res://donnees/mondes/horlogerie.tres",
+	"res://donnees/mondes/cirque.tres",
+]
 ## Changement de lieu (étape 249) : images attendues avant (pour que l'écran « Chargement… »
 ## soit bien affiché) et après (le temps que le nouveau lieu se construise), puis le fondu (s).
 const IMAGES_AVANT_CHANGEMENT: int = 2
@@ -26,6 +32,8 @@ const DUREE_OUVERTURE: float = 0.35
 
 # Vrai pendant une partie (réglé par la partie elle-même), faux dans le hub.
 var en_partie: bool = false
+# Le monde à part qu'on part visiter (la partie le lit en commençant, puis l'oublie).
+var monde_visite: Monde = null
 # L'écran noir « Chargement… » des changements de lieu (étape 249). Le jeu se fige un instant
 # le temps de fabriquer le nouveau lieu (hub, partie...) : derrière cet écran, ça ne se voit
 # plus (avant, l'image restait bloquée sur l'ancien lieu).
@@ -66,6 +74,15 @@ func commencer_partie() -> void:
 
 func lancer_partie() -> void:
 	_changer_de_scene(SCENE_PARTIE)
+
+
+# Une partie dans un seul monde, un monde à part (étape 460). Pas en coop : le serveur ne
+# saurait pas où on va.
+func visiter(monde: Monde) -> void:
+	if changement_en_cours or Reseau.en_coop():
+		return
+	monde_visite = monde
+	lancer_partie()
 
 
 # La salle d'essai, à côté du hub (pour tester sorts, objets, ennemis...).
