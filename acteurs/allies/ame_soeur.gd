@@ -175,9 +175,7 @@ func recevoir_coup(coup: Coup) -> void:
 		return
 	var degats := coup.degats
 	# Les ennemis frappent plus fort au fil de la partie (comme contre le joueur).
-	if is_instance_valid(coup.source) and coup.source is Ennemi:
-		var ennemi := coup.source as Ennemi
-		degats *= ennemi.multiplicateur_degats * ennemi.facteur_degats
+	degats *= ForceEnnemi.de(coup.source)
 	_subir(degats)
 
 

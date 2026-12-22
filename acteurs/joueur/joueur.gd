@@ -605,12 +605,9 @@ func _reduction_contre(source: Node3D) -> float:
 
 # Le multiplicateur de dégâts de celui qui nous frappe (1 si ce n'est pas un ennemi, ou s'il
 # a disparu entre-temps : is_instance_valid vérifie qu'il existe encore) : la difficulté de la
-# salle, fois son propre facteur (+20 % pour tous ; le double pour M le Maudit).
+# salle, fois son propre facteur, fois ses bonus du moment (voir ForceEnnemi).
 static func _multiplicateur_de(source: Node3D) -> float:
-	if is_instance_valid(source) and source is Ennemi:
-		var ennemi := source as Ennemi
-		return ennemi.multiplicateur_degats * ennemi.facteur_degats
-	return 1.0
+	return ForceEnnemi.de(source)
 
 
 # Appelée par le signal « mort » des points de vie.

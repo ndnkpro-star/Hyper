@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="GrandDecorCirque" format=3 uid="uid://ceh23oy1xdvy7"]
+
+[ext_resource type="Script" uid="uid://2p7c6qyut3gi" path="res://systemes/visuel/grand_decor/grand_decor_cirque.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+reperes = PackedStringArray("grand_chapiteau", "grande_roue", "montagnes_russes", "clown_geant")
+avec_mer = true
+profondeur = 9.0
+mer_sombre = Color(0.13, 0.08, 0.22, 1)
+mer_claire = Color(0.33, 0.2, 0.45, 1)
+mer_fissures = Color(0.5, 0.3, 0.55, 1)
+mer_loin = Color(0.3, 0.17, 0.38, 1)
+fissures = 0.0
+echelle_mer = 0.02
+vitesse_mer = 0.008
+falaise_haut = Color(0.24, 0.14, 0.27, 1)
+falaise_bas = Color(0.2, 0.12, 0.3, 1)
+silhouette_claire = Color(0.4, 0.14, 0.27, 1)
+silhouette_ombre = Color(0.24, 0.09, 0.25, 1)
+silhouette_sommet = Color(0.62, 0.42, 0.3, 1)
+part_sommet = 0.15
+sommets = Vector3(1.2, 2.6, 3.8)
+largeur_silhouettes = 0.5

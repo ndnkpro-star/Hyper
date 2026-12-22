@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="RegleProjecteurs" format=3 uid="uid://wbw7xyn7fmtt"]
+
+[ext_resource type="Script" uid="uid://bwguxrranr24r" path="res://systemes/partie/regle_projecteurs.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nombre = 3
+rayon = 2.5
+vitesse = 1.5

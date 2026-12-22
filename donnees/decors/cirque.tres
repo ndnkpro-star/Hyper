@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="DecorMonde" format=3 uid="uid://qqebg2mc7yyi"]
+
+[ext_resource type="Script" uid="uid://dy8is25l1dr3j" path="res://systemes/visuel/decor_monde.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://ceh23oy1xdvy7" path="res://donnees/decors/grand_decor_cirque.tres" id="2_grand"]
+
+[resource]
+script = ExtResource("1_script")
+palette = "res://modeles/kaykit/donjon/palette_cirque.png"
+dalles = PackedStringArray("dalle", "dalle", "dalle", "dalle", "dalle", "dalle", "dalle_cassee_a")
+murs = PackedStringArray("mur_toile", "mur_toile", "mur_rideau", "mur_miroirs")
+piliers = PackedStringArray("mat_chapiteau", "mat_chapiteau", "caisse_magique")
+objets_au_sol = PackedStringArray("ballon_etoile", "boite_surprise", "cage_fauve", "cheval_manege", "tambour", "tambour", "canon_cirque", "caisses", "lampadaire_cirque", "lampadaire_cirque")
+objets_par_10_m = 2.2
+objets_aux_murs = PackedStringArray("affiche", "affiche", "torche_murale", "masque_clown")
+accroches_par_10_m = 1.3
+objets_epars = PackedStringArray("quille", "balle_jongle", "carte_jouer", "carte_jouer")
+nombre_epars = 10
+lueurs = "res://modeles/kaykit/donjon/lueurs_donjon.png"
+force_lueurs = 2.6
+couleur_lumieres = Color(1, 0.62, 0.4, 1)
+energie_lumieres = 1.4
+lumieres_max = 3
+kit_atelier = "res://modeles/decors/decor_cirque.glb"
+porte = "porte_cirque"
+couleur_ombres_contact = Color(0.05, 0.02, 0.09, 0.55)
+grand_decor = ExtResource("2_grand")
+couleur_poussiere = Color(0.72, 0.5, 0.62, 1)
