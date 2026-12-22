@@ -8,12 +8,25 @@ signal options_changees
 signal tenue_changee
 ## La luminosité ou le contraste a changé : les lieux règlent leur image (EnvironnementReglable).
 signal image_changee
+## La qualité de l'image a changé (étape 445) : le décor se montre ou se cache (SelonQualite).
+signal qualite_changee
+
+## La qualité de l'image (étape 445, idée 11 du 22/12/2026) : ÉCONOME = le jeu le plus léger (sans
+## les grands décors, image 3D un peu moins fine) ; NORMALE = tout le décor ; BELLE = encore plus.
+enum Qualite { ECONOME, NORMALE, BELLE }
 
 const CHEMIN: String = "user://options.cfg"
 # Luminosité et contraste de l'image : 1 = 100 % = l'image normale du jeu.
 const IMAGE_PAR_DEFAUT: float = 1.0
 # Attente avant d'écrire le fichier quand on bouge un curseur (pas à chaque petit pas).
 const DELAI_SAUVEGARDE: float = 0.5
+# Pour chaque qualité : la finesse de l'image 3D (0,75 = dessinée avec 3 points sur 4 dans chaque
+# sens, puis agrandie : presque moitié moins de travail ; les textes restent nets), et le lissage
+# des bords en escalier (MSAA).
+const FINESSE: Array[float] = [0.75, 1.0, 1.0]
+const LISSAGE: Array[Viewport.MSAA] = [
+	Viewport.MSAA_DISABLED, Viewport.MSAA_DISABLED, Viewport.MSAA_2X,
+]
 
 # Au tactile : si on attaque sans diriger le joystick, le personnage se tourne
 # tout seul vers l'ennemi le plus proche.
@@ -38,12 +51,15 @@ var tenue: String = ""
 # Luminosité et contraste de l'image 3D (étape 245), de 0,5 à 1,5 (menu Pause > Options > Image).
 var luminosite: float = IMAGE_PAR_DEFAUT
 var contraste: float = IMAGE_PAR_DEFAUT
+# La qualité de l'image (menu Pause > Options, voir Qualite ci-dessus).
+var qualite: int = Qualite.NORMALE
 # Une sauvegarde est déjà prévue (voir _sauvegarder_bientot).
 var sauvegarde_prevue: bool = false
 
 
 func _ready() -> void:
 	charger()
+	_appliquer_la_qualite()
 
 
 func definir_aide_visee(active: bool) -> void:
@@ -101,6 +117,20 @@ func definir_contraste(valeur: float) -> void:
 	_sauvegarder_bientot()
 
 
+func definir_qualite(niveau: int) -> void:
+	qualite = clampi(niveau, Qualite.ECONOME, Qualite.BELLE)
+	_appliquer_la_qualite()
+	sauvegarder()
+	qualite_changee.emit()
+
+
+# La fenêtre du jeu dessine l'image 3D à la finesse et avec le lissage de cette qualité.
+func _appliquer_la_qualite() -> void:
+	var fenetre := get_tree().root
+	fenetre.scaling_3d_scale = FINESSE[qualite]
+	fenetre.msaa_3d = LISSAGE[qualite]
+
+
 # Le bouton « Par défaut » de la section Image : luminosité et contraste à 100 %.
 func remettre_image_par_defaut() -> void:
 	luminosite = IMAGE_PAR_DEFAUT
@@ -123,6 +153,7 @@ func charger() -> void:
 	tenue = str(fichier.get_value("apparence", "tenue", tenue))
 	luminosite = clampf(float(fichier.get_value("affichage", "luminosite", luminosite)), 0.5, 1.5)
 	contraste = clampf(float(fichier.get_value("affichage", "contraste", contraste)), 0.5, 1.5)
+	qualite = clampi(int(fichier.get_value("affichage", "qualite", qualite)), 0, Qualite.BELLE)
 
 
 func sauvegarder() -> void:
@@ -136,6 +167,7 @@ func sauvegarder() -> void:
 	fichier.set_value("apparence", "tenue", tenue)
 	fichier.set_value("affichage", "luminosite", luminosite)
 	fichier.set_value("affichage", "contraste", contraste)
+	fichier.set_value("affichage", "qualite", qualite)
 	fichier.save(CHEMIN)
 
 
