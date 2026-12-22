@@ -7469,6 +7469,13 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 - **Une version provisoire** : le jeu demande une pièce par son nom (« porte_glacier »). Si le fichier de l'atelier n'est pas
   là, il prend une version simple. Le jour où il arrive, rien d'autre n'est à changer.
 
+**Ce que disent les mesures** (la même salle, sur la même machine, avec et sans les grands décors)
+- Temps pour dessiner une image : **Normale** de - 5 % à + 7 % (à peu près comme avant), **Économe** de - 24 % à - 33 % (plus
+  fluide qu'avant), **Belle** de + 63 % à + 99 % (seulement pour un appareil puissant).
+- Mémoire vidéo : + 1 Mo au plus en Normale, + 8 à 9 Mo en Belle.
+- Limite : les machines de GitHub dessinent avec un processeur, sans carte graphique. Ces nombres servent à **comparer**, pas à
+  prédire les images par seconde d'un téléphone.
+
 **Comment tester (éditeur Godot)**
 1. **FERME Godot avant le Pull**, puis rouvre-le (beaucoup de nouvelles classes et 6 nouvelles images).
 2. **Carte postale** : lance une partie. La caméra part de l'horizon et revient au-dessus du héros. Recommence et touche
