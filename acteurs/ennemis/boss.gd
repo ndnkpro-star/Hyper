@@ -52,6 +52,9 @@ const MARGE_LIGNE_RUEE: float = 1.0
 @export var couleur_colere: Color = Color(0.9, 0.12, 0.08)
 ## Une lueur une fois énervé (ex. des reflets rouges). Son alpha règle sa force (0 = aucune lueur).
 @export var lueur_colere: Color = Color(0, 0, 0, 0)
+## La phrase de sa cinématique de colère, sous son nom (étape 442, voir ColereBoss). Vide : pas de
+## cinématique, juste l'annonce (mini-boss). À remplir pour tout nouveau boss de monde.
+@export var phrase_colere: String = ""
 ## L'onde de choc (une Attaque qui pose la scène onde_de_choc.tscn).
 @export var attaque_onde: Attaque
 ## Il lance l'onde quand le joueur est à moins de cette distance.
@@ -338,6 +341,28 @@ func _s_enerver() -> void:
 	attaque_balayage = _accelerer(attaque_balayage)
 	attaque_charge = _accelerer(attaque_charge)
 	attaque_onde = _accelerer(attaque_onde)
+	# Il invoque presque tout de suite, pour montrer qu'il s'est énervé.
+	temps_avant_invocation = 1.0
+	temps_avant_onde = 3.0
+	temps_avant_course = 2.0
+	# Boss de monde : une petite cinématique, tout le jeu figé (étape 442). C'est elle qui le fait
+	# briller, au moment où il rugit.
+	if ColereBoss.preparer(self):
+		return
+	montrer_la_colere()
+	ChiffreDegats.afficher_texte(self, "ÉNERVÉ !", couleur_de_colere())
+	var hud := get_tree().get_first_node_in_group(&"hud") as Hud
+	if hud != null:
+		hud.annoncer("%s s'énerve !" % nom_annonce)
+
+
+## La couleur vive de sa colère (sa lueur, sinon sa couleur) : textes, flash, ondes...
+func couleur_de_colere() -> Color:
+	return Color(lueur_colere, 1.0) if lueur_colere.a > 0.0 else couleur_colere
+
+
+## Il se met à briller de colère.
+func montrer_la_colere() -> void:
 	# Une lueur (le loup-garou : des reflets rouges sur son pelage noir).
 	if lueur_colere.a > 0.0:
 		materiau.emission_enabled = true
@@ -345,18 +370,7 @@ func _s_enerver() -> void:
 		materiau.emission_energy_multiplier = lueur_colere.a
 	# Avec un modèle 3D (sa couleur ne se voit pas) : il brille de la couleur de sa colère.
 	if modele_anime != null:
-		var lueur := Color(lueur_colere, 1.0) if lueur_colere.a > 0.0 else couleur_colere
-		modele_anime.faire_briller(lueur, 0.35)
-	# Il invoque presque tout de suite, pour montrer qu'il s'est énervé.
-	temps_avant_invocation = 1.0
-	temps_avant_onde = 3.0
-	temps_avant_course = 2.0
-	# Le texte « ÉNERVÉ ! » est écrit dans une couleur vive (la lueur, sinon sa couleur).
-	var couleur_texte := Color(lueur_colere, 1.0) if lueur_colere.a > 0.0 else couleur_colere
-	ChiffreDegats.afficher_texte(self, "ÉNERVÉ !", couleur_texte)
-	var hud := get_tree().get_first_node_in_group(&"hud") as Hud
-	if hud != null:
-		hud.annoncer("%s s'énerve !" % nom_annonce)
+		modele_anime.faire_briller(couleur_de_colere(), 0.35)
 
 
 # Une copie de l'attaque, avec des durées plus courtes. La distance d'une charge

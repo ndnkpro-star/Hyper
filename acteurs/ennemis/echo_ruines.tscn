@@ -88,6 +88,7 @@ seuil_colere = 0.5
 acceleration_colere = 1.2
 couleur_colere = Color(0.3, 0.6, 0.75, 1)
 lueur_colere = Color(0.45, 0.85, 1, 0.5)
+phrase_colere = "Chaque écho se dédouble"
 attaque_onde = null
 attaque_invocation = null
 creatures = Array[PackedScene]([])

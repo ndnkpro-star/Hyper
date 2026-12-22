@@ -167,6 +167,7 @@ seuil_colere = 0.5
 acceleration_colere = 1.2
 couleur_colere = Color(0.55, 0.16, 0.05, 1)
 lueur_colere = Color(1, 0.45, 0.1, 0.5)
+phrase_colere = "Une tête ne suffit plus"
 attaque_onde = null
 attaque_invocation = null
 creatures = Array[PackedScene]([])

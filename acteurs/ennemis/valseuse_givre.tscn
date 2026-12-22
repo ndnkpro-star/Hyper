@@ -126,6 +126,7 @@ seuil_colere = 0.5
 acceleration_colere = 1.2
 couleur_colere = Color(0.55, 0.8, 1, 1)
 lueur_colere = Color(0.8, 0.95, 1, 0.5)
+phrase_colere = "Le blizzard entre en piste"
 attaque_onde = null
 attaque_invocation = null
 creatures = Array[PackedScene]([])

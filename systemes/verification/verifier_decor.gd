@@ -24,6 +24,12 @@ const DUREE_MAX: float = 215.0
 ## Chaque boss essayé dans la salle (étape 251) : temps (s) de chaque moment (calme, attaques
 ## prêtes, énervé).
 const DUREE_MOMENT_BOSS: float = 1.6
+# La cinématique de colère (étape 442) dure 3,6 s ; on regarde 1,6 s après son début, puis à 4,3 s.
+const DUREE_COLERE: float = 2.7
+const BOSS_EN_COLERE: Array[String] = [
+	"res://acteurs/ennemis/boss_ruines.tscn",
+	"res://acteurs/ennemis/vampire.tscn",
+]
 ## La traversée (étape 257) : salles visitées dans chaque monde (la dernière = celle du boss),
 ## temps passé dans chacune (s), groupes dont on compte les nœuds, nombre de classes écrites.
 const SALLES_PAR_MONDE: int = 4
@@ -89,6 +95,7 @@ func _verifier() -> void:
 	for salle in get_tree().get_nodes_in_group(&"salle"):
 		printerr("VERIF partie, ", salle.name, " : ", _decrire(salle))
 	await _essayer_les_boss()
+	await _essayer_la_colere()
 	await _essayer_les_compagnons()
 	_verifier_le_souffle_du_loup()
 	_pas_a_pas(MONDES[0], PLEIN_AIR, ETAPES_PLEIN_AIR)
@@ -363,6 +370,39 @@ func _essayer_le_boss(scene: PackedScene, salle: Node3D, joueur: Node3D) -> void
 		for noeud in get_tree().get_nodes_in_group(groupe):
 			noeud.queue_free()
 	await get_tree().process_frame
+
+
+# La cinématique de colère (étape 442) : un boss avec un modèle 3D, puis un boss en formes simples,
+# s'énervent comme dans une vraie salle de boss. Le jeu doit se figer, puis repartir, et la caméra
+# revenir sur le héros.
+func _essayer_la_colere() -> void:
+	var salle := get_tree().get_first_node_in_group(&"salle") as Node3D
+	var joueur := get_tree().get_first_node_in_group(&"joueur") as Node3D
+	if salle == null or joueur == null:
+		return
+	joueur.set("invulnerable", true)
+	for chemin: String in BOSS_EN_COLERE:
+		var boss := (load(chemin) as PackedScene).instantiate() as Node3D
+		salle.add_child(boss)
+		boss.global_position = joueur.global_position + Vector3(0.0, 0.0, -4.0)
+		await get_tree().create_timer(DUREE_MOMENT_BOSS, true, false, true).timeout
+		boss.add_to_group(&"barre_boss")
+		boss.call("_s_enerver")
+		await get_tree().create_timer(DUREE_MOMENT_BOSS, true, false, true).timeout
+		var fige := get_tree().paused
+		await get_tree().create_timer(DUREE_COLERE, true, false, true).timeout
+		var camera := get_viewport().get_camera_3d()
+		printerr(
+			"VERIF colère ", boss.get("nom_annonce"), " : jeu figé = ", fige,
+			", puis reparti = ", not get_tree().paused,
+			", caméra rendue = ", camera != null and camera.get("point_suivi") == null,
+			", protection du héros = ", float(joueur.get("protection_restante")) > 0.0
+		)
+		for groupe: StringName in [&"ennemis", &"effets_ennemis", &"projectiles"]:
+			for noeud in get_tree().get_nodes_in_group(groupe):
+				noeud.queue_free()
+		await get_tree().process_frame
+	joueur.set("invulnerable", false)
 
 
 # The Lover et The Loved (étapes 424-425) : chacun vient à côté du héros avec son modèle de

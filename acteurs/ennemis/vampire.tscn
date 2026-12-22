@@ -143,6 +143,7 @@ seuil_colere = 0.5
 acceleration_colere = 1.3
 couleur_colere = Color(0.75, 0.15, 0.2, 1)
 lueur_colere = Color(0.9, 0.05, 0.1, 0.6)
+phrase_colere = "La lune est rouge"
 attaque_onde = null
 attaque_invocation = SubResource("Attaque_appel")
 creatures = Array[PackedScene]([ExtResource("5_corbeau")])

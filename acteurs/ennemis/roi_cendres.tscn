@@ -146,6 +146,7 @@ seuil_colere = 0.5
 acceleration_colere = 1.2
 couleur_colere = Color(0.6, 0.15, 0.05, 1)
 lueur_colere = Color(1, 0.4, 0.05, 0.5)
+phrase_colere = "Que tout brûle !"
 attaque_onde = null
 attaque_invocation = SubResource("Attaque_coeur")
 creatures = Array[PackedScene]([ExtResource("8_squelette")])

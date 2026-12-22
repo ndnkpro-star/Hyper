@@ -51,7 +51,8 @@ static func _aller_vers(noeud: Node, objet: Object, propriete: StringName, valeu
 	if duree <= 0.0 or not noeud.is_inside_tree():
 		objet.set(propriete, valeur)
 		return
-	var animation := noeud.get_tree().create_tween()
+	# (Elle continue pendant la pause : la cinématique de colère des boss fige le jeu.)
+	var animation := noeud.get_tree().create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	animation.tween_property(objet, NodePath(propriete), valeur, duree)
 
 
