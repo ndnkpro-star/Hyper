@@ -7594,3 +7594,34 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 7. **Illusionniste** : « Vrai ou faux ? » : cherche celui qui a une ombre au sol.
 8. **Imitateur** : lance un sort devant lui et regarde son miroir changer de couleur. Frappe-le avant qu'il réponde.
 9. Pour voir un seul ennemi : pupitre → « Ennemis » : les 10 nouveaux sont dans la liste.
+
+## Étapes 468 à 472 : trois effets de l'atelier, et le chemin vers les mondes à part (22/12/2026)
+
+**Ce qu'on a fait**
+- **468, Tempête de fuego** : « le cyclone de lave ». Il naît, tourne, puis s'effondre. Le sol se fend là où il est né et refroidit
+  quand il disparaît, même si le vent a poussé la tornade plus loin.
+- **469, Blaster** : « le rayon torsadé ». Deux rubans de feu se vissent autour d'un cœur blanc.
+- **470, Kirin** : « le pilier du ciel ». La foudre tombe du nuage et laisse des fissures qui s'éteignent.
+- **471, l'enchaînement** : avec **14 salles parfaites**, le portail du boss mène à l'Horlogerie, puis au Cirque. Après, la partie
+  reprend là où elle en était.
+- **472** : les portes et les murs de ces deux mondes, faits par l'atelier (un engrenage géant, une tête de clown).
+
+**Notions apprises**
+- **Modifier une copie** : la liste des mondes est écrite dans la scène de la partie, et Godot la partage entre toutes les parties.
+  Si on y glissait l'Horlogerie directement, elle serait encore là à la partie suivante ! On fait donc une copie de la liste,
+  et on ne change que la copie.
+- **Insérer dans une liste** : « après le monde n° 2 » = `insert(3, ...)`. Tout ce qui suit se décale tout seul : le jeu
+  n'a pas besoin de savoir qu'il y a un détour, il passe juste au suivant.
+- **Un plan B** : chaque effet garde son ancien dessin. Si le fichier 3D manque, le jeu montre l'ancien au lieu de planter.
+- **Ne pas dessiner l'invisible** : dans ces effets, des dizaines de petites formes attendent leur tour, minuscules. L'ordinateur les
+  dessinait quand même. On les cache tant qu'on ne les voit pas : presque deux fois moins de travail.
+
+**Comment tester (éditeur Godot)**
+1. **FERME Godot avant le Pull**, puis rouvre-le (nouveaux modèles à importer).
+2. **Effets** : salle d'essai, pupitre : prends « Tempête de fuego », « Blaster » ou « Kirin » et joue-les sur des ennemis.
+3. **Le passage, vite** : ouvre `niveaux/partie.tscn`, clique sur le nœud **Partie**, et dans l'Inspecteur mets **Salles Parfaites Pour
+   Mondes A Part** à **1**. Lance une partie : finis UNE salle sans être touché, puis bats le boss.
+   Résultat attendu : « Un passage secret s'ouvrira après le boss... », puis un portail violet « Passage secret, L'Horlogerie ».
+4. **Remets 14** ensuite.
+5. Menu Pause : le compte « Salles parfaites : x / 14 » est écrit en haut.
+6. **Portes et murs** : pupitre → « Visiter un monde à part ».

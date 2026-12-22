@@ -347,9 +347,15 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 465 : sa règle, les projecteurs (+ 30 % de dégâts dans la lumière, pour tous).
   - [x] Étape 466 : Illusionniste, Échassier, Lanceur de couteaux.
   - [x] Étape 467 : Imitateur et Acrobates.
-  - [ ] Les modèles 3D de ces deux mondes (atelier 3D : `docs/MODELES_DECORS.md` 3e commande, `docs/MODELES_ENNEMIS.md`).
+  - [x] Étape 468 : la Tempête de fuego de l'atelier 3D (le cyclone de lave et le sol fendu).
+  - [x] Étape 469 : le rayon du Blaster de l'atelier 3D (le rayon torsadé).
+  - [x] Étape 470 : le foudroiement de Kirin de l'atelier 3D (le pilier du ciel).
+  - [x] Étape 471 : 14 salles parfaites → l'Horlogerie après le boss du monde en cours, puis le Cirque.
+  - [x] Étape 472 : portes et murs de l'Horlogerie et du Cirque (atelier 3D, 1re livraison).
+  - [ ] Le reste des modèles 3D de ces deux mondes : autres décors (`docs/MODELES_DECORS.md` 3e commande) et les
+    10 ennemis (`docs/MODELES_ENNEMIS.md`).
   - [ ] Leurs boss et mini-boss (à inventer avec la personne).
-  - [ ] La règle spéciale pour y aller (à donner par la personne), puis leur difficulté et la coop.
+  - [ ] Leur difficulté (à régler en jouant) et la coop.
   - [ ] Les autres idées de `docs/IDEES_GRAPHIQUES.md` : la personne choisit.
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.

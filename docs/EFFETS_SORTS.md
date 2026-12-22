@@ -91,3 +91,8 @@ Couleurs des sorts dans le jeu (sRGB) : feu `#FF6B1F` · Surcharge `#CCB3FF` · 
 - Silhouettes (2b, 10b) : un seul outil en code pour les deux.
 - Garder l'ancien effet tant que le fichier n'existe pas (le jeu ne doit pas planter sans la livraison).
 - Penser au nombre d'effets à la fois (`EffetPonctuel.NOMBRE_MAX`) et aux reflets de la coop.
+
+## Livrés en plus (22/12/2026, dans le jeu depuis les étapes 468 à 470)
+- **Tempête de fuego**, « le cyclone de lave » (`tempete_fuego.glb`, `sol_fuego.glb`).
+- **Blaster**, « le rayon torsadé » (`rayon_blaster.glb`).
+- **Kirin, foudroiement**, « le pilier du ciel » (`pilier_kirin.glb`, `impact_kirin.glb`).

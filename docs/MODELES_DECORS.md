@@ -154,6 +154,9 @@ Ces pièces sont posées sur un piton de roche au-dessus de la mer de lave ; la 
 > 🔨 **À transmettre à l'atelier 3D.** Deux mondes tout neufs. Le jeu montre **déjà** une version simple de chaque pièce,
 > faite en code. Dès qu'un kit existe, ses pièces remplacent les simples toutes seules, **une par une** : on peut livrer
 > dans l'ordre qu'on veut, et relivrer le même fichier avec plus de pièces.
+>
+> ✅ **1re livraison, dans le jeu depuis l'étape 472 (22/12/2026)** : `porte_horlogerie`, `mur_cuivre`, `mur_tuyaux`,
+> `mur_rouages`, `porte_cirque`, `mur_toile`, `mur_rideau`, `mur_miroirs`. **Reste à faire : toutes les autres pièces.**
 
 **Deux nouveaux kits** : `decor_horlogerie.glb` et `decor_cirque.glb` (rangés dans `modeles/decors/`). Mêmes règles que
 les deux premières commandes : une pièce = un objet à la racine avec son **nom exact**, mètres du jeu, **origine au sol et

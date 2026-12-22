@@ -2052,10 +2052,19 @@ héros :
 
 - **Deux mondes à part : l'Horlogerie et le Cirque des cauchemars (étapes 460 à 467, demande du 22/12/2026)**. Choisis par la
   personne parmi 5 thèmes (`docs/IDEES_MONDES.md`). Règles :
-  - **Pas reliés aux portails** : « une règle spéciale pour y aller arrivera ». En attendant : hub → salle d'essai → pupitre →
-    « Visiter un monde à part ». La visite se finit au bout des 8 salles, sans boss, et ramène au hub.
+  - **La règle pour y aller (étape 471, demande du 22/12/2026)** : avec **14 salles parfaites** dans la partie (d'affilée ou non),
+    le portail du boss du monde en cours mène à **l'Horlogerie**, puis l'Horlogerie mène au **Cirque**. Choix faits en la
+    programmant, à confirmer par la personne :
+    - c'est un **détour** : après le Cirque, la partie reprend avec les mondes normaux qui restent. Si le boss vaincu était le
+      dernier (Volcan), le passage s'ouvre quand même, et la **victoire** vient après le Cirque ;
+    - la salle du boss compte : finie sans être touché, elle peut être la 14e ;
+    - tant qu'ils n'ont **pas de boss**, leur 8e salle ouvre directement le portail suivant (pas de coffre ni de bonus de boss) ;
+    - leurs ennemis ne sont **jamais plus faibles** que ceux des mondes déjà traversés (PV, dégâts, expérience) ;
+    - une fois par partie ; **jamais en coop** ; annonce violette à la 14e, compte « x / 14 » dans le menu Pause ;
+    - le duel du Marché noir (15 salles parfaites) reste possible, aussi dans ces mondes : dans ce cas, ni tapis ni projecteurs.
+  - On peut toujours les **visiter** : hub → salle d'essai → pupitre → « Visiter un monde à part » (8 salles, puis retour au hub).
   - **Pas de boss ni de mini-boss** : on les inventera ensemble.
-  - PV et expérience des ennemis **× 1,5** : provisoire, à revoir quand on saura à quel moment on y va.
+  - PV et expérience des ennemis **× 1,5** en visite ; dans une partie, au moins comme le monde d'avant (Crypte × 2, Volcan × 2,5).
   - **Pas en coop** pour l'instant.
   - **Modèles** : la personne voit avec l'atelier 3D. Le jeu montre des formes simples faites en code ; commandes :
     3e partie de `docs/MODELES_DECORS.md` (décors) et `docs/MODELES_ENNEMIS.md` (ennemis).

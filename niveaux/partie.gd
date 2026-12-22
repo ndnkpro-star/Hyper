@@ -497,23 +497,36 @@ func _ouvrir_les_portes_suivantes() -> void:
 		_afficher("Salle terminée ! Choisis une porte.")
 	if _proposer_duel(types):
 		_afficher("Salle terminée ! Le Marché noir t'attend...")
-	elif types.is_empty() and not en_visite:
-		_finir_un_monde_sans_boss()
-		return
-	elif types.is_empty():
-		_afficher("Fin de la visite : son boss n'existe pas encore.")
 	types_portes = types
 	ouvrir_portes()
 
 
-# La dernière salle d'un monde dont le boss n'est pas encore fait (l'Horlogerie, le Cirque) : le
-# portail du monde suivant s'ouvre tout de suite ; après le dernier monde, c'est la victoire.
-func _finir_un_monde_sans_boss() -> void:
-	types_portes = []
-	if index_monde < mondes.size() - 1:
+# La dernière salle d'un monde dont le boss n'est pas encore fait (l'Horlogerie, le Cirque) : une
+# seule porte. Elle mène au monde suivant ; à la victoire, après le dernier monde ; ou au hub, à la
+# fin d'une visite.
+func _ouvrir_la_sortie() -> void:
+	if not en_visite and index_monde < mondes.size() - 1:
 		_ouvrir_portail_monde_suivant(false)
+		return
+	var positions := salle_actuelle.positions_portes()
+	if positions.is_empty():
+		return
+	var sortie := scene_portail.instantiate() as Portail
+	if en_visite:
+		_afficher("Fin de la visite : son boss n'existe pas encore.")
+		sortie.destination = Portail.Destination.HUB
+		sortie.texte = "Fin de la visite\nRetour au hub"
 	else:
-		_gagner_la_partie()
+		_afficher("Monde terminé ! C'était le dernier.")
+		sortie.destination = Portail.Destination.SALLE
+		sortie.texte = "La sortie\nVictoire !"
+		sortie.couleur = COULEUR_OR_FIN_DE_SALLE
+		sortie.franchi.connect(_gagner_la_partie, CONNECT_DEFERRED)
+	sortie.delai_activation = 1.0
+	salle_actuelle.add_child(sortie)
+	sortie.global_position = positions[0]
+	sortie.habiller(PorteMonde.creer(monde.decor, sortie.couleur))
+	portes.append(sortie)
 
 
 # Le dernier monde est fini : la prime, puis l'écran de victoire.
@@ -624,15 +637,8 @@ func ouvrir_portes() -> void:
 	portes.clear()
 	var types := types_portes
 	var positions := salle_actuelle.positions_portes()
-	if types.is_empty() and not positions.is_empty():
-		var sortie := scene_portail.instantiate() as Portail
-		sortie.destination = Portail.Destination.HUB
-		sortie.texte = "Fin de la visite\nRetour au hub"
-		sortie.delai_activation = 1.0
-		salle_actuelle.add_child(sortie)
-		sortie.global_position = positions[0]
-		sortie.habiller(PorteMonde.creer(monde.decor, sortie.couleur))
-		portes.append(sortie)
+	if types.is_empty():
+		_ouvrir_la_sortie()
 	for i in mini(types.size(), positions.size()):
 		var porte := scene_portail.instantiate() as Portail
 		porte.destination = Portail.Destination.SALLE
@@ -759,6 +765,7 @@ func _ouvrir_portail_monde_suivant(boss_vaincu: bool) -> void:
 	# La porte du monde SUIVANT : on devine où elle mène.
 	porte.habiller(PorteMonde.creer(suivant.decor, porte.couleur))
 	porte.franchi.connect(_quand_portail_monde_franchi)
+	portes.append(porte)
 	# La récompense du boss : un coffre de statistique (un bonus général au choix), devant le portail.
 	if scene_coffre_boss != null and boss_vaincu:
 		var coffre := scene_coffre_boss.instantiate() as Node3D

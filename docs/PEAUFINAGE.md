@@ -584,9 +584,11 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   - **Carte postale** : 2,9 s à chaque monde ; pas en coop (les autres joueurs n'attendraient pas).
   - **Traces de pas** (Glacier) : celles du héros seulement, 9 s.
 - **Horlogerie et Cirque (étapes 460 à 467)**, à régler en jouant :
-  - **Difficulté** : × 1,5 pour les PV et l'expérience, valeur provisoire en attendant de savoir quand on y va.
+  - **Difficulté** : × 1,5 pour les PV et l'expérience, ou celle du monde le plus dur déjà traversé (étape 471). À vérifier en
+    jouant : 16 salles de plus dans la partie, et les dégâts des ennemis montent à chaque salle.
+  - **14 salles parfaites** : le nombre se règle dans `niveaux/partie.tscn`, nœud Partie (« Salles Parfaites Pour Mondes A Part »).
   - **Formes provisoires** des ennemis et des décors, en attendant l'atelier 3D ; elles restent en secours ensuite.
   - **Coop** : ces mondes ne sont pas prêts pour la coop (tapis, projecteurs, ressorts, copies de l'Illusionniste...).
-  - **Zango** : leurs ennemis ne sont pas encore dans son bestiaire (il liste les mondes de la partie).
-  - **Loterie, marché, duel** : comme dans une partie normale pendant la visite ; à décider avec la règle pour y aller.
+  - **Loterie, marché, duel** : comme dans les autres mondes. Maison de monstres : sans mini-boss (il n'existe pas encore).
+  - **Hauteur des murs** : les pans de l'atelier font 4 m, le jeu les ramène à 3 m comme partout (cadrans un peu ovales).
   - **Images de chargement** : aucune ne montre encore ces deux mondes.

@@ -87,7 +87,10 @@
   - `decors/` (étape 453) : les **décors des 4 mondes**, un kit par monde (`decor_ruines.glb` 16 pièces, `decor_crypte.glb` 9,
     `decor_glacier.glb` 7, `decor_volcan.glb` 2), sa palette à côté (`decor_<monde>_texture.png`), et les images des vitraux
     dans `decors/images/`. Commande et liste des pièces : `docs/MODELES_DECORS.md`. Un objet à la racine = une pièce (le jeu la
-    demande par son nom) ; ses enfants `Glace`, `Lave`, `Verre`, `Grille`, `Feuillage` ont une matière ou un rôle à part.
+    demande par son nom) ; ses enfants `Glace`, `Lave`, `Verre`, `Grille`, `Feuillage`, `Lueur` ont une matière ou un rôle à part.
+    Étape 472 : `decor_horlogerie.glb` et `decor_cirque.glb` (la porte et 3 murs chacun ; le reste viendra dans les mêmes fichiers).
+  - `effets/sorts/` (étapes 468 à 470) : `tempete_fuego.glb` (`Naissance`, `Tourne` en boucle, `Fin`) et `sol_fuego.glb`
+    (tornade), `rayon_blaster.glb` (`Tir`, 28 m de long), `pilier_kirin.glb` (`Foudre`) et `impact_kirin.glb` (`Impact`).
 
 Les modèles KayKit sont provisoires : ils seront remplacés par ceux faits dans Blender.
 
