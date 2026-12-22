@@ -3,7 +3,8 @@
 # devant lui (il est tiré contre lui et ne peut plus agir), puis le LANCE sur un autre ennemi
 # (le plus proche, de préférence devant ; sinon droit devant). À l'arrivée, le lancé et tous les
 # ennemis autour prennent le coup de la spéciale et sont sonnés (ChuteLutte).
-# Sur un boss (ou mini-boss) : pas de prise, mais un coup très fort (× « facteur_boss »).
+# Sur un boss (ou mini-boss) : pas de prise, mais un coup très fort (× « facteur_boss »). S'il est
+# ÉTOURDI (étape 440) : ce coup très fort, ET la prise : il est lancé comme un autre.
 # Personne à attraper : la spéciale est rendue tout de suite.
 # Étape 431 : le lancer est un IPPON (animation de l'atelier 3D, si le modèle l'a) : pendant la
 # saisie, l'ennemi est amené DERRIÈRE le héros (du côté opposé à l'arrivée), puis il le charge sur
@@ -87,6 +88,12 @@ func frapper() -> void:
 		_poser_effet(cible.global_position)
 		finir_la_frappe()
 		return
+	if cible is Boss:
+		# Un boss étourdi : le coup très fort d'abord, puis il est soulevé et lancé.
+		frapper_ennemi(cible, attaque, joueur.global_position, attaque.degats * facteur_boss)
+		if not is_instance_valid(cible) or cible.etat == Ennemi.Etat.MORT:
+			finir_la_frappe()
+			return
 	prise = cible
 	if statut_prise != null:
 		prise.statuts.appliquer(statut_prise, null)
@@ -168,7 +175,7 @@ func _lancer() -> void:
 	jouer_animation(animation_lancer, Attaque.Geste.LANCER, 0.35)
 	var sens := _au_sol(arrivee - depart)
 	var distance := maxf(sens.length(), 1.5)
-	ProjectionEnnemi.projeter(lance, sens, distance, joueur)
+	ProjectionEnnemi.projeter(lance, sens, distance, joueur, false, true)
 	ChuteLutte.suivre(lance, self, distance)
 	finir_la_frappe()
 
@@ -223,7 +230,7 @@ func _lacher() -> void:
 	if sens.length() < 0.1:
 		sens = sens_ippon
 	var distance := maxf(sens.length(), 1.5)
-	ProjectionEnnemi.projeter(lance, sens, distance, joueur)
+	ProjectionEnnemi.projeter(lance, sens, distance, joueur, false, true)
 	ChuteLutte.suivre(lance, self, distance)
 	finir_la_frappe()
 

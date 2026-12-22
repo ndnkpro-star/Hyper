@@ -558,6 +558,14 @@ func _quand_kirin_brise() -> void:
 	mise_en_scene.montrer_le_break()
 
 
+# Étourdi par le BREAK, il peut être projeté ; pendant qu'il canalise Kirin, jamais (rien ne
+# l'arrête).
+func temps_etourdi() -> float:
+	if _canalise():
+		return 0.0
+	return maxf(super(), etourdi_force)
+
+
 # L'étourdissement du break dure exactement 3 s : ni moins (son compte est tenu à 0), ni plus
 # (à la fin, les statuts qui l'immobilisent encore sont retirés).
 func _tenir_l_etourdissement(delta: float) -> void:

@@ -5,8 +5,10 @@
 # l'ennemi qui le déplace : son recul, Ennemi.repousser).
 # Qui projette : un coup dont l'attaque a « projection » > 0 (la Boule de feu : ReactionCoup
 # appelle projeter() après le coup), et la Ruée d'orage (l'ennemi traîné est lancé à la fin).
-# Les boss, mini-boss et morceaux de boss ne sont pas projetés... sauf si le coup les a achevés :
-# un ennemi vaincu est toujours projeté (son corps vole, sans physique, jusqu'au 1er mur).
+# Un ennemi vaincu est toujours projeté (son corps vole, sans physique, jusqu'au 1er mur).
+# Boss et mini-boss (étape 440, demande du 22/12/2026) : seulement pendant qu'ils sont ÉTOURDIS
+# (voir etourdi_restant) ; ils volent alors aussi loin que les autres. Debout, ils ne bougent pas.
+# Les morceaux de boss (anneaux du Serpent, statues, miroirs) ne sont jamais projetés.
 # Un nœud « ProjectionEnnemi » est ajouté à l'ennemi la 1re fois (puis réutilisé).
 # Étape 430 : il retient QUI l'a projeté, QUAND, et si c'était un coup du combo du héros : la
 # Poursuite lunaire (spéciale du Taijutsu) cherche ainsi le dernier ennemi projeté par le héros
@@ -22,6 +24,10 @@ const HAUTEUR_MIN: float = 0.5
 const HAUTEUR_MAX: float = 1.6
 ## Un corps vaincu s'arrête à cette distance (m) d'un mur.
 const MARGE_MUR: float = 0.5
+## Les statuts d'un vrai étourdissement. (Pas « Projeté » ni « En l'air » : sinon une projection
+## en permettrait une autre, sans fin.)
+const TAG_ETOURDI: StringName = &"etourdi"
+const TAGS_SONNE: Array[StringName] = [&"sonne", &"groggy"]
 ## Hauteur (m) du rayon qui cherche les murs devant un corps vaincu.
 const HAUTEUR_RAYON: float = 0.6
 
@@ -41,7 +47,8 @@ var moment: int = 0
 var par_un_combo: bool = false
 
 
-# Peut-on projeter cet ennemi ? Vaincu : oui (sauf un morceau de boss) ; vivant : pas un boss.
+# Peut-on projeter cet ennemi ? Vaincu : oui (sauf un morceau de boss) ; un boss vivant :
+# seulement étourdi.
 static func peut_projeter(cible: Ennemi) -> bool:
 	if not is_instance_valid(cible):
 		return false
@@ -49,14 +56,38 @@ static func peut_projeter(cible: Ennemi) -> bool:
 		return false
 	if cible.etat == Ennemi.Etat.MORT:
 		return true
-	return not cible is Boss and cible.peut_etre_touche()
+	if cible is Boss and (cible as Boss).temps_etourdi() <= 0.0:
+		return false
+	return cible.peut_etre_touche()
+
+
+## Le temps (s) qu'il reste à cet ennemi à être étourdi (0 = il ne l'est pas) : le statut Étourdi,
+## ou bien Sonné / Groggy quand ce n'est pas le héros qui l'a posé (un boss qui se cogne contre un
+## mur, la Dame éteinte par l'eau, le Porte-dalle sans sa dalle...). Le petit « Sonné » d'une
+## collision, lui, ne compte pas.
+static func etourdi_restant(cible: Ennemi) -> float:
+	if not is_instance_valid(cible) or cible.etat == Ennemi.Etat.MORT:
+		return 0.0
+	var reste := 0.0
+	var etourdi := cible.statuts.actifs.get(TAG_ETOURDI) as Statuts.StatutActif
+	if etourdi != null:
+		reste = etourdi.temps_restant
+	for tag in TAGS_SONNE:
+		var sonne := cible.statuts.actifs.get(tag) as Statuts.StatutActif
+		if sonne == null or (is_instance_valid(sonne.source) and sonne.source is Joueur):
+			continue
+		reste = maxf(reste, sonne.temps_restant)
+	return reste
 
 
 # Projette « cible » dans le sens « sens » (au sol), sur « distance » m. « par_combo » : c'est un
-# coup du combo du héros qui l'a projeté (ReactionCoup le dit).
+# coup du combo du héros qui l'a projeté (ReactionCoup le dit). « tenu » : le héros le tenait déjà
+# (Prise de lutte, Ruée d'orage) : il part même si son étourdissement vient de finir.
 static func projeter(cible: Ennemi, sens: Vector3, distance: float, source: Node3D = null,
-		par_combo: bool = false) -> void:
-	if distance <= 0.0 or not peut_projeter(cible):
+		par_combo: bool = false, tenu: bool = false) -> void:
+	if distance <= 0.0 or not is_instance_valid(cible):
+		return
+	if not peut_projeter(cible) and not (tenu and cible.peut_etre_touche()):
 		return
 	var direction := Vector3(sens.x, 0.0, sens.z)
 	if direction.length() < 0.01:
@@ -126,7 +157,11 @@ func _commencer(direction: Vector3, distance: float, source: Node3D) -> void:
 		depart = ennemi.global_position
 		arrivee = _point_d_arrivee(direction, distance)
 	else:
-		ennemi.repousser(direction * vitesse, source)
+		# Un boss résiste aux reculs (repousser() les réduit) : étourdi, il vole quand même.
+		var elan := vitesse
+		if ennemi is Boss:
+			elan /= maxf(1.0 - ennemi.resistance_recul, 0.05)
+		ennemi.repousser(direction * elan, source)
 		# Sonné pendant le vol (il n'attaque pas, ne marche pas).
 		var en_plus := duree + 0.15 - STATUT_PROJETE.duree
 		ennemi.statuts.appliquer(STATUT_PROJETE, null, null, 1, en_plus)

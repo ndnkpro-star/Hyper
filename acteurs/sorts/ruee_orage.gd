@@ -175,7 +175,7 @@ func _toucher_en_chemin() -> void:
 			continue
 		deja_touches[cle] = true
 		frapper_ennemi(ennemi, attaque_traversee, ici - direction)
-		# Le 1er ennemi qu'on peut projeter est attrapé (un boss seulement si le coup l'a achevé).
+		# Le 1er ennemi qu'on peut projeter est attrapé (un boss : étourdi, ou achevé par ce coup).
 		if prise == null and projection_fin > 0.0 and ProjectionEnnemi.peut_projeter(ennemi):
 			_attraper(ennemi)
 	_foudroyer_les_voisins(ici)
@@ -225,7 +225,7 @@ func _exploser() -> void:
 		frapper_ennemi(ennemi, sort.attaque, arrivee)
 	# L'ennemi traîné est lancé loin devant (vaincu par l'explosion : son corps vole aussi).
 	if prise != null and is_instance_valid(prise):
-		ProjectionEnnemi.projeter(prise, direction, projection_fin, joueur)
+		ProjectionEnnemi.projeter(prise, direction, projection_fin, joueur, false, true)
 	prise = null
 	var parent := lieu_des_effets()
 	var haut := Vector3.UP * HAUTEUR_TRAIT

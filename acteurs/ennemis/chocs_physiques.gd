@@ -4,7 +4,7 @@
 # s'échangent leur élan, comme deux boules de billard un peu molles :
 # - chacun a une MASSE (masse()) : le volume de son corps (Ennemi.echelle_corps), × 1,5 pour une
 #   élite, plus lourd s'il résiste aux reculs (resistance_recul) ; un boss ne bouge pas (masse
-#   « infinie ») : le projeté rebondit dessus ;
+#   « infinie ») : le projeté rebondit dessus, sauf s'il est étourdi (étape 440) ;
 # - au choc, seule compte la vitesse le long de la ligne qui relie leurs centres : celui qui
 #   arrive pousse l'autre (une « impulsion », d'autant plus forte que le choc est rapide) ; la
 #   vitesse de côté ne change pas (il continue de glisser de côté) ;

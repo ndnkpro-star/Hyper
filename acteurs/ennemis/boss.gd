@@ -252,6 +252,12 @@ func _toucher_les_cibles() -> void:
 	super()
 
 
+## Le temps (s) qu'il lui reste à être étourdi (0 = il est debout). Étourdi, un boss peut être
+## PROJETÉ comme un autre ennemi (étape 440, voir ProjectionEnnemi.peut_projeter).
+func temps_etourdi() -> float:
+	return ProjectionEnnemi.etourdi_restant(self)
+
+
 # Lance les projectiles de l'attaque en cours, en éventail (réglages de l'Attaque :
 # « Nombre Projectiles », « Ecart Projectiles »).
 func _tirer_projectiles() -> void:

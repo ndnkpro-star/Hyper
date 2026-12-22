@@ -82,7 +82,7 @@ script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Étourdi"
 icone = ""
-texte = "Il ne bouge plus et n'attaque plus pendant 1,5 s (5 charges de foudre, ou le Coup de pommeau de l'épée). Les boss et mini-boss aussi (il leur faut plus de charges) : leur attaque en cours s'arrête net. Ensuite, l'ennemi « Résiste » aux étourdissements pendant 10 s. Toi aussi, tu peux être étourdi, si les élémentaires de foudre te chargent. L'objet Coup de grâce double les dégâts de tes coups sur un ennemi étourdi."
+texte = "Il ne bouge plus et n'attaque plus pendant 1,5 s (5 charges de foudre, ou le Coup de pommeau de l'épée). Les boss et mini-boss aussi (il leur faut plus de charges) : leur attaque en cours s'arrête net, et ils peuvent alors être PROJETÉS. Ensuite, l'ennemi « Résiste » aux étourdissements pendant 10 s. Toi aussi, tu peux être étourdi, si les élémentaires de foudre te chargent. L'objet Coup de grâce double les dégâts de tes coups sur un ennemi étourdi."
 
 [sub_resource type="Resource" id="Entree_10"]
 script = ExtResource("2_entree")
@@ -888,7 +888,7 @@ script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Projeté"
 icone = ""
-texte = "Un ennemi projeté vole en arrière, d'un coup (la Boule de feu, la Ruée d'orage, la Paume du dragon, le Retourné acrobatique, le Pied volant, la Prise de lutte). S'il heurte un autre ennemi (coups du Taijutsu), les deux prennent des dégâts et sont sonnés. La Poursuite lunaire (Taijutsu) rattrape le dernier ennemi projeté et l'arrête net. Un boss ou un mini-boss n'est jamais projeté... sauf si ce coup l'a vaincu : il s'envole alors jusqu'au premier mur."
+texte = "Un ennemi projeté vole en arrière, d'un coup (la Boule de feu, la Ruée d'orage, la Paume du dragon, le Retourné acrobatique, la Prise de lutte). S'il heurte un autre ennemi (coups du Taijutsu), les deux prennent des dégâts et sont sonnés. La Poursuite lunaire (Taijutsu) rattrape le dernier ennemi projeté et l'arrête net. Un BOSS ou un mini-boss ne peut être projeté que pendant qu'il est ÉTOURDI (charges de foudre, Coup de pommeau, un mur qu'il percute, le BREAK du Marché noir...), ou si le coup l'a vaincu."
 
 [sub_resource type="Resource" id="Entree_124"]
 script = ExtResource("2_entree")
