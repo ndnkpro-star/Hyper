@@ -742,7 +742,9 @@ func _materiau(forme: Mesh, piece: PieceDecor, contour: bool) -> Material:
 	var source := forme.surface_get_material(0) as BaseMaterial3D
 	var repeindre := piece.kit == decor.kit and not decor.palette.is_empty()
 	var lueurs := decor.lueurs if piece.kit == decor.kit else decor.lueurs_kit_en_plus
-	if not ResourceLoader.exists(lueurs):
+	# Les pièces de l'atelier 3D ont leur propre palette : l'image des lueurs d'un autre kit
+	# ferait briller n'importe quelle couleur (ce qui brille chez elles est une partie à part).
+	if piece.kit == decor.kit_atelier or not ResourceLoader.exists(lueurs):
 		lueurs = ""
 	var cle := "%d|%s|%s|%s|%s" % [
 		source.get_instance_id() if source != null else 0,

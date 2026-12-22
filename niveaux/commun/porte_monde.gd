@@ -14,12 +14,16 @@ const HAUTEUR_TEXTE: float = 4.1
 ## La montée hors du sol : sa durée (s) et sa profondeur de départ (m).
 const DUREE_MONTEE: float = 0.7
 const PROFONDEUR: float = 3.9
-## La hauteur (m) dont se lève la grille, si la porte en a une.
+## La hauteur (m) dont se lève la grille, si la porte en a une. Elle rentre dans la pierre de
+## l'arche : le haut de ses barreaux ne dépasse jamais HAUT_GRILLE.
 const LEVEE_GRILLE: float = 2.3
+const HAUT_GRILLE: float = 3.3
 const TAILLE_VOILE := Vector2(1.75, 2.55)
 
 var grille: Node3D = null
 var hauteur_grille: float = 0.0
+# Le haut de la grille quand elle est baissée (m).
+var sommet_grille: float = HAUT_GRILLE
 var voile := ShaderMaterial.new()
 
 
@@ -36,6 +40,9 @@ static func creer(decor: DecorMonde, couleur: Color) -> PorteMonde:
 	porte.grille = modele.get_node_or_null(^"Grille") as Node3D
 	if porte.grille != null:
 		porte.hauteur_grille = porte.grille.position.y
+		var forme := porte.grille as MeshInstance3D
+		if forme != null:
+			porte.sommet_grille = forme.get_aabb().end.y
 	porte._tendre_le_voile(couleur)
 	return porte
 
@@ -51,7 +58,10 @@ func _ready() -> void:
 func allumer(avancement: float) -> void:
 	voile.set_shader_parameter("allumage", avancement)
 	if grille != null:
-		grille.position.y = hauteur_grille + LEVEE_GRILLE * smoothstep(0.35, 1.0, avancement)
+		var levee := LEVEE_GRILLE * smoothstep(0.35, 1.0, avancement)
+		grille.position.y = hauteur_grille + levee
+		# Plus elle monte, moins il en reste sous la pierre : on la raccourcit d'autant.
+		grille.scale.y = clampf((HAUT_GRILLE - levee) / maxf(sommet_grille, 0.1), 0.1, 1.0)
 
 
 func _tendre_le_voile(couleur: Color) -> void:

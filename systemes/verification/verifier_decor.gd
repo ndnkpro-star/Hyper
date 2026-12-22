@@ -103,6 +103,7 @@ func _verifier() -> void:
 	for chemin_monde in MONDES:
 		_essayer_le_monde(chemin_monde)
 	await _traverser_les_mondes()
+	_verifier_les_kits_de_l_atelier()
 	printerr("VERIF fin")
 	_quitter()
 
@@ -504,6 +505,23 @@ func _traverser_les_mondes() -> void:
 		salles_avant += int(monde.get("nombre_salles"))
 	if is_instance_valid(joueur):
 		joueur.set("invulnerable", false)
+
+
+# Les décors livrés par l'atelier 3D (étape 453) : combien de pièces ont été lues dans chaque kit,
+# et lesquelles sont encore des versions provisoires faites en code (aucune, si tout est livré).
+func _verifier_les_kits_de_l_atelier() -> void:
+	var par_kit: Dictionary = {}
+	var pieces: Dictionary = (load(CONSTRUCTEUR) as Script).get("_pieces")
+	for nom: String in pieces:
+		var piece: Object = pieces[nom]
+		if piece == null:
+			continue
+		var kit := str(piece.get("kit")).get_file()
+		if kit.begins_with("decor_") or kit == "provisoire":
+			par_kit[kit] = str(par_kit.get(kit, "")) + " " + nom
+	for kit: String in par_kit:
+		var noms: String = par_kit[kit]
+		printerr("VERIF atelier, ", kit, " : ", noms.split(" ", false).size(), " pièces :", noms)
 
 
 func _attendre(duree: float) -> void:

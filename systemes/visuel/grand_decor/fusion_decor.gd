@@ -57,31 +57,27 @@ static func _listes_de(forme: Mesh) -> Array:
 
 
 # Une forme venue d'un fichier : on la relit une fois, et on déroule ses triangles (dans un
-# fichier, deux triangles voisins partagent leurs points).
+# fichier, deux triangles voisins partagent leurs points). Le SurfaceTool de Godot fait ce travail
+# bien plus vite qu'une boucle écrite ici.
 static func _relire(forme: Mesh) -> Array:
-	var source := forme.surface_get_arrays(0)
-	var sommets: PackedVector3Array = source[Mesh.ARRAY_VERTEX]
-	var ordre := PackedInt32Array()
-	if source[Mesh.ARRAY_INDEX] != null:
-		ordre = source[Mesh.ARRAY_INDEX]
-	else:
-		ordre = PackedInt32Array(range(sommets.size()))
-	var listes: Array = []
-	listes.resize(Mesh.ARRAY_MAX)
-	var nouveaux := PackedVector3Array()
-	var droites := PackedVector3Array()
-	var teintes := PackedColorArray()
-	var cases := PackedVector2Array()
-	var a_des_normales := source[Mesh.ARRAY_NORMAL] != null
-	var a_des_couleurs := source[Mesh.ARRAY_COLOR] != null
-	var a_des_images := source[Mesh.ARRAY_TEX_UV] != null
-	for i in ordre:
-		nouveaux.append(sommets[i])
-		droites.append(source[Mesh.ARRAY_NORMAL][i] if a_des_normales else Vector3.UP)
-		teintes.append(source[Mesh.ARRAY_COLOR][i] if a_des_couleurs else Color.WHITE)
-		cases.append(source[Mesh.ARRAY_TEX_UV][i] if a_des_images else Vector2.ZERO)
-	listes[Mesh.ARRAY_VERTEX] = nouveaux
-	listes[Mesh.ARRAY_NORMAL] = droites
-	listes[Mesh.ARRAY_COLOR] = teintes
-	listes[Mesh.ARRAY_TEX_UV] = cases
+	var outil := SurfaceTool.new()
+	outil.create_from(forme, 0)
+	outil.deindex()
+	var listes := outil.commit_to_arrays()
+	var nombre := (listes[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+	# Ce que la forme n'a pas : une valeur neutre (la fusion attend quatre listes complètes).
+	if listes[Mesh.ARRAY_NORMAL] == null:
+		var droites := PackedVector3Array()
+		droites.resize(nombre)
+		droites.fill(Vector3.UP)
+		listes[Mesh.ARRAY_NORMAL] = droites
+	if listes[Mesh.ARRAY_COLOR] == null:
+		var teintes := PackedColorArray()
+		teintes.resize(nombre)
+		teintes.fill(Color.WHITE)
+		listes[Mesh.ARRAY_COLOR] = teintes
+	if listes[Mesh.ARRAY_TEX_UV] == null:
+		var cases := PackedVector2Array()
+		cases.resize(nombre)
+		listes[Mesh.ARRAY_TEX_UV] = cases
 	return listes

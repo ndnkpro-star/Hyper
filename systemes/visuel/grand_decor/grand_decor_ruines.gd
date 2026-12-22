@@ -125,17 +125,13 @@ func _creuser_le_bassin(chantier: ConstructeurDecor) -> void:
 
 func _border_le_bassin(chantier: ConstructeurDecor, lieu: Vector3, demi: Vector2) -> void:
 	for cote: float in [-1.0, 1.0]:
-		var long := Basis.from_scale(Vector3(demi.x, 1.0, 1.0))
-		chantier.poser("margelle_droite", Transform3D(long, lieu + Vector3(0.0, 0.0,
-				cote * demi.y)))
-		var travers := Basis(Vector3.UP, PI / 2.0) * Basis.from_scale(Vector3(demi.y, 1.0, 1.0))
-		chantier.poser("margelle_droite", Transform3D(travers, lieu + Vector3(cote * demi.x, 0.0,
-				0.0)))
+		_aligner_des_margelles(chantier, lieu + Vector3(0.0, 0.0, cote * demi.y), 0.0, demi.x)
+		_aligner_des_margelles(chantier, lieu + Vector3(cote * demi.x, 0.0, 0.0), PI / 2.0, demi.y)
 		for autre: float in [-1.0, 1.0]:
 			var coin := lieu + Vector3(cote * demi.x, 0.0, autre * demi.y)
 			chantier.poser("margelle_angle", Transform3D(Basis(), coin))
 	for i in 5:
-		var dans := Vector3(chantier.hasard.randf_range(-0.72, 0.72) * demi.x, 0.06,
+		var dans := Vector3(chantier.hasard.randf_range(-0.72, 0.72) * demi.x, 0.08,
 			chantier.hasard.randf_range(-0.68, 0.68) * demi.y)
 		var tour := Basis(Vector3.UP, chantier.hasard.randf_range(0.0, TAU))
 		tour = tour.scaled(Vector3.ONE * chantier.hasard.randf_range(0.85, 1.25))
@@ -144,6 +140,19 @@ func _border_le_bassin(chantier: ConstructeurDecor, lieu: Vector3, demi: Vector2
 	for coin: Vector2 in [Vector2(-0.8, -0.72), Vector2(0.84, -0.66)]:
 		var place := lieu + Vector3(coin.x * demi.x, 0.0, coin.y * demi.y)
 		chantier.poser("roseaux", Transform3D(Basis(Vector3.UP, coin.x * 3.0), place), false, false)
+
+
+# Un bord du bassin : des pierres de 2 m bout à bout, juste un peu étirées pour tomber juste.
+func _aligner_des_margelles(
+	chantier: ConstructeurDecor, milieu: Vector3, angle: float, demi: float
+) -> void:
+	var tour := Basis(Vector3.UP, angle)
+	var nombre := maxi(roundi(demi), 1)
+	var pas := demi * 2.0 / nombre
+	for i in nombre:
+		var lieu := milieu + tour * Vector3((i + 0.5) * pas - demi, 0.0, 0.0)
+		var taille := Basis.from_scale(Vector3(pas / 2.0, 1.0, 1.0))
+		chantier.poser("margelle_droite", Transform3D(tour * taille, lieu))
 
 
 # Une fresque sur un ou deux pans de mur encore hauts (loin des portes).
@@ -158,7 +167,7 @@ func _accrocher_les_fresques(chantier: ConstructeurDecor) -> void:
 		var place := Transform3D(pan.basis, Vector3(pan.origin.x, chantier.centre.y, pan.origin.z))
 		if chantier._pres_d_une_porte(pan.origin, 2.2) or chantier._mur_est_pris(pan.origin, 1.3):
 			continue
-		chantier.poser(fresques[posees], place, false, false)
+		chantier.poser(fresques[posees], place, true, false)
 		chantier.murs_pris.append(Vector3(pan.origin.x, pan.origin.z, 1.4))
 		posees += 1
 
