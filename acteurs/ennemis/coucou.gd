@@ -1,0 +1,223 @@
+# coucou.gd
+# Le COUCOU de l'Horlogerie (étape 463) : une horloge posée contre un mur, qui ne bouge pas.
+# - Son aiguille fait un tour en « periode » secondes. Fermée, l'horloge ne craint aucun coup.
+# - À midi, la petite porte s'ouvre : l'oiseau jaillit au bout de son ressort et tire des salves
+#   de rouages sur le héros. C'est le seul moment où on peut le blesser.
+# - Tous les Coucous de la salle sont à la même heure : ils sortent ensemble.
+# - Étourdi pendant qu'il est dehors, il ne peut plus rentrer tant que l'étourdissement dure.
+class_name Coucou
+extends Ennemi
+
+const GROUPE: StringName = &"coucous"
+const COULEUR_COUCOU := Color(0.55, 0.85, 1.0)
+const COULEUR_BOIS := Color(0.75, 0.58, 0.42)
+const INTERVALLE_FERME: float = 0.35
+# La porte ronde (dans le repère de l'horloge), et où va l'oiseau quand il sort.
+const PLACE_PORTE := Vector3(0.0, 1.95, -0.2)
+const SORTIE_OISEAU: float = 0.62
+const PLACE_CADRAN := Vector3(0.0, 1.55, -0.36)
+# L'horloge se pose contre le mur le plus proche, à cette distance (m) de sa surface.
+const ECART_MUR: float = 0.42
+const PORTEE_MUR: float = 16.0
+# Deux horloges gardent cette distance entre elles (m).
+const ECART_COUCOUS: float = 2.4
+# L'annonce : l'horloge tremble pendant ce temps (s) avant midi.
+const DUREE_ANNONCE: float = 0.8
+const RETARD_MAX: float = 0.2
+
+## Temps (s) entre deux sorties, et temps passé dehors.
+@export var periode: float = 6.5
+@export var duree_dehors: float = 2.6
+## Moments des salves (s) après la sortie, et nombre de rouages par salve.
+@export var moments_des_salves: PackedFloat32Array = PackedFloat32Array([0.45, 1.1, 1.75])
+@export var rouages_par_salve: int = 3
+@export var ecart_des_rouages: float = 18.0
+
+## L'heure de l'horloge (s) : 0 = l'oiseau vient de sortir.
+var heure: float = 0.0
+var dehors: bool = false
+var salves_tirees: int = 0
+var temps_avant_ferme: float = 0.0
+var pose_contre_le_mur: bool = false
+var oiseau: MeshInstance3D = null
+var aiguille: MeshInstance3D = null
+
+
+func _ready() -> void:
+	super()
+	# À l'heure des autres ; la première horloge commence juste après une sortie.
+	heure = duree_dehors
+	var autre := get_tree().get_first_node_in_group(GROUPE) as Coucou
+	if autre != null:
+		heure = autre.heure
+	add_to_group(GROUPE)
+	var silhouette := get_node_or_null("CorpsProvisoire") as CorpsProvisoire
+	if silhouette != null and modele_anime == null:
+		oiseau = silhouette.ajouter(
+			CorpsHorlogerie.oiseau().fermer(FormesDecor.materiau_toon(true)), PLACE_PORTE)
+		oiseau.scale = Vector3.ONE * 0.01
+		# L'horloge s'anime toute seule (voir _animer) : pas de marionnette.
+		silhouette.set_process(false)
+		var trait_noir := BoxMesh.new()
+		trait_noir.size = Vector3(0.045, 0.2, 0.02)
+		aiguille = MeshInstance3D.new()
+		aiguille.mesh = trait_noir
+		aiguille.material_override = _matiere_de_l_aiguille()
+		aiguille.position = PLACE_CADRAN
+		corps.add_child(aiguille)
+
+
+func _matiere_de_l_aiguille() -> StandardMaterial3D:
+	var matiere := StandardMaterial3D.new()
+	matiere.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	matiere.albedo_color = Color(0.75, 0.1, 0.12)
+	return matiere
+
+
+func _physics_process(delta: float) -> void:
+	if miroir:
+		super(delta)
+		heure = fmod(heure + delta, periode)
+		_animer(delta)
+		return
+	if not pose_contre_le_mur:
+		pose_contre_le_mur = true
+		_se_poser_contre_un_mur()
+	super(delta)
+	if etat == Etat.MORT:
+		return
+	temps_avant_ferme = maxf(temps_avant_ferme - delta, 0.0)
+	heure += delta
+	if heure >= periode:
+		heure = 0.0
+		salves_tirees = 0
+	var voulu := heure < duree_dehors
+	# Étourdi dehors, il ne peut pas rentrer.
+	if dehors and statuts.est_immobilise():
+		voulu = true
+	if voulu != dehors and temps_apparition <= 0.0:
+		dehors = voulu
+		if dehors:
+			ChiffreDegats.afficher_texte(self, "Coucou !", COULEUR_COUCOU)
+	_animer(delta)
+
+
+# Il ne bouge pas et ne se tourne pas ; quand il est dehors, il tire ses salves à l'heure dite.
+func _poursuivre(_delta: float) -> Vector3:
+	if not dehors or cible == null or heure >= duree_dehors:
+		return Vector3.ZERO
+	if salves_tirees < moments_des_salves.size() and heure >= moments_des_salves[salves_tirees]:
+		# (Une salve en retard, ex. il était étourdi à ce moment-là, est perdue.)
+		if heure - moments_des_salves[salves_tirees] < RETARD_MAX:
+			_tirer_une_salve()
+		salves_tirees += 1
+	return Vector3.ZERO
+
+
+func _choisir_attaque(_distance: float) -> Attaque:
+	return null
+
+
+func _tirer_une_salve() -> void:
+	if attaque == null or attaque.scene_projectile == null:
+		return
+	var depart := corps.to_global(PLACE_PORTE + Vector3.FORWARD * SORTIE_OISEAU)
+	# Les tirs volent à plat, à hauteur du héros.
+	depart.y = global_position.y + 1.0
+	var vers := cible.global_position - depart
+	vers.y = 0.0
+	if vers.length() < 0.1:
+		vers = direction_regard()
+	for i in rouages_par_salve:
+		var angle := deg_to_rad(ecart_des_rouages) * (i - (rouages_par_salve - 1) * 0.5)
+		var rouage := attaque.scene_projectile.instantiate() as Projectile
+		rouage.attaque = attaque
+		rouage.source = self
+		rouage.direction = vers.normalized().rotated(Vector3.UP, angle)
+		rouage.position = (get_parent() as Node3D).to_local(depart)
+		get_parent().add_child(rouage)
+
+
+# Fermée, l'horloge ne craint rien.
+func recevoir_coup(coup: Coup) -> void:
+	if etat != Etat.MORT and temps_apparition <= 0.0 and not dehors:
+		if temps_avant_ferme <= 0.0:
+			temps_avant_ferme = INTERVALLE_FERME
+			ChiffreDegats.afficher_texte(self, "Fermé", COULEUR_BOIS)
+		return
+	super(coup)
+
+
+func appliquer_element(element: Element, source: Node3D, nombre_cumuls: int = 1) -> void:
+	if dehors:
+		super(element, source, nombre_cumuls)
+
+
+# Coop : dedans ou dehors.
+func etat_special() -> int:
+	return 1 if dehors else 0
+
+
+func recevoir_etat_special(code: int) -> void:
+	if code == 1 and not dehors:
+		heure = 0.0
+	dehors = code == 1
+
+
+# L'aiguille avance ; avant midi l'horloge tremble ; l'oiseau sort et rentre.
+func _animer(delta: float) -> void:
+	if oiseau == null:
+		return
+	aiguille.rotation.z = -TAU * heure / periode
+	var avant_midi := periode - heure
+	corps.rotation.z = 0.0
+	if avant_midi < DUREE_ANNONCE:
+		corps.rotation.z = sin(heure * 60.0) * 0.035 * (1.0 - avant_midi / DUREE_ANNONCE)
+	var poids := 1.0 - exp(-(20.0 if dehors else 9.0) * delta)
+	var sortie := oiseau.scale.x
+	sortie = lerpf(sortie, 1.0 if dehors else 0.01, poids)
+	oiseau.scale = Vector3.ONE * sortie
+	oiseau.position = PLACE_PORTE + Vector3.FORWARD * SORTIE_OISEAU * sortie
+	oiseau.position.y += sin(heure * 14.0) * 0.03 * sortie
+
+
+# --- Sa place, contre un mur ---------------------------------------------------------------
+
+# Le mur le plus proche, au nord, à l'ouest ou à l'est (pas au sud : on ne verrait que son dos).
+func _se_poser_contre_un_mur() -> void:
+	var espace := get_world_3d().direct_space_state
+	var depart := global_position + Vector3.UP
+	var meilleur := PORTEE_MUR
+	var place := Vector3.INF
+	var dos := Vector3.FORWARD
+	for direction: Vector3 in [Vector3.FORWARD, Vector3.LEFT, Vector3.RIGHT]:
+		var requete := PhysicsRayQueryParameters3D.create(
+			depart, depart + direction * PORTEE_MUR, 1, [get_rid()])
+		var touche := espace.intersect_ray(requete)
+		if touche.is_empty() or not touche["collider"] is StaticBody3D:
+			continue
+		var normale: Vector3 = touche["normal"]
+		var distance := depart.distance_to(touche["position"])
+		if absf(normale.y) > 0.3 or distance >= meilleur:
+			continue
+		if _trop_pres_d_un_autre(touche["position"]):
+			continue
+		meilleur = distance
+		place = touche["position"]
+		dos = -Vector3(normale.x, 0.0, normale.z).normalized()
+	if place == Vector3.INF:
+		return
+	var sol := global_position.y
+	global_position = place - dos * ECART_MUR
+	global_position.y = sol
+	# Dos au mur : elle regarde (vers -Z) vers la salle.
+	rotation.y = atan2(dos.x, dos.z)
+
+
+func _trop_pres_d_un_autre(point: Vector3) -> bool:
+	for noeud in get_tree().get_nodes_in_group(GROUPE):
+		var autre := noeud as Coucou
+		if autre != self and autre.pose_contre_le_mur \
+				and autre.global_position.distance_to(point) < ECART_COUCOUS:
+			return true
+	return false

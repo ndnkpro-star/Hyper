@@ -5,8 +5,8 @@
 class_name DessinsRouages
 extends RefCounted
 
-const LAITON := Color(0.9, 0.66, 0.3)
-const CUIVRE := Color(0.79, 0.45, 0.27)
+const LAITON := Color(0.8, 0.57, 0.26)
+const CUIVRE := Color(0.7, 0.39, 0.24)
 const ACIER := Color(0.44, 0.53, 0.57)
 const EMAIL := Color(0.96, 0.92, 0.8)
 const ENCRE := Color(0.16, 0.12, 0.14)

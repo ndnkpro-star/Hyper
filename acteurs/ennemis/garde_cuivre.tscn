@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://drm63lu2kq75p"]
+
+[ext_resource type="PackedScene" uid="uid://bqvwqinvm7xqx" path="res://acteurs/ennemis/ennemi.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://bksdlgbooa5bd" path="res://acteurs/ennemis/automate.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="3_attaque"]
+[ext_resource type="Script" uid="uid://bqwel2xu8p26e" path="res://systemes/visuel/ennemis/corps_provisoire.gd" id="4_corps"]
+[ext_resource type="Script" uid="uid://cy8lv8xib7v4i" path="res://acteurs/ennemis/ressort.gd" id="5_ressort"]
+
+[sub_resource type="Resource" id="Attaque_hallebarde"]
+script = ExtResource("3_attaque")
+nom = "Coup de hallebarde"
+degats = 18.0
+recul = 11.0
+portee = 2.7
+angle = 130.0
+duree_preparation = 0.8
+duree_active = 0.18
+duree_recuperation = 0.8
+avancee = 0.4
+facteur_deplacement = 0.0
+couleur = Color(1, 0.6, 0.25, 1)
+
+[sub_resource type="CapsuleShape3D" id="Forme_corps"]
+radius = 0.58
+height = 1.8
+
+[node name="GardeCuivre" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+modele = null
+couleur = Color(1, 1, 1, 1)
+vitesse = 2.1
+vitesse_rotation = 5.0
+distance_attaque = 2.3
+attaque = SubResource("Attaque_hallebarde")
+experience_donnee = 16.0
+or_donne = 8
+essence_donnee = 2
+nom_bestiaire = "Garde de cuivre"
+resistance_recul = 0.5
+
+[node name="Collision" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Forme_corps")
+
+[node name="Corps" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Ressort" type="Node3D" parent="Corps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0.5)
+script = ExtResource("5_ressort")
+duree = 9.0
+duree_vide = 4.5
+usure_attaque = 0.8
+allure_en_fin_de_ressort = 0.75
+degats_recus_vide = 1.25
+texte_vide = "Vulnérable !"
+bloque_les_coups = true
+taille_cle = 1.35
+
+[node name="PointsDeVie" parent="."]
+maximum = 150.0
+
+[node name="Statuts" parent="."]
+hauteur_textes = 2.7
+
+[node name="CorpsProvisoire" type="Node" parent="."]
+script = ExtResource("4_corps")
+nom = &"garde_cuivre"

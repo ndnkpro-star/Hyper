@@ -71,7 +71,10 @@ var deja_heurtes: Array = []
 static func peut_projeter(cible: Ennemi) -> bool:
 	if not is_instance_valid(cible):
 		return false
-	if cible is AnneauSerpent or cible is StatueEcho or cible is MiroirGivre:
+	if cible is AnneauSerpent or cible is StatueEcho or cible is MiroirGivre or cible is Coucou:
+		return false
+	# Le Garde de cuivre, tant que son ressort est remonté.
+	if cible is Automate and (cible as Automate).est_protege():
 		return false
 	if cible.etat == Ennemi.Etat.MORT:
 		return true

@@ -104,6 +104,27 @@ func _essayer_le_monde(index: int) -> void:
 		await _refaire_la_salle(index, monde.types_au_choix[0])
 		await _regarder_la_salle(nom)
 	await _photographier_les_reperes(index)
+	if monde.resource_path in Jeu.MONDES_A_PART and not paysage:
+		await _essayer_les_ennemis(index)
+
+
+# Les ennemis d'un monde à part, un par un puis ensemble (étape 462, voir EssaiEnnemis).
+func _essayer_les_ennemis(index: int) -> void:
+	var monde := partie.mondes[index]
+	await _refaire_la_salle(index, monde.types_au_choix[0])
+	get_tree().call_group(&"ennemis", "queue_free")
+	var milieu := Salle.limites_du_sol(salle.point_depart, 0.0).get_center()
+	await _aller_a(Vector3(milieu.x, 0.0, milieu.y + 1.5))
+	var essai := EssaiEnnemis.new()
+	essai.salle = salle
+	essai.joueur = partie.joueur
+	essai.camera_du_jeu = partie.camera
+	essai.capturer = _capturer
+	add_child(essai)
+	partie.hud.visible = false
+	await essai.essayer(monde, str(index))
+	partie.hud.visible = true
+	essai.queue_free()
 
 
 # Les grands repères de l'arrière-plan (étape 458), un par un, vus du fond de la salle.

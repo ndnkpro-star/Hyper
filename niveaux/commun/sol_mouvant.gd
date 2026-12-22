@@ -38,6 +38,9 @@ var matiere: ShaderMaterial = null
 static func transporter(corps: CharacterBody3D, delta: float) -> void:
 	if _actifs.is_empty() or not corps.is_on_floor():
 		return
+	# Ce qui ne marche jamais (le Coucou contre son mur) est fixé au sol : il ne glisse pas.
+	if corps is Ennemi and (corps as Ennemi).vitesse <= 0.0:
+		return
 	var portee := vitesse_sous(corps.global_position)
 	if portee != Vector3.ZERO:
 		corps.move_and_collide(portee * delta)
