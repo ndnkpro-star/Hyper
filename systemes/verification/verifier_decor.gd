@@ -535,15 +535,28 @@ func _ouvrir_les_mondes_a_part(partie: Node) -> void:
 	parfaites.set("total", 0)
 
 
-# La dernière salle d'un monde qui n'a pas encore de boss doit ouvrir le portail du monde suivant.
+# La dernière salle d'un monde qui n'a pas encore de boss doit ouvrir le portail du monde suivant ;
+# et la porte de la victoire, si ce monde était le dernier. Les portes reviennent comme après un
+# combat chez le Parieur (retirer_portes, puis ouvrir_portes).
 func _verifier_la_fin_sans_boss(partie: Node, monde: Resource) -> void:
 	partie.set("numero_salle", monde.get("nombre_salles"))
 	partie.call("_ouvrir_les_portes_suivantes")
+	var suite := _textes_des_portes(partie)
+	var index: int = partie.get("index_monde")
+	partie.call("retirer_portes")
+	partie.set("index_monde", (partie.get("mondes") as Array).size() - 1)
+	partie.call("ouvrir_portes")
+	printerr("VERIF fin de ", monde.get("nom"), " : ", suite, " ; en dernier : ",
+		_textes_des_portes(partie))
+	partie.call("retirer_portes")
+	partie.set("index_monde", index)
+
+
+func _textes_des_portes(partie: Node) -> Array[String]:
 	var textes: Array[String] = []
-	for noeud in (partie.get("salle_actuelle") as Node).get_children():
-		if noeud is Portail:
-			textes.append((noeud as Portail).texte.replace("\n", " "))
-	printerr("VERIF fin de ", monde.get("nom"), " : ", textes)
+	for porte: Node in partie.get("portes"):
+		textes.append(str(porte.get("texte")).replace("\n", " "))
+	return textes
 
 
 # Les décors livrés par l'atelier 3D (étape 453) : combien de pièces ont été lues dans chaque kit,
