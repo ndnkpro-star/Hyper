@@ -40,9 +40,9 @@ const INTERVALLE_LUMIERES: float = 0.3
 @export_group("Cierges et Ténèbres")
 @export var nombre_cierges: int = 6
 ## Distance (m) entre le centre du sol et les cierges.
-@export var distance_cierges: float = 6.5
+@export var distance_cierges: float = 8.5
 ## Le rayon (m) du cercle de lumière d'un cierge.
-@export var rayon_lumiere: float = 3.2
+@export var rayon_lumiere: float = 4.0
 ## Le malus posé au héros hors de la lumière (des dégâts dans le temps).
 @export var statut_tenebres: Statut
 ## Temps (s) avant les premières Ténèbres (le temps de voir les cierges).

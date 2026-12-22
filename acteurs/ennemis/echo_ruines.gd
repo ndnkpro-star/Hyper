@@ -32,7 +32,7 @@ const LONGUEUR_VISEE_DISQUE: float = 10.0
 @export_group("Dalles levées")
 ## Les dalles (une Attaque : ses dégâts sont ceux de CHAQUE dalle ; sa portée est 0).
 @export var attaque_dalles: Attaque
-@export var nombre_dalles: int = 7
+@export var nombre_dalles: int = 9
 ## Distance (m) entre deux dalles de la ligne.
 @export var ecart_dalles: float = 1.6
 @export var rayon_dalle: float = 0.9

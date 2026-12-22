@@ -29,6 +29,8 @@ const HAUTEUR_ORBE: float = 1.0
 const HAUTEUR_NUAGE: float = 4.2
 ## Les orbes apparaissent au moins à cette distance (m) de lui, sinon dans ce rayon (salle d'essai).
 const DISTANCE_MIN_ORBE: float = 3.5
+## ... et pas plus loin que cela (m), devant, derrière et sur les côtés.
+const DISTANCE_MAX_ORBE: float = 12.0
 const RAYON_SANS_SALLE: float = 10.0
 ## Le héros a encore ce temps (s) pour finir une roulade avant d'être foudroyé.
 const ATTENTE_FOUDROIEMENT_MAX: float = 1.0
@@ -180,8 +182,10 @@ func _lancer_une_orbe(trajet: float) -> void:
 
 # Un point du sol au hasard, pas trop près de lui.
 func _point_au_hasard() -> Vector3:
-	var sol := Salle.limites_du_sol(source, 1.0)
 	var centre := source.global_position
+	# Jamais trop loin de lui : la salle a grandi (étape 443), pas la difficulté du duel.
+	var autour := Rect2(centre.x, centre.z, 0.0, 0.0).grow(DISTANCE_MAX_ORBE)
+	var sol := Salle.limites_du_sol(source, 1.0).intersection(autour)
 	var point := centre
 	for essai in 8:
 		if sol.has_area():

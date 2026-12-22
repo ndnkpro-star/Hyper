@@ -7,6 +7,7 @@
 # Le décor du monde (ConstructeurDecor) habille ensuite ces boîtes avec les pièces des kits.
 # Usage : python3 outils/salles/generer_plans.py <dossier du projet> [--apercu <dossier>]
 # (l'aperçu dessine chaque plan vu de dessus dans une image PNG, pour vérifier).
+import math
 import os
 import random
 import re
@@ -18,6 +19,12 @@ DOSSIER = os.path.join(PROJET, 'niveaux', 'salles')
 UID_SCRIPT_SALLE = 'uid://dje0utqldqisj'
 EPAISSEUR = 1.0
 HAUTEUR_MUR = 2.0
+# L'AGRANDISSEMENT de toutes les salles (étape 443, demande du 22/12/2026 : +30 %) : la longueur ET
+# la largeur des plans décrits plus bas sont multipliées par ce nombre (la surface, par son carré :
+# 1,3 x 1,3 = 1,69). 1.0 = les tailles écrites dans PLANS. Les piliers gardent leur grosseur, les
+# murets s'allongent, les repères (départ, apparitions, portes) s'écartent.
+AGRANDISSEMENT = 1.3
+UID_FONTAINE = 'uid://bividosfvd6a3'
 
 
 def nouvel_uid():
@@ -41,6 +48,30 @@ def uid_existant(chemin):
         if trouve:
             return trouve.group(1)
     return nouvel_uid()
+
+
+# --- L'agrandissement ------------------------------------------------------------------
+
+def entier(v):
+    # Le mètre entier le plus proche, pareil des deux côtés du centre (-5 et 5 donnent -6 et 6).
+    return int(math.copysign(math.ceil(abs(v) - 0.5), v))
+
+
+def agrandir(plan):
+    k = AGRANDISSEMENT
+    grand = dict(plan)
+    grand['sols'] = [tuple(entier(v * k) for v in sol) for sol in plan['sols']]
+
+    def longueur(cote, hauteur):
+        # Un muret (bas et long d'au moins 3 m) s'allonge, au demi-mètre près ; pas le reste.
+        return round(cote * k * 2) / 2 if hauteur <= 1.3 and cote >= 3 else cote
+
+    grand['obstacles'] = [(round(x * k, 1), round(z * k, 1), longueur(lx, h), longueur(lz, h), h)
+                          for (x, z, lx, lz, h) in plan['obstacles']]
+    for cle in ('apparitions', 'portes'):
+        grand[cle] = [(round(x * k, 1), round(z * k, 1)) for (x, z) in plan[cle]]
+    grand['depart'] = tuple(round(v * k, 1) for v in plan['depart'])
+    return grand
 
 
 # --- Les murs autour du sol ------------------------------------------------------------
@@ -136,7 +167,11 @@ def ecrire(plan):
 
     lignes = ['[gd_scene format=3 uid="%s"]' % uid, '',
               '[ext_resource type="Script" uid="%s" path="res://niveaux/commun/salle.gd" id="1_salle"]'
-              % UID_SCRIPT_SALLE, '']
+              % UID_SCRIPT_SALLE]
+    if plan.get('fontaine'):
+        lignes.append('[ext_resource type="PackedScene" uid="%s" path="res://niveaux/commun/fontaine.tscn"'
+                      ' id="2_fontaine"]' % UID_FONTAINE)
+    lignes.append('')
     couleurs = {'sol': '0.42, 0.38, 0.3', 'mur': '0.55, 0.53, 0.5', 'obstacle': '0.4, 0.38, 0.42'}
     for categorie, couleur in couleurs.items():
         lignes += ['[sub_resource type="StandardMaterial3D" id="Materiau_%s"]' % categorie,
@@ -192,6 +227,8 @@ def ecrire(plan):
     for n, (x, z) in enumerate(plan['portes']):
         lignes += ['[node name="Porte%d" type="Marker3D" parent="PointsPortes"]' % (n + 1),
                    'transform = %s' % transform(x, 0, z), '']
+    if plan.get('fontaine'):
+        lignes += ['[node name="Fontaine" parent="." instance=ExtResource("2_fontaine")]', '']
     open(chemin, 'w', encoding='utf-8').write('\n'.join(lignes).rstrip('\n') + '\n')
     print('%-28s %s  (%d murs, %d obstacles)' % (plan['nom'], uid, len(les_murs), len(obstacles)))
     verifier(plan, cases)
@@ -268,6 +305,7 @@ def dessiner(plan, cases, les_murs):
 # x vers la droite, z vers le bas de l'écran (le sud). Le joueur entre au sud, les portes sont
 # au nord. Sol : (x0, z0, x1, z1) en mètres entiers. Obstacle : (x, z, largeur, profondeur, hauteur).
 # Le centre du sol principal reste libre (coffres, personnages, course des mini-boss).
+# Ce sont les tailles d'AVANT l'agrandissement (voir AGRANDISSEMENT et agrandir()).
 
 PLANS = [
     {   # 1. La cour : un grand carré, quatre piliers autour d'une place, deux murets sur les côtés.
@@ -403,8 +441,37 @@ PLANS = [
         'apparitions': [(-4.5, -3.5), (4.5, -3.5), (-4.5, 3), (4.5, 3)],
         'portes': [(0, -3.5)],
     },
+    {   # Les trois plans d'origine, faits à la main au début du projet, et repris ici à l'étape 443.
+        # L'arène ouverte : mini-boss, coffre-fort de Midas, Parieur, Loterie, Frère de sang...
+        'nom': 'arene_ouverte',
+        'sols': [(-9, -9, 9, 9)],
+        'obstacles': [(-5, -5, 1.2, 1.2, 1.5), (5, -5, 1.2, 1.2, 1.5),
+                      (-5, 3, 1.2, 1.2, 1.5), (5, 3, 1.2, 1.2, 1.5)],
+        'depart': (0, 7),
+        'apparitions': [(-7.5, -7.5), (7.5, -7.5), (0, -7.5), (-7.5, -1), (7.5, -1), (-7.5, 5),
+                        (7.5, 5)],
+        'portes': [(-3.5, -6.5), (3.5, -6.5)],
+    },
+    {   # La première salle de boss (aussi celle du duel contre le Marché noir).
+        'nom': 'arene_boss',
+        'sols': [(-13, -13, 13, 13)],
+        'obstacles': [(-8, -8, 2, 2, 2.5), (8, -8, 2, 2, 2.5), (-8, 8, 2, 2, 2.5), (8, 8, 2, 2, 2.5)],
+        'depart': (0, 10),
+        'apparitions': [(0, -6)],
+        'portes': [(0, -10)],
+        'centre_libre': 6,
+    },
+    {   # La salle de la fontaine de soin (la fontaine est au centre).
+        'nom': 'salle_fontaine',
+        'sols': [(-6, -6, 6, 6)],
+        'obstacles': [],
+        'depart': (0, 4.5),
+        'apparitions': [],
+        'portes': [(-3, -4.3), (3, -4.3)],
+        'fontaine': True,
+    },
 ]
 
 if __name__ == '__main__':
     for plan in PLANS:
-        ecrire(plan)
+        ecrire(agrandir(plan))

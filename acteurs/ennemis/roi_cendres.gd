@@ -83,14 +83,14 @@ const COULEUR_BOUCLIER := Color(0.95, 0.55, 0.3)
 ## sa portée est 0).
 @export var attaque_maree: Attaque
 ## Temps (s) pendant lequel la moitié de la salle clignote en rouge, avant la lave.
-@export var duree_annonce_maree: float = 2.0
+@export var duree_annonce_maree: float = 2.6
 @export var duree_maree: float = 6.0
 @export var recharge_maree: float = 16.0
 
 @export_group("Geysers en spirale (seconde phase)")
 ## Les geysers (une Attaque : ses dégâts sont ceux de CHAQUE geyser ; sa portée est 0).
 @export var attaque_geysers: Attaque
-@export var nombre_geysers: int = 16
+@export var nombre_geysers: int = 20
 @export var rayon_geyser: float = 1.1
 ## Temps (s) entre l'apparition du cercle d'un geyser et son jaillissement.
 @export var delai_geyser: float = 0.7

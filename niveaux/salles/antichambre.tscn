@@ -13,24 +13,24 @@ albedo_color = Color(0.4, 0.38, 0.42, 1)
 
 [sub_resource type="BoxMesh" id="Boite_sol_1"]
 material = SubResource("Materiau_sol")
-size = Vector3(12, 1, 10)
+size = Vector3(16, 1, 12)
 
 [sub_resource type="BoxShape3D" id="Collision_sol_1"]
-size = Vector3(12, 1, 10)
+size = Vector3(16, 1, 12)
 
 [sub_resource type="BoxMesh" id="Boite_mur_2"]
 material = SubResource("Materiau_mur")
-size = Vector3(14, 2, 1)
+size = Vector3(18, 2, 1)
 
 [sub_resource type="BoxShape3D" id="Collision_mur_2"]
-size = Vector3(14, 2, 1)
+size = Vector3(18, 2, 1)
 
 [sub_resource type="BoxMesh" id="Boite_mur_3"]
 material = SubResource("Materiau_mur")
-size = Vector3(1, 2, 10)
+size = Vector3(1, 2, 12)
 
 [sub_resource type="BoxShape3D" id="Collision_mur_3"]
-size = Vector3(1, 2, 10)
+size = Vector3(1, 2, 12)
 
 [node name="Salle" type="Node3D" node_paths=PackedStringArray("point_depart", "points_apparition", "points_portes")]
 script = ExtResource("1_salle")
@@ -52,7 +52,7 @@ shape = SubResource("Collision_sol_1")
 [node name="Murs" type="Node3D" parent="."]
 
 [node name="Mur1" type="StaticBody3D" parent="Murs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -5.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -6.5)
 
 [node name="Forme" type="MeshInstance3D" parent="Murs/Mur1"]
 mesh = SubResource("Boite_mur_2")
@@ -61,7 +61,7 @@ mesh = SubResource("Boite_mur_2")
 shape = SubResource("Collision_mur_2")
 
 [node name="Mur2" type="StaticBody3D" parent="Murs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 1, 0)
 
 [node name="Forme" type="MeshInstance3D" parent="Murs/Mur2"]
 mesh = SubResource("Boite_mur_3")
@@ -70,7 +70,7 @@ mesh = SubResource("Boite_mur_3")
 shape = SubResource("Collision_mur_3")
 
 [node name="Mur3" type="StaticBody3D" parent="Murs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 1, 0)
 
 [node name="Forme" type="MeshInstance3D" parent="Murs/Mur3"]
 mesh = SubResource("Boite_mur_3")
@@ -79,7 +79,7 @@ mesh = SubResource("Boite_mur_3")
 shape = SubResource("Collision_mur_3")
 
 [node name="Mur4" type="StaticBody3D" parent="Murs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 5.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 6.5)
 
 [node name="Forme" type="MeshInstance3D" parent="Murs/Mur4"]
 mesh = SubResource("Boite_mur_2")
@@ -90,23 +90,23 @@ shape = SubResource("Collision_mur_2")
 [node name="Obstacles" type="Node3D" parent="."]
 
 [node name="PointDepart" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.5)
 
 [node name="PointsApparition" type="Node3D" parent="."]
 
 [node name="Point1" type="Marker3D" parent="PointsApparition"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -3.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9, 0, -4.5)
 
 [node name="Point2" type="Marker3D" parent="PointsApparition"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -3.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9, 0, -4.5)
 
 [node name="Point3" type="Marker3D" parent="PointsApparition"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9, 0, 3.9)
 
 [node name="Point4" type="Marker3D" parent="PointsApparition"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9, 0, 3.9)
 
 [node name="PointsPortes" type="Node3D" parent="."]
 
 [node name="Porte1" type="Marker3D" parent="PointsPortes"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.5)

@@ -50,8 +50,8 @@ const BIT_ARABESQUE: int = 4
 @export var attaque_arabesque: Attaque
 @export var vitesse_arabesque: float = 10.0
 ## La demi-longueur (m) du huit, et la demi-largeur de chaque boucle (au plus).
-@export var longueur_huit: float = 7.0
-@export var largeur_huit: float = 3.5
+@export var longueur_huit: float = 9.0
+@export var largeur_huit: float = 4.5
 ## Distance (m) entre deux pans de glace, leur longueur et leur durée (s).
 @export var ecart_murs: float = 1.7
 @export var longueur_murs: float = 1.8
