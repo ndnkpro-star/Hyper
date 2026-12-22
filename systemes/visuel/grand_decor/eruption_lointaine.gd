@@ -20,7 +20,9 @@ var lueur := MeshInstance3D.new()
 var materiau_lueur: StandardMaterial3D = null
 
 
-func _ready() -> void:
+# Dès la création (et pas dans _ready) : ainsi les deux formes appartiennent tout de suite à ce
+# nœud et disparaissent avec lui, même s'il n'entre jamais dans le jeu.
+func _init() -> void:
 	attente = randf_range(4.0, 9.0)
 	_creer_la_lueur()
 	_creer_la_gerbe()
