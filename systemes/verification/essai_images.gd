@@ -89,6 +89,8 @@ func _essayer_le_monde(index: int) -> void:
 	await _capturer("%d%s-carte_postale_suite" % [index, "-paysage" if paysage else ""])
 	await _attendre_la_salle()
 	await _capturer("%d%s-arrivee" % [index, "-paysage" if paysage else ""])
+	if not paysage:
+		await _mesurer_sans_le_grand_decor(index)
 	for qualite in _qualites():
 		_choisir_la_qualite(qualite)
 		var nom := "%d-%s-q%d" % [index, monde.nom.to_lower().replace(" ", "_"), qualite]
@@ -96,6 +98,23 @@ func _essayer_le_monde(index: int) -> void:
 			nom += "-paysage"
 		await _refaire_la_salle(index, monde.types_au_choix[0])
 		await _regarder_la_salle(nom)
+
+
+# L'« avant » : la même salle, sur la même machine, en Normale, mais sans les grands décors des
+# étapes 446 à 451. C'est la comparaison la plus juste.
+func _mesurer_sans_le_grand_decor(index: int) -> void:
+	var monde := partie.mondes[index]
+	var decor := monde.decor
+	var gardes: Array = [decor.grand_decor, decor.neige, decor.porte]
+	decor.grand_decor = null
+	decor.neige = 0.0
+	decor.porte = ""
+	_choisir_la_qualite(1)
+	await _refaire_la_salle(index, monde.types_au_choix[0])
+	await _regarder_la_salle("%d-%s-avant" % [index, monde.nom.to_lower().replace(" ", "_")])
+	decor.grand_decor = gardes[0]
+	decor.neige = gardes[1]
+	decor.porte = gardes[2]
 
 
 # Les qualités essayées : toutes si le réglage existe, sinon l'image telle qu'elle est.
@@ -129,6 +148,8 @@ func _regarder_la_salle(nom: String) -> void:
 	var sol := Salle.limites_du_sol(salle.point_depart, 0.0)
 	var milieu := sol.get_center()
 	partie.hud.visible = false
+	# Sans ennemi : on ne mesure que le décor (le combat est mesuré à la fin).
+	get_tree().call_group(&"ennemis", "queue_free")
 	await _aller_a(Vector3(milieu.x, 0.0, sol.position.y + 3.0))
 	await _mesurer(nom + " fond")
 	await _capturer(nom + "-fond")
