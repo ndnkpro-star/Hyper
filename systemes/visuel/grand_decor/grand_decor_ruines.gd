@@ -19,6 +19,8 @@ const LONGUEUR_PAYSAGE: float = 80.0
 const RECUL_RACINE_FOND: float = 2.4
 const RECUL_RACINE_COTE: float = 5.4
 const PORTEE_RACINES: float = 9.6
+## Deux racines ne passent pas à moins de cette distance l'une de l'autre (m).
+const ECART_RACINES: float = 4.5
 const PIERRE_LOIN := Color(0.7, 0.73, 0.66)
 const PIERRE_LOIN_OMBRE := Color(0.5, 0.57, 0.56)
 const COLLINES: Array[Color] = [Color(0.5, 0.64, 0.42), Color(0.56, 0.69, 0.52)]
@@ -75,19 +77,34 @@ func _planter_l_arbre_geant(chantier: ConstructeurDecor, boite: Rect2, cote: flo
 	var tour := Basis(Vector3.UP, chantier.hasard.randf_range(0.0, TAU))
 	chantier.poser(arbre, Transform3D(tour, lieu), true, true)
 	chantier.dehors_pris.append(Rect2(lieu.x - 5.0, lieu.z - 4.5, 10.0, 9.0))
+	var racines: Array[Vector3] = []
 	for bande in chantier.murs_du_fond:
-		var au_fond := bande.normale.z > 0.7
-		var de_ce_cote := bande.normale.x * cote < -0.7
-		if not au_fond and not de_ce_cote:
-			continue
-		# Près du coin sur le mur du fond, plus loin sur le mur du côté : elles ne s'emmêlent pas.
-		var recul := RECUL_RACINE_FOND if au_fond else RECUL_RACINE_COTE
-		var bout := bande.le_long * maxf(bande.longueur / 2.0 - recul, 0.0)
-		var pied := bande.bas + bout
-		if _a_plat(pied - lieu) > _a_plat(bande.bas - bout - lieu):
-			pied = bande.bas - bout
-		if _a_plat(pied - lieu) < PORTEE_RACINES:
-			_passer_une_racine(chantier, bande, pied)
+		if bande.normale.z > 0.7:
+			_essayer_une_racine(chantier, bande, lieu, racines)
+	for bande in chantier.murs_du_fond:
+		if bande.normale.x * cote < -0.7:
+			_essayer_une_racine(chantier, bande, lieu, racines)
+
+
+# Une racine par-dessus ce mur, si l'arbre (« lieu ») n'est pas trop loin et si une autre racine
+# (« racines » : celles déjà posées) n'est pas tout près.
+func _essayer_une_racine(
+	chantier: ConstructeurDecor, bande: ConstructeurDecor.BandeDecor, lieu: Vector3,
+	racines: Array[Vector3]
+) -> void:
+	# Près du coin sur le mur du fond, plus loin sur le mur du côté : elles ne s'emmêlent pas.
+	var recul := RECUL_RACINE_FOND if bande.normale.z > 0.7 else RECUL_RACINE_COTE
+	var bout := bande.le_long * maxf(bande.longueur / 2.0 - recul, 0.0)
+	var pied := bande.bas + bout
+	if _a_plat(pied - lieu) > _a_plat(bande.bas - bout - lieu):
+		pied = bande.bas - bout
+	if _a_plat(pied - lieu) > PORTEE_RACINES:
+		return
+	for autre in racines:
+		if _a_plat(pied - autre) < ECART_RACINES:
+			return
+	if _passer_une_racine(chantier, bande, pied):
+		racines.append(pied)
 
 
 # La longueur d'un déplacement vu de dessus (sans la hauteur).
@@ -95,12 +112,13 @@ static func _a_plat(ecart: Vector3) -> float:
 	return Vector2(ecart.x, ecart.z).length()
 
 
+# Rend faux si une porte est trop près : rien n'est posé.
 func _passer_une_racine(
 	chantier: ConstructeurDecor, bande: ConstructeurDecor.BandeDecor, pied: Vector3
-) -> void:
+) -> bool:
 	pied.y = chantier.centre.y
 	if chantier._pres_d_une_porte(pied, 3.6):
-		return
+		return false
 	var axes := Basis(bande.le_long, Vector3.UP, bande.normale)
 	chantier.poser("racine_mur", Transform3D(axes, pied), true, true)
 	var devant := pied + bande.normale * (bande.epaisseur / 2.0 + 0.7)
@@ -111,6 +129,7 @@ func _passer_une_racine(
 				false)
 	chantier.places_prises.append(Vector3(devant.x, devant.z, 1.5))
 	chantier.murs_pris.append(Vector3(pied.x, pied.z, 2.0))
+	return true
 
 
 # Un bassin au ras du sol, à une place libre : la margelle en pierre, des nénuphars, des roseaux.
