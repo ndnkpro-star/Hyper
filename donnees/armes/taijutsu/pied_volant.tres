@@ -6,10 +6,9 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Pied volant"
-description = "Bondit (5 m) et projette le 1er ennemi."
+description = "Bondit (5 m) sur le 1er ennemi."
 degats = 18.0
 recul = 0.0
-projection = 6.0
 portee = 0.0
 angle = 40.0
 duree_preparation = 0.1

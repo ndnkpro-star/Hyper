@@ -1,10 +1,10 @@
 # technique_pied_volant.gd
 # Pied volant (étape 420, Taijutsu) : le héros BONDIT en avant (5 m au plus) vers l'ennemi devant
-# lui. Le 1er ennemi atteint prend le coup de pied et il est PROJETÉ (réglage « Projection » de
-# l'attaque ; un choc contre un mur ou un ennemi le sonne, voir TechniqueProjection) ; le héros
-# rebondit alors en arrière. Personne sur le chemin : il atterrit au bout du bond.
+# lui. Le 1er ennemi atteint prend le coup de pied, et le héros rebondit en arrière. Personne sur
+# le chemin : il atterrit au bout du bond.
+# Étape 439 (demande du 22/12/2026) : il ne PROJETTE plus l'ennemi.
 class_name TechniquePiedVolant
-extends TechniqueProjection
+extends TechniqueCoup
 
 enum Phase { ATTENTE, BOND, REBOND, FINI }
 
