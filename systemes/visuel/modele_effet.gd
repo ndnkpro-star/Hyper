@@ -6,12 +6,17 @@
 # - ModeleEffet.creer(parent, fichier) le pose (null si le fichier n'est pas là : le jeu garde
 #   alors son ancien effet) ; jouer(animation, duree, en_boucle) le joue ; faire_fondre(objets)
 #   efface peu à peu des objets fixes (opacité) ; arreter() coupe tout.
+# - Une forme minuscule est quand même dessinée par le téléphone (et un effet en a jusqu'à 120) : à
+#   chaque image, celles qui sont « invisibles » en ce moment sont cachées (étape 468).
 # - Ses formes passent en style toon SANS contour (des braises qui rétrécissent deviendraient des
 #   points noirs), et ne font pas d'ombre (sauf si on le demande).
 # - Coop : dans un effet de sort (EffetSort), il est recopié chez les coéquipiers par les reflets
 #   (RefletsReseau : son fichier, puis son animation du moment).
 class_name ModeleEffet
 extends Node3D
+
+# En dessous de cette échelle, une forme ne se voit pas : on la cache (aucun dessin).
+const ECHELLE_INVISIBLE: float = 0.01
 
 # Les copies « toon » des matériaux des fichiers, partagées par tous les effets (clé : le
 # matériau du fichier et la force de sa lueur), et leurs copies transparentes (traces qui fondent).
@@ -22,6 +27,10 @@ static var _copies_fondues: Dictionary = {}
 var fichier: String = ""
 var instance: Node3D = null
 var lecteur: AnimationPlayer = null
+# Ses formes (sauf celles que « cacher » a retirées) ; « tri_fait » : l'animation est finie, plus
+# rien ne bouge.
+var formes: Array[MeshInstance3D] = []
+var tri_fait: bool = false
 
 
 # Pose le modèle de ce fichier dans « parent » (à l'origine du parent). « force_lueur » : × la
@@ -57,7 +66,10 @@ func a_l_animation(nom: String) -> bool:
 # Joue une animation du fichier. « duree » (s) : sa durée voulue (0 = celle du fichier) ;
 # « en_boucle » : elle recommence sans fin (jusqu'à arreter()). Rend sa durée réelle (0 si
 # l'animation n'existe pas).
-func jouer(nom: String, duree: float = 0.0, en_boucle: bool = false) -> float:
+# « fondu » (s) : passer en douceur de la pose du moment à cette animation (0 = tout de suite).
+func jouer(
+	nom: String, duree: float = 0.0, en_boucle: bool = false, fondu: float = 0.0
+) -> float:
 	if not a_l_animation(nom):
 		return 0.0
 	var anim := lecteur.get_animation(nom)
@@ -65,8 +77,9 @@ func jouer(nom: String, duree: float = 0.0, en_boucle: bool = false) -> float:
 		anim.loop_mode = Animation.LOOP_LINEAR
 	var longueur := maxf(anim.length, 0.01)
 	lecteur.speed_scale = longueur / duree if duree > 0.0 else 1.0
-	lecteur.stop()
-	lecteur.play(nom)
+	if fondu <= 0.0:
+		lecteur.stop()
+	lecteur.play(nom, fondu if fondu > 0.0 else -1.0)
 	return longueur / lecteur.speed_scale
 
 
@@ -89,6 +102,22 @@ func cacher(noms: PackedStringArray) -> void:
 		var objet := instance.find_child(nom, true, false) as Node3D
 		if objet != null:
 			objet.visible = false
+			if objet is MeshInstance3D:
+				formes.erase(objet)
+
+
+# Cache les formes minuscules du moment, remontre celles qui ont grandi. Quand l'animation est
+# finie, un dernier tri suffit (il ne reste que les objets fixes).
+func _process(_delta: float) -> void:
+	var en_cours := lecteur != null and lecteur.is_playing()
+	if not en_cours and tri_fait:
+		return
+	tri_fait = not en_cours
+	for forme in formes:
+		var echelle := forme.scale.abs()
+		var se_voit := maxf(echelle.x, maxf(echelle.y, echelle.z)) > ECHELLE_INVISIBLE
+		if forme.visible != se_voit:
+			forme.visible = se_voit
 
 
 # Fait fondre des objets fixes : ils restent entiers « attente » s, puis s'effacent en « duree » s.
@@ -131,6 +160,7 @@ func suivre_a_distance(nom: String, position_animation: float, vitesse: float) -
 func _preparer_materiaux(force_lueur: float, ombres: bool) -> void:
 	for trouve in instance.find_children("*", "MeshInstance3D", true, false):
 		var forme := trouve as MeshInstance3D
+		formes.append(forme)
 		if not ombres:
 			forme.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if forme.mesh == null:

@@ -22,6 +22,9 @@ extends Node3D
 enum Etat { PRET, FORMATION, PLUIE, DISSIPATION, ATTENTE }
 
 const NOM_NOEUD: String = "NuageKirin"
+# Le foudroiement de l'atelier 3D : l'éclair et son impact au sol.
+const SCENE_PILIER: PackedScene = preload("res://acteurs/effets/sorts/pilier_kirin.tscn")
+const SCENE_IMPACT: PackedScene = preload("res://acteurs/effets/sorts/impact_kirin.tscn")
 # Le nuage est un peu TRANSPARENT (alpha 0,55, étape 236) : on voit le terrain à travers.
 # Bleu-gris clair depuis l'étape 327 (modèle choisi par Nicolas, avant : presque noir).
 const COULEUR_NUAGE: Color = Color(0.38, 0.44, 0.62, 0.55)
@@ -294,13 +297,7 @@ func _foudroyer() -> bool:
 	var parent := cible.get_parent()
 	var rayon := reglages.rayon_foudroiement
 	var depart := global_position + Vector3(0.0, -0.5, 0.0)
-	# Un éclair principal et deux branches qui tombent dans la zone.
-	TraitLumineux.eclair(parent, depart, point + Vector3(0.0, 0.3, 0.0), COULEUR_FOUDRE)
-	for i in 2:
-		var angle := randf() * TAU
-		var cote := Vector3(cos(angle), 0.1, sin(angle)) * rayon * 0.7
-		TraitLumineux.eclair(parent, depart, point + cote, COULEUR_FOUDRE)
-	DisqueExplosion.afficher(parent, point, rayon, COULEUR_FOUDRE)
+	_montrer_le_pilier(parent, depart, point, rayon)
 	Ressenti.quand_explosion()
 	eclat = 1.0
 	var attaque := reglages.attaque_foudroiement
@@ -319,6 +316,31 @@ func _foudroyer() -> bool:
 		ennemi.recevoir_coup(coup)
 	_charger_le_sol(parent, point)
 	return true
+
+
+# « Le pilier du ciel » de l'atelier 3D (étape 470) : l'éclair, étiré du nuage au sol, et son impact
+# (l'onde s'arrête au bord de la zone, le sol fendu fond ensuite). Si le fichier manque, ou s'il y a
+# déjà trop d'effets à l'écran : un éclair et deux branches faits en code.
+func _montrer_le_pilier(parent: Node, depart: Vector3, point: Vector3, rayon: float) -> void:
+	var au_sol := Vector3(point.x, 0.0, point.z)
+	var pilier := EffetAtelier.poser(SCENE_PILIER, parent, depart)
+	if pilier != null and pilier.modele != null:
+		pilier.etirer(depart, au_sol + Vector3(0.0, 0.1, 0.0))
+		var impact := EffetAtelier.poser(SCENE_IMPACT, parent, au_sol, rayon)
+		if impact != null and impact.modele != null:
+			return
+		if impact != null:
+			impact.queue_free()
+		DisqueExplosion.afficher(parent, point, rayon, COULEUR_FOUDRE)
+		return
+	if pilier != null:
+		pilier.queue_free()
+	TraitLumineux.eclair(parent, depart, point + Vector3(0.0, 0.3, 0.0), COULEUR_FOUDRE)
+	for i in 2:
+		var angle := randf() * TAU
+		var cote := Vector3(cos(angle), 0.1, sin(angle)) * rayon * 0.7
+		TraitLumineux.eclair(parent, depart, point + cote, COULEUR_FOUDRE)
+	DisqueExplosion.afficher(parent, point, rayon, COULEUR_FOUDRE)
 
 
 # Kirin 2 : tous les « foudroiements_par_zone » foudroiements, le sol s'électrise sous l'ennemi

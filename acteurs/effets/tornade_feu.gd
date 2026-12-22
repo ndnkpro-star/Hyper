@@ -4,7 +4,10 @@
 # VENT sur un ennemi qui a 10 Brûlures ou plus : voir reaction_elementaire.gd).
 # Les attaques du joueur qui déplacent les ennemis (Bourrasque, combo du vent...) la
 # poussent aussi, ou l'attirent. Avec « Tempête de fuego 2 », elle laisse une traînée de feu.
-# Son dessin (un entonnoir, des anneaux et des flammes qui tournent) est fabriqué ici, en code.
+# Son dessin : « le cyclone de lave » de l'atelier 3D (étape 468, ModeleEffet) : elle naît, tourne
+# en boucle, puis finit ; le sol brûlé et fendu reste là où elle est NÉE (elle peut glisser), et
+# fond quand elle disparaît. Fichier absent : l'ancien dessin fait en code (un entonnoir, des
+# anneaux et des flammes qui tournent).
 class_name TornadeFeu
 extends Node3D
 
@@ -25,6 +28,16 @@ const MARGE_MURS: float = 1.0
 const DUREE_DISPARITION: float = 0.4
 const NOMBRE_ANNEAUX: int = 5
 const NOMBRE_FLAMMES: int = 8
+# Les fichiers de l'atelier 3D (faits pour une tornade de taille 1) et leurs durées (s).
+const FICHIER_TORNADE: String = "res://modeles/effets/sorts/tempete_fuego.glb"
+const FICHIER_SOL: String = "res://modeles/effets/sorts/sol_fuego.glb"
+const OBJETS_DU_SOL: PackedStringArray = ["Trace", "Fissures"]
+const DUREE_FIN: float = 0.5
+const DUREE_FONTE_SOL: float = 1.5
+# Le sol fendu : à peine au-dessus du sol et bien plat, pour rester SOUS les cercles rouges qui
+# annoncent les attaques des ennemis.
+const HAUTEUR_SOL_FENDU: float = 0.005
+const APLATIR_SOL_FENDU: float = 0.6
 const COULEUR_BAS: Color = Color(1.0, 0.85, 0.3)
 const COULEUR_HAUT: Color = Color(1.0, 0.3, 0.08)
 
@@ -46,6 +59,12 @@ var anneaux: Array[MeshInstance3D] = []
 var flammes: Array[MeshInstance3D] = []
 var materiaux: Array[StandardMaterial3D] = []
 var entonnoir: MeshInstance3D = null
+# Les modèles de l'atelier (null : l'ancien dessin), et le moment où elle en est.
+var modele: ModeleEffet = null
+var sol_fendu: ModeleEffet = null
+var fin_commencee: bool = false
+# Elle est finie : elle ne fait plus rien, son sol fendu achève de fondre.
+var eteinte: bool = false
 # La carte « Tempête de fuego 2 » du joueur, s'il l'a (sinon : pas de traînée).
 var trainee: AmeliorationTraineeTornade = null
 var trace_posee: bool = false
@@ -67,7 +86,12 @@ func _ready() -> void:
 	add_to_group(GROUPE)
 	temps_restant = duree
 	sol = Salle.limites_du_sol(self, MARGE_MURS)
-	_construire()
+	modele = ModeleEffet.creer(self, FICHIER_TORNADE)
+	if modele != null:
+		scale = Vector3.ONE * taille
+		modele.jouer("Naissance")
+	else:
+		_construire()
 	if is_instance_valid(source):
 		for objet in source.objets:
 			if objet is AmeliorationTraineeTornade:
@@ -118,11 +142,21 @@ func _ajouter_forme(
 
 func _physics_process(delta: float) -> void:
 	temps_restant -= delta
-	if temps_restant <= 0.0:
-		queue_free()
+	if eteinte:
+		if temps_restant <= -DUREE_FONTE_SOL - 0.1:
+			queue_free()
 		return
+	if temps_restant <= 0.0:
+		_s_eteindre()
+		return
+	# (Au 1er passage, pas dans _ready : la réaction ne la met à sa place qu'après l'avoir ajoutée.)
+	if temps <= 0.0 and modele != null:
+		_fendre_le_sol()
 	temps += delta
-	_animer()
+	if modele != null:
+		_animer_le_modele()
+	else:
+		_animer()
 	_avancer(delta)
 	_laisser_trainee()
 	temps_avant_degats -= delta
@@ -131,7 +165,44 @@ func _physics_process(delta: float) -> void:
 		_bruler()
 
 
-# Les anneaux ondulent (chacun avec un décalage), les flammes montent en spirale,
+# Le sol brûlé et fendu, posé là où elle naît. « top_level » : il ne la suit pas si elle glisse.
+func _fendre_le_sol() -> void:
+	sol_fendu = ModeleEffet.creer(self, FICHIER_SOL)
+	if sol_fendu == null:
+		return
+	sol_fendu.top_level = true
+	sol_fendu.global_position = global_position + Vector3(0.0, HAUTEUR_SOL_FENDU, 0.0)
+	sol_fendu.scale = Vector3(taille, taille * APLATIR_SOL_FENDU, taille)
+	sol_fendu.reset_physics_interpolation()
+	sol_fendu.jouer("Fente")
+
+
+# Le modèle de l'atelier : « Naissance », puis « Tourne » en boucle, puis « Fin » pendant sa
+# dernière demi-seconde (avec un petit fondu : la boucle peut être coupée n'importe où).
+func _animer_le_modele() -> void:
+	if fin_commencee:
+		return
+	if temps_restant <= DUREE_FIN:
+		fin_commencee = true
+		modele.jouer("Fin", 0.0, false, 0.1)
+	elif not modele.lecteur.is_playing():
+		modele.jouer("Tourne", 0.0, true)
+
+
+# C'est fini : plus de brûlure, plus rien à pousser ni à attirer. Son sol fendu fond, puis elle
+# disparaît pour de bon.
+func _s_eteindre() -> void:
+	if sol_fendu == null:
+		queue_free()
+		return
+	eteinte = true
+	remove_from_group(GROUPE)
+	modele.arreter()
+	sol_fendu.faire_fondre(OBJETS_DU_SOL, 0.0, DUREE_FONTE_SOL)
+
+
+# L'ancien dessin, fait en code. Les anneaux ondulent (chacun avec un décalage), les flammes
+# montent en spirale,
 # et la tornade rétrécit pendant ses derniers instants.
 func _animer() -> void:
 	for i in anneaux.size():

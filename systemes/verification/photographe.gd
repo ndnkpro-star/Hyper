@@ -6,6 +6,8 @@
 # pendant une vraie partie. Les photos sortent dans le journal, en texte, comme celles du banc
 # d'essai : outils/essais/lire_captures.py les retrouve.
 # Avec « --angles » : plusieurs petits essais par scène, pour choisir le meilleur angle (CADRES).
+# Avec « --effets » (étape 468) : à la place des scènes, les effets de l'atelier 3D vus par la
+# caméra DU JEU, en petites photos de leur début à leur fin (EFFETS), et le nombre de dessins.
 extends Node
 
 const ScriptPartie := preload("res://niveaux/partie.gd")
@@ -23,11 +25,18 @@ const ARENE: String = "res://niveaux/salles/arene_boss.tscn"
 const POSE_EPEE: String = "1H_Melee_Attack_Slice_Diagonal"
 const ENNEMIS: String = "res://acteurs/ennemis/"
 const BRULURE: Statut = preload("res://donnees/statuts/brulure.tres")
+const TEMPETE: ReactionElementaire = preload("res://donnees/reactions/tempete_de_fuego.tres")
 ## Les scènes de chaque monde (0 = les Ruines).
 const SCENES: Array[Array] = [
 	["taijutsu", "boule_de_feu"], ["loup_garou", "tempete_de_fuego"],
 	["soleil", "kirin", "blaster"], ["ruee_d_orage", "roi_des_cendres"],
 ]
+## Les effets suivis par « --effets », et les images (60 par seconde) où l'on prend chaque photo.
+const EFFETS: Dictionary = {
+	"tempete_de_fuego": [6, 16, 28, 60, 110, 154, 164, 176, 186, 230],
+	"blaster": [2, 5, 9, 14, 20, 30, 40],
+	"kirin": [2, 5, 9, 14, 20, 30, 45, 70, 130],
+}
 ## Le ciel de chaque monde, à l'horizon puis tout en haut. (Dans le jeu, il est de la couleur de la
 ## brume, d'un seul ton : la caméra ne le montre presque pas.)
 const CIELS: Array[Array] = [
@@ -106,7 +115,10 @@ func _travailler() -> void:
 	if numero > 0:
 		partie._entrer_dans_monde(numero)
 		await _attendre_la_salle()
-	for nom: String in SCENES[numero]:
+	if mots.has("--effets"):
+		for nom: String in EFFETS:
+			await _suivre_un_effet(nom)
+	for nom: String in [] if mots.has("--effets") else SCENES[numero]:
 		await _preparer_la_salle(REPERES[nom])
 		await call("_scene_" + nom)
 		await _photographier(numero, nom)
@@ -272,7 +284,7 @@ func _scene_tempete_de_fuego() -> void:
 	hauteur_sujet = 2.0
 	_donner("tempete_de_fuego")
 	_donner("tempete_de_fuego_2")
-	var reaction := load("res://donnees/reactions/tempete_de_fuego.tres") as ReactionElementaire
+	var reaction := TEMPETE
 	var tornade := reaction.scene_effet.instantiate() as TornadeFeu
 	tornade.preparer(joueur, 7.0, 20.0, BRULURE, 1.6)
 	joueur.get_parent().add_child(tornade)
@@ -383,6 +395,50 @@ func _scene_ruee_d_orage() -> void:
 	await _images(13)
 
 
+# --- Un effet, de son début à sa fin (--effets) -------------------------------------------
+
+func _suivre_un_effet(nom: String) -> void:
+	await _preparer_la_salle("clocher_brise")
+	_placer_le_heros(Vector3(0.0, 0.0, 3.4), Vector3(0.0, 0.0, -2.0))
+	for place: Vector3 in [Vector3(0.0, 0.0, -1.4), Vector3(-1.8, 0.0, -2.4), Vector3(1.9, 0.0, -2.2)]:
+		_poser("squelette", place, 60.0)
+	_donner("blaster")
+	_donner("kirin")
+	await _images(50)
+	var tornade: TornadeFeu = null
+	match nom:
+		"tempete_de_fuego":
+			var reaction := TEMPETE
+			tornade = reaction.scene_effet.instantiate() as TornadeFeu
+			tornade.preparer(joueur, 3.0, 1.0, BRULURE, 1.3)
+			joueur.get_parent().add_child(tornade)
+			tornade.global_position = centre + Vector3(0.0, 0.0, -1.4)
+		"blaster":
+			EtatPlasma.de(joueur)._tirer_rayon()
+		"kirin":
+			var nuage := NuageKirin.de(joueur)
+			nuage._commencer_formation()
+			nuage.orbes = nuage.reglages.orbes_max
+			nuage._commencer_la_pluie()
+			await _images(60)
+			nuage._foudroyer()
+	var avant := 0
+	for moment: int in EFFETS[nom]:
+		await _images(moment - avant)
+		avant = moment
+		# La tornade glisse : le sol fendu doit rester là où elle est née.
+		if tornade != null and moment == 60:
+			tornade.recul = Vector3(9.0, 0.0, 0.0)
+		get_tree().paused = true
+		_cacher_les_textes(get_tree().root)
+		await _prendre("effet-%s-%03d" % [nom, moment], TAILLE_ESSAI, "jeu", [])
+		var dessins := RenderingServer.viewport_get_render_info(vue.get_viewport_rid(),
+			RenderingServer.VIEWPORT_RENDER_INFO_TYPE_VISIBLE,
+			RenderingServer.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME)
+		print("MESURE effet %s image %d : %d dessins" % [nom, moment, dessins])
+		get_tree().paused = false
+
+
 # --- La photo ---------------------------------------------------------------------------
 
 # Tout se fige (la pause du jeu), les textes et les barres disparaissent, puis les photos.
@@ -483,7 +539,11 @@ func _cadrer(angle: String, debout: bool, cadre: Array) -> void:
 
 
 func _prendre(nom: String, taille: Vector2i, angle: String, cadre: Array) -> void:
-	_cadrer(angle, taille.y > taille.x, cadre)
+	if angle == "jeu":
+		camera.global_transform = partie.camera.global_transform
+		camera.fov = partie.camera.fov
+	else:
+		_cadrer(angle, taille.y > taille.x, cadre)
 	vue.size = taille * AGRANDI
 	vue.world_3d = get_viewport().find_world_3d()
 	camera.current = true

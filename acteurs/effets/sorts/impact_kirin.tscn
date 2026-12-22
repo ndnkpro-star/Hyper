@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c703cbe62dfuy"]
+
+[ext_resource type="Script" uid="uid://bxk1yeep7g6ve" path="res://acteurs/effets/effet_atelier.gd" id="1_effet"]
+
+[node name="ImpactKirin" type="Node3D"]
+script = ExtResource("1_effet")
+fichier = "res://modeles/effets/sorts/impact_kirin.glb"
+animation = "Impact"
+objets_fixes = PackedStringArray("Trace", "Fissures")
+attente_fonte = 0.6
+duree_fonte = 2.4
+duree = 1.1
+taille_reference = 3.5
+avec_onde = false

@@ -1,11 +1,17 @@
 # rayon_plasma.gd
-# Le dessin du rayon d'énergie du Blaster (étape 223) : un long faisceau tout droit, jaune au
-# centre et rouge sur les bords. Il jaillit d'un coup, brille un instant, puis s'amincit et
-# s'efface. Fait en code (deux longues boîtes l'une dans l'autre) : aucun fichier à dessiner.
+# Le dessin du rayon d'énergie du Blaster (étape 223). Étape 469 : « le rayon torsadé » de
+# l'atelier 3D (ModeleEffet) : une étoile éclate devant l'arme, le rayon jaillit, deux rubans de
+# feu se vissent autour de son cœur blanc, un éclair violet claque, puis il se défait en 0,8 s.
+# Fichier absent : l'ancien dessin fait en code (deux longues boîtes transparentes, jaune au centre
+# et rouge au bord, qui jaillissent, brillent, puis s'amincissent en s'effaçant).
 # RayonPlasma.creer(parent, depart, direction, longueur, largeur).
 class_name RayonPlasma
 extends Node3D
 
+## Le fichier de l'atelier : sa longueur et sa largeur (m). Il va vers +Z.
+const FICHIER: String = "res://modeles/effets/sorts/rayon_blaster.glb"
+const LONGUEUR_FICHIER: float = 28.0
+const LARGEUR_FICHIER: float = 1.6
 const COULEUR_COEUR: Color = Color(1.0, 0.95, 0.4)
 const COULEUR_BORD: Color = Color(1.0, 0.22, 0.08)
 ## Le cœur jaune fait cette part de la largeur du rayon.
@@ -37,6 +43,10 @@ static func creer(
 
 
 func construire(longueur: float, largeur: float) -> void:
+	var modele := ModeleEffet.creer(self, FICHIER)
+	if modele != null:
+		_tirer_le_modele(modele, longueur, largeur)
+		return
 	_ajouter_faisceau(longueur, largeur, COULEUR_BORD, 0.6)
 	_ajouter_faisceau(longueur, largeur * PART_COEUR, COULEUR_COEUR, 0.95)
 	# Il jaillit (fin puis large), brille, puis s'amincit en s'effaçant.
@@ -47,6 +57,16 @@ func construire(longueur: float, largeur: float) -> void:
 	animation.tween_property(self, "scale", Vector3(0.05, 0.05, 1.0), DUREE_EFFACER) \
 		.set_ease(Tween.EASE_IN)
 	animation.parallel().tween_method(_effacer, 1.0, 0.0, DUREE_EFFACER)
+	animation.tween_callback(queue_free)
+
+
+# Le modèle de l'atelier, à la portée et à la largeur du rayon (demi-tour : nous regardons vers -Z).
+func _tirer_le_modele(modele: ModeleEffet, longueur: float, largeur: float) -> void:
+	modele.rotation.y = PI
+	var epaisseur := largeur / LARGEUR_FICHIER
+	modele.scale = Vector3(epaisseur, epaisseur, longueur / LONGUEUR_FICHIER)
+	var animation := create_tween()
+	animation.tween_interval(modele.jouer("Tir") + 0.05)
 	animation.tween_callback(queue_free)
 
 

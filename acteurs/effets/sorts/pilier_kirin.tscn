@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cyt1jad1t1u25"]
+
+[ext_resource type="Script" uid="uid://bxk1yeep7g6ve" path="res://acteurs/effets/effet_atelier.gd" id="1_effet"]
+
+[node name="PilierKirin" type="Node3D"]
+script = ExtResource("1_effet")
+fichier = "res://modeles/effets/sorts/pilier_kirin.glb"
+animation = "Foudre"
+duree = 0.7
+avec_onde = false
