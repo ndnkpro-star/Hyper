@@ -2,6 +2,7 @@
 # Le BANC D'ESSAI de l'image (étape 444), lancé par GitHub (jamais pendant une vraie partie) avec
 # « -- --essai-images ». Contrairement à verifier_decor.gd, le jeu tourne ici AVEC un écran (un
 # écran virtuel, dessiné par le processeur) : on peut mesurer et regarder.
+# Avec « --monde 2 », seulement ce monde (0 = les Ruines, et le hub).
 # Pour chaque monde, toujours les mêmes salles (graines fixes), à chaque qualité d'image :
 # - des lignes « MESURE » : images par seconde, temps d'une image (ms), dessins par image (« draw
 #   calls »), triangles, mémoire vidéo. Les images par seconde sont celles de la machine de GitHub
@@ -44,17 +45,30 @@ func _essayer() -> void:
 	Engine.max_fps = 0
 	DisplayServer.window_set_size(PORTRAIT)
 	await _attendre(3.0)
-	await _mesurer("hub")
-	await _capturer("hub")
+	var numeros := _mondes_a_essayer()
+	if numeros.is_empty() or numeros.has(0):
+		await _mesurer("hub")
+		await _capturer("hub")
 	Jeu.commencer_partie()
 	while partie == null:
 		await get_tree().process_frame
 		partie = get_tree().get_first_node_in_group(&"partie") as ScriptPartie
 	await _attendre_la_salle()
 	for index in partie.mondes.size():
-		await _essayer_le_monde(index)
+		if numeros.is_empty() or numeros.has(index):
+			await _essayer_le_monde(index)
 	print("ESSAI fin")
 	_quitter()
+
+
+# « --monde 2 » : seulement ce monde (GitHub lance les 4 en même temps) ; sinon, tous (vide).
+func _mondes_a_essayer() -> Array[int]:
+	var mots := OS.get_cmdline_user_args()
+	var place := mots.find("--monde")
+	var liste: Array[int] = []
+	if place >= 0 and place + 1 < mots.size():
+		liste.append(int(mots[place + 1]))
+	return liste
 
 
 # Un monde : son arrivée, puis la même salle à chaque qualité.

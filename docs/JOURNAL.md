@@ -7435,3 +7435,44 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
    spéciale suivante fait 30 % de dégâts en plus.
 7. **Sangsue** : avec beaucoup de brûlures, les « +1 » verts n'arrivent plus qu'une fois par seconde.
 8. **Salles** : lance une partie et fais 3 ou 4 salles, puis un boss. Dis-moi si c'est trop grand ou trop vide.
+
+## Étapes 444 à 452 : des mondes plus beaux (22/12/2026)
+
+**Ce qu'on a fait**
+- **Étape 444** : un **banc d'essai** sur GitHub : il joue chaque monde, mesure les images par seconde et prend des photos.
+- **Étape 445** : le réglage **Qualité de l'image** (Économe / Normale / Belle) dans Pause > Options.
+- **Étape 446** : des **ombres de contact** peintes au pied des murs, des piliers et des objets.
+- **Étape 447** : un **horizon** derrière les murs, une **aurore boréale** (Glacier), une **éruption** au loin (Volcan).
+- **Étape 448** : une **porte par monde**.
+- **Étape 449** (Ruines) : ruisseau, bassin, temple effondré, aqueduc, arbre géant, statues, fresques.
+- **Étape 450** (Crypte) : vitraux et leur lumière au sol, arcs, voûtes, gargouilles, colonnes torsadées.
+- **Étape 451** (Glacier) : neige, traces de pas, mammouth, navire et guerriers pris dans la glace.
+- **Étape 452** : une **carte postale** à l'arrivée dans un monde.
+- **Commande à l'atelier 3D** : `docs/MODELES_DECORS.md` (les pièces actuelles sont provisoires, faites en code).
+
+**Notions apprises**
+- **Un « dessin » (draw call)** : à chaque image, le jeu dit au téléphone « dessine cette forme avec cette matière ». Ce sont
+  ces ordres qui coûtent cher, plus que le nombre de triangles. On a donc **collé ensemble** ce qui ne bouge pas : toutes
+  les ombres d'une salle, toutes les montagnes de l'horizon ne font qu'un dessin chacune.
+- **`MultiMesh`** : une forme répétée beaucoup de fois (44 empreintes de pas, 60 dalles) = un seul dessin.
+- **Un shader** : un petit programme qui tourne sur la carte graphique, pour chaque point de l'image. L'eau, l'aurore et la
+  neige sont des shaders : ils bougent sans que le jeu calcule rien. La neige regarde simplement si la surface est tournée
+  vers le ciel : si oui, elle blanchit.
+- **La parallaxe** : ce qui est loin semble bouger moins vite. En posant de vraies silhouettes loin derrière les murs, on
+  l'obtient gratuitement quand la caméra suit le héros.
+- **Mesurer avant et après** : « ça a l'air fluide » ne suffit pas. On mesure les mêmes salles (même graine de hasard)
+  avant et après, et on compare.
+- **Une version provisoire** : le jeu demande une pièce par son nom (« porte_glacier »). Si le fichier de l'atelier n'est pas
+  là, il prend une version simple. Le jour où il arrive, rien d'autre n'est à changer.
+
+**Comment tester (éditeur Godot)**
+1. **FERME Godot avant le Pull**, puis rouvre-le (beaucoup de nouvelles classes et 6 nouvelles images).
+2. **Carte postale** : lance une partie. La caméra part de l'horizon et revient au-dessus du héros. Recommence et touche
+   l'écran pendant le survol : il se termine tout de suite.
+3. **Portes** : termine une salle : deux portes sortent du sol, leur voile s'allume au bout d'une seconde.
+4. **Glacier** : marche dans la neige : tes pas restent 9 s. Regarde l'aurore derrière le mur du fond.
+5. **Crypte** : va près d'un vitrail : ses couleurs sont dessinées sur le sol.
+6. **Volcan** : attends 5 à 10 s près du mur du fond : le volcan entre en éruption.
+7. **Qualité** : Pause > Options > Qualité de l'image : passe d'Économe à Belle. Le décor change tout de suite.
+8. **Fluidité** : sur ton téléphone, regarde la ligne des images par seconde dans chaque monde, en Normale puis en Économe.
+   Dis-moi les nombres : c'est la seule vraie mesure pour ton appareil.

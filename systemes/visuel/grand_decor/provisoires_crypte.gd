@@ -7,7 +7,7 @@ extends RefCounted
 const PIERRE := Color(0.46, 0.42, 0.58)
 const PIERRE_SOMBRE := Color(0.34, 0.31, 0.45)
 const FER := Color(0.2, 0.19, 0.26)
-const OS := Color(0.86, 0.83, 0.74)
+const COULEUR_OS := Color(0.86, 0.83, 0.74)
 
 
 static func creer(nom: String) -> Dictionary:
@@ -48,12 +48,12 @@ static func _porte(f: FormesDecor, grille: FormesDecor) -> void:
 		f.boite(_en(cote * 1.2, 1.0, 0.0), Vector3(0.7, 0.16, 0.98), PIERRE_SOMBRE)
 		# Un crâne et un cierge éteint, au pied de chaque côté.
 		var crane := Vector3(cote * 1.62, 0.18, 0.5)
-		f.boule(crane, Vector3(0.2, 0.19, 0.21), OS, 0.0, true)
-		f.boite(_en(crane.x, 0.02, crane.z + 0.12), Vector3(0.18, 0.12, 0.14), OS)
+		f.boule(crane, Vector3(0.2, 0.19, 0.21), COULEUR_OS, 0.0, true)
+		f.boite(_en(crane.x, 0.02, crane.z + 0.12), Vector3(0.18, 0.12, 0.14), COULEUR_OS)
 		for oeil: float in [-0.07, 0.07]:
 			f.boule(crane + Vector3(oeil, 0.02, 0.17), Vector3(0.05, 0.06, 0.04),
 			Color(0.1, 0.07, 0.12))
-		f.cone(Vector3(cote * 1.95, 0.0, 0.3), 0.08, 0.07, 0.42, 6, OS)
+		f.cone(Vector3(cote * 1.95, 0.0, 0.3), 0.08, 0.07, 0.42, 6, COULEUR_OS)
 	f.boule(Vector3(0.0, 3.55, 0.0), Vector3(0.16, 0.24, 0.16), PIERRE_SOMBRE)
 	# La herse : elle suit la forme de l'ogive.
 	for i in 5:
@@ -144,7 +144,7 @@ static func _gargouille(f: FormesDecor, ailes: bool) -> void:
 	f.boule(Vector3(0.0, 0.74, 0.46), Vector3(0.22, 0.21, 0.25), PIERRE)
 	f.boite(_en(0.0, 0.58, 0.68), Vector3(0.2, 0.14, 0.24), PIERRE)
 	for cote: float in [-1.0, 1.0]:
-		f.cone(Vector3(cote * 0.13, 0.88, 0.4), 0.06, 0.0, 0.26, 4, OS)
+		f.cone(Vector3(cote * 0.13, 0.88, 0.4), 0.06, 0.0, 0.26, 4, COULEUR_OS)
 		f.boule(Vector3(cote * 0.1, 0.8, 0.66), Vector3(0.045, 0.045, 0.04), Color(1.0, 0.55, 0.2))
 		f.tube(PackedVector3Array([Vector3(cote * 0.24, 0.55, 0.2),
 		Vector3(cote * 0.32, 0.16, 0.4)]),

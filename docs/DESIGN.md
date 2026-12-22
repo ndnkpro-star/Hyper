@@ -2006,6 +2006,31 @@ héros :
     marée annoncée 2,6 s). Les orbes du Kirin du Marché noir ne naissent pas à plus de 12 m de lui (comme avant).
   - **Idées graphiques** : 34 idées dans `docs/IDEES_GRAPHIQUES.md`, à choisir par la personne.
 
+- **Des mondes plus beaux (étapes 445 à 452, demande du 22/12/2026)** : idées 1, 3, 8, 9, 11, 13, 14, 15, 17, 19, 22, 24, 25 et
+  28 de `docs/IDEES_GRAPHIQUES.md`. L'idée 34 (le village grandit) est gardée pour le peaufinage. Règles :
+  - **Seulement du décor** : rien de tout cela ne bloque, ne blesse ni ne cache un danger. Les objets nouveaux restent
+    loin des portes, du départ et du centre ; l'eau du bassin se traverse à pied ; les cercles des attaques restent
+    dessinés par-dessus les ombres, l'eau et la neige.
+  - **Les vrais modèles viennent de l'atelier 3D** (demande du 22/12/2026 : « Si tu dois créer des éléments / modèles,
+    indique-le-moi pour que je les transmette »). Commande : `docs/MODELES_DECORS.md`. En attendant, le jeu montre des
+    **versions provisoires** faites en code ; dès qu'un kit `decor_<monde>.glb` arrive, ses pièces les remplacent.
+  - **Qualité de l'image (11)**, menu Pause > Options : **Économe** (l'ancienne allure, sans les grands décors ni l'ombre
+    du décor), **Normale** (par défaut), **Belle** (un peu plus de détails, bords plus lisses). Le jeu lui-même ne
+    change jamais selon la qualité. Les ombres de contact et les portes restent en Économe.
+  - **Une porte par monde (9)** : elle sort du sol quand la salle est finie. C'est toujours le **rond de lumière**, devant
+    elle, qui fait passer. Son voile a la couleur de la salle suivante. Après un boss, c'est la porte du monde
+    **suivant**. Au hub, le portail ne change pas.
+  - **Ruines (13, 14, 15)** : temple effondré et aqueduc derrière le mur du fond, ruisseau, arbre géant dont les racines
+    passent par-dessus le mur, bassin aux nénuphars, statues de gardiens, fresques.
+  - **Glacier (22, 24, 25)** : aurore boréale (elle teinte la neige), neige sur tout ce qui regarde le ciel, congères,
+    traces de pas qui s'effacent en 9 s, mammouth et navire pris dans la glace derrière le mur, guerriers gelés.
+  - **Crypte (17, 19)** : vitraux dont la lumière dessine les couleurs au sol, grand arc brisé derrière chaque porte,
+    départs de voûte cassés, gargouilles, une colonne sur deux torsadée, ville de tours dans la brume.
+  - **Volcan (28)** : salle perchée au-dessus d'une mer de lave ; le grand volcan entre en éruption toutes les 14 à 22 s
+    (l'écran tremble à peine ; jamais si l'option « tremblement » est coupée).
+  - **Carte postale (8)** : 2,9 s à l'entrée de chaque monde, héros figé et ennemis en attente ; un appui la passe. Pas en
+    coop.
+
 ---
 
 ## À décider

@@ -1167,6 +1167,30 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   d'AVANT) ; les 16 plans utilisés sont tous générés (aussi `arene_ouverte`, `arene_boss`, `salle_fontaine`) : ne plus les
   modifier à la main ; `arene_couloirs` et `arene_piliers` ne servent pas. Une attaque de boss qui dépend de la taille de
   la salle doit lire `Salle.limites_du_sol()`. Idées graphiques : `docs/IDEES_GRAPHIQUES.md`.
+- Mondes plus beaux (étapes 444 à 452, 22/12/2026, règles dans DESIGN.md) :
+  BANC D'ESSAI (étape 444) : `-- --essai-images [--monde N]` (`systemes/verification/essai_images.gd`), lancé par GitHub avec
+  un écran virtuel (`.github/workflows/essai_images.yml`, une machine par monde) : lignes « MESURE » (images/s, ms, dessins,
+  triangles, mémoire) et captures en texte, relues par `outils/essais/lire_captures.py <journal> <dossier>`. Les images/s sont
+  celles d'un processeur sans carte graphique : elles servent à COMPARER, pas à prédire un téléphone.
+  QUALITÉ (étape 445) : `Options.qualite` (`Options.Qualite` ECONOME / NORMALE / BELLE, signal `qualite_changee`) ;
+  `SelonQualite` (`systemes/visuel/selon_qualite.gd`) = une boîte dont le contenu se voit à partir de `minimum` (caché = aucun
+  dessin) ; ses `avec_ombre` perdent leur ombre en Économe, ses `deux_matieres` changent de matériau. Tout nouveau décor
+  coûteux va dans un `SelonQualite`.
+  PIÈCES (étapes 446-451) : `DecorMonde.kit_atelier` (`modeles/decors/decor_<monde>.glb`, commande `docs/MODELES_DECORS.md`,
+  lu s'il existe) ; sinon `ConstructeurDecor._piece(nom)` prend la version provisoire de `PiecesProvisoires`
+  (`systemes/visuel/grand_decor/provisoires_*.gd`, faite avec `FormesDecor`). Parties spéciales par le nom du nœud
+  (`Glace`, `Lave`, `Verre`, `Grille`, `Fresque`, `Feuillage`) → `MatieresDecor`. `ConstructeurDecor.monter(nom)` = une pièce seule.
+  GRAND DÉCOR : `DecorMonde.grand_decor` = une fiche `GrandDecor` (`donnees/decors/grand_decor_*.tres`, classes `GrandDecorRuines`
+  / `Glacier` / `Crypte` / `Volcan`) : `preparer(chantier)` pose les pièces AVANT les autres objets (son propre hasard), réserve
+  `places_prises`, `murs_pris`, `dehors_pris` ; `construire(chantier)` = `HorizonDecor` (mer, falaise, 3 plans de silhouettes : 3
+  dessins) puis `_ajouter_le_reste()` (eau, aurore, `EruptionLointaine`, `TracesDePas`, lumière des vitraux). `OmbresContact` :
+  une seule forme par salle (`ombres` toujours, `ombres_en_plus` avec le grand décor). Neige = `DecorMonde.neige` →
+  `neige_decor.gdshader` sur le kit principal. Priorités de dessin (transparents) : ombres -20, empreintes -18, eau -17, vitraux
+  -16 : tout le reste (cercles des attaques) passe par-dessus. Shaders : `unshaded` ou toon, jamais SCREEN_TEXTURE ni DEPTH_TEXTURE.
+  Images peintes par `outils/decor/dessiner_images.py`. Rien de solide : les collisions restent celles du plan.
+  PORTES (étape 448) : `PorteMonde.creer(decor, couleur)` → `Portail.habiller(porte)` (`niveaux/commun/porte_monde.gd`).
+  CARTE POSTALE (étape 452) : `CartePostale.jouer(...)` (`niveaux/commun/carte_postale.gd`, 2e caméra, héros DISABLED,
+  `Salle.en_attente`), à la fin de `partie._entrer_dans_monde()` ; jamais en coop ni sans écran ; `CartePostale.en_cours`.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
   « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`
