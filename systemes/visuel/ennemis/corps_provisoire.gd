@@ -33,6 +33,8 @@ static var _formes: Dictionary = {}
 var affaissement: float = 0.0
 ## Vrai : son bras travaille (le Remonteur qui tourne sa clé).
 var travaille: bool = false
+## Hauteur (m) de ses pieds au-dessus du sol (l'Échassier, tout en haut de ses échasses).
+var hauteur: float = 0.0
 var ennemi: Ennemi = null
 var corps: MeshInstance3D = null
 var bras: MeshInstance3D = null
@@ -56,7 +58,7 @@ func _ready() -> void:
 	ennemi.materiau.vertex_color_is_srgb = true
 	var forme_bras := _forme(nom, true)
 	if forme_bras != null:
-		bras = ajouter(forme_bras, CorpsHorlogerie.place_du_bras(nom))
+		bras = ajouter(forme_bras, _place_du_bras())
 	phase = randf() * TAU
 
 
@@ -82,7 +84,8 @@ func _process(delta: float) -> void:
 		penche = PENCHE_ETOURDI
 	# Le poids du lissage : le corps rejoint sa pose sans à-coup, quel que soit le nombre d'images.
 	var poids := 1.0 - exp(-12.0 * delta)
-	corps.position.y = absf(sin(phase)) * HAUTEUR_MARCHE * marche
+	corps.position.y = (hauteur * ennemi.echelle_corps.y
+		+ absf(sin(phase)) * HAUTEUR_MARCHE * marche)
 	corps.rotation.z = sin(phase) * ANGLE_MARCHE * marche
 	corps.rotation.x = lerpf(corps.rotation.x, penche, poids)
 	corps.rotation.y = lerpf(corps.rotation.y, _torsion(), poids)
@@ -119,10 +122,18 @@ func _torsion() -> float:
 	return 0.0
 
 
+# L'épaule de son bras armé.
+func _place_du_bras() -> Vector3:
+	var place := CorpsHorlogerie.place_du_bras(nom)
+	return place if place != Vector3.ZERO else CorpsCirque.place_du_bras(nom)
+
+
 # La forme de ce corps (ou de son bras), fabriquée une seule fois. null : il n'a pas de bras armé.
 static func _forme(son_nom: StringName, le_bras: bool) -> ArrayMesh:
 	var cle := "%s/%s" % [son_nom, "bras" if le_bras else "corps"]
 	if not _formes.has(cle):
 		var f := CorpsHorlogerie.creer_bras(son_nom) if le_bras else CorpsHorlogerie.creer(son_nom)
+		if f == null:
+			f = CorpsCirque.creer_bras(son_nom) if le_bras else CorpsCirque.creer(son_nom)
 		_formes[cle] = f.fermer(FormesDecor.materiau_toon(true)) if f != null else null
 	return _formes[cle] as ArrayMesh

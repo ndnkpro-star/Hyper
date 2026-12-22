@@ -76,7 +76,9 @@ static func place_du_bras(nom: StringName) -> Vector3:
 			return Vector3(0.52, 1.28, 0.0)
 		&"remonteur":
 			return Vector3(0.26, 0.72, -0.05)
-	return Vector3(0.33, 1.16, 0.0)
+		&"soldat_cle":
+			return Vector3(0.33, 1.16, 0.0)
+	return Vector3.ZERO
 
 
 ## La clé plantée dans le dos des automates : elle tourne autour de son axe (Z), l'anneau dehors.

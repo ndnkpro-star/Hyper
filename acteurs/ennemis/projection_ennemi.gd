@@ -73,6 +73,11 @@ static func peut_projeter(cible: Ennemi) -> bool:
 		return false
 	if cible is AnneauSerpent or cible is StatueEcho or cible is MiroirGivre or cible is Coucou:
 		return false
+	if cible is Illusionniste and (cible as Illusionniste).faux:
+		return false
+	# L'Échassier, tant qu'il est sur ses échasses.
+	if cible is Echassier and not (cible as Echassier).est_au_sol():
+		return cible.etat == Ennemi.Etat.MORT
 	# Le Garde de cuivre, tant que son ressort est remonté.
 	if cible is Automate and (cible as Automate).est_protege():
 		return false

@@ -11,9 +11,11 @@
 [ext_resource type="PackedScene" uid="uid://dly0u8jgpcog6" path="res://niveaux/salles/salle_eboulis.tscn" id="p_salle_eboulis"]
 [ext_resource type="PackedScene" uid="uid://bpb5x61m521hd" path="res://niveaux/salles/salle_t.tscn" id="p_salle_t"]
 [ext_resource type="PackedScene" uid="uid://c1co6cj23bx2l" path="res://niveaux/salles/salle_vestibule.tscn" id="p_salle_vestibule"]
-[ext_resource type="PackedScene" uid="uid://mwdxr2xv2s4a" path="res://acteurs/ennemis/squelette.tscn" id="e_squelette"]
-[ext_resource type="PackedScene" uid="uid://dq0layryd854b" path="res://acteurs/ennemis/archer.tscn" id="e_archer"]
-[ext_resource type="PackedScene" uid="uid://bqgmgunvqfkx6" path="res://acteurs/ennemis/corbeau.tscn" id="e_corbeau"]
+[ext_resource type="PackedScene" uid="uid://bo38rgjofek5p" path="res://acteurs/ennemis/illusionniste.tscn" id="e_illusionniste"]
+[ext_resource type="PackedScene" uid="uid://c8vmh43lhlj0l" path="res://acteurs/ennemis/echassier.tscn" id="e_echassier"]
+[ext_resource type="PackedScene" uid="uid://spif4igp5cc4" path="res://acteurs/ennemis/imitateur.tscn" id="e_imitateur"]
+[ext_resource type="PackedScene" uid="uid://dnll2l8iu6g65" path="res://acteurs/ennemis/lanceur_couteaux.tscn" id="e_lanceur_couteaux"]
+[ext_resource type="PackedScene" uid="uid://bucgc4d25s1tj" path="res://acteurs/ennemis/acrobate.tscn" id="e_acrobate"]
 
 [resource]
 script = ExtResource("1_script")
@@ -21,7 +23,7 @@ nom = "Combat"
 description = ""
 couleur = Color(0.85, 0.85, 0.9, 1)
 plans = Array[PackedScene]([ExtResource("p_salle_cour"), ExtResource("p_salle_galerie"), ExtResource("p_salle_croix"), ExtResource("p_salle_alcoves"), ExtResource("p_salle_equerre"), ExtResource("p_salle_murets"), ExtResource("p_salle_nef"), ExtResource("p_salle_eboulis"), ExtResource("p_salle_t"), ExtResource("p_salle_vestibule")])
-ennemis = Array[PackedScene]([ExtResource("e_squelette"), ExtResource("e_squelette"), ExtResource("e_squelette"), ExtResource("e_archer"), ExtResource("e_archer"), ExtResource("e_corbeau")])
+ennemis = Array[PackedScene]([ExtResource("e_illusionniste"), ExtResource("e_illusionniste"), ExtResource("e_echassier"), ExtResource("e_echassier"), ExtResource("e_imitateur"), ExtResource("e_lanceur_couteaux"), ExtResource("e_lanceur_couteaux"), ExtResource("e_acrobate"), ExtResource("e_acrobate"), ExtResource("e_acrobate")])
 vagues = Array[int]([2, 3])
 multiplicateur_experience = 1.0
 poids = 5.0

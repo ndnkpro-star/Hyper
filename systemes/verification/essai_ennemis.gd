@@ -10,7 +10,14 @@ extends Node
 const DUREE: float = 13.0
 const INTERVALLE_COUPS: float = 1.5
 ## Les moments (s) où on le photographie.
-const PHOTOS: Array[float] = [1.8, 4.4, 8.0]
+const PHOTOS: Array[float] = [1.8, 4.4, 8.0, 11.0]
+## On frappe moins souvent ceux qu'un coup interrompt (sinon on ne verrait jamais leur numéro).
+const INTERVALLE_PATIENT: float = 6.5
+## Un coup chargé, à la fin (il sépare les Acrobates).
+const MOMENT_COUP_CHARGE: float = 11.4
+## Les sorts montrés à l'Imitateur, un toutes les 2,6 s.
+const SORTS: Array[String] = ["boule_de_feu", "torrent", "bourrasque", "paratonnerre"]
+const INTERVALLE_SORTS: float = 2.6
 
 var salle: Salle = null
 var joueur: Joueur = null
@@ -45,7 +52,10 @@ func _essayer_l_ennemi(scene: PackedScene, prefixe: String, camera: Camera3D) ->
 	var ennemi := _poser(scene, joueur.global_position + Vector3(0.0, 0.0, -4.5))
 	var nom := scene.resource_path.get_file().get_basename()
 	var temps := 0.0
-	var avant_coup := INTERVALLE_COUPS
+	var patient := ennemi is Imitateur or ennemi is LanceurCouteaux
+	var intervalle := INTERVALLE_PATIENT if patient else INTERVALLE_COUPS
+	var avant_coup := intervalle
+	var sorts_montres := 0
 	var photos := 0
 	var dernier := ""
 	while temps < DUREE and is_instance_valid(ennemi) and ennemi.etat != Ennemi.Etat.MORT:
@@ -56,8 +66,11 @@ func _essayer_l_ennemi(scene: PackedScene, prefixe: String, camera: Camera3D) ->
 		if not is_instance_valid(ennemi):
 			break
 		if avant_coup <= 0.0:
-			avant_coup = INTERVALLE_COUPS
+			avant_coup = intervalle
 			_frapper(ennemi, nom, temps)
+		if ennemi is Imitateur and temps > 1.0 + INTERVALLE_SORTS * sorts_montres:
+			_montrer_un_sort(SORTS[sorts_montres % SORTS.size()], temps)
+			sorts_montres += 1
 		var etat := "%s/%d" % [Ennemi.Etat.keys()[ennemi.etat], _special(ennemi)]
 		if etat != dernier:
 			dernier = etat
@@ -82,20 +95,29 @@ func _frapper(ennemi: Ennemi, nom: String, temps: float) -> void:
 	var attaque := joueur.combat.arme.combo[0]
 	var coup := attaque.creer_coup(joueur, ennemi.global_position - joueur.global_position)
 	coup.degats *= 0.25
-	coup.partie = Arme.Partie.COMBO
+	coup.partie = Arme.Partie.CHARGEE if temps > MOMENT_COUP_CHARGE else Arme.Partie.COMBO
 	ennemi.recevoir_coup(coup)
 	if is_instance_valid(ennemi):
 		print("ENNEMI %s %.1f s : coup, %.0f PV puis %.0f" % [
 			nom, temps, avant, ennemi.points_de_vie.actuels])
 
 
-# De près, du côté où il regarde.
+# Le héros « lance » ce sort (sans effet) : l'Imitateur le regarde et le recopie.
+func _montrer_un_sort(nom: String, temps: float) -> void:
+	var sort := load("res://donnees/sorts/%s.tres" % nom) as Sort
+	print("ENNEMI imitateur %.1f s : voit %s" % [temps, nom])
+	if sort != null:
+		joueur.lanceur_sort.sort_lance.emit(sort)
+
+
+# De près, du côté où il regarde (de plus loin s'il est grand).
 func _photographier(ennemi: Ennemi, camera: Camera3D, nom: String) -> void:
 	var devant := ennemi.direction_regard()
 	var cote := devant.cross(Vector3.UP).normalized()
-	camera.global_position = (ennemi.global_position + devant * 3.6 + cote * 1.6
-		+ Vector3.UP * 2.2)
-	camera.look_at(ennemi.global_position + Vector3.UP * 0.95)
+	var taille := clampf(ennemi.statuts.hauteur_textes / 2.4, 1.0, 1.8)
+	camera.global_position = (ennemi.global_position + devant * 3.6 * taille
+		+ cote * 1.6 * taille + Vector3.UP * 2.2 * taille)
+	camera.look_at(ennemi.global_position + Vector3.UP * 0.95 * taille)
 	camera.current = true
 	await get_tree().process_frame
 	await capturer.call(nom)

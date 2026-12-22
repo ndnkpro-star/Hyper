@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cbtkwcdtcxoto"]
+
+[ext_resource type="Script" uid="uid://trsvdtkqvko8" path="res://acteurs/projectiles/projectile.gd" id="1_projectile"]
+
+[sub_resource type="SphereShape3D" id="Zone_carte"]
+radius = 0.26
+
+[sub_resource type="StandardMaterial3D" id="Ivoire"]
+shading_mode = 0
+albedo_color = Color(1, 0.96, 0.86, 1)
+
+[sub_resource type="StandardMaterial3D" id="Violet"]
+shading_mode = 0
+albedo_color = Color(0.62, 0.3, 0.95, 1)
+
+[sub_resource type="StandardMaterial3D" id="Rouge"]
+shading_mode = 0
+albedo_color = Color(0.9, 0.15, 0.22, 1)
+
+[sub_resource type="BoxMesh" id="Carton"]
+material = SubResource("Ivoire")
+size = Vector3(0.34, 0.03, 0.5)
+
+[sub_resource type="BoxMesh" id="Bord"]
+material = SubResource("Violet")
+size = Vector3(0.44, 0.02, 0.6)
+
+[sub_resource type="BoxMesh" id="Carreau"]
+material = SubResource("Rouge")
+size = Vector3(0.15, 0.05, 0.15)
+
+[node name="Carte" type="Area3D"]
+script = ExtResource("1_projectile")
+rotation_forme = 720.0
+
+[node name="Zone" type="CollisionShape3D" parent="."]
+shape = SubResource("Zone_carte")
+
+[node name="Forme" type="Node3D" parent="."]
+
+[node name="Carton" type="MeshInstance3D" parent="Forme"]
+cast_shadow = 0
+mesh = SubResource("Carton")
+
+[node name="Bord" type="MeshInstance3D" parent="Forme"]
+cast_shadow = 0
+mesh = SubResource("Bord")
+
+[node name="Carreau" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("Carreau")

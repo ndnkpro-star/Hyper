@@ -8,7 +8,7 @@ nom, morceaux = None, []
 for ligne in open(journal, encoding='utf-8', errors='replace'):
     # GitHub met la date devant chaque ligne.
     texte = re.sub(r'^\S+Z ', '', ligne.rstrip('\n'))
-    if texte.startswith('MESURE') or texte.startswith('ESSAI') or 'ERROR' in texte:
+    if texte.startswith(('MESURE', 'ESSAI', 'ENNEMI')) or 'ERROR' in texte:
         print(texte[:300])
     elif texte.startswith('CAPTURE_DEBUT '):
         nom, morceaux = texte[14:].strip(), []
