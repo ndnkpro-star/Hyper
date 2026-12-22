@@ -68,6 +68,9 @@ func _dresser_les_voutes(chantier: ConstructeurDecor, bande: ConstructeurDecor.B
 			_reserver_devant(chantier, place, 0.6)
 		else:
 			var nom := gargouilles[int(rang / 2.0) % gargouilles.size()]
+			# Près d'une porte, le grand arc prend la place : celle aux ailes repliées.
+			if chantier._pres_d_une_porte(place.origin, 4.3):
+				nom = gargouilles[0]
 			var haut := place.translated(Vector3.UP * chantier.decor.hauteur_murs)
 			haut.origin -= place.basis.z * bande.epaisseur * 0.4
 			haut.basis = haut.basis.scaled(Vector3.ONE * 1.25)

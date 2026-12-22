@@ -1176,10 +1176,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `SelonQualite` (`systemes/visuel/selon_qualite.gd`) = une boîte dont le contenu se voit à partir de `minimum` (caché = aucun
   dessin) ; ses `avec_ombre` perdent leur ombre en Économe, ses `deux_matieres` changent de matériau. Tout nouveau décor
   coûteux va dans un `SelonQualite`.
-  PIÈCES (étapes 446-451) : `DecorMonde.kit_atelier` (`modeles/decors/decor_<monde>.glb`, commande `docs/MODELES_DECORS.md`,
-  lu s'il existe) ; sinon `ConstructeurDecor._piece(nom)` prend la version provisoire de `PiecesProvisoires`
+  PIÈCES (étapes 446-453) : `DecorMonde.kit_atelier` (`modeles/decors/decor_<monde>.glb`, commande `docs/MODELES_DECORS.md`,
+  LIVRÉS à l'étape 453 : 34 pièces, lignes « VERIF atelier » ; jamais d'image de lueurs sur ces pièces) ; si une pièce
+  manque, `ConstructeurDecor._piece(nom)` prend la version provisoire de `PiecesProvisoires`
   (`systemes/visuel/grand_decor/provisoires_*.gd`, faite avec `FormesDecor`). Parties spéciales par le nom du nœud
-  (`Glace`, `Lave`, `Verre`, `Grille`, `Fresque`, `Feuillage`) → `MatieresDecor`. `ConstructeurDecor.monter(nom)` = une pièce seule.
+  (`Glace`, `Lave`, `Verre`, `Grille`, `Fresque`, `Feuillage`) → `MatieresDecor` (glace = `glace_decor.gdshader` : opacité
+  selon l'angle de vue, 0,34 pour un bloc, 0,72 pour une porte). `ConstructeurDecor.monter(nom)` = une pièce seule.
   Pièces rares collées : `FusionDecor` (`fusion_decor.gd`) = un seul dessin par matière pour toutes les pièces provisoires et de
   l'atelier (`ConstructeurDecor.a_fusionner`) ; les formes de `FormesDecor` gardent leurs listes de points en meta.
   GRAND DÉCOR : `DecorMonde.grand_decor` = une fiche `GrandDecor` (`donnees/decors/grand_decor_*.tres`, classes `GrandDecorRuines`

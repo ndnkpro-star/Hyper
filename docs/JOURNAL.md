@@ -7487,3 +7487,36 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 7. **Qualité** : Pause > Options > Qualité de l'image : passe d'Économe à Belle. Le décor change tout de suite.
 8. **Fluidité** : sur ton téléphone, regarde la ligne des images par seconde dans chaque monde, en Normale puis en Économe.
    Dis-moi les nombres : c'est la seule vraie mesure pour ton appareil.
+
+## Étapes 453 et 454 : les décors de l'atelier 3D entrent dans le jeu (22/12/2026)
+
+**Ce qu'on a fait**
+- Récupéré les **4 kits** livrés par l'atelier 3D (34 pièces et 3 images de vitraux) et rangé les fichiers dans `modeles/decors/`.
+  Ils remplacent les versions simples faites en code : portes, temple, chêne géant, gardiens, vitraux, corbeaux de pierre,
+  mammouth, drakkar, volcan...
+- La **herse** de la Crypte rentre dans la pierre quand elle se lève (avant, ses barreaux auraient dépassé au-dessus de l'arche).
+- Le bord du **bassin** des Ruines est fait de pierres posées bout à bout, sans les étirer.
+- **Étape 454**, après avoir regardé les photos du banc d'essai : une **glace** plus lisible (bleue de face, blanche sur les
+  arêtes ; la porte du Glacier disparaissait sur le mur clair), une **lave** moins criarde, les deux grosses **racines** des Ruines
+  écartées l'une de l'autre, et pas de corbeau aux ailes ouvertes contre un arc de porte.
+
+**Notions apprises**
+- **Un kit** : un seul fichier `.glb` qui contient beaucoup d'objets. Chacun a un nom, et le jeu demande « donne-moi
+  `porte_glacier` ». Changer le fichier change le décor sans toucher au code.
+- **Une palette** : toutes les pièces d'un kit prennent leurs couleurs dans la même petite image (256 × 256). Une seule image =
+  une seule matière = le jeu peut tout coller ensemble et dessiner d'un coup.
+- **Couleur sur les sommets** : la glace et la lave n'ont pas d'image ; leur couleur est écrite sur chaque point de la forme. C'est
+  un shader (un petit programme de la carte graphique) qui la rend transparente ou brillante.
+- **L'effet de Fresnel** : une vitre regardée bien en face est transparente ; regardée de côté, elle devient presque un miroir. Le
+  shader de la glace imite cela avec un seul calcul : l'angle entre la face et le regard.
+- **Un contrôle automatique** : à chaque construction de la version web, le jeu écrit la liste des pièces lues dans chaque kit.
+  Si un nom changeait par erreur, on le verrait tout de suite.
+
+**Comment tester (éditeur Godot)**
+1. **FERME Godot avant le Pull**, puis rouvre-le : il importe les 4 kits (une barre de chargement de quelques secondes).
+2. **Ruines** : lance une partie, regarde derrière le mur du fond : le temple et le vieux chêne. Finis une salle : l'arche
+   moussue sort du sol.
+3. **Glacier** : le mammouth et le drakkar sont pris dans la glace derrière le mur ; des guerriers gelés sont contre les murs.
+4. **Crypte** : les vitraux (calice, lune, rose) dessinent leurs couleurs au sol ; la herse de la porte se lève.
+5. **Volcan** : le grand cône et ses trois rivières de lave sont à l'horizon.
+6. Si une pièce te gêne ou cache le combat, dis-moi laquelle : on la déplace ou on la retire.

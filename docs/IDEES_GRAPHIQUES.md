@@ -1,8 +1,8 @@
 # Idées pour des mondes plus beaux (22/12/2026)
 
 Demande de la personne : « Je souhaite augmenter la qualité graphique des différents mondes du jeu. Propose-moi plein
-d'idées. » Choix du 22/12/2026 : ✅ = faites (étapes 445 à 452, avec des modèles provisoires
-en attendant ceux de l'atelier 3D : `docs/MODELES_DECORS.md`) ; 🕓 = gardée pour le peaufinage ; les autres attendent.
+d'idées. » Choix du 22/12/2026 : ✅ = faites (étapes 445 à 453, avec les modèles
+de l'atelier 3D : `docs/MODELES_DECORS.md`) ; 🕓 = gardée pour le peaufinage ; les autres attendent.
 
 - 💻 = Claude peut le faire en code dans ce dépôt ; 🎨 = à commander à l'atelier 3D (Blender) ; 💻🎨 = les deux.
 - Fluidité (le jeu tourne dans un navigateur de téléphone, rendu « Compatibility ») : 🟢 gratuit ou presque ;

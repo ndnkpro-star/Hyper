@@ -84,8 +84,12 @@
   - `effets/sorts/` (étapes 434 à 438) : les 17 effets de sorts commandés (`docs/EFFETS_SORTS.md`), sans squelette, une
     animation chacun ; joués par `EffetAtelier` (scènes `acteurs/effets/sorts/*.tscn`) ou par `ModeleEffet` (tige du
     Paratonnerre, couronne de la Rouquine). Ils regardent vers +Z (le héros vers -Z : tourner d'un demi-tour).
+  - `decors/` (étape 453) : les **décors des 4 mondes**, un kit par monde (`decor_ruines.glb` 16 pièces, `decor_crypte.glb` 9,
+    `decor_glacier.glb` 7, `decor_volcan.glb` 2), sa palette à côté (`decor_<monde>_texture.png`), et les images des vitraux
+    dans `decors/images/`. Commande et liste des pièces : `docs/MODELES_DECORS.md`. Un objet à la racine = une pièce (le jeu la
+    demande par son nom) ; ses enfants `Glace`, `Lave`, `Verre`, `Grille`, `Feuillage` ont une matière ou un rôle à part.
 
-Ces modèles sont provisoires : ils seront remplacés par ceux faits dans Blender.
+Les modèles KayKit sont provisoires : ils seront remplacés par ceux faits dans Blender.
 
 ### Les pièces du décor (étape 185)
 - `kaykit/donjon/pieces_donjon.glb` : un **kit** de pièces du pack « KayKit Dungeon Remastered 1.0 »

@@ -582,8 +582,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Mondes plus beaux (étapes 444 à 452)**, à régler en jouant :
   - Les **images par seconde sur un vrai téléphone** n'ont pas été mesurées (le banc d'essai de GitHub dessine avec un
     processeur, sans carte graphique : il compare, il ne prédit pas). À relever dans chaque monde, en Normale et en Économe.
-  - **Pièces provisoires** (racines de l'arbre géant, mammouth, navire, volcan...) : faites en code, en attendant l'atelier 3D
-    (`docs/MODELES_DECORS.md`).
+  - **Pièces provisoires** : remplacées par celles de l'atelier 3D à l'étape 453. Le code qui les fabrique
+    (`systemes/visuel/grand_decor/provisoires_*.gd`) reste en secours ; on pourra l'enlever à la fin.
   - **Eau des Ruines** : le bassin est au ras du sol et le héros marche dessus (pas d'éclaboussures, pas de ralentissement).
   - **Carte postale** : 2,9 s à chaque monde ; pas en coop (les autres joueurs n'attendraient pas).
   - **Traces de pas** (Glacier) : celles du héros seulement, 9 s.

@@ -2012,8 +2012,10 @@ héros :
     loin des portes, du départ et du centre ; l'eau du bassin se traverse à pied ; les cercles des attaques restent
     dessinés par-dessus les ombres, l'eau et la neige.
   - **Les vrais modèles viennent de l'atelier 3D** (demande du 22/12/2026 : « Si tu dois créer des éléments / modèles,
-    indique-le-moi pour que je les transmette »). Commande : `docs/MODELES_DECORS.md`. En attendant, le jeu montre des
-    **versions provisoires** faites en code ; dès qu'un kit `decor_<monde>.glb` arrive, ses pièces les remplacent.
+    indique-le-moi pour que je les transmette »). Commande : `docs/MODELES_DECORS.md`. **Livrés et en place à l'étape 453**
+    (34 pièces). Styles choisis par la personne dans l'atelier : Ruines = arche moussue, chevaliers de pierre, vieux chêne ;
+    Crypte = cathédrale, corbeaux de pierre ; Glacier = cristaux penchés, mammouth cabré ; Volcan = orgues de basalte, grand
+    cône. Les versions faites en code restent en secours si un fichier manque.
   - **Qualité de l'image (11)**, menu Pause > Options : **Économe** (l'ancienne allure, sans les grands décors ni l'ombre
     du décor), **Normale** (par défaut), **Belle** (un peu plus de détails, bords plus lisses). Le jeu lui-même ne
     change jamais selon la qualité. Les ombres de contact et les portes restent en Économe.

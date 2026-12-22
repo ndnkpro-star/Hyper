@@ -11,6 +11,11 @@ const DOSSIER_IMAGES: String = "res://modeles/decors/images/"
 ## Les noms des parties spéciales.
 const NOMS: Array[String] = ["Glace", "Lave", "Verre", "Grille", "Feuillage", "Fresque"]
 const SHADER_LAVE: Shader = preload("res://systemes/visuel/grand_decor/lave.gdshader")
+const SHADER_GLACE: Shader = preload("res://systemes/visuel/grand_decor/glace_decor.gdshader")
+## La glace d'une porte est bien plus épaisse que celle des blocs : on doit voir la porte de loin,
+## alors qu'on doit voir la créature DANS le bloc (0 = invisible, 1 = opaque).
+const OPACITE_BLOC: float = 0.34
+const OPACITE_PORTE: float = 0.72
 
 static var _faites: Dictionary = {}
 
@@ -22,7 +27,11 @@ static func est_speciale(partie: String) -> bool:
 
 ## La matière d'une partie (« piece » : le nom de la pièce, pour trouver l'image d'un vitrail).
 static func de(partie: String, piece: String) -> Material:
-	var cle := partie + piece if partie in ["Verre", "Fresque"] else partie
+	var cle := partie
+	if partie in ["Verre", "Fresque"]:
+		cle += piece
+	elif partie == "Glace" and piece.begins_with("porte"):
+		cle += "Porte"
 	if not _faites.has(cle):
 		_faites[cle] = _faire(partie, piece)
 	return _faites[cle] as Material
@@ -37,7 +46,7 @@ static func image(nom: String) -> Texture2D:
 static func _faire(partie: String, piece: String) -> Material:
 	match partie:
 		"Glace":
-			return _glace()
+			return _glace(OPACITE_PORTE if piece.begins_with("porte") else OPACITE_BLOC)
 		"Lave":
 			var lave := ShaderMaterial.new()
 			lave.shader = SHADER_LAVE
@@ -47,17 +56,13 @@ static func _faire(partie: String, piece: String) -> Material:
 	return _fresque(piece)
 
 
-# La glace : bleutée, transparente, en facettes claires et sombres. (Pas de contour : on verrait
+# La glace : bleue et transparente de face, claire sur les arêtes. (Pas de contour : on verrait
 # l'intérieur de la coque sombre à travers.)
-static func _glace() -> StandardMaterial3D:
-	var glace := StandardMaterial3D.new()
-	StyleToon.rendre_toon(glace)
-	glace.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	glace.albedo_color = Color(0.5, 0.76, 0.96, 0.34)
-	glace.vertex_color_use_as_albedo = true
-	glace.vertex_color_is_srgb = true
-	glace.emission_enabled = true
-	glace.emission = Color(0.05, 0.14, 0.24)
+static func _glace(opacite: float) -> ShaderMaterial:
+	var glace := ShaderMaterial.new()
+	glace.shader = SHADER_GLACE
+	glace.set_shader_parameter("opacite", opacite)
+	glace.set_shader_parameter("opacite_arete", minf(opacite + 0.5, 0.96))
 	return glace
 
 

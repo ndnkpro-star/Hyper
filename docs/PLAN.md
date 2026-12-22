@@ -331,7 +331,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 450 : Crypte (vitraux, architecture gothique).
   - [x] Étape 451 : Glacier (neige, traces de pas, créatures dans la glace).
   - [x] Étape 452 : carte postale à l'arrivée dans un monde.
-  - [ ] Vrais modèles des décors : commandés à l'atelier 3D (`docs/MODELES_DECORS.md`), à intégrer à la livraison.
+  - [x] Étape 453 : les vrais modèles des décors, livrés par l'atelier 3D (4 kits, 34 pièces).
+  - [x] Étape 454 : retouches vues sur les photos (glace plus lisible, lave plus douce, racines écartées).
   - [ ] Les autres idées de `docs/IDEES_GRAPHIQUES.md` : la personne choisit.
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.

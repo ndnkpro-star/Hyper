@@ -1,5 +1,8 @@
 # Commande de modèles pour l'atelier 3D : les décors des 4 mondes (22/12/2026)
 
+> ✅ **Tout est livré et dans le jeu** (étape 453, 22/12/2026) : les 4 kits, 34 pièces et 3 images de vitraux, rangés dans
+> `modeles/decors/`. Pour changer une pièce : relivrer le même fichier `decor_<monde>.glb` (mêmes noms de pièces).
+
 > **Retenues par la personne le 22/12/2026** : les idées **9, 14, 15, 17, 19, 25** (et les plantes d'eau de la 13,
 > le volcan de la 28) de `docs/IDEES_GRAPHIQUES.md`. La personne transmet cette commande au projet de l'atelier 3D
 > (dépôt `hyper-atelier-3d`). Le jeu est **déjà prêt à les recevoir** (étapes 445 à 452) : tant qu'un modèle manque,
@@ -34,7 +37,7 @@ couleur de la salle suivante : ne pas en mettre dans le modèle.
 | Pièce | Kit | Ce qu'on voit | Objets à part |
 |---|---|---|---|
 | `porte_ruines` | Ruines | Une **arche de pierre moussue**, un peu de travers, du lierre qui pend d'un côté, deux pierres tombées au pied. | — |
-| `porte_crypte` | Crypte | Un **portail en ogive** de pierre violacée, deux crânes ou petits cierges éteints sur les côtés. | `Grille` : la herse en fer forgé, baissée (le jeu la fait monter de 2,5 m quand la porte s'ouvre). |
+| `porte_crypte` | Crypte | Un **portail en ogive** de pierre violacée, deux crânes ou petits cierges éteints sur les côtés. | `Grille` : la herse en fer forgé, baissée (le jeu la fait monter de 2,3 m, dans la pierre, quand la porte s'ouvre). |
 | `porte_glacier` | Glacier | Un encadrement de **blocs de glace** taillés, des stalactites au linteau, de la neige sur le dessus. | `Glace` : les blocs de glace (le jeu les rend un peu transparents). |
 | `porte_volcan` | Volcan | Une **bouche de lave** : gueule de roche noire avec des crocs en haut et en bas. | `Lave` : les coulées et le bord de la gueule (le jeu les fait briller et palpiter). |
 

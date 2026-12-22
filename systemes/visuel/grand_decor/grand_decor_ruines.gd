@@ -14,6 +14,11 @@ const RECUL_TEMPLE: float = 9.2
 const RECUL_AQUEDUC: float = 16.0
 const RECUL_COLLINES: float = 25.0
 const LONGUEUR_PAYSAGE: float = 80.0
+## Les racines de l'arbre géant : à quelle distance du coin elles passent par-dessus le mur (m), et
+## jusqu'où l'arbre peut en envoyer une.
+const RECUL_RACINE_FOND: float = 2.4
+const RECUL_RACINE_COTE: float = 5.4
+const PORTEE_RACINES: float = 9.6
 const PIERRE_LOIN := Color(0.7, 0.73, 0.66)
 const PIERRE_LOIN_OMBRE := Color(0.5, 0.57, 0.56)
 const COLLINES: Array[Color] = [Color(0.5, 0.64, 0.42), Color(0.56, 0.69, 0.52)]
@@ -75,13 +80,19 @@ func _planter_l_arbre_geant(chantier: ConstructeurDecor, boite: Rect2, cote: flo
 		var de_ce_cote := bande.normale.x * cote < -0.7
 		if not au_fond and not de_ce_cote:
 			continue
-		var bout := bande.le_long * (bande.longueur / 2.0 - 2.2)
+		# Près du coin sur le mur du fond, plus loin sur le mur du côté : elles ne s'emmêlent pas.
+		var recul := RECUL_RACINE_FOND if au_fond else RECUL_RACINE_COTE
+		var bout := bande.le_long * maxf(bande.longueur / 2.0 - recul, 0.0)
 		var pied := bande.bas + bout
-		if Vector2(pied.x - lieu.x, pied.z - lieu.z).length() > 9.0:
+		if _a_plat(pied - lieu) > _a_plat(bande.bas - bout - lieu):
 			pied = bande.bas - bout
-		if Vector2(pied.x - lieu.x, pied.z - lieu.z).length() > 9.0:
-			continue
-		_passer_une_racine(chantier, bande, pied)
+		if _a_plat(pied - lieu) < PORTEE_RACINES:
+			_passer_une_racine(chantier, bande, pied)
+
+
+# La longueur d'un déplacement vu de dessus (sans la hauteur).
+static func _a_plat(ecart: Vector3) -> float:
+	return Vector2(ecart.x, ecart.z).length()
 
 
 func _passer_une_racine(
