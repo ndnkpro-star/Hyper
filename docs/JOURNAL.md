@@ -7625,3 +7625,25 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 4. **Remets 14** ensuite.
 5. Menu Pause : le compte « Salles parfaites : x / 14 » est écrit en haut.
 6. **Portes et murs** : pupitre → « Visiter un monde à part ».
+
+---
+
+## Étapes 473 et 474 : la fin de la partie au Cirque, et trois images refaites (22/12/2026)
+
+**Ce qu'on a fait**
+- **473** : une fois le Cirque des cauchemars vaincu, l'écran **« Partie terminée »** s'affiche, avec les statistiques et la prime.
+  Avant, la partie reprenait avec les mondes qui restaient.
+- **474** : les images de chargement de la Tempête de fuego, du Blaster et de Kirin montrent leurs nouveaux modèles.
+
+**Notions apprises**
+- **Couper une liste** : `mondes.slice(0, 2)` garde les deux premiers mondes. On ajoute ensuite l'Horlogerie et le Cirque derrière.
+  Le Cirque devient le dernier de la liste, et le jeu sait déjà que « le dernier monde fini » veut dire « fin de la partie » :
+  presque rien d'autre à écrire.
+- **Une valeur par défaut** : `afficher_victoire(titre = "Victoire !")`. Sans rien préciser, le titre est « Victoire ! » ; après le
+  Cirque, on donne « Partie terminée ». Une seule fonction pour les deux écrans.
+
+**Comment tester (éditeur Godot)**
+1. Ferme Godot, fais le Pull, rouvre Godot.
+2. `niveaux/partie.tscn`, nœud **Partie** : mets **Salles Parfaites Pour Mondes A Part** à **1**. Une salle sans être touché, le boss,
+   l'Horlogerie (8 salles), le Cirque (8 salles) : après le dernier combat, « Partie terminée ».
+3. **Remets 14** ensuite.

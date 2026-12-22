@@ -2053,10 +2053,11 @@ héros :
 - **Deux mondes à part : l'Horlogerie et le Cirque des cauchemars (étapes 460 à 467, demande du 22/12/2026)**. Choisis par la
   personne parmi 5 thèmes (`docs/IDEES_MONDES.md`). Règles :
   - **La règle pour y aller (étape 471, demande du 22/12/2026)** : avec **14 salles parfaites** dans la partie (d'affilée ou non),
-    le portail du boss du monde en cours mène à **l'Horlogerie**, puis l'Horlogerie mène au **Cirque**. Choix faits en la
-    programmant, à confirmer par la personne :
-    - c'est un **détour** : après le Cirque, la partie reprend avec les mondes normaux qui restent. Si le boss vaincu était le
-      dernier (Volcan), le passage s'ouvre quand même, et la **victoire** vient après le Cirque ;
+    le portail du boss du monde en cours mène à **l'Horlogerie**, puis l'Horlogerie mène au **Cirque**.
+    - **Le Cirque vaincu, « Partie terminée »** (étape 473, demande du 22/12/2026) : l'écran de fin, avec la prime de victoire. Les
+      mondes normaux qui restaient ne viennent plus. Après le boss du Volcan, le passage s'ouvre aussi ;
+    - tant que le Cirque n'a pas de boss : c'est son dernier combat (8e salle) qui termine la partie. Si la 8e salle n'a pas de
+      combat (fontaine, Parieur...), une porte « La sortie, Partie terminée » laisse le temps d'en profiter ;
     - la salle du boss compte : finie sans être touché, elle peut être la 14e ;
     - tant qu'ils n'ont **pas de boss**, leur 8e salle ouvre directement le portail suivant (pas de coffre ni de bonus de boss) ;
     - leurs ennemis ne sont **jamais plus faibles** que ceux des mondes déjà traversés (PV, dégâts, expérience) ;

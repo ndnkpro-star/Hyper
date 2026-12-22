@@ -585,7 +585,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   - **Traces de pas** (Glacier) : celles du héros seulement, 9 s.
 - **Horlogerie et Cirque (étapes 460 à 467)**, à régler en jouant :
   - **Difficulté** : × 1,5 pour les PV et l'expérience, ou celle du monde le plus dur déjà traversé (étape 471). À vérifier en
-    jouant : 16 salles de plus dans la partie, et les dégâts des ennemis montent à chaque salle.
+    jouant : les dégâts des ennemis montent à chaque salle. Si le passage s'ouvre après le Glacier, la partie n'a que
+    4 mondes (étape 473 : ni Crypte ni Volcan), mais la même prime de victoire : à garder ou à changer ?
   - **14 salles parfaites** : le nombre se règle dans `niveaux/partie.tscn`, nœud Partie (« Salles Parfaites Pour Mondes A Part »).
   - **Formes provisoires** des ennemis et des décors, en attendant l'atelier 3D ; elles restent en secours ensuite.
   - **Coop** : ces mondes ne sont pas prêts pour la coop (tapis, projecteurs, ressorts, copies de l'Illusionniste...).

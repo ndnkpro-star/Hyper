@@ -519,37 +519,40 @@ func _traverser_les_mondes() -> void:
 		joueur.set("invulnerable", false)
 
 
-# Étape 471 : avec 13 salles parfaites, rien ne change ; avec 14, après le boss du 2e monde,
-# l'Horlogerie puis le Cirque se glissent dans la liste.
+# Étapes 471 et 473 : avec 13 salles parfaites, rien ne change ; avec 14, après le boss du 2e monde,
+# l'Horlogerie puis le Cirque remplacent les mondes qui restaient. Dernier essai : après le Volcan,
+# pour que la traversée passe par les 6 mondes.
 func _ouvrir_les_mondes_a_part(partie: Node) -> void:
 	var parfaites: Object = partie.get("salles_parfaites")
-	partie.set("index_monde", 1)
-	for nombre: int in [13, 14]:
+	var normaux: Array = partie.get("mondes")
+	for essai: Vector2i in [Vector2i(13, 1), Vector2i(14, 1), Vector2i(14, normaux.size() - 1)]:
+		var nombre := essai.x
+		partie.set("mondes", normaux)
+		partie.set("mondes_a_part_ajoutes", false)
+		partie.set("index_monde", essai.y)
 		parfaites.set("total", nombre)
 		partie.call("_ajouter_les_mondes_a_part")
 		var noms: Array[String] = []
 		for monde: Resource in partie.get("mondes"):
 			noms.append(str(monde.get("nom")))
-		printerr("VERIF mondes, ", nombre, " salles parfaites : ", " > ".join(noms))
+		printerr("VERIF mondes, ", nombre, " salles parfaites, boss du monde ", essai.y + 1,
+			" : ", " > ".join(noms))
 	partie.set("index_monde", 0)
 	parfaites.set("total", 0)
 
 
-# La dernière salle d'un monde qui n'a pas encore de boss doit ouvrir le portail du monde suivant ;
-# et la porte de la victoire, si ce monde était le dernier. Les portes reviennent comme après un
-# combat chez le Parieur (retirer_portes, puis ouvrir_portes).
+# La dernière salle d'un monde qui n'a pas encore de boss : le portail du monde suivant ; ou, dans
+# le dernier monde, la fin de la partie (tout de suite après un combat, par une porte sinon). On ne
+# lance pas la vraie fin : elle arrêterait la vérification.
 func _verifier_la_fin_sans_boss(partie: Node, monde: Resource) -> void:
+	var numero: int = partie.get("numero_salle")
 	partie.set("numero_salle", monde.get("nombre_salles"))
-	partie.call("_ouvrir_les_portes_suivantes")
-	var suite := _textes_des_portes(partie)
-	var index: int = partie.get("index_monde")
-	partie.call("retirer_portes")
-	partie.set("index_monde", (partie.get("mondes") as Array).size() - 1)
+	(partie.get("types_portes") as Array).clear()
 	partie.call("ouvrir_portes")
-	printerr("VERIF fin de ", monde.get("nom"), " : ", suite, " ; en dernier : ",
-		_textes_des_portes(partie))
+	printerr("VERIF fin de ", monde.get("nom"), " : porte ", _textes_des_portes(partie),
+		" ; fin de la partie après ce combat : ", partie.call("_dernier_combat"))
 	partie.call("retirer_portes")
-	partie.set("index_monde", index)
+	partie.set("numero_salle", numero)
 
 
 func _textes_des_portes(partie: Node) -> Array[String]:

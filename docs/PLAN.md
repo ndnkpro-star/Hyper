@@ -352,6 +352,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 470 : le foudroiement de Kirin de l'atelier 3D (le pilier du ciel).
   - [x] Étape 471 : 14 salles parfaites → l'Horlogerie après le boss du monde en cours, puis le Cirque.
   - [x] Étape 472 : portes et murs de l'Horlogerie et du Cirque (atelier 3D, 1re livraison).
+  - [x] Étape 473 : le Cirque vaincu, « Partie terminée ».
+  - [x] Étape 474 : 3 images de chargement refaites avec les nouveaux effets.
   - [ ] Le reste des modèles 3D de ces deux mondes : autres décors (`docs/MODELES_DECORS.md` 3e commande) et les
     10 ennemis (`docs/MODELES_ENNEMIS.md`).
   - [ ] Leurs boss et mini-boss (à inventer avec la personne).

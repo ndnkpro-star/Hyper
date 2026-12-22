@@ -19,8 +19,8 @@ const ESSAI_IMAGES: String = "res://systemes/verification/essai_images.gd"
 ## Le photographe (étape 459) : il prend les images des écrans de chargement.
 const PHOTOGRAPHE: String = "res://systemes/verification/photographe.gd"
 ## Les mondes à part (étapes 460 et 464), dans l'ordre où on les traverse. Étape 471 : avec 14
-## salles parfaites, ils viennent après le boss du monde en cours (_ajouter_les_mondes_a_part dans
-## partie.gd). On peut aussi les visiter depuis le pupitre de la salle d'essai.
+## salles parfaites, ils viennent après le boss du monde en cours, et le dernier finit la partie
+## (_ajouter_les_mondes_a_part dans partie.gd). On peut aussi les visiter (pupitre du bac à sable).
 const MONDES_A_PART: Array[String] = [
 	"res://donnees/mondes/horlogerie.tres",
 	"res://donnees/mondes/cirque.tres",

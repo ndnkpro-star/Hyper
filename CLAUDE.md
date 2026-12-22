@@ -1215,9 +1215,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Mondes à part (étapes 460 à 467, 22/12/2026, règles dans DESIGN.md) : `Jeu.MONDES_A_PART` (`donnees/mondes/horlogerie.tres`,
   `cirque.tres` ; PAS dans `partie.tscn`), visités par `Jeu.visiter(monde)` (pupitre de la salle d'essai, `Partie.en_visite`).
   Étape 471 : `Partie.salles_parfaites_pour_mondes_a_part` (14, `SallesParfaites.total`) → au boss vaincu,
-  `_ajouter_les_mondes_a_part()` les insère dans une COPIE de `mondes` après `index_monde` (chargés d'avance en entrant chez le
+  `_ajouter_les_mondes_a_part()` les met dans une COPIE de `mondes` après `index_monde`, À LA PLACE des mondes qui restaient
+  (étape 473 : le Cirque fini = `_gagner_la_partie()`, titre « Partie terminée » ; sans boss, `_dernier_combat()` la déclenche) (chargés d'avance en entrant chez le
   boss ; jamais en coop ni en visite) ; `type_boss` et `mini_boss` vides : `_ouvrir_la_sortie()` (appelé par `ouvrir_portes()` quand
-  `types_portes` est vide) = portail suivant, « La sortie » (victoire) ou hub ; dès que `type_boss` est rempli, leur boss est proposé. `_reglage_du_monde(nom)` = le plus fort des
+  `types_portes` est vide) = portail suivant, « La sortie » (fin de partie) ou hub ; dès que `type_boss` est rempli, leur boss est proposé. `_reglage_du_monde(nom)` = le plus fort des
   mondes traversés. `Monde.SANS_REGLE` = pas de tapis ni de projecteurs (duel du Marché noir). Zango les ajoute à son bestiaire.
   RÈGLE D'UN MONDE : `Monde.regle` = `RegleMonde` (`systemes/partie/regle_monde.gd` : `installer(salle, graine)`, `sols_de(salle)`) →
   `RegleTapis` / `RegleProjecteurs`. Sol qui bouge : `SolMouvant` (`niveaux/commun/`, static `transporter(corps, delta)` = héros, ennemis,

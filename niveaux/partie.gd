@@ -6,8 +6,8 @@
 #   de la salle suivante (combat, combat difficile, fontaine de soin, trésor) ;
 # - après le nombre de salles prévu, une seule porte mène au boss du monde ;
 # - le boss vaincu, un portail mène au monde suivant ; après le dernier monde, c'est la victoire ;
-# - avec 14 salles parfaites, l'Horlogerie puis le Cirque des cauchemars se glissent juste après le
-#   monde en cours (étape 471, _ajouter_les_mondes_a_part), puis la partie reprend son ordre.
+# - avec 14 salles parfaites, l'Horlogerie puis le Cirque des cauchemars remplacent les mondes qui
+#   restent (étape 471, _ajouter_les_mondes_a_part) ; le Cirque fini, « Partie terminée ».
 # Le joueur, la caméra et le HUD restent les mêmes d'une salle (et d'un monde) à l'autre :
 # seul le décor change. Ainsi, le niveau, l'expérience, l'or et les objets suivent le joueur.
 extends Node3D
@@ -19,6 +19,9 @@ const TAILLE_ANNONCE_MAUDIT: int = 40
 const COULEUR_OR_FIN_DE_SALLE: Color = Color(1.0, 0.82, 0.25)
 # Le passage vers les mondes à part, annoncé en violet.
 const COULEUR_PASSAGE: Color = Color(0.85, 0.65, 1.0)
+# Le titre de l'écran de fin : après le dernier monde normal, ou après le Cirque.
+const TITRE_VICTOIRE: String = "Victoire !"
+const TITRE_FIN_DU_CIRQUE: String = "Partie terminée"
 ## Nombre de derniers plans de salle qu'on évite de reprendre (s'il en reste d'autres).
 const PLANS_A_EVITER: int = 4
 # Le rideau noir entre deux salles (étape 211) : fondu au noir, puis retour (secondes).
@@ -477,7 +480,8 @@ func _quand_salle_terminee() -> void:
 		types_portes = [monde.type_premiere_salle]
 		ouvrir_portes()
 		return
-	_placer_tresor_et_boutique(salle_actuelle.positions_portes())
+	if not _dernier_combat():
+		_placer_tresor_et_boutique(salle_actuelle.positions_portes())
 	_ouvrir_les_portes_suivantes()
 
 
@@ -497,13 +501,24 @@ func _ouvrir_les_portes_suivantes() -> void:
 		_afficher("Salle terminée ! Choisis une porte.")
 	if _proposer_duel(types):
 		_afficher("Salle terminée ! Le Marché noir t'attend...")
+	elif _dernier_combat():
+		_gagner_la_partie()
+		return
 	types_portes = types
 	ouvrir_portes()
 
 
+# Le combat de cette salle est-il le tout dernier de la partie ? Oui dans la dernière salle du
+# dernier monde, tant que ce monde (le Cirque) n'a pas de boss. Une salle sans combat (fontaine,
+# Parieur...) répond non : une porte de sortie laisse le temps d'en profiter (_ouvrir_la_sortie).
+func _dernier_combat() -> bool:
+	return not en_visite and index_monde == mondes.size() - 1 and monde.type_boss == null \
+		and numero_salle >= monde.nombre_salles and not type_actuel.vagues.is_empty()
+
+
 # La dernière salle d'un monde dont le boss n'est pas encore fait (l'Horlogerie, le Cirque) : une
-# seule porte. Elle mène au monde suivant ; à la victoire, après le dernier monde ; ou au hub, à la
-# fin d'une visite.
+# seule porte. Elle mène au monde suivant ; à la fin de la partie, après le dernier monde ; ou au
+# hub, à la fin d'une visite.
 func _ouvrir_la_sortie() -> void:
 	if not en_visite and index_monde < mondes.size() - 1:
 		_ouvrir_portail_monde_suivant(false)
@@ -517,9 +532,9 @@ func _ouvrir_la_sortie() -> void:
 		sortie.destination = Portail.Destination.HUB
 		sortie.texte = "Fin de la visite\nRetour au hub"
 	else:
-		_afficher("Monde terminé ! C'était le dernier.")
+		_afficher("Le Cirque est vaincu ! Prends la sortie.")
 		sortie.destination = Portail.Destination.SALLE
-		sortie.texte = "La sortie\nVictoire !"
+		sortie.texte = "La sortie\n%s" % TITRE_FIN_DU_CIRQUE
 		sortie.couleur = COULEUR_OR_FIN_DE_SALLE
 		sortie.franchi.connect(_gagner_la_partie, CONNECT_DEFERRED)
 	sortie.delai_activation = 1.0
@@ -529,17 +544,20 @@ func _ouvrir_la_sortie() -> void:
 	portes.append(sortie)
 
 
-# Le dernier monde est fini : la prime, puis l'écran de victoire.
+# Le dernier monde est fini : la prime, puis l'écran de fin (« Victoire ! », ou « Partie terminée »
+# après le Cirque).
 func _gagner_la_partie() -> void:
-	_afficher("Victoire !   Prime : +%d Essence" % prime_victoire)
+	var titre := TITRE_FIN_DU_CIRQUE if mondes_a_part_ajoutes else TITRE_VICTOIRE
+	_afficher("%s   Prime : +%d Essence" % [titre, prime_victoire])
 	Progression.ajouter_essence(prime_victoire)
 	Statistiques.noter_prime_victoire(prime_victoire)
-	hud.afficher_victoire()
+	hud.afficher_victoire(titre)
 
 
 # Les mondes à part (étape 471) : le boss vient d'être vaincu, et la partie compte assez de salles
-# parfaites : l'Horlogerie puis le Cirque passent juste après le monde en cours. Ensuite, la partie
-# reprend son ordre normal. Une fois par partie, jamais en coop (ces mondes n'y sont pas prêts).
+# parfaites : l'Horlogerie puis le Cirque viennent juste après le monde en cours, à la place des
+# mondes qui restaient (étape 473 : le Cirque vaincu, la partie est terminée). Une fois par partie,
+# jamais en coop (ces mondes n'y sont pas prêts).
 func _ajouter_les_mondes_a_part() -> void:
 	if mondes_a_part_ajoutes or en_visite or Reseau.en_coop() \
 			or salles_parfaites.total < salles_parfaites_pour_mondes_a_part:
@@ -548,12 +566,8 @@ func _ajouter_les_mondes_a_part() -> void:
 	_charger_les_mondes_a_part()
 	# On travaille sur une COPIE de la liste : l'originale sert aussi aux parties suivantes.
 	var liste: Array[Monde] = []
-	liste.assign(mondes)
-	var place := index_monde + 1
-	for a_part in mondes_a_part:
-		if not a_part in liste:
-			liste.insert(place, a_part)
-			place += 1
+	liste.assign(mondes.slice(0, index_monde + 1))
+	liste.append_array(mondes_a_part)
 	mondes = liste
 
 

@@ -1014,7 +1014,7 @@ script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "Le Cirque des cauchemars"
 icone = "⭐"
-texte = "Un monde à part, un chapiteau la nuit. Trois projecteurs se promènent dans chaque salle. Celui qui est dans la lumière est la Vedette : 30 % de dégâts en plus, toi comme les ennemis. Attire-les hors de la lumière et restes-y ! On y entre en sortant de l'Horlogerie (voir « Passage secret »)."
+texte = "Un monde à part, un chapiteau la nuit. Trois projecteurs se promènent dans chaque salle. Celui qui est dans la lumière est la Vedette : 30 % de dégâts en plus, toi comme les ennemis. Attire-les hors de la lumière et restes-y ! On y entre en sortant de l'Horlogerie (voir « Passage secret »). Le vaincre termine la partie."
 
 [sub_resource type="Resource" id="Entree_142"]
 script = ExtResource("2_entree")
@@ -1105,7 +1105,7 @@ script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "Passage secret"
 icone = "⭐"
-texte = "Avec 14 salles parfaites dans la partie (d'affilée ou non), le portail du prochain boss vaincu change : il mène à l'Horlogerie, puis au Cirque des cauchemars. Ensuite, la partie reprend avec les mondes qui restent ; s'il n'en reste aucun, c'est la victoire. Une fois par partie, pas en coop. Le compte (x / 14) est écrit dans le menu Pause."
+texte = "Avec 14 salles parfaites dans la partie (d'affilée ou non), le portail du prochain boss vaincu change : il mène à l'Horlogerie, puis au Cirque des cauchemars. Le Cirque vaincu, la partie est terminée, avec la prime de victoire : les mondes qui restaient ne viennent plus. Une fois par partie, pas en coop. Le compte (x / 14) est écrit dans le menu Pause."
 
 [resource]
 script = ExtResource("1_lexique")

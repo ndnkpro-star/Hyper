@@ -866,14 +866,14 @@ func _quand_joueur_meurt() -> void:
 	_afficher_fin("Tu es mort", COULEUR_MORT)
 
 
-# Appelée par la partie quand le mini-boss est vaincu.
-func afficher_victoire() -> void:
+# Appelée par la partie quand le dernier monde est fini (« Partie terminée » après le Cirque).
+func afficher_victoire(titre: String = "Victoire !") -> void:
 	Statistiques.terminer()
 	# Un bonus est peut-être en train d'être choisi : on laisse d'abord finir ce choix.
 	while choix_en_cours:
 		await get_tree().process_frame
 	await get_tree().create_timer(1.0).timeout
-	_afficher_fin("Victoire !", COULEUR_VICTOIRE)
+	_afficher_fin(titre, COULEUR_VICTOIRE)
 
 
 func _afficher_fin(titre: String, couleur: Color) -> void:
