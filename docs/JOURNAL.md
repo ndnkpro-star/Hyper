@@ -7455,6 +7455,10 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
   ces ordres qui coûtent cher, plus que le nombre de triangles. On a donc **collé ensemble** ce qui ne bouge pas : toutes
   les ombres d'une salle, toutes les montagnes de l'horizon ne font qu'un dessin chacune.
 - **`MultiMesh`** : une forme répétée beaucoup de fois (44 empreintes de pas, 60 dalles) = un seul dessin.
+- **Et les pièces posées une seule fois ?** Un `MultiMesh` ne les aide pas : un exemplaire = un dessin. Dans la Crypte, les
+  arcs, gargouilles et vitraux avaient presque doublé le nombre de dessins. `FusionDecor` les colle tous dans une seule forme.
+- **Un nœud orphelin** : un objet créé (`.new()`) mais jamais rangé dans un autre nœud ne disparaît pas tout seul : il reste en
+  mémoire. On le range donc dès sa création (`add_child` dans `_init`), pas « plus tard ».
 - **Un shader** : un petit programme qui tourne sur la carte graphique, pour chaque point de l'image. L'eau, l'aurore et la
   neige sont des shaders : ils bougent sans que le jeu calcule rien. La neige regarde simplement si la surface est tournée
   vers le ciel : si oui, elle blanchit.
