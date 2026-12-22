@@ -19,6 +19,11 @@ const INCLINAISON_PORTRAIT: float = 34.0
 const INCLINAISON_PAYSAGE: float = 20.0
 const DECALAGE_DEPART: float = 5.0
 
+## Ce que le HUD affiche en jeu, caché pendant le survol (l'image d'abord). Pas les menus.
+const CACHES: Array[NodePath] = [
+	^"Plaque", ^"StatutsHeros", ^"Aide", ^"Sort", ^"CommandesTactiles",
+]
+
 ## Vrai pendant un survol.
 static var en_cours: bool = false
 
@@ -30,6 +35,8 @@ var depart := Transform3D.IDENTITY
 var avancee: float = 0.0
 var vitesse: float = 1.0 / DUREE
 var mode_du_joueur: ProcessMode = PROCESS_MODE_INHERIT
+# Les morceaux du HUD cachés, et leur transparence d'avant : [morceau, transparence].
+var morceaux_du_hud: Array = []
 
 
 ## Commence le survol de cette salle, avec ce titre. Renvoie null s'il n'y en a pas.
@@ -56,6 +63,7 @@ func _ready() -> void:
 	salle.en_attente = true
 	mode_du_joueur = joueur.process_mode
 	joueur.process_mode = Node.PROCESS_MODE_DISABLED
+	_cacher_le_hud()
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	fov = camera.fov
 	keep_aspect = camera.keep_aspect
@@ -100,10 +108,26 @@ func _input(evenement: InputEvent) -> void:
 		vitesse = 1.0 / DUREE_PASSER
 
 
+# Rendus transparents, et pas « visible = false » : chaque morceau garde son propre réglage
+# (l'aide des touches, par exemple, reste cachée sur un téléphone).
+func _cacher_le_hud() -> void:
+	var hud := get_tree().get_first_node_in_group(&"hud")
+	if hud == null:
+		return
+	for chemin in CACHES:
+		var morceau := hud.get_node_or_null(chemin) as CanvasItem
+		if morceau != null:
+			morceaux_du_hud.append([morceau, morceau.modulate.a])
+			morceau.modulate.a = 0.0
+
+
 func _rendre_la_main() -> void:
 	if not en_cours:
 		return
 	en_cours = false
+	for couple: Array in morceaux_du_hud:
+		if is_instance_valid(couple[0]):
+			(couple[0] as CanvasItem).modulate.a = float(couple[1])
 	if is_instance_valid(joueur):
 		joueur.process_mode = mode_du_joueur
 	if is_instance_valid(salle):
