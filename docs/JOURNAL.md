@@ -7393,3 +7393,45 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
      elle part dans un éclat de braises. Niv. 3 : grandes colonnes de feu.
    - **Âme sœur** : cercle magique, elle sort du sol ; appuie sur le bouton du sort : flash aux deux places et deux
      traits qui se croisent.
+
+## Étapes 439 à 443 : boss projetés, 3 objets, colère des boss, salles + 30 % (22/12/2026)
+
+**Ce qu'on a fait**
+- **Étape 439** : la Sangsue rend 1 PV par seconde au maximum ; le Pied volant ne projette plus.
+- **Étape 440** : un boss **étourdi** peut être projeté, traîné et attrapé, comme les autres ennemis.
+- **Étape 441** : 3 objets : 🎳 Quilles de Borée (Vent), 🌙 Essence de poursuite (Foudre), 🏅 Médaille du maître d'armes
+  (Neutre).
+- **Étape 442** : une cinématique quand un boss de monde s'énerve, avec tout le jeu en pause.
+- **Étape 443** : toutes les salles sont 30 % plus longues et 30 % plus larges.
+- **Idées** : 34 idées pour des mondes plus beaux dans `docs/IDEES_GRAPHIQUES.md`.
+
+**Notions apprises**
+- **La pause et ses exceptions** : `get_tree().paused = true` arrête TOUS les nœuds d'un coup (ennemis, tirs, zones,
+  recharges). Un nœud réglé sur `PROCESS_MODE_ALWAYS` continue quand même. Pour la cinématique, on a donc tout arrêté,
+  puis « rallumé » seulement la caméra, le modèle du boss et le titre. C'est plus sûr que d'arrêter les choses une par
+  une : on ne peut rien oublier.
+- **Toujours rendre ce qu'on a pris** : la cinématique change la caméra, la lumière et la pause. Si le boss disparaît en
+  plein milieu (on quitte la partie), `_exit_tree()` remet tout en place : sinon le jeu resterait figé pour toujours.
+- **Limiter une fréquence** : pour « 1 PV par seconde au plus », on retient l'heure du prochain soin permis. Trop tôt ?
+  On ne soigne pas.
+- **Une réaction en chaîne qui s'arrête** : avec les Quilles de Borée, un ennemi projeté en projette un autre, qui en
+  projette un autre... On garde la liste de ceux déjà heurtés par ce lancer : chacun ne compte qu'une fois.
+- **Un seul nombre pour toutes les salles** : les plans sont décrits dans un petit programme (`generer_plans.py`) qui
+  écrit les 16 fichiers. Agrandir toutes les salles = changer `AGRANDISSEMENT = 1.3`. À la main, il aurait fallu
+  modifier des centaines de positions.
+- **Surface et longueur** : 1,3 fois plus long ET 1,3 fois plus large, cela fait 1,3 × 1,3 = 1,69 fois plus de sol.
+
+**Comment tester (éditeur Godot)**
+1. **FERME Godot avant le Pull**, puis rouvre-le (nouvelles classes : `ColereBoss`, `ObjetProjectionEnChaine`,
+   `ObjetEssencePoursuite`, `PoursuiteImposee`, `ObjetSpecialeRenforcee`).
+2. **Colère** : salle d'essai (hub → salle d'essai, menu des outils), pose un boss (ex. « Vampire ») et descends-le à la
+   moitié de sa barre. Le jeu se fige, il rugit, puis tout repart. Essaie de bouger ou de frapper : rien ne doit se passer.
+3. **Boss projeté** : pose le Boss des Ruines, étourdis-le (5 charges de foudre), puis lance une Boule de feu : il vole.
+   Sans étourdissement, il ne bouge pas.
+4. **Quilles de Borée** : ajoute l'objet avec le menu des outils, pose 5 ou 6 ennemis serrés, lance une Boule de feu :
+   ceux qui en touchent d'autres leur font 50 dégâts.
+5. **Essence de poursuite** : étourdis un ennemi puis projette-le : le héros se téléporte derrière lui et frappe.
+6. **Médaille du maître d'armes** : fais 3 combos complets qui touchent : un carré « Spéciale renforcée » s'allume ; la
+   spéciale suivante fait 30 % de dégâts en plus.
+7. **Sangsue** : avec beaucoup de brûlures, les « +1 » verts n'arrivent plus qu'une fois par seconde.
+8. **Salles** : lance une partie et fais 3 ou 4 salles, puis un boss. Dis-moi si c'est trop grand ou trop vide.

@@ -317,6 +317,12 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 436 : Fouet de l'Osa (claquement, fils vers les alliés) et Embrasement (colonnes, anneau).
   - [x] Étape 437 : tige du Paratonnerre (chute, grésillement) et étoiles de foudre au sol.
   - [x] Étape 438 : Rouquine (couronne, éclat en braises, colonne) et Âme sœur (cercle d'apparition, échange).
+  - [x] Étape 439 : Sangsue (1 PV par seconde au plus), Pied volant sans projection.
+  - [x] Étape 440 : les boss étourdis peuvent être projetés.
+  - [x] Étape 441 : objets Quilles de Borée (Vent), Essence de poursuite (Foudre), Médaille du maître d'armes (Neutre).
+  - [x] Étape 442 : cinématique de colère des 8 boss de monde (jeu en pause).
+  - [x] Étape 443 : toutes les salles agrandies de 30 % (longueur et largeur).
+  - [ ] Mondes plus beaux : 34 idées dans `docs/IDEES_GRAPHIQUES.md`, la personne choisit.
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.
   - [x] Aquafulgur réduit à Kirin (orbes noires et plus grosses, proposé seul) et Kirin 2 (les éclairs

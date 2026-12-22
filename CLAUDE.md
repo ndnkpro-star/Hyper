@@ -1148,6 +1148,25 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   anneau ; Paratonnerre : tige `ModeleEffet` (`Chute` puis `Gresille` en boucle) + `etoile_foudre.tscn` ; Rouquine : couronne
   (`ModeleEffet` sur la fée), `eclat_rouquine.tscn`, colonne niv. 3 ; Âme sœur : `apparition_ame_soeur.tscn`,
   `flash_echange.tscn`, `trait_echange.tscn`.
+- Lot du 22/12/2026 (étapes 439 à 443) :
+  `ObjetSoinStatut.soin_max_par_seconde` (Sangsue : 1). BOSS PROJETABLES quand ils sont étourdis :
+  `ProjectionEnnemi.peut_projeter(cible)` accepte un `Boss` dont `ProjectionEnnemi.etourdi_restant(cible)` > 0
+  (`Boss.temps_etourdi()`, à redéfinir pour un boss qui a son propre étourdissement, ex. BREAK du Marché noir) ; toujours
+  passer par `peut_projeter()`, jamais par `is Boss`. Objets : `ObjetProjectionEnChaine` (Quilles de Borée : `de(joueur)`,
+  `heurter(...)`, appelé par `ProjectionEnnemi._heurter_les_voisins()`, liste `heurtes` partagée par lancer),
+  `ObjetEssencePoursuite.quand_projete(joueur, cible)` (static) → `PoursuiteImposee.lancer(...)`
+  (`acteurs/joueur/taijutsu/poursuite_imposee.gd` : attend que le héros puisse agir ; `TechniquePoursuite.cible_imposee`),
+  `ObjetSpecialeRenforcee` (Médaille : statut `speciale_renforcee.tres`). `ChocsPhysiques.rayon(corps)` (static).
+  `combat_joueur.gd` est à 975 lignes.
+  COLÈRE DES BOSS (étape 442) : `ColereBoss.preparer(boss)` (`acteurs/ennemis/colere_boss.gd`, fin de `Boss._s_enerver()`) :
+  `get_tree().paused = true` pendant la scène, seuls la caméra, le modèle du boss et le titre en PROCESS_MODE_ALWAYS ;
+  il faut `Boss.phrase_colere` non vide (à remplir pour TOUT nouveau boss de monde), jamais en coop ni pour un mini-boss ;
+  `Boss.montrer_la_colere()` (il brille) et `couleur_de_colere()`. `ObscuriteSalle` continue pendant la pause. Vérifiée par
+  `verifier_decor.gd._essayer_la_colere()` (lignes « VERIF colère »).
+  SALLES (étape 443) : `AGRANDISSEMENT = 1.3` dans `outils/salles/generer_plans.py` (les tailles de `PLANS` sont celles
+  d'AVANT) ; les 16 plans utilisés sont tous générés (aussi `arene_ouverte`, `arene_boss`, `salle_fontaine`) : ne plus les
+  modifier à la main ; `arene_couloirs` et `arene_piliers` ne servent pas. Une attaque de boss qui dépend de la taille de
+  la salle doit lire `Salle.limites_du_sol()`. Idées graphiques : `docs/IDEES_GRAPHIQUES.md`.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
   « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`

@@ -250,7 +250,7 @@ comme au foot, qui projette l'ennemi). Chiffres de Claude (à régler au peaufin
 | Crochet-tornade | 150 | attire les ennemis à 5 m pendant la préparation, puis frappe tout autour (13) |
 | Salto fouetté | 250 | salto arrière (le héros recule), les ennemis devant passent En l'air (15) |
 | Retourné acrobatique | 350 | ciseau retourné : projette à 9 m (22) ; choc contre un ennemi = 14 dégâts et Sonné |
-| Pied volant | 450 | bond de 5 m sur le 1er ennemi devant, le projette à 6 m (18), puis rebond en arrière |
+| Pied volant | 450 | bond de 5 m sur le 1er ennemi devant (18), puis rebond en arrière ; ne projette plus depuis l'étape 439 |
 | Ricochet | 600 | rebondit d'un ennemi à l'autre (3 rebonds, 5 m), sans toucher terre, invulnérable ; +20 % par rebond (12) |
 
 **Attaque chargée : la Rafale** (idée de la personne) : tant que le bouton est **maintenu**, le héros reste
@@ -398,18 +398,20 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 - 🔥 **Feu** : Bottes de braise, Braise contagieuse, Braises tenaces, Chandelle infernale, Cœur de volcan,
   Écaille de dragon, Lame ardente ;
 - 💧 **Eau** : Amulette des marées, Anneau des marées, Fiole d'averse, Source vive, Larme d'ondine ;
-- 💨 **Vent** : Œil du cyclone, Roulade tempête, Plume du vent, Aimant brutal, Siphon, Voile du zéphyr ;
-- ⚡ **Foudre** : Arc électrique, Conducteur, Boucle d'Enel, Mjölnir, Transformateur ;
+- 💨 **Vent** : Œil du cyclone, Roulade tempête, Plume du vent, Aimant brutal, Siphon, Voile du zéphyr,
+  Quilles de Borée ;
+- ⚡ **Foudre** : Arc électrique, Conducteur, Boucle d'Enel, Mjölnir, Transformateur,
+  Essence de poursuite ;
 - **Neutre** : Baguette vorace, Baume du guérisseur, Coupe du vainqueur, Éclat de rage, Gantelets de force,
   Lentille du mage, Marteau sonnant, Parchemin d'écho, Sablier ensorcelé, Sangsue, Coup de grâce, Talisman étoilé,
-  Sablier complice, Os du compagnon.
+  Sablier complice, Os du compagnon, Médaille du maître d'armes.
 
 | Objet | Catégorie | Effet | Prix |
 |---|---|---|---|
 | 🏆 Coupe du vainqueur | Effet déclenché | Chaque ennemi vaincu rend 4 PV | 80 |
 | 🗡 Lame ardente (refaite à l'étape 218, demande du 06/12/2026) | Effet déclenché | **Tous les 6 coups de l'arme qui touchent** (combo, chargée, spéciale ; un coup qui touche 3 ennemis compte 3 fois), le joueur reçoit le **Bouclier de feu pendant 3 s** (le même que Doux foyer : dégâts directs reçus ET infligés -30 %). Choix du 06/12/2026 : 6 coups, 3 s, même bouclier. Avant l'étape 218 : le 3e coup du combo enflammait | 100 |
 | 🦠 Braise contagieuse | Effet déclenché | Un ennemi qui meurt passe ses brûlures à l'ennemi le plus proche (8 m) | 80 |
-| 🩸 Sangsue | Effet déclenché | Chaque malus posé sur un ennemi (brûlure, charge de foudre, étourdissement) rend **1 PV**, et (étape 54) **chaque dégât qu'un malus inflige ensuite** (chaque seconde de brûlure) rend aussi **1 PV** | 90 ; **étape 255 (demande du 11/12/2026)** : plus de soin quand un malus agit (`aussi_quand_il_agit` décoché), ni quand une **zone au sol** pose un malus (`ZoneElement.pose_en_cours`) : seulement les malus posés par les coups |
+| 🩸 Sangsue | Effet déclenché | Chaque malus posé sur un ennemi (brûlure, charge de foudre, étourdissement) rend **1 PV**, et (étape 54) **chaque dégât qu'un malus inflige ensuite** (chaque seconde de brûlure) rend aussi **1 PV** | 90 ; **étape 255 (demande du 11/12/2026)** : plus de soin quand un malus agit (`aussi_quand_il_agit` décoché), ni quand une **zone au sol** pose un malus (`ZoneElement.pose_en_cours`) : seulement les malus posés par les coups ; **étape 439 (demande du 22/12/2026)** : **1 PV par seconde au maximum** |
 | ⚡ Arc électrique | Effet déclenché | Toucher un ennemi chargé de foudre : les **2 ennemis les plus proches** de lui subissent **5 dégâts** (étape 169 ; avant : le plus proche, 1 dégât par charge ; sans étourdir, sans réaction en chaîne) | 90 |
 | 📿 Boucle d'Enel (étape 170, demande du 03/12/2026) | Effet déclenché | Chaque ennemi que le joueur **étourdit** lui donne **+10 % de vitesse d'attaque** pendant **5 s** (statut « Boucle d'Enel », **3 cumuls** au plus = +30 % ; chaque étourdissement relance les 5 s) | 80 |
 | ☠ Coup de grâce (étape 175, demande du 03/12/2026) | Neutre | Les coups du joueur font **2 fois plus de dégâts** aux ennemis **étourdis** (statut Étourdi ; pas Sonné, ni les dégâts dans le temps) | 90 |
@@ -1318,7 +1320,7 @@ bas) : il ne ramène au hub **que ce joueur** (chacun a sa propre cérémonie).
 
 ### L'antichambre : Para et Doxe (étape 249, demande du 10/12/2026)
 Après le portail du hub, on entre d'abord dans **l'antichambre** (`donnees/salles/antichambre.tres`, petit plan
-`niveaux/salles/antichambre.tscn` de 12 m × 10 m depuis l'étape 250, porte juste derrière Para et Doxe) : **pas d'ennemis**, et elle **ne compte pas** dans les salles du monde (la salle suivante reste la
+`niveaux/salles/antichambre.tscn` de 12 m × 10 m depuis l'étape 250, 16 m × 12 m depuis l'étape 443, porte juste derrière Para et Doxe) : **pas d'ennemis**, et elle **ne compte pas** dans les salles du monde (la salle suivante reste la
 « salle 1 »), ni dans la difficulté, ni dans le tableau de fin. Ni trésor, ni boutique, ni M le Maudit ; **une seule
 porte**, « Vers le donjon », vers la 1re salle du 1er monde. Deux personnages :
 - **Para** (le mage, en bleu nuit et argent) : le héraut des boss. Pour l'instant il annonce qu'il présentera
@@ -1914,7 +1916,8 @@ héros :
   - **Ennemis projetés (étape 406)** : `Attaque.projection` (m). La **Boule de feu** (3 niveaux) projette chaque ennemi
     touché à **4 m** ; la **Ruée d'orage** ATTRAPE le 1er ennemi touché, le **traîne** jusqu'au bout de la ruée, puis le
     projette à **5 m**. Pendant le vol : statut **Projeté** (sonné). Les **boss, mini-boss et morceaux de boss** ne sont
-    ni attrapés ni projetés, **sauf si le coup les achève** (leur corps vole alors jusqu'au 1er mur).
+    ni attrapés ni projetés, **sauf si le coup les achève** (leur corps vole alors jusqu'au 1er mur) et, depuis
+    l'étape 440, **sauf si le boss est étourdi**.
   - **🪙 Duel du Marché noir (étape 407)** : après **15 salles parfaites** dans la partie (7 avant l'étape 427 ; pas forcément d'affilée), la
     seule porte suivante mène à la salle « Le Marché noir » (même avant le boss ; une seule fois par partie ; jamais en
     coop ; ne compte pas comme une salle ; jamais de M le Maudit). Le PNJ du marché noir est au milieu ; en lui parlant :
@@ -1972,6 +1975,36 @@ héros :
       remplissent la barre de break). En l'air, il reste hors d'atteinte.
     - **Arène à lui (idée 8)** : un bazar de nuit (étals, tapis, lanternes violettes, marchands fantômes qui regardent).
       Choix : **avec des modèles de l'atelier 3D**, donc plus tard (une session dans l'atelier, puis l'intégration).
+
+- **Lot du 22/12/2026 (étapes 439 à 443)** :
+  - **Réglages (étape 439)** : la **Sangsue** soigne au maximum **1 PV par seconde** (le reste ne change pas) ; le **Pied
+    volant** du Taijutsu ne projette plus (dégâts et rebond gardés).
+  - **Boss projetés (étape 440)** : un **boss** (ou mini-boss) **étourdi** peut être projeté et attrapé comme un ennemi
+    normal (Boule de feu, Ruée d'orage, coups du Taijutsu, Prise de lutte). Jamais les morceaux de boss (anneaux du
+    Serpent...). Pour le Marché noir : pendant son BREAK aussi. Un boss étourdi résiste ensuite 10 s à l'étourdissement :
+    on ne peut pas l'enchaîner sans fin.
+  - **3 objets (étape 441)**, 35 Essence chacun chez la Collectionneuse (noms proposés par Claude) :
+    - 🎳 **Quilles de Borée** (Vent, 90 or) : un ennemi projeté qui en touche un autre lui fait **50 dégâts** et le
+      projette un peu (**2 m**) ; les ennemis touchés en touchent d'autres, chacun une fois par lancer.
+    - 🌙 **Essence de poursuite** (Foudre, 90 or) : la **1re projection** que subit un ennemi ou un boss **étourdi**
+      déclenche tout seul la **Poursuite lunaire** (gratuite, avec n'importe quelle arme ; une fois par étourdissement).
+    - 🏅 **Médaille du maître d'armes** (Neutre, 80 or) : tous les **3 « 3e coup du combo »** qui touchent, la prochaine
+      **spéciale** fait **+30 %** de dégâts (une seule utilisation ; statut « Spéciale renforcée » ; une Potion, qui ne
+      frappe pas, ne l'use pas).
+  - **Colère des boss (étape 442)** : quand un des 8 **boss de monde** s'énerve (moitié de ses PV), une **cinématique** de
+    3,6 s : **tout le jeu est en pause** (rien ne bouge, personne ne peut être blessé). La caméra plonge sur lui, la
+    salle s'assombrit, il tremble, des braises montent et le bord de l'écran bat comme un cœur ; puis il **rugit** :
+    flash, 2 ondes au sol, écran qui tremble, bras levés, et un **grand titre** (son nom + une phrase). Ensuite le héros
+    est **protégé 1 s**. Phrases : Boss des Ruines « Les pierres tremblent ! », Écho « Chaque écho se dédouble »,
+    Vampire « La lune est rouge », Dame aux Cierges « Toutes les flammes s'éteignent », Loup-garou « La bête prend le
+    dessus », Valseuse « Le blizzard entre en piste », Roi des cendres « Que tout brûle ! », Serpent « Une tête ne
+    suffit plus ». Les mini-boss gardent l'annonce simple ; pas en coop. M le Maudit et le Marché noir ne s'énervent pas.
+  - **Salles + 30 % (étape 443)** : la **longueur et la largeur** de toutes les salles sont multipliées par 1,3 (antichambre,
+    fontaine et arènes de boss comprises ; au mètre près). Les piliers gardent leur grosseur, les murets s'allongent.
+    Les attaques des boss qui dépendent de la salle suivent : Loup-garou (cercle de 10 m, ruée de 20 m), Dame aux Cierges
+    (cierges à 8,5 m, lumière de 4 m), Écho (9 dalles), Valseuse (huit de 9 × 4,5 m), Roi des cendres (20 geysers,
+    marée annoncée 2,6 s). Les orbes du Kirin du Marché noir ne naissent pas à plus de 12 m de lui (comme avant).
+  - **Idées graphiques** : 34 idées dans `docs/IDEES_GRAPHIQUES.md`, à choisir par la personne.
 
 ---
 

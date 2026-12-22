@@ -567,3 +567,12 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   ne s'affichent pas. L'éclat de la **Rouquine** joue à chaque départ (touché, fin du temps). L'éclair de la
   **Surcharge** ne tombe qu'au premier lancer (pas quand on la relance pendant qu'elle dure). Colonnes de
   l'**Embrasement** sur chaque ennemi touché, même sans Brûlure (1 m) : trop chargé à l'écran ?
+- **Lot du 22/12/2026 (étapes 439 à 443)**, à régler en jouant :
+  - **Colère des boss** : 3,6 s à chaque boss ; phrases écrites par Claude ; pas de bouton pour la passer. Elle ne se joue
+    pas en coop (chaque téléphone verrait la scène à un moment différent) : l'annonce simple reste.
+  - **Boss projetés** : seulement pendant leur étourdissement (la distance est la même que pour un ennemi normal). Trop
+    facile avec l'Essence de poursuite ? Quilles de Borée : les 50 dégâts sont augmentés par les
+    bonus de dégâts du héros (comme les autres coups d'objet) ; en coop, les chocs ne se comptent que chez le joueur qui projette.
+  - **Salles + 30 %** : la surface augmente de 69 %. Trop vides ? On peut ajouter des ennemis ou des obstacles, ou
+    descendre `AGRANDISSEMENT` à 1,15 (surface + 32 %). Plus de décor à dessiner : surveiller les images par seconde.
+- **Mondes plus beaux** : 34 idées numérotées dans `docs/IDEES_GRAPHIQUES.md` (la personne choisit).
