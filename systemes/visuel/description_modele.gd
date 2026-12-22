@@ -69,6 +69,9 @@ extends Resource
 @export_group("Réactions")
 @export var anim_touche: String = "Hit_A"
 @export var anim_mort: String = "Death_A"
+## Il marche à quatre pattes (loup, phoque...) : projeté par un coup, il retombe sur le flanc, pas
+## sur le dos (ChuteProjetee, étape 457).
+@export var quatre_pattes: bool = false
 @export var anim_sort: String = "Spellcast_Shoot"
 ## Joué quand il apparaît (vide = aucune).
 @export var anim_apparition: String = ""

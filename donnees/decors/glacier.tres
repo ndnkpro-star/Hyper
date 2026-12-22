@@ -25,3 +25,4 @@ porte = "porte_glacier"
 couleur_ombres_contact = Color(0.06, 0.13, 0.34, 0.5)
 neige = 1.0
 grand_decor = ExtResource("2_grand")
+couleur_poussiere = Color(0.93, 0.97, 1, 1)

@@ -15,6 +15,7 @@ vitesse_course = 2.0
 anim_roulade = ""
 anim_touche = ""
 anim_mort = ""
+quatre_pattes = true
 anim_sort = "Survey"
 anim_taille = "Run"
 anim_balayage = "Run"

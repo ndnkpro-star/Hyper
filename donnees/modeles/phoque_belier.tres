@@ -15,6 +15,7 @@ vitesse_course = 8.0
 anim_roulade = ""
 anim_touche = "Touche"
 anim_mort = "Mort"
+quatre_pattes = true
 anim_sort = "Coup_de_cornes"
 anim_taille = "Coup_de_cornes"
 anim_balayage = "Coup_de_cornes"

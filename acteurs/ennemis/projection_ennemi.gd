@@ -1,8 +1,9 @@
 # projection_ennemi.gd
 # Un ennemi PROJETÉ (étape 406, demande du 19/12/2026), pareil pour TOUS les ennemis : il s'envole
-# loin du coup, en ligne droite sur « distance » m, sonné le temps du vol (statut Projeté), en
-# faisant un saut en l'air (dessin seulement). Les murs l'arrêtent (c'est la physique de
-# l'ennemi qui le déplace : son recul, Ennemi.repousser).
+# loin du coup, en ligne droite sur « distance » m, sonné jusqu'à ce qu'il se relève (statut
+# Projeté). Les murs l'arrêtent (c'est la physique de l'ennemi qui le déplace : son recul,
+# Ennemi.repousser). Le dessin de sa chute (tours en l'air, impact, fissure du sol, rebond...)
+# est dans ChuteProjetee (étape 457).
 # Qui projette : un coup dont l'attaque a « projection » > 0 (la Boule de feu : ReactionCoup
 # appelle projeter() après le coup), et la Ruée d'orage (l'ennemi traîné est lancé à la fin).
 # Un ennemi vaincu est toujours projeté (son corps vole, sans physique, jusqu'au 1er mur).
@@ -21,12 +22,16 @@ extends Node
 
 const NOM_NOEUD: String = "ProjectionEnnemi"
 const STATUT_PROJETE: Statut = preload("res://donnees/statuts/projete.tres")
-## Hauteur (m) du saut : tant par mètre de vol, entre un minimum et un maximum.
-const HAUTEUR_PAR_METRE: float = 0.3
-const HAUTEUR_MIN: float = 0.5
-const HAUTEUR_MAX: float = 1.6
+## Hauteur (m) du saut : tant par mètre de vol, entre un minimum et un maximum (étape 457 : il
+## monte plus haut ; avant : 0,3 par mètre, de 0,5 à 1,6 m).
+const HAUTEUR_PAR_METRE: float = 0.42
+const HAUTEUR_MIN: float = 0.9
+const HAUTEUR_MAX: float = 2.4
 ## Un corps vaincu s'arrête à cette distance (m) d'un mur.
 const MARGE_MUR: float = 0.5
+## Il s'écrase contre un mur s'il le heurte de face, au moins à cette vitesse (m/s).
+const VITESSE_CHOC_MUR: float = 2.5
+const FACE_AU_MUR: float = -0.45
 ## Les statuts d'un vrai étourdissement. (Pas « Projeté » ni « En l'air » : sinon une projection
 ## en permettrait une autre, sans fin.)
 const TAG_ETOURDI: StringName = &"etourdi"
@@ -39,13 +44,16 @@ const MARGE_CONTACT: float = 0.35
 var ennemi: Ennemi = null
 var temps: float = 0.0
 var duree: float = 0.5
-var hauteur: float = 1.0
-# La hauteur posée sur son dessin à l'image d'avant (retirée ensuite).
-var hauteur_posee: float = 0.0
-# Un ennemi vaincu : son corps vole de « depart » à « arrivee » (sans physique).
+# Le dessin de sa chute (étape 457).
+var chute: ChuteProjetee = null
+# Un ennemi vaincu : son corps vole tout seul (sans physique) depuis « depart », à « vitesse »
+# m/s au départ (elle diminue), sur « longueur » m au plus ; « contre_un_mur » : c'est un mur
+# qui l'arrête là.
 var vaincu: bool = false
 var depart: Vector3 = Vector3.ZERO
-var arrivee: Vector3 = Vector3.ZERO
+var vitesse: float = 0.0
+var longueur: float = 0.0
+var contre_un_mur: bool = false
 # Qui l'a projeté, quand (Time.get_ticks_msec), et si c'était un coup du combo (étape 430).
 var lanceur: Node3D = null
 var moment: int = 0
@@ -159,7 +167,7 @@ static func arreter(cible: Ennemi) -> void:
 	var noeud := cible.get_node_or_null(NOM_NOEUD) as ProjectionEnnemi
 	if noeud != null and not noeud.vaincu:
 		noeud.temps = noeud.duree
-		noeud._poser_hauteur(0.0)
+		noeud.chute.remettre_debout()
 		noeud.set_physics_process(false)
 
 
@@ -172,49 +180,61 @@ func _passe_avant(autre: ProjectionEnnemi) -> bool:
 
 func _commencer(direction: Vector3, distance: float, source: Node3D) -> void:
 	temps = 0.0
-	hauteur = clampf(distance * HAUTEUR_PAR_METRE, HAUTEUR_MIN, HAUTEUR_MAX)
 	sens_du_vol = direction
 	vaincu = ennemi.etat == Ennemi.Etat.MORT
 	# La vitesse qui fait parcourir « distance » m avant que le freinage du recul l'arrête
 	# (distance = vitesse² / (2 × freinage)), et le temps que ça prend.
-	var vitesse := sqrt(2.0 * Ennemi.FREINAGE_RECUL * distance)
+	vitesse = sqrt(2.0 * Ennemi.FREINAGE_RECUL * distance)
 	duree = maxf(vitesse / Ennemi.FREINAGE_RECUL, 0.3)
+	if chute == null:
+		chute = ChuteProjetee.new(ennemi)
+	var hauteur := clampf(distance * HAUTEUR_PAR_METRE, HAUTEUR_MIN, HAUTEUR_MAX)
+	chute.commencer(direction, distance, duree, hauteur, vaincu)
 	if vaincu:
-		depart = ennemi.global_position
-		arrivee = _point_d_arrivee(direction, distance)
+		_lancer_le_corps()
 	else:
 		# Un boss résiste aux reculs (repousser() les réduit) : étourdi, il vole quand même.
 		var elan := vitesse
 		if ennemi is Boss:
 			elan /= maxf(1.0 - ennemi.resistance_recul, 0.05)
 		ennemi.repousser(direction * elan, source)
-		# Sonné pendant le vol (il n'attaque pas, ne marche pas).
-		var en_plus := duree + 0.15 - STATUT_PROJETE.duree
-		ennemi.statuts.appliquer(STATUT_PROJETE, null, null, 1, en_plus)
+		# Sonné pendant le vol et tant qu'il est au sol (il n'attaque pas, ne marche pas).
+		var sonne := chute.duree_vol + ChuteProjetee.SONNE_APRES_VOL
+		ennemi.statuts.appliquer(STATUT_PROJETE, null, null, 1, sonne - STATUT_PROJETE.duree)
 	set_physics_process(true)
 
 
-# Un corps vaincu : jusqu'où il vole (un peu avant le 1er mur sur son chemin).
-func _point_d_arrivee(direction: Vector3, distance: float) -> Vector3:
+# Un corps vaincu vole tout seul, sans physique : jusqu'où ? Il ne disparaît qu'après sa chute.
+func _lancer_le_corps() -> void:
+	temps = 0.0
+	depart = ennemi.global_position
+	_chercher_le_mur(vitesse * vitesse / (2.0 * Ennemi.FREINAGE_RECUL))
+	if ennemi.disparition != null and ennemi.disparition.is_valid():
+		ennemi.disparition.pause()
+
+
+# Jusqu'où il peut voler : « distance » m, ou un peu avant le 1er mur sur son chemin.
+func _chercher_le_mur(distance: float) -> void:
 	var haut := Vector3.UP * HAUTEUR_RAYON
 	var espace := ennemi.get_world_3d().direct_space_state
 	var requete := PhysicsRayQueryParameters3D.create(
-		depart + haut, depart + direction * distance + haut)
+		depart + haut, depart + sens_du_vol * distance + haut)
 	var exclus: Array[RID] = [ennemi.get_rid()]
-	var jusqu_ou := distance
+	longueur = distance
+	contre_un_mur = false
 	# On ne garde que les murs et obstacles (pas les ennemis, ni le héros, ni le sol).
 	for i in 8:
 		requete.exclude = exclus
 		var choc := espace.intersect_ray(requete)
 		if choc.is_empty():
-			break
+			return
 		var corps := choc["collider"] as Node3D
 		if corps != null and Projectile.est_un_obstacle(corps):
 			var point: Vector3 = choc["position"]
-			jusqu_ou = maxf(depart.distance_to(Vector3(point.x, depart.y, point.z)) - MARGE_MUR, 0.0)
-			break
+			longueur = maxf(depart.distance_to(Vector3(point.x, depart.y, point.z)) - MARGE_MUR, 0.0)
+			contre_un_mur = true
+			return
 		exclus.append(choc["rid"])
-	return depart + direction * jusqu_ou
 
 
 func _physics_process(delta: float) -> void:
@@ -222,17 +242,54 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 		return
 	temps += delta
-	var t := clampf(temps / duree, 0.0, 1.0)
+	if not vaincu and ennemi.etat == Ennemi.Etat.MORT:
+		# Vaincu en plein vol : son corps continue sur son élan.
+		vaincu = true
+		vitesse = ennemi.recul.length()
+		_lancer_le_corps()
 	if vaincu:
-		# (1 - (1 - t)²) : il part vite et ralentit.
-		ennemi.global_position = depart.lerp(arrivee, 1.0 - (1.0 - t) * (1.0 - t))
-	if quilles != null and is_instance_valid(heros):
+		_deplacer_le_corps()
+	elif _s_ecrase_contre_un_mur():
+		chute.heurter_un_mur()
+	if quilles != null and is_instance_valid(heros) and temps <= duree:
 		_heurter_les_voisins()
-	# Le saut : une parabole (0 au départ, « hauteur » au milieu, 0 à l'arrivée).
-	_poser_hauteur(4.0 * hauteur * t * (1.0 - t))
-	if t >= 1.0:
-		_poser_hauteur(0.0)
-		set_physics_process(false)
+		if not is_instance_valid(ennemi) or not is_inside_tree():
+			return
+	if chute.avancer(delta) and temps >= duree:
+		_finir()
+
+
+# Il part vite et ralentit (le même freinage que le recul d'un ennemi vivant).
+func _deplacer_le_corps() -> void:
+	var t := minf(temps, vitesse / Ennemi.FREINAGE_RECUL)
+	var parcouru := vitesse * t - Ennemi.FREINAGE_RECUL * t * t / 2.0
+	if parcouru >= longueur:
+		parcouru = longueur
+		if contre_un_mur:
+			contre_un_mur = false
+			chute.heurter_un_mur()
+	ennemi.global_position = depart + sens_du_vol * parcouru
+
+
+# Vivant : vient-il de heurter un mur de face, encore lancé ? (Pas le sol, ni un personnage.)
+func _s_ecrase_contre_un_mur() -> bool:
+	if chute.phase != ChuteProjetee.Phase.VOL or ennemi.recul.length() < VITESSE_CHOC_MUR:
+		return false
+	for index in ennemi.get_slide_collision_count():
+		var contact := ennemi.get_slide_collision(index)
+		if contact.get_collider() is CharacterBody3D:
+			continue
+		var normale := contact.get_normal()
+		if absf(normale.y) < 0.5 and normale.dot(sens_du_vol) < FACE_AU_MUR:
+			return true
+	return false
+
+
+# La chute est finie. Vaincu : son corps peut maintenant disparaître.
+func _finir() -> void:
+	set_physics_process(false)
+	if vaincu and ennemi.disparition != null and ennemi.disparition.is_valid():
+		ennemi.disparition.play()
 
 
 # Quilles de Borée : les ennemis qu'il touche en volant (devant lui) sont blessés et projetés.
@@ -249,19 +306,3 @@ func _heurter_les_voisins() -> void:
 		quilles.heurter(heros, autre, sens_du_vol + vers.normalized(), deja_heurtes)
 		if not is_instance_valid(ennemi) or not is_inside_tree():
 			return
-
-
-# Le dessin de l'ennemi (son modèle 3D, sinon son corps) est levé de « valeur » m.
-func _poser_hauteur(valeur: float) -> void:
-	var dessin: Node3D = ennemi.modele_anime
-	if dessin == null:
-		dessin = ennemi.corps
-	if dessin == null:
-		return
-	dessin.position.y += valeur - hauteur_posee
-	hauteur_posee = valeur
-
-
-func _exit_tree() -> void:
-	if is_instance_valid(ennemi):
-		_poser_hauteur(0.0)

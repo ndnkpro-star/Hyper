@@ -126,6 +126,8 @@ extends Resource
 @export var porte: String = ""
 ## La couleur des ombres peintes au pied des murs, piliers et objets (transparente = aucune).
 @export var couleur_ombres_contact: Color = Color(0.05, 0.03, 0.1, 0.5)
+## La couleur de la poussière quand un corps s'écrase au sol (ImpactChute, étape 457).
+@export var couleur_poussiere: Color = Color(0.86, 0.79, 0.68)
 ## De 0 (rien) à 1 : la neige posée sur le dessus des murs, des piliers et des objets.
 @export_range(0.0, 1.0, 0.05) var neige: float = 0.0
 ## Ce qui rend le monde unique : horizon, eau, vitraux, aurore... (une fiche GrandDecor).

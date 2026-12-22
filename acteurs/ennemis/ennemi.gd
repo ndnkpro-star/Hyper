@@ -165,6 +165,7 @@ var materiau_flash: StandardMaterial3D = null
 var modele_anime: ModeleAnime = null
 var etat_anime: int = -1
 var attaque_animee: Attaque = null
+var disparition: Tween = null  # Son corps vaincu qui rétrécit (attend la fin d'une projection).
 
 @onready var points_de_vie: PointsDeVie = $PointsDeVie
 @onready var corps: MeshInstance3D = $Corps
@@ -848,16 +849,16 @@ func _mourir() -> void:
 	collision.set_deferred("disabled", true)
 	# Il rétrécit puis disparaît (queue_free supprime le nœud).
 	# TWEEN_PROCESS_PHYSICS : l'animation avance au rythme de la physique (plus fluide ici).
-	var animation := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	disparition = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	if modele_anime != null:
 		# Le modèle joue sa chute, puis rétrécit.
 		modele_anime.voiler(Color.TRANSPARENT)
 		modele_anime.mourir()
-		animation.tween_interval(0.7)
-		animation.tween_property(modele_anime, "scale", modele_anime.echelle_normale * 0.01, 0.3)
+		disparition.tween_interval(0.7)
+		disparition.tween_property(modele_anime, "scale", modele_anime.echelle_normale * 0.01, 0.3)
 	else:
-		animation.tween_property(corps, "scale", Vector3(0.01, 0.01, 0.01), 0.3)
-	animation.tween_callback(queue_free)
+		disparition.tween_property(corps, "scale", Vector3(0.01, 0.01, 0.01), 0.3)
+	disparition.tween_callback(queue_free)
 
 
 # Le joueur qui gagne la victoire : celui qui a porté le dernier coup, ou le joueur de
