@@ -4,3 +4,4 @@
 
 [resource]
 script = ExtResource("1_script")
+reperes = PackedStringArray("fronton_temple", "tour_guet", "moulin_ruine", "amphitheatre", "colosse_tombe")

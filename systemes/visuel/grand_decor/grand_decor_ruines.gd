@@ -1,16 +1,22 @@
 # grand_decor_ruines.gd
-# Le grand décor des Ruines (étapes 447 et 449) : un temple effondré et un aqueduc derrière le mur
-# du fond, un ruisseau qui passe entre les deux, un arbre géant dont les racines passent par-dessus
-# le mur, un vieux bassin aux nénuphars, des statues de gardiens et des fresques.
-# Les Ruines sont dans une prairie : pas de « mer » en bas (GrandDecor.avec_mer = faux).
+# Le grand décor des Ruines (étapes 447 et 449) : derrière le mur du fond, un grand repère
+# (étape 458 : temple effondré, tour de guet, moulin à eau, amphithéâtre ou colosse tombé), un
+# ruisseau devant lui, un aqueduc ou un château au loin, un arbre géant dont les racines passent
+# par-dessus le mur, un vieux bassin aux nénuphars, des statues de gardiens et des fresques. Les
+# Ruines sont dans une prairie : pas de « mer » en bas (GrandDecor.avec_mer = faux).
 class_name GrandDecorRuines
 extends GrandDecor
 
 const SHADER_EAU: Shader = preload("res://systemes/visuel/grand_decor/eau_decor.gdshader")
-## Derrière le mur du fond (m) : le ruisseau (sa largeur), le temple, l'aqueduc, les collines.
+## Derrière le mur du fond (m) : le ruisseau (sa largeur), le grand repère (certains sont plus près
+## ou plus loin), l'aqueduc, les collines.
 const RECUL_RUISSEAU: float = 4.7
 const LARGEUR_RUISSEAU: float = 2.6
-const RECUL_TEMPLE: float = 9.2
+const RECUL_REPERE: float = 9.2
+const RECULS: Dictionary = {"moulin_ruine": 8.0, "amphitheatre": 9.6, "colosse_tombe": 8.6}
+## La roue du moulin : sa place par rapport au moulin, et sa vitesse (degrés par seconde).
+const PLACE_ROUE := Vector3(1.4, 1.75, 2.75)
+const VITESSE_ROUE: float = -24.0
 const RECUL_AQUEDUC: float = 16.0
 const RECUL_COLLINES: float = 25.0
 const LONGUEUR_PAYSAGE: float = 80.0
@@ -23,10 +29,10 @@ const PORTEE_RACINES: float = 9.6
 const ECART_RACINES: float = 4.5
 const PIERRE_LOIN := Color(0.7, 0.73, 0.66)
 const PIERRE_LOIN_OMBRE := Color(0.5, 0.57, 0.56)
+const TOIT_LOIN := Color(0.66, 0.5, 0.47)
 const COLLINES: Array[Color] = [Color(0.5, 0.64, 0.42), Color(0.56, 0.69, 0.52)]
 
 @export_group("Pièces")
-@export var temple: String = "fronton_temple"
 @export var arbre: String = "arbre_geant"
 @export var statues: PackedStringArray = ["statue_gardien_a", "statue_gardien_b"]
 @export var nombre_statues: int = 2
@@ -44,14 +50,21 @@ func preparer(chantier: ConstructeurDecor) -> void:
 	var boite := chantier._boite_des_sols()
 	var nord := boite.position.y
 	var cote := -1.0 if chantier.hasard.randf() < 0.5 else 1.0
-	# Pas d'arbre dans le ruisseau, devant le temple ni devant l'aqueduc.
+	# Pas d'arbre dans le ruisseau, devant le grand repère ni devant l'aqueduc.
 	var gauche := boite.get_center().x - LONGUEUR_PAYSAGE / 2.0
 	chantier.dehors_pris.append(Rect2(gauche, nord - RECUL_RUISSEAU - LARGEUR_RUISSEAU / 2.0 - 0.6,
 		LONGUEUR_PAYSAGE, LARGEUR_RUISSEAU + 1.4))
 	var x := boite.get_center().x - cote * clampf(boite.size.x * 0.2, 2.5, 6.0)
-	chantier.poser(temple, Transform3D(Basis(Vector3.UP, cote * 0.12),
-		Vector3(x, chantier.centre.y, nord - RECUL_TEMPLE)), true, false)
-	chantier.dehors_pris.append(Rect2(x - 6.0, nord - RECUL_TEMPLE - 2.4, 12.0, 6.0))
+	for repere in _tirer_les_reperes(chantier.hasard):
+		var recul: float = RECULS.get(repere, RECUL_REPERE)
+		var place := Transform3D(Basis(Vector3.UP, cote * 0.12),
+				Vector3(x, chantier.centre.y, nord - recul))
+		if repere == "moulin_ruine":
+			# Sa roue trempe dans le ruisseau, bien droite.
+			place.basis = Basis()
+			chantier.set_meta(&"roue", place.translated_local(PLACE_ROUE))
+		chantier.poser(repere, place, true, false)
+		chantier.dehors_pris.append(Rect2(x - 6.6, nord - recul - 4.4, 13.2, 8.0))
 	chantier.dehors_pris.append(Rect2(gauche, nord - RECUL_AQUEDUC - 1.5, LONGUEUR_PAYSAGE, 6.0))
 	_planter_l_arbre_geant(chantier, boite, cote)
 	_creuser_le_bassin(chantier)
@@ -211,10 +224,30 @@ func _ajouter_le_reste(chantier: ConstructeurDecor, boite: Node3D) -> void:
 		var bassin := _dessiner_le_bassin(chantier.get_meta(&"bassin") as Vector3)
 		FormesDecor.montrer(boite, bassin.fermer(_matiere_d_eau(Vector2(0.12,
 				0.05)))).name = "Bassin"
+	if chantier.has_meta(&"roue"):
+		_faire_tourner_la_roue(chantier, boite, chantier.get_meta(&"roue") as Transform3D)
 	var loin := FormesDecor.new()
-	_dresser_l_aqueduc(loin, nord + Vector3.FORWARD * RECUL_AQUEDUC, chantier.hasard.seed)
+	var milieu := nord + Vector3.FORWARD * RECUL_AQUEDUC
+	if chantier.hasard.randf() < 0.5:
+		_dresser_l_aqueduc(loin, milieu, chantier.hasard.seed)
+	else:
+		_dresser_le_chateau(loin, milieu + Vector3.FORWARD * 1.5, chantier.hasard)
 	_lever_les_collines(loin, nord + Vector3.FORWARD * RECUL_COLLINES)
 	FormesDecor.montrer(boite, loin.fermer(FormesDecor.materiau_aplat())).name = "Lointain"
+
+
+# La roue du moulin tourne : elle est à part (un dessin de plus, seulement devant le moulin).
+func _faire_tourner_la_roue(chantier: ConstructeurDecor, boite: Node3D, place: Transform3D) -> void:
+	var roue := chantier.monter("roue_moulin")
+	if roue == null:
+		return
+	var axe := TourneSurPlace.new()
+	axe.name = "RoueMoulin"
+	axe.axe = Vector3.BACK
+	axe.vitesse = VITESSE_ROUE
+	axe.transform = place
+	boite.add_child(axe)
+	axe.add_child(roue)
 
 
 func _matiere_d_eau(courant: Vector2) -> ShaderMaterial:
@@ -281,6 +314,26 @@ func _dresser_l_aqueduc(loin: FormesDecor, milieu: Vector3, graine: int) -> void
 		loin.profil(arche, 1.0, place, PIERRE_LOIN)
 		loin.boite(place.translated(Vector3(0.0, 0.0, 0.42)), Vector3(4.6, 0.3, 0.5),
 				PIERRE_LOIN_OMBRE)
+
+
+# Un château au loin, sur une butte : ses remparts, et des tours aux toits pointus.
+func _dresser_le_chateau(loin: FormesDecor, milieu: Vector3, hasard: RandomNumberGenerator) -> void:
+	var lieu := milieu + Vector3(hasard.randf_range(-7.0, 7.0), 0.0, 0.0)
+	loin.boule(lieu + Vector3.DOWN * 0.6, Vector3(13.0, 2.6, 5.0), COLLINES[0].lightened(0.06),
+			0.03, true)
+	for i in range(-4, 5):
+		var haut := 3.0 + 0.5 * cos(i * 0.8)
+		var place := Transform3D(Basis(), lieu + Vector3(i * 1.7, 1.2 - 0.09 * i * i, 0.0))
+		var teinte := PIERRE_LOIN if i % 2 == 0 else PIERRE_LOIN_OMBRE
+		loin.boite(place, Vector3(1.72, haut, 1.0), teinte)
+		for k in 2:
+			var creneau := place.translated(Vector3(-0.42 + 0.84 * k, haut, 0.0))
+			loin.boite(creneau, Vector3(0.42, 0.42, 0.9), PIERRE_LOIN)
+	for tour: Vector3 in [Vector3(-6.6, 4.4, 1.15), Vector3(-2.6, 6.6, 1.3), Vector3(0.9, 8.4, 1.6),
+		Vector3(4.0, 5.8, 1.2), Vector3(6.9, 4.2, 1.1)]:
+		var pied := lieu + Vector3(tour.x, 0.4, -0.6)
+		loin.cone(pied, tour.z, tour.z * 0.92, tour.y, 9, PIERRE_LOIN)
+		loin.cone(pied + Vector3.UP * tour.y, tour.z * 1.25, 0.0, tour.z * 2.1, 9, TOIT_LOIN)
 
 
 # Des collines rondes et pâles, tout au fond.

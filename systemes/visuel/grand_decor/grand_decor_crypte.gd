@@ -1,9 +1,14 @@
 # grand_decor_crypte.gd
-# Le grand décor de la Crypte (étapes 447 et 450) : une ville de tours dans une mer de brume, des
-# vitraux qui dessinent leurs couleurs sur le sol, un grand arc brisé derrière chaque porte, des
-# départs de voûte cassés et des gargouilles sur les murs.
+# Le grand décor de la Crypte (étapes 447 et 450) : une ville de tours dans une mer de brume, un
+# grand repère qui en sort (étape 458 : une cathédrale, une colline de tombes, un clocher brisé ou
+# une faucheuse géante), des vitraux qui dessinent leurs couleurs sur le sol, un grand arc brisé
+# derrière chaque porte, des départs de voûte cassés et des gargouilles sur les murs.
 class_name GrandDecorCrypte
 extends GrandDecor
+
+## Le grand repère : à quelle distance du mur du fond (m), et le rayon du rocher qui le porte.
+const RECUL_REPERE: float = 6.8
+const RAYON_PITON: float = 5.0
 
 @export_group("Vitraux")
 ## Les vitraux (une pièce et une image du même nom), tirés chacun à leur tour.
@@ -40,7 +45,12 @@ func preparer(chantier: ConstructeurDecor) -> void:
 		if au_fond:
 			_dresser_les_voutes(chantier, bande)
 	_dresser_les_arcs(chantier)
+	_poser_les_reperes(chantier, RECUL_REPERE, RAYON_PITON)
 	chantier.set_meta(&"vitraux", fenetres)
+
+
+func _completer_l_horizon(horizon: HorizonDecor) -> void:
+	_porter_les_reperes(horizon, RAYON_PITON, falaise_haut.lightened(0.05))
 
 
 # Garde au plus « maximum » places, en retirant au hasard.

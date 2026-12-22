@@ -265,6 +265,11 @@ static func dessin_ogive(largeur: float, epaule: float, bande: float) -> PackedV
 	return dessin
 
 
+## Le dessin d'une fenêtre en arc brisé, pleine, large de « largeur » (étape 458).
+static func dessin_ogive_pleine(largeur: float, epaule: float) -> PackedVector2Array:
+	return _ligne_ogive(largeur * 0.5, epaule)
+
+
 ## Une arche en demi-cercle vue de face : une ouverture large de « largeur » dont les côtés montent
 ## jusqu'à « epaule », dans un bloc plus large de « bande » de chaque côté, plus haut de « dessus ».
 static func dessin_plein_cintre(

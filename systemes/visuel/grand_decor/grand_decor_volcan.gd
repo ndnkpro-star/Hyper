@@ -1,8 +1,14 @@
 # grand_decor_volcan.gd
 # Le grand décor du Volcan (étape 447, idée 28) : la salle est perchée au-dessus d'une mer de lave,
-# et le grand volcan, derrière, entre en éruption de temps en temps (EruptionLointaine).
+# et le grand volcan, derrière, entre en éruption de temps en temps (EruptionLointaine). De l'autre
+# côté, un grand repère (étape 458) : la forge d'un titan, un crâne de dragon, une citadelle noire
+# ou des orgues de basalte.
 class_name GrandDecorVolcan
 extends GrandDecor
+
+## Le grand repère : à quelle distance du mur du fond (m), et le rayon du rocher qui le porte.
+const RECUL_REPERE: float = 6.4
+const RAYON_PITON: float = 5.0
 
 @export_group("Le grand volcan")
 @export var volcan: String = "volcan_lointain"
@@ -18,6 +24,12 @@ func preparer(chantier: ConstructeurDecor) -> void:
 	var lieu := _lieu_du_volcan(chantier)
 	var place := Transform3D(Basis.from_scale(Vector3.ONE * taille), lieu)
 	chantier.poser(volcan, place, false, false)
+	var milieu := chantier._boite_des_sols().get_center().x
+	_poser_les_reperes(chantier, RECUL_REPERE, RAYON_PITON, -signf(lieu.x - milieu))
+
+
+func _completer_l_horizon(horizon: HorizonDecor) -> void:
+	_porter_les_reperes(horizon, RAYON_PITON, falaise_haut)
 
 
 # À gauche ou à droite du milieu : jamais juste derrière la porte du centre.

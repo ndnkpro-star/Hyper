@@ -10,6 +10,17 @@ extends Resource
 const IMAGE_BRUIT: Texture2D = preload("res://modeles/decors/images/bruit.png")
 const SHADER_MER: Shader = preload("res://systemes/visuel/grand_decor/mer_decor.gdshader")
 
+## Le banc d'essai demande ce repère-là, dans toutes les salles (vide = au hasard).
+static var repere_d_essai: String = ""
+# Les repères qui n'ont pas encore été montrés, par monde (le chemin de sa fiche).
+static var _sacs: Dictionary = {}
+
+@export_group("Grands repères (étape 458)")
+## Ce qu'on voit derrière le mur du fond : chaque salle en tire « reperes_par_salle » au hasard,
+## sans remettre le même tant que tous n'ont pas été vus. Des noms de pièces.
+@export var reperes: PackedStringArray = []
+@export_range(0, 2) var reperes_par_salle: int = 1
+
 @export_group("Mer (l'étendue tout en bas)")
 ## Vrai = la salle est perchée au-dessus d'une étendue (banquise, brume, lave).
 @export var avec_mer: bool = false
@@ -60,6 +71,47 @@ func construire(chantier: ConstructeurDecor) -> void:
 		_completer_l_horizon(horizon)
 		horizon.construire(boite)
 	_ajouter_le_reste(chantier, boite)
+
+
+# Tire les repères de cette salle : comme dans un sac de billes, on ne remet les billes que quand
+# il est vide. Ainsi deux salles de suite n'ont pas le même arrière-plan.
+func _tirer_les_reperes(hasard: RandomNumberGenerator) -> PackedStringArray:
+	var tires := PackedStringArray()
+	if not repere_d_essai.is_empty() and reperes.has(repere_d_essai):
+		tires.append(repere_d_essai)
+	while tires.size() < mini(reperes_par_salle, reperes.size()):
+		var sac: PackedStringArray = _sacs.get(resource_path, PackedStringArray())
+		if sac.is_empty():
+			sac = reperes.duplicate()
+		var rang := hasard.randi_range(0, sac.size() - 1)
+		if not tires.has(sac[rang]):
+			tires.append(sac[rang])
+		sac.remove_at(rang)
+		_sacs[resource_path] = sac
+	return tires
+
+
+# Pose les repères tirés derrière le mur du fond, d'un côté (-1 : à gauche, 1 : à droite, 0 : au
+# hasard), et réserve leur place : aucune silhouette ne se dresse là.
+func _poser_les_reperes(chantier: ConstructeurDecor, recul: float, rayon: float,
+		cote: float = 0.0) -> void:
+	var boite := chantier._boite_des_sols()
+	if cote == 0.0:
+		cote = -1.0 if chantier.hasard.randf() < 0.5 else 1.0
+	for repere in _tirer_les_reperes(chantier.hasard):
+		var x := boite.get_center().x + cote * clampf(boite.size.x * 0.2, 2.5, 6.5)
+		var lieu := Vector3(x, chantier.centre.y - 0.2, boite.position.y - recul)
+		var tour := Basis(Vector3.UP, -cote * chantier.hasard.randf_range(0.05, 0.25))
+		chantier.poser(repere, Transform3D(tour, lieu), true, false)
+		chantier.dehors_pris.append(Rect2(x - rayon, lieu.z - rayon, rayon * 2.0, rayon * 2.0))
+		cote = -cote
+
+
+# Des rochers qui montent de la mer pour porter les repères (à appeler dans _completer_l_horizon).
+func _porter_les_reperes(horizon: HorizonDecor, rayon: float, dessus: Color) -> void:
+	for pris in horizon.chantier.dehors_pris:
+		var milieu := pris.get_center()
+		horizon.piton(Vector3(milieu.x, horizon.chantier.centre.y - 0.25, milieu.y), rayon, dessus)
 
 
 # À remplacer : des formes en plus dans l'horizon (ex. les pitons de glace du Glacier).

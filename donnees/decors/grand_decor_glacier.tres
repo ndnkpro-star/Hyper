@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_script")
+reperes = PackedStringArray("bloc_mammouth", "bloc_navire", "phare_gele", "village_igloos", "palais_glace", "dragon_gele")
+reperes_par_salle = 2
 avec_mer = true
 profondeur = 8.0
 mer_sombre = Color(0.24, 0.45, 0.68, 1)

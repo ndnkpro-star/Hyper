@@ -98,6 +98,25 @@ func _essayer_le_monde(index: int) -> void:
 			nom += "-paysage"
 		await _refaire_la_salle(index, monde.types_au_choix[0])
 		await _regarder_la_salle(nom)
+	await _photographier_les_reperes(index)
+
+
+# Les grands repères de l'arrière-plan (étape 458), un par un, vus du fond de la salle.
+func _photographier_les_reperes(index: int) -> void:
+	var monde := partie.mondes[index]
+	var grand := monde.decor.grand_decor as GrandDecor
+	_choisir_la_qualite(1)
+	partie.hud.visible = false
+	for repere in grand.reperes:
+		GrandDecor.repere_d_essai = repere
+		await _refaire_la_salle(index, monde.types_au_choix[0])
+		get_tree().call_group(&"ennemis", "queue_free")
+		var sol := Salle.limites_du_sol(salle.point_depart, 0.0)
+		await _aller_a(Vector3(sol.get_center().x, 0.0, sol.position.y + 3.0))
+		await _mesurer("%d repère %s" % [index, repere])
+		await _capturer("%d%s-repere-%s" % [index, "-paysage" if paysage else "", repere])
+	GrandDecor.repere_d_essai = ""
+	partie.hud.visible = true
 
 
 # L'« avant » : la même salle, sur la même machine, en Normale, mais sans les grands décors des

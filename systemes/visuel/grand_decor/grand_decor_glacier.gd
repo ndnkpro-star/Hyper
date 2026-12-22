@@ -1,7 +1,8 @@
 # grand_decor_glacier.gd
-# Le grand décor du Glacier (étapes 447 et 451) : une aurore boréale au-dessus d'une banquise, un
-# mammouth et un drakkar pris dans la glace derrière le mur du fond, des guerriers gelés contre les
-# murs, des congères, et des traces de pas dans la neige derrière le héros.
+# Le grand décor du Glacier (étapes 447 et 451) : une aurore boréale au-dessus d'une banquise, deux
+# grands repères derrière le mur du fond (étape 458 : un mammouth ou un drakkar pris dans la glace,
+# un phare gelé, un village d'igloos, un palais de glace, un dragon mort), des guerriers gelés
+# contre les murs, des congères, et des traces de pas dans la neige derrière le héros.
 class_name GrandDecorGlacier
 extends GrandDecor
 
@@ -13,6 +14,13 @@ const RAYON_PITON: float = 4.3
 const MORCEAUX_AURORE: int = 40
 const LONGUEUR_AURORE: float = 64.0
 const HAUTEUR_AURORE: float = 8.5
+## La lanterne du phare : sa hauteur, la longueur et la largeur de son rayon (m), sa vitesse (degrés
+## par seconde).
+const HAUTEUR_LANTERNE: float = 6.75
+const LONGUEUR_RAYON: float = 13.0
+const LARGEUR_RAYON: float = 2.3
+const VITESSE_RAYON: float = 32.0
+const COULEUR_RAYON := Color(1.0, 0.93, 0.62, 0.42)
 
 @export_group("Aurore boréale")
 @export var aurore_verte: Color = Color(0.16, 1.0, 0.55)
@@ -20,7 +28,6 @@ const HAUTEUR_AURORE: float = 8.5
 @export var force_aurore: float = 0.62
 
 @export_group("Pris dans la glace")
-@export var grands_blocs: PackedStringArray = ["bloc_mammouth", "bloc_navire"]
 @export var guerriers: PackedStringArray = ["bloc_guerrier_a", "bloc_guerrier_b"]
 @export var nombre_guerriers: int = 3
 @export var congeres: PackedStringArray = ["congere_a", "congere_b"]
@@ -42,11 +49,13 @@ func preparer(chantier: ConstructeurDecor) -> void:
 func _poser_les_grands_blocs(chantier: ConstructeurDecor) -> void:
 	var boite := chantier._boite_des_sols()
 	var cote := -1.0 if chantier.hasard.randf() < 0.5 else 1.0
-	for nom in grands_blocs:
+	for nom in _tirer_les_reperes(chantier.hasard):
 		var x := boite.get_center().x + cote * clampf(boite.size.x * 0.27, 4.5, 8.5)
 		var lieu := Vector3(x, chantier.centre.y - 0.2, boite.position.y - RECUL_BLOCS)
 		var tour := Basis(Vector3.UP, -cote * chantier.hasard.randf_range(0.1, 0.4))
 		chantier.poser(nom, Transform3D(tour, lieu), true, false)
+		if nom == "phare_gele":
+			chantier.set_meta(&"phare", lieu + Vector3.UP * HAUTEUR_LANTERNE)
 		chantier.dehors_pris.append(Rect2(x - RAYON_PITON, lieu.z - RAYON_PITON, RAYON_PITON * 2.0,
 			RAYON_PITON * 2.0))
 		cote = -cote
@@ -85,10 +94,36 @@ func _ajouter_le_reste(chantier: ConstructeurDecor, boite: Node3D) -> void:
 	var belle := SelonQualite.creer("AuroreBelle", Options.Qualite.BELLE)
 	boite.add_child(belle)
 	_tendre_une_aurore(belle, nord + Vector3(-14.0, -2.0, -24.0), 0.8, 5.1)
+	if chantier.has_meta(&"phare"):
+		_allumer_le_phare(boite, chantier.get_meta(&"phare") as Vector3)
 	var traces := TracesDePas.new()
 	traces.name = "TracesDePas"
 	traces.hauteur = chantier.centre.y
 	boite.add_child(traces)
+
+
+# Le phare éclaire la banquise : deux rayons pâles, opposés, qui tournent lentement.
+func _allumer_le_phare(boite: Node3D, lieu: Vector3) -> void:
+	var rayon := FormesDecor.new()
+	var eteint := Color(COULEUR_RAYON, 0.0)
+	for cote: float in [-1.0, 1.0]:
+		var bout := Vector3(cote * LONGUEUR_RAYON, -2.6, 0.0)
+		for large: Vector3 in [Vector3.BACK, Vector3.UP * 0.5]:
+			rayon.carre_degrade(large * 0.35, large * -0.35, bout - large * LARGEUR_RAYON,
+					bout + large * LARGEUR_RAYON, Vector3.UP, COULEUR_RAYON, eteint)
+	var materiau := StandardMaterial3D.new()
+	materiau.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	materiau.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	materiau.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	materiau.cull_mode = BaseMaterial3D.CULL_DISABLED
+	materiau.vertex_color_use_as_albedo = true
+	materiau.disable_fog = true
+	var axe := TourneSurPlace.new()
+	axe.name = "RayonPhare"
+	axe.vitesse = VITESSE_RAYON
+	axe.position = lieu
+	boite.add_child(axe)
+	FormesDecor.montrer(axe, rayon.fermer(materiau))
 
 
 # Un ruban d'aurore, en S vu de dessus.

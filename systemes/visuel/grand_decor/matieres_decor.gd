@@ -2,33 +2,42 @@
 # Les matières spéciales des grands décors (étape 448) : la glace transparente, la lave qui palpite,
 # le verre des vitraux, les fresques peintes. Dans un modèle de l'atelier 3D, une partie spéciale
 # est un objet à part avec un nom convenu (« Glace », « Lave », « Verre »...) : c'est ce nom qui
-# donne la matière. « Grille » et « Feuillage » gardent la matière normale (ils sont à part pour
-# bouger).
+# donne la matière. « Lueur » (étape 458) : ce qui éclaire (fenêtres, lanternes, yeux) ; sa couleur
+# dépend de la pièce (LUEURS). « Grille » et « Feuillage » gardent la matière normale (ils sont à
+# part pour bouger).
 class_name MatieresDecor
 extends RefCounted
 
 const DOSSIER_IMAGES: String = "res://modeles/decors/images/"
 ## Les noms des parties spéciales.
-const NOMS: Array[String] = ["Glace", "Lave", "Verre", "Grille", "Feuillage", "Fresque"]
+const NOMS: Array[String] = ["Glace", "Lave", "Verre", "Grille", "Feuillage", "Fresque",
+	"Lueur"]
 const SHADER_LAVE: Shader = preload("res://systemes/visuel/grand_decor/lave.gdshader")
 const SHADER_GLACE: Shader = preload("res://systemes/visuel/grand_decor/glace_decor.gdshader")
 ## La glace d'une porte est bien plus épaisse que celle des blocs : on doit voir la porte de loin,
 ## alors qu'on doit voir la créature DANS le bloc (0 = invisible, 1 = opaque).
 const OPACITE_BLOC: float = 0.34
 const OPACITE_PORTE: float = 0.72
+## La couleur de la lueur de certaines pièces ; les autres : un jaune chaud.
+const LUEUR_CHAUDE := Color(1.0, 0.76, 0.36)
+const LUEURS: Dictionary = {
+	"phare_gele": Color(1.0, 0.93, 0.6), "palais_glace": Color(0.72, 0.97, 1.0),
+	"faucheuse": Color(0.45, 1.0, 0.62), "forge_titan": Color(1.0, 0.6, 0.22),
+	"crane_dragon": Color(1.0, 0.55, 0.15), "citadelle_noire": Color(1.0, 0.5, 0.16),
+}
 
 static var _faites: Dictionary = {}
 
 
 ## Vrai si cette partie a une matière à elle (sinon : celle du kit, en style toon).
 static func est_speciale(partie: String) -> bool:
-	return partie in ["Glace", "Lave", "Verre", "Fresque"]
+	return partie in ["Glace", "Lave", "Verre", "Fresque", "Lueur"]
 
 
 ## La matière d'une partie (« piece » : le nom de la pièce, pour trouver l'image d'un vitrail).
 static func de(partie: String, piece: String) -> Material:
 	var cle := partie
-	if partie in ["Verre", "Fresque"]:
+	if partie in ["Verre", "Fresque", "Lueur"]:
 		cle += piece
 	elif partie == "Glace" and piece.begins_with("porte"):
 		cle += "Porte"
@@ -53,6 +62,8 @@ static func _faire(partie: String, piece: String) -> Material:
 			return lave
 		"Verre":
 			return _verre(piece)
+		"Lueur":
+			return _lueur(LUEURS.get(piece, LUEUR_CHAUDE))
 	return _fresque(piece)
 
 
@@ -76,6 +87,14 @@ static func _verre(piece: String) -> StandardMaterial3D:
 	verre.alpha_scissor_threshold = 0.4
 	verre.cull_mode = BaseMaterial3D.CULL_DISABLED
 	return verre
+
+
+# Une fenêtre, une lanterne : une couleur vive, la même de jour comme de nuit.
+static func _lueur(couleur: Color) -> StandardMaterial3D:
+	var lueur := StandardMaterial3D.new()
+	lueur.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	lueur.albedo_color = couleur
+	return lueur
 
 
 # Une fresque : une image peinte sur le mur, éclairée comme lui, avec des trous là où la
