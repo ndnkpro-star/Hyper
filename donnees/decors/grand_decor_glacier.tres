@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="GrandDecorGlacier" format=3 uid="uid://mry43omitsry"]
+
+[ext_resource type="Script" uid="uid://bnfvltusiw2vv" path="res://systemes/visuel/grand_decor/grand_decor_glacier.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+avec_mer = true
+profondeur = 8.0
+mer_sombre = Color(0.2, 0.42, 0.66, 1)
+mer_claire = Color(0.72, 0.85, 0.96, 1)
+mer_fissures = Color(0.1, 0.28, 0.52, 1)
+mer_loin = Color(0.45, 0.6, 0.8, 1)
+fissures = 0.9
+echelle_mer = 0.026
+vitesse_mer = 0.0
+falaise_haut = Color(0.55, 0.72, 0.9, 1)
+falaise_bas = Color(0.2, 0.4, 0.66, 1)
+silhouette = 0
+silhouette_claire = Color(0.42, 0.6, 0.84, 1)
+silhouette_ombre = Color(0.24, 0.4, 0.68, 1)
+silhouette_sommet = Color(0.93, 0.97, 1, 1)
+part_sommet = 0.45
+sommets = Vector3(0.0, 1.8, 3.2)
+largeur_silhouettes = 0.44

@@ -48,6 +48,8 @@ var joueur_dessus: Node3D = null
 var temps_dessus: float = 0.0
 var materiau_socle := StandardMaterial3D.new()
 var materiau_halo := StandardMaterial3D.new()
+# La porte du monde qui l'habille (étape 448) ; null = un simple halo de lumière.
+var porte_monde: PorteMonde = null
 # L'anneau qui se remplit au sol quand il faut rester sur le portail.
 var anneau_attente: MeshInstance3D = null
 
@@ -74,6 +76,17 @@ func activer() -> void:
 	visible = true
 	temps_avant_actif = delai_activation
 	actif = temps_avant_actif <= 0.0
+	_montrer_allumage(1.0 if actif else 0.0)
+
+
+## Habille ce portail d'une porte de ce monde (rien ne change si « porte » est null).
+func habiller(porte: PorteMonde) -> void:
+	if porte == null:
+		return
+	porte_monde = porte
+	add_child(porte)
+	halo.visible = false
+	etiquette.position.y = PorteMonde.HAUTEUR_TEXTE
 	_montrer_allumage(1.0 if actif else 0.0)
 
 
@@ -107,6 +120,8 @@ func _montrer_allumage(avancement: float) -> void:
 	materiau_socle.emission_energy_multiplier = lerpf(LUMIERE_TERNE, LUMIERE_ALLUME, a)
 	materiau_socle.albedo_color = couleur.darkened(0.6 * (1.0 - a))
 	materiau_halo.albedo_color = Color(couleur, lerpf(HALO_TERNE, HALO_ALLUME, a))
+	if porte_monde != null:
+		porte_monde.allumer(a)
 
 
 # Chaque portail a ses propres matériaux, pour pouvoir avoir sa propre couleur.

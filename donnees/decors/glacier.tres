@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="DecorMonde" format=3 uid="uid://c10dtnbpd8ev2"]
 
 [ext_resource type="Script" uid="uid://dy8is25l1dr3j" path="res://systemes/visuel/decor_monde.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://mry43omitsry" path="res://donnees/decors/grand_decor_glacier.tres" id="2_grand"]
 
 [resource]
 script = ExtResource("1_script")
@@ -19,3 +20,8 @@ couleur_lumieres = Color(1, 0.66, 0.4, 1)
 energie_lumieres = 0.7
 force_lueurs = 2.0
 portee_lumieres = 5.5
+kit_atelier = "res://modeles/decors/decor_glacier.glb"
+porte = "porte_glacier"
+couleur_ombres_contact = Color(0.06, 0.13, 0.34, 0.5)
+neige = 1.0
+grand_decor = ExtResource("2_grand")

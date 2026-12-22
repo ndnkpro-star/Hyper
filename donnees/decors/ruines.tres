@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="DecorMonde" format=3 uid="uid://5qky15pn4a1u"]
 
 [ext_resource type="Script" uid="uid://dy8is25l1dr3j" path="res://systemes/visuel/decor_monde.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://ccg17thmu6hg" path="res://donnees/decors/grand_decor_ruines.tres" id="2_grand"]
 
 [resource]
 script = ExtResource("1_script")
@@ -28,3 +29,7 @@ touffes = PackedStringArray("touffe_a", "touffe_b")
 touffes_par_10_m2 = 1.2
 arbres = PackedStringArray("sapin_vert_grand", "sapin_vert_moyen", "arbre_feuillu_a", "arbre_feuillu_b", "sapin_or_grand", "sapin_vert_grand", "arbre_feuillu_a", "sapin_roux_moyen")
 plantes_basses = PackedStringArray("buisson_a", "buisson_b", "eboulis_petit", "touffe_a", "buisson_a")
+kit_atelier = "res://modeles/decors/decor_ruines.glb"
+porte = "porte_ruines"
+couleur_ombres_contact = Color(0.07, 0.1, 0.05, 0.42)
+grand_decor = ExtResource("2_grand")

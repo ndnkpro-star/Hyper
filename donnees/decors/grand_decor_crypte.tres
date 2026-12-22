@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="GrandDecorCrypte" format=3 uid="uid://c50uyb7hmute"]
+
+[ext_resource type="Script" uid="uid://dt2er0rdgatrc" path="res://systemes/visuel/grand_decor/grand_decor_crypte.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+avec_mer = true
+profondeur = 9.0
+mer_sombre = Color(0.16, 0.15, 0.28, 1)
+mer_claire = Color(0.24, 0.24, 0.4, 1)
+mer_fissures = Color(0.3, 0.32, 0.5, 1)
+mer_loin = Color(0.2, 0.2, 0.32, 1)
+fissures = 0.0
+echelle_mer = 0.02
+vitesse_mer = 0.007
+falaise_haut = Color(0.2, 0.19, 0.32, 1)
+falaise_bas = Color(0.16, 0.15, 0.28, 1)
+silhouette = 1
+silhouette_claire = Color(0.27, 0.26, 0.43, 1)
+silhouette_ombre = Color(0.13, 0.12, 0.24, 1)
+silhouette_sommet = Color(0.32, 0.25, 0.46, 1)
+sommets = Vector3(1.4, 2.8, 4.0)

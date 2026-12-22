@@ -27,6 +27,8 @@ const BORD_DEHORS: float = 0.6
 ## Chance d'une dalle au bord, et d'une dalle perdue dans l'herbe (par place de dalle).
 const CHANCE_DALLE_BORD: float = 0.75
 const CHANCE_DALLE_PERDUE: float = 0.04
+## Un pan de mur sans lierre, plus haut que cela (m), peut porter une fresque.
+const HAUTEUR_FRESQUE: float = 2.45
 ## L'herbe dépasse la salle de tant de mètres de chaque côté (la caméra voit loin au nord).
 const MARGE_HERBE: float = 40.0
 ## Écart (m) entre deux pierres d'un chemin.
@@ -53,11 +55,10 @@ const ARBRE_CACHE_COTE: float = 2.6
 static var _herbe_des_salles: StandardMaterial3D = null
 
 # Les coins pavés (x, z, rayon), le milieu de chaque dalle posée (x, z),
-# les portes et le point de départ (dans la salle).
+# les pans de mur assez hauts et nus pour porter une fresque (leur place, au sol, face à la salle).
 var coins: Array[Vector3] = []
 var dalles_posees: Array[Vector2] = []
-var portes: Array[Vector3] = []
-var depart: Node3D = null
+var pans_hauts: Array[Transform3D] = []
 # Les pièces de mur (4 m dans le kit) sont mises à cette échelle (hauteur des murs / 4 m) :
 # le lierre, fait pour elles, aussi.
 var echelle_kit: float = 1.0
@@ -94,19 +95,23 @@ static func materiau_herbe(hasard_herbe: RandomNumberGenerator) -> StandardMater
 func construire() -> void:
 	_lire_kit(decor.kit)
 	_lire_kit(decor.kit_en_plus)
+	_lire_kit(decor.kit_atelier)
+	# Les ombres de contact passent au-dessus des dalles, un peu plus hautes que l'herbe.
+	ombres.hauteur = HAUTEUR_DALLES + 0.015
 	echelle_kit = decor.hauteur_murs / _hauteur_des_murs_du_kit()
 	if not _habiller_sol():
 		return
 	_habiller_murs()
 	_habiller_obstacles()
 	_reserver_les_places()
+	_preparer_le_grand_decor()
 	_tracer_les_chemins()
 	_poser_les_accroches()
 	_poser_les_objets_au_sol()
 	_eparpiller()
 	_semer_les_touffes()
 	_planter_le_dehors()
-	_allumer_les_flammes(_creer_les_formes())
+	_finir()
 
 
 # --- Le sol ------------------------------------------------------------------------------
@@ -135,17 +140,6 @@ func _habiller_sol() -> bool:
 		_paver_les_coins(sols[i], dessus[i])
 	_etendre_l_herbe()
 	return true
-
-
-# Les portes et le point de départ : ni colonne ni pan effondré devant, et un chemin
-# de pierres part de chacun.
-func _noter_les_portes() -> void:
-	var liste := salle.get_node_or_null(^"PointsPortes")
-	if liste != null:
-		for repere in liste.get_children():
-			if repere is Node3D:
-				portes.append(_place_dans_salle(repere as Node3D).origin)
-	depart = salle.get_node_or_null(^"PointDepart") as Node3D
 
 
 # La place pavée au centre (là où l'on pose le coffre, la fontaine, le marchand...),
@@ -308,6 +302,7 @@ func _habiller_murs() -> void:
 		var bande := _bande(forme, true)
 		if bande == null:
 			continue
+		_ombrer_le_mur(bande)
 		var pose := false
 		if bande.normale.z < -0.7:
 			var noms := PackedStringArray([decor.mur_devant])
@@ -343,6 +338,9 @@ func _poser_les_ruines(bande: BandeDecor) -> bool:
 			_poser_etiree(_piece_au_hasard(decor.murs), milieu, axes, taille_pan)
 			if hasard.randf() < decor.chance_lierre:
 				_accrocher_du_lierre(bande, milieu, pas, hauteur)
+			elif hauteur > HAUTEUR_FRESQUE:
+				var face := milieu + bande.normale * bande.epaisseur / 2.0
+				pans_hauts.append(Transform3D(axes, face))
 		depuis_colonne += pas
 		if i < nombre - 1 and depuis_colonne >= decor.ecart_colonnes:
 			var joint := bande.bas + bande.le_long * ((i + 1) * pas - bande.longueur / 2.0)
@@ -385,14 +383,6 @@ func _dresser_une_colonne(lieu: Vector3) -> bool:
 	return true
 
 
-# Vrai si une porte est à moins de « rayon » m de ce point (vu de dessus).
-func _pres_d_une_porte(lieu: Vector3, rayon: float) -> bool:
-	for porte in portes:
-		if Vector2(lieu.x - porte.x, lieu.z - porte.z).length() < rayon:
-			return true
-	return false
-
-
 # La hauteur des pièces de mur du kit (la plus haute de la liste), pour mettre le lierre
 # à la bonne échelle.
 func _hauteur_des_murs_du_kit() -> float:
@@ -428,6 +418,9 @@ func _planter(lieu: Vector3, boite: Rect2) -> void:
 	var distance := _distance_au_sol(lieu)
 	if distance < MARGE_MUR:
 		return
+	for pris in dehors_pris:
+		if pris.has_point(Vector2(lieu.x, lieu.z)):
+			return
 	if lieu.z > boite.end.y or _cacherait_le_sol(lieu):
 		if distance < PLANTES_MAX and hasard.randf() < CHANCE_PLANTE:
 			_poser_au_hasard(decor.plantes_basses, lieu, true)
@@ -468,11 +461,3 @@ func _distance_au_sol(lieu: Vector3) -> float:
 		var dz := maxf(maxf(morceau.position.y - lieu.z, 0.0), lieu.z - morceau.end.y)
 		plus_pres = minf(plus_pres, Vector2(dx, dz).length())
 	return plus_pres
-
-
-# Le rectangle (vu de dessus) qui entoure tous les morceaux du sol.
-func _boite_des_sols() -> Rect2:
-	var boite := sols[0]
-	for morceau in sols:
-		boite = boite.merge(morceau)
-	return boite

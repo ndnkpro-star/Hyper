@@ -118,6 +118,20 @@ extends Resource
 @export var plantes_basses: PackedStringArray = []
 
 
+@export_group("Grand décor (étapes 446 à 451)")
+## Le kit de l'atelier 3D pour ce monde (docs/MODELES_DECORS.md) : portes, vitraux, blocs de
+## glace... Tant que le fichier n'existe pas, le jeu montre des versions provisoires.
+@export var kit_atelier: String = ""
+## La pièce qui encadre les portes de ce monde (vide = le simple rond de lumière).
+@export var porte: String = ""
+## La couleur des ombres peintes au pied des murs, piliers et objets (transparente = aucune).
+@export var couleur_ombres_contact: Color = Color(0.05, 0.03, 0.1, 0.5)
+## De 0 (rien) à 1 : la neige posée sur le dessus des murs, des piliers et des objets.
+@export_range(0.0, 1.0, 0.05) var neige: float = 0.0
+## Ce qui rend le monde unique : horizon, eau, vitraux, aurore... (une fiche GrandDecor).
+@export var grand_decor: Resource
+
+
 # Construit le décor de cette salle (à appeler avant son entrée dans la scène).
 func construire(salle: Node) -> void:
 	var lieu := salle as Node3D

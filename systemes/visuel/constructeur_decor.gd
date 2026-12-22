@@ -17,6 +17,9 @@ const RAYON_CENTRE: float = 2.5
 const ESSAIS: int = 10
 ## Un obstacle plus long que 2,5 fois sa largeur est un muret (sinon, un pilier).
 const RAPPORT_MURET: float = 2.5
+const SHADER_NEIGE: Shader = preload("res://systemes/visuel/grand_decor/neige_decor.gdshader")
+## Le « kit » des pièces faites en code (voir PiecesProvisoires).
+const KIT_PROVISOIRE: String = "provisoire"
 ## Écart minimal (m) entre deux vraies lumières de flamme (sinon, une seule suffit).
 const ECART_LUMIERES: float = 4.0
 
@@ -49,6 +52,22 @@ var places_prises: Array[Vector3] = []
 var obstacles: Array[Rect2] = []
 # Les flammes posées (place dans la salle ; l'échelle = la taille de la lumière).
 var flammes: Array[Transform3D] = []
+# Les portes (dans la salle) et le point de départ.
+var portes: Array[Vector3] = []
+var depart: Node3D = null
+# Les ombres peintes au pied des murs, des piliers et des objets (étape 446).
+var ombres := OmbresContact.new()
+# La qualité d'image à partir de laquelle on voit ce qu'on pose en ce moment (étape 448 : les
+# pièces du grand décor ne se voient qu'en Normale et en Belle). 0 = toujours.
+var qualite_minimum: int = 0
+# Les formes que la neige recouvre (clé de « copies » -> matériau enneigé, voir DecorMonde.neige).
+var enneigees: Dictionary = {}
+# Les ombres des pièces du grand décor : cachées avec elles en qualité Économe.
+var ombres_en_plus := OmbresContact.new()
+# Les places prises sur les murs (x, z, rayon), et les endroits du dehors où l'on ne plante rien
+# ni ne dresse de silhouette (vus de dessus).
+var murs_pris: Array[Vector3] = []
+var dehors_pris: Array[Rect2] = []
 
 
 func _init(fiche: DecorMonde, lieu: Node3D) -> void:
@@ -63,15 +82,50 @@ func _init(fiche: DecorMonde, lieu: Node3D) -> void:
 func construire() -> void:
 	_lire_kit(decor.kit)
 	_lire_kit(decor.kit_en_plus)
+	_lire_kit(decor.kit_atelier)
 	if not _habiller_sol():
 		return
+	_noter_les_portes()
 	_habiller_murs()
 	_habiller_obstacles()
 	_reserver_les_places()
+	_preparer_le_grand_decor()
 	_poser_les_accroches()
 	_poser_les_objets_au_sol()
 	_eparpiller()
-	_allumer_les_flammes(_creer_les_formes())
+	_finir()
+
+
+# Dessine tout : les pièces posées, les ombres de contact, les flammes, puis le grand décor.
+func _finir() -> void:
+	var conteneur := _creer_les_formes()
+	if decor.couleur_ombres_contact.a > 0.0:
+		ombres.poser(conteneur)
+		var en_plus := SelonQualite.creer("OmbresEnPlus", Options.Qualite.NORMALE)
+		conteneur.add_child(en_plus)
+		ombres_en_plus.poser(en_plus)
+	_allumer_les_flammes(conteneur)
+	var grand := decor.grand_decor as GrandDecor
+	if grand != null:
+		grand.construire(self)
+
+
+# Le grand décor du monde (étape 447) pose ses pièces AVANT les autres : tonneaux, torches et
+# arbres se rangent autour. Il a son propre hasard : le reste du décor n'en dépend pas.
+func _preparer_le_grand_decor() -> void:
+	ombres.couleur = decor.couleur_ombres_contact
+	ombres_en_plus.couleur = ombres.couleur
+	ombres_en_plus.hauteur = ombres.hauteur
+	var grand := decor.grand_decor as GrandDecor
+	if grand == null:
+		return
+	var hasard_du_decor := hasard
+	hasard = RandomNumberGenerator.new()
+	hasard.seed = hasard_du_decor.seed + 1
+	qualite_minimum = Options.Qualite.NORMALE
+	grand.preparer(self)
+	qualite_minimum = Options.Qualite.ECONOME
+	hasard = hasard_du_decor
 
 
 # Une pièce d'un kit : ses formes (avec leur place dans la pièce) et la boîte qui l'entoure.
@@ -79,6 +133,10 @@ class PieceDecor:
 	var kit: String = ""
 	var formes: Array[Mesh] = []
 	var places: Array[Transform3D] = []
+	## La matière spéciale de chaque forme (glace, lave, verre... : MatieresDecor ; null = celle
+	## du kit), et le nom de la partie (« » = la partie normale).
+	var matieres: Array[Material] = []
+	var parties: Array[String] = []
 	var boite := AABB()
 	## Les repères de lumière de la pièce (flammes), avec leur place dans la pièce.
 	var lumieres: Array[Transform3D] = []
@@ -115,7 +173,7 @@ static func _lire_kit(chemin: String) -> void:
 			continue
 		var piece := PieceDecor.new()
 		piece.kit = chemin
-		_lire_formes(noeud, noeud.transform, piece)
+		_lire_formes(noeud, noeud.transform, piece, "", String(noeud.name))
 		if not piece.formes.is_empty():
 			_pieces[String(noeud.name)] = piece
 	# Les formes (Mesh) sont gardées par les pièces : la scène lue peut disparaître.
@@ -124,23 +182,56 @@ static func _lire_kit(chemin: String) -> void:
 
 # Note les formes de ce nœud et de ses enfants, avec leur place dans la pièce
 # (et les repères de lumière : des nœuds vides appelés « lumiere_1 », « lumiere_2 »...).
-static func _lire_formes(noeud: Node3D, place: Transform3D, piece: PieceDecor) -> void:
+# Une partie spéciale (« Glace », « Lave »... : MatieresDecor.NOMS) donne sa matière à ses formes.
+static func _lire_formes(
+	noeud: Node3D, place: Transform3D, piece: PieceDecor, partie: String, nom_piece: String
+) -> void:
+	for nom in MatieresDecor.NOMS:
+		if String(noeud.name).begins_with(nom):
+			partie = nom
 	if String(noeud.name).begins_with("lumiere"):
 		piece.lumieres.append(place)
 	var forme := noeud as MeshInstance3D
 	if forme != null and forme.mesh != null:
-		var boite := place * forme.mesh.get_aabb()
-		piece.boite = boite if piece.formes.is_empty() else piece.boite.merge(boite)
-		piece.formes.append(forme.mesh)
-		piece.places.append(place)
+		_ajouter_une_forme(piece, forme.mesh, place, partie, nom_piece)
 	for enfant in noeud.get_children():
 		var sous := enfant as Node3D
 		if sous != null:
-			_lire_formes(sous, place * sous.transform, piece)
+			_lire_formes(sous, place * sous.transform, piece, partie, nom_piece)
 
 
+static func _ajouter_une_forme(
+	piece: PieceDecor, forme: Mesh, place: Transform3D, partie: String, nom_piece: String
+) -> void:
+	var boite := place * forme.get_aabb()
+	piece.boite = boite if piece.formes.is_empty() else piece.boite.merge(boite)
+	piece.formes.append(forme)
+	piece.places.append(place)
+	piece.parties.append(partie)
+	var speciale := MatieresDecor.est_speciale(partie)
+	piece.matieres.append(MatieresDecor.de(partie, nom_piece) if speciale else null)
+
+
+# Une pièce par son nom. Si aucun kit ne l'a (l'atelier 3D ne l'a pas encore livrée), sa version
+# provisoire, faite en code (étape 448), s'il y en a une.
 static func _piece(nom: String) -> PieceDecor:
+	if not _pieces.has(nom) and not nom.is_empty():
+		_pieces[nom] = _piece_provisoire(nom)
 	return _pieces.get(nom) as PieceDecor
+
+
+static func _piece_provisoire(nom: String) -> PieceDecor:
+	var morceaux := PiecesProvisoires.creer(nom)
+	if morceaux.is_empty():
+		return null
+	var piece := PieceDecor.new()
+	piece.kit = KIT_PROVISOIRE
+	for partie: String in morceaux:
+		var formes_partie := morceaux[partie] as FormesDecor
+		var forme := formes_partie.fermer(null)
+		if forme != null:
+			_ajouter_une_forme(piece, forme, Transform3D.IDENTITY, partie, nom)
+	return piece
 
 
 # Une pièce tirée au hasard dans cette liste de noms (null si aucune n'existe).
@@ -221,6 +312,7 @@ func _habiller_murs() -> void:
 		var bande := _bande(forme, true)
 		if bande == null:
 			continue
+		_ombrer_le_mur(bande)
 		# Le mur du bas de l'écran : sa face intérieure regarde vers le fond (-Z).
 		var devant := bande.normale.z < -0.7
 		var noms := decor.murs
@@ -245,6 +337,7 @@ func _habiller_obstacles() -> void:
 		if bande == null:
 			continue
 		obstacles.append(_vu_de_dessus(bande))
+		ombres.tour(obstacles[-1], centre.y)
 		var pose := false
 		if bande.longueur >= bande.epaisseur * RAPPORT_MURET:
 			pose = _poser_le_long(bande, PackedStringArray([decor.muret]), bande.hauteur)
@@ -253,6 +346,14 @@ func _habiller_obstacles() -> void:
 			pose = true
 		if pose:
 			forme.visible = false
+
+
+# L'ombre peinte au pied d'un mur, le long de sa face vers la salle.
+func _ombrer_le_mur(bande: BandeDecor) -> void:
+	var face := bande.bas + bande.normale * bande.epaisseur / 2.0
+	face.y = centre.y
+	var demi := bande.le_long * bande.longueur / 2.0
+	ombres.mur(face - demi, face + demi, bande.normale)
 
 
 # Un pilier : sa pièce étirée à la taille de l'obstacle (plus haute selon le monde), et son
@@ -297,15 +398,20 @@ func _poser_le_long(bande: BandeDecor, noms: PackedStringArray, hauteur: float) 
 
 # --- Objets -----------------------------------------------------------------------------
 
+# Les portes et le point de départ du plan (dans le repère de la salle).
+func _noter_les_portes() -> void:
+	var liste := salle.get_node_or_null(^"PointsPortes")
+	if liste != null:
+		for repere in liste.get_children():
+			if repere is Node3D:
+				portes.append(_place_dans_salle(repere as Node3D).origin)
+	depart = salle.get_node_or_null(^"PointDepart") as Node3D
+
+
 # Les portes, le point de départ et le centre de la salle restent libres.
 func _reserver_les_places() -> void:
-	var portes := salle.get_node_or_null(^"PointsPortes")
-	if portes != null:
-		for repere in portes.get_children():
-			if repere is Node3D:
-				var porte := _place_dans_salle(repere as Node3D).origin
-				places_prises.append(Vector3(porte.x, porte.z, RAYON_PORTE))
-	var depart := salle.get_node_or_null(^"PointDepart") as Node3D
+	for porte in portes:
+		places_prises.append(Vector3(porte.x, porte.z, RAYON_PORTE))
 	if depart != null:
 		var point := _place_dans_salle(depart).origin
 		places_prises.append(Vector3(point.x, point.z, RAYON_DEPART))
@@ -330,8 +436,19 @@ func _poser_les_accroches() -> void:
 			# L'arrière de l'objet contre la face du mur, à sa hauteur prévue dans le kit.
 			var base := Basis(bande.le_long, Vector3.UP, bande.normale).scaled(Vector3.ONE * echelle)
 			var face := bande.bas + bande.normale * bande.epaisseur / 2.0 + bande.le_long * distance
+			if _mur_est_pris(face, piece.boite.size.x * echelle / 2.0):
+				continue
 			var origine := face - base * Vector3(0.0, 0.0, piece.boite.position.z)
 			_ajouter(piece, Transform3D(base, origine), true, false)
+
+
+# Vrai si une fenêtre, une fresque... occupe déjà cet endroit du mur (« rayon » : la demi-largeur
+# de ce qu'on veut accrocher).
+func _mur_est_pris(face: Vector3, rayon: float) -> bool:
+	for pris in murs_pris:
+		if Vector2(face.x - pris.x, face.z - pris.y).length() < rayon + pris.z:
+			return true
+	return false
 
 
 # Les objets posés au sol contre les murs du fond et des côtés (tonneaux, tombes...).
@@ -346,8 +463,8 @@ func _poser_les_objets_au_sol() -> void:
 
 
 # Pose un objet au sol contre ce mur, tourné vers la salle (un peu de travers),
-# à une place libre. S'il n'y en a pas, il n'est pas posé.
-func _poser_contre(piece: PieceDecor, bande: BandeDecor) -> void:
+# à une place libre. S'il n'y en a pas, il n'est pas posé (et la fonction renvoie faux).
+func _poser_contre(piece: PieceDecor, bande: BandeDecor) -> bool:
 	var rayon := Vector2(piece.boite.size.x, piece.boite.size.z).length() / 2.0
 	var recul := piece.boite.size.z / 2.0 + 0.15
 	var face := bande.bas + bande.normale * bande.epaisseur / 2.0
@@ -359,8 +476,17 @@ func _poser_contre(piece: PieceDecor, bande: BandeDecor) -> void:
 		var axes := Basis(bande.le_long, Vector3.UP, bande.normale)
 		axes = axes.rotated(Vector3.UP, hasard.randf_range(-0.35, 0.35))
 		_poser_etiree(piece, point, axes, piece.boite.size)
+		_ombrer_l_objet(piece, point)
 		places_prises.append(Vector3(point.x, point.z, rayon))
-		return
+		return true
+	return false
+
+
+# L'ombre peinte sous un objet : un rond à sa taille.
+func _ombrer_l_objet(piece: PieceDecor, point: Vector3, force: float = 1.0) -> void:
+	var rayon := (piece.boite.size.x + piece.boite.size.z) / 4.0
+	var liste := ombres if qualite_minimum == Options.Qualite.ECONOME else ombres_en_plus
+	liste.rond(Vector3(point.x, centre.y, point.z), Vector2(rayon, rayon), force)
 
 
 # De petits objets éparpillés sur le sol (os, crânes...), tournés au hasard.
@@ -381,6 +507,7 @@ func _eparpiller() -> void:
 			if _est_libre(point, rayon):
 				var axes := Basis(Vector3.UP, hasard.randf_range(0.0, TAU))
 				_poser_etiree(piece, point, axes, piece.boite.size)
+				_ombrer_l_objet(piece, point, 0.7)
 				places_prises.append(Vector3(point.x, point.z, rayon))
 				break
 
@@ -408,11 +535,35 @@ func _est_libre(point: Vector3, rayon: float) -> bool:
 func poser(nom: String, place: Transform3D, contour: bool = true, ombre: bool = true) -> bool:
 	_lire_kit(decor.kit)
 	_lire_kit(decor.kit_en_plus)
+	_lire_kit(decor.kit_atelier)
 	var piece := _piece(nom)
 	if piece == null:
 		return false
 	_ajouter(piece, place, contour, ombre)
 	return true
+
+
+## Monte une pièce toute seule, dans un nœud à part (pour l'animer : une porte...) : une forme
+## par partie, appelée par le nom de la partie. Renvoie null si cette pièce n'existe pas.
+func monter(nom: String) -> Node3D:
+	_lire_kit(decor.kit_atelier)
+	var piece := _piece(nom)
+	if piece == null:
+		return null
+	var racine := Node3D.new()
+	for i in piece.formes.size():
+		var forme := MeshInstance3D.new()
+		forme.name = piece.parties[i] if not piece.parties[i].is_empty() else "Corps"
+		forme.mesh = piece.formes[i]
+		forme.transform = piece.places[i]
+		var matiere := piece.matieres[i]
+		forme.material_override = matiere
+		if matiere == null:
+			forme.material_override = _materiau(piece.formes[i], piece, true)
+		else:
+			forme.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		racine.add_child(forme)
+	return racine
 
 
 ## La boîte d'une pièce des kits (sa taille et sa place autour de son origine),
@@ -448,6 +599,31 @@ static func boite_du_sol(lieu: Node3D) -> AABB:
 		boite = boite.merge(morceau) if trouvee else morceau
 		trouvee = true
 	return boite
+
+
+# Le rectangle (vu de dessus) qui entoure tous les morceaux du sol.
+func _boite_des_sols() -> Rect2:
+	var boite := sols[0]
+	for morceau in sols:
+		boite = boite.merge(morceau)
+	return boite
+
+
+# Les murs du fond de l'écran (au nord) : ceux qu'on voit de face.
+func _murs_du_nord() -> Array[BandeDecor]:
+	var liste: Array[BandeDecor] = []
+	for bande in murs_du_fond:
+		if bande.normale.z > 0.7:
+			liste.append(bande)
+	return liste
+
+
+# Vrai si une porte est à moins de « rayon » m de ce point (vu de dessus).
+func _pres_d_une_porte(lieu: Vector3, rayon: float) -> bool:
+	for porte in portes:
+		if Vector2(lieu.x - porte.x, lieu.z - porte.z).length() < rayon:
+			return true
+	return false
 
 
 # Vrai si ce point (vu de dessus) est sur un des morceaux du sol.
@@ -537,11 +713,17 @@ func _poser_etiree(piece: PieceDecor, bas: Vector3, axes: Basis, dimensions: Vec
 func _ajouter(piece: PieceDecor, place: Transform3D, contour: bool, ombre: bool) -> void:
 	for i in piece.formes.size():
 		var forme := piece.formes[i]
-		# La clé : la forme et son ombre (un tableau sert de clé, comparé par son contenu).
-		var cle := [forme, ombre]
+		var matiere := piece.matieres[i]
+		# La clé : la forme, son ombre (jamais pour la glace, le verre...) et la qualité d'image
+		# qu'il lui faut (un tableau sert de clé, comparé par son contenu).
+		var cle := [forme, ombre and matiere == null, qualite_minimum]
 		if not copies.has(cle):
 			copies[cle] = []
-			materiaux_des_formes[cle] = _materiau(forme, piece, contour)
+			if matiere == null:
+				matiere = _materiau(forme, piece, contour)
+				if decor.neige > 0.0 and piece.kit == decor.kit:
+					enneigees[cle] = _materiau_enneige(contour)
+			materiaux_des_formes[cle] = matiere
 		(copies[cle] as Array).append(place * piece.places[i])
 	for repere in piece.lumieres:
 		flammes.append(place * repere)
@@ -551,6 +733,8 @@ func _ajouter(piece: PieceDecor, place: Transform3D, contour: bool, ombre: bool)
 # couleurs de la palette du monde pour les pièces du kit principal, et qui brille là où
 # l'image des lueurs n'est pas noire (flammes, cristaux).
 func _materiau(forme: Mesh, piece: PieceDecor, contour: bool) -> Material:
+	if piece.kit == KIT_PROVISOIRE:
+		return FormesDecor.materiau_toon(contour)
 	var source := forme.surface_get_material(0) as BaseMaterial3D
 	var repeindre := piece.kit == decor.kit and not decor.palette.is_empty()
 	var lueurs := decor.lueurs if piece.kit == decor.kit else decor.lueurs_kit_en_plus
@@ -588,26 +772,61 @@ func _materiau(forme: Mesh, piece: PieceDecor, contour: bool) -> Material:
 	return copie
 
 
-# Crée un nœud « Decor » dans la salle, avec une MultiMeshInstance3D par forme.
+# Le matériau enneigé des pièces du kit principal (étape 451) : un seul pour toute la salle, ou
+# deux (avec et sans contour).
+func _materiau_enneige(contour: bool) -> ShaderMaterial:
+	var cle := "neige|%s|%s|%s" % [decor.palette, contour, decor.neige]
+	if _materiaux.has(cle):
+		return _materiaux[cle] as ShaderMaterial
+	var reglages: Dictionary = {"quantite": decor.neige, "force_lueurs": decor.force_lueurs}
+	if ResourceLoader.exists(decor.palette):
+		reglages["palette"] = load(decor.palette) as Texture2D
+	if ResourceLoader.exists(decor.lueurs):
+		reglages["lueurs"] = load(decor.lueurs) as Texture2D
+	var materiau := GrandDecor.matiere(SHADER_NEIGE, reglages)
+	if contour:
+		materiau.next_pass = StyleToon.contour()
+	_materiaux[cle] = materiau
+	return materiau
+
+
+# Crée un nœud « Decor » dans la salle, avec une MultiMeshInstance3D par forme. Ce qui demande une
+# meilleure qualité d'image est rangé dans une boîte à part (SelonQualite).
 func _creer_les_formes() -> Node3D:
-	var conteneur := Node3D.new()
-	conteneur.name = "Decor"
-	salle.add_child(conteneur)
+	var conteneur := SelonQualite.creer("Decor", Options.Qualite.ECONOME)
+	var boites: Dictionary = {int(Options.Qualite.ECONOME): conteneur}
 	for cle: Array in copies:
-		var places: Array = copies[cle]
-		var multi := MultiMesh.new()
-		multi.transform_format = MultiMesh.TRANSFORM_3D
-		multi.mesh = cle[0] as Mesh
-		multi.instance_count = places.size()
-		for i in places.size():
-			multi.set_instance_transform(i, places[i] as Transform3D)
-		var dessin := MultiMeshInstance3D.new()
-		dessin.multimesh = multi
-		dessin.material_override = materiaux_des_formes[cle] as Material
-		if not cle[1]:
-			dessin.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		conteneur.add_child(dessin)
+		var qualite := int(cle[2])
+		if not boites.has(qualite):
+			boites[qualite] = SelonQualite.creer("DecorEnPlus%d" % qualite, qualite)
+			conteneur.add_child(boites[qualite] as Node)
+		var boite := boites[qualite] as SelonQualite
+		var dessin := _creer_un_dessin(cle)
+		if cle[1]:
+			boite.avec_ombre.append(dessin)
+		if enneigees.has(cle):
+			boite.deux_matieres.append([dessin, materiaux_des_formes[cle], enneigees[cle]])
+		boite.add_child(dessin)
+	# Ajouté à la fin : ses listes sont remplies quand il règle ses formes (SelonQualite._ready).
+	salle.add_child(conteneur)
 	return conteneur
+
+
+# Toutes les copies d'une même forme, dessinées d'un coup.
+func _creer_un_dessin(cle: Array) -> MultiMeshInstance3D:
+	var places: Array = copies[cle]
+	var multi := MultiMesh.new()
+	multi.transform_format = MultiMesh.TRANSFORM_3D
+	multi.mesh = cle[0] as Mesh
+	multi.instance_count = places.size()
+	for i in places.size():
+		multi.set_instance_transform(i, places[i] as Transform3D)
+	var dessin := MultiMeshInstance3D.new()
+	dessin.multimesh = multi
+	dessin.material_override = materiaux_des_formes[cle] as Material
+	if not cle[1]:
+		dessin.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return dessin
 
 
 # --- Flammes ----------------------------------------------------------------------------

@@ -535,6 +535,7 @@ func ouvrir_portes() -> void:
 		porte.delai_activation = 1.0
 		salle_actuelle.add_child(porte)
 		porte.global_position = positions[i]
+		porte.habiller(PorteMonde.creer(monde.decor, porte.couleur))
 		# bind() : chaque porte sait vers quel type de salle elle mène.
 		porte.franchi.connect(_quand_porte_franchie.bind(types[i]))
 		portes.append(porte)
@@ -639,6 +640,8 @@ func _ouvrir_portail_monde_suivant() -> void:
 	porte.delai_activation = 1.0
 	salle_actuelle.add_child(porte)
 	porte.global_position = positions[0] if not positions.is_empty() else Vector3(0.0, 0.0, -6.0)
+	# La porte du monde SUIVANT : on devine où elle mène.
+	porte.habiller(PorteMonde.creer(suivant.decor, porte.couleur))
 	porte.franchi.connect(_quand_portail_monde_franchi)
 	# La récompense du boss : un coffre de statistique (un bonus général au choix), devant le portail.
 	if scene_coffre_boss != null:

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="DecorMonde" format=3 uid="uid://n6873hm5ob0k"]
 
 [ext_resource type="Script" uid="uid://dy8is25l1dr3j" path="res://systemes/visuel/decor_monde.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://csmk4gjpqdnam" path="res://donnees/decors/grand_decor_volcan.tres" id="2_grand"]
 
 [resource]
 script = ExtResource("1_script")
@@ -23,3 +24,7 @@ force_lueurs = 2.5
 couleur_lumieres = Color(1, 0.5, 0.2, 1)
 energie_lumieres = 1.2
 lumieres_max = 4
+kit_atelier = "res://modeles/decors/decor_volcan.glb"
+porte = "porte_volcan"
+couleur_ombres_contact = Color(0.1, 0.02, 0.02, 0.55)
+grand_decor = ExtResource("2_grand")

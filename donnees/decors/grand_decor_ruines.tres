@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="GrandDecorRuines" format=3 uid="uid://ccg17thmu6hg"]
+
+[ext_resource type="Script" uid="uid://b6ae5ny7hpt0g" path="res://systemes/visuel/grand_decor/grand_decor_ruines.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
