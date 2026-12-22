@@ -10,6 +10,8 @@
 #   outils/essais/lire_captures.py les retrouve.
 extends Node
 
+# Le script de la partie (il n'a pas de « class_name » : on le désigne par son fichier).
+const ScriptPartie := preload("res://niveaux/partie.gd")
 ## Au bout de tant de secondes, on quitte quoi qu'il arrive.
 const DUREE_MAX: float = 1500.0
 ## Images mesurées à chaque fois, après quelques images pour laisser le jeu se calmer.
@@ -22,7 +24,7 @@ const LIGNE_CAPTURE: int = 3000
 const QUALITE_JPG: float = 0.82
 const NOMS_QUALITES: Array[String] = ["Économe", "Normale", "Belle"]
 
-var partie: Partie = null
+var partie: ScriptPartie = null
 var salle: Salle = null
 
 
@@ -47,7 +49,7 @@ func _essayer() -> void:
 	Jeu.commencer_partie()
 	while partie == null:
 		await get_tree().process_frame
-		partie = get_tree().get_first_node_in_group(&"partie") as Partie
+		partie = get_tree().get_first_node_in_group(&"partie") as ScriptPartie
 	await _attendre_la_salle()
 	for index in partie.mondes.size():
 		await _essayer_le_monde(index)
