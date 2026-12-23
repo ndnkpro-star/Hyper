@@ -1183,7 +1183,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   dessin) ; ses `avec_ombre` perdent leur ombre en Économe, ses `deux_matieres` changent de matériau. Tout nouveau décor
   coûteux va dans un `SelonQualite`.
   PIÈCES (étapes 446-453) : `DecorMonde.kit_atelier` (`modeles/decors/decor_<monde>.glb`, commande `docs/MODELES_DECORS.md`,
-  LIVRÉS à l'étape 453 : 34 pièces, lignes « VERIF atelier » ; jamais d'image de lueurs sur ces pièces) ; si une pièce
+  LIVRÉS à l'étape 453, repères des Ruines / Crypte / Volcan à l'étape 499 : 49 pièces, lignes « VERIF atelier » ; jamais d'image de lueurs sur ces pièces) ; si une pièce
   manque, `ConstructeurDecor._piece(nom)` prend la version provisoire de `PiecesProvisoires`
   (`systemes/visuel/grand_decor/provisoires_*.gd`, faite avec `FormesDecor`). Parties spéciales par le nom du nœud
   (`Glace`, `Lave`, `Verre`, `Grille`, `Fresque`, `Feuillage`) → `MatieresDecor` (glace = `glace_decor.gdshader` : opacité
@@ -1212,6 +1212,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `_poser_les_reperes()` ; versions provisoires `ReperesClairs` / `ReperesSombres` (`systemes/visuel/grand_decor/`), partie spéciale
   `Lueur` (sans ombre, couleur par pièce : `MatieresDecor.LUEURS`). Nouveau repère = une pièce du kit + son nom dans la fiche
   `donnees/decors/grand_decor_*.tres`. `GrandDecor.repere_d_essai` : impose un repère (banc d'essai, photographe).
+  Modèles de l'atelier (étape 499), sauf les 4 du Glacier (version en code) ; `clocher_ensorcele` et `arbre_lanternes` n'ont PAS
+  de version en code. La lave d'un repère tombe jusqu'à y = -7,6 m : suit `HorizonDecor.piton` (`RAYON_PITON` 5), ne pas le changer.
   IMAGES DE CHARGEMENT (étape 459) : `ImagesChargement` (`interface/images_chargement.gd`, dans le `Rideau` quand « Chargement… » est
   écrit ; liste `SCENES`, fichiers `interface/chargement/<scene>_debout.jpg` et `_couche.jpg`, `.import` pré-écrits en compression avec
   perte). Photos faites par le PHOTOGRAPHE : `-- --photos [--angles] --monde N` (`systemes/verification/photographe.gd`, workflow

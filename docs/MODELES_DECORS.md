@@ -98,6 +98,10 @@ géant et temple d'abord). 4. La **Crypte** (vitraux d'abord). 5. Le **volcan lo
 > qu'ils soient plus différents (ex. dans les ruines ajoute un autre bâtiment à la place des ruines avec les colonnes). »
 > Le jeu montre **déjà** une version simple de chacun, faite en code. Dès qu'une pièce du même nom existe dans
 > `decor_<monde>.glb`, elle la remplace toute seule. On peut livrer dans l'ordre qu'on veut.
+>
+> ✅ **Ruines, Crypte et Volcan : dans le jeu depuis l'étape 499 (23/12/2026)**, avec deux pièces en plus choisies par la personne
+> à la Crypte : `clocher_ensorcele` et `arbre_lanternes`. **Reste le Glacier** : `phare_gele`, `village_igloos`,
+> `palais_glace`, `dragon_gele`.
 
 Chaque salle tire un grand repère au hasard (le Glacier : deux), posé **derrière le mur du fond**. On n'y va jamais : c'est
 un tableau vu de la salle, **d'en haut et du sud**. Donc :

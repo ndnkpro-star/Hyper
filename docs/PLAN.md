@@ -338,7 +338,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 457 : chute dramatique des ennemis projetés (vrille, impact, rebond, mur).
   - [x] Étape 458 : 17 grands repères d'arrière-plan, différents d'une salle à l'autre.
   - [x] Étape 459 : images de vrais moments du jeu pendant les chargements.
-  - [ ] Les vrais modèles des 17 repères (atelier 3D, 2e commande de `docs/MODELES_DECORS.md`).
+  - [x] Étape 499 : les vrais modèles des repères des Ruines, de la Crypte (6 au lieu de 4) et du Volcan (atelier 3D).
+  - [ ] Les vrais modèles des 4 repères du Glacier (atelier 3D, 2e commande de `docs/MODELES_DECORS.md`).
   - [x] Étape 460 : l'Horlogerie, un monde à part (décor, ambiance, salles ; visite depuis la salle d'essai).
   - [x] Étape 461 : sa règle, le sol bouge (tapis roulants, grande roue, inversés par la foudre).
   - [x] Étape 462 : les automates à ressort (Soldat à clé, Garde de cuivre, Arbalétrier).

@@ -7897,3 +7897,20 @@ roue...). Le rouage du Coucou, la carte de l'Illusionniste, la balle des Acrobat
 
 **Étape 498, un détail vu sur les photos** : les petits rouages perdus au milieu du sol ressemblaient à ceux que tire le Coucou. On les a
 mis le long des murs, comme la balle de jonglage du Cirque. Un joueur ne doit jamais esquiver un simple décor.
+
+## Étape 499 : les grands décors du fond des Ruines, de la Crypte et du Volcan (23/12/2026)
+
+**Ce qu'on a fait** : l'atelier 3D a livré 15 nouvelles pièces, celles qu'on voit au loin derrière le mur du fond : la tour éventrée, le
+moulin et sa roue qui tourne, le théâtre, le colosse ; la cathédrale, deux clochers, deux collines de tombes, la faucheuse ; le four-ogre,
+le dragon vaincu, le heaume du démon et l'escalier des géants. Elles remplacent les versions simples.
+
+**Notions apprises**
+- **Ajouter sans programmer** : la Crypte a deux décors de plus. Il a suffi d'écrire leurs noms dans une liste de sa fiche
+  (`grand_decor_crypte.tres`). C'est l'intérêt de ranger les choix dans des fiches, à part du code.
+- **Un sac de billes** : chaque salle pioche un décor dans un sac, et on ne remet les billes que quand il est vide. Deux salles de suite n'ont
+  donc jamais le même. Plus il y a de billes, plus les parties sont variées.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot (attends la fin de l'importation des modèles).
+2. F5 → lance une partie : dans chaque salle des **Ruines**, regarde derrière le mur du fond. Le décor change à chaque salle.
+3. Même chose dans la **Crypte** et le **Volcan**, plus loin dans la partie.

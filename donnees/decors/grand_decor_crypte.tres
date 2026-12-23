@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_script")
-reperes = PackedStringArray("cathedrale", "colline_tombes", "clocher_brise", "faucheuse")
+reperes = PackedStringArray("cathedrale", "colline_tombes", "arbre_lanternes", "clocher_brise", "clocher_ensorcele", "faucheuse")
 avec_mer = true
 profondeur = 9.0
 mer_sombre = Color(0.16, 0.15, 0.28, 1)
