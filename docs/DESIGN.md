@@ -2056,15 +2056,19 @@ héros :
     le portail du boss du monde en cours mène à **l'Horlogerie**, puis l'Horlogerie mène au **Cirque**.
     - **Le Cirque vaincu, « Partie terminée »** (étape 473, demande du 22/12/2026) : l'écran de fin, avec la prime de victoire. Les
       mondes normaux qui restaient ne viennent plus. Après le boss du Volcan, le passage s'ouvre aussi ;
-    - tant que le Cirque n'a pas de boss : c'est son dernier combat (8e salle) qui termine la partie. Si la 8e salle n'a pas de
-      combat (fontaine, Parieur...), une porte « La sortie, Partie terminée » laisse le temps d'en profiter ;
+    - **Le boss du Cirque : le Marché noir** (étape 475, demande du 23/12/2026 : « l'un des boss du monde », d'autres pourront
+      s'ajouter). Le vaincre termine la partie. Choix de Claude : il apparaît tout seul, comme les autres boss (sans les trois
+      « … » du duel), avec son entrée en scène ; mêmes attaques qu'en duel ; **7200 PV** (6000 × 1,2, la règle des boss de monde) ;
+      les **projecteurs restent allumés** dans son arène (+ 30 % de dégâts dans la lumière, pour lui aussi) ;
     - la salle du boss compte : finie sans être touché, elle peut être la 14e ;
-    - tant qu'ils n'ont **pas de boss**, leur 8e salle ouvre directement le portail suivant (pas de coffre ni de bonus de boss) ;
+    - tant que l'Horlogerie n'a **pas de boss**, sa 8e salle ouvre directement le portail du Cirque (pas de coffre ni de bonus de
+      boss) ;
     - leurs ennemis ne sont **jamais plus faibles** que ceux des mondes déjà traversés (PV, dégâts, expérience) ;
     - une fois par partie ; **jamais en coop** ; annonce violette à la 14e, compte « x / 14 » dans le menu Pause ;
     - le duel du Marché noir (15 salles parfaites) reste possible, aussi dans ces mondes : dans ce cas, ni tapis ni projecteurs.
-  - On peut toujours les **visiter** : hub → salle d'essai → pupitre → « Visiter un monde à part » (8 salles, puis retour au hub).
-  - **Pas de boss ni de mini-boss** : on les inventera ensemble.
+  - On peut toujours les **visiter** : hub → salle d'essai → pupitre → « Visiter un monde à part » (8 salles, le boss s'il y en a un, puis une porte
+    vers le hub : pas d'écran de fin ni de prime de victoire, la visite ne fait pas gagner la partie).
+  - **Encore à inventer ensemble** : le boss de l'Horlogerie, d'autres boss pour le Cirque, et leurs mini-boss.
   - PV et expérience des ennemis **× 1,5** en visite ; dans une partie, au moins comme le monde d'avant (Crypte × 2, Volcan × 2,5).
   - **Pas en coop** pour l'instant.
   - **Modèles** : la personne voit avec l'atelier 3D. Le jeu montre des formes simples faites en code ; commandes :

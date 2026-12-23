@@ -467,7 +467,10 @@ func _quand_salle_terminee() -> void:
 		_donner_l_or_de_fin_de_salle()
 	if type_actuel == monde.type_boss:
 		_ajouter_les_mondes_a_part()
-		if index_monde < mondes.size() - 1:
+		if en_visite:
+			# Une visite ne fait pas gagner la partie (ni sa prime) : une porte ramène au hub.
+			_ouvrir_la_sortie()
+		elif index_monde < mondes.size() - 1:
 			# La récompense du boss : 3 bonus généraux au choix (en plus de son coffre).
 			hud.offrir_bonus_general()
 			_ouvrir_portail_monde_suivant(true)
@@ -480,8 +483,7 @@ func _quand_salle_terminee() -> void:
 		types_portes = [monde.type_premiere_salle]
 		ouvrir_portes()
 		return
-	if not _dernier_combat():
-		_placer_tresor_et_boutique(salle_actuelle.positions_portes())
+	_placer_tresor_et_boutique(salle_actuelle.positions_portes())
 	_ouvrir_les_portes_suivantes()
 
 
@@ -501,42 +503,25 @@ func _ouvrir_les_portes_suivantes() -> void:
 		_afficher("Salle terminée ! Choisis une porte.")
 	if _proposer_duel(types):
 		_afficher("Salle terminée ! Le Marché noir t'attend...")
-	elif _dernier_combat():
-		_gagner_la_partie()
-		return
 	types_portes = types
 	ouvrir_portes()
 
 
-# Le combat de cette salle est-il le tout dernier de la partie ? Oui dans la dernière salle du
-# dernier monde, tant que ce monde (le Cirque) n'a pas de boss. Une salle sans combat (fontaine,
-# Parieur...) répond non : une porte de sortie laisse le temps d'en profiter (_ouvrir_la_sortie).
-func _dernier_combat() -> bool:
-	return not en_visite and index_monde == mondes.size() - 1 and monde.type_boss == null \
-		and numero_salle >= monde.nombre_salles and not type_actuel.vagues.is_empty()
-
-
-# La dernière salle d'un monde dont le boss n'est pas encore fait (l'Horlogerie, le Cirque) : une
-# seule porte. Elle mène au monde suivant ; à la fin de la partie, après le dernier monde ; ou au
-# hub, à la fin d'une visite.
+# Une seule porte, sans choix. Elle mène au monde suivant quand le monde fini n'a pas encore de boss
+# (l'Horlogerie), ou au hub à la fin d'une visite.
 func _ouvrir_la_sortie() -> void:
-	if not en_visite and index_monde < mondes.size() - 1:
+	if not en_visite:
 		_ouvrir_portail_monde_suivant(false)
 		return
 	var positions := salle_actuelle.positions_portes()
 	if positions.is_empty():
 		return
+	var raison := "son boss n'existe pas encore." if monde.type_boss == null \
+		else "le boss est vaincu !"
+	_afficher("Fin de la visite : %s" % raison)
 	var sortie := scene_portail.instantiate() as Portail
-	if en_visite:
-		_afficher("Fin de la visite : son boss n'existe pas encore.")
-		sortie.destination = Portail.Destination.HUB
-		sortie.texte = "Fin de la visite\nRetour au hub"
-	else:
-		_afficher("Le Cirque est vaincu ! Prends la sortie.")
-		sortie.destination = Portail.Destination.SALLE
-		sortie.texte = "La sortie\n%s" % TITRE_FIN_DU_CIRQUE
-		sortie.couleur = COULEUR_OR_FIN_DE_SALLE
-		sortie.franchi.connect(_gagner_la_partie, CONNECT_DEFERRED)
+	sortie.destination = Portail.Destination.HUB
+	sortie.texte = "Fin de la visite\nRetour au hub"
 	sortie.delai_activation = 1.0
 	salle_actuelle.add_child(sortie)
 	sortie.global_position = positions[0]

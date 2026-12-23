@@ -19,6 +19,8 @@ const DUREE_MAX: float = 1500.0
 ## Images mesurées à chaque fois, après quelques images pour laisser le jeu se calmer.
 const IMAGES_CALME: int = 12
 const IMAGES_MESUREES: int = 50
+## Le combat du boss : on le photographie après chacune de ces attentes (s), l'une après l'autre.
+const MOMENTS_BOSS: Array[float] = [1.6, 4.0, 2.0, 3.0, 3.0, 3.0, 4.0, 4.0]
 ## Le texte des captures est coupé en morceaux de cette longueur (une ligne du journal).
 const LIGNE_CAPTURE: int = 3000
 const QUALITE_JPG: float = 0.82
@@ -105,7 +107,28 @@ func _essayer_le_monde(index: int) -> void:
 		await _regarder_la_salle(nom)
 	await _photographier_les_reperes(index)
 	if monde.resource_path in Jeu.MONDES_A_PART and not paysage:
+		await _regarder_le_boss(index)
 		await _essayer_les_ennemis(index)
+
+
+# Le boss d'un monde à part, dans son arène (étape 475) : son entrée en scène, puis son combat, avec
+# la règle du monde (les projecteurs du Cirque restent allumés : est-ce encore lisible ?).
+func _regarder_le_boss(index: int) -> void:
+	var monde := partie.mondes[index]
+	if monde.type_boss == null:
+		return
+	_choisir_la_qualite(1)
+	await _refaire_la_salle(index, monde.type_boss)
+	var milieu := Salle.limites_du_sol(salle.point_depart, 0.0).get_center()
+	await _aller_a(Vector3(milieu.x, 0.0, milieu.y + 1.0))
+	salle.en_attente = false
+	for numero in MOMENTS_BOSS.size():
+		await _attendre(MOMENTS_BOSS[numero])
+		await _capturer("%d-boss-%d" % [index, numero])
+	await _mesurer("%d boss" % index)
+	# « En attente » AVANT de l'enlever : sinon la salle serait finie, et la partie gagnée.
+	salle.en_attente = true
+	get_tree().call_group(&"ennemis", "queue_free")
 
 
 # Les ennemis d'un monde à part, un par un puis ensemble (étape 462, voir EssaiEnnemis).

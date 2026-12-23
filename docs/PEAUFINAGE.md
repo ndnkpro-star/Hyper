@@ -587,6 +587,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   - **Difficulté** : × 1,5 pour les PV et l'expérience, ou celle du monde le plus dur déjà traversé (étape 471). À vérifier en
     jouant : les dégâts des ennemis montent à chaque salle. Si le passage s'ouvre après le Glacier, la partie n'a que
     4 mondes (étape 473 : ni Crypte ni Volcan), mais la même prime de victoire : à garder ou à changer ?
+  - **Le Marché noir, boss du Cirque (étape 475)** : 7200 PV, contre environ 14 500 pour les boss du Volcan : trop peu pour le
+    dernier combat de la partie ? On peut le combattre deux fois (duel à 15 salles parfaites, puis le Cirque) : garder les deux ?
+    Les projecteurs restent allumés pendant le combat : encore lisible avec ses propres effets ?
   - **14 salles parfaites** : le nombre se règle dans `niveaux/partie.tscn`, nœud Partie (« Salles Parfaites Pour Mondes A Part »).
   - **Formes provisoires** des ennemis et des décors, en attendant l'atelier 3D ; elles restent en secours ensuite.
   - **Coop** : ces mondes ne sont pas prêts pour la coop (tapis, projecteurs, ressorts, copies de l'Illusionniste...).

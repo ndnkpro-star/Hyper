@@ -80,7 +80,8 @@ func _quand_monde_choisi(index: int) -> void:
 			monde.multiplicateur_experience)
 	elif index == mondes.size():
 		var note := "PV de base (× le multiplicateur du monde où il surgit). Les mini-boss des " \
-			+ "trois mondes peuvent aussi surgir chez le Parieur."
+			+ "trois mondes peuvent aussi surgir chez le Parieur. Le Marché noir : 6000 PV en " \
+			+ "duel, 7200 quand il est le boss du Cirque."
 		_montrer_liste("Partout", ennemis_partout, 1.0, note)
 	elif index == mondes.size() + 1:
 		_montrer_accueil()

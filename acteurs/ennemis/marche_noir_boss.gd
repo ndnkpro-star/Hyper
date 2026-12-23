@@ -1,7 +1,11 @@
 # marche_noir_boss.gd
-# LE MARCHÉ NOIR, en duel (étape 407, demande du 19/12/2026). Après 7 salles parfaites, sa salle
-# est la seule porte proposée ; le héros lui parle (« … », « … », « !!! ») et le combat commence.
-# 6000 PV (toujours : ils ne suivent pas la difficulté de la partie).
+# LE MARCHÉ NOIR (étape 407, demande du 19/12/2026). On le combat à deux endroits :
+# - en DUEL : après 15 salles parfaites, sa salle est la seule porte proposée ; le héros lui parle
+#   (« … », « … », « !!! ») et le combat commence. 6000 PV ;
+# - BOSS DU CIRQUE DES CAUCHEMARS (étape 475, demande du 23/12/2026, fiche
+#   donnees/salles/cirque/boss.tres) : il apparaît tout seul, comme les autres boss de monde.
+#   7200 PV (Salle.FACTEUR_VIE_BOSS).
+# Ses PV ne suivent pas la difficulté de la partie ; ses dégâts, si.
 # Il fait des ACTIONS, l'une après l'autre (jamais deux fois la même d'affilée) :
 # - le COMBO : 3 coups de dague, de près ;
 # - la PIERRE TRAQUEUSE (PierreTraqueuse) : il la guide, immobile, et elle poursuit sa cible à
@@ -25,7 +29,8 @@
 # PIERRE de 3 m entre eux (MurPierre), qui arrête le projectile.
 # MISE EN SCÈNE (étapes 409 et suivantes) : MiseEnSceneMarcheNoir, son nœud enfant (entrée en
 # scène où tout se fige, yeux violets...).
-# Jamais en coop (la salle n'y est pas proposée) ; un miroir ne pense pas, comme tout boss.
+# Jamais en coop (ni le duel ni le Cirque n'y sont proposés) ; un miroir ne pense pas, comme tout
+# boss.
 class_name MarcheNoirBoss
 extends Boss
 

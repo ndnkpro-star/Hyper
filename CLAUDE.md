@@ -1045,7 +1045,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   ni morceaux de boss SAUF vaincus, dont le corps vole sans physique jusqu'au 1er mur). Boule de feu (3 niveaux) 4 m ;
   `RueeOrage` : `prise` (1er ennemi, traîné à `DISTANCE_PRISE` devant le héros), `projection_fin` 5 m.
   `Attaque.imparable` → `Coup.imparable` : `Joueur.recevoir_coup` ne tente alors ni `Substitution.tenter` ni `BouclierAme.absorber`.
-  Duel du Marché noir (étape 407) : `Partie.type_duel_marche_noir` (`donnees/salles/duel_marche_noir.tres`, `scene_pnj` =
+  Duel du Marché noir (étape 407 ; le même boss est aussi celui du Cirque depuis l'étape 475, sans le PNJ ni le dialogue) : `Partie.type_duel_marche_noir` (`donnees/salles/duel_marche_noir.tres`, `scene_pnj` =
   `acteurs/pnj/marche_noir_duel.tscn`, `MarcheNoirDuel` : 3 répliques puis `scene_boss`), `salles_parfaites_pour_duel` (7,
   compte `SallesParfaites.total`, pas la série), `duel_visite` ; `partie._ouvrir_les_portes_suivantes()` (portes normales)
   puis `_proposer_duel(types)` (remplace TOUTES les portes, même avant le boss ; jamais en coop) ; la salle ne compte pas,
@@ -1216,9 +1216,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `cirque.tres` ; PAS dans `partie.tscn`), visités par `Jeu.visiter(monde)` (pupitre de la salle d'essai, `Partie.en_visite`).
   Étape 471 : `Partie.salles_parfaites_pour_mondes_a_part` (14, `SallesParfaites.total`) → au boss vaincu,
   `_ajouter_les_mondes_a_part()` les met dans une COPIE de `mondes` après `index_monde`, À LA PLACE des mondes qui restaient
-  (étape 473 : le Cirque fini = `_gagner_la_partie()`, titre « Partie terminée » ; sans boss, `_dernier_combat()` la déclenche) (chargés d'avance en entrant chez le
-  boss ; jamais en coop ni en visite) ; `type_boss` et `mini_boss` vides : `_ouvrir_la_sortie()` (appelé par `ouvrir_portes()` quand
-  `types_portes` est vide) = portail suivant, « La sortie » (fin de partie) ou hub ; dès que `type_boss` est rempli, leur boss est proposé. `_reglage_du_monde(nom)` = le plus fort des
+  (étape 473 : le Cirque fini = `_gagner_la_partie()`, titre « Partie terminée ») (chargés d'avance en entrant chez le
+  boss ; jamais en coop ni en visite). Boss du Cirque (étape 475) = `marche_noir_boss.tscn` (`donnees/salles/cirque/boss.tres` : en
+  ajouter un autre = l'ajouter à la liste `ennemis`). Horlogerie : `type_boss` vide → `_ouvrir_la_sortie()` (appelé par
+  `ouvrir_portes()` quand `types_portes` est vide) = portail suivant ; dès que `type_boss` est rempli, le boss est proposé. EN VISITE,
+  un boss vaincu passe aussi par `_ouvrir_la_sortie()` (porte vers le hub), JAMAIS par `_gagner_la_partie()` (sa prime d'Essence se
+  gagnerait sans jouer la partie) ; `mini_boss` encore vides. `_reglage_du_monde(nom)` = le plus fort des
   mondes traversés. `Monde.SANS_REGLE` = pas de tapis ni de projecteurs (duel du Marché noir). Zango les ajoute à son bestiaire.
   RÈGLE D'UN MONDE : `Monde.regle` = `RegleMonde` (`systemes/partie/regle_monde.gd` : `installer(salle, graine)`, `sols_de(salle)`) →
   `RegleTapis` / `RegleProjecteurs`. Sol qui bouge : `SolMouvant` (`niveaux/commun/`, static `transporter(corps, delta)` = héros, ennemis,

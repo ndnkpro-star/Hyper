@@ -34,6 +34,10 @@ const BOSS_EN_COLERE: Array[String] = [
 ## temps passé dans chacune (s), groupes dont on compte les nœuds, nombre de classes écrites.
 const SALLES_PAR_MONDE: int = 4
 const DUREE_PAR_SALLE: float = 3.0
+## La fin de la partie (étape 475) : le temps (s) de l'entrée en scène du dernier boss, puis le
+## temps laissé à l'écran de fin pour s'afficher.
+const DUREE_ENTREE_BOSS: float = 5.0
+const DUREE_FIN: float = 3.0
 const GROUPES_SUIVIS: Array[StringName] = [
 	&"ennemis", &"effets_ennemis", &"projectiles", &"pieges", &"orbes", &"invocations",
 ]
@@ -345,9 +349,12 @@ func _essayer_les_boss() -> void:
 		printerr("VERIF boss : pas de salle ou pas de héros")
 		return
 	joueur.set("invulnerable", true)
-	for chemin_monde in MONDES:
+	for chemin_monde: String in MONDES + _mondes_a_part():
 		var monde: Resource = load(chemin_monde)
 		var type_boss: Resource = monde.get("type_boss")
+		# (L'Horlogerie n'a pas encore de boss.)
+		if type_boss == null:
+			continue
 		for scene: PackedScene in type_boss.get("ennemis"):
 			await _essayer_le_boss(scene, salle, joueur)
 	if is_instance_valid(joueur):
@@ -367,7 +374,8 @@ func _essayer_le_boss(scene: PackedScene, salle: Node3D, joueur: Node3D) -> void
 	await get_tree().create_timer(DUREE_MOMENT_BOSS, true, false, true).timeout
 	_rendre_les_attaques_pretes(boss)
 	await get_tree().create_timer(DUREE_MOMENT_BOSS, true, false, true).timeout
-	if is_instance_valid(boss) and boss.has_method("_s_enerver"):
+	# (Le Marché noir ne s'énerve jamais : son seuil de colère est à 0.)
+	if is_instance_valid(boss) and float(boss.get("seuil_colere")) > 0.0:
 		boss.call("_s_enerver")
 		_rendre_les_attaques_pretes(boss)
 	await get_tree().create_timer(DUREE_MOMENT_BOSS, true, false, true).timeout
@@ -542,34 +550,46 @@ func _ouvrir_les_mondes_a_part(partie: Node) -> void:
 	parfaites.set("total", 0)
 
 
-# La dernière salle d'un monde qui n'a pas encore de boss : le portail du monde suivant ; ou, dans
-# le dernier monde, la fin de la partie (tout de suite après un combat, par une porte sinon). On ne
-# lance pas la vraie fin : elle arrêterait la vérification.
+# La dernière salle d'un monde qui n'a pas encore de boss (l'Horlogerie) : le portail du monde
+# suivant.
 func _verifier_la_fin_sans_boss(partie: Node, monde: Resource) -> void:
 	var numero: int = partie.get("numero_salle")
 	partie.set("numero_salle", monde.get("nombre_salles"))
 	(partie.get("types_portes") as Array).clear()
 	partie.call("ouvrir_portes")
-	printerr("VERIF fin de ", monde.get("nom"), " : porte ", _textes_des_portes(partie),
-		" ; fin de la partie après ce combat : ", partie.call("_dernier_combat"))
+	printerr("VERIF fin de ", monde.get("nom"), " : porte ", _textes_des_portes(partie))
 	partie.call("retirer_portes")
 	partie.set("numero_salle", numero)
 
 
-# Étape 473 : le dernier combat du Cirque est gagné : aucune porte, et l'écran « Partie terminée ».
-# En dernier, car cet écran arrête le jeu. Prime à 0 : cet essai ne donne pas d'Essence.
+# La fin de la partie (étapes 473 et 475) : on entre pour de vrai chez le boss du Cirque, il joue
+# son entrée, il est vaincu. D'abord comme pendant une visite (une porte vers le hub, pas d'écran de
+# fin), puis pour de vrai : l'écran « Partie terminée ». En dernier, car cet écran arrête le jeu.
+# Prime à 0 : cet essai ne donne pas d'Essence.
 func _essayer_la_fin_de_la_partie() -> void:
 	var partie := get_tree().get_first_node_in_group(&"partie")
 	if partie == null:
 		return
 	var monde: Resource = partie.get("monde")
-	partie.call("_changer_de_salle", monde.get("type_premiere_salle"))
-	await _attendre_le_changement(partie)
 	partie.set("numero_salle", monde.get("nombre_salles"))
 	partie.set("prime_victoire", 0)
-	partie.call("_quand_salle_terminee")
-	await _attendre(2.5)
+	(partie.get("joueur") as Node).set("invulnerable", true)
+	partie.call("_changer_de_salle", monde.get("type_boss"))
+	await _attendre_le_changement(partie)
+	await _attendre(DUREE_ENTREE_BOSS)
 	var hud: Object = partie.get("hud")
+	partie.set("en_visite", true)
+	partie.call("_quand_salle_terminee")
+	printerr("VERIF fin d'une visite : porte ", _textes_des_portes(partie), ", écran de fin = ",
+		(hud.get("ecran_fin") as Control).visible)
+	partie.call("retirer_portes")
+	partie.set("en_visite", false)
+	for boss in get_tree().get_nodes_in_group(&"ennemis"):
+		var vie: Object = boss.get("points_de_vie")
+		printerr("VERIF boss de ", monde.get("nom"), " : ", boss.get("nom_bestiaire"), ", ",
+			vie.get("actuels"), " PV, vaincu")
+		vie.call("subir_degats", float(vie.get("actuels")) + 1.0)
+	await _attendre(DUREE_FIN)
 	printerr("VERIF fin de la partie, ", monde.get("nom"), " : écran affiché = ",
 		(hud.get("ecran_fin") as Control).visible, ", titre « ", (hud.get("titre_fin") as Label).text,
 		" », jeu arrêté = ", get_tree().paused, ", portes ", _textes_des_portes(partie))

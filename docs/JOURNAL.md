@@ -7647,3 +7647,27 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 2. `niveaux/partie.tscn`, nœud **Partie** : mets **Salles Parfaites Pour Mondes A Part** à **1**. Une salle sans être touché, le boss,
    l'Horlogerie (8 salles), le Cirque (8 salles) : après le dernier combat, « Partie terminée ».
 3. **Remets 14** ensuite.
+
+---
+
+## Étape 475 : le Marché noir, boss du Cirque des cauchemars (23/12/2026)
+
+**Ce qu'on a fait**
+- Le Cirque a maintenant une salle de boss, après ses 8 salles : on y combat **le Marché noir**. Le vaincre affiche « Partie terminée ».
+- En **visite** (pupitre de la salle d'essai), le boss vaincu ouvre une porte vers le hub, sans écran de fin.
+
+**Notions apprises**
+- **Réutiliser une scène** : le Marché noir est une scène (`marche_noir_boss.tscn`). Le duel et le Cirque posent la même : si on règle
+  une de ses attaques, elle change aux deux endroits. Il a suffi d'un petit fichier de plus, `donnees/salles/cirque/boss.tres`, qui
+  dit « dans cette salle, ce boss ».
+- **Penser aux détours** : le jeu disait « le boss du dernier monde est vaincu, donc la partie est gagnée ». Or, dans une visite, il n'y
+  a qu'un monde : on aurait reçu la prime de victoire à chaque visite. Quand on ajoute quelque chose, il faut se demander par quels
+  autres chemins le joueur peut y arriver.
+
+**Comment tester (éditeur Godot)**
+1. Ferme Godot, fais le Pull, rouvre Godot.
+2. Ouvre `donnees/mondes/cirque.tres` et mets **Nombre Salles** à **1**.
+3. Lance le jeu : hub → salle d'essai → pupitre → « Visiter un monde à part » → le Cirque. Finis la 1re salle, prends la porte
+   « Le boss » : le Marché noir fait son entrée, et sa barre de vie s'affiche.
+4. Une fois vaincu, une porte « Fin de la visite » ramène au hub.
+5. **Remets 8** ensuite.
