@@ -1928,7 +1928,7 @@ héros :
       coups, tirs et sorts passent sous lui (« Hors d'atteinte ») ; les malus déjà posés continuent d'agir.
     - Ensuite il choisit au hasard (jamais 2 fois la même d'affilée) : **combo** au corps à corps (Entaille, Revers,
       Estoc = UNE action), **pierre traqueuse**, **Boule de feu niv. 3**, ou aller **frapper son mur** s'il en a un.
-      Choix de la personne : **après 4 actions** (sorts et combo complet = 1 action chacun, l'ouverture compte), il lance
+      Choix de la personne : **après 7 actions** (étape 478 ; 4 avant ; sorts et combo complet = 1 action chacun, l'ouverture compte), il lance
       **Kirin 2** ; puis ça recommence (pas de boucle fixe).
     - **Mur de pierre** : à tout moment, quand le héros lance un **sort à projectile** (pas un sort à effet), il dresse un
       mur de **3 m** entre eux qui arrête les projectiles (2 murs au plus, 8 s). Le héros peut le casser (4 coups). Le
@@ -1941,7 +1941,7 @@ héros :
       qui touche le héros lui retire **5 PV**. Choix de la personne : une orbe attrapée est **remplacée** pour qu'il en
       arrive quand même **100** (50 avant l'étape 414). À 100 orbes (ou au bout des 10 s) : **foudroiement** → **300 dégâts**,
       tels quels : ni bonus, ni réduction, ni esquive (étape 477 ; avant, il mourait). Le combat continue, et un autre Kirin vient
-      après 4 actions. Une **barre de break violette** apparaît sous lui : **3000 dégâts** (2000 avant l'étape 477) la brisent
+      après 7 actions. Une **barre de break violette** apparaît sous lui : **3000 dégâts** (2000 avant l'étape 477) la brisent
       → « BREAK ! », le sort s'arrête et il est **étourdi 3 s fixes** (il ne peut pas être étourdi pendant la canalisation).
     - **Réglages de l'étape 414 (demande du 20/12/2026)** :
       - **Ruée d'orage** (après la pierre traqueuse) : la ruée a **toujours la portée pour toucher le héros** (elle va

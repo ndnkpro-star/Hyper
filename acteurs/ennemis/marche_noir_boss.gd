@@ -17,7 +17,7 @@
 # - frapper un de ses MURS DE PIERRE (s'il y en a un) : le mur éclate en pierres vers le héros.
 #   Mais une attaque CHARGÉE ou la SPÉCIALE du héros sur un de ses murs le RETOURNE contre lui :
 #   les pierres partent vers lui (étape 412, MurPierre.retourner).
-# Les sorts et le combo complet comptent chacun pour UNE action. Après 4 actions, il canalise
+# Les sorts et le combo complet comptent chacun pour UNE action. Après 7 actions, il canalise
 # KIRIN 2 pendant 10 s (KirinMarcheNoir) : des orbes d'eau rouges le rejoignent ; à 100, le héros
 # est foudroyé (300 dégâts)... sauf s'il remplit la BARRE DE BREAK (3000 dégâts pendant la
 # canalisation) : elle est brisée et il est étourdi 3 s tout rond. Pendant la canalisation, rien
@@ -35,7 +35,8 @@ extends Boss
 
 enum Action { COMBO, PIERRE, BOULE_DE_FEU, MUR }
 
-const ACTIONS_AVANT_KIRIN: int = 4
+## Le nombre d'actions entre deux Kirin (7 depuis l'étape 478, 4 avant).
+const ACTIONS_AVANT_KIRIN: int = 7
 const DUREE_ETOURDI_BREAK: float = 3.0
 const COULEUR_TEXTE := Color(0.75, 0.45, 1.0)
 const COULEUR_ORAGE := Color(0.45, 0.75, 1.0)
@@ -210,7 +211,7 @@ func _doit_s_approcher(distance: float) -> bool:
 	return distance > DISTANCE_POUR_AGIR and temps_approche <= APPROCHE_MAX
 
 
-# Une action commence : elle compte (le Kirin vient après 4).
+# Une action commence : elle compte (le Kirin vient après 7).
 func _debuter(attaque_choisie: Attaque) -> Attaque:
 	if attaque_choisie == null:
 		prochaine_action = _tirer_action(false)
@@ -241,7 +242,7 @@ func _tirer_action(de_loin: bool) -> int:
 
 
 # Vers son mur pour le frapper ; sinon il poursuit sa cible normalement (et le Kirin passe
-# avant le mur quand ses 4 actions sont faites).
+# avant le mur quand ses 7 actions sont faites).
 func _poursuivre(delta: float) -> Vector3:
 	# Pendant son entrée en scène, il attend, tourné vers sa cible.
 	if en_presentation:

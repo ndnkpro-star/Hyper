@@ -1048,7 +1048,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Le Marché noir (étape 407 ; SEULEMENT boss du Cirque depuis l'étape 477 : le duel, son PNJ `MarcheNoirDuel` et sa salle sont
   RETIRÉS, ne pas les recréer ; le marchand `marche_noir.gd` reste).
   Boss = `MarcheNoirBoss extends Boss` (`acteurs/ennemis/marche_noir_boss.gd/.tscn`, 12 000 PV EXACTS : son `renforcer_vie()` ne fait rien ; groupe `BarreBoss.GROUPE`,
-  `Action` COMBO / PIERRE / BOULE_DE_FEU / MUR, Kirin après `ACTIONS_AVANT_KIRIN` (4), ETOURDI ignoré pendant Kirin,
+  `Action` COMBO / PIERRE / BOULE_DE_FEU / MUR, Kirin après `ACTIONS_AVANT_KIRIN` (7), ETOURDI ignoré pendant Kirin,
   `_quand_points_changent` → barre de break) ; effets : `MurPierre` (`acteurs/effets/mur_pierre.gd`, StaticBody3D 3 m, groupe
   `MurPierre.GROUPE` + `FrappeAuSol.GROUPE_FRAPPABLES`, `creer()`, `frapper()`, `eclater(...)`) posé sur `LanceurSort.sort_lance`
   (sort à projectile, pas à effet) ; `PierreTraqueuse` (80 % de la vitesse du héros, statut `petrifie.tres` posé DIRECTEMENT,

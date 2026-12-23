@@ -588,7 +588,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
     jouant : les dégâts des ennemis montent à chaque salle. Si le passage s'ouvre après le Glacier, la partie n'a que
     4 mondes (étape 473 : ni Crypte ni Volcan), mais la même prime de victoire : à garder ou à changer ?
   - **Le Marché noir, boss du Cirque (étapes 475 et 477)** : 12 000 PV. Foudroiement de Kirin à 300 dégâts : un héros qui a 300 PV
-    ou moins en meurt encore (100 PV au départ, + 5 par niveau, + les bonus de vie). 3000 dégâts en 10 s pour le break : faisable
+    ou moins en meurt encore ; la personne garde ce réglage (23/12/2026). 3000 dégâts en 10 s pour le break : faisable
     avec chaque arme ? Les projecteurs restent allumés pendant le combat : encore lisible avec ses propres effets ?
   - **La Vedette (étape 476)** : + 30 % pendant 30 s, c'est assez fort ? Avec beaucoup d'ennemis, le héros est rarement choisi
     (1 chance sur 7 contre 6 ennemis). Une Vedette vaincue laisse tout le monde sans bonus jusqu'au tirage suivant : garder,

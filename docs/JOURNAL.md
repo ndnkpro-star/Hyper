@@ -7732,7 +7732,23 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 
 **Comment tester (éditeur Godot)**
 1. Ferme Godot, fais le Pull, rouvre Godot.
-2. Le plus rapide : hub → salle d'essai → pupitre → « Marche Noir Boss » dans la liste des ennemis. Après 4 actions, il lance Kirin.
+2. Le plus rapide : hub → salle d'essai → pupitre → « Marche Noir Boss » dans la liste des ennemis. Après 7 actions, il lance Kirin.
 3. Laisse-le finir : « Foudroiement ! 300 ». Dans la salle d'essai, donne-toi d'abord des bonus de vie (Vigueur) pour y survivre.
 4. Le vrai combat : `donnees/mondes/cirque.tres`, **Nombre Salles** à **1**, puis pupitre → « Visiter un monde à part » → le Cirque.
    **Remets 8** ensuite.
+
+---
+
+## Étape 478 : Kirin après 7 actions (23/12/2026)
+
+**Ce qu'on a fait**
+- Le Marché noir fait 7 actions avant de lancer Kirin, au lieu de 4. Le foudroiement reste à 300 dégâts.
+
+**Notions apprises**
+- **Un compteur** : `actions_faites` monte de 1 à chaque action. Arrivé à `ACTIONS_AVANT_KIRIN` (7), il repart de 0 et Kirin est lancé.
+  Un seul nombre à changer, en haut de `marche_noir_boss.gd`, pour régler le rythme du combat.
+
+**Comment tester (éditeur Godot)**
+1. Ferme Godot, fais le Pull, rouvre Godot.
+2. Hub → salle d'essai → pupitre → « Marche Noir Boss ». Compte ses attaques (leur nom s'écrit au-dessus de lui ; le combo entier
+   compte pour une) : « Kirin 2 ! » vient après la 7e.

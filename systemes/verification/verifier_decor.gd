@@ -714,6 +714,13 @@ func _essayer_son_kirin(heros: Node) -> void:
 	var vie: Object = heros.get("points_de_vie")
 	vie.set("maximum", 1000.0)
 	vie.set("actuels", 1000.0)
+	# Il lance Kirin après 7 actions, pas après 6 (étape 478).
+	for actions: int in [6, 7]:
+		boss.set("temps_avant_action", 0.0)
+		boss.set("actions_faites", actions)
+		var choix := boss.call("_choisir_attaque", 1.0) as Resource
+		printerr("VERIF Kirin du Marché noir : après ", actions, " actions, il choisit « ",
+			choix.get("nom") if choix != null else "rien", " »")
 	boss.call("_canaliser_kirin")
 	await _attendre(0.3)
 	var avant: float = vie.get("actuels")
