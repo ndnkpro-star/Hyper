@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://dht8cktr4n4ms"]
+
+[ext_resource type="PackedScene" uid="uid://bqvwqinvm7xqx" path="res://acteurs/ennemis/ennemi.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://bfknfnuttalgm" path="res://acteurs/ennemis/diable_en_boite.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="3_attaque"]
+[ext_resource type="Resource" uid="uid://4wva0c57qivo" path="res://donnees/modeles/diable_en_boite.tres" id="20_modele"]
+
+[sub_resource type="Resource" id="Attaque_tete"]
+script = ExtResource("3_attaque")
+nom = "Coup de tête"
+degats = 16.0
+recul = 12.0
+portee = 1.9
+angle = 70.0
+duree_preparation = 0.54
+duree_active = 0.13
+duree_recuperation = 0.5
+avancee = 0.3
+facteur_deplacement = 0.0
+couleur = Color(0.95, 0.35, 0.3, 1)
+
+[sub_resource type="CapsuleShape3D" id="Forme_corps"]
+radius = 0.6
+height = 1.5
+
+[node name="DiableEnBoite" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+modele = ExtResource("20_modele")
+couleur = Color(1, 1, 1, 1)
+vitesse = 3.2
+vitesse_rotation = 7.0
+distance_attaque = 1.9
+attaque = SubResource("Attaque_tete")
+experience_donnee = 15.0
+or_donne = 7
+essence_donnee = 2
+nom_bestiaire = "Diable en boîte"
+resistance_recul = 0.4
+
+[node name="Collision" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("Forme_corps")
+
+[node name="Corps" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="PointsDeVie" parent="."]
+maximum = 95.0
+
+[node name="Statuts" parent="."]
+hauteur_textes = 3.0

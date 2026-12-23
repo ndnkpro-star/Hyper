@@ -15,6 +15,8 @@ const PHOTOS: Array[float] = [1.8, 4.4, 8.0, 11.0]
 const INTERVALLE_PATIENT: float = 6.5
 ## Un coup chargé, à la fin (il sépare les Acrobates).
 const MOMENT_COUP_CHARGE: float = 11.4
+## Ceux qui se protègent : un coup chargé brise leur protection, juste avant la 3e photo.
+const MOMENT_COUP_BRISE: float = 6.8
 ## Les sorts montrés à l'Imitateur, un toutes les 2,6 s.
 const SORTS: Array[String] = ["boule_de_feu", "torrent", "bourrasque", "paratonnerre"]
 const INTERVALLE_SORTS: float = 2.6
@@ -58,6 +60,7 @@ func _essayer_l_ennemi(scene: PackedScene, prefixe: String, camera: Camera3D) ->
 	var sorts_montres := 0
 	var photos := 0
 	var dernier := ""
+	var protection_brisee := false
 	while temps < DUREE and is_instance_valid(ennemi) and ennemi.etat != Ennemi.Etat.MORT:
 		await get_tree().process_frame
 		var delta := get_process_delta_time()
@@ -68,6 +71,10 @@ func _essayer_l_ennemi(scene: PackedScene, prefixe: String, camera: Camera3D) ->
 		if avant_coup <= 0.0:
 			avant_coup = intervalle
 			_frapper(ennemi, nom, temps)
+		# Diable fermé, Planétaire sous son bouclier : un coup chargé, à partir de ce moment.
+		if temps > MOMENT_COUP_BRISE and not protection_brisee and _est_protege(ennemi):
+			protection_brisee = true
+			_frapper(ennemi, nom, temps, true)
 		if ennemi is Imitateur and temps > 1.0 + INTERVALLE_SORTS * sorts_montres:
 			_montrer_un_sort(SORTS[sorts_montres % SORTS.size()], temps)
 			sorts_montres += 1
@@ -89,13 +96,20 @@ func _special(ennemi: Ennemi) -> int:
 	return int(ennemi.call(&"etat_special")) if ennemi.has_method(&"etat_special") else 0
 
 
+func _est_protege(ennemi: Ennemi) -> bool:
+	if ennemi is DiableEnBoite:
+		return (ennemi as DiableEnBoite).est_protege()
+	return BouclierMagique.protege(ennemi)
+
+
 # Un petit coup du héros (le 1er de son combo, à un quart de ses dégâts pour qu'il dure).
-func _frapper(ennemi: Ennemi, nom: String, temps: float) -> void:
+func _frapper(ennemi: Ennemi, nom: String, temps: float, charge: bool = false) -> void:
 	var avant := ennemi.points_de_vie.actuels
 	var attaque := joueur.combat.arme.combo[0]
 	var coup := attaque.creer_coup(joueur, ennemi.global_position - joueur.global_position)
 	coup.degats *= 0.25
-	coup.partie = Arme.Partie.CHARGEE if temps > MOMENT_COUP_CHARGE else Arme.Partie.COMBO
+	var fort := charge or temps > MOMENT_COUP_CHARGE
+	coup.partie = Arme.Partie.CHARGEE if fort else Arme.Partie.COMBO
 	ennemi.recevoir_coup(coup)
 	if is_instance_valid(ennemi):
 		print("ENNEMI %s %.1f s : coup, %.0f PV puis %.0f" % [

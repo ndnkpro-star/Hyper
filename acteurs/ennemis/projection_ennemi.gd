@@ -78,9 +78,11 @@ static func peut_projeter(cible: Ennemi) -> bool:
 	# L'Échassier, tant qu'il est sur ses échasses.
 	if cible is Echassier and not (cible as Echassier).est_au_sol():
 		return cible.etat == Ennemi.Etat.MORT
-	# Le Garde de cuivre, tant que son ressort est remonté ; un ennemi au bouclier magique.
+	# Un ennemi au bouclier magique ; le Garde de cuivre, tant que son ressort est remonté ; le
+	# Diable, tant que sa boîte est fermée.
 	if BouclierMagique.protege(cible) \
-			or (cible is Automate and (cible as Automate).est_protege()):
+			or (cible is Automate and (cible as Automate).est_protege()) \
+			or (cible is DiableEnBoite and (cible as DiableEnBoite).est_protege()):
 		return false
 	if cible.etat == Ennemi.Etat.MORT:
 		return true
