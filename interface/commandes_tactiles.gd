@@ -13,6 +13,8 @@
 # (Input.action_press) : le reste du jeu ne voit aucune différence.
 # Elles ne s'affichent qu'en mode tactile (voir l'autoload Ecran), et jamais
 # pendant une pause (menus, choix d'un bonus...).
+# Étape 494 (style « Verre ») : des disques de verre fumé au fin bord d'or ; le sort est cerclé de
+# sa couleur, la spéciale montre son image, et le bouton pour interagir est tout en or.
 class_name CommandesTactiles
 extends Control
 
@@ -34,7 +36,7 @@ const PORTEE_VISEE_SORT: float = 14.0
 const SEUIL_DIRECTION: float = 0.2
 
 const COULEUR_TEXTE: Color = Color(1, 1, 1, 0.95)
-const COULEUR_CONTOUR_TEXTE: Color = Color(0, 0, 0, 0.8)
+const TAILLE_INTERAGIR: int = 17
 const COULEUR_RECHARGE: Color = Color(0, 0, 0, 0.6)
 # Quand le sort redevient prêt, un anneau de lumière s'élargit autour de son bouton
 # pendant cette durée (en secondes).
@@ -112,22 +114,22 @@ class BoutonTactile:
 
 
 var bouton_attaque := BoutonTactile.new(
-	&"attaque", "Attaque", Vector2(-105.0, -150.0), 68.0, Color(0.95, 0.4, 0.35)
+	&"attaque", "⚔", Vector2(-105.0, -150.0), 68.0, StyleVerre.LISERE
 )
 var bouton_roulade := BoutonTactile.new(
-	&"esquive", "Roulade", Vector2(-255.0, -110.0), 46.0, Color(0.45, 0.75, 1.0)
+	&"esquive", "Roulade", Vector2(-255.0, -110.0), 46.0, StyleVerre.LISERE
 )
 var bouton_speciale := BoutonTactile.new(
-	&"attaque_speciale", "Spéciale", SPECIALE_BOUTONS, 46.0, Color(1.0, 0.8, 0.35)
+	&"attaque_speciale", "Spéciale", SPECIALE_BOUTONS, 46.0, StyleVerre.LISERE
 )
 var bouton_sort := BoutonTactile.new(
 	&"sort", "Sort", SORT_BOUTONS, 46.0, Color(0.75, 0.55, 1.0)
 )
 var bouton_interagir := BoutonTactile.new(
-	&"interagir", "Parler", Vector2(-200.0, -420.0), 50.0, Color(0.5, 1.0, 0.65)
+	&"interagir", "Parler", Vector2(-200.0, -420.0), 50.0, StyleVerre.DORE
 )
 var bouton_pause := BoutonTactile.new(
-	&"", "II", Vector2(-44.0, 44.0), 30.0, Color(0.85, 0.85, 0.9), true
+	&"", "II", Vector2(-44.0, 44.0), 30.0, StyleVerre.LISERE, true
 )
 var boutons: Array[BoutonTactile] = [
 	bouton_attaque, bouton_roulade, bouton_speciale, bouton_sort, bouton_interagir, bouton_pause
@@ -201,7 +203,7 @@ func _mettre_a_jour_boutons() -> void:
 	bouton_sort.visible = joueur != null and joueur.lanceur_sort.sort != null
 	if bouton_sort.visible:
 		var sort := joueur.lanceur_sort.sort
-		bouton_sort.couleur = sort.couleur
+		bouton_sort.couleur = Color.WHITE.lerp(sort.couleur, 0.72)
 		# Son emoji sur le bouton (sinon le mot « Sort ») ; rien pendant la recharge
 		# (on y écrit alors les secondes restantes, voir _dessiner_recharge).
 		bouton_sort.texte = sort.icone if not sort.icone.is_empty() else "Sort"
@@ -213,7 +215,11 @@ func _mettre_a_jour_boutons() -> void:
 		sort_pret = pret
 	if joueur != null:
 		var en_recharge := joueur.combat.progression_recharge_speciale() < 1.0
-		bouton_speciale.texte = "" if en_recharge else "Spéciale"
+		# L'image de la spéciale choisie chez le maître d'armes ; rien pendant la recharge.
+		var image := joueur.combat.arme.icone_speciale if joueur.combat.arme != null else ""
+		bouton_speciale.texte = image if not image.is_empty() else "Spéciale"
+		if en_recharge:
+			bouton_speciale.texte = ""
 	# Le bouton pour interagir n'apparaît qu'à côté de quelque chose (coffre, PNJ...).
 	var interaction := _interaction_proche()
 	bouton_interagir.visible = interaction != null
@@ -408,9 +414,14 @@ func _draw() -> void:
 			var rayon := bouton_sort.rayon + (1.0 - eclat_sort) * 26.0
 			draw_arc(bouton_sort.centre, rayon, 0.0, TAU, 48, Color(bouton_sort.couleur, eclat_sort),
 				4.0, true)
-		# Le nom du sort, sous son bouton.
-		var sort := lanceur.sort
-		_ecrire(sort.nom, bouton_sort.centre + Vector2(0.0, bouton_sort.rayon + 16.0), 15, sort.couleur)
+		_ecrire_dessous(bouton_sort, lanceur.sort.nom)
+	if joueur.combat.arme != null and joueur.combat.arme.attaque_speciale != null:
+		_ecrire_dessous(bouton_speciale, joueur.combat.arme.attaque_speciale.nom)
+
+
+# Le nom d'un sort ou d'une spéciale, sous son bouton.
+func _ecrire_dessous(bouton: BoutonTactile, nom: String) -> void:
+	_ecrire(nom, bouton.centre + Vector2(0.0, bouton.rayon + 15.0), 15, COULEUR_TEXTE, 170.0)
 
 
 func _dessiner_joystick() -> void:
@@ -423,32 +434,54 @@ func _dessiner_joystick() -> void:
 	if doigt_joystick == -1:
 		# Au repos : un cercle très léger, pour montrer où poser le pouce.
 		var repos := Vector2(REPOS_JOYSTICK.x, size.y + REPOS_JOYSTICK.y)
-		draw_circle(repos, RAYON_JOYSTICK, Color(1, 1, 1, 0.06))
-		draw_arc(repos, RAYON_JOYSTICK, 0.0, TAU, 48, Color(1, 1, 1, 0.25), 3.0)
-		_ecrire("Déplacer", repos, 18, Color(1, 1, 1, 0.45))
+		StyleVerre.dessiner_disque(self, repos, RAYON_JOYSTICK, Color(StyleVerre.DORE, 0.3), 2.0,
+			Color(StyleVerre.DISQUE, 0.16))
+		_ecrire("Déplacer", repos, 18, Color(1, 1, 1, 0.5))
 		return
-	draw_circle(centre_joystick, RAYON_JOYSTICK, Color(0.1, 0.1, 0.14, 0.4))
-	draw_arc(centre_joystick, RAYON_JOYSTICK, 0.0, TAU, 48, Color(1, 1, 1, 0.6), 3.0)
-	draw_circle(position_pouce, RAYON_POUCE, Color(1, 1, 1, 0.55))
+	StyleVerre.dessiner_disque(self, centre_joystick, RAYON_JOYSTICK, StyleVerre.LISERE, 2.5,
+		Color(StyleVerre.DISQUE, 0.42))
+	StyleVerre.dessiner_disque(self, position_pouce, RAYON_POUCE, Color(StyleVerre.DORE, 0.9), 2.5,
+		Color(1, 1, 1, 0.4))
 
 
 func _dessiner_bouton(bouton: BoutonTactile) -> void:
-	var fond := bouton.couleur
-	# Plus foncé au repos, plus vif quand il est appuyé.
-	fond.a = 0.6 if bouton.doigt != -1 else 0.3
+	# Plus clair et bordé d'or quand il est appuyé.
+	var appuye := bouton.doigt != -1
+	var fond := StyleVerre.DISQUE.lerp(Color(0.45, 0.42, 0.36, 0.8), 0.5 if appuye else 0.0)
+	var bord := StyleVerre.DORE if appuye else bouton.couleur
+	if bouton == bouton_interagir:
+		fond = Color(StyleVerre.DORE.lightened(0.25 if appuye else 0.0), 0.95)
 	# Tout le bouton (cercle et texte) grandit ou rétrécit autour de son centre.
 	var taille := bouton.taille
 	draw_set_transform(bouton.centre * (1.0 - taille), 0.0, Vector2.ONE * taille)
-	draw_circle(bouton.centre, bouton.rayon, fond)
-	var bord := bouton.couleur
-	bord.a = 0.9
-	draw_arc(bouton.centre, bouton.rayon, 0.0, TAU, 48, bord, 3.0)
-	var taille_texte := 22 if bouton.rayon >= 60.0 else 17
-	# L'emoji du sort : plus gros.
-	if bouton == bouton_sort and bouton.texte != "Sort":
-		taille_texte = 34
-	_ecrire(bouton.texte, bouton.centre, taille_texte, COULEUR_TEXTE)
+	StyleVerre.dessiner_disque(self, bouton.centre, bouton.rayon, bord, 2.5, fond)
+	if bouton == bouton_interagir:
+		_ecrire_dedans(bouton)
+	else:
+		_ecrire(bouton.texte, bouton.centre, _taille_du_texte(bouton), COULEUR_TEXTE)
 	draw_set_transform(Vector2.ZERO)
+
+
+# L'or appelle le doigt : son texte est sombre, sans halo, sur deux ou trois lignes s'il le faut
+# (« Lire les nouveautés »).
+func _ecrire_dedans(bouton: BoutonTactile) -> void:
+	var police := get_theme_font(&"font", &"Button")
+	var largeur := bouton.rayon * 2.0 - 6.0
+	var place := police.get_multiline_string_size(
+		bouton.texte, HORIZONTAL_ALIGNMENT_CENTER, largeur, TAILLE_INTERAGIR)
+	var base := bouton.centre + Vector2(
+		-largeur / 2.0, police.get_ascent(TAILLE_INTERAGIR) - place.y / 2.0)
+	draw_multiline_string(police, base, bouton.texte, HORIZONTAL_ALIGNMENT_CENTER, largeur,
+		TAILLE_INTERAGIR, -1, StyleVerre.SOMBRE)
+
+
+# Une image (emoji) est plus grosse qu'un mot. (Tailles fixes : voir CLAUDE.md, étape 325.)
+func _taille_du_texte(bouton: BoutonTactile) -> int:
+	if bouton == bouton_attaque:
+		return 48
+	if bouton == bouton_pause:
+		return 18
+	return 34 if bouton.texte.length() <= 2 else 17
 
 
 # Une recharge en cours : une part sombre qui diminue (« reste » : de 1 juste après
@@ -503,16 +536,12 @@ func _texte_secondes(secondes: float) -> String:
 	return ("%.1f" % secondes).replace(".", ",")
 
 
-# Écrit un texte centré sur un point, avec un contour sombre pour bien le lire.
+# Écrit un texte centré sur un point, avec un halo sombre pour bien le lire.
 # « largeur » : la place donnée au texte (centré dedans).
 func _ecrire(
 	texte: String, centre: Vector2, taille: int, couleur: Color, largeur: float = 300.0
 ) -> void:
-	var police := get_theme_default_font()
 	# draw_string() place le texte par sa « ligne de base » (le bas des lettres).
 	var depart := Vector2(centre.x - largeur / 2.0, centre.y + taille * 0.35)
-	draw_string_outline(
-		police, depart, texte, HORIZONTAL_ALIGNMENT_CENTER, largeur, taille, 5,
-		COULEUR_CONTOUR_TEXTE
-	)
-	draw_string(police, depart, texte, HORIZONTAL_ALIGNMENT_CENTER, largeur, taille, couleur)
+	StyleVerre.ecrire(self, get_theme_font(&"font", &"Button"), depart, texte, largeur, taille,
+		couleur, HORIZONTAL_ALIGNMENT_CENTER)

@@ -96,7 +96,7 @@ func _habiller_carte(carte: CarteChoix, bonus: Bonus) -> void:
 		carte.remplir("MYSTÈRE", "🗝", "???",
 			"Réussis son exploit, puis débloque-le chez la Collectionneuse.", COULEUR_MYSTERE)
 	elif retire:
-		carte.remplir("✖ RETIRÉ", bonus.icone_affichee(), bonus.nom,
+		carte.remplir("RETIRÉ", bonus.icone_affichee(), bonus.nom,
 			"Tu ne le trouveras plus dans tes parties. Touche-le pour le remettre.", bonus.couleur)
 	else:
 		var categorie := bonus.categorie().to_upper()

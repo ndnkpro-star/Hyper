@@ -9,7 +9,6 @@ extends VBoxContainer
 ## Temps (s) pendant lequel le nom du coup reste affiché, puis durée du fondu.
 const DUREE_AFFICHAGE: float = 3.0
 const DUREE_FONDU: float = 0.6
-const COULEUR: Color = Color(1.0, 0.85, 0.35)
 
 var bandeau := Label.new()
 var icone := Label.new()
@@ -23,6 +22,8 @@ func _ready() -> void:
 	_preparer(icone, 24)
 	bandeau.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	bandeau.visible = false
+	# Le bandeau est posé sur une petite plaque de verre fumé (étape 494).
+	bandeau.add_theme_stylebox_override("normal", BoiteVerre.new(14, Vector2(14.0, 9.0)))
 	Progression.coup_debloque.connect(_quand_coup_debloque)
 	Progression.nouveautes_changees.connect(_mettre_a_jour_icone)
 	Exploits.exploit_reussi.connect(_quand_exploit_reussi)
@@ -34,8 +35,8 @@ func _preparer(etiquette: Label, taille: int) -> void:
 	etiquette.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	etiquette.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	etiquette.add_theme_font_size_override("font_size", taille)
-	etiquette.add_theme_color_override("font_color", COULEUR)
-	etiquette.add_theme_color_override("font_outline_color", Color.BLACK)
+	etiquette.add_theme_color_override("font_color", StyleVerre.DORE)
+	etiquette.add_theme_color_override("font_outline_color", StyleVerre.HALO)
 	etiquette.add_theme_constant_override("outline_size", 6)
 	add_child(etiquette)
 

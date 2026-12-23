@@ -11,6 +11,7 @@ on:
       - "systemes/verification/photographe.gd"
       - "systemes/verification/photos_tenues.gd"
       - "systemes/verification/photos_ressenti.gd"
+      - "systemes/verification/photos_menus.gd"
       - ".github/workflows/photos.yml"
   workflow_dispatch:
 
@@ -32,7 +33,8 @@ jobs:
         # « --effets » : les effets de l'atelier 3D, de leur début à leur fin (étape 468).
         # « --tenues » : les tenues du héros et les personnages du hub (étape 479).
         # « --ressenti » : l'écran entier pendant les effets « juteux » (étape 491).
-        quoi: ["--monde 0", "--monde 1", "--monde 2", "--monde 3", "--monde 2 --effets", "--monde 0 --tenues", "--monde 0 --ressenti"]
+        # « --menus » : tous les écrans de l'interface, debout et couché (étape 494).
+        quoi: ["--monde 0", "--monde 1", "--monde 2", "--monde 3", "--monde 2 --effets", "--monde 0 --tenues", "--monde 0 --ressenti", "--monde 0 --menus"]
     container:
       image: barichello/godot-ci:4.7.2
     steps:

@@ -9,19 +9,27 @@ extends PanelContainer
 ## Elle envoie « pressed » quand on la choisit (clic, toucher, Espace ou A).
 ## Élastique (étape 489) : elle s'écrase sous le doigt et rebondit quand on la relâche ; une fois
 ## choisie à l'écran de choix, elle vole vers le héros (VolDeCarte).
-## Son apparence vient du thème Grimoire : variations Carte, CarteActive, CarteEteinte
-## (le cadre), CarteCategorie, CarteNom, CarteTexte et CartePrix (les textes).
+## Étape 494 (style « Verre ») : une plaque de verre fumé (BoiteVerre), où la couleur de l'élément
+## entre par la gauche ; un cercle fin de cette couleur autour de l'emoji ; un cadre et une lueur
+## d'or quand elle est choisie. Assez large, tous ses textes sont à droite de l'emoji ; étroite
+## (plusieurs cartes côte à côte), la description passe dessous (_ranger).
+## Ses textes viennent du thème : CarteCategorie, CarteNom, CarteTexte et CartePrix.
 
 ## Envoyé quand on choisit la carte (jamais quand elle est éteinte).
 signal pressed
 
 ## Taille du médaillon rond de l'emoji (en pixels), et dans une carte compacte.
-const TAILLE_MEDAILLON: float = 54.0
-const TAILLE_MEDAILLON_COMPACTE: float = 40.0
-## Hauteur du bandeau de couleur, en haut de la carte.
-const HAUTEUR_BANDEAU: float = 6.0
-## Arrondi des coins du cadre (le même que dans le thème).
-const ARRONDI: int = 6
+const TAILLE_MEDAILLON: float = 78.0
+const TAILLE_MEDAILLON_ETROITE: float = 58.0
+const TAILLE_MEDAILLON_COMPACTE: float = 46.0
+## À partir de cette largeur (en pixels), les textes sont à droite de l'emoji.
+const LARGEUR_EN_LIGNE: float = 340.0
+## Arrondi des coins, et marges à l'intérieur (carte normale, carte compacte).
+const ARRONDI: int = 16
+const MARGES := Vector2(18.0, 16.0)
+const MARGES_COMPACTES := Vector2(14.0, 11.0)
+## La lueur d'or autour de la carte choisie.
+const LUEUR := Color(StyleVerre.DORE, 0.4)
 ## Au-delà de ce déplacement (en pixels) entre l'appui et le relâchement,
 ## c'est un glissement (pour faire défiler la liste), pas un choix.
 const DEPLACEMENT_MAX: float = 16.0
@@ -42,8 +50,6 @@ const DUREE_REFLET: float = 0.6
 ## Le reflet de lumière : sa largeur (en pixels) et sa couleur (très transparente).
 const LARGEUR_REFLET: float = 70.0
 const COULEUR_REFLET: Color = Color(1.0, 0.95, 0.8, 0.09)
-## Le fin filet doré à l'intérieur du cadre.
-const COULEUR_FILET: Color = Color(0.72, 0.57, 0.25, 0.35)
 ## Teinte d'une carte éteinte (déjà achetée, pas assez d'or).
 const TEINTE_ETEINTE: Color = Color(0.62, 0.6, 0.66)
 
@@ -71,11 +77,14 @@ var couleur: Color = Color.WHITE
 var couleur_bis: Color = Color(0, 0, 0, 0)
 
 var _boite: VBoxContainer = VBoxContainer.new()
+## L'emoji et les textes à sa droite.
+var _ligne: HBoxContainer = HBoxContainer.new()
+var _cote: VBoxContainer = VBoxContainer.new()
 var _categorie: Label = Label.new()
-var _medaillon: PanelContainer = PanelContainer.new()
+var _medaillon: Control = Control.new()
 var _icone: Label = Label.new()
 var _nom: Label = Label.new()
-var _texte: Label = Label.new()
+var _texte: RichTextLabel = RichTextLabel.new()
 var _lignes: VBoxContainer = VBoxContainer.new()
 ## Un appui (clic ou toucher) a commencé sur la carte, et où.
 var _appui: bool = false
@@ -86,51 +95,51 @@ var _anim_echelle: Tween
 var _anim_reflet: Tween
 ## Avancement du reflet qui traverse la carte (0 → 1) ; -1 = pas de reflet.
 var _reflet: float = -1.0
-## Le cadre lumineux (survol, focus), avec une lueur de la couleur de la carte.
-var _style_actif: StyleBoxFlat
-## Les morceaux du bandeau de couleur (un seul, ou deux pour un élément combiné).
-var _bandeaux: Array[StyleBoxFlat] = []
-var _filet: StyleBoxFlat = StyleBoxFlat.new()
+var _compacte: bool = false
+## Le verre de la carte.
+var _verre := BoiteVerre.new(ARRONDI, MARGES)
 
 
 func _init() -> void:
-	theme_type_variation = &"Carte"
+	add_theme_stylebox_override("panel", _verre)
 	focus_mode = Control.FOCUS_ALL
 	# « Pass » : la carte reçoit la souris, puis la laisse au ScrollContainer parent
 	# (on peut faire défiler la liste en glissant le doigt sur une carte).
 	mouse_filter = Control.MOUSE_FILTER_PASS
-	_boite.add_theme_constant_override("separation", 6)
+	_boite.add_theme_constant_override("separation", 8)
+	_boite.alignment = BoxContainer.ALIGNMENT_CENTER
 	add_child(_boite)
-	_categorie.theme_type_variation = &"CarteCategorie"
-	_categorie.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_boite.add_child(_categorie)
-	var ligne := HBoxContainer.new()
-	ligne.add_theme_constant_override("separation", 12)
-	_boite.add_child(ligne)
-	_medaillon.custom_minimum_size = Vector2(TAILLE_MEDAILLON, TAILLE_MEDAILLON)
+	_ligne.add_theme_constant_override("separation", 16)
+	_boite.add_child(_ligne)
+	_medaillon.custom_minimum_size = Vector2.ONE * TAILLE_MEDAILLON
 	_medaillon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	ligne.add_child(_medaillon)
+	_medaillon.draw.connect(_dessiner_medaillon)
+	_ligne.add_child(_medaillon)
+	_icone.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_icone.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_icone.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_icone.add_theme_font_size_override("font_size", 28)
 	_medaillon.add_child(_icone)
+	_cote.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_cote.alignment = BoxContainer.ALIGNMENT_CENTER
+	_cote.add_theme_constant_override("separation", 3)
+	_ligne.add_child(_cote)
+	_categorie.theme_type_variation = &"CarteCategorie"
+	_categorie.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_cote.add_child(_categorie)
 	_nom.theme_type_variation = &"CarteNom"
 	_nom.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_nom.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_nom.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	ligne.add_child(_nom)
+	_cote.add_child(_nom)
 	_texte.theme_type_variation = &"CarteTexte"
+	_texte.bbcode_enabled = true
+	_texte.fit_content = true
+	_texte.scroll_active = false
 	_texte.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_boite.add_child(_texte)
+	_cote.add_child(_texte)
 	_lignes.add_theme_constant_override("separation", 2)
-	_boite.add_child(_lignes)
+	_cote.add_child(_lignes)
 	# Seule la carte reçoit la souris : ce qu'elle contient la laisse passer.
-	for controle: Control in [_boite, ligne, _medaillon, _lignes]:
+	for controle: Control in [_boite, _ligne, _cote, _medaillon, _texte, _lignes]:
 		controle.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_filet.draw_center = false
-	_filet.border_color = COULEUR_FILET
-	_filet.set_border_width_all(1)
-	_filet.set_corner_radius_all(ARRONDI - 2)
 
 
 ## Écrit le contenu de la carte. « icone » : un emoji (vide = pas de médaillon).
@@ -145,14 +154,15 @@ func remplir(
 	# La catégorie prend la couleur de la carte, éclaircie pour bien se lire sur le fond sombre.
 	_categorie.add_theme_color_override("font_color", couleur.lerp(Color.WHITE, 0.2))
 	_nom.text = nom
-	_texte.text = texte
+	_texte.text = StyleVerre.nombres_en_or(texte)
 	_texte.visible = not texte.is_empty()
 	_icone.text = icone
 	_medaillon.visible = not icone.is_empty()
 	_categorie.visible = not categorie.is_empty()
-	_habiller_medaillon()
-	_preparer_bandeaux()
-	_style_actif = null
+	_medaillon.queue_redraw()
+	_verre.teinte = Color(couleur, 1.0)
+	_verre.teinte_bis = couleur_bis
+	_ranger()
 	_mettre_a_jour_apparence()
 
 
@@ -188,11 +198,17 @@ func ajouter_barre(valeur: float, maximum: float, texte: String) -> void:
 
 ## Une carte plus petite, pour les longues listes (menu Pause, coups du maître d'armes).
 func rendre_compacte() -> void:
-	_medaillon.custom_minimum_size = Vector2.ONE * TAILLE_MEDAILLON_COMPACTE
-	_icone.add_theme_font_size_override("font_size", 21)
+	_compacte = true
 	_nom.add_theme_font_size_override("font_size", 18)
-	_texte.add_theme_font_size_override("font_size", 15)
-	_boite.add_theme_constant_override("separation", 3)
+	for sorte: String in ["normal_font_size", "bold_font_size"]:
+		_texte.add_theme_font_size_override(sorte, 15)
+	_ligne.add_theme_constant_override("separation", 12)
+	_cote.add_theme_constant_override("separation", 1)
+	_verre.content_margin_left = MARGES_COMPACTES.x
+	_verre.content_margin_right = MARGES_COMPACTES.x
+	_verre.content_margin_top = MARGES_COMPACTES.y
+	_verre.content_margin_bottom = MARGES_COMPACTES.y
+	_ranger()
 
 
 ## Fait apparaître la carte : fondu et léger grossissement, puis un reflet de lumière.
@@ -259,8 +275,6 @@ func _gui_input(event: InputEvent) -> void:
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_ENTER_TREE:
-			# Le thème du projet est bien trouvé une fois dans l'arbre des nœuds.
-			_style_actif = null
 			_mettre_a_jour_apparence()
 		NOTIFICATION_MOUSE_ENTER:
 			_survolee = true
@@ -283,17 +297,6 @@ func _notification(what: int) -> void:
 func _draw() -> void:
 	if size.x < 40.0 or size.y < 40.0:
 		return
-	# Le fin filet doré, à l'intérieur du cadre.
-	var marge := 5.0
-	var interieur := Rect2(
-		Vector2(marge, HAUTEUR_BANDEAU + 3.0),
-		size - Vector2(marge * 2.0, HAUTEUR_BANDEAU + 3.0 + marge)
-	)
-	draw_style_box(_filet, interieur)
-	# Le bandeau de couleur, en haut (deux moitiés pour un élément combiné).
-	var largeur := size.x / _bandeaux.size() if not _bandeaux.is_empty() else size.x
-	for i in _bandeaux.size():
-		draw_style_box(_bandeaux[i], Rect2(largeur * i, 0.0, largeur, HAUTEUR_BANDEAU))
 	_dessiner_reflet()
 
 
@@ -350,18 +353,11 @@ func _mettre_a_jour_apparence() -> void:
 	var survol := _survolee and not Ecran.tactile
 	var focus_visible := has_focus(true)
 	var active := choisissable and not disabled and (focus_visible or survol)
-	# null : la carte garde le cadre de sa variation du thème (« Carte »).
-	var cadre: StyleBox = null
-	if disabled:
-		# Éteinte mais sélectionnée à la manette : le cadre doré montre où l'on est.
-		var variation := &"CarteActive" if focus_visible else &"CarteEteinte"
-		cadre = get_theme_stylebox("panel", variation)
-	elif active or choisie:
-		cadre = _cadre_actif()
-	if cadre != null:
-		add_theme_stylebox_override("panel", cadre)
+	# (Éteinte mais sélectionnée à la manette : le cadre d'or montre où l'on est.)
+	if active or (disabled and focus_visible) or (choisie and not disabled):
+		_verre.liserer(StyleVerre.DORE, 3, LUEUR, 18)
 	else:
-		remove_theme_stylebox_override("panel")
+		_verre.liserer(StyleVerre.LISERE)
 	var teinte := TEINTE_ETEINTE if disabled else Color.WHITE
 	modulate = Color(teinte, modulate.a)
 	var main := choisissable and not disabled
@@ -380,46 +376,36 @@ func _echelle_de_repos() -> float:
 	return ECHELLE_ACTIVE if _active else 1.0
 
 
-# Le cadre lumineux du thème (« CarteActive »), avec une lueur de la couleur de la carte.
-func _cadre_actif() -> StyleBox:
-	if _style_actif == null:
-		var style := get_theme_stylebox("panel", &"CarteActive")
-		_style_actif = style.duplicate() as StyleBoxFlat
-		if _style_actif == null:
-			return style
-		_style_actif.shadow_color = Color(couleur, 0.5)
-	return _style_actif
+# Range les textes : tous à droite de l'emoji si la carte est assez large (ou compacte), sinon la
+# description passe sous l'emoji et le nom.
+func _ranger() -> void:
+	var largeur := custom_minimum_size.x
+	var en_ligne := _compacte or largeur <= 0.0 or largeur >= LARGEUR_EN_LIGNE
+	var boite: VBoxContainer = _cote if en_ligne else _boite
+	for morceau: Control in [_texte, _lignes]:
+		if morceau.get_parent() != boite:
+			morceau.get_parent().remove_child(morceau)
+			boite.add_child(morceau)
+	var taille := TAILLE_MEDAILLON if en_ligne else TAILLE_MEDAILLON_ETROITE
+	if _compacte:
+		taille = TAILLE_MEDAILLON_COMPACTE
+	_medaillon.custom_minimum_size = Vector2.ONE * taille
+	# (Trois tailles d'emoji seulement : chaque taille de police reste en mémoire.)
+	var emoji := 40 if en_ligne else 30
+	_icone.add_theme_font_size_override("font_size", 23 if _compacte else emoji)
 
 
-# Le médaillon rond : un disque sombre teinté, bordé et entouré d'une lueur de la couleur.
-func _habiller_medaillon() -> void:
-	var disque := StyleBoxFlat.new()
-	disque.bg_color = couleur.darkened(0.72)
-	disque.border_color = couleur
-	disque.set_border_width_all(2)
-	# Un grand arrondi : la boîte le réduit d'elle-même à la moitié de sa taille (un disque).
-	disque.set_corner_radius_all(64)
-	disque.shadow_color = Color(couleur_bis if couleur_bis.a > 0.0 else couleur, 0.35)
-	disque.shadow_size = 7
-	_medaillon.add_theme_stylebox_override("panel", disque)
-
-
-# Le bandeau du haut : un morceau de la couleur, ou deux pour un élément combiné.
-# Ses coins du haut sont arrondis comme ceux du cadre.
-func _preparer_bandeaux() -> void:
-	_bandeaux.clear()
-	var couleurs: Array[Color] = [couleur]
+# Le médaillon : un disque sombre, cerclé de la couleur de la carte (éclaircie), ou de ses deux
+# couleurs pour un élément combiné.
+func _dessiner_medaillon() -> void:
+	var centre := _medaillon.size / 2.0
+	var rayon := minf(centre.x, centre.y)
+	_medaillon.draw_circle(centre, rayon, Color(StyleVerre.HALO, 0.4), true, -1.0, true)
+	var cercle := Color.WHITE.lerp(Color(couleur, 1.0), 0.72)
+	_medaillon.draw_arc(centre, rayon - 1.0, 0.0, TAU, 48, cercle, 2.0, true)
 	if couleur_bis.a > 0.0:
-		couleurs.append(couleur_bis)
-	for i in couleurs.size():
-		var morceau := StyleBoxFlat.new()
-		morceau.bg_color = couleurs[i]
-		if i == 0:
-			morceau.corner_radius_top_left = ARRONDI
-		if i == couleurs.size() - 1:
-			morceau.corner_radius_top_right = ARRONDI
-		_bandeaux.append(morceau)
-	queue_redraw()
+		var autre := Color.WHITE.lerp(Color(couleur_bis, 1.0), 0.72)
+		_medaillon.draw_arc(centre, rayon - 1.0, -PI / 2.0, PI / 2.0, 24, autre, 2.0, true)
 
 
 # Fait passer la carte à la taille « cible » (« depuis_petite » : en partant de petite).

@@ -55,10 +55,7 @@ func _init() -> void:
 	layer = 6
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
-	var fond := ColorRect.new()
-	fond.color = Color(0, 0, 0, 0.6)
-	fond.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(fond)
+	add_child(FondNuit.new())
 	# Le panneau : centré, de toute la hauteur de l'écran (placé par _placer_le_panneau).
 	_panneau.anchor_left = 0.5
 	_panneau.anchor_right = 0.5

@@ -1,21 +1,25 @@
 # portrait_dialogue.gd
 # Le personnage qui parle, en 3D et animé, à côté de son texte (étape 492, demande du 23/12/2026).
 # Son modèle (la même fiche que dans le jeu) est posé dans un petit monde à part (SubViewport avec
-# own_world_3d), filmé par sa propre caméra, cadré sur le buste. Il respire (animation de repos) et
-# s'anime un peu pendant qu'il « parle » : plus le texte est long, plus il parle longtemps.
+# own_world_3d), filmé par sa propre caméra, des cuisses à la tête. Il respire (animation de repos)
+# et s'anime un peu pendant qu'il « parle » : plus le texte est long, plus il parle longtemps.
 # Un personnage sans modèle 3D (le Parieur) montre une copie de ses formes simples.
 # Rien n'est dessiné tant que la boîte de dialogue est fermée.
 class_name PortraitDialogue
 extends Control
 
-const TAILLE_ETROITE := Vector2(148.0, 188.0)
-const TAILLE_LARGE := Vector2(188.0, 236.0)
+## Étape 494 : plus grand, sans cadre ; il dépasse de la boîte, au-dessus et à gauche, et le bas de
+## son image se fond dans le verre (portrait_dialogue.gdshader).
+## La taille de son image, sur un écran étroit puis large ; la place qu'il garde dans la boîte (le
+## texte commence après), sa plus petite hauteur ; et de combien il sort de la boîte à gauche.
+const TAILLE_ETROITE := Vector2(236.0, 330.0)
+const TAILLE_LARGE := Vector2(272.0, 380.0)
+const PLACE_ETROITE := Vector2(160.0, 150.0)
+const PLACE_LARGE := Vector2(208.0, 170.0)
+const SORTIE_A_GAUCHE: float = 40.0
 ## L'image 3D est dessinée plus grande que sa place : elle reste nette sur un téléphone.
-const FINESSE: float = 2.0
-## Le cadre sombre derrière lui commence plus bas que sa tête : il en « sort » un peu.
-const HAUT_DU_CADRE: float = 0.24
-const COULEUR_CADRE := Color(0.04, 0.05, 0.09, 0.55)
-const COULEUR_BORD := Color(0.94, 0.8, 0.52, 0.55)
+const FINESSE: float = 1.8
+const FONDU: Shader = preload("res://interface/portrait_dialogue.gdshader")
 ## Il est tourné un peu vers le texte (radians).
 const VERS_LE_TEXTE: float = 0.32
 const ANGLE_CAMERA: float = 24.0
@@ -35,28 +39,21 @@ var anime: ModeleAnime = null
 var montre: Object = null
 var temps: float = 0.0
 var duree_parole: float = 0.0
-var cadre := StyleBoxFlat.new()
 
 
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	visible = false
-	cadre.bg_color = COULEUR_CADRE
-	cadre.border_color = COULEUR_BORD
-	cadre.set_border_width_all(1)
-	cadre.set_corner_radius_all(8)
-	image.set_anchors_preset(Control.PRESET_FULL_RECT)
+	# Son image part du bas de sa place, et monte plus haut qu'elle.
+	image.anchor_top = 1.0
+	image.anchor_bottom = 1.0
+	var matiere := ShaderMaterial.new()
+	matiere.shader = FONDU
+	image.material = matiere
 	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	add_child(image)
-
-
-# Le cadre, derrière le personnage.
-func _draw() -> void:
-	var haut := size.y * HAUT_DU_CADRE
-	draw_style_box(cadre, Rect2(0.0, haut, size.x, size.y - haut))
 
 
 func _process(delta: float) -> void:
@@ -77,10 +74,16 @@ func montrer(fiche: DescriptionModele, formes: Array[Node3D], texte: String) -> 
 	visible = voulu != null
 	if voulu == null:
 		return
-	custom_minimum_size = TAILLE_ETROITE if Ecran.est_etroit() else TAILLE_LARGE
+	var etroit := Ecran.est_etroit()
+	custom_minimum_size = PLACE_ETROITE if etroit else PLACE_LARGE
+	var taille := TAILLE_ETROITE if etroit else TAILLE_LARGE
+	image.offset_left = -SORTIE_A_GAUCHE
+	image.offset_right = taille.x - SORTIE_A_GAUCHE
+	image.offset_top = -taille.y
+	image.offset_bottom = 0.0
 	if vue == null:
 		_construire_la_scene()
-	vue.size = Vector2i(custom_minimum_size * FINESSE)
+	vue.size = Vector2i(taille * FINESSE)
 	if voulu != montre:
 		_poser_le_personnage(fiche, formes)
 		montre = voulu
@@ -171,9 +174,9 @@ func _poser_le_personnage(fiche: DescriptionModele, formes: Array[Node3D]) -> vo
 	_cadrer(1.15, 2.25)
 
 
-# La caméra cadre le buste : du milieu du torse jusqu'au-dessus de la tête (ou du chapeau).
+# La caméra cadre le personnage des cuisses jusqu'au-dessus de la tête (ou du chapeau).
 func _cadrer(cou: float, crane: float) -> void:
-	var bas := cou * 0.58
+	var bas := cou * 0.36
 	var haut := crane + (crane - bas) * 0.05
 	var distance := (haut - bas) * 0.5 / tan(deg_to_rad(ANGLE_CAMERA) * 0.5)
 	camera.position = Vector3(0.0, (haut + bas) * 0.5, distance)

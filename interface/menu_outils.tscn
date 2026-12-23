@@ -52,6 +52,7 @@
 [ext_resource type="PackedScene" uid="uid://dnll2l8iu6g65" path="res://acteurs/ennemis/lanceur_couteaux.tscn" id="58_ennemi"]
 [ext_resource type="PackedScene" uid="uid://bucgc4d25s1tj" path="res://acteurs/ennemis/acrobate.tscn" id="59_ennemi"]
 [ext_resource type="PackedScene" uid="uid://dht8cktr4n4ms" path="res://acteurs/ennemis/diable_en_boite.tscn" id="60_ennemi"]
+[ext_resource type="Script" uid="uid://d3sbxmoslimje" path="res://interface/fond_nuit.gd" id="nuit"]
 
 [node name="MenuOutils" type="CanvasLayer"]
 visible = false
@@ -64,13 +65,14 @@ catalogue_tresors = ExtResource("3_tresors")
 catalogue_sorts = ExtResource("24_sorts")
 coffres = Array[PackedScene]([ExtResource("21_coffre"), ExtResource("22_coffre"), ExtResource("25_coffre"), ExtResource("26_parieur"), ExtResource("27_frere_de_sang"), ExtResource("28_marche_noir"), ExtResource("29_loterie")])
 
-[node name="Fond" type="ColorRect" parent="."]
+[node name="Fond" type="Control" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.65)
+script = ExtResource("nuit")
+force = 0.9
 
 [node name="Defilement" type="ScrollContainer" parent="."]
 anchors_preset = 15

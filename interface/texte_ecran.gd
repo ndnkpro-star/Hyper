@@ -27,12 +27,13 @@ const TAILLE_COMPTEUR: int = 76
 const TAILLE_COMPTEUR_ETROIT: int = 58
 ## Les bandes noires « cinéma » : cette part de la hauteur de l'écran, en haut et en bas.
 const PART_BANDES: float = 0.1
-const COULEUR_CONTOUR := Color(0.06, 0.02, 0.08, 1.0)
 
 var fond := Control.new()
 var boite := VBoxContainer.new()
 var texte := Label.new()
 var sous_titre := Label.new()
+# Un fin trait d'or entre le titre et son sous-titre, qui s'efface aux deux bouts.
+var trait_dore := TextureRect.new()
 var bande_milieu := ColorRect.new()
 var bande_haut := ColorRect.new()
 var bande_bas := ColorRect.new()
@@ -46,6 +47,7 @@ static func titre(depuis: Node, principal: String, second: String, couleur: Colo
 		return null
 	ecran.sous_titre.text = second
 	ecran.sous_titre.visible = not second.is_empty()
+	ecran.trait_dore.visible = ecran.sous_titre.visible
 	ecran._traverser(duree)
 	return ecran
 
@@ -123,12 +125,29 @@ func _construire(principal: String, couleur: Color, taille: int) -> void:
 	fond.add_child(boite)
 	_regler_label(texte, principal, couleur, taille, 14)
 	boite.add_child(texte)
-	_regler_label(sous_titre, "", couleur.lightened(0.45),
+	_preparer_le_trait()
+	_regler_label(sous_titre, "", StyleVerre.SOUS_TITRE,
 		_taille(TAILLE_SOUS_TITRE, TAILLE_SOUS_TITRE_ETROIT), 8)
 	sous_titre.visible = false
 	boite.add_child(sous_titre)
 	# Le texte grandit et rétrécit autour de son centre.
 	texte.resized.connect(func() -> void: texte.pivot_offset = texte.size / 2.0)
+
+
+func _preparer_le_trait() -> void:
+	var degrade := Gradient.new()
+	degrade.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
+	degrade.colors = PackedColorArray(
+		[Color(StyleVerre.DORE, 0.0), StyleVerre.DORE, Color(StyleVerre.DORE, 0.0)])
+	var image := GradientTexture1D.new()
+	image.gradient = degrade
+	trait_dore.texture = image
+	trait_dore.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	trait_dore.custom_minimum_size = Vector2(_taille(520, 340), 2.0)
+	trait_dore.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	trait_dore.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	trait_dore.visible = false
+	boite.add_child(trait_dore)
 
 
 func _regler_label(label: Label, contenu: String, couleur: Color, taille: int,
@@ -140,7 +159,7 @@ func _regler_label(label: Label, contenu: String, couleur: Color, taille: int,
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_font_size_override("font_size", taille)
 	label.add_theme_color_override("font_color", couleur)
-	label.add_theme_color_override("font_outline_color", COULEUR_CONTOUR)
+	label.add_theme_color_override("font_outline_color", StyleVerre.HALO)
 	label.add_theme_constant_override("outline_size", contour)
 
 

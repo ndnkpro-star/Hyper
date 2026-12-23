@@ -21,9 +21,11 @@ const LARGEUR: float = 190.0
 const HAUTEUR: float = 120.0
 const HAUT: float = 204.0
 const MARGE_DROITE: float = 18.0
-const TAILLE_NOMBRE: int = 58
+const TAILLE_NOMBRE: int = 64
 const TAILLE_MOT: int = 20
-const LONGUEUR_BARRE: float = 104.0
+## Le bas des lettres du mot « coups ».
+const BAS_DU_MOT: float = 86.0
+const LONGUEUR_BARRE: float = 84.0
 ## Le battement à chaque coup : le nombre grossit d'un coup, puis reprend sa taille.
 const BATTEMENT: float = 0.45
 const DUREE_BATTEMENT: float = 0.22
@@ -33,12 +35,11 @@ const HAUTEUR_CHUTE: float = 46.0
 ## La couleur monte avec le combo : à partir de tant de coups, cette couleur.
 const PALIERS: Array[int] = [2, 10, 25, 50, 100]
 const COULEURS: Array[Color] = [
-	Color(0.96, 0.93, 0.86), Color(1.0, 0.84, 0.34), Color(1.0, 0.58, 0.18),
+	Color(1.0, 1.0, 1.0), Color(1.0, 0.85, 0.54), Color(1.0, 0.58, 0.18),
 	Color(1.0, 0.3, 0.2), Color(0.86, 0.45, 1.0),
 ]
 const COULEUR_PERDU: Color = Color(0.62, 0.62, 0.66)
 const COULEUR_TOUCHE: Color = Color(0.9, 0.2, 0.2)
-const COULEUR_CONTOUR: Color = Color(0.03, 0.02, 0.04, 0.95)
 
 var joueur: Joueur = null
 ## Les coups portés d'affilée, et le temps (s) qu'il reste pour en porter un autre.
@@ -156,18 +157,14 @@ func _draw() -> void:
 	var echelle := 1.0 + BATTEMENT * _battement * _battement + 0.25 * _eclat
 	_dessiner_nombre(nombre, teinte.lerp(Color.WHITE, 0.6 * _battement), echelle,
 		Vector2.ZERO, -0.05)
-	var bout := Vector2(LARGEUR, 86.0)
-	var police := get_theme_font(&"font", &"Button")
-	draw_string_outline(police, Vector2(0.0, bout.y), "COMBO", HORIZONTAL_ALIGNMENT_RIGHT,
-		LARGEUR, TAILLE_MOT, 6, COULEUR_CONTOUR)
-	draw_string(police, Vector2(0.0, bout.y), "COMBO", HORIZONTAL_ALIGNMENT_RIGHT,
-		LARGEUR, TAILLE_MOT, teinte)
+	StyleVerre.ecrire(self, get_theme_font(&"font", &"Titre"), Vector2(0.0, BAS_DU_MOT), "coups",
+		LARGEUR, TAILLE_MOT, teinte, HORIZONTAL_ALIGNMENT_RIGHT)
 	# Le temps qui reste pour porter un autre coup : une barre qui se vide vers la droite.
 	var reste := clampf(temps_restant / DELAI, 0.0, 1.0)
-	var gauche := LARGEUR - LONGUEUR_BARRE
-	draw_rect(Rect2(gauche - 2.0, bout.y + 8.0, LONGUEUR_BARRE + 4.0, 9.0), COULEUR_CONTOUR)
-	draw_rect(Rect2(LARGEUR - LONGUEUR_BARRE * reste, bout.y + 10.0,
-		LONGUEUR_BARRE * reste, 5.0), teinte)
+	var cadre := Rect2(LARGEUR - LONGUEUR_BARRE, BAS_DU_MOT + 9.0, LONGUEUR_BARRE, 5.0)
+	StyleVerre.dessiner_creux(self, cadre, Color(StyleVerre.CREUX, 0.4))
+	var plein := LONGUEUR_BARRE * reste
+	StyleVerre.remplir_barre(self, Rect2(LARGEUR - plein, cadre.position.y, plein, 5.0), 1.0, teinte)
 
 
 # Le nombre, aligné à droite ; « echelle » le grossit depuis son coin en bas à droite.
@@ -176,8 +173,6 @@ func _dessiner_nombre(valeur: int, couleur: Color, echelle: float, decalage: Vec
 	var police := get_theme_font(&"font", &"Titre")
 	draw_set_transform(Vector2(LARGEUR, 62.0) + decalage, angle, Vector2.ONE * echelle)
 	var base := Vector2(-LARGEUR, 0.0)
-	draw_string_outline(police, base, str(valeur), HORIZONTAL_ALIGNMENT_RIGHT, LARGEUR,
-		TAILLE_NOMBRE, 12, Color(COULEUR_CONTOUR, COULEUR_CONTOUR.a * couleur.a))
-	draw_string(police, base, str(valeur), HORIZONTAL_ALIGNMENT_RIGHT, LARGEUR,
-		TAILLE_NOMBRE, couleur)
+	StyleVerre.ecrire(self, police, base, str(valeur), LARGEUR, TAILLE_NOMBRE, couleur,
+		HORIZONTAL_ALIGNMENT_RIGHT)
 	draw_set_transform(Vector2.ZERO)

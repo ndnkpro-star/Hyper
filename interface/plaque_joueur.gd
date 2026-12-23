@@ -2,7 +2,8 @@ class_name PlaqueJoueur
 extends Control
 ## En haut à gauche de l'écran : le niveau du joueur dans un médaillon (entouré d'un
 ## anneau qui se remplit avec l'expérience), sa barre de vie, son or et son Essence.
-## Tout est dessiné dans _draw() (style Grimoire : fond sombre, bordures dorées).
+## Tout est dessiné dans _draw(). Étape 494 (style « Verre ») : un disque de verre fumé dont le
+## bord d'or se remplit avec l'expérience, une barre fine, et ses points écrits au-dessus.
 ## Les changements sont animés : la vie perdue laisse une traînée claire qui descend
 ## un peu après, un soin fait briller la barre en vert, la barre bat quand il reste peu
 ## de vie, le médaillon brille à chaque niveau, et l'or et l'Essence « sautent ».
@@ -11,15 +12,17 @@ extends Control
 ## restent affichés au hub, dans les menus et près d'un personnage (ou d'un coffre).
 ## Le HUD l'appelle avec brancher(joueur).
 
-## Le médaillon du niveau : son centre, son rayon, et l'épaisseur de l'anneau d'expérience.
+## Le disque du niveau : son centre, son rayon, et l'épaisseur de l'anneau d'expérience.
 const CENTRE_MEDAILLON: Vector2 = Vector2(38.0, 38.0)
-const RAYON_MEDAILLON: float = 28.0
-const EPAISSEUR_ANNEAU: float = 6.0
-## La barre de vie (son côté gauche passe sous le médaillon).
-const CADRE_VIE: Rect2 = Rect2(50.0, 20.0, 262.0, 28.0)
+const RAYON_MEDAILLON: float = 32.0
+const EPAISSEUR_ANNEAU: float = 4.0
+## La barre de vie, à droite du disque ; ses points sont écrits au-dessus.
+const CADRE_VIE: Rect2 = Rect2(82.0, 36.0, 230.0, 13.0)
+const ECART_POINTS: float = 8.0
+const TAILLE_POINTS: int = 20
 ## La ligne de l'or et de l'Essence : où elle commence, et le bas des lettres.
-const DEBUT_RESSOURCES: float = 74.0
-const LIGNE_RESSOURCES: float = 80.0
+const DEBUT_RESSOURCES: float = 82.0
+const LIGNE_RESSOURCES: float = 78.0
 const TAILLE_RESSOURCES: int = 20
 const ECART_RESSOURCES: float = 26.0
 ## Un changement les montre pendant ce temps (s) ; ils apparaissent et s'effacent à cette vitesse
@@ -29,17 +32,9 @@ const VITESSE_APPARITION: float = 7.0
 const VITESSE_EFFACEMENT: float = 2.5
 const ECART_REGARD: float = 0.25
 
-const COULEUR_FOND: Color = Color(0.07, 0.06, 0.09, 0.9)
-const COULEUR_OR_CADRE: Color = Color(0.72, 0.57, 0.25)
-const COULEUR_DORE: Color = Color(0.95, 0.81, 0.42)
-const COULEUR_VIE: Color = Color(0.8, 0.13, 0.15)
-const COULEUR_VIE_BASSE: Color = Color(1.0, 0.3, 0.25)
-const COULEUR_TRAINEE: Color = Color(1.0, 0.86, 0.6)
+const COULEUR_VIE_BASSE: Color = Color(1.0, 0.42, 0.34)
+const COULEUR_TRAINEE: Color = Color(1.0, 0.89, 0.7, 0.85)
 const COULEUR_SOIN: Color = Color(0.45, 1.0, 0.5)
-const COULEUR_EXPERIENCE: Color = Color(0.66, 0.45, 1.0)
-const COULEUR_OR: Color = Color(1.0, 0.82, 0.3)
-const COULEUR_ESSENCE: Color = Color(0.45, 0.85, 1.0)
-const COULEUR_CONTOUR: Color = Color(0.03, 0.02, 0.04, 0.9)
 ## Elle tremble quand on perd au moins cette part de la vie : durée (s), et force (pixels) pour un
 ## petit coup, puis pour un coup qui enlève PART_COUP_FORT de la vie.
 const PART_COUP_MIN: float = 0.01
@@ -81,21 +76,11 @@ var _avant_regard: float = 0.0
 ## Le temps qui passe (en temps réel), pour les battements et les animations.
 var _temps: float = 0.0
 var _dernier_instant: float = 0.0
-## Les boîtes dessinées (fond et remplissage de la barre de vie).
-var _boite_fond: StyleBoxFlat = StyleBoxFlat.new()
-var _boite_plein: StyleBoxFlat = StyleBoxFlat.new()
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size = Vector2(320.0, 92.0)
-	_boite_fond.bg_color = COULEUR_FOND
-	_boite_fond.set_border_width_all(2)
-	_boite_fond.border_color = COULEUR_OR_CADRE
-	_boite_fond.set_corner_radius_all(6)
-	_boite_fond.shadow_color = Color(0.0, 0.0, 0.0, 0.45)
-	_boite_fond.shadow_size = 4
-	_boite_plein.set_corner_radius_all(4)
 	Progression.essence_changee.connect(_quand_essence_change)
 	_essence = Progression.essence()
 	_dernier_instant = Time.get_ticks_msec() / 1000.0
@@ -228,39 +213,32 @@ func _draw() -> void:
 	var x := DEBUT_RESSOURCES
 	if _vue_or > 0.0:
 		# (L'Essence prend sa place, en glissant, quand l'or s'efface.)
-		var fin := _dessiner_ressource(x, "🪙", str(_or), COULEUR_OR, _saut_or, _vue_or)
+		var fin := _dessiner_ressource(x, "🪙", str(_or), StyleVerre.DORE, _saut_or, _vue_or)
 		x += (fin + ECART_RESSOURCES - x) * _vue_or
 	if _vue_essence > 0.0:
 		_dessiner_ressource(
-			x, "💎", str(_essence), COULEUR_ESSENCE, _saut_essence, _vue_essence
+			x, "💎", str(_essence), StyleVerre.ESSENCE, _saut_essence, _vue_essence
 		)
 
 
-# La barre de vie : fond sombre à bordure dorée, traînée claire, remplissage rouge
-# (avec un reflet en haut), lueur verte d'un soin, et le nombre de points au milieu.
+# La barre de vie : un creux dans le verre, la traînée claire, la vie rouge (un reflet en haut), la
+# lueur verte d'un soin, et au-dessus le nombre de points.
 func _dessiner_vie() -> void:
 	var vie_basse := _part_vie < EffetTouche.PART_VIE_BASSE and _vie > 0.0
-	# Vie basse : la bordure bat entre l'or et le rouge, avec les bords de l'écran.
+	# Vie basse : la barre bat, avec les bords de l'écran.
 	var battement := EffetTouche.battement_du_coeur() if vie_basse else 0.0
 	_placer_la_barre(battement)
-	_boite_fond.border_color = COULEUR_OR_CADRE.lerp(COULEUR_VIE_BASSE, battement)
-	draw_style_box(_boite_fond, CADRE_VIE)
-	var interieur := CADRE_VIE.grow(-3.0)
-	if _part_trainee > 0.001:
-		_dessiner_remplissage(interieur, _part_trainee, COULEUR_TRAINEE)
+	StyleVerre.dessiner_creux(self, CADRE_VIE, StyleVerre.LISERE.lerp(COULEUR_VIE_BASSE, battement))
+	if _part_trainee > _part_vie:
+		StyleVerre.remplir_barre(self, CADRE_VIE, _part_trainee, COULEUR_TRAINEE)
 	if _part_vie > 0.001:
-		var couleur := COULEUR_VIE.lerp(COULEUR_VIE_BASSE, battement * 0.6)
-		couleur = couleur.lerp(COULEUR_SOIN, _lueur_soin * 0.7)
-		var rempli := _dessiner_remplissage(interieur, _part_vie, couleur)
-		# Le reflet : une bande claire sur le haut de la barre.
-		draw_rect(Rect2(rempli.position, Vector2(rempli.size.x, 5.0)), Color(1.0, 1.0, 1.0, 0.16))
-	# Le nombre de points de vie, au milieu de la partie visible de la barre.
+		var couleur := StyleVerre.VIE.lerp(COULEUR_VIE_BASSE, battement * 0.6)
+		StyleVerre.remplir_barre(self, CADRE_VIE, _part_vie,
+			couleur.lerp(COULEUR_SOIN, _lueur_soin * 0.7))
 	var texte := "%d / %d" % [roundi(_vie), roundi(_vie_max)]
-	var police := get_theme_font("font", &"Button")
-	var gauche := _debut_visible()
-	var base := Vector2(gauche, CADRE_VIE.end.y - 8.0)
-	_ecrire(police, base, texte, CADRE_VIE.end.x - gauche, 18, Color.WHITE,
-		HORIZONTAL_ALIGNMENT_CENTER)
+	var teinte := Color.WHITE.lerp(COULEUR_VIE_BASSE, battement)
+	StyleVerre.ecrire(self, get_theme_font("font", &"Titre"),
+		CADRE_VIE.position - Vector2(-2.0, ECART_POINTS), texte, -1.0, TAILLE_POINTS, teinte)
 	draw_set_transform(Vector2.ZERO)
 
 
@@ -275,48 +253,27 @@ func _placer_la_barre(battement: float) -> void:
 	draw_set_transform(milieu * (Vector2.ONE - echelle) + ecart, 0.0, echelle)
 
 
-# Le début de la partie visible de la barre de vie (à droite du médaillon, qui la couvre).
-func _debut_visible() -> float:
-	return CENTRE_MEDAILLON.x + RAYON_MEDAILLON + EPAISSEUR_ANNEAU + 2.0
-
-
-# Remplit la barre jusqu'à « part » (0 → 1) de sa partie visible : la partie cachée
-# sous le médaillon est toujours remplie. Renvoie le rectangle rempli.
-func _dessiner_remplissage(interieur: Rect2, part: float, couleur: Color) -> Rect2:
-	_boite_plein.bg_color = couleur
-	var cache := _debut_visible() - interieur.position.x
-	var largeur := cache + (interieur.size.x - cache) * part
-	var rempli := Rect2(interieur.position, Vector2(largeur, interieur.size.y))
-	draw_style_box(_boite_plein, rempli)
-	return rempli
-
-
-# Le médaillon du niveau : l'anneau d'expérience (violet), le disque sombre bordé d'or,
-# le numéro du niveau, et un éclat qui grandit et s'efface à chaque nouveau niveau.
+# Le disque du niveau : du verre fumé, un bord d'or qui se remplit avec l'expérience, le numéro
+# du niveau, et un éclat qui grandit et s'efface à chaque nouveau niveau.
 func _dessiner_medaillon() -> void:
 	var centre := CENTRE_MEDAILLON
-	var rayon_anneau := RAYON_MEDAILLON + EPAISSEUR_ANNEAU * 0.5 + 1.0
 	if _eclat_niveau > 0.0:
-		var grandi := rayon_anneau + (1.0 - _eclat_niveau) * 22.0
-		draw_circle(centre, grandi, Color(COULEUR_DORE, _eclat_niveau * 0.35))
-	draw_circle(centre, rayon_anneau + EPAISSEUR_ANNEAU * 0.5 + 1.0, COULEUR_FOND)
-	draw_arc(centre, rayon_anneau, 0.0, TAU, 48, Color(0.2, 0.16, 0.28), EPAISSEUR_ANNEAU, true)
+		var grandi := RAYON_MEDAILLON + (1.0 - _eclat_niveau) * 24.0
+		draw_circle(centre, grandi, Color(StyleVerre.DORE, _eclat_niveau * 0.35), true, -1.0, true)
+	StyleVerre.dessiner_disque(self, centre, RAYON_MEDAILLON, Color(StyleVerre.LISERE, 0.28),
+		EPAISSEUR_ANNEAU, Color(StyleVerre.DISQUE, 0.86))
 	if _avancement_dessine > 0.005:
 		var debut := -PI / 2.0
 		var fin := debut + TAU * _avancement_dessine
 		var nombre_points := maxi(4, roundi(48 * _avancement_dessine))
-		draw_arc(centre, rayon_anneau, debut, fin, nombre_points, COULEUR_EXPERIENCE,
-			EPAISSEUR_ANNEAU, true)
-	draw_circle(centre, RAYON_MEDAILLON, Color(0.11, 0.09, 0.15))
-	draw_arc(centre, RAYON_MEDAILLON, 0.0, TAU, 48, COULEUR_OR_CADRE.lerp(Color.WHITE,
-		_eclat_niveau * 0.6), 2.0, true)
+		draw_arc(centre, RAYON_MEDAILLON - EPAISSEUR_ANNEAU / 2.0, debut, fin, nombre_points,
+			StyleVerre.DORE.lerp(Color.WHITE, _eclat_niveau * 0.6), EPAISSEUR_ANNEAU, true)
 	var police := get_theme_font("font", &"Titre")
 	var taille := 26 if _niveau < 100 else 20
 	var grossi := 1.0 + _eclat_niveau * 0.35
 	draw_set_transform(centre, 0.0, Vector2(grossi, grossi))
-	var base := Vector2(-RAYON_MEDAILLON, taille * 0.36)
-	_ecrire(police, base, str(_niveau), RAYON_MEDAILLON * 2.0, taille, COULEUR_DORE,
-		HORIZONTAL_ALIGNMENT_CENTER)
+	draw_string(police, Vector2(-RAYON_MEDAILLON, taille * 0.34), str(_niveau),
+		HORIZONTAL_ALIGNMENT_CENTER, RAYON_MEDAILLON * 2.0, taille, Color.WHITE)
 	draw_set_transform(Vector2.ZERO)
 
 
@@ -337,14 +294,7 @@ func _dessiner_ressource(x: float, emoji: String, nombre: String, couleur: Color
 	var milieu := Vector2(x + largeur / 2.0, LIGNE_RESSOURCES - taille * 0.35)
 	draw_set_transform(milieu, 0.0, Vector2(grossi, grossi))
 	var base := Vector2(-largeur / 2.0, taille * 0.35)
-	_ecrire(police, base, nombre, -1.0, taille, Color(couleur.lerp(Color.WHITE, saut * 0.5), vue))
+	StyleVerre.ecrire(self, police, base, nombre, -1.0, taille,
+		Color(couleur.lerp(Color.WHITE, saut * 0.5), vue))
 	draw_set_transform(Vector2.ZERO)
 	return x + largeur
-
-
-# Écrit un texte avec un contour sombre (pour bien le lire sur le jeu).
-func _ecrire(police: Font, base: Vector2, texte: String, largeur: float, taille: int,
-		couleur: Color, alignement := HORIZONTAL_ALIGNMENT_LEFT) -> void:
-	var contour := Color(COULEUR_CONTOUR, COULEUR_CONTOUR.a * couleur.a)
-	draw_string_outline(police, base, texte, alignement, largeur, taille, 5, contour)
-	draw_string(police, base, texte, alignement, largeur, taille, couleur)

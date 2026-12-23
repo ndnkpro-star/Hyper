@@ -10,6 +10,7 @@
 # caméra DU JEU, en petites photos de leur début à leur fin (EFFETS), et le nombre de dessins.
 # Avec « --tenues » (étape 479) : les tenues du héros et les personnages du hub (PhotosTenues).
 # Avec « --ressenti » (étape 491) : l'écran entier pendant les effets « juteux » (PhotosRessenti).
+# Avec « --menus » (étape 494) : tous les écrans de l'interface, debout et couché (PhotosMenus).
 extends Node
 
 const ScriptPartie := preload("res://niveaux/partie.gd")
@@ -127,7 +128,9 @@ func _travailler() -> void:
 		await PhotosTenues.de_la_partie(self)
 	if mots.has("--ressenti"):
 		await PhotosRessenti.tout(self)
-	var a_part := mots.has("--effets") or tenues or mots.has("--ressenti")
+	if mots.has("--menus"):
+		await PhotosMenus.tout(self)
+	var a_part := mots.has("--effets") or tenues or mots.has("--ressenti") or mots.has("--menus")
 	for nom: String in [] if a_part else SCENES[numero]:
 		await _preparer_la_salle(REPERES[nom])
 		await call("_scene_" + nom)

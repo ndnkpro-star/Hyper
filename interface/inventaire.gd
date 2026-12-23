@@ -9,9 +9,9 @@
 class_name Inventaire
 extends TabContainer
 
-const COULEUR_SECTION: Color = Color(1, 0.85, 0.35)
-const COULEUR_TEXTE: Color = Color(0.91, 0.875, 0.8)
-const COULEUR_GRISEE: Color = Color(0.48, 0.45, 0.5)
+const COULEUR_SECTION: Color = StyleVerre.DORE
+const COULEUR_TEXTE: Color = StyleVerre.TEXTE
+const COULEUR_GRISEE: Color = Color(0.5, 0.53, 0.58)
 
 ## Le contenu de l'onglet « Lexique » (donnees/lexique.tres).
 @export var lexique: Lexique

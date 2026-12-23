@@ -37,14 +37,14 @@ const RELANCES_PAR_PARTIE: int = 3
 const DELAI_AVANT_CHOIX: float = 0.7
 # Pendant ce temps, les cartes apparaissent en fondu, à partir de cette opacité.
 const OPACITE_CARTES_DEPART: float = 0.25
-const COULEUR_MORT: Color = Color(0.95, 0.2, 0.2)
-const COULEUR_VICTOIRE: Color = Color(1, 0.85, 0.3)
-const COULEUR_TEXTE: Color = Color(0.91, 0.875, 0.8)
+const COULEUR_MORT: Color = Color(1.0, 0.48, 0.42)
+const COULEUR_VICTOIRE: Color = StyleVerre.DORE
+const COULEUR_TEXTE: Color = StyleVerre.SOUS_TITRE
 # Le bouton « abandonner » du menu Pause (il faut appuyer deux fois pour confirmer).
 const TEXTE_ABANDON: String = "Abandonner la partie"
 const TEXTE_ABANDON_CONFIRMER: String = "Sûr ? Appuie encore pour abandonner"
 # La couleur habituelle des annonces (jaune doré), et leur taille habituelle.
-const COULEUR_ANNONCE: Color = Color(1, 0.85, 0.35)
+const COULEUR_ANNONCE: Color = StyleVerre.DORE
 const TAILLE_ANNONCE: int = 24
 # Or gagné en « vendant » le bonus d'un niveau : 10 × le niveau atteint.
 const OR_PAR_NIVEAU_VENDU: int = 10

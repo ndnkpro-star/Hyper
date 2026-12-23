@@ -31,4 +31,4 @@ seulement les lettres latines (accents compris), des chiffres « alignés » (to
 pour Alegreya, un dessin **agrandi de 16 %** : à la même taille, elle est aussi lisible que la police
 d'avant. Comme elles sont modifiées, la licence leur demande un autre nom (« Hyper ... »).
 
-Elles sont utilisées par le thème `interface/theme_grimoire.tres` (avec la police des emojis en secours).
+Elles sont utilisées par le thème `interface/theme_verre.tres` (avec la police des emojis en secours).

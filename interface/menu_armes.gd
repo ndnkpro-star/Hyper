@@ -19,7 +19,7 @@
 class_name MenuArmes
 extends CanvasLayer
 
-const COULEUR_CHOISIE: Color = Color(1, 0.85, 0.35)
+const COULEUR_CHOISIE: Color = StyleVerre.DORE
 const COULEUR_VERROUILLE: Color = Color(0.55, 0.55, 0.6)
 # Ce qu'on montre à la place du nom d'un coup jamais obtenu (étape 328).
 const COUP_SECRET: String = "???"
@@ -132,13 +132,10 @@ func _montrer_onglet(sorts: bool) -> void:
 		_rafraichir.call_deferred(TEXTE_AIDE)
 
 
-# L'onglet ouvert a son texte doré ; l'autre reprend la couleur du thème.
+# L'onglet ouvert est « enfoncé » : son texte est doré et souligné (variation « Onglet » du thème).
 func _colorer(bouton: Button, choisi: bool) -> void:
-	for nom in ["font_color", "font_focus_color"]:
-		if choisi:
-			bouton.add_theme_color_override(nom, COULEUR_CHOISIE)
-		else:
-			bouton.remove_theme_color_override(nom)
+	bouton.toggle_mode = true
+	bouton.set_pressed_no_signal(choisi)
 
 
 func _choisir_arme(nouvelle_arme: Arme) -> void:
@@ -403,18 +400,10 @@ func _creer_sous_onglet(element: Element) -> Button:
 		else "%s %s" % [Bonus.ICONE_NEUTRE, Bonus.NOM_NEUTRE]
 	)
 	bouton.custom_minimum_size = Vector2(110, 44)
-	bouton.add_theme_font_size_override("font_size", 18)
+	bouton.theme_type_variation = &"SousOnglet"
 	# toggle_mode : le bouton peut rester « enfoncé » (celui de l'onglet ouvert).
 	bouton.toggle_mode = true
 	bouton.button_pressed = element == element_affiche
-	var couleur := COULEUR_CHOISIE
-	if element != null:
-		couleur = element.couleur
-	if element != element_affiche:
-		couleur = COULEUR_VERROUILLE
-	bouton.add_theme_color_override("font_color", couleur)
-	bouton.add_theme_color_override("font_pressed_color", couleur)
-	bouton.add_theme_color_override("font_focus_color", couleur)
 	bouton.pressed.connect(_ouvrir_sous_onglet.bind(element))
 	return bouton
 
@@ -552,11 +541,10 @@ func _decrire(attaque: Attaque) -> String:
 func _creer_bouton(texte: String, choisi: bool) -> Button:
 	var bouton := Button.new()
 	bouton.text = texte
-	bouton.add_theme_font_size_override("font_size", 18)
-	if choisi:
-		bouton.add_theme_color_override("font_color", COULEUR_CHOISIE)
-		bouton.add_theme_color_override("font_focus_color", COULEUR_CHOISIE)
-		bouton.add_theme_color_override("font_hover_color", COULEUR_CHOISIE)
+	# Celui qui est choisi reste enfoncé : il est tout en or.
+	bouton.theme_type_variation = &"SousOnglet"
+	bouton.toggle_mode = true
+	bouton.button_pressed = choisi
 	return bouton
 
 

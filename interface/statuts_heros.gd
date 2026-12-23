@@ -17,8 +17,8 @@ extends Control
 const COTE: float = 16.0
 const ECART: float = 4.0
 ## Où il se place : juste à droite de la barre de vie de la plaque du héros (PlaqueJoueur :
-## plaque à 12 px du bord, barre de vie de x = 50 à 312 et de y = 20 à 48 dans la plaque),
-## les deux lignes centrées sur la hauteur de la barre.
+## plaque à 12 px du bord, barre de vie jusqu'à x = 312 dans la plaque), les deux lignes centrées
+## sur la hauteur de la barre et de ses points.
 const GAUCHE: float = 12.0 + 312.0 + 8.0
 const HAUT: float = 12.0 + 34.0 - COTE - ECART / 2.0
 ## Marge à droite de l'écran ; sur un écran tactile, la place du bouton Pause (rond « II »).
@@ -26,9 +26,11 @@ const MARGE_DROITE: float = 12.0
 const MARGE_DROITE_TACTILE: float = 84.0
 ## Il clignote quand il reste moins de tant de secondes.
 const FIN_PROCHE: float = 1.0
-const COULEUR_CADRE: Color = Color(0.03, 0.02, 0.04, 0.9)
+const COULEUR_CADRE: Color = Color(StyleVerre.HALO, 0.9)
+const ARRONDI: int = 4
 
 var joueur: Joueur = null
+var _boite := StyleBoxFlat.new()
 var _temps: float = 0.0
 ## La barre des boss du HUD (sur un grand écran, elle est sur la même hauteur : on s'arrête avant).
 var _barre_boss: Control = null
@@ -116,18 +118,25 @@ func _dessiner_les_carres(
 		_dessiner_carre(Rect2(coin, Vector2.ONE * COTE), liste[rang], police)
 
 
+# Un carré plein aux coins ronds.
+func _carre(place: Rect2, couleur: Color, arrondi: int) -> void:
+	_boite.bg_color = couleur
+	_boite.set_corner_radius_all(arrondi)
+	draw_style_box(_boite, place)
+
+
 func _dessiner_carre(carre: Rect2, actif: Statuts.StatutActif, police: Font) -> void:
 	var couleur := actif.statut.couleur
 	# Bientôt fini : il clignote.
 	if actif.temps_restant < FIN_PROCHE and sin(_temps * 18.0) < 0.0:
 		couleur.a = 0.35
-	draw_rect(carre.grow(1.5), COULEUR_CADRE)
-	draw_rect(carre, Color(couleur.darkened(0.6), couleur.a))
+	_carre(carre.grow(1.5), COULEUR_CADRE, ARRONDI + 1)
+	_carre(carre, Color(couleur.darkened(0.6), couleur.a), ARRONDI)
 	# La part de temps restant : le carré se vide par le haut.
 	var duree := maxf(actif.statut.duree, actif.temps_restant)
 	var part := clampf(actif.temps_restant / maxf(duree, 0.01), 0.0, 1.0)
 	var hauteur := carre.size.y * part
-	draw_rect(Rect2(carre.position.x, carre.end.y - hauteur, carre.size.x, hauteur), couleur)
+	_carre(Rect2(carre.position.x, carre.end.y - hauteur, carre.size.x, hauteur), couleur, ARRONDI)
 	if actif.statut.cumuls_max > 1 and actif.cumuls > 1:
 		var base := Vector2(carre.position.x, carre.end.y - 3.0)
 		var texte := str(actif.cumuls)
@@ -142,13 +151,13 @@ func _dessiner_retour(carre: Rect2, retour: Dictionary, police: Font) -> void:
 	var couleur: Color = retour["couleur"]
 	var restant: float = retour["restant"]
 	var duree: float = retour["duree"]
-	draw_rect(carre.grow(2.5), COULEUR_CADRE)
-	draw_rect(carre.grow(1.5), couleur.lightened(0.5))
-	draw_rect(carre, couleur.darkened(0.7))
+	_carre(carre.grow(2.5), COULEUR_CADRE, ARRONDI + 2)
+	_carre(carre.grow(1.5), couleur.lightened(0.5), ARRONDI + 1)
+	_carre(carre, couleur.darkened(0.7), ARRONDI)
 	var part := clampf(1.0 - restant / maxf(duree, 0.01), 0.0, 1.0)
 	var hauteur := carre.size.y * part
-	draw_rect(Rect2(carre.position.x, carre.end.y - hauteur, carre.size.x, hauteur),
-		Color(couleur, 0.75))
+	_carre(Rect2(carre.position.x, carre.end.y - hauteur, carre.size.x, hauteur),
+		Color(couleur, 0.75), ARRONDI)
 	var base := Vector2(carre.position.x, carre.end.y - 3.0)
 	var texte := str(ceili(restant))
 	draw_string_outline(police, base, texte, HORIZONTAL_ALIGNMENT_CENTER, carre.size.x, 11, 4,

@@ -106,7 +106,7 @@ func _arriver() -> void:
 	Ressenti.secouer(0.5)
 	if boss.modele_anime != null and boss.modele_anime.description != null:
 		boss.modele_anime.jouer_action(boss.modele_anime.description.anim_sort, 1.0)
-	TexteEcran.titre(self, boss.nom_annonce.to_upper(), boss.sous_titre_entree, couleur,
+	TexteEcran.titre(self, boss.nom_annonce, boss.sous_titre_entree, StyleVerre.DORE,
 		DUREE_PRESENTATION - 1.6)
 
 

@@ -20,7 +20,7 @@ extends Node3D
 
 const COULEUR := Color(0.75, 0.45, 1.0)
 const COULEUR_YEUX := Color(0.88, 0.6, 1.0)
-const TITRE: String = "LE MARCHÉ NOIR"
+const TITRE: String = "Le Marché noir"
 const SOUS_TITRE: String = "Tout a un prix"
 ## L'entrée en scène dure ce temps (s) en tout.
 const DUREE_PRESENTATION: float = 2.6
@@ -131,7 +131,7 @@ func presenter() -> void:
 
 
 func _montrer_le_titre() -> void:
-	TexteEcran.titre(self, TITRE, SOUS_TITRE, COULEUR, DUREE_PRESENTATION - 1.6)
+	TexteEcran.titre(self, TITRE, SOUS_TITRE, StyleVerre.DORE, DUREE_PRESENTATION - 1.6)
 
 
 # Le combat commence : le héros reprend vie, la caméra revient sur lui, la lumière revient.
@@ -198,6 +198,7 @@ func nommer(texte: String, couleur: Color) -> void:
 
 # Taille de police unique (celle des chiffres de dégâts) : la taille à l'écran vient de pixel_size.
 func _creer_le_nom() -> void:
+	nom.font = StyleVerre.police_titres()
 	nom.font_size = ChiffreDegats.POLICE_UNIQUE
 	nom.outline_size = 16
 	nom.pixel_size = TAILLE_LETTRES_NOM

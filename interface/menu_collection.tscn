@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cpjy11cmlkt6k"]
 
 [ext_resource type="Script" uid="uid://bpchfsjni5uu2" path="res://interface/menu_collection.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://d3sbxmoslimje" path="res://interface/fond_nuit.gd" id="nuit"]
 
 [node name="MenuCollection" type="CanvasLayer"]
 visible = false
@@ -8,13 +9,13 @@ process_mode = 3
 layer = 5
 script = ExtResource("1_menu")
 
-[node name="Fond" type="ColorRect" parent="."]
+[node name="Fond" type="Control" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.7)
+script = ExtResource("nuit")
 
 [node name="Defilement" type="ScrollContainer" parent="."]
 anchors_preset = 15

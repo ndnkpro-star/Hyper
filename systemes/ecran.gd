@@ -30,6 +30,8 @@ func _ready() -> void:
 	# Toujours actif, même quand le jeu est en pause (menus).
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_ajouter_police_emojis()
+	# Les panneaux du jeu en verre fumé (étape 494).
+	BoiteVerre.installer()
 	# Tous les boutons du jeu s'écrasent sous le doigt et rebondissent (étape 489).
 	add_child(BoutonsElastiques.new())
 	tactile = _appareil_tactile()
@@ -40,7 +42,7 @@ func _ready() -> void:
 
 # Une « police de secours » : quand une police n'a pas un caractère (un emoji), Godot le
 # cherche dans ses polices de secours. On l'ajoute à la police par défaut de Godot et à
-# toutes celles du thème du jeu (interface/theme_grimoire.tres, qui les a déjà en principe).
+# toutes celles du thème du jeu (interface/theme_verre.tres, qui les a déjà en principe).
 func _ajouter_police_emojis() -> void:
 	var emojis := load(POLICE_EMOJIS) as Font
 	if emojis == null:

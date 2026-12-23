@@ -6,9 +6,9 @@
 class_name TableauFin
 extends RefCounted
 
-const COULEUR_SECTION: Color = Color(1, 0.85, 0.35)
-const COULEUR_TEXTE: Color = Color(0.91, 0.875, 0.8)
-const COULEUR_ESSENCE: Color = Color(0.45, 0.85, 1.0)
+const COULEUR_SECTION: Color = StyleVerre.DORE
+const COULEUR_TEXTE: Color = StyleVerre.TEXTE
+const COULEUR_ESSENCE: Color = StyleVerre.ESSENCE
 # Au-delà de ce nombre de lettres, la valeur d'une ligne peut passer à la ligne.
 const LONGUEUR_AVANT_RETOUR: int = 24
 

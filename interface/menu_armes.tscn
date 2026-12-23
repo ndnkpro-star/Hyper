@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://csqdl0yy0he5" path="res://interface/menu_armes.gd" id="1_menu"]
 [ext_resource type="Resource" uid="uid://5a5elrycdlox" path="res://donnees/armes/catalogue.tres" id="2_catalogue"]
 [ext_resource type="Resource" uid="uid://ltjijswrd4hy" path="res://donnees/sorts/catalogue.tres" id="3_sorts"]
+[ext_resource type="Script" uid="uid://d3sbxmoslimje" path="res://interface/fond_nuit.gd" id="nuit"]
 
 [node name="MenuArmes" type="CanvasLayer"]
 visible = false
@@ -12,13 +13,13 @@ script = ExtResource("1_menu")
 catalogue = ExtResource("2_catalogue")
 catalogue_sorts = ExtResource("3_sorts")
 
-[node name="Fond" type="ColorRect" parent="."]
+[node name="Fond" type="Control" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.7)
+script = ExtResource("nuit")
 
 [node name="Defilement" type="ScrollContainer" parent="."]
 anchors_preset = 15
@@ -56,15 +57,15 @@ theme_override_constants/separation = 12
 alignment = 1
 
 [node name="BoutonArmes" type="Button" parent="Defilement/Centre/Panneau/Boite/Onglets"]
-custom_minimum_size = Vector2(180, 42)
+custom_minimum_size = Vector2(150, 44)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_type_variation = &"Onglet"
 text = "Armes"
 
 [node name="BoutonSorts" type="Button" parent="Defilement/Centre/Panneau/Boite/Onglets"]
-custom_minimum_size = Vector2(180, 42)
+custom_minimum_size = Vector2(150, 44)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_type_variation = &"Onglet"
 text = "Sorts"
 
 [node name="PageArmes" type="VBoxContainer" parent="Defilement/Centre/Panneau/Boite"]

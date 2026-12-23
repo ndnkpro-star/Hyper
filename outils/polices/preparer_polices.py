@@ -1,11 +1,15 @@
-# Prépare les polices du thème Grimoire : une graisse fixe, les caractères latins,
-# chiffres alignés (Alegreya), et Alegreya agrandie (unitsPerEm plus petit).
+# Prépare les 3 polices de l'interface (style « Verre », étape 494) : une graisse fixe, seulement les
+# caractères latins, des chiffres alignés, et au besoin un dessin agrandi (unitsPerEm plus petit).
+#   preparer_polices.py <dossier des polices d'origine> <dossier de sortie> <titres> <texte>
+#   ex. preparer_polices.py ~/polices interface/polices chronique mulish
+# Changer l'écriture du jeu = relancer cette commande avec un autre nom (les fichiers gardent le
+# même nom, donc rien d'autre ne change). Les polices d'origine viennent de Google Fonts (OFL).
 import sys
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 from fontTools import subset
 
-ENTREE, SORTIE = sys.argv[1], sys.argv[2]
+ENTREE, SORTIE, TITRES, TEXTE = sys.argv[1:5]
 UNICODES = list(range(0x20, 0x7F)) + list(range(0xA0, 0x180)) + [
     0x192, 0x2C6, 0x2DC, 0x2013, 0x2014, 0x2018, 0x2019, 0x201A, 0x201C, 0x201D, 0x201E,
     0x2020, 0x2021, 0x2022, 0x2026, 0x2030, 0x2039, 0x203A, 0x20AC, 0x2122, 0x2212,
@@ -13,9 +17,52 @@ UNICODES = list(range(0x20, 0x7F)) + list(range(0xA0, 0x180)) + [
 ]
 
 
-def preparer(source, graisse, cible, famille, style, agrandir=1.0, chiffres_alignes=False):
+# Les écritures connues : fichier d'origine, réglages de la police variable (vide = police fixe),
+# agrandissement (pour que le texte prenne la même place qu'avec les autres), chiffres à aligner.
+ECRITURES_TITRES = {
+    "chronique": ("Texturina.ttf", {"wght": 600, "opsz": 12}, 1.08, True),
+    "calame": ("Calame.ttf", {}, 1.08, True),
+    "legende": ("Marcellus.ttf", {}, 1.04, True),
+    "cinzel": ("Cinzel.ttf", {"wght": 700}, 1.0, False),
+}
+# Pour le texte : le fichier, la graisse normale, la graisse des mots importants, l'agrandissement.
+ECRITURES_TEXTE = {
+    "mulish": ("Mulish.ttf", 600, 850, 1.0, True),
+    "alegreya": ("Alegreya.ttf", 500, 700, 1.16, True),
+}
+
+
+# Les flèches (le Blizzard de la Valseuse, l'aide des commandes) n'existent pas dans toutes les
+# polices : on emprunte alors celles d'Alegreya, à la bonne échelle.
+FLECHES = [0x2190, 0x2191, 0x2192, 0x2193]
+
+
+def emprunter_les_fleches(police, graisse):
+    if "glyf" not in police or all(code in police.getBestCmap() for code in FLECHES):
+        return
+    autre = instancer.instantiateVariableFont(TTFont(ENTREE + "/Alegreya.ttf"), {"wght": graisse})
+    echelle = 1.16 * police["head"].unitsPerEm / autre["head"].unitsPerEm
+    for code in FLECHES:
+        nom, source = "fleche%x" % code, autre.getBestCmap()[code]
+        dessin = autre["glyf"][source]
+        dessin.coordinates.scale((echelle, echelle))
+        dessin.coordinates.toInt()
+        dessin.program = None
+        dessin.removeHinting()
+        dessin.recalcBounds(autre["glyf"])
+        police.setGlyphOrder(police.getGlyphOrder() + [nom])
+        police["glyf"].glyphs[nom] = dessin
+        police["hmtx"][nom] = (round(autre["hmtx"][source][0] * echelle), dessin.xMin)
+        for table in police["cmap"].tables:
+            if table.isUnicode():
+                table.cmap[code] = nom
+
+
+def preparer(source, axes, cible, famille, style, agrandir=1.0, chiffres_alignes=False):
     police = TTFont(source)
-    police = instancer.instantiateVariableFont(police, {"wght": graisse})
+    if axes:
+        police = instancer.instantiateVariableFont(police, axes)
+    emprunter_les_fleches(police, 500)
     if chiffres_alignes and "GSUB" in police:
         # Les chiffres « alignés » (lnum) remplacent les chiffres « elzéviriens » par défaut.
         gsub = police["GSUB"].table
@@ -58,6 +105,10 @@ def preparer(source, graisse, cible, famille, style, agrandir=1.0, chiffres_alig
     print(cible, police["head"].unitsPerEm)
 
 
-preparer(ENTREE + "/Alegreya.ttf", 500, SORTIE + "/texte.ttf", "Hyper Texte", "Regular", 1.16, True)
-preparer(ENTREE + "/Alegreya.ttf", 700, SORTIE + "/texte_gras.ttf", "Hyper Texte", "Bold", 1.16, True)
-preparer(ENTREE + "/Cinzel.ttf", 700, SORTIE + "/titres.ttf", "Hyper Titres", "Bold")
+fichier, axes, taille, alignes = ECRITURES_TITRES[TITRES]
+preparer(ENTREE + "/" + fichier, axes, SORTIE + "/titres.ttf", "Hyper Titres", "Bold", taille, alignes)
+fichier, normal, gras, taille, alignes = ECRITURES_TEXTE[TEXTE]
+preparer(ENTREE + "/" + fichier, {"wght": normal}, SORTIE + "/texte.ttf", "Hyper Texte", "Regular",
+         taille, alignes)
+preparer(ENTREE + "/" + fichier, {"wght": gras}, SORTIE + "/texte_gras.ttf", "Hyper Texte", "Bold",
+         taille, alignes)

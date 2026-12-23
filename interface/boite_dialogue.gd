@@ -7,15 +7,28 @@
 # Sur un écran étroit, la boîte est moins large et on peut la faire défiler du doigt.
 # Étape 492 : si un personnage parle (« personnage », ou « formes » s'il n'a pas de modèle 3D),
 # il est montré en 3D et animé à gauche de son texte (PortraitDialogue).
+# Étape 494 (style « Verre ») : la boîte de celui qui parle est alors en bas de l'écran, lui dépasse
+# au-dessus d'elle, et on voit bien le jeu derrière ; deux ou trois réponses courtes sont côte à
+# côte. Sans personnage, la boîte reste au milieu, sur un fond plus sombre.
 class_name BoiteDialogue
 extends CanvasLayer
 
-# Largeur du contenu, au plus ; et la place prise par les marges (panneau + écran).
+# Largeur du contenu, au plus (seul, puis avec un personnage) ; et la place prise par les marges
+# (panneau + écran).
 const LARGEUR_MAX: float = 560.0
+const LARGEUR_MAX_PERSONNAGE: float = 660.0
 const MARGES: float = 80.0
 ## Au-delà de ce nombre de lettres, c'est une liste à lire (le bestiaire de Zango) : elle prend
 ## toute la largeur, sans portrait.
 const TEXTE_LONG: int = 280
+
+## Le fond sombre derrière la boîte : quand quelqu'un parle, sinon.
+const FORCE_FOND_PERSONNAGE: float = 0.3
+const FORCE_FOND: float = 0.8
+## Des réponses côte à côte : au plus tant, et la place d'une lettre et des bords d'un bouton.
+const REPONSES_COTE_A_COTE: int = 3
+const LARGEUR_LETTRE: float = 10.5
+const BORDS_BOUTON: float = 40.0
 
 ## Qui parle : la fiche de son modèle 3D (vide = personne, seulement du texte)...
 var personnage: DescriptionModele = null
@@ -25,10 +38,12 @@ var portrait := PortraitDialogue.new()
 # La fonction à appeler quand un choix est fait.
 var rappel: Callable = Callable()
 
-@onready var boite: VBoxContainer = $Defilement/Centre/Panneau/Boite
-@onready var titre: Label = $Defilement/Centre/Panneau/Boite/Haut/Paroles/Titre
-@onready var message: Label = $Defilement/Centre/Panneau/Boite/Haut/Paroles/Message
-@onready var liste_choix: VBoxContainer = $Defilement/Centre/Panneau/Boite/Choix
+@onready var boite: VBoxContainer = $Defilement/Marges/Centre/Panneau/Boite
+@onready var titre: Label = $Defilement/Marges/Centre/Panneau/Boite/Haut/Paroles/Titre
+@onready var message: Label = $Defilement/Marges/Centre/Panneau/Boite/Haut/Paroles/Message
+@onready var fond: FondNuit = $Fond
+@onready var marges: MarginContainer = $Defilement/Marges
+@onready var liste_choix: BoxContainer = $Defilement/Marges/Centre/Panneau/Boite/Choix
 
 
 func _ready() -> void:
@@ -42,13 +57,13 @@ func montrer(
 	texte_titre: String, texte_message: String, choix: PackedStringArray, quand_choisi: Callable
 ) -> void:
 	rappel = quand_choisi
-	boite.custom_minimum_size.x = minf(LARGEUR_MAX, Ecran.largeur() - MARGES)
 	titre.text = texte_titre
 	message.text = texte_message
 	if texte_message.length() > TEXTE_LONG:
 		portrait.arreter()
 	else:
 		portrait.montrer(personnage, formes, texte_message)
+	_placer_la_boite(portrait.visible)
 	var cote := HORIZONTAL_ALIGNMENT_LEFT if portrait.visible else HORIZONTAL_ALIGNMENT_CENTER
 	titre.horizontal_alignment = cote
 	message.horizontal_alignment = cote
@@ -59,16 +74,40 @@ func montrer(
 		var bouton := Button.new()
 		bouton.text = choix[i]
 		bouton.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		bouton.custom_minimum_size = Vector2(0, 48)
+		bouton.custom_minimum_size = Vector2(0, 50)
+		bouton.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		# De une à deux réponses : la première est la plus attendue, elle est en or.
+		if i == 0 and choix.size() <= 2:
+			bouton.theme_type_variation = &"BoutonPrincipal"
 		bouton.add_theme_font_size_override("font_size", 19)
 		# bind() : le bouton saura quel numéro de choix il est.
 		bouton.pressed.connect(_choisir.bind(i))
 		liste_choix.add_child(bouton)
+	liste_choix.vertical = not _tiennent_cote_a_cote(choix)
 	if not Reseau.choix_sans_pause():
 		get_tree().paused = true
 	visible = true
 	if liste_choix.get_child_count() > 0:
 		(liste_choix.get_child(0) as Button).grab_focus.call_deferred()
+
+
+# Celui qui parle : la boîte en bas de l'écran, large. Personne : au milieu.
+func _placer_la_boite(quelqu_un: bool) -> void:
+	var maximum := LARGEUR_MAX_PERSONNAGE if quelqu_un else LARGEUR_MAX
+	boite.custom_minimum_size.x = minf(maximum, Ecran.largeur() - MARGES)
+	marges.size_flags_vertical = Control.SIZE_EXPAND | Control.SIZE_SHRINK_END if quelqu_un \
+		else Control.SIZE_EXPAND_FILL
+	fond.force = FORCE_FOND_PERSONNAGE if quelqu_un else FORCE_FOND
+
+
+func _tiennent_cote_a_cote(choix: PackedStringArray) -> bool:
+	if choix.size() < 2 or choix.size() > REPONSES_COTE_A_COTE:
+		return false
+	var place := boite.custom_minimum_size.x / choix.size() - 10.0
+	for texte in choix:
+		if texte.length() * LARGEUR_LETTRE + BORDS_BOUTON > place:
+			return false
+	return true
 
 
 # Un choix est fait : la boîte se ferme, puis on prévient qui l'a ouverte. Si elle n'a pas

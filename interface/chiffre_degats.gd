@@ -34,7 +34,7 @@ const DEGATS_NORMAUX: float = 20.0
 const DEGATS_ENORMES: float = 150.0
 const TAILLE_MAX: float = 2.2
 ## Un coup sans élément (blanc) devient de plus en plus doré quand il est gros.
-const COULEUR_GROS_COUP: Color = Color(1.0, 0.8, 0.32)
+const COULEUR_GROS_COUP: Color = Color(1.0, 0.85, 0.54)
 ## À partir de ces dégâts, l'étoile s'ouvre derrière le chiffre ; sa demi-largeur (m) ; et pas deux
 ## étoiles à moins de ce temps (ms) l'une de l'autre (attaques à plusieurs frappes).
 const DEGATS_ETOILE: float = 100.0
@@ -134,6 +134,7 @@ static func _lancer(chiffre: ChiffreDegats, cible: Node3D) -> void:
 func _ready() -> void:
 	billboard = BaseMaterial3D.BILLBOARD_ENABLED  # toujours tourné vers la caméra
 	no_depth_test = true  # visible même derrière un mur
+	font = StyleVerre.police_titres()
 	font_size = POLICE_UNIQUE
 	outline_size = roundi(10.0 * POLICE_UNIQUE / TAILLE_POLICE)
 	# La taille à l'écran = font_size × pixel_size : même résultat qu'avant, police unique.

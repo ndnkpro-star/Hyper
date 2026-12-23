@@ -166,3 +166,5 @@ func equiper_speciale(speciale: SpecialeArme) -> void:
 	recharge_speciale = speciale.recharge
 	coups_recharge_speciale = speciale.coups_pour_recharge
 	sorte_speciale = speciale.sorte
+	# Son image, sur le bouton de l'écran tactile (étape 494).
+	icone_speciale = speciale.icone

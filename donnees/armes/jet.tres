@@ -113,6 +113,7 @@ attaque_chargee = SubResource("Resource_kunai_explosif")
 duree_charge = 0.5
 attaque_speciale = SubResource("Resource_piege")
 recharge_speciale = 5.0
+icone_speciale = "🪤"
 speciales = Array[ExtResource("13_speciale")]([ExtResource("16_substitution")])
 taille_lame = Vector3(0.06, 0.04, 0.4)
 couleur_lame = Color(0.5, 0.53, 0.6, 1)

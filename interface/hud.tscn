@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://l1r3wvwsj31k" path="res://interface/compteur_combo.gd" id="31_combo"]
 [ext_resource type="Script" uid="uid://d1s114277nrtw" path="res://interface/effet_touche.gd" id="32_touche"]
 [ext_resource type="Shader" uid="uid://fnrad2whpgsy" path="res://interface/effet_touche.gdshader" id="33_touche"]
+[ext_resource type="Script" uid="uid://d3sbxmoslimje" path="res://interface/fond_nuit.gd" id="nuit"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_touche"]
 shader = ExtResource("33_touche")
@@ -55,7 +56,7 @@ offset_left = 12.0
 offset_top = 108.0
 offset_right = 332.0
 offset_bottom = 132.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.024, 0.043, 0.071, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 16
 mouse_filter = 2
@@ -99,7 +100,7 @@ offset_top = -184.0
 offset_right = 716.0
 offset_bottom = -16.0
 grow_vertical = 0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.024, 0.043, 0.071, 1)
 theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 16
 text = "Se déplacer : ZQSD, flèches ou stick gauche
@@ -134,8 +135,7 @@ offset_top = 90.0
 offset_right = -340.0
 offset_bottom = 160.0
 grow_horizontal = 2
-theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_type_variation = &"Titre"
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
@@ -173,14 +173,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Fond" type="ColorRect" parent="EcranNiveau"]
+[node name="Fond" type="Control" parent="EcranNiveau"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.05, 0.02, 0.12, 0.7)
+script = ExtResource("nuit")
 
 [node name="Defilement" type="ScrollContainer" parent="EcranNiveau"]
 layout_mode = 1
@@ -232,7 +232,7 @@ text = "Relancer"
 custom_minimum_size = Vector2(220, 52)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_colors/font_color = Color(1, 0.82, 0.25, 1)
+theme_override_colors/font_color = Color(0.941, 0.804, 0.518, 1)
 theme_override_font_sizes/font_size = 20
 text = "Prendre de l'or à la place"
 
@@ -267,14 +267,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Fond" type="ColorRect" parent="EcranFin"]
+[node name="Fond" type="Control" parent="EcranFin"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.75)
+script = ExtResource("nuit")
 
 [node name="Defilement" type="ScrollContainer" parent="EcranFin"]
 layout_mode = 1
@@ -338,14 +338,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Fond" type="ColorRect" parent="EcranPause"]
+[node name="Fond" type="Control" parent="EcranPause"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.6)
+script = ExtResource("nuit")
+force = 0.9
 
 [node name="Defilement" type="ScrollContainer" parent="EcranPause"]
 layout_mode = 1
@@ -538,6 +539,6 @@ text = "Reprendre"
 custom_minimum_size = Vector2(240, 44)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_colors/font_color = Color(1, 0.55, 0.5, 1)
+theme_override_colors/font_color = Color(1, 0.6, 0.54, 1)
 theme_override_font_sizes/font_size = 18
 text = "Abandonner la partie"

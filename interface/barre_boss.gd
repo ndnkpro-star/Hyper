@@ -11,7 +11,8 @@ extends Control
 ## - un ennemi du groupe GROUPE (ex. un boss posé avec le menu des outils de la salle d'essai) ;
 ## - M le Maudit ;
 ## - un Boss dans la salle du boss du monde (pas ses invocations), même en coop (miroirs).
-## Tout est dessiné dans _draw() (style de la plaque du héros : fond sombre, bordure dorée).
+## Tout est dessiné dans _draw() (étape 494, comme la plaque du héros : une barre fine dans un creux
+## de verre, le nom en or au-dessus, la part de vie qui reste à droite du nom).
 
 const GROUPE: StringName = &"barre_boss"
 const INTERVALLE_RECHERCHE: float = 0.3
@@ -29,18 +30,16 @@ const HAUT_ETROIT_SOUS_COMPTEUR: float = 136.0
 const MARGE_ETROIT: float = 16.0
 ## À droite, sur un écran tactile : la place du bouton Pause (rond « II » en haut à droite).
 const MARGE_DROITE_TACTILE: float = 84.0
-const HAUTEUR_NOM: float = 22.0
+const HAUTEUR_NOM: float = 24.0
+const HAUTEUR_BARRE: float = 14.0
+const TAILLE_NOM: int = 22
+const TAILLE_PART: int = 15
 const ATTENTE_TRAINEE: float = 0.35
 const VITESSE_TRAINEE: float = 0.6
 const DUREE_APPARITION: float = 0.35
 
-const COULEUR_FOND: Color = Color(0.07, 0.06, 0.09, 0.9)
-const COULEUR_OR_CADRE: Color = Color(0.72, 0.57, 0.25)
-const COULEUR_NOM: Color = Color(0.95, 0.81, 0.42)
-const COULEUR_VIE: Color = Color(0.62, 0.1, 0.14)
-const COULEUR_COLERE: Color = Color(1.0, 0.18, 0.1)
-const COULEUR_TRAINEE: Color = Color(1.0, 0.86, 0.6)
-const COULEUR_CONTOUR: Color = Color(0.03, 0.02, 0.04, 0.9)
+const COULEUR_COLERE: Color = Color(1.0, 0.45, 0.16)
+const COULEUR_TRAINEE: Color = Color(1.0, 0.89, 0.7, 0.85)
 
 var boss: Ennemi = null
 var _nom: String = ""
@@ -54,19 +53,10 @@ var _apparition: float = 0.0
 var _avant_recherche: float = 0.0
 var _temps: float = 0.0
 var _dernier_instant: float = 0.0
-var _boite_fond: StyleBoxFlat = StyleBoxFlat.new()
-var _boite_plein: StyleBoxFlat = StyleBoxFlat.new()
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_boite_fond.bg_color = COULEUR_FOND
-	_boite_fond.set_border_width_all(2)
-	_boite_fond.border_color = COULEUR_OR_CADRE
-	_boite_fond.set_corner_radius_all(6)
-	_boite_fond.shadow_color = Color(0.0, 0.0, 0.0, 0.45)
-	_boite_fond.shadow_size = 4
-	_boite_plein.set_corner_radius_all(4)
 	_dernier_instant = Time.get_ticks_msec() / 1000.0
 	# Différé : la nouvelle taille de l'écran est alors bien connue.
 	Ecran.disposition_changee.connect(_se_placer, CONNECT_DEFERRED)
@@ -163,36 +153,19 @@ static func montre_le_boss(ennemi: Ennemi) -> bool:
 
 
 func _draw() -> void:
-	var police := get_theme_font("font", &"Button")
-	# Le nom du boss, centré au-dessus de la barre.
-	var base_nom := Vector2(0.0, HAUTEUR_NOM - 4.0)
-	draw_string_outline(police, base_nom, _nom, HORIZONTAL_ALIGNMENT_CENTER, size.x, 20, 5,
-		COULEUR_CONTOUR)
-	draw_string(police, base_nom, _nom, HORIZONTAL_ALIGNMENT_CENTER, size.x, 20, COULEUR_NOM)
-	# La barre : fond sombre bordé d'or (qui bat en rouge pendant la colère), traînée, vie.
-	var cadre := Rect2(0.0, HAUTEUR_NOM + 2.0, size.x, HAUTEUR - HAUTEUR_NOM - 4.0)
+	# Le nom du boss, centré au-dessus de la barre ; à droite, la part de vie qui reste.
+	StyleVerre.ecrire(self, get_theme_font("font", &"Titre"), Vector2(0.0, HAUTEUR_NOM - 4.0), _nom,
+		size.x, TAILLE_NOM, StyleVerre.DORE, HORIZONTAL_ALIGNMENT_CENTER)
+	StyleVerre.ecrire(self, get_theme_font("font", &"CartePrix"), Vector2(0.0, HAUTEUR_NOM - 4.0),
+		"%d %%" % ceili(_part_vie * 100.0), size.x, TAILLE_PART, StyleVerre.TEXTE,
+		HORIZONTAL_ALIGNMENT_RIGHT)
+	# La barre : son bord bat pendant la colère.
+	var cadre := Rect2(1.0, HAUTEUR_NOM + 6.0, size.x - 2.0, HAUTEUR_BARRE)
 	var battement := 0.5 + 0.5 * sin(_temps * 6.0) if _en_colere else 0.0
-	_boite_fond.border_color = COULEUR_OR_CADRE.lerp(COULEUR_COLERE, battement)
-	draw_style_box(_boite_fond, cadre)
-	var interieur := cadre.grow(-3.0)
-	if _part_trainee > 0.001:
-		_remplir(interieur, _part_trainee, COULEUR_TRAINEE)
+	StyleVerre.dessiner_creux(self, cadre, StyleVerre.LISERE.lerp(COULEUR_COLERE, battement))
+	if _part_trainee > _part_vie:
+		StyleVerre.remplir_barre(self, cadre, _part_trainee, COULEUR_TRAINEE)
 	if _part_vie > 0.001:
 		var couleur := COULEUR_COLERE.lerp(Color.WHITE, battement * 0.15) if _en_colere \
-			else COULEUR_VIE
-		var rempli := _remplir(interieur, _part_vie, couleur)
-		# Le reflet : une bande claire sur le haut de la barre.
-		draw_rect(Rect2(rempli.position, Vector2(rempli.size.x, 4.0)), Color(1, 1, 1, 0.16))
-	# Le pourcentage de vie restant, au milieu.
-	var texte := "%d %%" % ceili(_part_vie * 100.0)
-	var base := Vector2(0.0, cadre.end.y - 7.0)
-	draw_string_outline(police, base, texte, HORIZONTAL_ALIGNMENT_CENTER, size.x, 15, 4,
-		COULEUR_CONTOUR)
-	draw_string(police, base, texte, HORIZONTAL_ALIGNMENT_CENTER, size.x, 15, Color.WHITE)
-
-
-func _remplir(interieur: Rect2, part: float, couleur: Color) -> Rect2:
-	_boite_plein.bg_color = couleur
-	var rempli := Rect2(interieur.position, Vector2(interieur.size.x * part, interieur.size.y))
-	draw_style_box(_boite_plein, rempli)
-	return rempli
+			else StyleVerre.VIE
+		StyleVerre.remplir_barre(self, cadre, _part_vie, couleur)

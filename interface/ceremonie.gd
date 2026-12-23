@@ -49,8 +49,8 @@ const PRIX: Array[Dictionary] = [
 ]
 const PERSONNE: String = "Personne cette fois-ci"
 # La scène 3D.
-const COULEUR_OR: Color = Color(1.0, 0.82, 0.35)
-const COULEUR_FOND: Color = Color(0.05, 0.04, 0.09)
+const COULEUR_OR: Color = StyleVerre.DORE
+const COULEUR_FOND: Color = Color(0.047, 0.051, 0.063)
 const HAUTEUR_PODIUM: float = 0.5
 const RAYON_PODIUM: float = 1.0
 const PROFONDEUR_DEPART: float = 2.2

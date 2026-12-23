@@ -8,9 +8,8 @@ extends Control
 
 ## Son bord est penché : le haut est en avance sur le bas (part de la hauteur de l'écran).
 const PENTE: float = 0.25
-const FOND := Color(0.035, 0.05, 0.1)
-const FOND_CLAIR := Color(0.085, 0.12, 0.21)
-const DORE := Color(0.94, 0.8, 0.52)
+const FOND := Color(0.047, 0.051, 0.063)
+const FOND_CLAIR := Color(0.137, 0.141, 0.165)
 ## Une lame plus fine et transparente passe devant lui, à cette distance (pixels).
 const LARGEUR_LAME: float = 74.0
 const ECART_LAME: float = 16.0
@@ -60,13 +59,13 @@ func _dessiner_le_verre(gauche: float, droite: float, bord: float) -> void:
 # Son liseré d'or, un trait plus fin à l'intérieur, et la lame transparente à l'extérieur.
 # « sens » : 1 si l'extérieur est à droite du bord, -1 s'il est à gauche.
 func _dessiner_le_liseret(bord: float, sens: float) -> void:
-	_trait_penche(bord, DORE, 3.0)
-	_trait_penche(bord - 12.0 * sens, Color(DORE, 0.4), 1.0)
+	_trait_penche(bord, StyleVerre.DORE, 3.0)
+	_trait_penche(bord - 12.0 * sens, Color(StyleVerre.DORE, 0.4), 1.0)
 	var pres := bord + ECART_LAME * sens
 	var loin := pres + LARGEUR_LAME * sens
 	var verre := Color(FOND_CLAIR, 0.55)
 	_bande(minf(pres, loin), maxf(pres, loin), verre, verre)
-	_trait_penche(loin, Color(DORE, 0.7), 1.5)
+	_trait_penche(loin, Color(StyleVerre.DORE, 0.7), 1.5)
 
 
 # Une bande penchée, de « gauche » à « droite » (positions en bas de l'écran).
