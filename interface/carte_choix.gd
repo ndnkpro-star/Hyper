@@ -49,6 +49,8 @@ const DUREE_SURVOL: float = 0.12
 const DUREE_REFLET: float = 0.6
 ## Le reflet de lumière : sa largeur (en pixels) et sa couleur (très transparente).
 const LARGEUR_REFLET: float = 70.0
+## Un bout du reflet plus petit que cela (pixels carrés) ne se voit pas : on ne le dessine pas.
+const AIRE_MIN_REFLET: float = 4.0
 const COULEUR_REFLET: Color = Color(1.0, 0.95, 0.8, 0.09)
 ## Teinte d'une carte éteinte (déjà achetée, pas assez d'or).
 const TEINTE_ETEINTE: Color = Color(0.62, 0.6, 0.66)
@@ -314,9 +316,19 @@ func _dessiner_reflet() -> void:
 		Vector2(2.0, 2.0), Vector2(size.x - 2.0, 2.0),
 		Vector2(size.x - 2.0, size.y - 2.0), Vector2(2.0, size.y - 2.0),
 	])
-	# On ne garde que la partie de la bande qui est sur la carte.
+	# On ne garde que la partie de la bande qui est sur la carte. Quand elle ne touche que le coin,
+	# ce morceau n'est qu'un trait : Godot ne sait pas le dessiner (étape 499).
 	for morceau: PackedVector2Array in Geometry2D.intersect_polygons(bande, cadre):
-		draw_colored_polygon(morceau, COULEUR_REFLET)
+		if _aire(morceau) >= AIRE_MIN_REFLET:
+			draw_colored_polygon(morceau, COULEUR_REFLET)
+
+
+# La surface d'une forme sans creux (en pixels carrés).
+func _aire(forme: PackedVector2Array) -> float:
+	var total := 0.0
+	for i in forme.size():
+		total += forme[i].cross(forme[(i + 1) % forme.size()])
+	return absf(total) / 2.0
 
 
 func _choisir() -> void:
