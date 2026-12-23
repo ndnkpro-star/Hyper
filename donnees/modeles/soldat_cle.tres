@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://dixr0n1ukwxby"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/creatures/soldat_cle.glb"
+moment_du_coup = 0.47
+anim_repos = "Repos"
+anim_marche = "Marche"
+anim_course = "Marche"
+vitesse_marche = 3.6
+vitesse_course = 3.6
+anim_roulade = ""
+anim_touche = "Touche"
+anim_mort = "Mort"
+anim_taille = "Sabre"
+anim_balayage = "Sabre"
+anim_estoc = "Sabre"
+anim_tournoiement = "Sabre"
+anim_lancer = "Sabre"
+anim_ecrasement = "Sabre"
+anim_coup_de_poing = "Sabre"
+anim_sort = "Sabre"

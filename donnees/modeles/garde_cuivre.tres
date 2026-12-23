@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://bblgancln6syy"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/creatures/garde_cuivre.glb"
+moment_du_coup = 0.47
+anim_repos = "Repos"
+anim_marche = "Marche"
+anim_course = "Marche"
+vitesse_marche = 1.6
+vitesse_course = 1.6
+anim_roulade = ""
+anim_touche = "Touche"
+anim_mort = "Mort"
+anim_taille = "Hallebarde"
+anim_balayage = "Hallebarde"
+anim_estoc = "Hallebarde"
+anim_tournoiement = "Hallebarde"
+anim_lancer = "Hallebarde"
+anim_ecrasement = "Hallebarde"
+anim_coup_de_poing = "Hallebarde"
+anim_sort = "Hallebarde"

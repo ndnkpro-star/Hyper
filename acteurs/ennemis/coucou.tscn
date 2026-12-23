@@ -3,8 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://bqvwqinvm7xqx" path="res://acteurs/ennemis/ennemi.tscn" id="1_base"]
 [ext_resource type="Script" uid="uid://b3wnqs51ngghc" path="res://acteurs/ennemis/coucou.gd" id="2_script"]
 [ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="3_attaque"]
-[ext_resource type="Script" uid="uid://bqwel2xu8p26e" path="res://systemes/visuel/ennemis/corps_provisoire.gd" id="4_corps"]
 [ext_resource type="PackedScene" uid="uid://bc01d1m2g3x70" path="res://acteurs/projectiles/rouage.tscn" id="6_projectile"]
+[ext_resource type="Resource" uid="uid://b4n1032wb3ar5" path="res://donnees/modeles/coucou.tres" id="20_modele"]
 
 [sub_resource type="Resource" id="Attaque_rouages"]
 script = ExtResource("3_attaque")
@@ -28,7 +28,7 @@ size = Vector3(1, 2.2, 0.6)
 
 [node name="Coucou" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
-modele = null
+modele = ExtResource("20_modele")
 couleur = Color(1, 1, 1, 1)
 vitesse = 0.0
 attaque = SubResource("Attaque_rouages")
@@ -50,8 +50,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 maximum = 72.0
 
 [node name="Statuts" parent="."]
-hauteur_textes = 2.75
-
-[node name="CorpsProvisoire" type="Node" parent="."]
-script = ExtResource("4_corps")
-nom = &"coucou"
+hauteur_textes = 2.95

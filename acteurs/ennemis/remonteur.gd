@@ -11,6 +11,9 @@ extends Ennemi
 
 const COULEUR_CERCLE := Color(1.0, 0.78, 0.3)
 const ALLURE_DECOURAGE: float = 0.5
+# Les animations de son modèle (étape 480) : un tour de sa grande clé, et quand il se décourage.
+const ANIM_REMONTAGE: String = "Tourne_la_cle"
+const ANIM_DECOURAGE: String = "Decourage"
 
 ## Il remonte un automate à moins de cette distance (m).
 @export var portee_remontage: float = 1.8
@@ -25,8 +28,7 @@ var temps_de_remontage: float = 0.0
 ## Le ressort qu'il est en train de remonter (null = il ne remonte personne).
 var en_cours: Ressort = null
 var cercles: Array[CercleCanalisation] = []
-
-@onready var silhouette: CorpsProvisoire = get_node_or_null("CorpsProvisoire") as CorpsProvisoire
+var decourage: bool = false
 
 
 func _physics_process(delta: float) -> void:
@@ -50,7 +52,8 @@ func _poursuivre(delta: float) -> Vector3:
 		return direction_vers(place, delta) * vitesse
 	if cible == null:
 		return Vector3.ZERO
-	var allure := vitesse if _reste_t_il_un_automate() else vitesse * ALLURE_DECOURAGE
+	_se_decourager(not _reste_t_il_un_automate())
+	var allure := vitesse * ALLURE_DECOURAGE if decourage else vitesse
 	if _distance_a_plat(cible.global_position) > distance_de_fuite:
 		_tourner_vers_cible(delta)
 		return Vector3.ZERO
@@ -80,13 +83,22 @@ func _commencer(ressort: Ressort) -> void:
 		CercleCanalisation.poser(ressort.ennemi, COULEUR_CERCLE,
 			CercleCanalisation.DIAMETRE_CIBLE, self),
 	]
+	if modele_anime != null:
+		modele_anime.jouer_en_boucle(ANIM_REMONTAGE, duree_remontage, duree_remontage)
+
+
+# Plus personne à remonter : il se traîne, tête basse.
+func _se_decourager(voulu: bool) -> void:
+	if voulu == decourage:
+		return
+	decourage = voulu
+	if modele_anime != null:
+		modele_anime.changer_de_posture("", ANIM_DECOURAGE if voulu else "")
 
 
 func _tourner_la_cle(delta: float) -> Vector3:
 	_regarder_vers(en_cours.ennemi.global_position, delta)
 	temps_de_remontage += delta
-	if silhouette != null:
-		silhouette.travaille = true
 	if temps_de_remontage >= duree_remontage:
 		en_cours.remonter()
 		_arreter()
@@ -96,8 +108,8 @@ func _tourner_la_cle(delta: float) -> Vector3:
 func _arreter() -> void:
 	en_cours = null
 	temps_avant_remontage = recharge_remontage
-	if silhouette != null:
-		silhouette.travaille = false
+	if modele_anime != null and modele_anime.action == ANIM_REMONTAGE:
+		modele_anime.arreter_action()
 	for cercle: Variant in cercles:
 		CercleCanalisation.enlever(cercle)
 	cercles.clear()

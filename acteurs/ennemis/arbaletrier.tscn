@@ -58,7 +58,6 @@ allure_en_fin_de_ressort = 0.8
 allure_vide = 0.45
 degats_recus_vide = 1.5
 texte_vide = "Affaibli !"
-taille_cle = 0.9
 
 [node name="PointsDeVie" parent="."]
 maximum = 68.0

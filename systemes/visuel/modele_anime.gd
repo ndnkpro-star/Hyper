@@ -53,6 +53,10 @@ var instance_modele: Node3D = null
 # Les objets d'arme faits d'une SCÈNE (ex. le kunai de l'arme de jet), accrochés à la main
 # droite la première fois qu'ils sont montrés : chemin de la scène -> l'objet.
 var objets_en_main: Dictionary = {}
+# Sa posture du moment (changer_de_posture) : les animations qui remplacent celles du repos et des
+# déplacements (vide = celles de sa fiche). Ex. un automate dont le ressort est vide.
+var posture_repos: String = ""
+var posture_marche: String = ""
 # La course « bras en arrière » (si la fiche la demande), posée sur le squelette.
 var bras_en_arriere: CourseBrasEnArriere = null
 
@@ -263,9 +267,12 @@ func mettre_a_jour(delta: float, vitesse: float) -> void:
 		if temps_action > 0.0:
 			return
 		action = ""
-	var nom := description.anim_repos
+	var nom := description.anim_repos if posture_repos.is_empty() else posture_repos
 	var rythme := 1.0
-	if vitesse > 0.3:
+	if vitesse > 0.3 and not posture_marche.is_empty():
+		nom = posture_marche
+		rythme = vitesse / maxf(description.vitesse_marche * description.echelle, 0.1)
+	elif vitesse > 0.3 and posture_repos.is_empty():
 		# Un grand modèle fait de grands pas : ses vitesses de référence grandissent avec lui.
 		var marche := maxf(description.vitesse_marche * description.echelle, 0.1)
 		var course := maxf(description.vitesse_course * description.echelle, 0.1)
@@ -276,6 +283,18 @@ func mettre_a_jour(delta: float, vitesse: float) -> void:
 			nom = description.anim_course
 			rythme = vitesse / course
 	_jouer(nom, clampf(rythme, 0.5, 2.0))
+
+
+# Change sa posture (étape 480) : « repos » et « marche » tournent en boucle à la place de son repos
+# et de ses déplacements, jusqu'au prochain changement. Sans rien : il reprend sa posture normale.
+# « repos » seul : il la garde même s'il est déplacé ; « marche » seule : son repos ne change pas.
+# (Une animation que son modèle n'a pas est ignorée.)
+func changer_de_posture(repos: String = "", marche: String = "") -> void:
+	posture_repos = repos if a_l_animation(repos) else ""
+	posture_marche = marche if a_l_animation(marche) else ""
+	for nom: String in [posture_repos, posture_marche]:
+		if not nom.is_empty():
+			lecteur.get_animation(nom).loop_mode = Animation.LOOP_LINEAR
 
 
 # Joue une animation une fois (attaque, roulade, sort...), puis reprend les déplacements.
@@ -454,6 +473,7 @@ func ranimer(fiche: DescriptionModele) -> bool:
 	est_mort = false
 	action = ""
 	temps_action = 0.0
+	changer_de_posture()
 	pivoter_en_avant(0.0, 0.0)
 	if lecteur != null:
 		_jouer(description.anim_repos, 1.0)

@@ -1,10 +1,12 @@
 # ressort.gd
 # Le RESSORT d'un automate de l'Horlogerie (étape 462, idée gardée par la personne : « être
 # remonté »). C'est la clé plantée dans son dos : un nœud à poser dans la scène de l'ennemi, sous
-# « Corps », là où la clé doit être.
+# « Corps ». La clé elle-même est l'objet « cle » de son modèle 3D (étape 480) : c'est ici qu'on la
+# fait tourner. Les animations « Vide », « Marche_vide », « Remonte » et « Bloque » du modèle, s'il
+# les a, sont jouées aussi d'ici.
 # - Remonté : la clé tourne (de moins en moins vite), et l'automate agit. Son ressort se vide avec
 #   le temps, et un peu plus à chaque attaque.
-# - Vide : la clé s'arrête, de la vapeur s'échappe, l'automate s'affaisse et s'assombrit. C'est le
+# - Vide : la clé s'arrête, de la vapeur s'échappe, l'automate s'affaisse. C'est le
 #   moment de le frapper. Il se remonte tout seul au bout de « duree_vide » secondes, ou d'un
 #   coup si un Remonteur l'atteint.
 # Chaque automate réagit à sa façon au ressort vide, avec les réglages ci-dessous :
@@ -47,7 +49,6 @@ const PART_RECUL_BLOQUE: float = 0.2
 @export var usure_coup_bloque: float = 0.35
 @export var usure_gros_coup: float = 2.0
 @export_group("")
-@export var taille_cle: float = 1.0
 
 var ennemi: Ennemi = null
 ## Ce qu'il reste dans le ressort (s) ; 0 = vide.
@@ -56,8 +57,7 @@ var temps_vide: float = 0.0
 var temps_avant_vapeur: float = 0.0
 var temps_avant_bloque: float = 0.0
 var couleur_normale: Color = Color.WHITE
-var cle: MeshInstance3D = null
-var silhouette: CorpsProvisoire = null
+var cle: Node3D = null
 
 
 func _ready() -> void:
@@ -67,10 +67,15 @@ func _ready() -> void:
 	if ennemi == null:
 		return
 	couleur_normale = ennemi.couleur
-	silhouette = ennemi.get_node_or_null("CorpsProvisoire") as CorpsProvisoire
-	cle = MeshInstance3D.new()
-	cle.mesh = CorpsHorlogerie.cle(taille_cle)
-	add_child(cle)
+
+
+# La clé de son modèle, cherchée la première fois qu'il faut la faire tourner (le modèle est créé
+# après ce nœud). Sans modèle, ce nœud lui-même marque sa place, pour la vapeur.
+func _trouver_la_cle() -> void:
+	if ennemi.modele_anime != null:
+		cle = ennemi.modele_anime.find_child("cle", true, false) as Node3D
+	if cle == null:
+		cle = self
 
 
 func est_vide() -> bool:
@@ -117,6 +122,9 @@ func remonter() -> void:
 	ennemi.couleur = couleur_normale
 	if etait_vide:
 		ChiffreDegats.afficher_texte(ennemi, "Remonté !", COULEUR_TEXTE)
+		if ennemi.modele_anime != null:
+			ennemi.modele_anime.changer_de_posture()
+			ennemi.modele_anime.jouer_action("Remonte")
 
 
 ## Un coup sur un automate protégé. Vrai = il est bloqué (l'ennemi ne doit pas le recevoir).
@@ -130,6 +138,9 @@ func bloque(coup: Coup) -> bool:
 	if temps_avant_bloque <= 0.0:
 		temps_avant_bloque = INTERVALLE_BLOQUE
 		ChiffreDegats.afficher_texte(ennemi, "Bloqué", COULEUR_ACIER)
+		if ennemi.modele_anime != null:
+			# (Sans couper une attaque déjà partie.)
+			ennemi.modele_anime.jouer_action("Bloque", -1.0, false)
 	return true
 
 
@@ -161,6 +172,8 @@ func _se_vider() -> void:
 	temps_avant_vapeur = 0.0
 	ennemi.couleur = couleur_normale * COULEUR_VIDE
 	ChiffreDegats.afficher_texte(ennemi, texte_vide, COULEUR_TEXTE)
+	if ennemi.modele_anime != null:
+		ennemi.modele_anime.changer_de_posture("Vide", "Marche_vide")
 
 
 ## Coop : l'état du ressort reçu du serveur (voir Ennemi.etat_special).
@@ -173,9 +186,8 @@ func recevoir(vide: bool) -> void:
 
 # La clé tourne, la vapeur s'échappe : on voit de loin où en est le ressort.
 func _animer(delta: float) -> void:
-	if silhouette != null:
-		var voulu := 1.0 if est_vide() and allure_vide <= 0.0 else (0.45 if est_vide() else 0.0)
-		silhouette.affaissement = move_toward(silhouette.affaissement, voulu, 4.0 * delta)
+	if cle == null:
+		_trouver_la_cle()
 	if not est_vide():
 		cle.rotation.z -= TAU * TOURS_PAR_SECONDE * (0.25 + 0.75 * part()) * delta
 		return

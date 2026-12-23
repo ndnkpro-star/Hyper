@@ -12,10 +12,11 @@ const GROUPE: StringName = &"coucous"
 const COULEUR_COUCOU := Color(0.55, 0.85, 1.0)
 const COULEUR_BOIS := Color(0.75, 0.58, 0.42)
 const INTERVALLE_FERME: float = 0.35
-# La porte ronde (dans le repère de l'horloge), et où va l'oiseau quand il sort.
-const PLACE_PORTE := Vector3(0.0, 1.95, -0.2)
-const SORTIE_OISEAU: float = 0.62
-const PLACE_CADRAN := Vector3(0.0, 1.55, -0.36)
+# D'où partent les rouages : le bec de l'oiseau sorti, à cette distance (m) devant l'horloge (plus
+# près si le héros est collé à elle), à hauteur du héros.
+const DISTANCE_BEC: float = 1.5
+const HAUTEUR_BEC: float = 1.0
+const MARGE_BEC: float = 0.4
 # L'horloge se pose contre le mur le plus proche, à cette distance (m) de sa surface.
 const ECART_MUR: float = 0.42
 const PORTEE_MUR: float = 16.0
@@ -23,6 +24,10 @@ const PORTEE_MUR: float = 16.0
 const ECART_COUCOUS: float = 2.4
 # L'annonce : l'horloge tremble pendant ce temps (s) avant midi.
 const DUREE_ANNONCE: float = 0.8
+# Dehors, l'oiseau crie en boucle (animation « Dehors ») après sa sortie (« Sortie », 0,3 s) : son
+# bec s'ouvre à 0,15 et 0,80 s de la boucle, pile pour les salves de 0,45, 1,10 et 1,75 s.
+const DUREE_SORTIE: float = 0.3
+const ECART_CRI_MAX: float = 0.12
 const RETARD_MAX: float = 0.2
 
 ## Temps (s) entre deux sorties, et temps passé dehors.
@@ -39,8 +44,9 @@ var dehors: bool = false
 var salves_tirees: int = 0
 var temps_avant_ferme: float = 0.0
 var pose_contre_le_mur: bool = false
-var oiseau: MeshInstance3D = null
-var aiguille: MeshInstance3D = null
+var annonce: bool = false
+## L'aiguille de son cadran : un objet à part de son modèle, que l'heure fait tourner.
+var aiguille: Node3D = null
 
 
 func _ready() -> void:
@@ -51,34 +57,15 @@ func _ready() -> void:
 	if autre != null:
 		heure = autre.heure
 	add_to_group(GROUPE)
-	var silhouette := get_node_or_null("CorpsProvisoire") as CorpsProvisoire
-	if silhouette != null and modele_anime == null:
-		oiseau = silhouette.ajouter(
-			CorpsHorlogerie.oiseau().fermer(FormesDecor.materiau_toon(true)), PLACE_PORTE)
-		oiseau.scale = Vector3.ONE * 0.01
-		# L'horloge s'anime toute seule (voir _animer) : pas de marionnette.
-		silhouette.set_process(false)
-		var trait_noir := BoxMesh.new()
-		trait_noir.size = Vector3(0.045, 0.2, 0.02)
-		aiguille = MeshInstance3D.new()
-		aiguille.mesh = trait_noir
-		aiguille.material_override = _matiere_de_l_aiguille()
-		aiguille.position = PLACE_CADRAN
-		corps.add_child(aiguille)
-
-
-func _matiere_de_l_aiguille() -> StandardMaterial3D:
-	var matiere := StandardMaterial3D.new()
-	matiere.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	matiere.albedo_color = Color(0.75, 0.1, 0.12)
-	return matiere
+	if modele_anime != null:
+		aiguille = modele_anime.find_child("aiguille", true, false) as Node3D
 
 
 func _physics_process(delta: float) -> void:
 	if miroir:
 		super(delta)
 		heure = fmod(heure + delta, periode)
-		_animer(delta)
+		_animer()
 		return
 	if not pose_contre_le_mur:
 		pose_contre_le_mur = true
@@ -96,10 +83,20 @@ func _physics_process(delta: float) -> void:
 	if dehors and statuts.est_immobilise():
 		voulu = true
 	if voulu != dehors and temps_apparition <= 0.0:
-		dehors = voulu
+		_ouvrir_ou_fermer(voulu)
 		if dehors:
 			ChiffreDegats.afficher_texte(self, "Coucou !", COULEUR_COUCOU)
-	_animer(delta)
+	_animer()
+
+
+# L'oiseau jaillit, ou rentre.
+func _ouvrir_ou_fermer(ouvert: bool) -> void:
+	dehors = ouvert
+	annonce = false
+	if modele_anime == null:
+		return
+	modele_anime.changer_de_posture("Dehors" if ouvert else "")
+	modele_anime.jouer_action("Sortie" if ouvert else "Rentree")
 
 
 # Il ne bouge pas et ne se tourne pas ; quand il est dehors, il tire ses salves à l'heure dite.
@@ -121,9 +118,11 @@ func _choisir_attaque(_distance: float) -> Attaque:
 func _tirer_une_salve() -> void:
 	if attaque == null or attaque.scene_projectile == null:
 		return
-	var depart := corps.to_global(PLACE_PORTE + Vector3.FORWARD * SORTIE_OISEAU)
+	var a_plat := cible.global_position - global_position
+	a_plat.y = 0.0
+	var devant := clampf(a_plat.length() - MARGE_BEC, 0.5, DISTANCE_BEC)
 	# Les tirs volent à plat, à hauteur du héros.
-	depart.y = global_position.y + 1.0
+	var depart := global_position + direction_regard() * devant + Vector3.UP * HAUTEUR_BEC
 	var vers := cible.global_position - depart
 	vers.y = 0.0
 	if vers.length() < 0.1:
@@ -161,24 +160,33 @@ func etat_special() -> int:
 func recevoir_etat_special(code: int) -> void:
 	if code == 1 and not dehors:
 		heure = 0.0
-	dehors = code == 1
+	if dehors != (code == 1):
+		_ouvrir_ou_fermer(code == 1)
 
 
-# L'aiguille avance ; avant midi l'horloge tremble ; l'oiseau sort et rentre.
-func _animer(delta: float) -> void:
-	if oiseau == null:
+# L'aiguille avance ; juste avant midi, l'horloge tremble ; dehors, l'oiseau crie à l'heure.
+func _animer() -> void:
+	if modele_anime == null:
 		return
-	aiguille.rotation.z = -TAU * heure / periode
-	var avant_midi := periode - heure
-	corps.rotation.z = 0.0
-	if avant_midi < DUREE_ANNONCE:
-		corps.rotation.z = sin(heure * 60.0) * 0.035 * (1.0 - avant_midi / DUREE_ANNONCE)
-	var poids := 1.0 - exp(-(20.0 if dehors else 9.0) * delta)
-	var sortie := oiseau.scale.x
-	sortie = lerpf(sortie, 1.0 if dehors else 0.01, poids)
-	oiseau.scale = Vector3.ONE * sortie
-	oiseau.position = PLACE_PORTE + Vector3.FORWARD * SORTIE_OISEAU * sortie
-	oiseau.position.y += sin(heure * 14.0) * 0.03 * sortie
+	if aiguille != null:
+		aiguille.rotation.z = -TAU * heure / periode
+	if dehors:
+		_caler_les_cris()
+	elif not annonce and periode - heure < DUREE_ANNONCE:
+		annonce = true
+		modele_anime.jouer_action("Annonce", DUREE_ANNONCE)
+
+
+# Les cris de l'oiseau tombent sur les salves, même après un coup reçu.
+func _caler_les_cris() -> void:
+	var lecteur := modele_anime.lecteur
+	if lecteur == null or lecteur.current_animation != "Dehors":
+		return
+	var tour := lecteur.current_animation_length
+	var voulu := fposmod(heure - DUREE_SORTIE, tour)
+	var ecart := absf(lecteur.current_animation_position - voulu)
+	if minf(ecart, tour - ecart) > ECART_CRI_MAX:
+		lecteur.seek(voulu, true)
 
 
 # --- Sa place, contre un mur ---------------------------------------------------------------
