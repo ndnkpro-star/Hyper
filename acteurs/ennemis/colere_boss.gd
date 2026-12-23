@@ -82,7 +82,7 @@ static func preparer(le_boss: Boss) -> bool:
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	couleur = boss.couleur_de_colere()
-	point_camera.position = Vector3.UP * HAUTEUR_CAMERA
+	point_camera.position = Vector3.UP * HAUTEUR_CAMERA * boss.recul_camera
 	add_child(point_camera)
 
 
@@ -148,7 +148,7 @@ func _prendre_la_camera() -> void:
 	point_avant = camera.point_suivi
 	camera.process_mode = Node.PROCESS_MODE_ALWAYS
 	camera.point_suivi = point_camera
-	CameraSuiveuse.zoomer(self, ZOOM, 0.7)
+	CameraSuiveuse.zoomer(self, ZOOM * boss.recul_camera, 0.7)
 
 
 # Il tremble de rage, de plus en plus fort (son dessin seulement).

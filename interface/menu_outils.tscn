@@ -52,6 +52,7 @@
 [ext_resource type="PackedScene" uid="uid://dnll2l8iu6g65" path="res://acteurs/ennemis/lanceur_couteaux.tscn" id="58_ennemi"]
 [ext_resource type="PackedScene" uid="uid://bucgc4d25s1tj" path="res://acteurs/ennemis/acrobate.tscn" id="59_ennemi"]
 [ext_resource type="PackedScene" uid="uid://dht8cktr4n4ms" path="res://acteurs/ennemis/diable_en_boite.tscn" id="60_ennemi"]
+[ext_resource type="PackedScene" uid="uid://p2i2fbk060uo" path="res://acteurs/ennemis/banquier_temps.tscn" id="61_ennemi"]
 [ext_resource type="Script" uid="uid://d3sbxmoslimje" path="res://interface/fond_nuit.gd" id="nuit"]
 
 [node name="MenuOutils" type="CanvasLayer"]
@@ -59,7 +60,7 @@ visible = false
 process_mode = 3
 layer = 5
 script = ExtResource("1_menu")
-ennemis = Array[PackedScene]([ExtResource("4_ennemi"), ExtResource("5_ennemi"), ExtResource("6_ennemi"), ExtResource("7_ennemi"), ExtResource("8_ennemi"), ExtResource("9_ennemi"), ExtResource("10_ennemi"), ExtResource("11_ennemi"), ExtResource("12_ennemi"), ExtResource("13_ennemi"), ExtResource("14_ennemi"), ExtResource("15_ennemi"), ExtResource("16_ennemi"), ExtResource("17_ennemi"), ExtResource("18_ennemi"), ExtResource("19_ennemi"), ExtResource("20_ennemi"), ExtResource("23_ennemi"), ExtResource("30_ennemi"), ExtResource("31_ennemi"), ExtResource("32_ennemi"), ExtResource("33_ennemi"), ExtResource("34_ennemi"), ExtResource("35_ennemi"), ExtResource("36_ennemi"), ExtResource("37_ennemi"), ExtResource("38_ennemi"), ExtResource("39_ennemi"), ExtResource("40_ennemi"), ExtResource("41_ennemi"), ExtResource("50_ennemi"), ExtResource("51_ennemi"), ExtResource("52_ennemi"), ExtResource("53_ennemi"), ExtResource("54_ennemi"), ExtResource("55_ennemi"), ExtResource("56_ennemi"), ExtResource("57_ennemi"), ExtResource("58_ennemi"), ExtResource("59_ennemi"), ExtResource("60_ennemi")])
+ennemis = Array[PackedScene]([ExtResource("4_ennemi"), ExtResource("5_ennemi"), ExtResource("6_ennemi"), ExtResource("7_ennemi"), ExtResource("8_ennemi"), ExtResource("9_ennemi"), ExtResource("10_ennemi"), ExtResource("11_ennemi"), ExtResource("12_ennemi"), ExtResource("13_ennemi"), ExtResource("14_ennemi"), ExtResource("15_ennemi"), ExtResource("16_ennemi"), ExtResource("17_ennemi"), ExtResource("18_ennemi"), ExtResource("19_ennemi"), ExtResource("20_ennemi"), ExtResource("23_ennemi"), ExtResource("30_ennemi"), ExtResource("31_ennemi"), ExtResource("32_ennemi"), ExtResource("33_ennemi"), ExtResource("34_ennemi"), ExtResource("35_ennemi"), ExtResource("36_ennemi"), ExtResource("37_ennemi"), ExtResource("38_ennemi"), ExtResource("39_ennemi"), ExtResource("40_ennemi"), ExtResource("41_ennemi"), ExtResource("50_ennemi"), ExtResource("51_ennemi"), ExtResource("52_ennemi"), ExtResource("53_ennemi"), ExtResource("54_ennemi"), ExtResource("55_ennemi"), ExtResource("56_ennemi"), ExtResource("57_ennemi"), ExtResource("58_ennemi"), ExtResource("59_ennemi"), ExtResource("60_ennemi"), ExtResource("61_ennemi")])
 catalogue_elements = ExtResource("2_elements")
 catalogue_tresors = ExtResource("3_tresors")
 catalogue_sorts = ExtResource("24_sorts")

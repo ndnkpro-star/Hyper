@@ -55,6 +55,9 @@ const MARGE_LIGNE_RUEE: float = 1.0
 ## La phrase de sa cinématique de colère, sous son nom (étape 442, voir ColereBoss). Vide : pas de
 ## cinématique, juste l'annonce (mini-boss). À remplir pour tout nouveau boss de monde.
 @export var phrase_colere: String = ""
+## Pour un géant (étape 502 : le Banquier du temps) : la caméra de son entrée et de sa colère vise
+## plus haut et reste plus loin, d'autant (1 = un boss de taille normale).
+@export var recul_camera: float = 1.0
 ## L'onde de choc (une Attaque qui pose la scène onde_de_choc.tscn).
 @export var attaque_onde: Attaque
 ## Il lance l'onde quand le joueur est à moins de cette distance.

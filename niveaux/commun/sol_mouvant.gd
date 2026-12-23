@@ -8,6 +8,7 @@
 # Sans sol mouvant dans la salle (tous les autres mondes), elles ne font rien.
 # La FOUDRE inverse son sens : un ennemi ou le héros touché par la foudre dessus, un éclair du
 # Paratonnerre (SolMouvant.foudroyer).
+# Le Banquier du temps (étape 503) les ARRÊTE tous pendant sa Grande aiguille (tout_arreter).
 class_name SolMouvant
 extends Node3D
 
@@ -28,6 +29,8 @@ var vitesse: float = 2.2
 var sens: float = 1.0
 var sens_voulu: float = 1.0
 var avant_inversion: float = 0.0
+# Vrai : le mécanisme est bloqué, il ralentit jusqu'à s'arrêter (il repart ensuite dans son sens).
+var arrete: bool = false
 # Il s'allume quand la foudre le frappe, puis s'éteint (1 à 0).
 var eclat: float = 0.0
 var matiere: ShaderMaterial = null
@@ -74,6 +77,12 @@ static func quand_coup_recu(point: Vector3, coup: Coup) -> void:
 			return
 
 
+# Bloque (vrai) ou relance (faux) tous les sols mouvants de la salle.
+static func tout_arreter(oui: bool) -> void:
+	for noeud in _actifs:
+		(noeud as SolMouvant).arrete = oui
+
+
 func _enter_tree() -> void:
 	_actifs.append(self)
 
@@ -84,7 +93,7 @@ func _exit_tree() -> void:
 
 func _physics_process(delta: float) -> void:
 	avant_inversion = maxf(avant_inversion - delta, 0.0)
-	sens = move_toward(sens, sens_voulu, FREINAGE * delta)
+	sens = move_toward(sens, 0.0 if arrete else sens_voulu, FREINAGE * delta)
 
 
 func _process(delta: float) -> void:

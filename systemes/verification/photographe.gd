@@ -11,6 +11,7 @@
 # Avec « --tenues » (étape 479) : les tenues du héros et les personnages du hub (PhotosTenues).
 # Avec « --ressenti » (étape 491) : l'écran entier pendant les effets « juteux » (PhotosRessenti).
 # Avec « --menus » (étape 494) : tous les écrans de l'interface, debout et couché (PhotosMenus).
+# Avec « --banquier » (étape 502) : le combat du Banquier du temps, le boss de l'Horlogerie.
 extends Node
 
 const ScriptPartie := preload("res://niveaux/partie.gd")
@@ -130,7 +131,10 @@ func _travailler() -> void:
 		await PhotosRessenti.tout(self)
 	if mots.has("--menus"):
 		await PhotosMenus.tout(self)
-	var a_part := mots.has("--effets") or tenues or mots.has("--ressenti") or mots.has("--menus")
+	if mots.has("--banquier"):
+		await PhotosBanquier.tout(self)
+	var a_part := mots.has("--effets") or tenues or mots.has("--ressenti") \
+		or mots.has("--menus") or mots.has("--banquier")
 	for nom: String in [] if a_part else SCENES[numero]:
 		await _preparer_la_salle(REPERES[nom])
 		await call("_scene_" + nom)

@@ -20,7 +20,7 @@ const MONDES: Array[String] = [
 ]
 const DOSSIER_PLANS: String = "res://niveaux/salles/"
 ## Au bout de tant de secondes, on quitte quoi qu'il arrive (même après une erreur).
-const DUREE_MAX: float = 265.0
+const DUREE_MAX: float = 310.0
 ## Chaque boss essayé dans la salle (étape 251) : temps (s) de chaque moment (calme, attaques
 ## prêtes, énervé).
 const DUREE_MOMENT_BOSS: float = 1.6
@@ -78,6 +78,9 @@ const SCENES_DES_COUPS: Array[String] = [
 	"scene_projectile", "scene_posee", "scene_marque", "scene_trainee", "scene_zone_impact",
 	"scene_technique",
 ]
+## Le combat du Banquier du temps, le boss de l'Horlogerie (étape 502), dans sa salle.
+const ESSAI_BANQUIER: GDScript = preload("res://systemes/verification/essai_banquier.gd")
+const MONDE_DU_BANQUIER: String = "horlogerie.tres"
 const FICHIER_PROJECTILES: String = "res://modeles/effets/projectiles_mondes.glb"
 const CONSTRUCTEUR: String = "res://systemes/visuel/constructeur_decor.gd"
 const PLEIN_AIR: String = "res://systemes/visuel/constructeur_plein_air.gd"
@@ -365,7 +368,7 @@ func _essayer_les_boss() -> void:
 	for chemin_monde: String in MONDES + _mondes_a_part():
 		var monde: Resource = load(chemin_monde)
 		var type_boss: Resource = monde.get("type_boss")
-		# (L'Horlogerie n'a pas encore de boss.)
+		# (Un monde à part peut ne pas encore avoir de boss.)
 		if type_boss == null:
 			continue
 		for scene: PackedScene in type_boss.get("ennemis"):
@@ -540,6 +543,9 @@ func _traverser_les_mondes() -> void:
 				"pas_attendus"), " pas attendus avant les ennemis")
 			if type == a_visiter[0]:
 				await _essayer_les_projecteurs(partie)
+			if type == monde.get("type_boss") \
+					and monde.resource_path.ends_with(MONDE_DU_BANQUIER):
+				await ESSAI_BANQUIER.essayer(get_tree(), joueur as Node3D)
 		salles_avant += int(monde.get("nombre_salles"))
 	if is_instance_valid(joueur):
 		joueur.set("invulnerable", false)
@@ -567,7 +573,7 @@ func _ouvrir_les_mondes_a_part(partie: Node) -> void:
 	parfaites.set("total", 0)
 
 
-# La dernière salle d'un monde qui n'a pas encore de boss (l'Horlogerie) : le portail du monde
+# La dernière salle d'un monde qui n'a pas encore de boss (aucun en ce moment) : le portail du monde
 # suivant.
 func _verifier_la_fin_sans_boss(partie: Node, monde: Resource) -> void:
 	var numero: int = partie.get("numero_salle")

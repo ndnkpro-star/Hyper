@@ -52,7 +52,7 @@ static func preparer(nouveau: Boss) -> void:
 
 
 func _ready() -> void:
-	point_camera.position = Vector3.UP * HAUTEUR_CAMERA
+	point_camera.position = Vector3.UP * HAUTEUR_CAMERA * boss.recul_camera
 	add_child(point_camera)
 
 
@@ -75,7 +75,7 @@ func _commencer() -> void:
 		joueur_fige.process_mode = Node.PROCESS_MODE_DISABLED
 		_tourner_le_boss_vers(joueur_fige.global_position)
 	CameraSuiveuse.suivre_un_point(self, point_camera)
-	CameraSuiveuse.zoomer(self, ZOOM, 0.7)
+	CameraSuiveuse.zoomer(self, ZOOM * boss.recul_camera, 0.7)
 	ObscuriteSalle.assombrir(self, LUMIERE, 0.6)
 	# La suite, au temps réel (le ralenti du jeu ne la ralentit pas).
 	var suite := create_tween().set_ignore_time_scale(true)
