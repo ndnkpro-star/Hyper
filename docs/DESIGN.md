@@ -2099,8 +2099,8 @@ héros :
     sur un obstacle, ou toute seule après 3,2 s. Une toutes les 2,4 s.
   - **Le statut « Bouclier »** : un coup normal, un sort ou une zone ne fait rien (« Bloqué ») ; une attaque **chargée ou spéciale** le
     **brise** : elle fait ses dégâts, et l'ennemi est Groggy 1,5 s. On ne peut pas en avoir deux.
-  - **Le sort de bouclier** : il **canalise 2 s** (cercles sous lui et sous l'allié) pour donner ce statut à **un allié qui ne l'a pas**. Choix de
-    Claude : l'allié le plus proche du héros, à moins de 12 m ; le bouclier donné dure 12 s ; un sort toutes les 7 s (3 s s'il est
+  - **Le sort de bouclier** : il **canalise 2 s** (cercles sous lui et sous l'allié) pour donner ce statut à **un allié qui ne l'a pas**. Réglages
+    validés par la personne (23/12/2026) : l'allié le plus proche du héros, à moins de 12 m ; le bouclier donné dure 12 s ; un sort toutes les 7 s (3 s s'il est
     interrompu) ; jamais à un boss, un Coucou ou un Garde de cuivre remonté. **Interrompu** par un coup quand il n'a pas de
     bouclier, ou si on brise le sien.
   - Le sien s'éteint quand son ressort est vide (sans Groggy), et revient dès qu'il est remonté, ou 10 s après avoir été brisé.
