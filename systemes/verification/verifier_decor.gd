@@ -612,7 +612,15 @@ func _essayer_les_projecteurs(partie: Node) -> void:
 	_dire_la_vedette("premier tirage")
 	var joueur := partie.get("joueur") as Node
 	(load(BUDDY) as Resource).call("appliquer", joueur)
+	# Beaucoup de PV : les ennemis du 6e monde le mettaient K.O. avant le tirage (et un allié K.O.
+	# n'est pas tiré au sort).
+	var buddy := joueur.get_node_or_null(^"Buddy")
+	if buddy != null:
+		buddy.set("vie", 1000000.0)
 	await _attendre(0.5)
+	if buddy != null:
+		printerr("VERIF projecteurs, Buddy : ", buddy.get("vie"), " PV, debout = ",
+			buddy.is_in_group(&"allies"))
 	var fois: Dictionary = {}
 	for entite: Node in tirage.call("entites"):
 		fois[entite] = 0
@@ -625,7 +633,6 @@ func _essayer_les_projecteurs(partie: Node) -> void:
 	printerr("VERIF projecteurs, ", TIRAGES, " tirages : ", ", ".join(parts))
 	await _attendre(1.5)
 	_dire_la_vedette("après 1,5 s")
-	var buddy := joueur.get_node_or_null(^"Buddy")
 	if buddy != null:
 		buddy.queue_free()
 
