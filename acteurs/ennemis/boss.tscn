@@ -95,6 +95,7 @@ material = SubResource("StandardMaterial3D_yeux")
 size = Vector3(1, 0.2, 0.3)
 
 [node name="Boss" type="CharacterBody3D" groups=["ennemis"]]
+platform_floor_layers = 0
 script = ExtResource("1_boss")
 modele = ExtResource("95_modele")
 vitesse = 2.75

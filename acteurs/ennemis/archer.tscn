@@ -46,6 +46,7 @@ material = SubResource("StandardMaterial3D_yeux")
 size = Vector3(0.39, 0.12, 0.2)
 
 [node name="Archer" type="CharacterBody3D" groups=["ennemis"]]
+platform_floor_layers = 0
 script = ExtResource("1_script")
 modele = ExtResource("95_modele")
 attaque = SubResource("Resource_attaque")

@@ -26,6 +26,8 @@ const DELAI_VAGUE_SUIVANTE: float = 27.0
 const FACTEUR_VIE_ENNEMIS: float = 1.1
 ## Les PV des boss (boss de monde, mini-boss, M le Maudit) sont multipliés par ça (+20 %).
 const FACTEUR_VIE_BOSS: float = 1.2
+# On attend la carte de navigation au plus ce nombre de pas de physique (60 = une seconde).
+const ATTENTE_CARTE_MAX: int = 60
 
 ## Où le joueur arrive dans la salle.
 @export var point_depart: Marker3D
@@ -63,6 +65,10 @@ var graine_regle: int = 0
 # Vrai pendant que la partie prépare la salle derrière l'écran noir (étape 211) :
 # les vagues d'ennemis attendent.
 var en_attente: bool = false
+# La carte de navigation : est-elle en service, et combien de pas on l'a attendue (étape 476).
+var carte: CarteNavigation = null
+var carte_prete: bool = false
+var pas_attendus: int = 0
 
 
 func _ready() -> void:
@@ -70,7 +76,8 @@ func _ready() -> void:
 	add_to_group(GROUPE)
 	# La carte de navigation de la salle : les ennemis s'en servent pour contourner
 	# les obstacles (voir carte_navigation.gd).
-	add_child(CarteNavigation.new())
+	carte = CarteNavigation.new()
+	add_child(carte)
 	# Un ennemi qui passe à travers le sol y est ramené (voir filet_de_securite.gd).
 	add_child(FiletDeSecurite.new())
 
@@ -79,6 +86,8 @@ func _physics_process(delta: float) -> void:
 	# En coop, un téléphone ne fait pas apparaître d'ennemis : c'est le serveur (Reseau) qui les
 	# calcule et qui dit quand la salle est finie (terminer_a_distance).
 	if est_terminee or type == null or en_attente or Reseau.ennemis_du_serveur():
+		return
+	if _attend_la_carte():
 		return
 	# Il reste des ennemis : la vague en cours n'est pas finie. Mais au bout de 7 s, la
 	# vague suivante (s'il y en a une) arrive quand même : il faut se dépêcher.
@@ -100,6 +109,17 @@ func _physics_process(delta: float) -> void:
 		if vagues_lancees > 0:
 			Ressenti.ralenti_final()
 		terminee.emit()
+
+
+# Pas d'ennemis avant que la carte de navigation soit en service : ceux qui lui demandent une place
+# en arrivant (le partenaire d'un Acrobate) se retrouvaient tous au même point, l'un dans l'autre.
+func _attend_la_carte() -> bool:
+	if carte_prete:
+		return false
+	carte_prete = carte.est_prete() or pas_attendus >= ATTENTE_CARTE_MAX
+	if not carte_prete:
+		pas_attendus += 1
+	return not carte_prete
 
 
 # Le rectangle (vu de dessus : x et z) du sol du lieu qui contient « noeud », moins une

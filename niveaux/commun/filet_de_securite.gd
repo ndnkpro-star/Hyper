@@ -13,10 +13,15 @@ const INTERVALLE: float = 0.25
 ## qui se cache exprès sous le sol, lui, ne tombe pas.
 const PROFONDEUR: float = -2.0
 const VITESSE_CHUTE: float = 3.0
+## Ils reviennent en cercle à cette distance (m), tournés de cet angle (en radians) à chaque fois.
+const ECART: float = 1.2
+const ANGLE_ECART: float = 2.4
 
 # Ennemi -> le dernier endroit où il était sur le sol.
 var derniers_lieux: Dictionary = {}
 var avant_controle: float = 0.0
+# Combien ont été ramenés : chacun revient un peu à côté du précédent, jamais l'un dans l'autre.
+var ramenes: int = 0
 
 
 func _physics_process(delta: float) -> void:
@@ -47,6 +52,8 @@ func _physics_process(delta: float) -> void:
 func _ramener(ennemi: Ennemi) -> void:
 	var ici := ennemi.global_position
 	var lieu: Vector3 = derniers_lieux.get(ennemi, Vector3(ici.x, 0.0, ici.z))
+	ramenes += 1
+	lieu += Vector3.FORWARD.rotated(Vector3.UP, ANGLE_ECART * ramenes) * ECART
 	var carte := ennemi.get_world_3d().navigation_map
 	if not NavigationServer3D.map_get_regions(carte).is_empty():
 		var libre := NavigationServer3D.map_get_closest_point(carte, lieu)

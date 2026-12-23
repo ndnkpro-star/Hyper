@@ -50,6 +50,7 @@ radial_segments = 12
 rings = 6
 
 [node name="Elementaire" type="CharacterBody3D" groups=["ennemis"]]
+platform_floor_layers = 0
 script = ExtResource("1_script")
 attaque = SubResource("Resource_attaque")
 couleur = Color(0.6, 0.6, 0.6, 1)

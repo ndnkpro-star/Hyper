@@ -49,3 +49,16 @@ func _ready() -> void:
 	navigation_mesh = maillage
 	if not lieu.scene_file_path.is_empty():
 		cartes_calculees[cle] = maillage
+
+
+# Est-elle en service ? Godot ne la prend en compte que quelques instants après son arrivée. Avant
+# ça, « quel est le sol le plus proche ? » donne une réponse fausse (la même pour tout le monde).
+# On demande donc à qui appartient l'un de ses propres points : elle doit répondre « à moi ».
+func est_prete() -> bool:
+	if navigation_mesh == null or navigation_mesh.get_vertices().is_empty():
+		return true
+	var carte := get_navigation_map()
+	if NavigationServer3D.map_get_iteration_id(carte) == 0:
+		return false
+	var point := to_global(navigation_mesh.get_vertices()[0])
+	return NavigationServer3D.map_get_closest_point_owner(carte, point) == get_rid()

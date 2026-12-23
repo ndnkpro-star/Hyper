@@ -46,7 +46,10 @@ const BUDDY: String = "res://donnees/bonus/buddy.tres"
 ## La foule : nombre de paires d'Acrobates en plus, et la durée (s) de l'essai.
 const ACROBATE: String = "res://acteurs/ennemis/acrobate.tscn"
 const FOULE: int = 8
-const DUREE_FOULE: float = 9.0
+const DUREE_FOULE: float = 5.0
+## Des ennemis posés exactement au même point : leur nombre, et la durée (en pas de physique).
+const SUPERPOSES: int = 4
+const PAS_SUPERPOSES: int = 180
 const GROUPES_SUIVIS: Array[StringName] = [
 	&"ennemis", &"effets_ennemis", &"projectiles", &"pieges", &"orbes", &"invocations",
 ]
@@ -532,6 +535,8 @@ func _traverser_les_mondes() -> void:
 			await _attendre_le_changement(partie)
 			await _attendre(DUREE_PAR_SALLE)
 			_noter_la_memoire("monde %d, %s" % [index + 1, type.get("nom")])
+			printerr("VERIF carte de navigation : ", (partie.get("salle_actuelle") as Node).get(
+				"pas_attendus"), " pas attendus avant les ennemis")
 			if type == a_visiter[0]:
 				await _essayer_les_projecteurs(partie)
 		salles_avant += int(monde.get("nombre_salles"))
@@ -638,8 +643,33 @@ func _essayer_les_projecteurs(partie: Node) -> void:
 	await _attendre(1.5)
 	_dire_la_vedette("après 1,5 s")
 	await _essayer_la_foule(partie)
+	await _essayer_les_superposes(partie)
 	if is_instance_valid(buddy):
 		buddy.queue_free()
+
+
+# Des Acrobates posés EXACTEMENT au même point : un groupe comme avant (chacun sert de plateforme
+# mobile aux autres), un groupe avec le réglage de leur scène. On mesure leur plus grande vitesse.
+func _essayer_les_superposes(partie: Node) -> void:
+	var salle := partie.get("salle_actuelle") as Node
+	var points: Array = (salle.get("points_apparition") as Node).get_children()
+	var groupes: Array[Array] = [[], []]
+	for i in SUPERPOSES * 2:
+		var place := (points[(i % 2) * (points.size() - 1)] as Node3D).global_position
+		var corps := salle.call("_faire_apparaitre", load(ACROBATE), place) as CharacterBody3D
+		corps.set("avec_partenaire", false)
+		if i % 2 == 0:
+			corps.platform_floor_layers = 0xFFFFFFFF
+		groupes[i % 2].append(corps)
+	var vitesses: Array[float] = [0.0, 0.0]
+	for _pas in PAS_SUPERPOSES:
+		await get_tree().physics_frame
+		for g in 2:
+			for corps: Variant in groupes[g]:
+				if is_instance_valid(corps):
+					var reelle := (corps as CharacterBody3D).get_real_velocity()
+					vitesses[g] = maxf(vitesses[g], Vector2(reelle.x, reelle.z).length())
+	printerr("VERIF superposés : comme avant %.1f m/s au plus, corrigé %.1f m/s au plus" % vitesses)
 
 
 # Une foule d'Acrobates (ils arrivent par deux) aux points d'apparition, pendant que Buddy les
