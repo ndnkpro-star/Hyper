@@ -720,35 +720,35 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Embrasement"
 icone = "🔥"
-texte = "Sort de feu (à débloquer chez la Collectionneuse). Les Brûlures des ennemis à moins de 7 m s'embrasent d'un coup : chacun subit 20 dégâts + 6 par Brûlure qu'il porte. Ses Brûlures s'éteignent, puis l'explosion lui en pose 2 neuves. Plus un ennemi brûle, plus il prend cher : pose d'abord beaucoup de Brûlures, puis embrase-les ! Recharge 10 s. Niveau 2 : 9 m, 30 dégâts + 9 par Brûlure, 3 Brûlures posées. Niveau 3 : tu t'envoles, les bras levés, et un SOLEIL DE FEU se forme au-dessus de ta tête pendant 3 s : il avale les Brûlures de TOUTE la salle (50 au plus ; une de tes zones de feu au sol compte pour 2). Plus il en avale, plus il grossit et plus il frappe fort : de 30 dégâts sur 1,5 m sans Brûlure jusqu'à 300 dégâts sur 5 m (sa taille est celle de la zone qu'il frappera). Pendant ce temps, dirige le cercle au sol avec tes déplacements ; relance le sort pour le lâcher plus tôt. Rien ne te touche pendant le sort."
+texte = "Sort de feu (à débloquer chez la Collectionneuse). Les Brûlures des ennemis à moins de 7 m s'embrasent d'un coup : chacun subit 40 dégâts + 12 par Brûlure qu'il porte. Ses Brûlures s'éteignent, puis l'explosion lui en pose 2 neuves. Plus un ennemi brûle, plus il prend cher : pose d'abord beaucoup de Brûlures, puis embrase-les ! Recharge 10 s. Niveau 2 : 9 m, 60 dégâts + 18 par Brûlure, 3 Brûlures posées. Niveau 3 : tu t'envoles, les bras levés, et un SOLEIL DE FEU se forme au-dessus de ta tête pendant 3 s : il avale les Brûlures de TOUTE la salle (50 au plus ; une de tes zones de feu au sol compte pour 2). Plus il en avale, plus il grossit et plus il frappe fort : de 60 dégâts sur 1,5 m sans Brûlure jusqu'à 600 dégâts sur 5 m (sa taille est celle de la zone qu'il frappera). Pendant ce temps, dirige le cercle au sol avec tes déplacements ; relance le sort pour le lâcher plus tôt. Rien ne te touche pendant le sort."
 
 [sub_resource type="Resource" id="Entree_100"]
 script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Résurgence"
 icone = "💧"
-texte = "Sort d'eau (à débloquer chez la Collectionneuse). Une source jaillit du sol, là où tu es, pour 8 s. Les ennemis dans son eau (3 m autour) prennent 1 Mouillé par seconde (à 5 Mouillé, des gouttes jaillissent sur eux), et elle crache une orbe d'eau toutes les 2 s dans la flaque : ramasse-la pour te soigner. Recharge 14 s. Niveau 2 : 10 s, 4,5 m autour, une orbe toutes les 1,5 s. Niveau 3 : 5 m autour, et à la fin, la source jaillit : 40 dégâts et 3 Mouillé à tous les ennemis dans l'eau."
+texte = "Sort d'eau (à débloquer chez la Collectionneuse). Une source jaillit du sol, là où tu es, pour 8 s. Les ennemis dans son eau (3 m autour) prennent 1 Mouillé par seconde (à 5 Mouillé, des gouttes jaillissent sur eux), et elle crache une orbe d'eau toutes les 2 s dans la flaque : ramasse-la pour te soigner. Recharge 14 s. Niveau 2 : 10 s, 4,5 m autour, une orbe toutes les 1,5 s. Niveau 3 : 5 m autour, et à la fin, la source jaillit : 80 dégâts et 3 Mouillé à tous les ennemis dans l'eau."
 
 [sub_resource type="Resource" id="Entree_101"]
 script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Paratonnerre"
 icone = "⚡"
-texte = "Sort de foudre (à débloquer chez la Collectionneuse). Une tige de métal se plante là où tu es, pour 8 s. Chaque seconde, la foudre tombe dessus et saute sur les 3 ennemis les plus proches (7 m, le cercle au sol) : 10 dégâts et 1 charge de foudre chacun (à 5 charges, l'ennemi est étourdi). Frappe le paratonnerre avec ton arme : un éclair de plus, tout de suite ! Recharge 14 s. Niveau 2 : 10 s, 4 ennemis, 14 dégâts. Niveau 3 : un éclair toutes les 0,75 s, sur 5 ennemis."
+texte = "Sort de foudre (à débloquer chez la Collectionneuse). Une tige de métal se plante là où tu es, pour 8 s. Chaque seconde, la foudre tombe dessus et saute sur les 3 ennemis les plus proches (7 m, le cercle au sol) : 20 dégâts et 1 charge de foudre chacun (à 5 charges, l'ennemi est étourdi). Frappe le paratonnerre avec ton arme : un éclair de plus, tout de suite ! Recharge 14 s. Niveau 2 : 10 s, 4 ennemis, 28 dégâts. Niveau 3 : un éclair toutes les 0,75 s, sur 5 ennemis."
 
 [sub_resource type="Resource" id="Entree_102"]
 script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Envol"
 icone = "💨"
-texte = "Sort de vent (à débloquer chez la Collectionneuse). Tu bondis de 8 m devant toi, par-dessus les ennemis et les obstacles, et rien ne peut te toucher pendant le saut. À l'atterrissage, une onde de vent (4 m) : 20 dégâts et un grand recul (chaque ennemi repoussé compte pour Vent arrière). Pratique pour fuir un encerclement ou plonger sur un groupe ! Recharge 8 s. Niveau 2 : 10 m, onde de 5 m, 30 dégâts. Niveau 3 : deux bonds d'affilée."
+texte = "Sort de vent (à débloquer chez la Collectionneuse). Tu bondis de 8 m devant toi, par-dessus les ennemis et les obstacles, et rien ne peut te toucher pendant le saut. À l'atterrissage, une onde de vent (4 m) : 40 dégâts et un grand recul (chaque ennemi repoussé compte pour Vent arrière). Pratique pour fuir un encerclement ou plonger sur un groupe ! Recharge 8 s. Niveau 2 : 10 m, onde de 5 m, 60 dégâts. Niveau 3 : deux bonds d'affilée."
 
 [sub_resource type="Resource" id="Entree_103"]
 script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Ruée d'orage"
 icone = "⚡"
-texte = "Sort de foudre (à débloquer chez la Collectionneuse). Tu fonces tout droit sur 7 m (tu t'arrêtes avant un mur), intouchable, à travers les ennemis : chacun prend 90 dégâts. Le premier ennemi touché est ATTRAPÉ : tu le traînes jusqu'au bout de la ruée, puis il est PROJETÉ 5 m plus loin (pas un boss, sauf si ce coup l'a vaincu). À l'arrivée, une explosion de foudre (3 m) frappe encore pour 90 dégâts. Chaque coup pose une charge de foudre. Recharge 20 s. Niveau 2 : 8 m, 120 + 120 dégâts, explosion de 4 m, et pendant la ruée chaque ennemi à moins d'1 m de toi reçoit aussi un éclair (30 dégâts, 1 charge de foudre). Niveau 3 : en plus, les ennemis traversés sont étourdis."
+texte = "Sort de foudre (à débloquer chez la Collectionneuse). Tu fonces tout droit sur 7 m (tu t'arrêtes avant un mur), intouchable, à travers les ennemis : chacun prend 180 dégâts. Le premier ennemi touché est ATTRAPÉ : tu le traînes jusqu'au bout de la ruée, puis il est PROJETÉ 5 m plus loin (pas un boss, sauf si ce coup l'a vaincu). À l'arrivée, une explosion de foudre (3 m) frappe encore pour 180 dégâts. Chaque coup pose une charge de foudre. Recharge 20 s. Niveau 2 : 8 m, 240 + 240 dégâts, explosion de 4 m, et pendant la ruée chaque ennemi à moins d'1 m de toi reçoit aussi un éclair (60 dégâts, 1 charge de foudre). Niveau 3 : en plus, les ennemis traversés sont étourdis."
 
 [sub_resource type="Resource" id="Entree_104"]
 script = ExtResource("2_entree")
@@ -762,14 +762,14 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Rouquine"
 icone = "✨"
-texte = "Sort de feu (à débloquer chez la Collectionneuse). Une fée de feu t'accompagne 8 s et tire chaque seconde une petite boule de feu (12 dégâts) sur l'ennemi le plus proche. C'est une invocation. Si tu es touché, elle disparaît, et la recharge (20 s) commence. Niveau 2 : 12 s ; toutes les 4 s, un champ électrique autour d'elle (60 dégâts, sonne, 3 charges de foudre). Niveau 3 : 16 s, un tir toutes les 0,5 s, champ de 60 dégâts et 5 charges ; toutes les 8 s, des colonnes de feu (300 dégâts) sous les ennemis proches de toi. RELANCE : avec une utilisation en plus, relance le sort pendant qu'elle est là : tu regagnes 10 % de tes PV, elle reste 8 s de plus, attaque 15 % plus vite et gagne un niveau de fée (4 au plus). Fée niveau 2 : des éclairs sur les ennemis proches toutes les 2 s. Niveau 3 : 10 gouttes d'eau toutes les 5 s. Niveau 4 : Métamorphose toutes les 8 s (voir Métamorphosé)."
+texte = "Sort de feu (à débloquer chez la Collectionneuse). Une fée de feu t'accompagne 8 s et tire chaque seconde une petite boule de feu (24 dégâts) sur l'ennemi le plus proche. C'est une invocation. Si tu es touché, elle disparaît, et la recharge (20 s) commence. Niveau 2 : 12 s ; toutes les 4 s, un champ électrique autour d'elle (120 dégâts, sonne, 3 charges de foudre). Niveau 3 : 16 s, un tir toutes les 0,5 s, champ de 120 dégâts et 5 charges ; toutes les 8 s, des colonnes de feu (600 dégâts) sous les ennemis proches de toi. RELANCE : avec une utilisation en plus, relance le sort pendant qu'elle est là : tu regagnes 10 % de tes PV, elle reste 8 s de plus, attaque 15 % plus vite et gagne un niveau de fée (4 au plus). Fée niveau 2 : des éclairs sur les ennemis proches toutes les 2 s. Niveau 3 : 10 gouttes d'eau toutes les 5 s. Niveau 4 : Métamorphose toutes les 8 s (voir Métamorphosé)."
 
 [sub_resource type="Resource" id="Entree_106"]
 script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Âme sœur"
 icone = "💜"
-texte = "Sort neutre (à débloquer chez la Collectionneuse). Invoque Âme sœur, une magicienne alliée qui reste jusqu'à sa mort et te suit de salle en salle. Ce sort n'a jamais qu'une seule utilisation (les objets et cartes qui en ajoutent ne changent rien). Elle a la moitié de tes PV max, profite de ta vitesse d'attaque et tire de loin (combo de 2 coups au niveau 1). Elle recule quand un ennemi l'approche et esquive les attaques : elle se téléporte à 5 m (toutes les 6 s), sinon elle court de côté. Relancer le sort pendant qu'elle est là : vous échangez vos places et une explosion (50 dégâts) éclate là où tu étais (toutes les 10 s : l'icône du sort montre l'attente). À sa mort, la recharge (30 s) commence. Niveau 2 : 3e coup, explosion 2 fois plus grande, et le Bouclier (bloque le premier coup reçu, sur vous deux) quand l'un de vous passe à 50 % de PV. Niveau 3 : 4e coup, explosion de 100 dégâts, une Météorite (500 dégâts) toutes les 15 s, et 2 Sanctuaires toutes les 20 s (voir Sanctuaire)."
+texte = "Sort neutre (à débloquer chez la Collectionneuse). Invoque Âme sœur, une magicienne alliée qui reste jusqu'à sa mort et te suit de salle en salle. Ce sort n'a jamais qu'une seule utilisation (les objets et cartes qui en ajoutent ne changent rien). Elle a la moitié de tes PV max, profite de ta vitesse d'attaque et tire de loin (combo de 2 coups au niveau 1). Elle recule quand un ennemi l'approche et esquive les attaques : elle se téléporte à 5 m (toutes les 6 s), sinon elle court de côté. Relancer le sort pendant qu'elle est là : vous échangez vos places et une explosion (100 dégâts) éclate là où tu étais (toutes les 10 s : l'icône du sort montre l'attente). À sa mort, la recharge (30 s) commence. Niveau 2 : 3e coup, explosion 2 fois plus grande, et le Bouclier (bloque le premier coup reçu, sur vous deux) quand l'un de vous passe à 50 % de PV. Niveau 3 : 4e coup, explosion de 200 dégâts, une Météorite (1 000 dégâts) toutes les 15 s, et 2 Sanctuaires toutes les 20 s (voir Sanctuaire)."
 
 [sub_resource type="Resource" id="Entree_107"]
 script = ExtResource("2_entree")

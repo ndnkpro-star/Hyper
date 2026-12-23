@@ -11,7 +11,7 @@
 class_name PouvoirsRouquine
 extends RefCounted
 
-const ATTAQUE_ECLAIR: Attaque = preload("res://donnees/attaques/eclair.tres")
+const ATTAQUE_ECLAIR: Attaque = preload("res://donnees/attaques/eclair_sort.tres")
 const COULEUR_ECLAIR: Color = Color(0.7, 0.85, 1.0)
 const INTERVALLE_ECLAIRS: float = 2.0
 ## Rayon (m) autour du héros où tombent les éclairs, et leur nombre au plus.

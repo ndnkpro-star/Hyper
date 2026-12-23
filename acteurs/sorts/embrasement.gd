@@ -22,7 +22,7 @@ const HAUTEUR_COLONNE_MAX: float = 3.0
 ## Distance (m) jusqu'où les Brûlures des ennemis s'embrasent.
 @export var rayon: float = 7.0
 ## Dégâts en plus par cumul de Brûlure porté par l'ennemi.
-@export var degats_par_brulure: float = 6.0
+@export var degats_par_brulure: float = 12.0
 
 
 func commencer() -> void:

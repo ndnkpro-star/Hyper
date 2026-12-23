@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="Resource_attaque"]
 script = ExtResource("2_attaque")
 nom = "Rouquine"
-degats = 12.0
+degats = 24.0
 recul = 1.0
 scene_projectile = ExtResource("7_boule")
 vitesse_projectile = 15.0
@@ -21,11 +21,11 @@ couleur = Color(1, 0.42, 0.12, 1)
 [resource]
 script = ExtResource("1_sort")
 nom = "Rouquine"
-description = "La fée reste 16 s, tire toutes les 0,5 s. Champ électrique : 60 dégâts, 5 charges. Toutes les 8 s, colonnes de feu (300) sous les ennemis proches."
+description = "La fée reste 16 s, tire toutes les 0,5 s. Champ électrique : 120 dégâts, 5 charges. Toutes les 8 s, colonnes de feu (600) sous les ennemis proches."
 couleur = Color(1, 0.42, 0.12, 1)
 icone = "✨"
 attaque = SubResource("Resource_attaque")
 recharge = 20.0
 scene_effet = ExtResource("5_effet")
 niveau = 3
-description_amelioration = "16 s, tirs 2 fois plus rapides. Champ : 60 dégâts, 5 charges. Toutes les 8 s, colonnes de feu (300) sous les ennemis proches."
+description_amelioration = "16 s, tirs 2 fois plus rapides. Champ : 120 dégâts, 5 charges. Toutes les 8 s, colonnes de feu (600) sous les ennemis proches."

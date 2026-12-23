@@ -9,7 +9,7 @@
 [sub_resource type="Resource" id="Resource_attaque"]
 script = ExtResource("2_attaque")
 nom = "Embrasement"
-degats = 30.0
+degats = 60.0
 recul = 3.0
 elements = Array[ExtResource("3_element")]([ExtResource("4_feu")])
 cumuls_en_plus = 2
@@ -18,7 +18,7 @@ couleur = Color(1, 0.42, 0.12, 1)
 [resource]
 script = ExtResource("1_sort")
 nom = "Embrasement"
-description = "Envol 3 s : un soleil avale les Brûlures de la salle (50 au plus) puis tombe sur le cercle que tu diriges : jusqu'à 300 dégâts sur 5 m."
+description = "Envol 3 s : un soleil avale les Brûlures de la salle (50 au plus) puis tombe sur le cercle que tu diriges : jusqu'à 600 dégâts sur 5 m."
 couleur = Color(1, 0.42, 0.12, 1)
 icone = "🔥"
 attaque = SubResource("Resource_attaque")

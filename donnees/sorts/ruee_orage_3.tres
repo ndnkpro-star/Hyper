@@ -9,7 +9,7 @@
 [sub_resource type="Resource" id="Resource_attaque"]
 script = ExtResource("2_attaque")
 nom = "Ruée d'orage"
-degats = 120.0
+degats = 240.0
 recul = 2.0
 facteur_ressenti = 0.6
 elements = Array[ExtResource("3_element")]([ExtResource("4_element")])
@@ -18,7 +18,7 @@ couleur = Color(0.7, 0.6, 1, 1)
 [resource]
 script = ExtResource("1_sort")
 nom = "Ruée d'orage"
-description = "Ruée de 8 m, intouchable : étourdit et fait 120 dégâts aux ennemis traversés (+ un éclair à moins d'1 m), puis une explosion (4 m) de 120."
+description = "Ruée de 8 m, intouchable : étourdit et fait 240 dégâts aux ennemis traversés (+ un éclair à moins d'1 m), puis une explosion (4 m) de 240."
 couleur = Color(0.7, 0.6, 1, 1)
 icone = "⚡"
 attaque = SubResource("Resource_attaque")

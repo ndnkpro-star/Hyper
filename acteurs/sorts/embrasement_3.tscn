@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 duree_formation = 3.0
 brulures_max = 50
-degats_max = 300.0
+degats_max = 600.0
 rayon_min = 1.5
 rayon_max = 5.0
 brulures_par_zone = 2

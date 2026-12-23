@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="Resource_attaque"]
 script = ExtResource("2_attaque")
 nom = "Envol"
-degats = 30.0
+degats = 60.0
 recul = 4.0
 elements = Array[ExtResource("3_element")]([ExtResource("4_element")])
 couleur = Color(0.7, 1, 0.85, 1)
@@ -18,7 +18,7 @@ couleur = Color(0.7, 1, 0.85, 1)
 [resource]
 script = ExtResource("1_sort")
 nom = "Envol"
-description = "Un bond de 10 m, intouchable ; à l'atterrissage, une onde de vent (5 m) : 30 dégâts et un grand recul."
+description = "Un bond de 10 m, intouchable ; à l'atterrissage, une onde de vent (5 m) : 60 dégâts et un grand recul."
 couleur = Color(0.7, 1, 0.85, 1)
 icone = "💨"
 attaque = SubResource("Resource_attaque")
@@ -26,4 +26,4 @@ recharge = 8.0
 scene_effet = ExtResource("5_effet")
 niveau = 2
 niveau_suivant = ExtResource("6_suivant")
-description_amelioration = "Bond de 10 m, onde de vent de 5 m, 30 dégâts."
+description_amelioration = "Bond de 10 m, onde de vent de 5 m, 60 dégâts."

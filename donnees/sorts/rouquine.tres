@@ -11,7 +11,7 @@
 [sub_resource type="Resource" id="Resource_attaque"]
 script = ExtResource("2_attaque")
 nom = "Rouquine"
-degats = 12.0
+degats = 24.0
 recul = 1.0
 scene_projectile = ExtResource("7_boule")
 vitesse_projectile = 15.0
@@ -22,7 +22,7 @@ couleur = Color(1, 0.42, 0.12, 1)
 [resource]
 script = ExtResource("1_sort")
 nom = "Rouquine"
-description = "Une fée de feu t'accompagne 8 s et tire chaque seconde (12 dégâts). Touché : elle part. Relancée : soin 10 %, +8 s, +1 niveau."
+description = "Une fée de feu t'accompagne 8 s et tire chaque seconde (24 dégâts). Touché : elle part. Relancée : soin 10 %, +8 s, +1 niveau."
 couleur = Color(1, 0.42, 0.12, 1)
 icone = "✨"
 attaque = SubResource("Resource_attaque")

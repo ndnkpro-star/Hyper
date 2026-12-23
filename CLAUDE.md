@@ -520,7 +520,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   0 = sans limite ; les plus proches d'abord)), branché sur les signaux `LanceurSort.sort_lance`
   (tout sort lancé) et `Statuts.statut_applique` (Vent arrière reçu = +1 s). Orbe capturée :
   `OrbeEau.capturer()` / `liberer()` / `capturee` (ni usure, ni soin, ni coup, ni `exploser`).
-- Éclair (30 dégâts + 1 charge de foudre, `donnees/attaques/eclair.tres`) : `Eclair.frapper(joueur, cible,
+- Éclair (30 dégâts + 1 charge de foudre, `donnees/attaques/eclair.tres` ; celui des SORTS, étape 501 : `eclair_sort.tres`, 60) : `Eclair.frapper(joueur, cible,
   attaque, depart)`, `Eclair.depuis_le_ciel()` (`acteurs/effets/eclair.gd`). `Element.cartes_seules` (Aquafulgur, Njord) :
   à la montée de niveau, pas de cartes sans élément pour compléter (`Hud._bonus_de_l_element`).
   `ObjetStatutPose` (quand le joueur pose un statut, ex. Étourdi : statut sur le joueur et/ou éclair,

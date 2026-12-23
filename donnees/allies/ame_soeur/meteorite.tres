@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 nom = "Météorite"
 description = "Une météorite tombe du ciel et explose (3 m)."
-degats = 500.0
+degats = 1000.0
 recul = 6.0
 duree_preparation = 0.00
 duree_active = 0.10

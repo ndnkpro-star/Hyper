@@ -76,6 +76,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Surcharge** (étape 127) : +10 % de la vitesse de déplacement en dégâts (dégâts × (1 + 0,1 × vitesse
   relative)) : interprétation à confirmer, effet à régler.
 - **Relancer** : 3 par partie ; une relance peut redonner les mêmes cartes s'il n'y en a pas d'autres.
+- **Sorts doublés (étape 501)** : à surveiller, les boss tombent plus vite avec les plus gros sorts (Météorite d'Âme sœur 1 000,
+  colonnes de la Rouquine 600, soleil d'Embrasement 600), et les exploits « dégâts avec les sorts » (1 500 et 6 000) se font deux fois plus vite.
 - **Équilibrage** : dégâts et recharges des sorts, effets et prix des objets (doublés à l'étape 39 :
   60 à 100 or), or lâché par les ennemis, chance d'apparition du Shopper (30 %), fréquence des salles au trésor.
   Marché noir (étape 196) : prix d'une amélioration (300 or) et chance d'apparition (3 %) à équilibrer.

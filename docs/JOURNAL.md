@@ -7927,3 +7927,18 @@ images). On y voit les nouveaux décors du fond, et la Crypte est plus claire. L
 **Comment tester (éditeur Godot)**
 1. **Ferme Godot**, fais le Pull, rouvre Godot (attends la fin de l'importation des images).
 2. F5 → lance une partie : l'image apparaît sous « Chargement… ». Reviens au hub et recommence, elle change à chaque fois.
+
+## Étape 501 : les dégâts de tous les sorts doublés (23/12/2026)
+
+**Ce qu'on a fait** : chaque sort du héros frappe deux fois plus fort, à ses trois niveaux. Exemples : Boule de feu 60 → 120, Torrent 30 → 60,
+Ruée d'orage 90 → 180, Embrasement niveau 3 jusqu'à 600. La fée Rouquine et Âme sœur sont doublées aussi. La Brûlure, les gouttes et les
+orbes d'eau ne changent pas : ce sont des effets des éléments, pas des sorts. Les sorts des ennemis ne changent pas non plus.
+
+**Notion apprise**
+- **Une fiche partagée** : l'éclair de la Ruée d'orage était la même fiche que celui de l'objet Mjölnir. Changer la fiche aurait renforcé les
+  deux. On a donc fait une copie pour les sorts (`eclair_sort.tres`). Avant de changer un nombre, il faut regarder qui d'autre s'en sert.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot.
+2. F5 → va à la **salle d'essai**, prends un sort au pupitre et lance-le sur le mannequin : la Boule de feu affiche environ 120 (plus avec tes bonus).
+3. Au hub, chez le **maître d'armes**, onglet Sorts : les chiffres écrits sur les cartes sont les nouveaux.

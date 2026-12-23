@@ -7,5 +7,5 @@
 script = ExtResource("1_script")
 sort = ExtResource("2_sort")
 nom = "Sort : Embrasement"
-description = "Les Brûlures des ennemis proches s'embrasent : 20 dégâts + 6 par Brûlure (recharge 10 s)."
+description = "Les Brûlures des ennemis proches s'embrasent : 40 dégâts + 12 par Brûlure (recharge 10 s)."
 couleur = Color(1, 0.42, 0.12, 1)

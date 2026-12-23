@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b6wwp3fui4lmm" path="res://acteurs/sorts/ruee_orage.gd" id="1_script"]
 [ext_resource type="Resource" uid="uid://c8siwoosm41kr" path="res://donnees/statuts/etourdi.tres" id="2_etourdi"]
-[ext_resource type="Resource" uid="uid://kh3b138mlytv" path="res://donnees/attaques/eclair.tres" id="3_eclair"]
+[ext_resource type="Resource" uid="uid://bq2aw0rjqxedt" path="res://donnees/attaques/eclair_sort.tres" id="3_eclair"]
 
 [node name="RueeOrage" type="Node3D"]
 script = ExtResource("1_script")

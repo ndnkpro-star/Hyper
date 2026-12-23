@@ -5,7 +5,7 @@
 # explosion de foudre de « rayon_explosion » m frappe encore avec l'attaque du sort : un ennemi
 # traversé puis pris dans l'explosion est donc touché deux fois.
 # Niveaux 2 et 3 (étape 300) : pendant la ruée, chaque ennemi à moins de « rayon_eclairs » m
-# du héros reçoit aussi UN éclair (« attaque_eclairs » = l'Éclair : 30 dégâts, 1 charge de foudre).
+# du héros reçoit aussi UN éclair (« attaque_eclairs » : 60 dégâts, 1 charge de foudre).
 # Niveau 3 : « statut_traversee » (Étourdi) est posé sur les ennemis traversés.
 # Étape 406 (demande du 19/12/2026) : le PREMIER ennemi touché est ATTRAPÉ : il est traîné devant
 # le héros jusqu'au bout de la ruée, puis PROJETÉ (« projection_fin » m, ProjectionEnnemi). Pas

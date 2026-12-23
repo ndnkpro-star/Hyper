@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="Resource_champ"]
 script = ExtResource("2_attaque")
 nom = "Champ électrique"
-degats = 60.0
+degats = 120.0
 recul = 1.5
 elements = Array[ExtResource("3_element")]([ExtResource("4_foudre")])
 cumuls_en_plus = 4
@@ -22,7 +22,7 @@ facteur_ressenti = 0.6
 [sub_resource type="Resource" id="Resource_colonne"]
 script = ExtResource("2_attaque")
 nom = "Colonne de feu"
-degats = 300.0
+degats = 600.0
 recul = 0.0
 elements = Array[ExtResource("3_element")]([ExtResource("6_feu")])
 couleur = Color(1, 0.42, 0.12, 1)

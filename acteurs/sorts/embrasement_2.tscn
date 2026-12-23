@@ -5,4 +5,4 @@
 [node name="Embrasement" type="Node3D"]
 script = ExtResource("1_script")
 rayon = 9.0
-degats_par_brulure = 9.0
+degats_par_brulure = 18.0

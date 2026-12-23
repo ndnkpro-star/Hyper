@@ -6,7 +6,7 @@
 #   volent jusqu'au soleil en petites flammes (les zones de feu du héros au sol aussi : chacune
 #   compte pour « brulures_par_zone » Brûlures et s'éteint). « brulures_max » (50) au plus.
 # - Plus il en avale, plus il est grand et fort : son rayon va de « rayon_min » à « rayon_max »
-#   (5 m), ses dégâts de ceux de l'attaque du sort à « degats_max » (300). Le soleil a la taille de
+#   (5 m), ses dégâts de ceux de l'attaque du sort à « degats_max » (600). Le soleil a la taille de
 #   la zone qu'il va frapper.
 # - Pendant ce temps, les commandes de déplacement bougent un CERCLE au sol (comme le vol de la
 #   Boule de feu niv. 3) : c'est là que le soleil tombera. Le bouton du sort le lance plus tôt.
@@ -56,7 +56,7 @@ const TAILLE_LETTRES: float = 0.012
 ## Brûlures avalées au plus (le soleil est alors à son plus grand et à son plus fort).
 @export var brulures_max: int = 50
 ## Dégâts au plus (Brûlures au maximum) ; sans Brûlure : ceux de l'attaque du sort.
-@export var degats_max: float = 300.0
+@export var degats_max: float = 600.0
 ## Rayon (m) de la zone frappée (et du soleil), sans Brûlure et au maximum.
 @export var rayon_min: float = 1.5
 @export var rayon_max: float = 5.0

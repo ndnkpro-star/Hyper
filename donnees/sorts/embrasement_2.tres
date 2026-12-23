@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="Resource_attaque"]
 script = ExtResource("2_attaque")
 nom = "Embrasement"
-degats = 30.0
+degats = 60.0
 recul = 3.0
 elements = Array[ExtResource("3_element")]([ExtResource("4_feu")])
 cumuls_en_plus = 2
@@ -19,7 +19,7 @@ couleur = Color(1, 0.42, 0.12, 1)
 [resource]
 script = ExtResource("1_sort")
 nom = "Embrasement"
-description = "Les Brûlures des ennemis proches (9 m) s'embrasent : 30 dégâts + 9 par Brûlure consumée, puis 3 Brûlures."
+description = "Les Brûlures des ennemis proches (9 m) s'embrasent : 60 dégâts + 18 par Brûlure consumée, puis 3 Brûlures."
 couleur = Color(1, 0.42, 0.12, 1)
 icone = "🔥"
 attaque = SubResource("Resource_attaque")
@@ -27,4 +27,4 @@ recharge = 10.0
 scene_effet = ExtResource("5_effet")
 niveau = 2
 niveau_suivant = ExtResource("6_suivant")
-description_amelioration = "Portée 9 m, 30 dégâts + 9 par Brûlure, et 3 Brûlures posées."
+description_amelioration = "Portée 9 m, 60 dégâts + 18 par Brûlure, et 3 Brûlures posées."
