@@ -7964,3 +7964,18 @@ des cylindres), que l'atelier 3D remplacera. Il est dans la salle d'essai et à 
 5. Quand sa porte revient dans sa main avec un éclat, lance une chargée : **contre parfait**.
 6. Pendant la **Grande aiguille**, cours dans la zone **bleue**, entre lui et sa porte.
 7. Pour le voir à sa vraie place : pupitre → « Visiter un monde à part » → l'Horlogerie (8 salles, puis lui).
+
+## Étape 505 : les grands décors du fond du Glacier (23/12/2026)
+
+**Ce qu'on a fait** : l'atelier 3D a livré les 4 derniers grands décors du fond, ceux du Glacier : le phare devant une vague gelée, le village
+d'igloos sur ses piliers, le palais de glace et son flocon géant, le dragon enroulé autour de son œuf. Ils remplacent les versions
+simples. Tous les mondes ont maintenant leurs vrais grands décors.
+
+**Notion apprise**
+- **Un seul nombre peut régler un problème** : dans la salle la plus étroite, deux de ces décors se touchaient. L'atelier avait calculé la bonne
+  distance : on les a écartés de 50 cm, et leur rocher de glace a été élargi pour les porter en entier.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot (attends la fin de l'importation des modèles).
+2. F5 → lance une partie et va jusqu'au **Glacier** (monde 2). Derrière le mur du fond de chaque salle, il y a **deux** grands décors, différents
+   d'une salle à l'autre.

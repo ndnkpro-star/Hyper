@@ -2085,8 +2085,8 @@ héros :
   - **Repères d'arrière-plan** : un par salle (deux au Glacier), jamais deux fois de suite le même : Ruines = temple, tour de
     guet, moulin, amphithéâtre, colosse ; Glacier = mammouth, drakkar, phare, igloos, palais, dragon ; Crypte = cathédrale,
     colline de tombes, clocher, faucheuse ; Volcan = forge, crâne de dragon, citadelle, orgues. La personne les a validés tels
-    quels (« super, garde-les »). Vrais modèles de l'atelier 3D depuis l'étape 499 (Ruines, Crypte, Volcan), choisis et validés par
-    la personne ; la Crypte en a deux de plus : le clocher ensorcelé et l'arbre aux lanternes. Reste le Glacier.
+    quels (« super, garde-les »). Vrais modèles de l'atelier 3D depuis l'étape 499 (Glacier : étape 505), choisis et validés par
+    la personne ; la Crypte en a deux de plus : le clocher ensorcelé et l'arbre aux lanternes.
   - **Images de chargement** : de vrais moments du jeu, titre + une phrase d'aide courte. Au moins 1,8 s à l'entrée d'un monde.
     Le fondu au noir entre deux salles reste sans image. Refaites à l'étape 500 avec les nouveaux décors du fond.
     **Jamais d'image de l'Horlogerie ni du Cirque** (demande du 23/12/2026) : seulement les quatre premiers mondes.

@@ -9,7 +9,7 @@ extends GrandDecor
 const SHADER_AURORE: Shader = preload("res://systemes/visuel/grand_decor/aurore.gdshader")
 ## La distance (m) entre le mur du fond et les grands blocs, et le rayon des pitons qui les portent.
 const RECUL_BLOCS: float = 5.2
-const RAYON_PITON: float = 4.3
+const RAYON_PITON: float = 5.0
 ## Un ruban d'aurore : son nombre de morceaux (il est courbe), sa longueur, sa hauteur (m).
 const MORCEAUX_AURORE: int = 40
 const LONGUEUR_AURORE: float = 64.0
@@ -50,7 +50,7 @@ func _poser_les_grands_blocs(chantier: ConstructeurDecor) -> void:
 	var boite := chantier._boite_des_sols()
 	var cote := -1.0 if chantier.hasard.randf() < 0.5 else 1.0
 	for nom in _tirer_les_reperes(chantier.hasard):
-		var x := boite.get_center().x + cote * clampf(boite.size.x * 0.27, 4.5, 8.5)
+		var x := boite.get_center().x + cote * clampf(boite.size.x * 0.27, 5.0, 8.5)
 		var lieu := Vector3(x, chantier.centre.y - 0.2, boite.position.y - RECUL_BLOCS)
 		var tour := Basis(Vector3.UP, -cote * chantier.hasard.randf_range(0.1, 0.4))
 		chantier.poser(nom, Transform3D(tour, lieu), true, false)
