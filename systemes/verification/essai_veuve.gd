@@ -186,8 +186,7 @@ static func _essayer_la_grande_aiguille(arbre: SceneTree, boss: Node3D, heros: N
 		var protege := bool(aiguille.call("est_a_l_abri", heros.global_position))
 		heros.set("invulnerable", false)
 		heros.set("invincible", false)
-		await _attendre(arbre, func() -> bool: return _cadran(boss) != "levé"
-			or int(boss.get("etat")) == 0)
+		await _attendre(arbre, func() -> bool: return _aiguille_finie(boss))
 		heros.set("invulnerable", true)
 		printerr("VERIF Veuve, Grande aiguille, ", "sous le cadran" if a_l_abri else "dehors",
 			" : à l'abri = ", protege, ", le héros perd ", 1000.0 - float(vie.get("actuels")),
@@ -252,6 +251,10 @@ static func _essayer_la_fin(arbre: SceneTree, boss: Node3D, heros: Node3D) -> vo
 
 static func _vie(boss: Node3D) -> float:
 	return float((boss.get("points_de_vie") as Object).get("actuels"))
+
+
+static func _aiguille_finie(boss: Node3D) -> bool:
+	return _cadran(boss) != "levé" or int(boss.get("etat")) == 0
 
 
 static func _cadran(boss: Node3D) -> String:

@@ -17,7 +17,8 @@ const LONGUEUR: float = 20.0
 const LARGEUR: float = 1.6
 ## Elle tourne à cette hauteur (m) : juste au-dessus d'elle (accroupie) et de son cadran levé.
 const HAUTEUR: float = 4.1
-## Où elle commence (m du centre) : au bord de son corps.
+## Où commence son rideau de lumière (m du centre) : au bord de son corps. (L'aiguille, elle, part
+## du centre : elle tourne sur un axe planté dans le mécanisme.)
 const DEPART: float = 1.6
 ## La moitié de la largeur de l'abri (m).
 const DEMI_ABRI: float = 1.55
@@ -56,6 +57,7 @@ var deja_jugees: Array[Node3D] = []
 var a_rattraper: Array[Array] = []
 
 var pivot := Node3D.new()
+var axe: MeshInstance3D = null
 var rideau_pres: MeshInstance3D = null
 var matiere_danger: StandardMaterial3D = null
 var matiere_abri: StandardMaterial3D = null
@@ -111,6 +113,7 @@ func finir() -> void:
 	for matiere in [matiere_danger, matiere_abri, matiere_rideau]:
 		fondu.tween_property(matiere, "albedo_color:a", 0.0, DUREE_FONDU)
 	fondu.tween_property(pivot, "scale", Vector3(0.05, 0.05, 1.0), DUREE_FONDU)
+	fondu.tween_property(axe, "scale", Vector3.ONE * 0.05, DUREE_FONDU)
 	fondu.chain().tween_callback(queue_free)
 
 
@@ -209,7 +212,10 @@ func _dessiner_l_abri() -> void:
 	nom.modulate = COULEUR_ABRI.lightened(0.35)
 	nom.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	nom.no_depth_test = true
-	nom.position = Vector3(0.0, 0.5, -longueur_abri * 0.62)
+	# (Devant tout ce qui est transparent, le cadran levé compris, et au bout de l'abri.)
+	nom.render_priority = 20
+	nom.outline_render_priority = 19
+	nom.position = Vector3(0.0, 0.5, 0.5 - longueur_abri)
 	add_child(nom)
 
 
@@ -221,6 +227,9 @@ func _dessiner_l_aiguille() -> void:
 		_forme_aiguille = _fabriquer_l_aiguille()
 	var forme := _ajouter(pivot, _forme_aiguille, FormesDecor.materiau_toon())
 	forme.position.y = HAUTEUR
+	# L'axe ne s'allonge pas avec elle : il est posé à côté du pivot.
+	axe = _ajouter(self, _fabriquer_l_axe(), FormesDecor.materiau_toon())
+	axe.position.y = HAUTEUR
 	# Le rideau de lumière, de l'aiguille jusqu'au sol : une part près du boss (que le cadran levé
 	# peut arrêter), et tout le reste.
 	matiere_rideau = _matiere_plate(Color(COULEUR_AIGUILLE, 0.14), 1)
@@ -237,14 +246,21 @@ static func _fabriquer_l_aiguille() -> ArrayMesh:
 	var f := FormesDecor.new()
 	var laiton := COULEUR_AIGUILLE
 	var pointe := LONGUEUR - 2.6
-	f.boite(Transform3D(Basis.IDENTITY, Vector3(0.0, 0.0, -(DEPART + pointe) / 2.0)),
-		Vector3(LARGEUR * 0.42, 0.34, pointe - DEPART), laiton, 0.7)
-	f.boite(Transform3D(Basis.IDENTITY, Vector3(0.0, 0.0, -DEPART - 0.6)),
-		Vector3(LARGEUR, 0.42, 1.2), Color(0.62, 0.36, 0.2), 0.8)
+	f.boite(Transform3D(Basis.IDENTITY, Vector3(0.0, 0.0, (1.1 - pointe) / 2.0)),
+		Vector3(LARGEUR * 0.42, 0.34, pointe + 1.1), laiton, 0.7)
 	var fleche := PackedVector2Array([Vector2(-LARGEUR * 0.8, 0.0), Vector2(0.0, 2.6),
 		Vector2(LARGEUR * 0.8, 0.0), Vector2(0.0, 0.5)])
 	f.profil(fleche, 0.4, Transform3D(Basis(Vector3.RIGHT, -PI / 2.0),
 		Vector3(0.0, 0.2, -pointe + 0.4)), laiton)
+	return f.fermer(null)
+
+
+# Son axe : une tige de laiton plantée dans le mécanisme, et un moyeu rond à tête de rubis.
+static func _fabriquer_l_axe() -> ArrayMesh:
+	var f := FormesDecor.new()
+	f.cone(Vector3(0.0, -1.5, 0.0), 0.24, 0.24, 1.5, 10, Color(0.62, 0.36, 0.2))
+	f.cone(Vector3(0.0, -0.24, 0.0), 0.74, 0.74, 0.48, 18, Color(0.78, 0.5, 0.24))
+	f.cone(Vector3(0.0, 0.24, 0.0), 0.36, 0.24, 0.14, 12, FormesVeuve.RUBIS)
 	return f.fermer(null)
 
 

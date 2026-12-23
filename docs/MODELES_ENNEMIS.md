@@ -116,12 +116,12 @@ de ce côté. Le dessus est vers le haut.
 |---|---|---|---|
 | `corps` | ⌀ 4,9 m, 2,3 m d'épaisseur | de -1,75 m à +0,55 m de haut | Le boîtier noir, bombé dessous, cerclé de laiton cranté. À l'arrière : la charnière, puis le remontoir et son anneau (jusqu'à 4,4 m du milieu). Tout autour, **12 rotules** pour les pattes. Creux au-dessus. |
 | `mecanisme` | ⌀ 4 m | de +0,26 à +0,6 m | Le fond du boîtier et 4 gros rouages. On ne le voit que cadran ouvert. |
-| `sablier` | 2,4 m de long, ⌀ 1,3 m | centre à +0,8 m, couché vers l'avant | **Le point faible** : deux ampoules de rubis, deux bouts dorés. La chose la plus lumineuse du corps. Il doit rester à part. |
+| `sablier` | 2,4 m de long, ⌀ 1,3 m | centre à +0,8 m, couché vers l'avant | **Le point faible** : deux ampoules de rubis, deux **petits** bouts dorés (⌀ 0,9 m au plus : de tous les côtés, on voit du rouge). La chose la plus lumineuse du corps. Il doit rester à part. |
 | `couvercle` | ⌀ 4,2 m, 0,35 m d'épaisseur | de +0,33 à **+0,70 m** | Dessus : l'émail ivoire (rayon 1,9 m). Dessous : du cuivre rayonnant, qu'on voit quand il se lève. Il s'ouvre autour de sa charnière, à **2,1 m derrière** et +0,4 m de haut (le jeu s'en charge). |
-| `aiguille` | 1,6 m de long | posée à +0,8 m, pivot au milieu, **pointée sur midi** (+Z) | Une grosse flèche noire, très lisible, qui ne dépasse pas 1,42 m du centre. |
+| `aiguille` | 2,5 m de long, pointe large de 1,1 m | posée à +0,8 m, pivot au milieu, **pointée sur midi** (+Z) | Une très grosse flèche noire : **ce qu'on doit lire en premier sur un téléphone**. Sa pointe passe sur la couronne, sans dépasser 1,76 m du centre. |
 
 **Sur l'émail, laisser vide l'anneau entre 1,4 et 1,9 m du centre** : plat, à +0,70 m exactement. Le jeu y dessine les 12 repères, le quart rouge et
-la couronne qui se remplit. Au milieu (0,6 m de rayon), un **sablier rouge** peint, la marque de la veuve noire.
+la couronne qui se remplit. Au milieu (0,6 m de rayon), un **sablier rouge** peint à même l'ivoire (pas de rond noir dessous : l'aiguille noire s'y perdrait), la marque de la veuve noire.
 
 **Les cinq autres** ont chacun leur origine :
 
@@ -131,7 +131,7 @@ la couronne qui se remplit. Au milieu (0,6 m de rayon), un **sablier rouge** pei
 | `yeux` | 8 boules de 13 à 23 cm de rayon | la même que `tete` | Les 8 yeux de rubis, 4 de chaque côté, tournés vers l'avant **et vers le haut**, pour que la caméra les voie. À part : le jeu les fait briller. |
 | `cuisse` | **2,3 m** de long, ⌀ 0,55 m au plus | à la hanche ; s'étend vers **+Z** | De la hanche au genou : une rotule de laiton à chaque bout, du métal noir un peu plus clair entre les deux. |
 | `patte` | **4,1 m** de long, ⌀ 0,5 m au plus | au genou ; s'étend vers **+Z**, la pointe à 4,1 m | Du genou au sol : une **aiguille d'horloge** noire, un anneau de laiton aux deux tiers, la pointe en fer de lance d'acier. |
-| `grande_aiguille` | 20 × 1,6 × 0,5 m | au gros bout ; s'étend vers **+Z** | Une aiguille géante en laiton, pointe en flèche. Elle fait le tour de la salle. |
+| `grande_aiguille` | 20 × 1,6 × 0,5 m | au centre du moyeu ; s'étend vers **+Z**, avec un petit talon de 1 m derrière | Une aiguille géante en laiton : un moyeu rond (⌀ 1,5 m) à tête de rubis, une longue lame, une pointe en flèche. Elle fait le tour de la salle, sur un axe planté dans le mécanisme. |
 
 Le jeu dessine **12 fois** `cuisse` et `patte` : une seule de chaque suffit. Les longueurs 2,3 et 4,1 m doivent être **exactes** (il calcule le genou avec).
 

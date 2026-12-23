@@ -106,20 +106,21 @@ static func _couvercle(f: FormesDecor) -> void:
 		var sens := Vector3(sin(angle), 0.0, cos(angle))
 		f.boite(Transform3D(Basis(Vector3.UP, angle), sens * 0.95 + Vector3.UP * 0.33),
 			Vector3(0.12, 0.08, 1.2), LAITON_SOMBRE)
-	# Le sablier rouge peint au milieu de l'émail : le signe de la veuve noire.
-	f.cone(Vector3(0.0, 0.69, 0.0), 0.62, 0.62, 0.03, 18, ENCRE)
+	# Le sablier rouge peint au milieu de l'émail : le signe de la veuve noire. (À même l'ivoire :
+	# sur un rond noir, l'aiguille noire ne se voyait plus.)
 	for cote: float in [-1.0, 1.0]:
-		f.triangle(Vector3(0.0, 0.735, 0.0), Vector3(0.36, 0.735, 0.46 * cote),
-			Vector3(-0.36, 0.735, 0.46 * cote), Vector3.UP, RUBIS)
+		f.triangle(Vector3(0.0, 0.735, 0.0), Vector3(0.46 * cote, 0.735, 0.4),
+			Vector3(0.46 * cote, 0.735, -0.4), Vector3.UP, RUBIS)
 
 
-# Posée sur midi (+Z) : une grosse flèche noire, qu'on lit d'un téléphone.
+# Posée sur midi (+Z) : une très grosse flèche noire, qu'on lit d'un téléphone ; sa pointe passe
+# sur la couronne, et montre l'heure.
 static func _aiguille(f: FormesDecor) -> void:
-	f.boite(Transform3D(Basis.IDENTITY, Vector3(0.0, 0.8, 0.2)), Vector3(0.2, 0.08, 1.5), ENCRE)
-	var pointe := PackedVector2Array([Vector2(-0.36, 0.0), Vector2(0.0, 0.56), Vector2(0.36, 0.0)])
-	f.profil(pointe, 0.08, Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3(0.0, 0.84, 0.86)),
+	f.boite(Transform3D(Basis.IDENTITY, Vector3(0.0, 0.8, 0.1)), Vector3(0.3, 0.08, 1.7), ENCRE)
+	var pointe := PackedVector2Array([Vector2(-0.56, 0.0), Vector2(0.0, 0.92), Vector2(0.56, 0.0)])
+	f.profil(pointe, 0.08, Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3(0.0, 0.84, 0.84)),
 		ENCRE)
-	f.cone(Vector3(0.0, 0.76, 0.0), 0.2, 0.16, 0.18, 12, LAITON)
+	f.cone(Vector3(0.0, 0.76, 0.0), 0.26, 0.2, 0.18, 12, LAITON)
 
 
 static func _mecanisme(f: FormesDecor) -> void:
@@ -143,14 +144,15 @@ static func _rouage(
 		RUBIS if teinte != Color.WHITE else teinte)
 
 
-# LE POINT FAIBLE : un gros sablier de rubis, couché, la chose la plus lumineuse du corps.
+# LE POINT FAIBLE : un gros sablier de rubis, couché, la chose la plus lumineuse du corps. Ses deux
+# bouts dorés sont petits : de tous les côtés, on voit du rouge.
 static func _sablier(f: FormesDecor) -> void:
 	for cote: float in [-1.0, 1.0]:
 		f.tube(PackedVector3Array([Vector3(0.0, 0.8, 0.02 * cote), Vector3(0.0, 0.8, 0.62 * cote),
 			Vector3(0.0, 0.8, 1.02 * cote)]), PackedFloat32Array([0.16, 0.6, 0.66]), 12,
 			RUBIS if cote > 0.0 else RUBIS_CLAIR)
 		f.tube(PackedVector3Array([Vector3(0.0, 0.8, 1.0 * cote), Vector3(0.0, 0.8, 1.2 * cote)]),
-			PackedFloat32Array([0.76, 0.76]), 12, Color(1.0, 0.78, 0.34))
+			PackedFloat32Array([0.44, 0.38]), 12, Color(1.0, 0.78, 0.34))
 
 
 # La tête : une boule noire, un col de laiton, deux crochets d'acier. (Les yeux à part.)

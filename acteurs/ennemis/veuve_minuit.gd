@@ -91,8 +91,13 @@ const DUREE_CHUTE: float = 0.22
 const VITESSE_OMBRE: float = 7.5
 ## Au plus un « Bloqué » toutes les tant de secondes.
 const PAUSE_MESSAGE: float = 0.35
-## Hauteur (m) de ses annonces (« Dans le rouge ! », « JACKPOT ! »...).
+## Hauteur (m) de ses annonces (« Dans le rouge ! », « DÉRÉGLÉE ! »...).
 const HAUTEUR_ANNONCES: float = 4.4
+## Une annonce ne s'écrit pas plus loin (m) du héros que ça : à côté de lui, puis vers le haut de
+## l'écran (téléphone debout, téléphone couché). Sinon, elle sortirait de l'écran.
+const ANNONCE_DE_COTE: float = 1.6
+const ANNONCE_AU_NORD_DEBOUT: float = 4.0
+const ANNONCE_AU_NORD_COUCHE: float = 1.5
 const COULEUR_ACIER := Color(0.78, 0.84, 0.92)
 const COULEUR_OR := Color(1.0, 0.8, 0.3)
 const COULEUR_ROUGE := Color(1.0, 0.32, 0.22)
@@ -156,8 +161,9 @@ var dessous: Array[PhysicsBody3D] = []
 var habit: CorpsVeuve = null
 var cadran: CadranVeuve = null
 var aiguille: GrandeAiguille = null
-# Où s'écrivent ses grandes annonces ; une nouvelle prend la place de la dernière.
+# Où s'écrivent ses grandes annonces (une nouvelle prend la place de la dernière), et « Bloqué ».
 var repere_annonces: Marker3D = null
+var repere_blocages: Marker3D = null
 var annonce_en_cours: ChiffreDegats = null
 
 
@@ -180,6 +186,8 @@ func _ready() -> void:
 	repere_annonces = Marker3D.new()
 	repere_annonces.position.y = HAUTEUR_ANNONCES
 	add_child(repere_annonces)
+	repere_blocages = Marker3D.new()
+	add_child(repere_blocages)
 
 
 func _exit_tree() -> void:
@@ -214,7 +222,6 @@ func sonner_a_l_entree(ou: Vector3) -> void:
 
 ## Elle a bondi du mur : elle se pose à sa place.
 func se_poser_a_l_entree() -> void:
-	repere_annonces.position = Vector3.UP * HAUTEUR_ANNONCES
 	Ressenti.quand_explosion()
 	EffetPonctuel.creer(SCENE_CHUTE, get_parent(), global_position, 3.2,
 		ImpactChute.couleur_du_sol(self))
@@ -364,7 +371,10 @@ func _mettre_en_banque(coup: Coup) -> void:
 		_faire_avancer(gain)
 	if temps_avant_message <= 0.0:
 		temps_avant_message = PAUSE_MESSAGE
-		ChiffreDegats.afficher_texte(self, "Bloqué · %d h" % floori(heures), COULEUR_ACIER)
+		# (Du côté du coup, devant ses pattes : sur le cadran, on ne pourrait pas le lire.)
+		repere_blocages.global_position = global_position - sens * (CorpsVeuve.RAYON_BOITIER + 1.2)
+		ChiffreDegats.afficher_texte(repere_blocages, "Bloqué · %d h" % floori(heures),
+			COULEUR_ACIER)
 
 
 func _faire_avancer(combien: float) -> void:
@@ -381,7 +391,20 @@ func _faire_avancer(combien: float) -> void:
 func _annoncer(texte: String, couleur_texte: Color, taille: int = 56) -> void:
 	if is_instance_valid(annonce_en_cours):
 		annonce_en_cours.queue_free()
+	if temps_apparition <= 0.0:
+		repere_annonces.global_position = _place_des_annonces()
 	annonce_en_cours = ChiffreDegats.afficher_texte(repere_annonces, texte, couleur_texte, taille)
+
+
+# Au-dessus d'elle, mais jamais hors de l'écran (la caméra suit le héros).
+func _place_des_annonces() -> Vector3:
+	var ou := global_position + Vector3.UP * HAUTEUR_ANNONCES
+	if cible != null:
+		var ici := cible.global_position
+		var au_nord := ANNONCE_AU_NORD_DEBOUT if Ecran.portrait else ANNONCE_AU_NORD_COUCHE
+		ou.x = clampf(ou.x, ici.x - ANNONCE_DE_COTE, ici.x + ANNONCE_DE_COTE)
+		ou.z = clampf(ou.z, ici.z - au_nord, ici.z + au_nord)
+	return ou
 
 
 # Une chargée ou une spéciale sur le cadran fermé : il s'ouvre d'un coup. Le coup passe ensuite.
@@ -408,7 +431,7 @@ func _faire_exploser_la_banque(montant: float, attaquant: Node3D) -> void:
 	habit.faire_jaillir_les_rouages()
 	Ressenti.secouer(0.7)
 	Ressenti.ralenti(0.35, 0.45)
-	_annoncer("JACKPOT !", COULEUR_OR, 72)
+	_annoncer("DÉRÉGLÉE !", COULEUR_OR, 72)
 	ChiffreDegats.afficher(self, montant, COULEUR_OR, true)
 	if attaquant is Joueur:
 		Statistiques.noter_degats_infliges(montant)
