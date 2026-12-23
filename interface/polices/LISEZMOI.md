@@ -21,15 +21,16 @@ nouveaux), sans le sélecteur U+FE0F. N'écrire les emojis dans les données que
 
 ## Les écritures du style « Verre » (étape 494)
 
-**Provisoires** : la personne choisit encore l'écriture des titres (Chronique, Légende, Calame...).
-Un seul outil les change toutes : `outils/polices/preparer_polices.py`. Il resserre aussi les lignes
-de l'écriture des titres (sinon trop espacées, et trop bas dans les boutons).
+Choisies par la personne le 23/12/2026 (étape 495) : titres « Rempart », textes « Piazzolla ». Une dernière
+vérification est prévue (voir `docs/PEAUFINAGE.md`). Un seul outil les change toutes :
+`outils/polices/preparer_polices.py` (ex. `... rempart piazzolla`). Il règle aussi la hauteur des lignes, pour
+que les cartes et les menus gardent la même taille quelle que soit l'écriture.
 
-- `titres.ttf` (« Hyper Titres ») : tirée de **Texturina** (licence SIL Open Font License 1.1, voir
-  `OFL_texturina.txt`). Une écriture de chronique, pour les titres et les boutons.
-- `texte.ttf` et `texte_gras.ttf` (« Hyper Texte ») : tirées de **Mulish** (licence SIL Open Font License
-  1.1, voir `OFL_mulish.txt`). Une écriture droite et claire, pour tout ce qui se lit.
-- Leurs flèches (← ↑ → ↓) viennent d'**Alegreya** (Huerta Tipográfica, même licence, voir `OFL_alegreya.txt`).
+- `titres.ttf` (« Hyper Titres ») : tirée de **Grenze** (Omnibus-Type, licence SIL Open Font License 1.1, voir
+  `OFL_grenze.txt`). C'est « Rempart » : serrée et droite, pour les titres et les boutons.
+- `texte.ttf` et `texte_gras.ttf` (« Hyper Texte ») : tirées de **Piazzolla** (Huerta Tipográfica, même licence,
+  voir `OFL_piazzolla.txt`). Un livre de contes, un peu anguleux, pour tout ce qui se lit.
+- Les flèches (← ↑ → ↓) des titres viennent aussi de **Piazzolla**.
 
 Elles sont préparées avec `fonttools` : une seule graisse, seulement les lettres latines (accents
 compris), des chiffres « alignés » (tous de la même hauteur). Comme elles sont modifiées, la licence leur

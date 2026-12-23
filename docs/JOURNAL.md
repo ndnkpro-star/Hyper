@@ -7855,3 +7855,22 @@ L'écriture est provisoire, en attendant ton choix.
 2. F5 → hub → parle à **Zango** : la boîte est en bas, il dépasse au-dessus. Ouvre la **Collectionneuse** et le **maître d'armes**.
 3. Lance une partie : regarde le disque du niveau, la barre de vie, les boutons. Monte de niveau : les nombres des cartes sont en or.
 4. **Pause** : les quatre onglets. Puis abandonne la partie : l'écran de fin.
+
+---
+
+## Étape 495 : l'écriture du jeu (23/12/2026)
+
+**Ce qu'on a fait** : les titres et les boutons sont en « Rempart », les textes en « Piazzolla », dans tout le jeu. Dans une description,
+« 1re » et « 3e » sont maintenant en or en entier (avant, seul le chiffre l'était).
+
+**Notions apprises**
+- **Une police variable** : un seul fichier qui contient toutes les épaisseurs de lettres. On en tire trois petits fichiers : titres, texte,
+  texte en gras.
+- **La taille optique** : une même lettre se dessine autrement en petit et en grand. En petit, elle est plus large et plus solide. On a pris
+  le dessin prévu pour les petites tailles, car le jeu se lit sur un téléphone.
+- **La hauteur d'une ligne** est écrite dans la police. On donne la même à toutes les écritures : on peut en changer sans déplacer un menu.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot (il réimporte les polices tout seul).
+2. F5 → parle à **Zango**, ouvre la **Collectionneuse** : les textes sont dans une écriture de livre, les titres plus serrés et plus droits.
+3. Lance une partie et monte de niveau : lis les cartes à la distance où tu tiens ton téléphone.

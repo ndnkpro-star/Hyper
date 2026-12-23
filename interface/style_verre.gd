@@ -32,9 +32,9 @@ const HALO := Color(0.024, 0.043, 0.071)
 const VIE := Color(0.89, 0.3, 0.29)
 const ESSENCE := Color(0.5, 0.86, 1.0)
 
-## Les nombres d'une description, avec leur unité : « +20 % », « 3 s », « 6 coups », « x 2 ».
+## Les nombres d'une description, avec leur unité : « +20 % », « 3 s », « 6 coups », « 3e ».
 const NOMBRES: String = "(?:[+×−-] ?)?\\d+(?:[ \\x{00A0}]\\d{3})*(?:[.,]\\d+)?" \
-	+ "(?: ?%| (?:PV|or|s|m|min|coups?|dégâts|fois|cumuls?|charges?|secondes?)" \
+	+ "(?: ?%|(?:(?:er|re|e)| (?:PV|or|s|m|min|coups?|dégâts|fois|cumuls?|charges?|secondes?))" \
 	+ "(?![a-zA-Zéèêàâîôûùç]))?"
 
 static var _nombres: RegEx = null

@@ -609,3 +609,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   - **Barre et bords qui battent** : seuil à 25 % de vie (`EffetTouche.PART_VIE_BASSE`).
   - **Le Parieur** n'a pas de modèle 3D : à demander à l'atelier (dans les dialogues, on montre ses formes simples).
   - **Les textes du Shopper, de la Collectionneuse et du maître d'armes** sont des menus : pas de portrait pour l'instant.
+- **L'interface en verre (étapes 494 et 495)** :
+  - **L'écriture** : une ultime session de vérification (demande du 23/12/2026) : titres « Rempart », textes « Piazzolla ». À regarder sur
+    un vrai téléphone : les petits textes se lisent-ils bien ? Les graisses et les tailles se règlent dans `outils/polices/preparer_polices.py`.
+  - **L'image du Siphon** (🌑) est sombre sur un fond sombre.

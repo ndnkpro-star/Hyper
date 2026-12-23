@@ -1355,8 +1355,9 @@ porte**, « Vers le donjon », vers la 1re salle du 1er monde. Deux personnages 
 ### L'interface et les effets « juteux » (choix du 23/12/2026)
 Réponses de la personne aux propositions de style :
 - **Le style** (étape 494) : **« Verre », noir fumé, liseré d'or**. Les premières propositions étaient « trop enfantins, trop chargés » ;
-  références : **Hades 2, Dragon Quest 11**. Réponse du 23/12 : « Presque... le reste est bon je pense ». Ce qui reste ouvert :
-  l'écriture (« la type Chronique et Légende n'est pas mauvaise »).
+  références : **Hades 2, Dragon Quest 11**. Réponse du 23/12 : « Presque... le reste est bon je pense ».
+  - **L'écriture** (étape 495) : titres et boutons en **Rempart** (la police Grenze), textes en **Piazzolla**. « Pour l'instant c'est
+    bien » : une ultime vérification est prévue plus tard (PEAUFINAGE).
   - **Règles** : sobre, peu de traits. Plaques de verre sombre aux coins ronds, un fin bord d'or. L'or pour ce qui compte (titres, choix en
     cours, nombres d'une description) ; la couleur d'un élément seulement sur sa carte ou son bouton.
   - **En combat** : le niveau dans un disque dont le bord d'or se remplit (expérience) ; barre de vie fine, ses points écrits au-dessus ;

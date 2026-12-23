@@ -376,7 +376,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 492 : le personnage qui parle, en 3D et animé, à côté de son texte.
   - [x] Étape 493 : un pan de verre traverse l'écran entre deux salles (idée 18).
   - [x] Étape 494 : le style « Verre » (noir fumé, liseré d'or) sur toute l'interface.
-  - [ ] L'écriture des titres et des textes : la personne choisit sur la page (provisoire : Texturina et Mulish).
+  - [x] Étape 495 : l'écriture choisie, titres « Rempart » et textes « Piazzolla ».
   - [ ] Le boss de l'Horlogerie, d'autres boss pour le Cirque et leurs mini-boss (à inventer avec la personne).
   - [ ] Leur difficulté (à régler en jouant) et la coop.
   - [ ] Les autres idées de `docs/IDEES_GRAPHIQUES.md` : la personne choisit.

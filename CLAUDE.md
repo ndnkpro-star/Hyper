@@ -937,8 +937,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   courtes côte à côte. Bouton de la spéciale (tactile) = `Arme.icone_speciale` : à remplir pour toute nouvelle arme.
   Photos de tous les écrans, debout et couché : `-- --photos --menus` (`systemes/verification/photos_menus.gd`, workflow `photos.yml`).
 - Thème des menus : `interface/theme_verre.tres` (réglage du projet `gui/theme/custom`) : polices
-  `interface/polices/texte.ttf`, `texte_gras.ttf`, `titres.ttf` (titres et boutons ; emojis en secours ; PROVISOIRES, la personne
-  choisit encore : `outils/polices/preparer_polices.py`), panneaux
+  `interface/polices/texte.ttf`, `texte_gras.ttf`, `titres.ttf` (titres et boutons ; emojis en secours ; étape 495 :
+  titres « Rempart » = Grenze, textes = Piazzolla ; les changer : `outils/polices/preparer_polices.py`), panneaux
   (`PanelContainer`), boutons, onglets, barres. Variantes (`theme_type_variation`) : `Titre`, `SousTitre`,
   `Section` (titres de section), `Explication` (texte d'aide), `BoutonPrincipal`, `BoutonRond` (rond « II »
   du menu Pause sur l'écran de choix, en haut à droite comme le bouton tactile), `Onglet` / `SousOnglet`
