@@ -96,8 +96,8 @@ const HAUTEUR_ANNONCES: float = 4.4
 ## Une annonce ne s'écrit pas plus loin (m) du héros que ça : à côté de lui, puis vers le haut de
 ## l'écran (téléphone debout, téléphone couché). Sinon, elle sortirait de l'écran.
 const ANNONCE_DE_COTE: float = 1.6
-const ANNONCE_AU_NORD_DEBOUT: float = 4.0
-const ANNONCE_AU_NORD_COUCHE: float = 1.5
+const ANNONCE_AU_NORD_DEBOUT: float = 2.8
+const ANNONCE_AU_NORD_COUCHE: float = 1.0
 const COULEUR_ACIER := Color(0.78, 0.84, 0.92)
 const COULEUR_OR := Color(1.0, 0.8, 0.3)
 const COULEUR_ROUGE := Color(1.0, 0.32, 0.22)
