@@ -143,8 +143,8 @@ vulnérables qu'une fois qu'ils devront être remontés, d'autres ne seront qu'a
 Les « non » restent des idées pour d'autres mondes.
 
 ## Le boss de l'Horlogerie : idées autour du bouclier (23/12/2026)
-Demande de la personne : « Je souhaite que le boss possède la fonctionnalité "bouclier" ou qu'il joue avec ». **Rien n'est choisi pour
-l'instant.** Règle gardée partout : seule une attaque chargée ou spéciale agit sur le bouclier (comme pour le Planétaire).
+Demande de la personne : « Je souhaite que le boss possède la fonctionnalité "bouclier" ou qu'il joue avec ». **Choisi par la
+personne le 23/12/2026 : le n° 3, le Banquier du temps, avec les pièces 5 et 9, et 5,5 m de haut** (détail plus bas). Règle gardée partout : seule une attaque chargée ou spéciale agit sur le bouclier (comme pour le Planétaire).
 
 | N° | Boss | Son bouclier |
 |---|---|---|
@@ -177,3 +177,27 @@ Conseil de Claude : le n° 1 avec les pièces 9 et 10.
 - son point faible, s'il en a un ;
 - les objets à part : armes, projectiles, ennemis qu'il appelle ;
 - le nombre maximum de triangles et le squelette à utiliser.
+
+### Le Banquier du temps : le combat proposé (23/12/2026, À VALIDER par la personne)
+**Choisi** : le boss n° 3, le contre parfait (5), la grande aiguille (9), 5,5 m de haut. **Le reste est une proposition de Claude.**
+- **Allure** : un automate banquier géant, haut-de-forme, monocle, canne à pommeau d'engrenage. Son ventre est un **coffre-fort**. Son
+  bouclier est la **porte ronde de ce coffre**, avec un cadran d'horloge dessus.
+- **La jauge** : l'aiguille du cadran. 100 dégâts bloqués = 1 heure ; un seul coup avance de 2 heures au plus. Rouge de 9 h à midi.
+- **Brisé avant 9 h** : Groggy 1,5 s, sans bouclier 6 s. **Brisé dans le rouge** : explosion, dégâts en banque × 2 (1 800 à 2 400), à terre
+  4 s, sans bouclier 10 s. **Midi** : il rend tout, une onde de 9 m (1,2 s pour réagir, 40 dégâts), et l'aiguille repart de zéro.
+- **Contre parfait** : il reprend sa porte en 0,8 s, avec un éclat ; une chargée à ce moment : Groggy 3 s, et la porte retombe.
+- **Point faible** : sans la porte, le coffre est ouvert et brille : coups dans le ventre × 1,5.
+- **La foudre** (règle du monde) : un éclair sur la porte avance l'aiguille d'une heure.
+- 10 000 PV. Pas d'ennemi appelé.
+
+| Attaque | Ce qu'on voit | Portée | Pour réagir | Dégâts |
+|---|---|---|---|---|
+| Coup de porte | Il recule la porte puis la projette devant lui. | 4,5 m devant (100°) | 0,9 s | 22 + poussée de 6 m |
+| Balayage de canne | La canne passe derrière lui, puis grand arc. | 5,5 m (180°) | 1,1 s | 24 |
+| Pièces d'or | Il lève son chapeau et lance 5 pièces en éventail. | 16 m | 0,8 s | 10 par pièce |
+| Grande aiguille | Il plante la porte au sol, une aiguille géante fait le tour de la salle. Abri en bleu derrière la porte (3 m). | Toute la salle | 2,5 s | 45, la roulade ne suffit pas |
+| Pluie de pièces (colère) | 6 pièces géantes tombent, cercles au sol. | Cercles de 1,5 m | 1,2 s | 20 |
+
+- **Pendant la Grande aiguille**, à l'abri, on est derrière la porte : le coffre est à portée de coups.
+- **Colère (50 %)** : le chapeau tombe, le verre du cadran casse, le coffre rougit. L'aiguille avance toute seule d'une heure par seconde.
+- **À 20 %** : des fissures laissent passer la lumière, la vapeur sort de partout (visuel seulement).
