@@ -593,7 +593,7 @@ func recevoir_coup(coup: Coup) -> void:
 		Statistiques.noter_coup_porte(coup)
 	# (Un coup sans dégâts, ex. la poussée de la Potion de vent : pas de « 0 » affiché.)
 	if coup.degats > 0.0:
-		ChiffreDegats.afficher(self, coup.degats, Color.WHITE)
+		ChiffreDegats.afficher(self, coup.degats, Color.WHITE, true)
 	# Flash blanc, étincelles de l'élément, recul du corps et tremblement (étape 401).
 	ReactionCoup.reagir(self, coup)
 	# Un coup du joueur : micro-pause (et tremblement pour un gros coup), voir Ressenti.

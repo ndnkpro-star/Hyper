@@ -5,8 +5,13 @@
 # Les réglages du lieu sont gardés (ex. le contraste de l'ambiance d'un monde) : ceux du joueur
 # s'y ajoutent (ils les multiplient). Quand la partie change d'environnement (nouveau monde),
 # on le voit tout de suite et on règle le nouveau.
+# Étape 487 : au coup final d'une salle, l'image passe en noir et blanc, puis sa couleur revient
+# (Ressenti.noir_et_blanc). L'interface, elle, garde ses couleurs.
 class_name EnvironnementReglable
 extends WorldEnvironment
+
+## Le noir et blanc du coup final est aussi plus contrasté (en plus, au plus fort).
+const CONTRASTE_NOIR_ET_BLANC: float = 0.35
 
 # L'environnement qu'on a déjà réglé (une copie), et les valeurs du lieu avant notre réglage.
 var environnement_regle: Environment = null
@@ -14,17 +19,26 @@ var ajustement_du_lieu: bool = false
 var luminosite_du_lieu: float = 1.0
 var contraste_du_lieu: float = 1.0
 var saturation_du_lieu: float = 1.0
+# Le noir et blanc du moment (0 = en couleurs).
+var gris: float = 0.0
 
 
 func _ready() -> void:
+	# Même en pause (une montée de niveau au coup final), la couleur doit revenir.
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	Options.image_changee.connect(_appliquer)
 	_suivre_l_environnement()
 
 
 func _process(_delta: float) -> void:
 	# La partie (ou l'ambiance du hub) remplace l'environnement : on règle le nouveau.
+	var nouveau_gris := Ressenti.noir_et_blanc()
 	if environment != environnement_regle:
+		gris = nouveau_gris
 		_suivre_l_environnement()
+	elif not is_equal_approx(nouveau_gris, gris):
+		gris = nouveau_gris
+		_appliquer()
 
 
 func _suivre_l_environnement() -> void:
@@ -53,7 +67,9 @@ func _appliquer() -> void:
 		not is_equal_approx(Options.luminosite, 1.0) or not is_equal_approx(Options.contraste, 1.0)
 	)
 	# Rien à changer et rien de réglé par le lieu : on laisse les réglages éteints (moins de calculs).
-	reglage.adjustment_enabled = ajustement_du_lieu or change
+	reglage.adjustment_enabled = ajustement_du_lieu or change or gris > 0.0
 	reglage.adjustment_brightness = luminosite_du_lieu * Options.luminosite
-	reglage.adjustment_contrast = contraste_du_lieu * Options.contraste
-	reglage.adjustment_saturation = saturation_du_lieu
+	reglage.adjustment_contrast = (
+		contraste_du_lieu * Options.contraste * (1.0 + CONTRASTE_NOIR_ET_BLANC * gris)
+	)
+	reglage.adjustment_saturation = saturation_du_lieu * (1.0 - gris)

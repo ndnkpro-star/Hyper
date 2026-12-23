@@ -7,14 +7,16 @@
 #    coup (plusieurs éléments : des étincelles de chaque couleur ; sans élément : blanc doré) ;
 # 3. un RECUL du corps : un modèle 3D se penche loin du coup (il pivote sur ses pieds), une
 #    forme simple glisse un peu en arrière ; puis il revient, comme un ressort ;
-# 4. un TREMBLEMENT très bref.
+# 4. un TREMBLEMENT très bref ;
+# 5. un corps ÉLASTIQUE (étape 486, demande du 23/12/2026) : il s'écrase sous l'impact (plus bas et
+#    plus large), rebondit un peu trop haut, puis reprend sa forme.
 # Le recul « physique » (l'ennemi est poussé : Ennemi.recul) existait déjà : ceci est visuel.
 # Étape 406 : un coup qui projette (Attaque.projection) lance aussi ProjectionEnnemi.
 # Un nœud « ReactionCoup » est ajouté à l'ennemi au 1er coup reçu (puis réutilisé) : il anime le
 # corps, puis s'endort (set_process(false)) jusqu'au coup suivant.
 # Pour ne gêner aucune autre animation : sur un modèle 3D, on ne touche qu'à l'instance du
-# fichier (ModeleAnime.instance_modele, libre chez les ennemis) ; sur une forme simple, on ne
-# fait que décaler « Corps » (x et z), décalage retiré à la fin.
+# fichier (ModeleAnime.instance_modele, libre chez les ennemis) ; sur une forme simple, on
+# décale « Corps » (x et z) et on change sa taille, le tout retiré à la fin.
 class_name ReactionCoup
 extends Node
 
@@ -32,6 +34,12 @@ const GLISSADE_RECUL: float = 0.18
 ## Durée (s) et force (m) du tremblement.
 const DUREE_TREMBLEMENT: float = 0.16
 const FORCE_TREMBLEMENT: float = 0.05
+## L'écrasement : la part de sa hauteur qu'il perd au plus fort, et celle de largeur qu'il gagne.
+const ECRASEMENT: float = 0.3
+const ELARGISSEMENT: float = 0.2
+## Temps (s) pour s'écraser, puis pour reprendre sa forme en rebondissant.
+const DUREE_ECRASEMENT: float = 0.05
+const DUREE_REBOND: float = 0.34
 ## Couleur des étincelles d'un coup sans élément.
 const COULEUR_SANS_ELEMENT: Color = Color(1.0, 0.93, 0.75)
 ## Nombre d'émetteurs d'étincelles réutilisés à tour de rôle (beaucoup de coups = pas lent).
@@ -55,6 +63,10 @@ var force: float = 1.0
 var sens: Vector3 = Vector3.FORWARD
 # Forme simple : décalage posé sur « Corps » à l'image précédente (retiré ensuite).
 var decalage_pose: Vector3 = Vector3.ZERO
+# Forme simple : sa taille avant le coup, et celle qu'on lui a donnée à l'image précédente (zéro =
+# on n'y touche pas).
+var taille_avant: Vector3 = Vector3.ZERO
+var taille_posee: Vector3 = Vector3.ZERO
 
 
 # Appelée par Ennemi.recevoir_coup à chaque coup reçu.
@@ -116,6 +128,9 @@ func commencer(direction: Vector3, nouvelle_force: float) -> void:
 	sens = direction
 	force = nouvelle_force
 	temps = 0.0
+	_rendre_la_taille()
+	if ennemi.corps != null and ennemi.modele_anime == null:
+		taille_avant = ennemi.corps.scale
 	set_process(true)
 
 
@@ -124,7 +139,7 @@ func _process(delta: float) -> void:
 		_finir()
 		return
 	temps += delta
-	if temps >= maxf(DUREE_RECUL, DUREE_TREMBLEMENT):
+	if temps >= maxf(DUREE_RECUL, DUREE_ECRASEMENT + DUREE_REBOND):
 		_finir()
 		return
 	var tremble := _tremblement() * FORCE_TREMBLEMENT * force
@@ -133,6 +148,7 @@ func _process(delta: float) -> void:
 		_pencher_le_modele(modele, tremble)
 	else:
 		_decaler_le_corps(sens * GLISSADE_RECUL * force * _recul() + tremble)
+		_ecraser_le_corps()
 
 
 # 0 → 1 (il part en arrière) puis retour à 0 avec un petit rebond vers l'avant (un ressort).
@@ -144,6 +160,19 @@ func _recul() -> float:
 		return sin(t / PART_ALLER * PI * 0.5)
 	var r := (t - PART_ALLER) / (1.0 - PART_ALLER)
 	return (1.0 - r) * (1.0 - r) * cos(r * PI * 1.5)
+
+
+# Sa forme en ce moment (1 = normale) : plus bas et plus large sous l'impact (force 1), puis il
+# dépasse sa taille, et se calme : une boule de caoutchouc.
+func _forme_ecrasee() -> Vector3:
+	var part := 0.0
+	if temps < DUREE_ECRASEMENT:
+		part = sin(temps / DUREE_ECRASEMENT * PI * 0.5)
+	else:
+		var r := minf((temps - DUREE_ECRASEMENT) / DUREE_REBOND, 1.0)
+		part = (1.0 - r) * (1.0 - r) * cos(r * PI * 2.5)
+	part *= minf(force, 1.0)
+	return Vector3(1.0 + ELARGISSEMENT * part, 1.0 - ECRASEMENT * part, 1.0 + ELARGISSEMENT * part)
 
 
 # Un tremblement rapide qui s'éteint (au sol, en mètres pour une force de 1).
@@ -166,6 +195,8 @@ func _pencher_le_modele(modele: ModeleAnime, tremble: Vector3) -> void:
 	# Tourner autour de l'axe « haut × sens » penche le haut du corps vers « sens ».
 	var axe := Vector3.UP.cross(local.normalized()).normalized()
 	var penche := Basis(axe, ANGLE_RECUL * force * _recul())
+	# Écrasé dans son propre repère (les pieds ne bougent pas), puis penché.
+	penche *= Basis.from_scale(_forme_ecrasee())
 	modele.instance_modele.transform = Transform3D(penche, vers_le_modele * tremble)
 
 
@@ -180,6 +211,30 @@ func _decaler_le_corps(decalage_monde: Vector3) -> void:
 	decalage_pose = local
 
 
+# Forme simple : « Corps » s'écrase. Si une autre animation change sa taille en même temps (le boss
+# qui bondit, l'anneau qui rentre sous terre...), on lui laisse la main.
+func _ecraser_le_corps() -> void:
+	var corps := ennemi.corps
+	if corps == null or taille_avant == Vector3.ZERO:
+		return
+	if taille_posee != Vector3.ZERO and not corps.scale.is_equal_approx(taille_posee):
+		taille_avant = Vector3.ZERO
+		taille_posee = Vector3.ZERO
+		return
+	taille_posee = taille_avant * _forme_ecrasee()
+	corps.scale = taille_posee
+
+
+# Rend sa taille à une forme simple (si personne d'autre ne l'a changée entre-temps).
+func _rendre_la_taille() -> void:
+	var corps := ennemi.corps
+	if corps != null and taille_posee != Vector3.ZERO \
+			and corps.scale.is_equal_approx(taille_posee):
+		corps.scale = taille_avant
+	taille_avant = Vector3.ZERO
+	taille_posee = Vector3.ZERO
+
+
 func _finir() -> void:
 	set_process(false)
 	if not is_instance_valid(ennemi):
@@ -190,6 +245,7 @@ func _finir() -> void:
 	if ennemi.corps != null:
 		ennemi.corps.position -= decalage_pose
 	decalage_pose = Vector3.ZERO
+	_rendre_la_taille()
 
 
 # --- Les étincelles --------------------------------------------------------------------

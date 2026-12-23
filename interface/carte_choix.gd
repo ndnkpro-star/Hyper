@@ -7,6 +7,8 @@ extends PanelContainer
 ## Elle apparaît en fondu en grossissant, grossit un peu quand on la survole (ou
 ## qu'elle a le focus, au clavier ou à la manette), et un reflet de lumière la traverse.
 ## Elle envoie « pressed » quand on la choisit (clic, toucher, Espace ou A).
+## Élastique (étape 489) : elle s'écrase sous le doigt et rebondit quand on la relâche ; une fois
+## choisie à l'écran de choix, elle vole vers le héros (VolDeCarte).
 ## Son apparence vient du thème Grimoire : variations Carte, CarteActive, CarteEteinte
 ## (le cadre), CarteCategorie, CarteNom, CarteTexte et CartePrix (les textes).
 
@@ -26,6 +28,10 @@ const DEPLACEMENT_MAX: float = 16.0
 ## Grossissement de la carte survolée ou sélectionnée, et au plus fort d'une « fête ».
 const ECHELLE_ACTIVE: float = 1.035
 const ECHELLE_FETE: float = 1.08
+## Écrasée sous le doigt (largeur, hauteur), et les durées de l'écrasement et du rebond.
+const ECHELLE_APPUI: Vector2 = Vector2(0.965, 0.92)
+const DUREE_APPUI: float = 0.07
+const DUREE_REBOND: float = 0.45
 ## Taille de départ de la carte quand elle apparaît.
 const ECHELLE_DEPART: float = 0.86
 ## Durées des animations (en secondes, en temps réel : voir set_ignore_time_scale).
@@ -40,6 +46,9 @@ const COULEUR_REFLET: Color = Color(1.0, 0.95, 0.8, 0.09)
 const COULEUR_FILET: Color = Color(0.72, 0.57, 0.25, 0.35)
 ## Teinte d'une carte éteinte (déjà achetée, pas assez d'or).
 const TEINTE_ETEINTE: Color = Color(0.62, 0.6, 0.66)
+
+## La dernière carte choisie, n'importe où dans le jeu (lue par VolDeCarte ; peut être supprimée).
+static var derniere_choisie: Control = null
 
 ## Vrai : la carte ne peut pas être choisie (elle est grisée).
 var disabled: bool = false:
@@ -211,6 +220,19 @@ func celebrer() -> void:
 	_lancer_reflet(0.08)
 
 
+## La carte quitte l'écran de choix (elle vole vers le héros) : plus rien ne l'anime ni ne la
+## touche, et elle garde son cadre lumineux.
+func figer() -> void:
+	for animation: Tween in [_anim_echelle, _anim_reflet]:
+		if animation != null:
+			animation.kill()
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	choisissable = false
+	choisie = true
+	modulate.a = 1.0
+	_placer_reflet(-1.0)
+
+
 func _gui_input(event: InputEvent) -> void:
 	var clic := event as InputEventMouseButton
 	if clic != null:
@@ -219,9 +241,11 @@ func _gui_input(event: InputEvent) -> void:
 		if clic.pressed:
 			_appui = true
 			_position_appui = clic.global_position
+			_ecraser()
 		elif _appui:
 			# Relâché sur la carte, sans avoir glissé : c'est un choix.
 			_appui = false
+			_rebondir()
 			var glisse := clic.global_position.distance_to(_position_appui) > DEPLACEMENT_MAX
 			if not glisse and Rect2(Vector2.ZERO, size).has_point(clic.position):
 				_choisir()
@@ -248,6 +272,8 @@ func _notification(what: int) -> void:
 			_mettre_a_jour_apparence()
 		NOTIFICATION_SCROLL_BEGIN:
 			# La liste défile sous le doigt : ce n'était pas un choix.
+			if _appui:
+				_rebondir()
 			_appui = false
 		NOTIFICATION_RESIZED:
 			# La carte grossit depuis son centre.
@@ -292,7 +318,29 @@ func _dessiner_reflet() -> void:
 
 func _choisir() -> void:
 	if choisissable and not disabled:
+		derniere_choisie = self
 		pressed.emit()
+
+
+# Sous le doigt, elle s'écrase ; relâchée, elle rebondit comme un ressort.
+func _ecraser() -> void:
+	if not choisissable or disabled:
+		return
+	if _anim_echelle != null:
+		_anim_echelle.kill()
+	_anim_echelle = create_tween().set_ignore_time_scale(true)
+	_anim_echelle.tween_property(self, "scale", ECHELLE_APPUI * _echelle_de_repos(), DUREE_APPUI) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+
+func _rebondir() -> void:
+	if not choisissable or disabled:
+		return
+	if _anim_echelle != null:
+		_anim_echelle.kill()
+	_anim_echelle = create_tween().set_ignore_time_scale(true)
+	_anim_echelle.tween_property(self, "scale", Vector2.ONE * _echelle_de_repos(), DUREE_REBOND) \
+		.set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 
 
 # Le cadre et la taille suivent l'état : normale, active (survol ou focus), choisie ou éteinte.

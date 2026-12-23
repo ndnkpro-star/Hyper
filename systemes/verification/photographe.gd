@@ -9,6 +9,7 @@
 # Avec « --effets » (étape 468) : à la place des scènes, les effets de l'atelier 3D vus par la
 # caméra DU JEU, en petites photos de leur début à leur fin (EFFETS), et le nombre de dessins.
 # Avec « --tenues » (étape 479) : les tenues du héros et les personnages du hub (PhotosTenues).
+# Avec « --ressenti » (étape 491) : l'écran entier pendant les effets « juteux » (PhotosRessenti).
 extends Node
 
 const ScriptPartie := preload("res://niveaux/partie.gd")
@@ -124,7 +125,10 @@ func _travailler() -> void:
 			await _suivre_un_effet(nom)
 	if tenues:
 		await PhotosTenues.de_la_partie(self)
-	for nom: String in [] if mots.has("--effets") or tenues else SCENES[numero]:
+	if mots.has("--ressenti"):
+		await PhotosRessenti.tout(self)
+	var a_part := mots.has("--effets") or tenues or mots.has("--ressenti")
+	for nom: String in [] if a_part else SCENES[numero]:
 		await _preparer_la_salle(REPERES[nom])
 		await call("_scene_" + nom)
 		await _photographier(numero, nom)

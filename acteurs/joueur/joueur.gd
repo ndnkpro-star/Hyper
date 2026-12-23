@@ -166,6 +166,8 @@ var marche_glissee: Vector3 = Vector3.ZERO
 var sautait: bool = false
 # Le geste pendant la charge de l'attaque chargée (le Tourbillon de l'épée, étape 431).
 var geste_charge: GesteCharge = GesteCharge.new()
+# Son corps s'étire quand il fonce, et rebondit quand il s'arrête (étape 486).
+var elastique: CorpsElastique = CorpsElastique.new()
 
 @onready var points_de_vie: PointsDeVie = $PointsDeVie
 @onready var corps: MeshInstance3D = $Corps
@@ -538,7 +540,7 @@ func recevoir_coup(coup: Coup) -> void:
 	coup.degats *= statuts.facteur_degats_recus()
 	Statistiques.noter_degats_subis(coup.degats)
 	points_de_vie.subir_degats(coup.degats)
-	ChiffreDegats.afficher(self, coup.degats, COULEUR_BLESSE)
+	ChiffreDegats.afficher(self, coup.degats, COULEUR_BLESSE, true)
 	temps_flash = 0.15
 	# Le modèle accuse le coup (sans couper une attaque ou une roulade en cours).
 	if modele_anime != null:
@@ -679,6 +681,7 @@ func _animer_modele(delta: float, teinte: Color) -> void:
 	roulait = roulade.en_cours
 	modele_anime.mettre_a_jour(delta, Vector2(velocity.x, velocity.z).length())
 	geste_charge.suivre(self, delta)
+	elastique.suivre(self, delta, vitesse * _facteur_vitesse_deplacement())
 	# Le saut périlleux arrière d'une attaque (Parchemin explosif) : un tour vers l'arrière, en l'air
 	# (sin(PI × avancée) : 0 au départ, 1 au milieu, 0 à l'arrivée).
 	var saut := combat.avancee_saut_perilleux()

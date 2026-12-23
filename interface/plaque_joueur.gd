@@ -6,6 +6,9 @@ extends Control
 ## Les changements sont animés : la vie perdue laisse une traînée claire qui descend
 ## un peu après, un soin fait briller la barre en vert, la barre bat quand il reste peu
 ## de vie, le médaillon brille à chaque niveau, et l'or et l'Essence « sautent ».
+## Étape 490 : la barre de vie TREMBLE quand on est touché, et bat comme un cœur sous 25 %.
+## Étape 491 : pendant le combat, l'or et l'Essence n'apparaissent que quand ils changent ; ils
+## restent affichés au hub, dans les menus et près d'un personnage (ou d'un coffre).
 ## Le HUD l'appelle avec brancher(joueur).
 
 ## Le médaillon du niveau : son centre, son rayon, et l'épaisseur de l'anneau d'expérience.
@@ -19,6 +22,12 @@ const DEBUT_RESSOURCES: float = 74.0
 const LIGNE_RESSOURCES: float = 80.0
 const TAILLE_RESSOURCES: int = 20
 const ECART_RESSOURCES: float = 26.0
+## Un changement les montre pendant ce temps (s) ; ils apparaissent et s'effacent à cette vitesse
+## (par seconde) ; et on regarde s'il y a quelqu'un tout près toutes les « ECART_REGARD » s.
+const DUREE_RESSOURCES: float = 3.0
+const VITESSE_APPARITION: float = 7.0
+const VITESSE_EFFACEMENT: float = 2.5
+const ECART_REGARD: float = 0.25
 
 const COULEUR_FOND: Color = Color(0.07, 0.06, 0.09, 0.9)
 const COULEUR_OR_CADRE: Color = Color(0.72, 0.57, 0.25)
@@ -31,8 +40,13 @@ const COULEUR_EXPERIENCE: Color = Color(0.66, 0.45, 1.0)
 const COULEUR_OR: Color = Color(1.0, 0.82, 0.3)
 const COULEUR_ESSENCE: Color = Color(0.45, 0.85, 1.0)
 const COULEUR_CONTOUR: Color = Color(0.03, 0.02, 0.04, 0.9)
-## Vie basse : la barre bat en dessous de cette part de la vie.
-const PART_VIE_BASSE: float = 0.3
+## Elle tremble quand on perd au moins cette part de la vie : durée (s), et force (pixels) pour un
+## petit coup, puis pour un coup qui enlève PART_COUP_FORT de la vie.
+const PART_COUP_MIN: float = 0.01
+const PART_COUP_FORT: float = 0.2
+const DUREE_SECOUSSE: float = 0.4
+const SECOUSSE_MIN: float = 3.0
+const SECOUSSE_MAX: float = 9.0
 ## La traînée de la vie perdue attend un peu, puis descend à cette vitesse (part par seconde).
 const ATTENTE_TRAINEE: float = 0.35
 const VITESSE_TRAINEE: float = 0.7
@@ -54,6 +68,16 @@ var _or: int = 0
 var _essence: int = 0
 var _saut_or: float = 0.0
 var _saut_essence: float = 0.0
+## La secousse de la barre de vie (1 → 0) et sa force (pixels).
+var _secousse: float = 0.0
+var _force_secousse: float = 0.0
+## Combien on voit l'or et l'Essence (0 → 1), et le temps (s) qu'il leur reste à être montrés.
+var _vue_or: float = 1.0
+var _vue_essence: float = 1.0
+var _reste_or: float = DUREE_RESSOURCES
+var _reste_essence: float = DUREE_RESSOURCES
+var _toujours_montrer: bool = false
+var _avant_regard: float = 0.0
 ## Le temps qui passe (en temps réel), pour les battements et les animations.
 var _temps: float = 0.0
 var _dernier_instant: float = 0.0
@@ -116,17 +140,58 @@ func _process(_delta: float) -> void:
 	_eclat_niveau = maxf(_eclat_niveau - dt * 1.2, 0.0)
 	_saut_or = maxf(_saut_or - dt * 4.0, 0.0)
 	_saut_essence = maxf(_saut_essence - dt * 4.0, 0.0)
+	_secousse = maxf(_secousse - dt / DUREE_SECOUSSE, 0.0)
+	_montrer_ou_cacher_les_ressources(dt)
 	queue_redraw()
+
+
+# L'or et l'Essence : là quand ils viennent de changer, ou quand on en a besoin.
+func _montrer_ou_cacher_les_ressources(dt: float) -> void:
+	_avant_regard -= dt
+	if _avant_regard <= 0.0:
+		_avant_regard = ECART_REGARD
+		_toujours_montrer = _on_en_a_besoin()
+	_reste_or = maxf(_reste_or - dt, 0.0)
+	_reste_essence = maxf(_reste_essence - dt, 0.0)
+	_vue_or = _suivre_la_vue(_vue_or, _toujours_montrer or _reste_or > 0.0, dt)
+	_vue_essence = _suivre_la_vue(_vue_essence, _toujours_montrer or _reste_essence > 0.0, dt)
+
+
+func _suivre_la_vue(vue: float, montrer: bool, dt: float) -> float:
+	if montrer:
+		return minf(vue + dt * VITESSE_APPARITION, 1.0)
+	return maxf(vue - dt * VITESSE_EFFACEMENT, 0.0)
+
+
+# Vrai au hub et dans la salle d'essai, quand un menu met le jeu en pause (boutique, montée de
+# niveau, menu Pause...), et près d'un personnage ou d'un coffre.
+func _on_en_a_besoin() -> bool:
+	if not Jeu.en_partie or get_tree().paused:
+		return true
+	for noeud in get_tree().get_nodes_in_group(&"interactifs"):
+		if noeud.has_method("peut_interagir") and noeud.call("peut_interagir"):
+			return true
+	return false
 
 
 func _quand_vie_change(actuels: float, maximum: float) -> void:
 	if actuels < _vie:
 		# Vie perdue : la traînée claire reste un instant à l'ancienne valeur.
 		_attente_trainee = ATTENTE_TRAINEE
+		_secouer((_vie - actuels) / maxf(maximum, 1.0))
 	elif actuels > _vie:
 		_lueur_soin = 1.0
 	_vie = actuels
 	_vie_max = maxf(maximum, 1.0)
+
+
+# Plus le coup est fort, plus la barre tremble (une brûlure qui dure ne la fait pas trembler).
+func _secouer(part_perdue: float) -> void:
+	if part_perdue < PART_COUP_MIN:
+		return
+	var force := lerpf(SECOUSSE_MIN, SECOUSSE_MAX, clampf(part_perdue / PART_COUP_FORT, 0.0, 1.0))
+	_force_secousse = maxf(force, _force_secousse * _secousse)
+	_secousse = 1.0
 
 
 func _quand_experience_change(actuelle: float, necessaire: float, niveau: int) -> void:
@@ -144,12 +209,16 @@ func _quand_niveau_gagne(_nouveau_niveau: int) -> void:
 func _quand_or_change(total: int) -> void:
 	if total > _or:
 		_saut_or = 1.0
+	if total != _or:
+		_reste_or = DUREE_RESSOURCES
 	_or = total
 
 
 func _quand_essence_change(total: int) -> void:
 	if total > _essence:
 		_saut_essence = 1.0
+	if total != _essence:
+		_reste_essence = DUREE_RESSOURCES
 	_essence = total
 
 
@@ -157,18 +226,23 @@ func _draw() -> void:
 	_dessiner_vie()
 	_dessiner_medaillon()
 	var x := DEBUT_RESSOURCES
-	x = _dessiner_ressource(x, "🪙", str(_or), COULEUR_OR, _saut_or)
-	x = _dessiner_ressource(
-		x + ECART_RESSOURCES, "💎", str(_essence), COULEUR_ESSENCE, _saut_essence
-	)
+	if _vue_or > 0.0:
+		# (L'Essence prend sa place, en glissant, quand l'or s'efface.)
+		var fin := _dessiner_ressource(x, "🪙", str(_or), COULEUR_OR, _saut_or, _vue_or)
+		x += (fin + ECART_RESSOURCES - x) * _vue_or
+	if _vue_essence > 0.0:
+		_dessiner_ressource(
+			x, "💎", str(_essence), COULEUR_ESSENCE, _saut_essence, _vue_essence
+		)
 
 
 # La barre de vie : fond sombre à bordure dorée, traînée claire, remplissage rouge
 # (avec un reflet en haut), lueur verte d'un soin, et le nombre de points au milieu.
 func _dessiner_vie() -> void:
-	var vie_basse := _part_vie <= PART_VIE_BASSE and _vie > 0.0
-	# Vie basse : la bordure bat entre l'or et le rouge.
-	var battement := 0.5 + 0.5 * sin(_temps * 7.0) if vie_basse else 0.0
+	var vie_basse := _part_vie < EffetTouche.PART_VIE_BASSE and _vie > 0.0
+	# Vie basse : la bordure bat entre l'or et le rouge, avec les bords de l'écran.
+	var battement := EffetTouche.battement_du_coeur() if vie_basse else 0.0
+	_placer_la_barre(battement)
 	_boite_fond.border_color = COULEUR_OR_CADRE.lerp(COULEUR_VIE_BASSE, battement)
 	draw_style_box(_boite_fond, CADRE_VIE)
 	var interieur := CADRE_VIE.grow(-3.0)
@@ -187,6 +261,18 @@ func _dessiner_vie() -> void:
 	var base := Vector2(gauche, CADRE_VIE.end.y - 8.0)
 	_ecrire(police, base, texte, CADRE_VIE.end.x - gauche, 18, Color.WHITE,
 		HORIZONTAL_ALIGNMENT_CENTER)
+	draw_set_transform(Vector2.ZERO)
+
+
+# La barre tremble (touché) et gonfle un peu à chaque battement (vie basse), depuis son milieu.
+func _placer_la_barre(battement: float) -> void:
+	var ecart := Vector2.ZERO
+	if _secousse > 0.0:
+		var force := _force_secousse * _secousse * _secousse
+		ecart = Vector2(sin(_temps * 83.0), cos(_temps * 67.0) * 0.7) * force
+	var echelle := Vector2(1.0 + 0.02 * battement, 1.0 + 0.16 * battement)
+	var milieu := CADRE_VIE.get_center()
+	draw_set_transform(milieu * (Vector2.ONE - echelle) + ecart, 0.0, echelle)
 
 
 # Le début de la partie visible de la barre de vie (à droite du médaillon, qui la couvre).
@@ -235,13 +321,15 @@ func _dessiner_medaillon() -> void:
 
 
 # Une ressource (or, Essence) : son emoji puis son nombre, qui « saute » quand il augmente.
+# « vue » : 1 = bien visible, 0 = effacée.
 # Renvoie la position x juste après le nombre.
 func _dessiner_ressource(x: float, emoji: String, nombre: String, couleur: Color,
-		saut: float) -> float:
+		saut: float, vue: float) -> float:
 	var police := get_theme_font("font", &"Button")
 	var taille := TAILLE_RESSOURCES
 	# L'emoji en couleurs (sans contour : il a déjà son dessin).
-	draw_string(police, Vector2(x, LIGNE_RESSOURCES), emoji, HORIZONTAL_ALIGNMENT_LEFT, -1, taille)
+	draw_string(police, Vector2(x, LIGNE_RESSOURCES), emoji, HORIZONTAL_ALIGNMENT_LEFT, -1, taille,
+		Color(1.0, 1.0, 1.0, vue))
 	x += police.get_string_size(emoji, HORIZONTAL_ALIGNMENT_LEFT, -1, taille).x + 5.0
 	var largeur := police.get_string_size(nombre, HORIZONTAL_ALIGNMENT_LEFT, -1, taille).x
 	var grossi := 1.0 + saut * 0.3
@@ -249,7 +337,7 @@ func _dessiner_ressource(x: float, emoji: String, nombre: String, couleur: Color
 	var milieu := Vector2(x + largeur / 2.0, LIGNE_RESSOURCES - taille * 0.35)
 	draw_set_transform(milieu, 0.0, Vector2(grossi, grossi))
 	var base := Vector2(-largeur / 2.0, taille * 0.35)
-	_ecrire(police, base, nombre, -1.0, taille, couleur.lerp(Color.WHITE, saut * 0.5))
+	_ecrire(police, base, nombre, -1.0, taille, Color(couleur.lerp(Color.WHITE, saut * 0.5), vue))
 	draw_set_transform(Vector2.ZERO)
 	return x + largeur
 
@@ -257,5 +345,6 @@ func _dessiner_ressource(x: float, emoji: String, nombre: String, couleur: Color
 # Écrit un texte avec un contour sombre (pour bien le lire sur le jeu).
 func _ecrire(police: Font, base: Vector2, texte: String, largeur: float, taille: int,
 		couleur: Color, alignement := HORIZONTAL_ALIGNMENT_LEFT) -> void:
-	draw_string_outline(police, base, texte, alignement, largeur, taille, 5, COULEUR_CONTOUR)
+	var contour := Color(COULEUR_CONTOUR, COULEUR_CONTOUR.a * couleur.a)
+	draw_string_outline(police, base, texte, alignement, largeur, taille, 5, contour)
 	draw_string(police, base, texte, alignement, largeur, taille, couleur)

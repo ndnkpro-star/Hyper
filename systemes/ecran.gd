@@ -30,6 +30,8 @@ func _ready() -> void:
 	# Toujours actif, même quand le jeu est en pause (menus).
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_ajouter_police_emojis()
+	# Tous les boutons du jeu s'écrasent sous le doigt et rebondissent (étape 489).
+	add_child(BoutonsElastiques.new())
 	tactile = _appareil_tactile()
 	# La fenêtre change de taille (on tourne le téléphone, on agrandit la fenêtre...).
 	get_tree().root.size_changed.connect(_mettre_a_jour)

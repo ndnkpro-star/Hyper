@@ -5,6 +5,9 @@
 # 2. Des étincelles jaillissent du héros, à la couleur de l'élément du coup (rouges sans élément) :
 #    les mêmes que sur les ennemis (ReactionCoup).
 # Le tremblement de l'écran et la micro-pause, eux, sont dans Ressenti.quand_joueur_touche().
+# 3. Quand il lui reste peu de vie (moins du quart, étape 490), les bords rouges BATTENT comme un
+#    cœur, de plus en plus fort à mesure que la vie baisse (pas pendant les menus). La barre de vie
+#    bat en même temps (PlaqueJoueur lit battement_du_coeur()).
 # Un coup esquivé, bloqué ou évité ne montre rien (signal Joueur.coup_recu) ; une brûlure ou un
 # poison qui dure non plus (seulement son chiffre).
 # Nœud du HUD, dessiné SOUS le reste de l'interface : les barres et les boutons restent lisibles.
@@ -24,6 +27,14 @@ const COULEUR_ETINCELLES: Color = Color(1.0, 0.25, 0.2)
 ## Le voile est dessiné (transparent) pendant les premières images : la carte graphique prépare son
 ## programme tout de suite, et pas au premier coup reçu (sinon, un à-coup).
 const IMAGES_DE_PREPARATION: int = 5
+## La vie est basse en dessous de cette part ; force du battement juste en dessous, puis presque
+## mort ; et durée (s) d'un battement (poum-poum, puis un silence).
+const PART_VIE_BASSE: float = 0.25
+const FORCE_COEUR_MIN: float = 0.4
+const FORCE_COEUR_MAX: float = 0.8
+const DUREE_BATTEMENT: float = 0.95
+## Le rouge qui reste entre deux battements (part de la force).
+const REPOS_DU_COEUR: float = 0.25
 
 var joueur: Joueur = null
 # 1 au moment du coup, puis 0 ; et la force de ce coup.
@@ -31,6 +42,8 @@ var _reste: float = 0.0
 var _force: float = 0.0
 var _images_dessinees: int = 0
 var _dernier_instant: float = 0.0
+# La force des battements en ce moment (0 = la vie n'est pas basse).
+var _coeur: float = 0.0
 
 
 func _ready() -> void:
@@ -50,7 +63,32 @@ func _process(_delta: float) -> void:
 	if _reste > 0.0:
 		_reste = maxf(_reste - pas / DUREE, 0.0)
 		_montrer()
-	visible = _reste > 0.0 or _images_dessinees < IMAGES_DE_PREPARATION
+	_faire_battre_le_coeur(pas)
+	visible = _reste > 0.0 or _coeur > 0.0 or _images_dessinees < IMAGES_DE_PREPARATION
+
+
+# Le battement d'un cœur, de 0 à 1, le même pour toute l'interface : un grand coup, un plus petit,
+# puis un silence.
+static func battement_du_coeur() -> float:
+	var t := fmod(Time.get_ticks_msec() / 1000.0, DUREE_BATTEMENT) / DUREE_BATTEMENT
+	var grand := (t - 0.12) / 0.075
+	var petit := (t - 0.38) / 0.085
+	return minf(exp(-grand * grand) + 0.6 * exp(-petit * petit), 1.0)
+
+
+# Il arrive et s'en va en douceur (un soin, un menu qui s'ouvre).
+func _faire_battre_le_coeur(pas: float) -> void:
+	var voulu := 0.0
+	if is_instance_valid(joueur) and not joueur.est_mort and not get_tree().paused:
+		var vie := joueur.points_de_vie
+		var part := vie.actuels / maxf(vie.maximum, 1.0)
+		if part < PART_VIE_BASSE:
+			voulu = lerpf(FORCE_COEUR_MAX, FORCE_COEUR_MIN, part / PART_VIE_BASSE)
+	var avant := _coeur
+	_coeur = move_toward(_coeur, voulu, pas * 2.5)
+	if _coeur > 0.0 or avant > 0.0:
+		var force := _coeur * lerpf(REPOS_DU_COEUR, 1.0, battement_du_coeur())
+		(material as ShaderMaterial).set_shader_parameter(&"coeur", force)
 
 
 # Le héros de CE joueur (les doublures des coéquipiers ne sont pas des Joueur).

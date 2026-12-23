@@ -58,6 +58,13 @@ const ACTIONS_DEPLACEMENT: Array[StringName] = [
 # Un bouton rond de l'écran. (« class » à l'intérieur d'un script : une petite
 # fiche qui regroupe les informations d'un bouton.)
 class BoutonTactile:
+	# Le ressort de l'appui : la taille sous le doigt, sa force, ce qui le calme, et la petite tape
+	# du début.
+	const TAILLE_APPUYE: float = 0.86
+	const RAIDEUR: float = 700.0
+	const FREIN: float = 22.0
+	const TAPE: float = 3.0
+
 	# L'action appuyée (vide pour le bouton Pause, qui envoie un signal à la place).
 	var action: StringName
 	var texte: String
@@ -71,6 +78,10 @@ class BoutonTactile:
 	var doigt: int = -1
 	# Le centre à l'écran, recalculé à chaque image.
 	var centre: Vector2 = Vector2.ZERO
+	# Sa taille du moment (1 = normale), au bout d'un ressort : il s'écrase sous le doigt et
+	# rebondit quand on le relâche (étape 489).
+	var taille: float = 1.0
+	var vitesse_taille: float = 0.0
 
 	func _init(
 		p_action: StringName, p_texte: String, p_decalage: Vector2, p_rayon: float,
@@ -86,6 +97,18 @@ class BoutonTactile:
 	func contient(point: Vector2) -> bool:
 		# Un peu plus grand que le dessin : plus facile à toucher.
 		return visible and point.distance_to(centre) <= rayon * 1.15
+
+	# Le ressort avance de « duree » secondes (par petits pas : sinon il s'emballerait).
+	func animer(duree: float) -> void:
+		var voulue := TAILLE_APPUYE if doigt != -1 else 1.0
+		for _i in 4:
+			var pas := duree / 4.0
+			vitesse_taille += ((voulue - taille) * RAIDEUR - vitesse_taille * FREIN) * pas
+			taille += vitesse_taille * pas
+
+	# Un appui très bref doit se voir aussi : une petite tape vers le bas.
+	func taper() -> void:
+		vitesse_taille -= TAPE
 
 
 var bouton_attaque := BoutonTactile.new(
@@ -159,6 +182,8 @@ func _process(_delta: float) -> void:
 	var ecoule := clampf(maintenant - dernier_instant, 0.0, 0.1)
 	dernier_instant = maintenant
 	eclat_sort = maxf(eclat_sort - ecoule / DUREE_ECLAT_SORT, 0.0)
+	for bouton in boutons:
+		bouton.animer(ecoule)
 	queue_redraw()
 
 
@@ -240,6 +265,7 @@ func _quand_doigt_pose(doigt: int, point: Vector2) -> void:
 	for bouton in boutons:
 		if bouton.doigt == -1 and bouton.contient(point):
 			bouton.doigt = doigt
+			bouton.taper()
 			_appuyer(bouton)
 			return
 	# À une main : partout ailleurs (sauf tout en haut : vie, or...), le doigt fait les gestes.
@@ -410,6 +436,9 @@ func _dessiner_bouton(bouton: BoutonTactile) -> void:
 	var fond := bouton.couleur
 	# Plus foncé au repos, plus vif quand il est appuyé.
 	fond.a = 0.6 if bouton.doigt != -1 else 0.3
+	# Tout le bouton (cercle et texte) grandit ou rétrécit autour de son centre.
+	var taille := bouton.taille
+	draw_set_transform(bouton.centre * (1.0 - taille), 0.0, Vector2.ONE * taille)
 	draw_circle(bouton.centre, bouton.rayon, fond)
 	var bord := bouton.couleur
 	bord.a = 0.9
@@ -419,6 +448,7 @@ func _dessiner_bouton(bouton: BoutonTactile) -> void:
 	if bouton == bouton_sort and bouton.texte != "Sort":
 		taille_texte = 34
 	_ecrire(bouton.texte, bouton.centre, taille_texte, COULEUR_TEXTE)
+	draw_set_transform(Vector2.ZERO)
 
 
 # Une recharge en cours : une part sombre qui diminue (« reste » : de 1 juste après

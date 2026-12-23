@@ -82,6 +82,8 @@ var titre_generaux: String = ""
 var cartes_en_attente: Array = []
 var cartes_imposees: bool = false
 var choix_en_cours: bool = false
+# Vrai pendant la colonne de lumière d'un nouveau niveau (CelebrationNiveau), avant les cartes.
+var fete_en_cours: bool = false
 # Vrai si le menu Pause a été ouvert depuis l'écran de choix (étape 193) : en le fermant, on
 # revient au choix (le jeu reste arrêté).
 var pause_sur_choix: bool = false
@@ -260,7 +262,15 @@ func _quand_niveau_gagne(_niveau: int) -> void:
 			niveaux_en_attente += 1
 		return
 	niveaux_en_attente += 1
-	if not choix_en_cours:
+	if choix_en_cours or fete_en_cours:
+		return
+	# La colonne de lumière et l'onde (étape 488), puis les cartes (tout de suite si le jeu est en
+	# pause : un niveau gagné à la Loterie, par exemple).
+	if not get_tree().paused:
+		fete_en_cours = true
+		await CelebrationNiveau.jouer(joueur)
+		fete_en_cours = false
+	if niveaux_en_attente > 0 and not choix_en_cours and not joueur.est_mort:
 		_proposer_niveau()
 
 
@@ -704,6 +714,7 @@ func _creer_carte_sort(version: Sort) -> CarteChoix:
 func _choisir_amelioration_sort() -> void:
 	if not _choix_possible():
 		return
+	VolDeCarte.lancer(joueur)
 	joueur.lanceur_sort.ameliorer()
 	_fermer_choix()
 
@@ -740,6 +751,7 @@ func _choisir_bonus(bonus: Bonus) -> void:
 		# call_deferred : on ne supprime pas la carte pendant qu'elle signale le clic.
 		_remplir_cartes.call_deferred()
 		return
+	VolDeCarte.lancer(joueur)
 	joueur.appliquer_bonus(bonus)
 	_fermer_choix()
 
@@ -870,7 +882,7 @@ func _quand_joueur_meurt() -> void:
 func afficher_victoire(titre: String = "Victoire !") -> void:
 	Statistiques.terminer()
 	# Un bonus est peut-être en train d'être choisi : on laisse d'abord finir ce choix.
-	while choix_en_cours:
+	while choix_en_cours or fete_en_cours:
 		await get_tree().process_frame
 	await get_tree().create_timer(1.0).timeout
 	_afficher_fin(titre, COULEUR_VICTOIRE)
