@@ -377,6 +377,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 493 : un pan de verre traverse l'écran entre deux salles (idée 18).
   - [x] Étape 494 : le style « Verre » (noir fumé, liseré d'or) sur toute l'interface.
   - [x] Étape 495 : l'écriture choisie, titres « Rempart » et textes « Piazzolla ».
+  - [x] Étape 496 : les décors complets de l'Horlogerie (21 pièces) et du Cirque (24 pièces), faits par l'atelier 3D.
+  - [x] Étape 497 : les projectiles de ces deux mondes (rouage, carte, balle, couteaux), faits par l'atelier 3D.
   - [ ] Le boss de l'Horlogerie, d'autres boss pour le Cirque et leurs mini-boss (à inventer avec la personne).
   - [ ] Leur difficulté (à régler en jouant) et la coop.
   - [ ] Les autres idées de `docs/IDEES_GRAPHIQUES.md` : la personne choisit.

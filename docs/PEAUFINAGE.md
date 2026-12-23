@@ -598,10 +598,12 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
     (1 chance sur 7 contre 6 ennemis). Une Vedette vaincue laisse tout le monde sans bonus jusqu'au tirage suivant : garder,
     ou refaire un tirage tout de suite ? Le temps et le nombre de projecteurs : `donnees/mondes/regle_projecteurs.tres`.
   - **14 salles parfaites** : le nombre se règle dans `niveaux/partie.tscn`, nœud Partie (« Salles Parfaites Pour Mondes A Part »).
-  - **Formes provisoires** des ennemis et des décors, en attendant l'atelier 3D ; elles restent en secours ensuite.
+  - **Formes provisoires** des décors : remplacées par l'atelier 3D (étape 496) ; elles restent en secours si un fichier manque.
+  - **Couteaux plantés** (étape 497) : agrandis d'un quart pour bien se voir. **Lueur des projectiles** : 45 % (`matiere_projectiles.tres`).
   - **Coop** : ces mondes ne sont pas prêts pour la coop (tapis, projecteurs, ressorts, copies de l'Illusionniste...).
   - **Loterie, marché** : comme dans les autres mondes. Maison de monstres : sans mini-boss (il n'existe pas encore).
   - **Hauteur des murs** : les pans de l'atelier font 4 m, le jeu les ramène à 3 m comme partout (cadrans un peu ovales).
+    Les guirlandes, les masques et les cadrans accrochés sont rapetissés sans être déformés (étape 496).
   - **Images de chargement** : aucune ne montre encore ces deux mondes.
 - **Effets « juteux » (étapes 485 à 493)**, à régler en jouant :
   - **Montée de niveau** : les cartes s'ouvrent environ 0,6 s plus tard qu'avant ; trop long quand on monte souvent ?

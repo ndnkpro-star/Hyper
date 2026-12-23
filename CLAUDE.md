@@ -1271,8 +1271,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   en `top_level` (reste où elle est née) ; `RayonPlasma` = `rayon_blaster.glb` étiré ; `NuageKirin._montrer_le_pilier()` =
   `pilier_kirin.tscn` + `impact_kirin.tscn` ; ancien dessin gardé si le fichier manque. `ModeleEffet` cache à chaque image les formes
   minuscules (`ECHELLE_INVISIBLE`) : moins de dessins. Photos d'un effet du début à la fin : `-- --photos --monde N --effets`
-  (`Photographe.EFFETS`, workflow `photos.yml`). Kits `decor_horlogerie.glb` / `decor_cirque.glb` (étape 472) : porte et murs, le
-  reste viendra dans les mêmes fichiers.
+  (`Photographe.EFFETS`, workflow `photos.yml`). Kits `decor_horlogerie.glb` / `decor_cirque.glb` (étapes 472 et
+  496) : 21 et 24 pièces, COMPLETS. Une pièce accrochée au mur est faite pour 4 m : la poser avec
+  `GrandDecor._a_la_hauteur_du_mur(chantier, nom, place)`.
+- Projectiles de l'atelier (étape 497) : `FormeAtelier` (`systemes/visuel/forme_atelier.gd`, MeshInstance3D : `fichier` + `objet` ;
+  `FormeAtelier.lire(chemin, nom)` static, formes partagées) = UN objet d'un .glb qui en contient plusieurs ; couleurs =
+  `acteurs/projectiles/matiere_projectiles.tres` en `material_override` (contour fin). Couteaux de `SilhouetteCouteaux` : 9 copies collées.
 - Effets « juteux » et interface (étapes 485 à 493, 23/12/2026, choix de la personne dans DESIGN.md) :
   `ChiffreDegats.afficher(cible, montant, couleur, coup = false)` : `coup` vrai = un coup direct (grand saut, doré, étoile dès 100 dégâts).
   `CorpsElastique` (`acteurs/joueur/corps_elastique.gd`, `Joueur.elastique`, `rebondir(force)`) ; écrasement des ennemis dans `ReactionCoup`.

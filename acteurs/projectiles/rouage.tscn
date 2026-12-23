@@ -1,27 +1,11 @@
 [gd_scene format=3 uid="uid://bc01d1m2g3x70"]
 
 [ext_resource type="Script" uid="uid://trsvdtkqvko8" path="res://acteurs/projectiles/projectile.gd" id="1_projectile"]
+[ext_resource type="Script" uid="uid://cfbluqoa86ulq" path="res://systemes/visuel/forme_atelier.gd" id="2_forme"]
+[ext_resource type="Material" uid="uid://b0s88sv6k5iad" path="res://acteurs/projectiles/matiere_projectiles.tres" id="3_matiere"]
 
 [sub_resource type="SphereShape3D" id="Zone_rouage"]
 radius = 0.28
-
-[sub_resource type="StandardMaterial3D" id="Laiton"]
-albedo_color = Color(1, 0.76, 0.32, 1)
-emission_enabled = true
-emission = Color(1, 0.6, 0.2, 1)
-emission_energy_multiplier = 0.9
-
-[sub_resource type="CylinderMesh" id="Roue"]
-material = SubResource("Laiton")
-top_radius = 0.21
-bottom_radius = 0.21
-height = 0.08
-radial_segments = 10
-rings = 1
-
-[sub_resource type="BoxMesh" id="Dent"]
-material = SubResource("Laiton")
-size = Vector3(0.58, 0.07, 0.11)
 
 [node name="Rouage" type="Area3D"]
 script = ExtResource("1_projectile")
@@ -30,23 +14,9 @@ rotation_forme = 540.0
 [node name="Zone" type="CollisionShape3D" parent="."]
 shape = SubResource("Zone_rouage")
 
-[node name="Forme" type="Node3D" parent="."]
-
-[node name="Roue" type="MeshInstance3D" parent="Forme"]
+[node name="Forme" type="MeshInstance3D" parent="."]
+material_override = ExtResource("3_matiere")
 cast_shadow = 0
-mesh = SubResource("Roue")
-
-[node name="Dents1" type="MeshInstance3D" parent="Forme"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
-cast_shadow = 0
-mesh = SubResource("Dent")
-
-[node name="Dents2" type="MeshInstance3D" parent="Forme"]
-transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, 0, 0, 0)
-cast_shadow = 0
-mesh = SubResource("Dent")
-
-[node name="Dents3" type="MeshInstance3D" parent="Forme"]
-transform = Transform3D(-0.5, 0, 0.866, 0, 1, 0, -0.866, 0, -0.5, 0, 0, 0)
-cast_shadow = 0
-mesh = SubResource("Dent")
+script = ExtResource("2_forme")
+fichier = "res://modeles/effets/projectiles_mondes.glb"
+objet = "rouage"

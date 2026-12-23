@@ -37,7 +37,7 @@ func preparer(chantier: ConstructeurDecor) -> void:
 				1:
 					if restants > 0:
 						restants -= 1
-						chantier.poser(cadran, place, true, false)
+						chantier.poser(cadran, _a_la_hauteur_du_mur(chantier, cadran, place), true, false)
 						chantier.murs_pris.append(Vector3(place.origin.x, place.origin.z, 1.2))
 				2:
 					var derriere := place.basis.z * (bande.epaisseur * 0.5 + 0.35)

@@ -3,7 +3,8 @@
 > ✅ **Livrés et dans le jeu le 23/12/2026** (étapes 480 à 483) : les 10 ennemis, plus un onzième demandé par la personne, le
 > **Diable en boîte** (Cirque). Le **Planétaire** (un magicien) remplace l'Arbalétrier, mis de côté ; le Lanceur de couteaux est
 > devenu la **Lanceuse de couteaux**.
-> 🔨 **Il manque encore** : `projectiles_mondes.glb` (rouage, carte, couteau, balle ; voir plus bas).
+> ✅ **Projectiles livrés et dans le jeu le 23/12/2026** (étape 497) : `modeles/effets/projectiles_mondes.glb` (rouage, carte,
+> couteau, balle). **Commande terminée.**
 >
 > La commande d'origine, telle qu'elle a été envoyée à l'atelier 3D (dépôt `hyper-atelier-3d`) :
 > les 10 ennemis sont **déjà dans le jeu** (étapes 462, 463,

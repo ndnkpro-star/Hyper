@@ -144,6 +144,17 @@ func _places_sur_le_mur(
 	return places
 
 
+# Une pièce accrochée au mur est faite pour les murs de 4 m des kits. Dans une salle aux murs plus
+# bas, on la rapetisse (vers le pied du mur) pour que son haut ne dépasse pas.
+func _a_la_hauteur_du_mur(chantier: ConstructeurDecor, nom: String,
+		place: Transform3D) -> Transform3D:
+	var haut := chantier.boite_de(nom).end.y
+	if haut <= chantier.decor.hauteur_murs:
+		return place
+	var echelle := Vector3.ONE * chantier.decor.hauteur_murs / haut
+	return Transform3D(place.basis * Basis.from_scale(echelle), place.origin)
+
+
 # Un matériau fait d'un de nos shaders, avec ses réglages.
 static func matiere(shader: Shader, reglages: Dictionary) -> ShaderMaterial:
 	var materiau := ShaderMaterial.new()

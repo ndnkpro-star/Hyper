@@ -28,10 +28,11 @@ func preparer(chantier: ConstructeurDecor) -> void:
 	var rang := chantier.hasard.randi_range(0, 1)
 	for bande in chantier._murs_du_nord():
 		for place in _places_sur_le_mur(chantier, bande, 4.0, 2.6):
-			chantier.poser(guirlandes[rang % guirlandes.size()], place, true, false)
+			var guirlande := guirlandes[rang % guirlandes.size()]
+			chantier.poser(guirlande, _a_la_hauteur_du_mur(chantier, guirlande, place), true, false)
 			if restants > 0 and rang % 2 == 1:
 				restants -= 1
-				chantier.poser(masque, place, true, false)
+				chantier.poser(masque, _a_la_hauteur_du_mur(chantier, masque, place), true, false)
 				chantier.murs_pris.append(Vector3(place.origin.x, place.origin.z, 1.4))
 			rang += 1
 	_poser_les_reperes(chantier, RECUL_REPERE, RAYON_PITON)

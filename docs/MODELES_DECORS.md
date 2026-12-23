@@ -156,7 +156,9 @@ Ces pièces sont posées sur un piton de roche au-dessus de la mer de lave ; la 
 > dans l'ordre qu'on veut, et relivrer le même fichier avec plus de pièces.
 >
 > ✅ **1re livraison, dans le jeu depuis l'étape 472 (22/12/2026)** : `porte_horlogerie`, `mur_cuivre`, `mur_tuyaux`,
-> `mur_rouages`, `porte_cirque`, `mur_toile`, `mur_rideau`, `mur_miroirs`. **Reste à faire : toutes les autres pièces.**
+> `mur_rouages`, `porte_cirque`, `mur_toile`, `mur_rideau`, `mur_miroirs`.
+> ✅ **2e livraison, dans le jeu depuis l'étape 496 (23/12/2026)** : toutes les autres pièces. **Commande terminée** : 21 pièces
+> pour l'Horlogerie, 24 pour le Cirque.
 
 **Deux nouveaux kits** : `decor_horlogerie.glb` et `decor_cirque.glb` (rangés dans `modeles/decors/`). Mêmes règles que
 les deux premières commandes : une pièce = un objet à la racine avec son **nom exact**, mètres du jeu, **origine au sol et

@@ -1,6 +1,6 @@
 # silhouette_couteaux.gd
-# La silhouette dessinée au sol par la Lanceuse de couteaux (étape 466) : une FrappeAuSol qui n'a pas
-# la forme d'un disque, mais celle d'un bonhomme bras écartés. Elle se remplit de rouge pendant
+# La silhouette dessinée au sol par la Lanceuse de couteaux (étape 466) : une FrappeAuSol qui n'a
+# pas la forme d'un disque, mais celle d'un bonhomme bras écartés. Elle se remplit de rouge pendant
 # « delai » secondes, puis des couteaux se plantent dedans : il faut être sorti du contour.
 class_name SilhouetteCouteaux
 extends FrappeAuSol
@@ -12,7 +12,12 @@ const COULEUR_CRAIE := Color(1.0, 0.95, 0.85, 0.5)
 # Les couteaux tombent pendant ce temps (s), depuis cette hauteur (m).
 const DUREE_CHUTE: float = 0.16
 const HAUTEUR_CHUTE: float = 4.0
-const COULEUR_LAME := Color(0.78, 0.82, 0.9)
+## Le couteau de l'atelier 3D (étape 497) : couché, sa pointe vers +Z, son milieu à l'origine.
+## Un peu agrandi pour bien se voir, et enfoncé dans le sol : son milieu est à cette hauteur (m).
+const FICHIER: String = "res://modeles/effets/projectiles_mondes.glb"
+const MATIERE: Material = preload("res://acteurs/projectiles/matiere_projectiles.tres")
+const ECHELLE_COUTEAU: float = 1.25
+const HAUTEUR_COUTEAU: float = 0.25
 
 static var _forme_silhouette: ArrayMesh = null
 static var _forme_contour: ArrayMesh = null
@@ -35,6 +40,7 @@ func _ready() -> void:
 	super()
 	materiau_disque.albedo_color = COULEUR_CRAIE
 	couteaux = FormesDecor.montrer(self, _les_couteaux())
+	couteaux.material_override = MATIERE
 	couteaux.visible = false
 
 
@@ -107,23 +113,25 @@ static func _dessin_au_sol(points: PackedVector2Array) -> ArrayMesh:
 	return f.fermer(null)
 
 
-# Neuf couteaux plantés de travers dans la silhouette, en une seule forme.
+# Neuf couteaux plantés de travers dans la silhouette, la pointe en bas, collés en une seule forme.
 static func _les_couteaux() -> ArrayMesh:
 	if _forme_couteaux != null:
 		return _forme_couteaux
-	var f := FormesDecor.new()
+	var couteau := FormeAtelier.lire(FICHIER, "couteau")
+	if couteau == null:
+		return null
+	var outil := SurfaceTool.new()
 	var places := PackedVector2Array([
 		Vector2(0.0, 0.95), Vector2(0.6, 0.65), Vector2(-0.6, 0.65), Vector2(0.15, 0.3),
 		Vector2(-0.12, 0.05), Vector2(0.18, -0.35), Vector2(-0.25, -0.5), Vector2(0.42, -0.95),
 		Vector2(-0.42, -0.95),
 	])
 	for i in places.size():
-		var penche := Basis(Vector3.UP, 1.7 * i) * Basis(Vector3.RIGHT, 0.32)
-		var place := Transform3D(penche, Vector3(places[i].x, 0.0, -places[i].y))
-		f.boite(place, Vector3(0.1, 0.42, 0.03), COULEUR_LAME)
-		f.boite(place * Transform3D(Basis(), Vector3(0.0, 0.42, 0.0)), Vector3(0.18, 0.04, 0.06),
-			DessinsCirque.OR)
-		f.boite(place * Transform3D(Basis(), Vector3(0.0, 0.46, 0.0)), Vector3(0.06, 0.18, 0.05),
-			DessinsCirque.ROUGE)
-	_forme_couteaux = f.fermer(FormesDecor.materiau_toon(true))
+		# Un quart de tour met la pointe en bas ; 0,32 de plus le penche.
+		var penche := Basis(Vector3.UP, 1.7 * i) * Basis(Vector3.RIGHT, PI / 2.0 + 0.32)
+		var pied := Vector3(places[i].x, 0.0, -places[i].y)
+		var place := Transform3D(penche * Basis.from_scale(Vector3.ONE * ECHELLE_COUTEAU),
+			pied - penche.z * HAUTEUR_COUTEAU)
+		outil.append_from(couteau, 0, place)
+	_forme_couteaux = outil.commit()
 	return _forme_couteaux

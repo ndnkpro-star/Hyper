@@ -7874,3 +7874,23 @@ L'écriture est provisoire, en attendant ton choix.
 1. **Ferme Godot**, fais le Pull, rouvre Godot (il réimporte les polices tout seul).
 2. F5 → parle à **Zango**, ouvre la **Collectionneuse** : les textes sont dans une écriture de livre, les titres plus serrés et plus droits.
 3. Lance une partie et monte de niveau : lis les cartes à la distance où tu tiens ton téléphone.
+
+---
+
+## Étapes 496 et 497 : la livraison de l'atelier 3D (23/12/2026)
+
+**Ce qu'on a fait** : l'Horlogerie et le Cirque ont leurs vrais décors (37 nouvelles pièces : horloges, chaudières, cages, manège, grande
+roue...). Le rouage du Coucou, la carte de l'Illusionniste, la balle des Acrobates et les couteaux de la Lanceuse sont aussi de vrais modèles.
+
+**Notions apprises**
+- **Un nom commun plutôt qu'une adresse** : le jeu demande « `manege` » au kit du monde. Tant que la pièce n'existait pas, il fabriquait
+  une version simple. Le jour où l'atelier livre une pièce du même nom, elle prend sa place, sans changer une ligne de code.
+- **Garder les proportions** : pour faire tenir une guirlande prévue pour un mur de 4 m sur un mur de 3 m, on multiplie ses trois
+  dimensions par le même nombre (0,75). Si on n'écrasait que la hauteur, un masque rond deviendrait ovale.
+- **Coller plusieurs copies** : les neuf couteaux plantés ne font qu'une seule forme. La carte graphique les dessine d'un coup.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot (il importe les nouveaux modèles tout seul, attends la fin de la barre).
+2. F5 → hub → **salle d'essai** → pupitre → « Visiter un monde à part » → **l'Horlogerie**, puis **le Cirque des cauchemars**.
+3. Regarde les murs, les objets, et ce qu'il y a derrière le mur du fond : il change d'une salle à l'autre.
+4. Laisse tirer le **Coucou**, l'**Illusionniste**, les **Acrobates** et la **Lanceuse de couteaux** : tu dois reconnaître leurs projectiles.

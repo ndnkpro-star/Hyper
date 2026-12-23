@@ -78,6 +78,7 @@ const SCENES_DES_COUPS: Array[String] = [
 	"scene_projectile", "scene_posee", "scene_marque", "scene_trainee", "scene_zone_impact",
 	"scene_technique",
 ]
+const FICHIER_PROJECTILES: String = "res://modeles/effets/projectiles_mondes.glb"
 const CONSTRUCTEUR: String = "res://systemes/visuel/constructeur_decor.gd"
 const PLEIN_AIR: String = "res://systemes/visuel/constructeur_plein_air.gd"
 const ETAPES_DONJON: Array[String] = [
@@ -790,6 +791,11 @@ func _verifier_les_kits_de_l_atelier() -> void:
 	for kit: String in par_kit:
 		var noms: String = par_kit[kit]
 		printerr("VERIF atelier, ", kit, " : ", noms.split(" ", false).size(), " pièces :", noms)
+	# Les projectiles de l'Horlogerie et du Cirque (étape 497).
+	for objet: String in ["rouage", "carte", "couteau", "balle_jongle"]:
+		var forme := FormeAtelier.lire(FICHIER_PROJECTILES, objet)
+		var taille := str(forme.get_aabb().size) if forme != null else "ABSENT"
+		printerr("VERIF projectile ", objet, " : ", taille)
 
 
 func _attendre(duree: float) -> void:

@@ -2105,8 +2105,8 @@ héros :
   - **Encore à inventer ensemble** : le boss de l'Horlogerie, d'autres boss pour le Cirque, et leurs mini-boss.
   - PV et expérience des ennemis **× 1,5** en visite ; dans une partie, au moins comme le monde d'avant (Crypte × 2, Volcan × 2,5).
   - **Pas en coop** pour l'instant.
-  - **Modèles** : la personne voit avec l'atelier 3D. Tous les ennemis ont le leur (étapes 480 à 483) ; il manque leurs projectiles et
-    le reste des décors (3e partie de `docs/MODELES_DECORS.md`).
+  - **Modèles** : la personne voit avec l'atelier 3D. Tout est livré et en place : les ennemis (étapes 480 à 483), les
+    décors (étape 496, 45 pièces) et les projectiles (étape 497). Il restera les boss et mini-boss, à inventer ensemble.
   - **Mécaniques retenues** par la personne, sur 27 proposées : 1, 2, 3 (Horlogerie), 13, 15, 18, 19, 25 (Cirque). Les autres
     restent des idées pour d'autres mondes.
 
