@@ -593,6 +593,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   - **La Vedette (étape 476)** : + 30 % pendant 30 s, c'est assez fort ? Avec beaucoup d'ennemis, le héros est rarement choisi
     (1 chance sur 7 contre 6 ennemis). Une Vedette vaincue laisse tout le monde sans bonus jusqu'au tirage suivant : garder,
     ou refaire un tirage tout de suite ? Le temps et le nombre de projecteurs : `donnees/mondes/regle_projecteurs.tres`.
+  - **Un ennemi qui passe à travers le sol (étape 476, à surveiller)** : vu peut-être une fois pendant une vérification automatique (un
+    Acrobate, au Cirque, à 9 m de ses projecteurs), jamais reproduit, même avec 26 ennemis. Le filet (`FiletDeSecurite`) le ramène
+    dans la salle ; la cause reste à trouver : chercher « HORS DU SOL » dans le journal des constructions.
   - **14 salles parfaites** : le nombre se règle dans `niveaux/partie.tscn`, nœud Partie (« Salles Parfaites Pour Mondes A Part »).
   - **Formes provisoires** des ennemis et des décors, en attendant l'atelier 3D ; elles restent en secours ensuite.
   - **Coop** : ces mondes ne sont pas prêts pour la coop (tapis, projecteurs, ressorts, copies de l'Illusionniste...).

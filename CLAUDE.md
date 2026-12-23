@@ -1231,6 +1231,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   (`niveaux/commun/tirage_vedette.gd`, un par salle, posé par `RegleProjecteurs` : `tirer()` toutes les `duree_vedette` s parmi
   `entites()` = groupes joueur, alliés, ennemis ; pose le statut `vedette.tres`, commande les `Projecteur.suivre(corps)`) ; un boss
   impose sa vedette avec une fonction `vedette_des_projecteurs()` (groupe `BarreBoss.GROUPE`) ; `braquer(corps)` marche jeu figé.
+  `FiletDeSecurite` (`niveaux/commun/filet_de_securite.gd`, posé par `Salle._ready()`, pas en coop) : un ennemi qui tombe sous le sol
+  (y < -2 et en chute) est ramené où il était debout, ligne « HORS DU SOL » dans le journal ; un ennemi qui se cache exprès sous
+  le sol garde `velocity.y` à 0.
   Colère du Marché noir : `MarcheNoirBoss._s_enerver()` attend l'état POURSUITE ; `CameraSuiveuse.zoom_voulu` = le zoom où elle va
   (à rendre après une scène, plutôt que `zoom`). Tout nouvel allié qui marche doit appeler `SolMouvant.transporter`.
   ENNEMIS : corps provisoires faits en code = nœud `CorpsProvisoire` (`systemes/visuel/ennemis/corps_provisoire.gd`, `nom` →
