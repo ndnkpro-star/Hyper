@@ -298,7 +298,7 @@ func _exploser() -> void:
 			continue
 		var vers_cible := cible.global_position - global_position
 		vers_cible.y = 0.0
-		if vers_cible.length() <= attaque.rayon_explosion + Attaque.RAYON_CIBLE:
+		if vers_cible.length() <= attaque.rayon_explosion + Attaque.rayon_de(cible):
 			_toucher(cible, vers_cible)
 	_afficher_explosion()
 

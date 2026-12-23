@@ -1,23 +1,24 @@
 # grande_aiguille.gd
-# La GRANDE AIGUILLE du Banquier du temps (étape 503) : une aiguille d'horloge géante fait un tour
-# complet de la salle, autour de lui. Le seul abri est entre sa porte plantée et lui.
-# 1. L'annonce : tout le sol rougit, l'abri s'allume en bleu, l'aiguille se déplie derrière lui.
+# La GRANDE AIGUILLE de la Veuve de minuit (étape 503, adaptée à l'étape 507) : l'aiguille de son
+# dos grandit jusqu'à 20 m et fait un tour complet de la salle, autour d'elle. Le seul abri est
+# dans son dos, SOUS son cadran levé.
+# 1. L'annonce : tout le sol rougit, l'abri s'allume en bleu, l'aiguille se déplie devant sa tête.
 # 2. partir() : elle tourne, dans un sens tiré au hasard ; un rideau de lumière descend jusqu'au
-#    sol. Elle passe AU-DESSUS de la porte.
+#    sol. Elle passe AU-DESSUS du cadran levé, qui arrête le rideau.
 # Chaque cible n'est jugée qu'une fois, quand l'aiguille passe sur elle : à l'abri, elle ne sent
 # rien.
 # LA ROULADE NE SUFFIT PAS : celui qui roule à ce moment-là est touché dès que sa roulade
 # finit (pendant RATTRAPAGE secondes), sauf s'il a atteint l'abri.
-# (Le jeu regarde vers -Z ; ce nœud est tourné comme le boss, posé à ses pieds.)
+# (Ce nœud est posé à ses pieds ; son avant, -Z, est la direction de l'abri.)
 class_name GrandeAiguille
 extends Node3D
 
 const LONGUEUR: float = 20.0
 const LARGEUR: float = 1.6
-## Elle tourne à cette hauteur (m) : juste au-dessus de la porte plantée (2,8 m).
-const HAUTEUR: float = 3.2
-## Où elle commence (m du centre) : au bord de son ventre.
-const DEPART: float = 1.2
+## Elle tourne à cette hauteur (m) : juste au-dessus d'elle (accroupie) et de son cadran levé.
+const HAUTEUR: float = 4.1
+## Où elle commence (m du centre) : au bord de son corps.
+const DEPART: float = 1.6
 ## La moitié de la largeur de l'abri (m).
 const DEMI_ABRI: float = 1.55
 ## Marge (radians) derrière l'aiguille : on ne la traverse pas en courant contre elle.
@@ -38,7 +39,8 @@ static var _forme_aiguille: ArrayMesh = null
 # Réglés par le boss avant d'ajouter ce nœud à la salle.
 var attaque: Attaque = null
 var source: Ennemi = null
-var distance_porte: float = 3.0
+## Jusqu'où va l'abri (m d'elle) : la longueur de son cadran levé.
+var longueur_abri: float = 5.4
 var duree_tour: float = 3.0
 ## Le sol de la salle, vu de dessus (x, z).
 var zone := Rect2()
@@ -92,7 +94,7 @@ func _physics_process(delta: float) -> void:
 
 # --- Ce que le boss demande ---------------------------------------------------------------
 
-## La canne a frappé le sol : elle se met à tourner.
+## L'élan est fini : elle se met à tourner.
 func partir() -> void:
 	en_marche = true
 	matiere_rideau.albedo_color.a = 0.4
@@ -112,20 +114,20 @@ func finir() -> void:
 	fondu.chain().tween_callback(queue_free)
 
 
-## Ce point (dans le monde) est-il à l'abri, entre la porte et le boss ?
+## Ce point (dans le monde) est-il à l'abri, sous le cadran levé ?
 func est_a_l_abri(point: Vector3) -> bool:
 	var ici := to_local(point)
-	return absf(ici.x) <= DEMI_ABRI and ici.z <= 0.3 and ici.z >= -distance_porte - 0.1
+	return absf(ici.x) <= DEMI_ABRI and ici.z <= 0.3 and ici.z >= -longueur_abri - 0.1
 
 
 # --- Qui est touché -----------------------------------------------------------------------
 
 func _tourner() -> void:
-	# Elle part de derrière lui (PI), et passe devant à la moitié du tour.
+	# Elle part du côté de la tête (PI), et passe sur l'abri à la moitié du tour.
 	pivot.rotation.y = PI + sens * parcouru
-	# La porte arrête le rideau de lumière au-dessus de l'abri.
+	# Le cadran levé arrête le rideau de lumière au-dessus de l'abri.
 	var devant := absf(wrapf(pivot.rotation.y, -PI, PI))
-	rideau_pres.visible = devant > atan2(DEMI_ABRI, distance_porte * 0.55)
+	rideau_pres.visible = devant > atan2(DEMI_ABRI, longueur_abri * 0.55)
 
 
 # L'aiguille vient-elle de passer sur cette cible ?
@@ -190,14 +192,14 @@ func _dessiner_le_sol() -> void:
 		Vector3(milieu.x, global_position.y + 0.035, milieu.y))
 
 
-# L'abri : une bande bleue entre lui et la porte, et son nom.
+# L'abri : une bande bleue dans son dos, et son nom.
 func _dessiner_l_abri() -> void:
-	var longueur := distance_porte - 0.6
+	var longueur := longueur_abri - 0.6
 	var plan := PlaneMesh.new()
 	plan.size = Vector2(DEMI_ABRI * 2.0, longueur)
 	matiere_abri = _matiere_plate(Color(COULEUR_ABRI, 0.7), 2)
 	var bande := _ajouter(self, plan, matiere_abri)
-	bande.position = Vector3(0.0, 0.08, -(distance_porte - longueur / 2.0))
+	bande.position = Vector3(0.0, 0.08, -(longueur_abri - longueur / 2.0))
 	var nom := Label3D.new()
 	nom.text = "Abri"
 	nom.font = StyleVerre.police_titres()
@@ -207,7 +209,7 @@ func _dessiner_l_abri() -> void:
 	nom.modulate = COULEUR_ABRI.lightened(0.35)
 	nom.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	nom.no_depth_test = true
-	nom.position = Vector3(0.0, 0.5, -distance_porte * 0.62)
+	nom.position = Vector3(0.0, 0.5, -longueur_abri * 0.62)
 	add_child(nom)
 
 
@@ -219,11 +221,11 @@ func _dessiner_l_aiguille() -> void:
 		_forme_aiguille = _fabriquer_l_aiguille()
 	var forme := _ajouter(pivot, _forme_aiguille, FormesDecor.materiau_toon())
 	forme.position.y = HAUTEUR
-	# Le rideau de lumière, de l'aiguille jusqu'au sol : une part près du boss (que la porte peut
-	# arrêter), et tout le reste.
+	# Le rideau de lumière, de l'aiguille jusqu'au sol : une part près du boss (que le cadran levé
+	# peut arrêter), et tout le reste.
 	matiere_rideau = _matiere_plate(Color(COULEUR_AIGUILLE, 0.14), 1)
-	rideau_pres = _ajouter(pivot, _rideau(DEPART, distance_porte + 0.3), matiere_rideau)
-	_ajouter(pivot, _rideau(distance_porte + 0.3, LONGUEUR), matiere_rideau)
+	rideau_pres = _ajouter(pivot, _rideau(DEPART, longueur_abri + 0.3), matiere_rideau)
+	_ajouter(pivot, _rideau(longueur_abri + 0.3, LONGUEUR), matiere_rideau)
 	var matiere_trainee := _matiere_plate(Color(COULEUR_AIGUILLE, 0.6), 1)
 	matiere_trainee.vertex_color_use_as_albedo = true
 	var trainee := _ajouter(pivot, _trainee(), matiere_trainee)
@@ -264,7 +266,7 @@ func _trainee() -> ArrayMesh:
 		for rang: Array in [[0, i], [1, i], [1, i + 1], [0, i], [1, i + 1], [0, i + 1]]:
 			var part := float(rang[1]) / PARTS
 			var direction := Vector3.FORWARD.rotated(Vector3.UP, -sens * ANGLE_TRAINEE * part)
-			points.append(direction * (LONGUEUR if rang[0] == 1 else distance_porte + 0.3))
+			points.append(direction * (LONGUEUR if rang[0] == 1 else longueur_abri + 0.3))
 			teintes.append(Color(1.0, 1.0, 1.0, (1.0 - part) * (1.0 - part)))
 	return _triangles(points, teintes)
 

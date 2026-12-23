@@ -43,6 +43,9 @@ const ECART_ONDES: float = 0.18
 const COUCHE: int = 4
 const SCENE_POUSSIERE: PackedScene = preload("res://acteurs/effets/sorts/fumee_substitution.tscn")
 
+## Vrai pendant toute la scène (le jeu est figé, mais le corps d'un boss fait en code bouge encore).
+static var en_cours: bool = false
+
 var boss: Boss = null
 var etape: Etape = Etape.ATTENTE
 var temps: float = 0.0
@@ -117,6 +120,7 @@ func _attendre() -> void:
 
 func _commencer() -> void:
 	etape = Etape.TENSION
+	en_cours = true
 	temps = 0.0
 	get_tree().paused = true
 	_prendre_la_camera()
@@ -253,6 +257,7 @@ func _liberer() -> void:
 	if etape == Etape.ATTENTE or etape == Etape.FINIE:
 		return
 	etape = Etape.FINIE
+	en_cours = false
 	_poser_le_decalage(Vector3.ZERO)
 	_rendre_la_camera(0.0)
 	_rendre_la_lumiere(0.0)

@@ -95,7 +95,7 @@ func ennemis_autour(centre: Vector3, rayon: float) -> Array[Ennemi]:
 		var ennemi := noeud as Ennemi
 		if ennemi == null or not ennemi.peut_etre_touche():
 			continue
-		if _au_sol(ennemi.global_position - centre).length() <= rayon + Attaque.RAYON_CIBLE:
+		if _au_sol(ennemi.global_position - centre).length() <= rayon + Attaque.rayon_de(ennemi):
 			liste.append(ennemi)
 	liste.sort_custom(func(a: Ennemi, b: Ennemi) -> bool:
 		return _au_sol(a.global_position - centre).length() \

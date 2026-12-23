@@ -8,7 +8,7 @@
 # Sans sol mouvant dans la salle (tous les autres mondes), elles ne font rien.
 # La FOUDRE inverse son sens : un ennemi ou le héros touché par la foudre dessus, un éclair du
 # Paratonnerre (SolMouvant.foudroyer).
-# Le Banquier du temps (étape 503) les ARRÊTE tous pendant sa Grande aiguille (tout_arreter).
+# La Veuve de minuit (étape 507) les ARRÊTE tous pendant sa Grande aiguille (tout_arreter).
 class_name SolMouvant
 extends Node3D
 

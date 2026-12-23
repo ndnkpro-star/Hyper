@@ -78,9 +78,9 @@ const SCENES_DES_COUPS: Array[String] = [
 	"scene_projectile", "scene_posee", "scene_marque", "scene_trainee", "scene_zone_impact",
 	"scene_technique",
 ]
-## Le combat du Banquier du temps, le boss de l'Horlogerie (étape 502), dans sa salle.
-const ESSAI_BANQUIER: GDScript = preload("res://systemes/verification/essai_banquier.gd")
-const MONDE_DU_BANQUIER: String = "horlogerie.tres"
+## Le combat de la Veuve de minuit, le boss de l'Horlogerie (étape 508), dans sa salle.
+const ESSAI_VEUVE: GDScript = preload("res://systemes/verification/essai_veuve.gd")
+const MONDE_DE_LA_VEUVE: String = "horlogerie.tres"
 const FICHIER_PROJECTILES: String = "res://modeles/effets/projectiles_mondes.glb"
 const CONSTRUCTEUR: String = "res://systemes/visuel/constructeur_decor.gd"
 const PLEIN_AIR: String = "res://systemes/visuel/constructeur_plein_air.gd"
@@ -544,8 +544,8 @@ func _traverser_les_mondes() -> void:
 			if type == a_visiter[0]:
 				await _essayer_les_projecteurs(partie)
 			if type == monde.get("type_boss") \
-					and monde.resource_path.ends_with(MONDE_DU_BANQUIER):
-				await ESSAI_BANQUIER.essayer(get_tree(), joueur as Node3D)
+					and monde.resource_path.ends_with(MONDE_DE_LA_VEUVE):
+				await ESSAI_VEUVE.essayer(get_tree(), joueur as Node3D)
 		salles_avant += int(monde.get("nombre_salles"))
 	if is_instance_valid(joueur):
 		joueur.set("invulnerable", false)

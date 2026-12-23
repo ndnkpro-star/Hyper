@@ -797,7 +797,7 @@ script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "Ennemis protégés"
 icone = "🛡"
-texte = "Certains ennemis portent un bouclier qui bloque tous tes coups (« Bloqué »), de tous les côtés, sorts compris. Seule une attaque CHARGÉE ou SPÉCIALE le casse : l'ennemi est alors Groggy 1,5 s. Exemples : le Porte-dalle (Ruines), le Planétaire et le Banquier du temps (Horlogerie), le Diable en boîte (Cirque)."
+texte = "Certains ennemis portent un bouclier qui bloque tous tes coups (« Bloqué »), de tous les côtés, sorts compris. Seule une attaque CHARGÉE ou SPÉCIALE le casse : l'ennemi est alors Groggy 1,5 s. Exemples : le Porte-dalle (Ruines), le Planétaire et la Veuve de minuit (Horlogerie), le Diable en boîte (Cirque)."
 
 [sub_resource type="Resource" id="Entree_111"]
 script = ExtResource("2_entree")
@@ -1000,7 +1000,7 @@ script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "L'Horlogerie"
 icone = "🗝"
-texte = "Un monde à part, dans une usine de cuivre et de rouages. Au sol, des tapis roulants et une grande roue dentée transportent tout ce qui est dessus : toi, les ennemis, et ils dévient les tirs. Les flèches montrent le sens. La FOUDRE inverse leur sens. Pour y aller : 14 salles parfaites dans la partie, puis bats le boss du monde où tu es (voir « Passage secret »). Son boss : le Banquier du temps."
+texte = "Un monde à part, dans une usine de cuivre et de rouages. Au sol, des tapis roulants et une grande roue dentée transportent tout ce qui est dessus : toi, les ennemis, et ils dévient les tirs. Les flèches montrent le sens. La FOUDRE inverse leur sens. Pour y aller : 14 salles parfaites dans la partie, puis bats le boss du monde où tu es (voir « Passage secret »). Son boss : la Veuve de minuit."
 
 [sub_resource type="Resource" id="Entree_141"]
 script = ExtResource("2_entree")
@@ -1124,9 +1124,9 @@ texte = "Quand un coup t'atteint, les bords de l'écran rougissent, surtout du c
 [sub_resource type="Resource" id="Entree_158"]
 script = ExtResource("2_entree")
 categorie = "Salles"
-titre = "Le Banquier du temps"
-icone = "🗝"
-texte = "Le boss de l'Horlogerie : un automate de 5,5 m, 10 000 PV. Sa porte de coffre bloque tout (« Bloqué »), et met tes coups EN BANQUE : 100 dégâts font avancer l'aiguille d'1 heure (2 au plus par coup, 1 pour un éclair). Seule une attaque CHARGÉE ou SPÉCIALE brise la porte. Dans le ROUGE (9 h à midi), tout explose sur lui : dégâts en banque × 2, à terre 4 s. À MIDI, il te rend tout : une onde de 9 m, 40 dégâts. CONTRE PARFAIT : une chargée quand la porte revient dans sa main, avec un éclat. Sans la porte, frappe son ventre de face : × 1,5. Pendant la Grande aiguille, le seul abri est la zone bleue, entre lui et sa porte. À la moitié de ses PV, l'aiguille avance toute seule."
+titre = "La Veuve de minuit"
+icone = "🕸"
+texte = "Le boss de l'Horlogerie : une araignée-montre de 10 m, 10 000 PV, 12 pattes, une par heure. Tout est dans le CADRAN de son dos. Son aiguille pointe vers TOI : la patte de cette heure va frapper là. Fermé, le cadran bloque tout, mais tes coups AVANCENT L'HEURE (100 dégâts = 1 h, 2 au plus par coup, 1 pour un éclair) : tu peux dévier la patte. Une attaque CHARGÉE ou SPÉCIALE le fait sauter ; dans le ROUGE (9 h à minuit), tes coups bloqués explosent sur elle, × 2, et elle s'écroule 4 s. À MINUIT, ses 12 pattes frappent : une onde de 9 m. Cadran ouvert, le sablier de rubis prend × 1,5. CONTRE PARFAIT : une chargée pendant qu'il se referme. Grande aiguille : cache-toi SOUS son cadran levé, dans son dos. En colère, elle saute au plafond : son ombre est un cadran, sors-en avant minuit."
 
 [resource]
 script = ExtResource("1_lexique")

@@ -95,7 +95,7 @@ func ennemis_autour(centre: Vector3, rayon: float) -> Array[Ennemi]:
 			continue
 		var ecart := ennemi.global_position - centre
 		ecart.y = 0.0
-		if ecart.length() <= rayon + Attaque.RAYON_CIBLE:
+		if ecart.length() <= rayon + Attaque.rayon_de(ennemi):
 			liste.append(ennemi)
 	return liste
 

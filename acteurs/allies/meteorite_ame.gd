@@ -96,7 +96,7 @@ func _exploser() -> void:
 			continue
 		var ecart := ennemi.global_position - centre
 		ecart.y = 0.0
-		if ecart.length() > attaque.rayon_explosion + Attaque.RAYON_CIBLE:
+		if ecart.length() > attaque.rayon_explosion + Attaque.rayon_de(ennemi):
 			continue
 		var coup := attaque.creer_coup(source, ecart)
 		coup.degats *= multiplicateur

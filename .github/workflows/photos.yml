@@ -12,7 +12,7 @@ on:
       - "systemes/verification/photos_tenues.gd"
       - "systemes/verification/photos_ressenti.gd"
       - "systemes/verification/photos_menus.gd"
-      - "systemes/verification/photos_banquier.gd"
+      - "systemes/verification/photos_veuve.gd"
       - ".github/workflows/photos.yml"
   workflow_dispatch:
 
@@ -35,8 +35,8 @@ jobs:
         # « --tenues » : les tenues du héros et les personnages du hub (étape 479).
         # « --ressenti » : l'écran entier pendant les effets « juteux » (étape 491).
         # « --menus » : tous les écrans de l'interface, debout et couché (étape 494).
-        # « --banquier » : le combat du boss de l'Horlogerie (étape 502).
-        quoi: ["--monde 0", "--monde 1", "--monde 2", "--monde 3", "--monde 2 --effets", "--monde 0 --tenues", "--monde 0 --ressenti", "--monde 0 --menus", "--monde 0 --banquier"]
+        # « --veuve » : le combat du boss de l'Horlogerie (étape 508).
+        quoi: ["--monde 0", "--monde 1", "--monde 2", "--monde 3", "--monde 2 --effets", "--monde 0 --tenues", "--monde 0 --ressenti", "--monde 0 --menus", "--monde 0 --veuve"]
     container:
       image: barichello/godot-ci:4.7.2
     steps:

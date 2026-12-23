@@ -18,6 +18,8 @@ enum Geste {
 # Rayon approximatif d'un personnage : une cible est touchée dès que son
 # bord entre dans la zone, pas seulement son centre.
 const RAYON_CIBLE: float = 0.4
+# Un très grand corps (étape 506 : la Veuve de minuit) note le sien ici (set_meta) : voir rayon_de.
+const META_RAYON: StringName = &"rayon_cible"
 
 @export var nom: String = "Attaque"
 ## Ce que le coup a de spécial, en quelques mots (affiché chez le maître d'armes).
@@ -307,6 +309,11 @@ func longueur_couloir() -> float:
 	return maxf(avancee, 0.0)
 
 
+# Le rayon de cette cible : celui d'un personnage normal, sauf si elle en a noté un plus grand.
+static func rayon_de(cible: Node) -> float:
+	return float(cible.get_meta(META_RAYON, RAYON_CIBLE))
+
+
 # Renvoie la liste des cibles (nœuds du groupe « groupe ») qui se trouvent
 # dans la zone de l'attaque, devant « lanceur » dans la direction donnée.
 # Détruit les projectiles qui visent « groupe_vise » (ex. « joueur » : ceux des ennemis)
@@ -343,17 +350,18 @@ func trouver_cibles(lanceur: Node3D, direction: Vector3, groupe: StringName,
 			continue
 		var vers_cible := cible.global_position - lanceur.global_position
 		vers_cible.y = 0.0
+		var rayon_cible := rayon_de(cible)
 		if largeur_zone > 0.0:
 			# Rectangle : assez devant (mais pas derrière), et pas trop sur le côté.
 			var en_avant := vers_cible.dot(devant)
 			var de_cote := absf(vers_cible.dot(droite))
-			var dedans := en_avant >= -RAYON_CIBLE and en_avant <= portee_zone + RAYON_CIBLE
-			if dedans and de_cote <= largeur_zone / 2.0 + RAYON_CIBLE:
+			var dedans := en_avant >= -rayon_cible and en_avant <= portee_zone + rayon_cible
+			if dedans and de_cote <= largeur_zone / 2.0 + rayon_cible:
 				resultat.append(cible)
 			continue
 		var distance := vers_cible.length()
 		# Trop loin ?
-		if distance > portee_zone + RAYON_CIBLE:
+		if distance > portee_zone + rayon_cible:
 			continue
 		# Collée à nous : touchée quel que soit l'angle.
 		if distance < 0.01:

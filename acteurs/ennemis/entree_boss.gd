@@ -56,6 +56,11 @@ func _ready() -> void:
 	add_child(point_camera)
 
 
+func _process(_delta: float) -> void:
+	if en_cours and is_instance_valid(boss):
+		point_camera.global_position = boss.point_a_filmer()
+
+
 func _exit_tree() -> void:
 	# Le boss disparaît en pleine entrée en scène (on quitte la partie...) : tout revient.
 	if en_cours:

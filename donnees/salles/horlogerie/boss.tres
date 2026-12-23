@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://pbybprju14" path="res://systemes/partie/type_salle.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://2mw0mcclh5p1" path="res://niveaux/salles/arene_boss.tscn" id="p_arene_boss"]
-[ext_resource type="PackedScene" uid="uid://p2i2fbk060uo" path="res://acteurs/ennemis/banquier_temps.tscn" id="e_banquier"]
+[ext_resource type="PackedScene" uid="uid://bp124pc783dv3" path="res://acteurs/ennemis/veuve_minuit.tscn" id="e_veuve"]
 
 [resource]
 script = ExtResource("1_script")
@@ -10,7 +10,7 @@ nom = "Le boss"
 description = "Qui fait tourner toutes ces horloges ?"
 couleur = Color(0.7, 1, 0.7, 1)
 plans = Array[PackedScene]([ExtResource("p_arene_boss")])
-ennemis = Array[PackedScene]([ExtResource("e_banquier")])
+ennemis = Array[PackedScene]([ExtResource("e_veuve")])
 vagues = Array[int]([1])
 multiplicateur_experience = 1.0
 poids = 0.0

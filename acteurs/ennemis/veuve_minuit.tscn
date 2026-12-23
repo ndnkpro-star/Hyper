@@ -1,46 +1,47 @@
-[gd_scene format=3 uid="uid://p2i2fbk060uo"]
+[gd_scene format=3 uid="uid://bp124pc783dv3"]
 
 [ext_resource type="PackedScene" uid="uid://bm33e1qy6k5gr" path="res://acteurs/ennemis/boss.tscn" id="1_base"]
-[ext_resource type="Script" uid="uid://bv31wgjkrap3i" path="res://acteurs/ennemis/banquier_temps.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://depej0l4gyylh" path="res://acteurs/ennemis/veuve_minuit.gd" id="2_script"]
 [ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="3_attaque"]
 [ext_resource type="PackedScene" uid="uid://coaeytff0cuhy" path="res://acteurs/effets/onde_de_choc.tscn" id="4_onde"]
-[ext_resource type="PackedScene" uid="uid://bnlpq2v3t1kql" path="res://acteurs/projectiles/piece_d_or.tscn" id="5_piece"]
+[ext_resource type="PackedScene" uid="uid://bc01d1m2g3x70" path="res://acteurs/projectiles/rouage.tscn" id="5_rouage"]
 
-[sub_resource type="Resource" id="Attaque_porte"]
+[sub_resource type="Resource" id="Attaque_patte"]
 script = ExtResource("3_attaque")
-nom = "Coup de porte"
+nom = "Patte de l'heure"
 geste = 3
 degats = 22.0
 recul = 8.0
-poussee = true
-distance_poussee = 6.0
-portee = 4.5
-angle = 100.0
+portee = 7.0
+angle = 60.0
 duree_preparation = 0.9
 duree_active = 0.2
 duree_recuperation = 0.8
 avancee = 0.0
 facteur_deplacement = 0.0
 couleur = Color(1, 0.25, 0.12, 1)
+poussee = true
+distance_poussee = 6.0
+largeur_rectangle = 1.9
 
-[sub_resource type="Resource" id="Attaque_canne"]
+[sub_resource type="Resource" id="Attaque_ronde"]
 script = ExtResource("3_attaque")
-nom = "Balayage de canne"
-geste = 2
-degats = 24.0
-recul = 10.0
-portee = 5.5
-angle = 180.0
-duree_preparation = 1.1
-duree_active = 0.25
-duree_recuperation = 0.85
+nom = "Ronde des heures"
+geste = 6
+degats = 22.0
+recul = 6.0
+portee = 6.1
+angle = 360.0
+duree_preparation = 1.0
+duree_active = 1.9
+duree_recuperation = 0.8
 avancee = 0.0
 facteur_deplacement = 0.0
-couleur = Color(1, 0.25, 0.12, 1)
+couleur = Color(1, 0.4, 0.16, 1)
 
-[sub_resource type="Resource" id="Attaque_pieces"]
+[sub_resource type="Resource" id="Attaque_rouages"]
 script = ExtResource("3_attaque")
-nom = "Pièces d'or"
+nom = "Rouages crachés"
 geste = 5
 degats = 10.0
 recul = 3.0
@@ -52,19 +53,25 @@ duree_recuperation = 0.55
 avancee = 0.0
 facteur_deplacement = 0.0
 couleur = Color(1, 0.72, 0.25, 1)
-scene_projectile = ExtResource("5_piece")
+scene_projectile = ExtResource("5_rouage")
 vitesse_projectile = 11.0
 portee_projectile = 16.0
 nombre_projectiles = 5
 ecart_projectiles = 64.0
 
-[sub_resource type="Resource" id="Attaque_zone_pieces"]
+[sub_resource type="Resource" id="Attaque_zone_rouages"]
 script = ExtResource("3_attaque")
-nom = "Pièces d'or (zone montrée)"
+nom = "Rouages (zone montrée)"
+geste = 5
 degats = 0.0
+recul = 0.0
 portee = 16.0
 angle = 70.0
+duree_preparation = 0.8
+duree_active = 0.15
+duree_recuperation = 0.55
 avancee = 0.0
+facteur_deplacement = 0.0
 couleur = Color(1, 0.62, 0.2, 1)
 
 [sub_resource type="Resource" id="Attaque_aiguille"]
@@ -82,9 +89,9 @@ avancee = 0.0
 facteur_deplacement = 0.0
 couleur = Color(1, 0.2, 0.12, 1)
 
-[sub_resource type="Resource" id="Attaque_rend_tout"]
+[sub_resource type="Resource" id="Attaque_minuit"]
 script = ExtResource("3_attaque")
-nom = "Midi !"
+nom = "Minuit !"
 geste = 6
 degats = 40.0
 recul = 12.0
@@ -98,24 +105,26 @@ facteur_deplacement = 0.0
 couleur = Color(1, 0.18, 0.1, 1)
 scene_posee = ExtResource("4_onde")
 
-[sub_resource type="Resource" id="Attaque_pluie"]
+[sub_resource type="Resource" id="Attaque_plafond"]
 script = ExtResource("3_attaque")
-nom = "Pluie de pièces géantes"
-geste = 7
-degats = 20.0
-recul = 6.0
-portee = 1.0
+nom = "Chute du plafond"
+geste = 6
+degats = 35.0
+recul = 10.0
+portee = 4.2
 angle = 360.0
-duree_preparation = 0.6
-duree_active = 0.1
-duree_recuperation = 0.7
+duree_preparation = 0.7
+duree_active = 0.2
+duree_recuperation = 1.6
 avancee = 0.0
 facteur_deplacement = 0.0
-couleur = Color(1, 0.5, 0.16, 1)
+couleur = Color(1, 0.2, 0.12, 1)
+poussee = true
+distance_poussee = 6.0
 
-[sub_resource type="Resource" id="Attaque_reprise"]
+[sub_resource type="Resource" id="Attaque_fermeture"]
 script = ExtResource("3_attaque")
-nom = "Reprise de la porte"
+nom = "Fermeture du cadran"
 geste = 7
 degats = 0.0
 recul = 0.0
@@ -128,46 +137,48 @@ avancee = 0.0
 facteur_deplacement = 0.0
 couleur = Color(0.55, 0.88, 1, 1)
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_banquier"]
-radius = 1.1
-height = 4.6
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_veuve"]
+radius = 1.9
+height = 4.0
 
-[node name="BanquierTemps" instance=ExtResource("1_base")]
+[node name="VeuveMinuit" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
-attaque_porte = SubResource("Attaque_porte")
-attaque_canne = SubResource("Attaque_canne")
-attaque_pieces = SubResource("Attaque_pieces")
-zone_des_pieces = SubResource("Attaque_zone_pieces")
+attaque_patte = SubResource("Attaque_patte")
+attaque_ronde = SubResource("Attaque_ronde")
+attaque_rouages = SubResource("Attaque_rouages")
+zone_des_rouages = SubResource("Attaque_zone_rouages")
 attaque_aiguille = SubResource("Attaque_aiguille")
-attaque_rend_tout = SubResource("Attaque_rend_tout")
-attaque_pluie = SubResource("Attaque_pluie")
-attaque_reprise = SubResource("Attaque_reprise")
+attaque_minuit = SubResource("Attaque_minuit")
+attaque_plafond = SubResource("Attaque_plafond")
+attaque_fermeture = SubResource("Attaque_fermeture")
 modele = null
-vitesse = 2.4
+vitesse = 2.6
 vitesse_rotation = 3.6
 couleur = Color(1, 1, 1, 1)
 or_donne = 60
 essence_donnee = 8
 experience_donnee = 150.0
 resistance_recul = 0.92
+traverse_les_obstacles = true
+duree_apparition = 3.0
 attaque_balayage = null
 attaque_charge = null
 attaque_onde = null
 attaque_invocation = null
 creatures = Array[PackedScene]([])
-nom_annonce = "Le Banquier du temps"
+nom_annonce = "La Veuve de minuit"
 seuil_colere = 0.5
 acceleration_colere = 1.15
 couleur_colere = Color(1, 0.8, 0.76, 1)
-phrase_colere = "Le temps, c'est MON argent !"
-recul_camera = 1.75
-sous_titre_entree = "Il prête toujours. Il reprend toujours."
-couleur_entree = Color(1, 0.78, 0.32, 1)
-nom_bestiaire = "Le Banquier du temps"
+phrase_colere = "Minuit sonne pour toi."
+recul_camera = 1.85
+sous_titre_entree = "Douze pattes. Une pour chaque heure."
+couleur_entree = Color(1, 0.3, 0.24, 1)
+nom_bestiaire = "La Veuve de minuit"
 
 [node name="Collision" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
-shape = SubResource("CapsuleShape3D_banquier")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("CapsuleShape3D_veuve")
 
 [node name="Corps" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -179,4 +190,4 @@ visible = false
 maximum = 10000.0
 
 [node name="Statuts" parent="."]
-hauteur_textes = 5.7
+hauteur_textes = 5.0

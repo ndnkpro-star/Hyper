@@ -55,7 +55,7 @@ const MARGE_LIGNE_RUEE: float = 1.0
 ## La phrase de sa cinématique de colère, sous son nom (étape 442, voir ColereBoss). Vide : pas de
 ## cinématique, juste l'annonce (mini-boss). À remplir pour tout nouveau boss de monde.
 @export var phrase_colere: String = ""
-## Pour un géant (étape 502 : le Banquier du temps) : la caméra de son entrée et de sa colère vise
+## Pour un géant (étape 506 : la Veuve de minuit) : la caméra de son entrée et de sa colère vise
 ## plus haut et reste plus loin, d'autant (1 = un boss de taille normale).
 @export var recul_camera: float = 1.0
 ## L'onde de choc (une Attaque qui pose la scène onde_de_choc.tscn).
@@ -362,6 +362,11 @@ func _s_enerver() -> void:
 ## La couleur vive de sa colère (sa lueur, sinon sa couleur) : textes, flash, ondes...
 func couleur_de_colere() -> Color:
 	return Color(lueur_colere, 1.0) if lueur_colere.a > 0.0 else couleur_colere
+
+
+## Ce que la caméra regarde pendant son entrée en scène (EntreeBoss).
+func point_a_filmer() -> Vector3:
+	return global_position + Vector3.UP * EntreeBoss.HAUTEUR_CAMERA * recul_camera
 
 
 ## Il se met à briller de colère.
