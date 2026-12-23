@@ -959,7 +959,7 @@ numero = 114
 date = "23/12/2026"
 resume = "• Cirque des cauchemars : toutes les 30 s, les trois projecteurs choisissent au hasard quelqu'un dans la salle (toi, un allié ou un ennemi) et le suivent. Il fait 30 % de dégâts en plus jusqu'au tirage suivant.
 • Contre le Marché noir, au Cirque, la lumière est toujours pour toi. Mais à la moitié de ses PV, il s'énerve et la garde pour lui jusqu'à la fin du combat.
-• Dans toutes les salles : un ennemi qui passerait à travers le sol est ramené dans la salle (sinon elle ne pouvait plus se terminer)."
+• Bug corrigé : au Cirque, des Acrobates pouvaient être éjectés hors de la salle, qui ne se terminait plus."
 
 [resource]
 script = ExtResource("1_notes")

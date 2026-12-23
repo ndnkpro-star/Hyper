@@ -648,28 +648,26 @@ func _essayer_les_projecteurs(partie: Node) -> void:
 		buddy.queue_free()
 
 
-# Des Acrobates posés EXACTEMENT au même point : un groupe comme avant (chacun sert de plateforme
-# mobile aux autres), un groupe avec le réglage de leur scène. On mesure leur plus grande vitesse.
+# Des Acrobates posés EXACTEMENT au même point : sans le filet, ils étaient éjectés à travers les
+# murs à plus de 60 m/s (mesuré le 23/12/2026). On mesure leur plus grande vitesse.
 func _essayer_les_superposes(partie: Node) -> void:
 	var salle := partie.get("salle_actuelle") as Node
 	var points: Array = (salle.get("points_apparition") as Node).get_children()
-	var groupes: Array[Array] = [[], []]
-	for i in SUPERPOSES * 2:
-		var place := (points[(i % 2) * (points.size() - 1)] as Node3D).global_position
-		var corps := salle.call("_faire_apparaitre", load(ACROBATE), place) as CharacterBody3D
+	var place := (points[0] as Node3D).global_position
+	var groupe: Array[Node] = []
+	for _i in SUPERPOSES:
+		var corps := salle.call("_faire_apparaitre", load(ACROBATE), place) as Node
 		corps.set("avec_partenaire", false)
-		if i % 2 == 0:
-			corps.platform_floor_layers = 0xFFFFFFFF
-		groupes[i % 2].append(corps)
-	var vitesses: Array[float] = [0.0, 0.0]
+		groupe.append(corps)
+	var plus_vite := 0.0
 	for _pas in PAS_SUPERPOSES:
 		await get_tree().physics_frame
-		for g in 2:
-			for corps: Variant in groupes[g]:
-				if is_instance_valid(corps):
-					var reelle := (corps as CharacterBody3D).get_real_velocity()
-					vitesses[g] = maxf(vitesses[g], Vector2(reelle.x, reelle.z).length())
-	printerr("VERIF superposés : comme avant %.1f m/s au plus, corrigé %.1f m/s au plus" % vitesses)
+		for corps: Variant in groupe:
+			if is_instance_valid(corps):
+				var reelle := (corps as CharacterBody3D).get_real_velocity()
+				plus_vite = maxf(plus_vite, Vector2(reelle.x, reelle.z).length())
+	printerr("VERIF superposés : ", SUPERPOSES, " ennemis au même point, ",
+		"%.1f m/s au plus (plus de 60 sans le filet)" % plus_vite)
 
 
 # Une foule d'Acrobates (ils arrivent par deux) aux points d'apparition, pendant que Buddy les

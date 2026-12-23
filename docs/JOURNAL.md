@@ -7692,9 +7692,12 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 - **Séparer celui qui décide de celui qui montre** : avant, chaque projecteur regardait qui était dans sa lumière et donnait le bonus.
   Maintenant, un seul nœud (`TirageVedette`) choisit et donne le bonus ; les projecteurs ne font que suivre. Trois lumières ne peuvent
   donc plus donner trois réponses différentes.
-- **Un filet de sécurité** : pendant les essais, un ennemi semblait être tombé sous le sol, et une salle attend que TOUS ses ennemis
-  soient vaincus. On n'a pas trouvé la cause, alors on fait deux choses : on empêche que ça bloque la partie (`FiletDeSecurite` le
-  ramène), et on écrit une ligne dans le journal pour comprendre la prochaine fois.
+- **Chercher la cause d'un bug** : pendant une vérification, un projecteur était à 9 m de sa vedette. Trois étapes : 1. écrire dans le
+  journal ce qui se passe (un Acrobate tombait hors de la salle) ; 2. trouver pourquoi (les partenaires arrivaient tous au même
+  point, car la carte du sol n'était pas encore prête) ; 3. mesurer chaque idée. Une de nos idées était fausse (« ils se
+  transportent comme des plateformes ») : la mesure l'a montré, et on a retiré ce réglage au lieu de le garder « au cas où ».
+- **Un filet de sécurité** (`FiletDeSecurite`) : même quand la cause est corrigée, on garde une protection, car une salle attend que
+  TOUS ses ennemis soient vaincus. Il écarte deux ennemis posés au même point et ramène celui qui tomberait.
 - **Une scène héritée** : `marche_noir_cirque.tscn` reprend tout le Marché noir du duel et ne change que 4 réglages (sa colère). Si on
   règle une attaque du duel, elle change aussi au Cirque, mais le duel, lui, reste sans colère.
 
