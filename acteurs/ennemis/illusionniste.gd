@@ -13,6 +13,10 @@ const STATUT_SONNE: Statut = preload("res://donnees/statuts/sonne.tres")
 const SCENE_FUMEE: PackedScene = preload("res://acteurs/effets/sorts/fumee_substitution.tscn")
 const COULEUR_MAGIE := Color(0.85, 0.65, 1.0)
 const RAYON_OMBRE: float = 0.72
+# Il s'enroule dans sa cape (animation « Tour ») pendant ce temps (s), puis disparaît.
+const DUREE_CAPE: float = 0.6
+# Interrompu pendant ce geste : il recommencera dans ce temps (s).
+const ATTENTE_TOUR_RATE: float = 1.5
 const TEINTE_OMBRE := Color(0.02, 0.0, 0.04, 0.72)
 
 ## Temps (s) entre deux tours de magie, et durée d'un tour (les copies s'évanouissent à la fin).
@@ -32,6 +36,11 @@ var original: Illusionniste = null
 var copies: Array[Ennemi] = []
 var temps_du_tour: float = 3.0
 var ombre: MeshInstance3D = null
+## Le temps (s) qu'il lui reste à s'enrouler dans sa cape (0 = il ne le fait pas).
+var temps_de_cape: float = 0.0
+## Il vient d'être démasqué : penaud jusqu'à la fin de son étourdissement.
+var demasque: bool = false
+var demasque_joue: bool = false
 
 
 func _ready() -> void:
@@ -51,8 +60,29 @@ func _physics_process(delta: float) -> void:
 		return
 	if ombre != null and not _a_des_copies():
 		_montrer_l_ombre(false)
-	if temps_du_tour <= 0.0 and etat == Etat.POURSUITE and cible != null:
+	if temps_de_cape > 0.0:
+		_finir_le_geste_de_cape(delta)
+	elif temps_du_tour <= 0.0 and etat == Etat.POURSUITE and cible != null:
+		temps_de_cape = DUREE_CAPE
+		if modele_anime != null:
+			modele_anime.jouer_action("Tour")
+
+
+# Le grand geste de cape : il ne bouge plus, puis disparaît. Un coup qui l'étourdit gâche son tour.
+func _finir_le_geste_de_cape(delta: float) -> void:
+	temps_de_cape = maxf(temps_de_cape - delta, 0.0)
+	if etat != Etat.POURSUITE or cible == null:
+		temps_de_cape = 0.0
+		temps_du_tour = ATTENTE_TOUR_RATE
+	elif temps_de_cape <= 0.0:
 		_faire_le_tour()
+
+
+func _poursuivre(delta: float) -> Vector3:
+	if temps_de_cape > 0.0:
+		_tourner_vers_cible(delta)
+		return Vector3.ZERO
+	return super(delta)
 
 
 # Un éventail de cartes (un faux n'en lance qu'une à la fois).
@@ -151,6 +181,11 @@ func _se_presenter() -> void:
 	if cible != null:
 		var vers := cible.global_position - global_position
 		rotation.y = atan2(-vers.x, -vers.z)
+	# Tous les trois reprennent leur repos au même instant : rien ne doit trahir le vrai.
+	if modele_anime != null and modele_anime.lecteur != null:
+		modele_anime.arreter_action()
+		modele_anime.lecteur.play(modele.anim_repos, 0.0)
+		modele_anime.lecteur.seek(0.0, true)
 
 
 # Des places sur le sol, tout autour du héros.
@@ -171,6 +206,22 @@ func _etre_demasque() -> void:
 	_montrer_l_ombre(false)
 	temps_du_tour = recharge_tour + duree_demasque
 	statuts.appliquer(STATUT_SONNE, null, null, 1, duree_demasque - STATUT_SONNE.duree)
+	demasque = true
+	demasque_joue = false
+
+
+# Démasqué : il sursaute, puis reste penaud, le chapeau sur les yeux.
+func _animer_modele(teinte: Color) -> void:
+	super(teinte)
+	if not demasque:
+		return
+	if not statuts.a_le_statut(STATUT_SONNE.tag):
+		demasque = false
+		modele_anime.changer_de_posture()
+	elif not demasque_joue and etat == Etat.ETOURDI:
+		demasque_joue = true
+		modele_anime.changer_de_posture("Demasque_boucle")
+		modele_anime.jouer_action("Demasque")
 
 
 func _a_des_copies() -> bool:

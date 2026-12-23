@@ -3,11 +3,11 @@
 [ext_resource type="PackedScene" uid="uid://bqvwqinvm7xqx" path="res://acteurs/ennemis/ennemi.tscn" id="1_base"]
 [ext_resource type="Script" uid="uid://cok760qlygrno" path="res://acteurs/ennemis/imitateur.gd" id="2_script"]
 [ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="3_attaque"]
-[ext_resource type="Script" uid="uid://bqwel2xu8p26e" path="res://systemes/visuel/ennemis/corps_provisoire.gd" id="4_corps"]
 [ext_resource type="PackedScene" uid="uid://b2kb18ct73ngx" path="res://acteurs/projectiles/boule_de_feu.tscn" id="6_projectile"]
 [ext_resource type="PackedScene" uid="uid://bvb4hc871urx3" path="res://acteurs/projectiles/jet_eau.tscn" id="7_projectile"]
 [ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="8_element"]
 [ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="9_feu"]
+[ext_resource type="Resource" uid="uid://8dutf0pcbklw" path="res://donnees/modeles/imitateur.tres" id="20_modele"]
 
 [sub_resource type="Resource" id="Attaque_gifle"]
 script = ExtResource("3_attaque")
@@ -107,7 +107,7 @@ height = 1.7
 
 [node name="Imitateur" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
-modele = null
+modele = ExtResource("20_modele")
 couleur = Color(1, 1, 1, 1)
 vitesse = 3.7
 vitesse_rotation = 9.0
@@ -135,7 +135,3 @@ maximum = 88.0
 
 [node name="Statuts" parent="."]
 hauteur_textes = 2.5
-
-[node name="CorpsProvisoire" type="Node" parent="."]
-script = ExtResource("4_corps")
-nom = &"imitateur"

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://k8jd2mxkmilf"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/creatures/echassier.glb"
+moment_du_coup = 0.79
+anim_repos = "Repos"
+anim_marche = "Marche"
+anim_course = "Marche"
+vitesse_marche = 2.7
+vitesse_course = 2.7
+anim_roulade = ""
+anim_touche = "Touche"
+anim_mort = "Mort"
+anim_taille = "Pas_ecrasant"
+anim_balayage = "Pas_ecrasant"
+anim_estoc = "Pas_ecrasant"
+anim_tournoiement = "Pas_ecrasant"
+anim_lancer = "Pas_ecrasant"
+anim_ecrasement = "Pas_ecrasant"
+anim_coup_de_poing = "Pas_ecrasant"
+anim_sort = "Pas_ecrasant"

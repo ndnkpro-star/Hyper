@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://cbtlordx6bb8"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/creatures/acrobate.glb"
+moment_du_coup = 0.57
+anim_repos = "Repos"
+anim_marche = "Marche"
+anim_course = "Marche"
+vitesse_marche = 5.2
+vitesse_course = 5.2
+anim_roulade = ""
+anim_touche = "Touche"
+anim_mort = "Mort"
+anim_taille = "Coup_de_pied"
+anim_balayage = "Coup_de_pied"
+anim_estoc = "Coup_de_pied"
+anim_tournoiement = "Coup_de_pied"
+anim_lancer = "Coup_de_pied"
+anim_ecrasement = "Coup_de_pied"
+anim_coup_de_poing = "Coup_de_pied"
+anim_sort = "Coup_de_pied"

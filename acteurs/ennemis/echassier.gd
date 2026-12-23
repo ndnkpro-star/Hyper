@@ -13,7 +13,6 @@ const COULEUR_CHUTE := Color(1.0, 0.82, 0.4)
 const COULEUR_PAS := Color(0.95, 0.25, 0.25)
 # Deux coups comptent s'ils sont séparés d'au moins ce temps (s).
 const ECART_COUPS: float = 0.2
-const ECART_JAMBES: float = 0.17
 # Hauteur (m) de sa barre de vie quand il est par terre.
 const HAUTEUR_BARRE_AU_SOL: float = 2.2
 
@@ -31,21 +30,17 @@ var temps_avant_coup: float = 0.0
 ## 1 = tout en haut, 0 = par terre (pour le dessin).
 var perche: float = 1.0
 var frappe: FrappeAuSol = null
-var echasses: Array[MeshInstance3D] = []
 var hauteur_barre: float = 0.0
-
-@onready var silhouette: CorpsProvisoire = get_node_or_null("CorpsProvisoire") as CorpsProvisoire
+## Vrai : son dessin est par terre (sa chute a commencé, il n'est pas encore remonté).
+var dessine_au_sol: bool = false
 
 
 func _ready() -> void:
+	# Sa fiche à LUI : par terre, il ne réagit pas et ne meurt pas de la même façon.
+	if modele != null:
+		modele = modele.duplicate() as DescriptionModele
 	super()
 	hauteur_barre = statuts.hauteur_textes - BarreVieEnnemi.ECART_SOUS_LES_STATUTS
-	if silhouette == null or modele_anime != null:
-		return
-	silhouette.hauteur = CorpsCirque.LONGUEUR_ECHASSE
-	var forme := CorpsCirque.echasse().fermer(FormesDecor.materiau_toon(true))
-	for cote: float in [-1.0, 1.0]:
-		echasses.append(silhouette.ajouter(forme, Vector3(cote * ECART_JAMBES, 0.0, 0.0)))
 
 
 func _physics_process(delta: float) -> void:
@@ -102,6 +97,8 @@ func _multiplicateur_degats_recus(coup: Coup) -> float:
 func recevoir_coup(coup: Coup) -> void:
 	var debout := not est_au_sol()
 	super(coup)
+	if not debout and etat != Etat.MORT and modele_anime != null:
+		modele_anime.jouer_action(modele.anim_touche, -1.0, false)
 	if not debout or etat == Etat.MORT or temps_apparition > 0.0 or temps_avant_coup > 0.0:
 		return
 	temps_avant_coup = ECART_COUPS
@@ -122,31 +119,23 @@ func _tomber() -> void:
 
 # --- Le dessin -------------------------------------------------------------------------------
 
-# Il monte et descend ; ses échasses marchent, se lèvent pour écraser, ou glissent par terre.
+# Sa barre de vie descend et remonte avec lui.
 func _animer(delta: float) -> void:
 	var voulu := 0.0 if est_au_sol() else 1.0
 	perche = move_toward(perche, voulu, delta * (3.2 if voulu < perche else 1.6))
 	var barre := get_node_or_null("BarreVie") as Node3D
 	if barre != null:
 		barre.position.y = lerpf(HAUTEUR_BARRE_AU_SOL, hauteur_barre, perche)
-	if echasses.is_empty():
-		return
-	# (Il accélère en tombant, comme tout ce qui tombe.)
-	var haut := 1.0 - (1.0 - perche) * (1.0 - perche)
-	silhouette.hauteur = CorpsCirque.LONGUEUR_ECHASSE * haut
-	var poids := 1.0 - exp(-14.0 * delta)
-	for i in echasses.size():
-		var cote := 1.0 if i == 1 else -1.0
-		var angle := 0.32 * sin(silhouette.phase + PI * i) * _allure()
-		if etat == Etat.PREPARATION and i == 1:
-			angle = 1.25
-		elif etat == Etat.ACTIVE and i == 1:
-			angle = 0.55
-		angle = lerpf(1.45, angle, haut)
-		var echasse := echasses[i]
-		echasse.rotation.x = lerpf(echasse.rotation.x, angle, poids)
-		echasse.rotation.y = lerpf(echasse.rotation.y, -cote * 0.7 * (1.0 - haut), poids)
+	if modele_anime != null and est_au_sol() != dessine_au_sol:
+		_montrer_au_sol(not dessine_au_sol)
 
 
-func _allure() -> float:
-	return clampf(Vector2(velocity.x, velocity.z).length() / 2.0, 0.0, 1.0)
+# « Patatras ! » : la chute, puis assis par terre, la tête qui tourne. À la fin, il se redresse.
+func _montrer_au_sol(tombe: bool) -> void:
+	dessine_au_sol = tombe
+	modele.anim_touche = "Touche_a_terre" if tombe else "Touche"
+	modele.anim_mort = "Mort_a_terre" if tombe else "Mort"
+	modele_anime.changer_de_posture("A_terre" if tombe else "")
+	modele_anime.jouer_action("Chute" if tombe else "Remontee")
+	# (Son étourdissement commence en même temps : il ne doit pas couper la chute.)
+	etat_anime = etat

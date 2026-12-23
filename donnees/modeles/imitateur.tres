@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://8dutf0pcbklw"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/creatures/imitateur.glb"
+moment_du_coup = 0.6
+anim_repos = "Repos"
+anim_marche = "Marche"
+anim_course = "Marche"
+vitesse_marche = 3.7
+vitesse_course = 3.7
+anim_roulade = ""
+anim_touche = "Touche"
+anim_mort = "Mort"
+anim_taille = "Gifle"
+anim_balayage = "Gifle"
+anim_estoc = "Gifle"
+anim_tournoiement = "Gifle"
+anim_lancer = "Gifle"
+anim_ecrasement = "Gifle"
+anim_coup_de_poing = "Gifle"
+anim_sort = "Gifle"

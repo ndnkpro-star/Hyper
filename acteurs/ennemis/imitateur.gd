@@ -13,9 +13,13 @@ extends Ennemi
 
 const STATUT_CELERITE: Statut = preload("res://donnees/statuts/celerite.tres")
 const SCENE_SOUFFLE: PackedScene = preload("res://acteurs/effets/sorts/souffle_vent.tscn")
-const COULEUR_VIDE := Color(0.72, 0.82, 0.9)
+const COULEUR_VIDE := Color(0.66, 0.8, 0.95)
 const COULEUR_SOIN := Color(0.5, 1.0, 0.55)
-const PLACE_MIROIR := Vector3(-0.46, 1.46, -0.36)
+# Son miroir vibre pendant la canalisation (« Copie »), puis il le pousse en avant (« Renvoi ») : le
+# sort part ce temps (s) après le début de ce geste.
+const ANIM_COPIE: String = "Copie"
+const ANIM_RENVOI: String = "Renvoi"
+const MOMENT_DU_RENVOI: float = 0.24
 const PORTEE_IMITATION: float = 13.0
 # Les éclairs : un sur le héros, et un de chaque côté, à cette distance (m).
 const ECART_ECLAIRS: float = 2.4
@@ -40,20 +44,21 @@ var temps_avant_imitation: float = 0.0
 var ecoute: bool = false
 var cercle: CercleCanalisation = null
 var glace: StandardMaterial3D = null
+var renvoi_joue: bool = false
 
 
 func _ready() -> void:
 	super()
-	var silhouette := get_node_or_null("CorpsProvisoire") as CorpsProvisoire
-	if silhouette == null or modele_anime != null:
+	if modele_anime == null:
 		return
-	silhouette.ajouter(
-		CorpsCirque.cadre_du_miroir().fermer(FormesDecor.materiau_toon(true)), PLACE_MIROIR)
+	# Le verre du miroir est un objet à part de son modèle : il prend la couleur du sort.
+	var verre := modele_anime.find_child("verre", true, false) as MeshInstance3D
+	if verre == null:
+		return
 	glace = StandardMaterial3D.new()
 	glace.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	glace.albedo_color = COULEUR_VIDE
-	silhouette.ajouter(CorpsCirque.glace_du_miroir().fermer(null), PLACE_MIROIR) \
-		.material_override = glace
+	verre.material_override = glace
 
 
 func _physics_process(delta: float) -> void:
@@ -184,6 +189,22 @@ func _faire_tomber_la_foudre() -> void:
 		place.y = global_position.y
 		get_parent().add_child(eclair)
 		eclair.global_position = place
+
+
+# Une imitation a ses propres gestes, au lieu de la gifle : le miroir vibre, puis est poussé en
+# avant pile quand le sort part.
+func _animer_modele(teinte: Color) -> void:
+	var commence := etat == Etat.PREPARATION and etat_anime != Etat.PREPARATION
+	super(teinte)
+	if etat != Etat.PREPARATION or attaque_en_cours == attaque:
+		return
+	var reste := attaque_en_cours.duree_preparation - temps_dans_etat
+	if commence:
+		renvoi_joue = false
+		modele_anime.jouer_en_boucle(ANIM_COPIE, 1.0, attaque_en_cours.duree_preparation)
+	if not renvoi_joue and reste <= MOMENT_DU_RENVOI:
+		renvoi_joue = true
+		modele_anime.jouer_action(ANIM_RENVOI)
 
 
 func _eteindre_le_cercle() -> void:

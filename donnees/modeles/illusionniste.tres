@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://djiqngetgtn6j"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/creatures/illusionniste.glb"
+moment_du_coup = 0.65
+anim_repos = "Repos"
+anim_marche = "Marche"
+anim_course = "Marche"
+vitesse_marche = 3.4
+vitesse_course = 3.4
+anim_roulade = ""
+anim_touche = "Touche"
+anim_mort = "Mort"
+anim_taille = "Cartes"
+anim_balayage = "Cartes"
+anim_estoc = "Cartes"
+anim_tournoiement = "Cartes"
+anim_lancer = "Cartes"
+anim_ecrasement = "Cartes"
+anim_coup_de_poing = "Cartes"
+anim_sort = "Cartes"

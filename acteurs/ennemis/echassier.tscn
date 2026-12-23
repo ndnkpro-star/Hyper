@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bqvwqinvm7xqx" path="res://acteurs/ennemis/ennemi.tscn" id="1_base"]
 [ext_resource type="Script" uid="uid://dtprpnqveqw7v" path="res://acteurs/ennemis/echassier.gd" id="2_script"]
 [ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="3_attaque"]
-[ext_resource type="Script" uid="uid://bqwel2xu8p26e" path="res://systemes/visuel/ennemis/corps_provisoire.gd" id="4_corps"]
+[ext_resource type="Resource" uid="uid://k8jd2mxkmilf" path="res://donnees/modeles/echassier.tres" id="20_modele"]
 
 [sub_resource type="Resource" id="Attaque_pas"]
 script = ExtResource("3_attaque")
@@ -25,7 +25,7 @@ height = 3.2
 
 [node name="Echassier" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
-modele = null
+modele = ExtResource("20_modele")
 couleur = Color(1, 1, 1, 1)
 vitesse = 2.7
 vitesse_rotation = 5.0
@@ -50,7 +50,3 @@ maximum = 100.0
 
 [node name="Statuts" parent="."]
 hauteur_textes = 4.1
-
-[node name="CorpsProvisoire" type="Node" parent="."]
-script = ExtResource("4_corps")
-nom = &"echassier"
