@@ -383,7 +383,9 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 496 : les décors complets de l'Horlogerie (21 pièces) et du Cirque (24 pièces), faits par l'atelier 3D.
   - [x] Étape 497 : les projectiles de ces deux mondes (rouage, carte, balle, couteaux), faits par l'atelier 3D.
   - [x] Étape 498 : plus d'objet du décor qu'on prend pour un tir d'ennemi au milieu du sol.
-  - [ ] Le boss de l'Horlogerie, d'autres boss pour le Cirque et leurs mini-boss (à inventer avec la personne).
+  - [x] Le boss de l'Horlogerie inventé avec la personne : « Le Banquier du temps » (combat validé, modèles commandés à l'atelier 3D).
+  - [ ] Programmer le Banquier du temps (possible avant les modèles, avec un corps simple).
+  - [ ] D'autres boss pour le Cirque, et les mini-boss des deux mondes (à inventer avec la personne).
   - [ ] Leur difficulté (à régler en jouant) et la coop.
   - [ ] Les autres idées de `docs/IDEES_GRAPHIQUES.md` : la personne choisit.
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du

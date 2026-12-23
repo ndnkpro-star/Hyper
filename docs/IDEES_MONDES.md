@@ -178,8 +178,8 @@ Conseil de Claude : le n° 1 avec les pièces 9 et 10.
 - les objets à part : armes, projectiles, ennemis qu'il appelle ;
 - le nombre maximum de triangles et le squelette à utiliser.
 
-### Le Banquier du temps : le combat proposé (23/12/2026, À VALIDER par la personne)
-**Choisi** : le boss n° 3, le contre parfait (5), la grande aiguille (9), 5,5 m de haut. **Le reste est une proposition de Claude.**
+### Le Banquier du temps : le combat VALIDÉ (23/12/2026)
+**Validé par la personne** (« Oui le combat me va »). Règles : `docs/DESIGN.md` ; commande des modèles : `docs/MODELES_ENNEMIS.md`, commande n° 2.
 - **Allure** : un automate banquier géant, haut-de-forme, monocle, canne à pommeau d'engrenage. Son ventre est un **coffre-fort**. Son
   bouclier est la **porte ronde de ce coffre**, avec un cadran d'horloge dessus.
 - **La jauge** : l'aiguille du cadran. 100 dégâts bloqués = 1 heure ; un seul coup avance de 2 heures au plus. Rouge de 9 h à midi.
@@ -195,7 +195,7 @@ Conseil de Claude : le n° 1 avec les pièces 9 et 10.
 | Coup de porte | Il recule la porte puis la projette devant lui. | 4,5 m devant (100°) | 0,9 s | 22 + poussée de 6 m |
 | Balayage de canne | La canne passe derrière lui, puis grand arc. | 5,5 m (180°) | 1,1 s | 24 |
 | Pièces d'or | Il lève son chapeau et lance 5 pièces en éventail. | 16 m | 0,8 s | 10 par pièce |
-| Grande aiguille | Il plante la porte au sol, une aiguille géante fait le tour de la salle. Abri en bleu derrière la porte (3 m). | Toute la salle | 2,5 s | 45, la roulade ne suffit pas |
+| Grande aiguille | Il plante la porte au sol, une aiguille géante fait le tour de la salle. Abri en bleu entre la porte et lui. | Toute la salle | 2,5 s | 45, la roulade ne suffit pas |
 | Pluie de pièces (colère) | 6 pièces géantes tombent, cercles au sol. | Cercles de 1,5 m | 1,2 s | 20 |
 
 - **Pendant la Grande aiguille**, à l'abri, on est derrière la porte : le coffre est à portée de coups.

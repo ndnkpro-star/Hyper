@@ -2109,11 +2109,26 @@ héros :
     - une fois par partie ; **jamais en coop** ; annonce violette à la 14e, compte « x / 14 » dans le menu Pause.
   - On peut toujours les **visiter** : hub → salle d'essai → pupitre → « Visiter un monde à part » (8 salles, le boss s'il y en a un, puis une porte
     vers le hub : pas d'écran de fin ni de prime de victoire, la visite ne fait pas gagner la partie).
-  - **Encore à inventer ensemble** : le boss de l'Horlogerie, d'autres boss pour le Cirque, et leurs mini-boss.
+  - **Encore à inventer ensemble** : d'autres boss pour le Cirque, et les mini-boss des deux mondes.
+  - **Le boss de l'Horlogerie : Le Banquier du temps (combat validé par la personne le 23/12/2026, PAS ENCORE PROGRAMMÉ).** Ses choix : le
+    bouclier-banque, le contre parfait, la grande aiguille, 5,5 m de haut. Chiffres réglables. 10 000 PV, aucun ennemi appelé.
+    - **Bouclier** = la porte ronde de son ventre-coffre, avec un cadran. Les coups sont « Bloqués » et font avancer l'aiguille : 100
+      dégâts = 1 heure, 2 heures au plus par coup ; un éclair = 1 heure. Seule une attaque **chargée ou spéciale** le brise.
+    - **Brisé avant 9 h** : Groggy 1,5 s, sans bouclier 6 s. **Brisé dans le rouge (9 h à midi)** : il explose sur lui, dégâts en banque × 2
+      (1 800 à 2 400), à terre 4 s, sans bouclier 10 s. **À midi** : il rend tout (onde de 9 m, 40 dégâts, 1,2 s pour réagir), retour à zéro.
+    - **Contre parfait** : une chargée pendant les 0,8 s où il reprend sa porte = Groggy 3 s, et la porte retombe.
+    - **Point faible** : sans la porte, coups dans le coffre ouvert (son ventre) × 1,5.
+    - **Attaques** : Coup de porte (4,5 m, 0,9 s, 22 + poussée 6 m), Balayage de canne (5,5 m sur 180°, 1,1 s, 24), 5 Pièces d'or en
+      éventail (16 m, 0,8 s, 10 chacune), **Grande aiguille** (toute la salle, 2,5 s, 45 ; la roulade ne suffit pas ; seul abri : entre
+      la porte plantée et lui, coffre à portée de coups).
+    - **Colère (50 %)** : le chapeau tombe, le verre du cadran casse, le coffre rougit ; l'aiguille avance toute seule d'1 heure par
+      seconde ; Pluie de pièces (6 cercles de 1,5 m de rayon, 1,2 s, 20). **À 20 %** : fissures lumineuses et vapeur (visuel).
+    - **À prévoir en le programmant** (Claude) : un cadran de lumière au sol autour de lui, lisible même de dos ; il devient transparent
+      si le héros est caché derrière lui ; la Grande aiguille se lance près du centre de la salle, pour que l'abri soit atteignable.
   - PV et expérience des ennemis **× 1,5** en visite ; dans une partie, au moins comme le monde d'avant (Crypte × 2, Volcan × 2,5).
   - **Pas en coop** pour l'instant.
   - **Modèles** : la personne voit avec l'atelier 3D. Tout est livré et en place : les ennemis (étapes 480 à 483), les
-    décors (étape 496, 45 pièces) et les projectiles (étape 497). Il restera les boss et mini-boss, à inventer ensemble.
+    décors (étape 496, 45 pièces) et les projectiles (étape 497). Restent le Banquier du temps (commandé le 23/12/2026) et les boss et mini-boss à inventer.
   - **Pas de faux projectile par terre** (étape 498) : un objet du décor qui ressemble à un tir d'ennemi (petit rouage, balle de
     jonglage) se pose le long des murs, jamais au milieu du sol. Les petites cartes blanches y restent : celles de l'Illusionniste sont violettes.
   - **Mécaniques retenues** par la personne, sur 27 proposées : 1, 2, 3 (Horlogerie), 13, 15, 18, 19, 25 (Cirque). Les autres
