@@ -199,14 +199,22 @@ static func _etinceler(cible: Ennemi, direction: Vector3, elements: Array[Elemen
 	var lieu := cible.get_parent()
 	if lieu == null or cible.corps == null:
 		return
-	var emetteur := _emetteur_dans(lieu)
 	var milieu := cible.corps.global_transform * cible.corps.get_aabb().get_center()
 	var hauteur := clampf(milieu.y - cible.global_position.y, 0.4, 3.0)
-	emetteur.global_position = cible.global_position + Vector3.UP * hauteur \
-		- direction * AVANCE_ETINCELLES
+	etinceler(lieu, cible.global_position + Vector3.UP * hauteur - direction * AVANCE_ETINCELLES,
+		direction, elements)
+
+
+# La gerbe elle-même, à ce point (aussi pour le héros touché : EffetTouche, étape 484).
+static func etinceler(lieu: Node, point: Vector3, direction: Vector3, elements: Array[Element],
+		couleur_sans_element: Color = COULEUR_SANS_ELEMENT) -> void:
+	if lieu == null:
+		return
+	var emetteur := _emetteur_dans(lieu)
+	emetteur.global_position = point
 	# Elles repartent vers le frappeur, un peu vers le haut.
 	emetteur.direction = Vector3(-direction.x, 0.6, -direction.z).normalized()
-	emetteur.color_initial_ramp = _degrade_de(elements)
+	emetteur.color_initial_ramp = _degrade_de(elements, couleur_sans_element)
 	emetteur.restart()
 
 
@@ -270,13 +278,13 @@ static func _forme() -> BoxMesh:
 
 
 # Les couleurs tirées au hasard pour chaque étincelle : une part par élément du coup.
-static func _degrade_de(elements: Array[Element]) -> Gradient:
+static func _degrade_de(elements: Array[Element], couleur_sans_element: Color) -> Gradient:
 	var couleurs: Array[Color] = []
 	for element in elements:
 		if element != null and not couleurs.has(element.couleur):
 			couleurs.append(element.couleur)
 	if couleurs.is_empty():
-		couleurs.append(COULEUR_SANS_ELEMENT)
+		couleurs.append(couleur_sans_element)
 	var cle := str(couleurs)
 	if _degrades.has(cle):
 		return _degrades[cle] as Gradient

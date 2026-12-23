@@ -1253,6 +1253,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Commandes à l'atelier : 3e partie de `docs/MODELES_DECORS.md` et `docs/MODELES_ENNEMIS.md`.
 - Personnages du hub en 3D (étape 479) : `ModelePnj` (`acteurs/pnj/modele_pnj.gd`) pose la fiche d'une tenue sur un PNJ et le tourne vers le
   héros proche. Photos de toutes les tenues : `-- --photos --tenues` (`systemes/verification/photos_tenues.gd`, workflow `photos.yml`).
+- Héros touché (étape 484) : `EffetTouche` (`interface/effet_touche.gd` + `.gdshader`, 1er nœud du HUD, donc sous le reste), branché sur
+  `Joueur.coup_recu` : bords rouges du côté du coup (`_cote_de_l_ecran()`), étincelles `ReactionCoup.etinceler(lieu, point, direction, elements,
+  couleur_sans_element)` (static, aussi pour les ennemis) ; tremblement dans `Ressenti.quand_joueur_touche()` (`TREMBLEMENT_RECU_MIN` / `MAX`).
+  Un effet plein écran se dessine transparent quelques images au départ (`IMAGES_DE_PREPARATION`), sinon à-coup au 1er usage.
 - Effets de l'atelier (étapes 468 à 470) : `TornadeFeu` = `ModeleEffet` `tempete_fuego.glb` (Naissance → Tourne → Fin) + `sol_fuego.glb`
   en `top_level` (reste où elle est née) ; `RayonPlasma` = `rayon_blaster.glb` étiré ; `NuageKirin._montrer_le_pilier()` =
   `pilier_kirin.tscn` + `impact_kirin.tscn` ; ancien dessin gardé si le fichier manque. `ModeleEffet` cache à chaque image les formes

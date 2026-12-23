@@ -24,6 +24,10 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
 - **Flash blanc** : un ennemi touché devient blanc 0,12 s, avec un voile blanc lumineux par-dessus.
 - **Ralenti final** : quand le dernier ennemi d'une salle tombe (vague finale, mini-boss, boss), le jeu passe
   à **30 %** de sa vitesse pendant **0,9 s** (temps réel).
+- **Le héros touché (étape 484, demande du 23/12/2026 : « écran qui devient un peu rouge, tremblement »)** : les **bords de l'écran
+  rougissent** (0,55 s), surtout **du côté d'où vient le coup** ; force selon la part des PV max perdue (la plus forte à 25 %). Des
+  **étincelles** jaillissent du héros, à la couleur de l'élément du coup. **Tout** coup reçu secoue l'écran (0,4 à 0,85, contre 0 à 0,45
+  avant). Rien pour un coup évité ou bloqué, ni pour les dégâts qui durent (brûlure). Le centre de l'écran reste toujours clair.
 
 ### Visée
 - Le personnage attaque **dans la direction où il regarde**, c'est-à-dire là où il marche.

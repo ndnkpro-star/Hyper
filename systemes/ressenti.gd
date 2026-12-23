@@ -25,7 +25,9 @@ const TREMBLEMENT_MAX: float = 0.35
 const DEGATS_RECUS_SEUIL: float = 5.0
 const DEGATS_RECUS_TRES_GROS: float = 45.0
 const MICRO_PAUSE_RECUE_MAX: float = 0.06
-const TREMBLEMENT_RECU_MAX: float = 0.45
+# Étape 484 : tout coup reçu secoue l'écran (au moins TREMBLEMENT_RECU_MIN), les gros bien plus.
+const TREMBLEMENT_RECU_MIN: float = 0.4
+const TREMBLEMENT_RECU_MAX: float = 0.85
 # Pas deux micro-pauses à moins de 0,12 s d'écart (coups multiples, projectiles...).
 const INTERVALLE_MICRO_PAUSES: int = 120
 const TREMBLEMENT_EXPLOSION: float = 0.2
@@ -67,17 +69,19 @@ func quand_coup_porte(coup: Coup) -> void:
 	secouer(TREMBLEMENT_MAX * force)
 
 
-# Le joueur est touché : pareil, selon les dégâts reçus.
+# Le joueur est touché : pareil, selon les dégâts reçus ; mais même un petit coup secoue l'écran
+# (les bords rouges sont dans EffetTouche, un nœud du HUD).
 func quand_joueur_touche(degats: float) -> void:
 	var maintenant := Time.get_ticks_msec()
 	if maintenant - dernier_coup_recu < INTERVALLE_JOUEUR_TOUCHE:
 		return
+	if degats <= 0.0:
+		return
 	dernier_coup_recu = maintenant
 	var force := _force_selon_degats(degats, DEGATS_RECUS_SEUIL, DEGATS_RECUS_TRES_GROS)
-	if force <= 0.0:
-		return
-	_micro_pause_espacee(MICRO_PAUSE_RECUE_MAX * force)
-	secouer(TREMBLEMENT_RECU_MAX * force)
+	secouer(lerpf(TREMBLEMENT_RECU_MIN, TREMBLEMENT_RECU_MAX, force))
+	if force > 0.0:
+		_micro_pause_espacee(MICRO_PAUSE_RECUE_MAX * force)
 
 
 # De 0 (dégâts sous le seuil) à 1 (dégâts très gros ou plus).

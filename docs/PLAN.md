@@ -365,6 +365,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 481 : le Planétaire remplace l'Arbalétrier (bouclier magique, étoile qui suit, bouclier donné à un allié).
   - [x] Étape 482 : Illusionniste, Échassier, Imitateur, Lanceuse de couteaux et Acrobates aux modèles de l'atelier.
   - [x] Étape 483 : le Diable en boîte, un ennemi du Cirque qui bloque.
+  - [x] Étape 484 : le héros touché (bords rouges du côté du coup, étincelles, tremblement).
+  - [ ] La direction artistique de l'interface, et un jeu plus « juicy » (idées proposées le 23/12/2026 : choix à faire).
   - [ ] Le boss de l'Horlogerie, d'autres boss pour le Cirque et leurs mini-boss (à inventer avec la personne).
   - [ ] Leur difficulté (à régler en jouant) et la coop.
   - [ ] Les autres idées de `docs/IDEES_GRAPHIQUES.md` : la personne choisit.

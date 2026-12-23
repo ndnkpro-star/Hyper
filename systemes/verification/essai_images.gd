@@ -108,9 +108,31 @@ func _essayer_le_monde(index: int) -> void:
 		await _refaire_la_salle(index, monde.types_au_choix[0])
 		await _regarder_la_salle(nom)
 	await _photographier_les_reperes(index)
+	if index == 0:
+		await _photographier_le_heros_touche(index)
 	if monde.resource_path in Jeu.MONDES_A_PART and not paysage:
 		await _regarder_le_boss(index)
 		await _essayer_les_ennemis(index)
+
+
+# Le héros touché (étape 484) : un petit coup qui vient de la gauche, un gros qui vient du bas, puis
+# un coup dont on ne connaît pas le sens. L'image juste après chaque coup (le rouge au plus fort).
+func _photographier_le_heros_touche(index: int) -> void:
+	var joueur := partie.joueur
+	joueur.invulnerable = false
+	joueur.protection_restante = 0.0
+	var vie := joueur.points_de_vie.maximum
+	for essai: Array in [["petit-gauche", 0.05, Vector3.RIGHT], ["gros-bas", 0.3, Vector3.FORWARD],
+			["sans-sens", 0.12, Vector3.ZERO]]:
+		var coup := Coup.new()
+		coup.degats = vie * float(essai[1])
+		coup.direction = essai[2]
+		joueur.recevoir_coup(coup)
+		await get_tree().process_frame
+		await _capturer("%d%s-touche-%s" % [index, "-paysage" if paysage else "", essai[0]])
+		await _attendre(1.2)
+	joueur.points_de_vie.soigner(vie)
+	joueur.invulnerable = true
 
 
 # Le boss d'un monde à part, dans son arène (étape 475) : son entrée en scène, puis son combat, avec

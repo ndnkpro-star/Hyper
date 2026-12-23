@@ -7785,3 +7785,22 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
    - **Diable En Boite** : approche-toi, il surgit ; frappe-le ouvert ; ou brise sa boîte avec une attaque chargée ;
    - **Echassier** : 3 coups, il tombe assis, puis se redresse ; **Acrobate** : attends 8 s, l'un saute sur l'autre.
 4. Pour les voir chez eux : pupitre → « Visiter un monde à part » → l'Horlogerie ou le Cirque.
+
+---
+
+## Étape 484 : le héros touché (23/12/2026)
+
+**Ce qu'on a fait** : quand un coup t'atteint, les bords de l'écran rougissent du côté du frappeur, des étincelles jaillissent, l'écran tremble.
+
+**Notions apprises**
+- **Un shader d'écran** : un petit programme qui choisit la couleur de chaque point de l'écran. Ici : transparent au centre, rouge près des
+  bords, et plus rouge du côté du coup (`interface/effet_touche.gdshader`).
+- **Du monde 3D à l'écran** : `camera.unproject_position(point)` dit où un point du monde est dessiné sur l'écran. On compare le héros et un
+  point situé vers le frappeur : on obtient le côté à rougir.
+- **Un signal, plusieurs réactions** : `coup_recu` servait déjà au compteur de combo. L'effet s'y branche aussi, sans toucher au code du
+  joueur.
+
+**Comment tester (éditeur Godot)**
+1. Hub → salle d'essai → pupitre → un **Squelette** (ou tout autre ennemi). Laisse-le te frapper : le bord rougit de son côté.
+2. Tourne autour de lui et recommence : le rouge change de côté. Essaie un ennemi qui frappe fort : c'est plus rouge.
+3. Pause → Options → décoche le tremblement : l'écran ne tremble plus, le rouge reste.
