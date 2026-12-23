@@ -71,6 +71,8 @@ func _ready() -> void:
 	# La carte de navigation de la salle : les ennemis s'en servent pour contourner
 	# les obstacles (voir carte_navigation.gd).
 	add_child(CarteNavigation.new())
+	# Un ennemi qui passe à travers le sol y est ramené (voir filet_de_securite.gd).
+	add_child(FiletDeSecurite.new())
 
 
 func _physics_process(delta: float) -> void:

@@ -43,6 +43,10 @@ const DUREE_FIN: float = 3.0
 const TIRAGES: int = 1200
 const ATTENTE_COLERE: float = 25.0
 const BUDDY: String = "res://donnees/bonus/buddy.tres"
+## La foule : nombre de paires d'Acrobates en plus, et la durée (s) de l'essai.
+const ACROBATE: String = "res://acteurs/ennemis/acrobate.tscn"
+const FOULE: int = 8
+const DUREE_FOULE: float = 9.0
 const GROUPES_SUIVIS: Array[StringName] = [
 	&"ennemis", &"effets_ennemis", &"projectiles", &"pieges", &"orbes", &"invocations",
 ]
@@ -633,8 +637,26 @@ func _essayer_les_projecteurs(partie: Node) -> void:
 	printerr("VERIF projecteurs, ", TIRAGES, " tirages : ", ", ".join(parts))
 	await _attendre(1.5)
 	_dire_la_vedette("après 1,5 s")
-	if buddy != null:
+	await _essayer_la_foule(partie)
+	if is_instance_valid(buddy):
 		buddy.queue_free()
+
+
+# Une foule d'Acrobates (ils arrivent par deux) aux points d'apparition, pendant que Buddy les
+# frappe : l'un d'eux est déjà passé à travers le sol (lignes « HORS DU SOL » du filet).
+func _essayer_la_foule(partie: Node) -> void:
+	var salle := partie.get("salle_actuelle") as Node
+	var points: Array = (salle.get("points_apparition") as Node).get_children()
+	for i in FOULE:
+		var place := (points[i % points.size()] as Node3D).global_position
+		salle.call("_faire_apparaitre", load(ACROBATE), place + Vector3(0.3 * (i % 3), 0.0, 0.2))
+	var plus_bas := 0.0
+	for _i in roundi(DUREE_FOULE / 0.1):
+		await _attendre(0.1)
+		for ennemi: Node3D in get_tree().get_nodes_in_group(&"ennemis"):
+			plus_bas = minf(plus_bas, ennemi.global_position.y)
+	printerr("VERIF foule : ", get_tree().get_nodes_in_group(&"ennemis").size(),
+		" ennemis, le plus bas est descendu à %.2f m" % plus_bas)
 
 
 # Le Marché noir au Cirque : la lumière est au héros ; à moitié de ses PV, il s'énerve et la prend.
@@ -668,10 +690,12 @@ func _dire_la_vedette(moment: String) -> void:
 			bonus.append("%s × %.2f" % [_nom_de(entite),
 				float(statuts.call("produit", &"facteur_degats_infliges"))])
 	var loin := 0.0
+	var ou := ""
 	if vedette != null:
+		ou = " en %s" % vedette.global_position.snapped(Vector3.ONE * 0.1)
 		for projecteur: Node3D in tirage.get("projecteurs"):
 			loin = maxf(loin, projecteur.global_position.distance_to(vedette.global_position))
-	printerr("VERIF projecteurs, ", moment, " : vedette ", _nom_de(vedette), ", bonus [",
+	printerr("VERIF projecteurs, ", moment, " : vedette ", _nom_de(vedette), ou, ", bonus [",
 		", ".join(bonus), "], le plus loin à %.1f m, encore %.0f s" % [loin,
 		float(tirage.get("temps_restant"))])
 
