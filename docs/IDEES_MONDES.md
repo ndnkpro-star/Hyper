@@ -167,3 +167,13 @@ Pièces à ajouter à n'importe lequel :
 | 12 | **Midi sonne** : 12 coups de cloche, 12 ondes à esquiver ; au 12e, son bouclier tombe 4 s. |
 
 Conseil de Claude : le n° 1 avec les pièces 9 et 10.
+
+**Quand ses mécaniques seront décidées** (demande de la personne, 23/12/2026) : écrire la commande pour l'atelier 3D dans
+`docs/MODELES_ENNEMIS.md`, avec :
+- son nom, son rôle, et sa taille en mètres ;
+- la liste de ses attaques : ce que le joueur voit, à quelle distance elles touchent, combien de temps il a pour réagir ;
+- le nom exact de chaque animation, sa durée, le moment où le coup part, et si elle tourne en boucle ;
+- ses phases : ce qui change sur son corps quand il perd de la vie (pièce qui casse, partie qui s'allume...) ;
+- son point faible, s'il en a un ;
+- les objets à part : armes, projectiles, ennemis qu'il appelle ;
+- le nombre maximum de triangles et le squelette à utiliser.
