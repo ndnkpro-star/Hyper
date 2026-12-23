@@ -2059,7 +2059,9 @@ héros :
     - **Le boss du Cirque : le Marché noir** (étape 475, demande du 23/12/2026 : « l'un des boss du monde », d'autres pourront
       s'ajouter). Le vaincre termine la partie. Choix de Claude : il apparaît tout seul, comme les autres boss (sans les trois
       « … » du duel), avec son entrée en scène ; mêmes attaques qu'en duel ; **7200 PV** (6000 × 1,2, la règle des boss de monde) ;
-      les **projecteurs restent allumés** dans son arène (+ 30 % de dégâts dans la lumière, pour lui aussi) ;
+      les **projecteurs restent allumés** dans son arène (+ 30 % de dégâts dans la lumière, pour lui aussi). Son arène est plus
+      grande que celle du duel : à plus de 7 m du héros, il s'approche avant d'agir (3,5 s au plus), pour rester à l'écran
+      même sur un téléphone tenu debout ;
     - la salle du boss compte : finie sans être touché, elle peut être la 14e ;
     - tant que l'Horlogerie n'a **pas de boss**, sa 8e salle ouvre directement le portail du Cirque (pas de coffre ni de bonus de
       boss) ;

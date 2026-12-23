@@ -7663,6 +7663,10 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 - **Penser aux détours** : le jeu disait « le boss du dernier monde est vaincu, donc la partie est gagnée ». Or, dans une visite, il n'y
   a qu'un monde : on aurait reçu la prime de victoire à chaque visite. Quand on ajoute quelque chose, il faut se demander par quels
   autres chemins le joueur peut y arriver.
+- **Un objet perdu en mémoire** : à l'entrée d'un monde, le jeu fabrique chaque ennemi un instant, juste pour lire ses réglages, puis
+  le détruit. Le Marché noir fabriquait sa mise en scène tout de suite, sans la ranger « sous » lui : elle n'était jamais détruite.
+  Elle est maintenant créée dans `_ready()`, c'est-à-dire quand il entre vraiment dans le jeu. C'est la vérification automatique
+  qui l'a trouvé, en comptant les objets.
 
 **Comment tester (éditeur Godot)**
 1. Ferme Godot, fais le Pull, rouvre Godot.

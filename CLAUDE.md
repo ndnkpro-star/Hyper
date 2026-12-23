@@ -1221,7 +1221,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   ajouter un autre = l'ajouter à la liste `ennemis`). Horlogerie : `type_boss` vide → `_ouvrir_la_sortie()` (appelé par
   `ouvrir_portes()` quand `types_portes` est vide) = portail suivant ; dès que `type_boss` est rempli, le boss est proposé. EN VISITE,
   un boss vaincu passe aussi par `_ouvrir_la_sortie()` (porte vers le hub), JAMAIS par `_gagner_la_partie()` (sa prime d'Essence se
-  gagnerait sans jouer la partie) ; `mini_boss` encore vides. `_reglage_du_monde(nom)` = le plus fort des
+  gagnerait sans jouer la partie) ; `mini_boss` encore vides. Un `Ennemi` peut être créé SANS entrer dans le jeu (`Partie._modeles_du_monde()`, Zango) : il ne fabrique
+  jamais de nœud en dehors de `_ready()` (pas de `var x := UnNoeud.new()`), sinon ce nœud reste perdu en mémoire (« orphelins » de
+  la vérification). `_reglage_du_monde(nom)` = le plus fort des
   mondes traversés. `Monde.SANS_REGLE` = pas de tapis ni de projecteurs (duel du Marché noir). Zango les ajoute à son bestiaire.
   RÈGLE D'UN MONDE : `Monde.regle` = `RegleMonde` (`systemes/partie/regle_monde.gd` : `installer(salle, graine)`, `sols_de(salle)`) →
   `RegleTapis` / `RegleProjecteurs`. Sol qui bouge : `SolMouvant` (`niveaux/commun/`, static `transporter(corps, delta)` = héros, ennemis,

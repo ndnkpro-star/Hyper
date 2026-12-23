@@ -45,6 +45,10 @@ const PAUSE_MIN: float = 0.5
 const PAUSE_MAX: float = 1.1
 ## Trop longtemps sans pouvoir donner son combo (le héros fuit) : il change d'action.
 const APPROCHE_MAX: float = 3.5
+## Boss du Cirque (étape 475) : l'arène est bien plus grande que celle du duel. Plus loin que cette
+## distance (m) du héros, il s'approche avant d'agir (APPROCHE_MAX secondes au plus) : il reste
+## ainsi à l'écran, même sur un téléphone tenu debout.
+const DISTANCE_POUR_AGIR: float = 7.0
 ## Il se place à cette distance (m) derrière son mur avant de le frapper.
 const RECUL_DEVANT_MUR: float = 1.3
 ## Le héros doit être au moins à cette distance (m) de plus que le mur pour qu'il le fasse sortir.
@@ -132,7 +136,9 @@ var obstacles_traverses: Array[PhysicsBody3D] = []
 var lanceur_ecoute: LanceurSort = null
 ## Vrai pendant son entrée en scène : il attend (MiseEnSceneMarcheNoir).
 var en_presentation: bool = false
-var mise_en_scene := MiseEnSceneMarcheNoir.new()
+# Fabriquée dans _ready, pas ici : la partie crée parfois ce boss juste pour lire ses réglages, sans
+# le poser dans le jeu. Sa mise en scène restait alors perdue en mémoire (étape 475).
+var mise_en_scene: MiseEnSceneMarcheNoir = null
 
 
 func _ready() -> void:
@@ -143,6 +149,7 @@ func _ready() -> void:
 		attaque_ruee_orage = attaque_ruee_orage.duplicate() as Attaque
 	vie_avant = points_de_vie.actuels
 	_ecouter_les_sorts.call_deferred()
+	mise_en_scene = MiseEnSceneMarcheNoir.new()
 	add_child(mise_en_scene)
 	# call_deferred : une fois posé et tourné vers le héros (MarcheNoirDuel le fait après add_child).
 	if presentation and not miroir:
@@ -158,7 +165,7 @@ func _physics_process(delta: float) -> void:
 	temps_avant_action = maxf(temps_avant_action - delta, 0.0)
 	temps_avant_mur = maxf(temps_avant_mur - delta, 0.0)
 	temps_avant_message_air = maxf(temps_avant_message_air - delta, 0.0)
-	if etat == Etat.POURSUITE:
+	if etat == Etat.POURSUITE and not en_presentation:
 		temps_approche += delta
 	_tenir_l_etourdissement(delta)
 	super(delta)
@@ -170,7 +177,7 @@ func _physics_process(delta: float) -> void:
 # --- Le choix des actions ------------------------------------------------------------------
 
 func _choisir_attaque(distance: float) -> Attaque:
-	if temps_avant_action > 0.0 or en_presentation:
+	if temps_avant_action > 0.0 or en_presentation or _doit_s_approcher(distance):
 		return null
 	if actions_faites >= ACTIONS_AVANT_KIRIN and attaque_kirin != null:
 		actions_faites = 0
@@ -187,6 +194,12 @@ func _choisir_attaque(distance: float) -> Attaque:
 		Action.BOULE_DE_FEU:
 			return _debuter(attaque_boule_de_feu)
 	return null
+
+
+# Boss du Cirque seulement : trop loin du héros, il marche d'abord vers lui (étape 475).
+func _doit_s_approcher(distance: float) -> bool:
+	return fin_de_salle_a_sa_mort and distance > DISTANCE_POUR_AGIR \
+		and temps_approche <= APPROCHE_MAX
 
 
 # Une action commence : elle compte (le Kirin vient après 4).

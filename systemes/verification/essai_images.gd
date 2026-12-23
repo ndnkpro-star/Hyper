@@ -20,7 +20,7 @@ const DUREE_MAX: float = 1500.0
 const IMAGES_CALME: int = 12
 const IMAGES_MESUREES: int = 50
 ## Le combat du boss : on le photographie après chacune de ces attentes (s), l'une après l'autre.
-const MOMENTS_BOSS: Array[float] = [1.6, 4.0, 2.0, 3.0, 3.0, 3.0, 4.0, 4.0]
+const MOMENTS_BOSS: Array[float] = [1.1, 4.0, 2.0, 3.0, 3.0, 3.0, 4.0, 4.0]
 ## Le texte des captures est coupé en morceaux de cette longueur (une ligne du journal).
 const LIGNE_CAPTURE: int = 3000
 const QUALITE_JPG: float = 0.82
@@ -120,8 +120,10 @@ func _regarder_le_boss(index: int) -> void:
 	_choisir_la_qualite(1)
 	await _refaire_la_salle(index, monde.type_boss)
 	var milieu := Salle.limites_du_sol(salle.point_depart, 0.0).get_center()
-	await _aller_a(Vector3(milieu.x, 0.0, milieu.y + 1.0))
+	await _aller_a(Vector3(milieu.x, 0.0, milieu.y + 6.0))
 	salle.en_attente = false
+	while get_tree().get_nodes_in_group(&"ennemis").is_empty():
+		await get_tree().process_frame
 	for numero in MOMENTS_BOSS.size():
 		await _attendre(MOMENTS_BOSS[numero])
 		await _capturer("%d-boss-%d" % [index, numero])
