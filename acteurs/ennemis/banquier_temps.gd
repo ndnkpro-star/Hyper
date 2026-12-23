@@ -123,7 +123,9 @@ var cadran: CadranBanquier = null
 var porte_posee: PorteBanquier = null
 var aiguille: GrandeAiguille = null
 # Où s'écrivent ses grandes annonces : au-dessus de sa tête (les chiffres, eux, sont sur sa porte).
-var repere_annonces := Marker3D.new()
+var repere_annonces: Marker3D = null
+# La dernière annonce écrite : une nouvelle prend sa place (« JACKPOT ! », par exemple).
+var annonce_en_cours: ChiffreDegats = null
 
 
 func _ready() -> void:
@@ -137,6 +139,7 @@ func _ready() -> void:
 	cadran = CadranBanquier.new()
 	cadran.banquier = self
 	add_child(cadran)
+	repere_annonces = Marker3D.new()
 	repere_annonces.position.y = HAUTEUR_ANNONCES
 	add_child(repere_annonces)
 	limites_du_sol = Salle.limites_du_sol(self, 1.6)
@@ -241,7 +244,9 @@ func _faire_avancer(combien: float) -> void:
 
 
 func _annoncer(texte: String, couleur: Color, taille: int = 56) -> void:
-	ChiffreDegats.afficher_texte(repere_annonces, texte, couleur, taille)
+	if is_instance_valid(annonce_en_cours):
+		annonce_en_cours.queue_free()
+	annonce_en_cours = ChiffreDegats.afficher_texte(repere_annonces, texte, couleur, taille)
 
 
 # Une chargée ou une spéciale sur la porte : elle lui échappe. Le coup passe ensuite (Boss).

@@ -95,14 +95,16 @@ static func afficher(cible: Node3D, montant: float, couleur: Color, coup: bool =
 		chiffre.ouvrir_l_etoile()
 
 
-# Même chose avec un texte quelconque (par exemple « Immunisé »).
+# Même chose avec un texte quelconque (par exemple « Immunisé »). Elle rend le texte affiché, pour
+# qui voudrait le retirer avant la fin.
 static func afficher_texte(
 	cible: Node3D, texte: String, couleur: Color, taille: int = TAILLE_POLICE
-) -> void:
+) -> ChiffreDegats:
 	var chiffre := _nouveau(cible, texte)
 	chiffre.taille_police = taille
 	chiffre.modulate = couleur
 	_lancer(chiffre, cible)
+	return chiffre
 
 
 # Un nouveau chiffre, pas encore dans la salle (le plus ancien laisse sa place s'il y en a trop).
