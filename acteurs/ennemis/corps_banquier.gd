@@ -185,10 +185,10 @@ func _se_tenir(poids: float) -> void:
 	var hauteur := 0.0
 	if banquier.temps_a_terre > 0.0:
 		# Assis par terre, le coffre ouvert vers le haut.
-		hauteur = -0.85
-		penche = Vector3(0.28, 0.0, 0.0)
-		bras_droit = Vector3(-0.5, 0.0, 0.5)
-		bras_gauche = Vector3(-0.5, 0.0, -0.5)
+		hauteur = -1.25
+		penche = Vector3(0.3, 0.0, sin(temps * 2.2) * 0.04)
+		bras_droit = Vector3(0.7, 0.0, 0.9)
+		bras_gauche = Vector3(0.7, 0.0, -0.9)
 	elif banquier.etat == Ennemi.Etat.ETOURDI:
 		penche = Vector3(sin(temps * 5.0) * 0.05, 0.0, sin(temps * 3.7) * 0.13)
 	elif elan > 0.0:

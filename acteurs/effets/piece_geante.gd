@@ -9,7 +9,8 @@ const SCENE_CHUTE: PackedScene = preload("res://acteurs/effets/sorts/impact_chut
 const RAYON_PIECE: float = 1.3
 const EPAISSEUR: float = 0.35
 const DUREE_CHUTE: float = 0.6
-const HAUTEUR_DEPART: float = 16.0
+## Elle apparaît (en grandissant) sous la caméra : tombée de plus haut, elle remplirait l'écran.
+const HAUTEUR_DEPART: float = 6.5
 
 # La forme de la pièce, faite une seule fois.
 static var _forme: ArrayMesh = null
@@ -46,13 +47,13 @@ func _pendant_l_annonce(ecoule: float) -> void:
 	piece.visible = chute > 0.0
 	var reste := 1.0 - chute * chute
 	piece.position.y = HAUTEUR_DEPART * reste
+	piece.scale = Vector3.ONE * maxf(smoothstep(0.0, 0.4, chute), 0.02)
 	piece.rotation = Vector3(sin(ecoule * 13.0) * 0.5, ecoule * 6.0, 0.0) * reste
 
 
 func _frapper() -> void:
 	piece.visible = true
-	piece.position.y = 0.0
-	piece.rotation = Vector3.ZERO
+	piece.transform = Transform3D.IDENTITY
 	super()
 
 

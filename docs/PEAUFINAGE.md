@@ -597,7 +597,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
     ou moins en meurt encore ; la personne garde ce réglage (23/12/2026). 3000 dégâts en 10 s pour le break : faisable
     avec chaque arme ? Les projecteurs restent allumés pendant le combat : encore lisible avec ses propres effets ?
   - **Le Banquier du temps (étapes 502 à 504)**, à régler en jouant : 100 dégâts bloqués = 1 heure, est-ce trop rapide avec un héros très
-    fort (2 heures au plus par coup) ? 10 000 PV avec les dégâts × 2 des sorts ? Le contre parfait (0,8 s) est-il faisable au doigt ? Corps
+    fort (2 heures au plus par coup) ? 10 000 PV avec les dégâts × 2 des sorts ? Le contre parfait (0,8 s) est-il faisable au doigt ? Ses dégâts montent à chaque salle, comme
+    ceux de tous les ennemis : la Grande aiguille (45 sur sa fiche) fait environ 180 après deux mondes et 285 après trois ; trop fort ? Corps
     **provisoire** en attendant l'atelier 3D. Les réglages : `acteurs/ennemis/banquier_temps.tscn`. Pas de coop.
   - **La Vedette (étape 476)** : + 30 % pendant 30 s, c'est assez fort ? Avec beaucoup d'ennemis, le héros est rarement choisi
     (1 chance sur 7 contre 6 ennemis). Une Vedette vaincue laisse tout le monde sans bonus jusqu'au tirage suivant : garder,

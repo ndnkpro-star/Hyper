@@ -5,7 +5,7 @@
 # - rappelée (revenir) : elle file vers sa main, éclairée de bleu : c'est LE moment du contre
 # parfait ;
 # - plantée debout devant lui (planter, Grande aiguille) : un vrai mur, avec l'abri derrière ;
-#   transparente si elle cache le héros.
+#   transparente si elle cache l'abri ou le héros à la caméra.
 # Elle appartient à ses effets (Ennemi.GROUPE_EFFETS) : elle disparaît avec lui.
 class_name PorteBanquier
 extends Node3D
@@ -70,7 +70,7 @@ func _process(delta: float) -> void:
 				lueur = 0.35 + 0.3 * sin(temps * 22.0)
 				rotation.z = randf_range(-0.05, 0.05)
 	materiau.emission_energy_multiplier = lueur
-	var cache := plantee and CorpsBanquier.cache_le_heros(self, 3.0, 1.7)
+	var cache := plantee and (_cache_l_abri() or CorpsBanquier.cache_le_heros(self, 3.0, 1.7))
 	if cache != transparente:
 		transparente = cache
 		for forme in solides:
@@ -145,6 +145,11 @@ func _rentrer(t: float) -> void:
 	var pose := depart.orthonormalized().interpolate_with(main.orthonormalized(), avancee)
 	pose.origin.y += sin(PI * avancee) * 1.2
 	global_transform = pose
+
+
+# La caméra regarde depuis le sud : plantée au sud du boss, elle est devant l'abri.
+func _cache_l_abri() -> bool:
+	return global_position.z - source.global_position.z > 0.8
 
 
 # --- Un vrai mur --------------------------------------------------------------------------

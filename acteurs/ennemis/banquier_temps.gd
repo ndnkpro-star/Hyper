@@ -66,8 +66,12 @@ const PIECES_MAX: float = 15.0
 const NOMBRE_PIECES_GEANTES: int = 6
 const ECART_PIECES: float = 2.9
 const RETARD_ENTRE_PIECES: float = 0.12
+## Jamais plus loin que ça (m) au sud de sa cible : elles tomberaient devant la caméra.
+const PIECES_AU_SUD: float = 5.0
 ## Au plus un « Bloqué » toutes les tant de secondes.
 const PAUSE_MESSAGE: float = 0.35
+## Hauteur (m) de ses annonces (« Dans le rouge ! », « JACKPOT ! »...).
+const HAUTEUR_ANNONCES: float = 3.9
 const COULEUR_ACIER := Color(0.78, 0.84, 0.92)
 const COULEUR_OR := Color(1.0, 0.8, 0.3)
 const COULEUR_ROUGE := Color(1.0, 0.32, 0.22)
@@ -118,6 +122,8 @@ var habit: CorpsBanquier = null
 var cadran: CadranBanquier = null
 var porte_posee: PorteBanquier = null
 var aiguille: GrandeAiguille = null
+# Où s'écrivent ses grandes annonces : au-dessus de sa tête (les chiffres, eux, sont sur sa porte).
+var repere_annonces := Marker3D.new()
 
 
 func _ready() -> void:
@@ -131,6 +137,8 @@ func _ready() -> void:
 	cadran = CadranBanquier.new()
 	cadran.banquier = self
 	add_child(cadran)
+	repere_annonces.position.y = HAUTEUR_ANNONCES
+	add_child(repere_annonces)
 	limites_du_sol = Salle.limites_du_sol(self, 1.6)
 
 
@@ -226,10 +234,14 @@ func _faire_avancer(combien: float) -> void:
 	var avant := heures
 	heures = minf(heures + combien, MIDI)
 	if avant < HEURE_ROUGE and heures >= HEURE_ROUGE:
-		ChiffreDegats.afficher_texte(self, "Dans le rouge !", COULEUR_ROUGE)
+		_annoncer("Dans le rouge !", COULEUR_ROUGE)
 	if avant < MIDI and heures >= MIDI and etat != Etat.ETOURDI:
 		# Midi : il laisse tomber ce qu'il faisait, et rend tout.
 		_commencer(attaque_rend_tout)
+
+
+func _annoncer(texte: String, couleur: Color, taille: int = 56) -> void:
+	ChiffreDegats.afficher_texte(repere_annonces, texte, couleur, taille)
 
 
 # Une chargée ou une spéciale sur la porte : elle lui échappe. Le coup passe ensuite (Boss).
@@ -241,7 +253,7 @@ func _briser_la_porte(coup: Coup) -> void:
 	_lacher_la_porte(SANS_PORTE_ROUGE if rouge else SANS_PORTE)
 	Ressenti.quand_explosion()
 	if not rouge:
-		ChiffreDegats.afficher_texte(self, "Trop tôt !", COULEUR_ACIER)
+		_annoncer("Trop tôt !", COULEUR_ACIER)
 		_assommer(DUREE_GROGGY)
 		return
 	temps_a_terre = DUREE_A_TERRE
@@ -257,7 +269,7 @@ func _faire_exploser_la_banque(montant: float, attaquant: Node3D) -> void:
 	habit.faire_jaillir_l_or()
 	Ressenti.secouer(0.7)
 	Ressenti.ralenti(0.35, 0.45)
-	ChiffreDegats.afficher_texte(self, "JACKPOT !", COULEUR_OR, 72)
+	_annoncer("JACKPOT !", COULEUR_OR, 72)
 	ChiffreDegats.afficher(self, montant, COULEUR_OR, true)
 	if attaquant is Joueur:
 		Statistiques.noter_degats_infliges(montant)
@@ -273,7 +285,7 @@ func _contrer(coup: Coup) -> void:
 		porte_posee.tomber(_ou_tombe_la_porte())
 	EffetPonctuel.creer(SCENE_ECLAT, get_parent(), global_position + Vector3.UP * 2.4, 3.0,
 		COULEUR_CONTRE)
-	ChiffreDegats.afficher_texte(self, "CONTRE PARFAIT !", COULEUR_CONTRE, 68)
+	_annoncer("CONTRE PARFAIT !", COULEUR_CONTRE, 68)
 	Ressenti.secouer(0.55)
 	Ressenti.ralenti(0.3, 0.4)
 	_assommer(DUREE_GROGGY_CONTRE)
@@ -409,7 +421,7 @@ func _aller_au_centre(delta: float) -> Vector3:
 		centre = Vector3(milieu.x, global_position.y, milieu.y)
 	if global_position.distance_to(centre) <= RAYON_DU_CENTRE:
 		va_au_centre = false
-		ChiffreDegats.afficher_texte(self, "Grande aiguille !", COULEUR_OR, 60)
+		_annoncer("Grande aiguille !", COULEUR_OR, 60)
 		_commencer(attaque_aiguille)
 		return Vector3.ZERO
 	if temps_vers_le_centre > DUREE_MAX_VERS_LE_CENTRE:
@@ -522,6 +534,7 @@ func _faire_pleuvoir() -> void:
 		if points.size() >= NOMBRE_PIECES_GEANTES:
 			break
 		var ecart := Vector3.FORWARD.rotated(Vector3.UP, randf() * TAU) * randf_range(3.0, 8.0)
+		ecart.z = minf(ecart.z, PIECES_AU_SUD)
 		var point := _dans_la_salle(visee + ecart)
 		var libre := true
 		for autre in points:

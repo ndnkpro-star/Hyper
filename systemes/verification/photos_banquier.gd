@@ -139,6 +139,9 @@ static func _la_colere(photographe: Node, boss: BanquierTemps) -> void:
 	await photographe._images(70)
 	await _photo(photographe, "banquier-fissures")
 	# Le héros derrière lui : le boss devient transparent.
+	await _au_repos(photographe, boss)
+	_calmer(boss)
+	boss.heures = 1.0
 	joueur.global_position = boss.global_position + Vector3(0.0, 0.0, -2.4)
 	joueur.reset_physics_interpolation()
 	await photographe._images(12)
