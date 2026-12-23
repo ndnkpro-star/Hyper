@@ -33,7 +33,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Monter de niveau"
 icone = ""
-texte = "Les ennemis vaincus rapportent de l'expérience (XP). Chaque niveau demande un peu plus d'XP que le précédent, et à partir du niveau 13, de plus en plus (+19 % de plus à chaque niveau). Les tout premiers niveaux demandent un peu plus d'XP (le supplément disparaît peu à peu jusqu'au niveau 13). À chaque niveau : +5 PV maximum (et 5 PV rendus), puis choisis un élément (ou l'élément neutre ⭐), puis une amélioration. Aux niveaux 10 et 20 : ton sort s'améliore. 3 relances par partie ; ou prends de l'or à la place. Une fois ton choix fait, tu es protégé des dégâts pendant 0,5 s (le temps de reprendre tes esprits)."
+texte = "Les ennemis vaincus rapportent de l'expérience (XP). Chaque niveau demande un peu plus d'XP que le précédent, et à partir du niveau 13, de plus en plus (+19 % de plus à chaque niveau). Les tout premiers niveaux demandent un peu plus d'XP (le supplément disparaît peu à peu jusqu'au niveau 13). À chaque niveau : +5 PV maximum (et 5 PV rendus), puis choisis un élément (ou l'élément neutre ⭐), puis une amélioration. Aux niveaux 10 et 20 : ton sort s'améliore. 3 relances par partie ; ou prends de l'or à la place. Quand tu montes de niveau, une onde repousse les ennemis à moins de 5 m (sans les blesser), et tu es protégé. Une fois ton choix fait, tu l'es encore pendant 0,5 s."
 
 [sub_resource type="Resource" id="Entree_3"]
 script = ExtResource("2_entree")
@@ -1119,7 +1119,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Touché !"
 icone = "🩸"
-texte = "Quand un coup t'atteint, les bords de l'écran rougissent, surtout du côté d'où il vient : tu sais où regarder. Plus le coup est fort, plus c'est rouge. Un coup évité ou bloqué ne montre rien. Le tremblement de l'écran se coupe dans Pause > Options."
+texte = "Quand un coup t'atteint, les bords de l'écran rougissent, surtout du côté d'où il vient : tu sais où regarder. Plus le coup est fort, plus c'est rouge. Un coup évité ou bloqué ne montre rien. Sous 25 % de vie, ta barre de vie et les bords de l'écran battent comme un cœur. Le tremblement de l'écran se coupe dans Pause > Options."
 
 [resource]
 script = ExtResource("1_lexique")

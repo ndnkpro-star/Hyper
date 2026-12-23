@@ -24,9 +24,9 @@ const TITRE_VICTOIRE: String = "Victoire !"
 const TITRE_FIN_DU_CIRQUE: String = "Partie terminée"
 ## Nombre de derniers plans de salle qu'on évite de reprendre (s'il en reste d'autres).
 const PLANS_A_EVITER: int = 4
-# Le rideau noir entre deux salles (étape 211) : fondu au noir, puis retour (secondes).
-const DUREE_FERMETURE: float = 0.15
-const DUREE_OUVERTURE: float = 0.25
+# Le passage entre deux salles (étapes 211 et 493) : le pan de verre entre, puis repart (secondes).
+const DUREE_FERMETURE: float = 0.28
+const DUREE_OUVERTURE: float = 0.4
 const DUREE_OUVERTURE_MONDE: float = 0.4
 
 ## Les mondes de la partie, dans l'ordre.
@@ -227,7 +227,7 @@ func _entrer_dans_monde(index: int) -> void:
 		monde.couleur_lumiere.lightened(0.3))
 
 
-# Passe dans la salle suivante : fondu au noir, construction de la salle, retour.
+# Passe dans la salle suivante : le pan de verre couvre l'écran, la salle est construite, il repart.
 func _changer_de_salle(type: TypeSalle) -> void:
 	changement_en_cours = true
 	await rideau.fermer(DUREE_FERMETURE)

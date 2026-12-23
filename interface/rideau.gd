@@ -1,7 +1,8 @@
 # rideau.gd
-# Le « rideau » : un écran noir posé par-dessus tout le jeu (étape 211).
-# - Entre deux salles, il se ferme (fondu au noir) le temps de construire la salle suivante,
-#   puis se rouvre : on ne voit plus le petit arrêt pendant la construction.
+# Le « rideau » : un écran posé par-dessus tout le jeu (étape 211).
+# - Entre deux salles, il se ferme le temps de construire la salle suivante, puis se rouvre : on ne
+#   voit plus le petit arrêt pendant la construction. Depuis l'étape 493, c'est un pan de verre
+#   sombre qui traverse l'écran (PanDeVerre), à la place du fondu au noir.
 # - À l'entrée d'un monde, il reste fermé avec « Chargement… » pendant le préchauffage
 #   (voir GardeMateriaux.prechauffer) : les shaders se fabriquent à l'abri des regards.
 #   Depuis l'étape 459, une image du jeu en pleine action remplit alors l'écran
@@ -16,6 +17,7 @@ const COUCHE: int = 90
 var fond := ColorRect.new()
 var image := ImagesChargement.new()
 var texte := Label.new()
+var verre := PanDeVerre.new()
 var fondu: Tween = null
 
 
@@ -37,11 +39,14 @@ func _init() -> void:
 	texte.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	texte.visible = false
 	fond.add_child(texte)
+	add_child(verre)
 
 
 # Ferme le rideau tout de suite (écran noir), avec ou sans le texte « Chargement… ».
 func fermer_tout_de_suite(avec_texte: bool) -> void:
 	_arreter_fondu()
+	verre.visible = false
+	fond.visible = true
 	texte.visible = avec_texte
 	texte.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	texte.offset_bottom = 0.0
@@ -54,14 +59,15 @@ func fermer_tout_de_suite(avec_texte: bool) -> void:
 	visible = true
 
 
-# Ferme le rideau en « duree » secondes (fondu au noir).
-# « await rideau.fermer(...) » attend qu'il soit tout noir.
+# Ferme le rideau en « duree » secondes (le pan de verre entre et couvre l'écran).
+# « await rideau.fermer(...) » attend que tout soit couvert.
 func fermer(duree: float) -> void:
 	_arreter_fondu()
-	texte.visible = false
-	image.oublier()
+	fond.visible = false
+	verre.avancee = 0.0
+	verre.visible = true
 	visible = true
-	fondu = _nouveau_fondu(1.0, duree)
+	fondu = _nouveau_fondu(verre, "avancee", 1.0, duree)
 	# Un minuteur plutôt que la fin du fondu : il se termine toujours, même si le fondu
 	# est arrêté entre-temps (sinon, celui qui attend resterait bloqué).
 	await get_tree().create_timer(duree, true, false, true).timeout
@@ -74,18 +80,23 @@ func laisser_voir_l_image() -> void:
 		await get_tree().create_timer(reste, true, false, true).timeout
 
 
-# Rouvre le rideau en « duree » secondes (le noir s'efface), puis le cache.
+# Rouvre le rideau en « duree » secondes (le pan de verre s'en va, ou l'image s'efface), puis
+# le cache.
 func ouvrir(duree: float) -> void:
 	_arreter_fondu()
-	fondu = _nouveau_fondu(0.0, duree)
+	if verre.visible:
+		verre.avancee = 1.0
+		fondu = _nouveau_fondu(verre, "avancee", 2.0, duree)
+	else:
+		fondu = _nouveau_fondu(fond, "modulate:a", 0.0, duree)
 	fondu.tween_callback(_cacher)
 
 
-func _nouveau_fondu(opacite: float, duree: float) -> Tween:
+func _nouveau_fondu(objet: Control, reglage: String, valeur: float, duree: float) -> Tween:
 	var tween := create_tween()
 	# En temps réel : le ralenti du jeu (Ressenti) ne ralentit pas le rideau.
 	tween.set_ignore_time_scale(true)
-	tween.tween_property(fond, "modulate:a", opacite, maxf(duree, 0.01))
+	tween.tween_property(objet, reglage, valeur, maxf(duree, 0.01))
 	return tween
 
 
@@ -97,5 +108,7 @@ func _arreter_fondu() -> void:
 
 func _cacher() -> void:
 	visible = false
+	verre.visible = false
+	fond.visible = true
 	texte.visible = false
 	image.oublier()

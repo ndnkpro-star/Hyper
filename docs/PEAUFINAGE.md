@@ -606,3 +606,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   - **Loterie, marché** : comme dans les autres mondes. Maison de monstres : sans mini-boss (il n'existe pas encore).
   - **Hauteur des murs** : les pans de l'atelier font 4 m, le jeu les ramène à 3 m comme partout (cadrans un peu ovales).
   - **Images de chargement** : aucune ne montre encore ces deux mondes.
+- **Effets « juteux » (étapes 485 à 493)**, à régler en jouant :
+  - **Montée de niveau** : les cartes s'ouvrent environ 0,6 s plus tard qu'avant ; trop long quand on monte souvent ?
+  - **Coup final** : à chaque fin de salle. Le garder seulement pour les boss, si on s'en lasse ?
+  - **Barre et bords qui battent** : seuil à 25 % de vie (`EffetTouche.PART_VIE_BASSE`).
+  - **Le Parieur** n'a pas de modèle 3D : à demander à l'atelier (dans les dialogues, on montre ses formes simples).
+  - **Les textes du Shopper, de la Collectionneuse et du maître d'armes** sont des menus : pas de portrait pour l'instant.

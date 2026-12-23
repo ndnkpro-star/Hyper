@@ -123,6 +123,7 @@ func _parler() -> void:
 		return
 	if dialogue == null:
 		dialogue = scene_dialogue.instantiate() as BoiteDialogue
+		dialogue.personnage = modele
 		add_child(dialogue)
 	# Étape 259 : un message court (le détail des lots s'affiche sur la roue elle-même).
 	var message := "Approchez ! Un tirage GRATUIT de la grande roue !\n" \

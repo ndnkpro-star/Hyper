@@ -1352,6 +1352,29 @@ porte**, « Vers le donjon », vers la 1re salle du 1er monde. Deux personnages 
   simple combat. Une annonce d'événement : son nom seul (« MAISON DE MONSTRES ! »). Les personnages disent
   l'essentiel en deux lignes.
 
+### L'interface et les effets « juteux » (choix du 23/12/2026)
+Réponses de la personne aux propositions de style :
+- **Le style** : les premières propositions sont refusées, « trop enfantins, trop chargés ». Des 5 suivantes, seul le **Verre** a « une idée (les
+  formes) » : plaques de verre sombre, un liseré fin. Il est à reprendre avec une autre écriture. Références : **Hades 2, Dragon Quest 11**.
+- **Les petites images** : garder les emojis. **La couleur selon le monde** : non, toujours pareil.
+- **Les personnages qui parlent** (étape 492) : le personnage **3D animé, à côté du texte**, cadré sur le buste. Une longue liste (le
+  bestiaire de Zango, plus de 280 lettres) prend toute la largeur, sans portrait. Le Parieur n'a pas de modèle 3D : ses formes simples.
+- **L'écran pendant le combat** (étape 491) : discret. L'or et l'Essence se montrent 3 s quand ils changent ; toujours là au hub, dans les
+  menus, à la boutique et près d'un personnage.
+
+Les idées « juteuses » retenues (5, 6, 11, 13, 16, 17, 18). **Aucun son** : la personne n'a pas choisi ces idées-là.
+- **Chiffres de dégâts** (485) : ils surgissent, sautent à gauche puis à droite, et retombent. Blancs pour un petit coup, de plus en plus dorés
+  ensuite ; à partir de **100 dégâts**, une étoile s'ouvre derrière. Les dégâts dans le temps et les soins sautent à peine.
+- **Corps élastiques** (486) : le héros s'étire dès qu'il va 1,35 fois plus vite que sa marche, et rebondit en s'arrêtant. Un ennemi touché
+  s'écrase de 30 % et s'élargit de 20 %. Purement visuel : ni les coups ni les collisions ne changent.
+- **Coup final** (487) : le dernier ennemi d'une salle (ou un boss) fige l'image 0,24 s en noir et blanc, puis la couleur revient en 0,4 s.
+- **Montée de niveau** (488) : colonne de lumière, deux ondes ; les ennemis à moins de 5 m sont repoussés (3,5 m tout près, 1,2 m au loin ; ni
+  dégâts, ni synergie). Le héros est protégé 1 s ; les cartes s'ouvrent environ 0,6 s après.
+- **Boutons et cartes** (489) : ils s'écrasent sous le doigt et rebondissent ; la carte choisie vole jusqu'au héros (pas à la boutique).
+- **Barre de vie** (490) : elle tremble à chaque coup de 1 % des PV ou plus ; **sous 25 % de vie**, la barre et les bords de l'écran battent.
+- **Entre deux salles** (493) : un pan de verre sombre penché, au liseré d'or, entre en 0,28 s, couvre la construction de la salle, et repart
+  en 0,4 s. À l'entrée d'un monde, l'image de chargement reste.
+
 ### Entrée en scène des boss (étape 415, demande du 20/12/2026)
 - « Comme pour le Marché noir » : **les 8 boss de monde et M le Maudit** (choix de la personne : pas les mini-boss)
   ont une entrée théâtrale. Le héros est **figé**, le boss **attend** (rien ne le touche) ; la caméra s'approche de lui

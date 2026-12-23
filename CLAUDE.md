@@ -1263,6 +1263,19 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   minuscules (`ECHELLE_INVISIBLE`) : moins de dessins. Photos d'un effet du début à la fin : `-- --photos --monde N --effets`
   (`Photographe.EFFETS`, workflow `photos.yml`). Kits `decor_horlogerie.glb` / `decor_cirque.glb` (étape 472) : porte et murs, le
   reste viendra dans les mêmes fichiers.
+- Effets « juteux » et interface (étapes 485 à 493, 23/12/2026, choix de la personne dans DESIGN.md) :
+  `ChiffreDegats.afficher(cible, montant, couleur, coup = false)` : `coup` vrai = un coup direct (grand saut, doré, étoile dès 100 dégâts).
+  `CorpsElastique` (`acteurs/joueur/corps_elastique.gd`, `Joueur.elastique`, `rebondir(force)`) ; écrasement des ennemis dans `ReactionCoup`.
+  `Ressenti.noir_et_blanc()` (coup final) lu par `EnvironnementReglable`. `CelebrationNiveau.jouer(joueur)` (await, dans
+  `Hud._quand_niveau_gagne`, `Hud.fete_en_cours`). `BoutonsElastiques` (nœud d'`Ecran`) anime TOUS les `BaseButton` tout seul ;
+  `VolDeCarte.lancer(joueur)` prend `CarteChoix.derniere_choisie`. `EffetTouche.battement_du_coeur()` (static, sous `PART_VIE_BASSE`),
+  lu aussi par `PlaqueJoueur` (or et Essence discrets : `_reste_or`, `_vue_or`...).
+  Dialogues : `BoiteDialogue.personnage` (fiche `DescriptionModele`) ou `formes` (formes simples) à remplir avant `montrer()` : le
+  `PortraitDialogue` (`interface/portrait_dialogue.gd`, SubViewport à part) montre qui parle ; rien = texte seul ; plus de `TEXTE_LONG`
+  lettres = sans portrait. Tout nouveau personnage qui parle le remplit.
+  Entre deux salles : `Rideau.fermer()` / `ouvrir()` = `PanDeVerre` (`avancee` 0 → 1 → 2) ; `fermer_tout_de_suite()` = image et fondu.
+  Photos de tout l'écran : `-- --photos --ressenti` (`systemes/verification/photos_ressenti.gd`, workflow `photos.yml`).
+  `hud.gd` est à 996 lignes (PLEIN). Pas de son, pas de couleur par monde, emojis gardés (choix de la personne).
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
   « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`

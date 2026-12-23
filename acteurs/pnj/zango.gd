@@ -184,5 +184,6 @@ func _montrer(titre: String, message: String, choix: PackedStringArray, rappel: 
 		return
 	if dialogue == null:
 		dialogue = scene_dialogue.instantiate() as BoiteDialogue
+		dialogue.personnage = ($Modele as ModelePnj).modele
 		add_child(dialogue)
 	dialogue.montrer(titre, message, choix, rappel)

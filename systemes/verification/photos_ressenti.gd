@@ -24,6 +24,8 @@ static func tout(photographe: Node) -> void:
 	await _coup_final(photographe)
 	await _niveau(photographe)
 	await _vie_basse(photographe)
+	await _dialogues(photographe)
+	await _passage(photographe)
 	for photo in photos:
 		_ecrire(str(photo[0]), photo[1] as Image)
 	photos.clear()
@@ -125,6 +127,47 @@ static func _vie_basse(photographe: Node) -> void:
 		await _attendre(photographe, 0.09)
 		var force := roundi(EffetTouche.battement_du_coeur() * 100.0)
 		await _photo(photographe, "coeur-%02d-%03d" % [i, force])
+
+
+# Chaque personnage qui parle, à côté de son texte (étape 492).
+static func _dialogues(photographe: Node) -> void:
+	var joueur: Joueur = photographe.joueur
+	joueur.points_de_vie.actuels = joueur.points_de_vie.maximum
+	var scenes: Dictionary = {
+		"zango": "_montrer_accueil", "para": "_parler", "doxe": "_parler",
+		"frere_de_sang": "_parler", "marche_noir": "_parler", "loterie": "_parler",
+		"parieur": "_parler",
+	}
+	for nom: String in scenes:
+		var scene := load("res://acteurs/pnj/%s.tscn" % nom) as PackedScene
+		var perso := scene.instantiate() as Node3D
+		perso.position = Vector3(0.0, 0.0, -30.0)
+		joueur.get_parent().add_child(perso)
+		await _attendre(photographe, 0.1)
+		if perso.has_method(str(scenes[nom])):
+			perso.call(str(scenes[nom]))
+		await _attendre(photographe, 0.5)
+		await _photo(photographe, "dialogue-" + nom)
+		if nom == "zango":
+			for i in 3:
+				await _attendre(photographe, 0.12)
+				await _photo(photographe, "dialogue-%s-%d" % [nom, i])
+		perso.queue_free()
+		photographe.get_tree().paused = false
+		await _attendre(photographe, 0.1)
+
+
+# Le pan de verre entre deux salles (étape 493), à huit moments de son trajet.
+static func _passage(photographe: Node) -> void:
+	var rideau: Rideau = photographe.partie.rideau
+	rideau.fermer(0.01)
+	await _attendre(photographe, 0.1)
+	for i in 9:
+		rideau.verre.avancee = 0.35 + 0.18 * i
+		await photographe.get_tree().process_frame
+		await _photo(photographe, "passage-%d" % i)
+	rideau.ouvrir(0.01)
+	await _attendre(photographe, 0.1)
 
 
 # --- Les outils -------------------------------------------------------------------------

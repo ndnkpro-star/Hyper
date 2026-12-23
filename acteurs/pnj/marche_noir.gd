@@ -49,6 +49,7 @@ func _parler() -> void:
 		return
 	if dialogue == null:
 		dialogue = scene_dialogue.instantiate() as BoiteDialogue
+		dialogue.personnage = modele
 		add_child(dialogue)
 	var message := "Psst... Une amélioration, comme à une montée de niveau ?\n" \
 		+ "Tu as %d 🪙." % joueur.or_possede

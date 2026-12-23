@@ -84,6 +84,7 @@ func _quand_choisi(choix: int) -> void:
 func _montrer(message: String, choix: Array, rappel: Callable = Callable()) -> void:
 	if dialogue == null:
 		dialogue = scene_dialogue.instantiate() as BoiteDialogue
+		dialogue.personnage = modele
 		add_child(dialogue)
 	var quand_choisi := rappel if rappel.is_valid() else Callable(self, "_rien")
 	dialogue.montrer(TITRE, message, PackedStringArray(choix), quand_choisi)

@@ -5,24 +5,37 @@
 # quand on appuie sur un bouton, elle se ferme et « rappel » est appelé avec le numéro du
 # choix (0 pour le premier). Le rappel peut aussitôt remontrer la boîte (étape suivante).
 # Sur un écran étroit, la boîte est moins large et on peut la faire défiler du doigt.
+# Étape 492 : si un personnage parle (« personnage », ou « formes » s'il n'a pas de modèle 3D),
+# il est montré en 3D et animé à gauche de son texte (PortraitDialogue).
 class_name BoiteDialogue
 extends CanvasLayer
 
 # Largeur du contenu, au plus ; et la place prise par les marges (panneau + écran).
 const LARGEUR_MAX: float = 560.0
 const MARGES: float = 80.0
+## Au-delà de ce nombre de lettres, c'est une liste à lire (le bestiaire de Zango) : elle prend
+## toute la largeur, sans portrait.
+const TEXTE_LONG: int = 280
 
+## Qui parle : la fiche de son modèle 3D (vide = personne, seulement du texte)...
+var personnage: DescriptionModele = null
+## ... ou ses formes simples, s'il n'a pas de modèle.
+var formes: Array[Node3D] = []
+var portrait := PortraitDialogue.new()
 # La fonction à appeler quand un choix est fait.
 var rappel: Callable = Callable()
 
 @onready var boite: VBoxContainer = $Defilement/Centre/Panneau/Boite
-@onready var titre: Label = $Defilement/Centre/Panneau/Boite/Titre
-@onready var message: Label = $Defilement/Centre/Panneau/Boite/Message
+@onready var titre: Label = $Defilement/Centre/Panneau/Boite/Haut/Paroles/Titre
+@onready var message: Label = $Defilement/Centre/Panneau/Boite/Haut/Paroles/Message
 @onready var liste_choix: VBoxContainer = $Defilement/Centre/Panneau/Boite/Choix
 
 
 func _ready() -> void:
 	visible = false
+	var haut := titre.get_parent().get_parent()
+	haut.add_child(portrait)
+	haut.move_child(portrait, 0)
 
 
 func montrer(
@@ -32,6 +45,13 @@ func montrer(
 	boite.custom_minimum_size.x = minf(LARGEUR_MAX, Ecran.largeur() - MARGES)
 	titre.text = texte_titre
 	message.text = texte_message
+	if texte_message.length() > TEXTE_LONG:
+		portrait.arreter()
+	else:
+		portrait.montrer(personnage, formes, texte_message)
+	var cote := HORIZONTAL_ALIGNMENT_LEFT if portrait.visible else HORIZONTAL_ALIGNMENT_CENTER
+	titre.horizontal_alignment = cote
+	message.horizontal_alignment = cote
 	for ancien in liste_choix.get_children():
 		liste_choix.remove_child(ancien)
 		ancien.queue_free()
@@ -61,4 +81,5 @@ func _choisir(index: int) -> void:
 	if a_appeler.is_valid():
 		a_appeler.call(index)
 	if not visible:
+		portrait.arreter()
 		get_tree().set_deferred("paused", false)

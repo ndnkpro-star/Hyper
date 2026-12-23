@@ -39,7 +39,17 @@ custom_minimum_size = Vector2(560, 0)
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Titre" type="Label" parent="Defilement/Centre/Panneau/Boite"]
+[node name="Haut" type="HBoxContainer" parent="Defilement/Centre/Panneau/Boite"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Paroles" type="VBoxContainer" parent="Defilement/Centre/Panneau/Boite/Haut"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+
+[node name="Titre" type="Label" parent="Defilement/Centre/Panneau/Boite/Haut/Paroles"]
 layout_mode = 2
 theme_type_variation = &"Titre"
 theme_override_font_sizes/font_size = 30
@@ -47,7 +57,7 @@ text = "Titre"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Message" type="Label" parent="Defilement/Centre/Panneau/Boite"]
+[node name="Message" type="Label" parent="Defilement/Centre/Panneau/Boite/Haut/Paroles"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 19
 text = "Message"

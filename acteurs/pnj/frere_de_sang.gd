@@ -52,6 +52,7 @@ func _parler() -> void:
 		return
 	if dialogue == null:
 		dialogue = scene_dialogue.instantiate() as BoiteDialogue
+		dialogue.personnage = modele
 		add_child(dialogue)
 	var cout := _cout(joueur)
 	var message := "Tu me ressembles, voyageur... Nous sommes du même sang.\n" \

@@ -284,6 +284,9 @@ func _montrer(titre: String, message: String, choix: PackedStringArray, rappel: 
 		return
 	if dialogue == null:
 		dialogue = scene_dialogue.instantiate() as BoiteDialogue
+		# (Il n'a pas encore de modèle 3D : on montre ses formes simples.)
+		for nom_forme: String in ["Corps", "Chapeau", "BordChapeau", "De"]:
+			dialogue.formes.append(get_node(nom_forme) as Node3D)
 		add_child(dialogue)
 	dialogue.montrer(titre, message, choix, rappel)
 

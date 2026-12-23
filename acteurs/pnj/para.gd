@@ -34,6 +34,7 @@ func _parler() -> void:
 		return
 	if dialogue == null:
 		dialogue = scene_dialogue.instantiate() as BoiteDialogue
+		dialogue.personnage = modele
 		add_child(dialogue)
 	var message := "Bienvenue, voyageur ! Moi, c'est Para.\n" \
 		+ "Je garde l'entrée du donjon, et je connais tous ses boss...\n" \

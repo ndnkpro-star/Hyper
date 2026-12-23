@@ -366,7 +366,16 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 482 : Illusionniste, Échassier, Imitateur, Lanceuse de couteaux et Acrobates aux modèles de l'atelier.
   - [x] Étape 483 : le Diable en boîte, un ennemi du Cirque qui bloque.
   - [x] Étape 484 : le héros touché (bords rouges du côté du coup, étincelles, tremblement).
-  - [ ] La direction artistique de l'interface, et un jeu plus « juicy » (idées proposées le 23/12/2026 : choix à faire).
+  - [x] Étape 485 : les chiffres de dégâts éclatent (idée 5).
+  - [x] Étape 486 : corps élastiques, le héros et les ennemis (idée 6).
+  - [x] Étape 487 : le coup final en noir et blanc (idée 11).
+  - [x] Étape 488 : montée de niveau éclatante, l'onde repousse les ennemis (idée 13).
+  - [x] Étape 489 : boutons et cartes élastiques, la carte choisie vole vers le héros (idée 16).
+  - [x] Étape 490 : barre de vie vivante, l'écran bat sous 25 % de vie (idée 17).
+  - [x] Étape 491 : écran discret, l'or et l'Essence seulement quand ils changent.
+  - [x] Étape 492 : le personnage qui parle, en 3D et animé, à côté de son texte.
+  - [x] Étape 493 : un pan de verre traverse l'écran entre deux salles (idée 18).
+  - [ ] Le style « Verre » sur toute l'interface (écriture, liseré et teinte : la personne choisit sur la page).
   - [ ] Le boss de l'Horlogerie, d'autres boss pour le Cirque et leurs mini-boss (à inventer avec la personne).
   - [ ] Leur difficulté (à régler en jouant) et la coop.
   - [ ] Les autres idées de `docs/IDEES_GRAPHIQUES.md` : la personne choisit.

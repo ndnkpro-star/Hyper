@@ -7804,3 +7804,31 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 1. Hub → salle d'essai → pupitre → un **Squelette** (ou tout autre ennemi). Laisse-le te frapper : le bord rougit de son côté.
 2. Tourne autour de lui et recommence : le rouge change de côté. Essaie un ennemi qui frappe fort : c'est plus rouge.
 3. Pause → Options → décoche le tremblement : l'écran ne tremble plus, le rouge reste.
+
+---
+
+## Étapes 485 à 493 : un jeu plus « juteux » (23/12/2026)
+
+**Ce qu'on a fait** : tes 7 idées (chiffres qui éclatent, corps élastiques, coup final, montée de niveau, boutons et cartes, barre de vie,
+passage entre les salles), l'écran discret, et les personnages en 3D dans les dialogues.
+
+**Notions apprises**
+- **« Juteux »** : le jeu répond à chaque geste par quelque chose de visible. Rien ne change dans les règles, mais tout paraît plus vivant.
+- **Écraser et étirer** : un vieux principe du dessin animé. Un corps rapide s'allonge, un corps qui reçoit un choc s'aplatit. On change
+  `scale`, en gardant le même volume : plus haut = plus mince (`corps_elastique.gd`).
+- **Un ressort** : pour qu'un bouton rebondisse, on lui donne une vitesse, une raideur (qui le ramène) et un frein (qui le calme). C'est tout ce
+  qu'il faut (`BoutonTactile.animer()`).
+- **Un monde dans le monde** : le personnage du dialogue vit dans un `SubViewport`, une petite scène 3D à part avec sa caméra et sa lumière,
+  dont l'image est affichée comme une photo (`portrait_dialogue.gd`).
+- **Un seul nombre pour toute une animation** : `avancee` va de 0 à 2, et le pan de verre se dessine d'après lui (`pan_de_verre.gd`).
+- **Le temps réel** : quand le jeu ralentit ou se fige, l'interface doit continuer. Elle regarde l'horloge (`Time.get_ticks_msec()`).
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot.
+2. F5 → hub → parle à **Zango** : il est à gauche du texte, il bouge pendant qu'il parle.
+3. Lance une partie. Dans l'antichambre, parle à **Para** et **Doxe**. Prends la porte : le pan de verre traverse l'écran.
+4. Frappe : les chiffres sautent, les ennemis s'écrasent. Fais une roulade : le héros s'étire. L'or n'apparaît que quand tu en ramasses.
+5. Bats le **dernier ennemi** de la salle : l'image se fige en noir et blanc.
+6. **Monte de niveau** au milieu des ennemis : la colonne, l'onde qui les repousse, puis les cartes. Garde le doigt sur une carte (elle
+   s'écrase), relâche : elle vole vers le héros.
+7. Laisse-toi blesser jusqu'à moins d'un quart de ta vie : la barre et les bords de l'écran battent.
