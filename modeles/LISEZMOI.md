@@ -92,6 +92,13 @@
   - `effets/sorts/` (étapes 468 à 470) : `tempete_fuego.glb` (`Naissance`, `Tourne` en boucle, `Fin`) et `sol_fuego.glb`
     (tornade), `rayon_blaster.glb` (`Tir`, 28 m de long), `pilier_kirin.glb` (`Foudre`) et `impact_kirin.glb` (`Impact`).
 
+  - `heros/` (étape 479) : 5 héros jouables, tenues de Zango : `zango.glb`, `heros_illusionniste.glb`, `voyageur.glb`, `maitre_armes.glb`,
+    `maitre_armes_ronin.glb` (squelette du chevalier, échelle 1,0). Les 4 premiers sont aussi les personnages du hub (`ModelePnj`).
+  - `creatures/` (étapes 480 à 483) : les ennemis de l'Horlogerie (`soldat_cle`, `garde_cuivre`, `planetaire`, `remonteur`, `coucou`) et du
+    Cirque (`illusionniste`, `echassier`, `imitateur`, `lanceur_couteaux`, `acrobate` avec deux textures, `diable_en_boite`), échelle 1,
+    chacun avec son squelette et ses animations. Objets à part que le jeu fait bouger ou colore : `cle` (automates), `aiguille`
+    (Coucou), `verre` (miroir de l'Imitateur). Plus `bouclier_magique.glb` et `etoile_filante.glb` (Planétaire).
+
 Les modèles KayKit sont provisoires : ils seront remplacés par ceux faits dans Blender.
 
 ### Les pièces du décor (étape 185)

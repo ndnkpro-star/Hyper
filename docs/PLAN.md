@@ -355,11 +355,16 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 473 : le Cirque vaincu, « Partie terminée ».
   - [x] Étape 474 : 3 images de chargement refaites avec les nouveaux effets.
   - [ ] Le reste des modèles 3D de ces deux mondes : autres décors (`docs/MODELES_DECORS.md` 3e commande) et les
-    10 ennemis (`docs/MODELES_ENNEMIS.md`).
+    projectiles (`docs/MODELES_ENNEMIS.md`).
   - [x] Étape 475 : le Marché noir, boss du Cirque des cauchemars.
   - [x] Étape 476 : les projecteurs suivent une Vedette tirée au sort toutes les 30 s ; la colère du Marché noir.
   - [x] Étape 477 : le Marché noir seulement au Cirque (duel retiré), 12 000 PV, break à 3000, foudroiement de 300 dégâts.
   - [x] Étape 478 : le Marché noir lance Kirin après 7 actions (4 avant).
+  - [x] Étape 479 : 5 nouvelles tenues et les 4 personnages du hub en 3D (modèles de l'atelier).
+  - [x] Étape 480 : Soldat à clé, Garde de cuivre, Remonteur et Coucou aux modèles de l'atelier.
+  - [x] Étape 481 : le Planétaire remplace l'Arbalétrier (bouclier magique, étoile qui suit, bouclier donné à un allié).
+  - [x] Étape 482 : Illusionniste, Échassier, Imitateur, Lanceuse de couteaux et Acrobates aux modèles de l'atelier.
+  - [x] Étape 483 : le Diable en boîte, un ennemi du Cirque qui bloque.
   - [ ] Le boss de l'Horlogerie, d'autres boss pour le Cirque et leurs mini-boss (à inventer avec la personne).
   - [ ] Leur difficulté (à régler en jouant) et la coop.
   - [ ] Les autres idées de `docs/IDEES_GRAPHIQUES.md` : la personne choisit.

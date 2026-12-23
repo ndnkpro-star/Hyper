@@ -7752,3 +7752,36 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
 1. Ferme Godot, fais le Pull, rouvre Godot.
 2. Hub → salle d'essai → pupitre → « Marche Noir Boss ». Compte ses attaques (leur nom s'écrit au-dessus de lui ; le combo entier
    compte pour une) : « Kirin 2 ! » vient après la 7e.
+
+---
+
+## Étapes 479 à 483 : les modèles de l'atelier 3D (23/12/2026)
+
+**Ce qu'on a fait**
+- **5 nouvelles tenues** chez Zango : Zango le Dozo, L'Illusionniste, Le Voyageur D.D, Maître d'armes, Rônin de braise. Au hub, les
+  4 personnages ont pris leur vrai visage.
+- **Tous les ennemis de l'Horlogerie et du Cirque** ont leur modèle et leurs animations.
+- **Le Planétaire** remplace l'Arbalétrier : un bouclier, une étoile qui te suit, et un sort de 2 s qui protège un allié.
+- **Le Diable en boîte**, un nouvel ennemi : fermé, il bloque ; il surgit pour frapper.
+
+**Notions apprises**
+- **Une posture et un geste** : un ennemi a une animation de fond qui tourne en boucle (repos, marche, assis par terre...) et, par-dessus,
+  des gestes joués une fois (frapper, tomber). `changer_de_posture()` règle le fond, `jouer_action()` lance un geste.
+- **Un automate à états** : le Diable est toujours dans UN état (fermé, s'ouvre, ouvert, se ferme, brisé). Chaque état dit ce qu'il peut faire et
+  vers lequel il passe ensuite. C'est l'`enum Boite`, en haut de `diable_en_boite.gd`.
+- **Une copie de la fiche** : tous les Échassiers partagent la même fiche de modèle. Pour que l'un d'eux tombe sans changer les autres, il
+  travaille sur sa copie (`duplicate()`).
+- **Caler une animation sur le jeu** : l'animation dit « l'échasse touche le sol à 0,95 s ». Le jeu règle sa vitesse pour que cet instant tombe
+  pile quand le cercle rouge frappe (`moment_du_coup` dans la fiche).
+- **Du code en moins** : les corps faits en code (3 fichiers) ne servaient qu'en attendant les vrais modèles. On les a supprimés.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot (il importe les nouveaux modèles : attends la fin de la barre).
+2. F5 → hub → Zango → onglet **Sapologie** : essaie les 5 nouvelles tenues, puis regarde les 4 personnages du hub.
+3. Hub → salle d'essai → pupitre → liste des ennemis :
+   - **Planetaire** : frappe-le (« Bloqué »), puis fais une attaque chargée (« Bouclier brisé »). Laisse venir l'étoile et roule au dernier moment ;
+   - **Planetaire + Soldat Cle** : un cercle s'allume sous les deux ; au bout de 2 s, le soldat a un bouclier. Recommence, et frappe le
+     Planétaire avant la fin (après avoir brisé son bouclier) ;
+   - **Diable En Boite** : approche-toi, il surgit ; frappe-le ouvert ; ou brise sa boîte avec une attaque chargée ;
+   - **Echassier** : 3 coups, il tombe assis, puis se redresse ; **Acrobate** : attends 8 s, l'un saute sur l'autre.
+4. Pour les voir chez eux : pupitre → « Visiter un monde à part » → l'Horlogerie ou le Cirque.

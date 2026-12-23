@@ -1,6 +1,12 @@
 # Commande de modèles pour l'atelier 3D : les ennemis de l'Horlogerie et du Cirque (22/12/2026)
 
-> 🔨 **À transmettre à l'atelier 3D** (dépôt `hyper-atelier-3d`). Les 10 ennemis sont **déjà dans le jeu** (étapes 462, 463,
+> ✅ **Livrés et dans le jeu le 23/12/2026** (étapes 480 à 483) : les 10 ennemis, plus un onzième demandé par la personne, le
+> **Diable en boîte** (Cirque). Le **Planétaire** (un magicien) remplace l'Arbalétrier, mis de côté ; le Lanceur de couteaux est
+> devenu la **Lanceuse de couteaux**.
+> 🔨 **Il manque encore** : `projectiles_mondes.glb` (rouage, carte, couteau, balle ; voir plus bas).
+>
+> La commande d'origine, telle qu'elle a été envoyée à l'atelier 3D (dépôt `hyper-atelier-3d`) :
+> les 10 ennemis sont **déjà dans le jeu** (étapes 462, 463,
 > 466, 467), avec un corps simple fait en code et animé comme une marionnette. Leurs mécaniques sont réglées : il manque
 > leurs vrais modèles. Chaque livraison remplacera un corps provisoire par une petite étape du jeu. L'ordre est libre.
 > **Pas de boss dans cette commande** : la personne les inventera plus tard avec le projet du jeu.

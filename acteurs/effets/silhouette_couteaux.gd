@@ -1,5 +1,5 @@
 # silhouette_couteaux.gd
-# La silhouette dessinée au sol par le Lanceur de couteaux (étape 466) : une FrappeAuSol qui n'a pas
+# La silhouette dessinée au sol par la Lanceuse de couteaux (étape 466) : une FrappeAuSol qui n'a pas
 # la forme d'un disque, mais celle d'un bonhomme bras écartés. Elle se remplit de rouge pendant
 # « delai » secondes, puis des couteaux se plantent dedans : il faut être sorti du contour.
 class_name SilhouetteCouteaux

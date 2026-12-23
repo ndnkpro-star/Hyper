@@ -1235,15 +1235,24 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Les vagues l'attendent (`Salle._attend_la_carte()`, `CarteNavigation.est_prete()`) ; tout ce qui la questionne à l'arrivée aussi.
   Colère du Marché noir : `MarcheNoirBoss._s_enerver()` attend l'état POURSUITE ; `CameraSuiveuse.zoom_voulu` = le zoom où elle va
   (à rendre après une scène, plutôt que `zoom`). Tout nouvel allié qui marche doit appeler `SolMouvant.transporter`.
-  ENNEMIS : corps provisoires faits en code = nœud `CorpsProvisoire` (`systemes/visuel/ennemis/corps_provisoire.gd`, `nom` →
-  `CorpsHorlogerie.creer` / `CorpsCirque.creer`, `creer_bras`, `place_du_bras` ; dort dès que `Ennemi.modele` est rempli : il faudra alors
-  rebrancher clé, aiguille, échasses, miroir). « Être remonté » = nœud `Corps/Ressort` (`Ressort`, `acteurs/ennemis/ressort.gd`, réglages
+  ENNEMIS (modèles de l'atelier, étapes 480 à 483 ; les corps provisoires faits en code sont retirés) : « Être remonté » = nœud `Corps/Ressort` (`Ressort`, `acteurs/ennemis/ressort.gd`, réglages
   par scène : `duree`, `duree_vide`, `usure_attaque`, `allure_vide`, `degats_recus_vide`, `bloque_les_coups` ; groupe `ressorts`, `remonter()`) :
   un nouvel automate = une scène avec ce nœud, sans script. Remonteur, Coucou (`peut_etre_touche()` = dehors), Illusionniste (`faux`,
   `original`, `copies`), Échassier (`est_au_sol()`), Imitateur (`LanceurSort.sort_lance`), LanceurCouteaux (`SilhouetteCouteaux extends
-  FrappeAuSol`), Acrobate (par deux). `ProjectionEnnemi.peut_projeter()` refuse l'Échassier perché et les faux Illusionnistes.
+  FrappeAuSol`), Acrobate (par deux ; `modele_du_partenaire` = le bleu). `ProjectionEnnemi.peut_projeter()` refuse l'Échassier perché, les
+  faux Illusionnistes et tout ennemi protégé.
+  ANIMATIONS d'un ennemi : `ModeleAnime.changer_de_posture(repos, marche)` (boucles à la place du repos et de la marche, jusqu'au prochain
+  changement ; sans rien = posture normale) + `jouer_action()` pour les gestes, le tout dans `_animer_modele(teinte)` APRÈS `super(teinte)`.
+  Fiche modifiée en jeu (`anim_touche` selon l'état : Échassier, Diable) : `modele = modele.duplicate()` AVANT `super()` dans `_ready()`.
+  BOUCLIER (étape 481) : statut `donnees/statuts/bouclier.tres`, `BouclierMagique` (`acteurs/effets/bouclier_magique.gd`, static : `protege(ennemi)`,
+  `donner(ennemi, duree_en_plus)` = faux s'il en a déjà un, `bloque(ennemi, coup)` appelé par `Ennemi.recevoir_coup`, `enlever(ennemi)`).
+  `Planetaire extends AutomateTireur` (`_canaliser...` : bouclier donné à un allié), `EtoileFilante extends Projectile` (suit la cible).
+  `DiableEnBoite` (étape 483) : `boite` FERMEE / OUVERTURE / OUVERTE / FERMETURE / BRISEE, `est_protege()`. Tout nouvel ennemi protégé : même règle
+  (seules `Arme.Partie.CHARGEE` et `SPECIALE` passent et brisent, puis Groggy), et l'ajouter à `ProjectionEnnemi.peut_projeter()`.
   Pas de coop dans ces mondes. Banc d'essai : `essai_ennemis.gd` joue chaque ennemi du monde (lignes « ENNEMI », photos `N-ennemi-*`).
   Commandes à l'atelier : 3e partie de `docs/MODELES_DECORS.md` et `docs/MODELES_ENNEMIS.md`.
+- Personnages du hub en 3D (étape 479) : `ModelePnj` (`acteurs/pnj/modele_pnj.gd`) pose la fiche d'une tenue sur un PNJ et le tourne vers le
+  héros proche. Photos de toutes les tenues : `-- --photos --tenues` (`systemes/verification/photos_tenues.gd`, workflow `photos.yml`).
 - Effets de l'atelier (étapes 468 à 470) : `TornadeFeu` = `ModeleEffet` `tempete_fuego.glb` (Naissance → Tourne → Fin) + `sol_fuego.glb`
   en `top_level` (reste où elle est née) ; `RayonPlasma` = `rayon_blaster.glb` étiré ; `NuageKirin._montrer_le_pilier()` =
   `pilier_kirin.tscn` + `impact_kirin.tscn` ; ancien dessin gardé si le fichier manque. `ModeleEffet` cache à chaque image les formes

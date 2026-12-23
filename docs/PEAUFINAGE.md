@@ -208,6 +208,12 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   tous ses loups ; à surveiller.
 - **Glacier** : équilibrage des loups, golems, esprits et du loup-garou (900 PV, morsure 35, appel de
   la meute toutes les 14 s) : chiffres gardés le 01/12/2026. Ils gardent des formes simples (capsules, blocs).
+- **L'Arbalétrier à ressort** (étape 481) : mis de côté, le Planétaire a pris sa place. La personne garde son modèle en tête pour plus tard. Sa
+  scène se retrouve dans git (commit `44af81a`, `acteurs/ennemis/arbaletrier.tscn`).
+- **Planétaire et Diable en boîte** (étapes 481 et 483) : chiffres à équilibrer (étoile 12 dégâts toutes les 2,4 s, bouclier donné toutes les
+  7 s pendant 12 s ; diable 95 PV, 16 dégâts, 10 s ouvert après une boîte brisée).
+- **L'Échassier** : son cercle au sol se pose sur le héros (jusqu'à 4,2 m), mais son échasse tombe à 1,4 m de lui. Si ça se voit trop :
+  le faire avancer d'un pas pendant qu'il se prépare, ou frapper de plus près.
 - **Mini-boss énervé** : équilibrage (seuil 50 %, +25 % de vitesse, dégâts et rythme de l'onde de choc,
   fréquence et nombre d'invocations) : chiffres gardés le 01/12/2026. Les créatures invoquées sortent de
   terre avec un cercle depuis l'étape 78.

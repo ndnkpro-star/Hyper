@@ -980,7 +980,11 @@ script = ExtResource("2_mise_a_jour")
 numero = 117
 date = "23/12/2026"
 resume = "• 5 nouvelles tenues chez Zango (Sapologie) : 🌿 Zango le Dozo, 🔮 L'Illusionniste, 🧭 Le Voyageur D.D, 🔥 Maître d'armes et 🌾 Rônin de braise.
-• Au hub, Zango, le Voyageur D.D, le Maître d'armes et la Collectionneuse ont enfin leur vrai visage. Ils te regardent quand tu approches."
+• Au hub, Zango, le Voyageur D.D, le Maître d'armes et la Collectionneuse ont enfin leur vrai visage. Ils te regardent quand tu approches.
+• Horlogerie et Cirque : tous les ennemis ont leur vrai modèle, avec leurs animations.
+• 🌙 Le Planétaire remplace l'Arbalétrier : bouclier magique, et une étoile qui te suit puis explose. Il canalise 2 s pour donner un bouclier à un allié : frappe-le avant !
+• 👑 Nouvel ennemi du Cirque, le Diable en boîte : fermé, il bloque tout ; il surgit pour frapper. Une attaque chargée ou spéciale brise sa boîte.
+• Le Lanceur de couteaux devient la Lanceuse de couteaux."
 
 [resource]
 script = ExtResource("1_notes")

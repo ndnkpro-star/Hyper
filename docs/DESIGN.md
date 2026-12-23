@@ -2071,8 +2071,8 @@ héros :
   - **Encore à inventer ensemble** : le boss de l'Horlogerie, d'autres boss pour le Cirque, et leurs mini-boss.
   - PV et expérience des ennemis **× 1,5** en visite ; dans une partie, au moins comme le monde d'avant (Crypte × 2, Volcan × 2,5).
   - **Pas en coop** pour l'instant.
-  - **Modèles** : la personne voit avec l'atelier 3D. Le jeu montre des formes simples faites en code ; commandes :
-    3e partie de `docs/MODELES_DECORS.md` (décors) et `docs/MODELES_ENNEMIS.md` (ennemis).
+  - **Modèles** : la personne voit avec l'atelier 3D. Tous les ennemis ont le leur (étapes 480 à 483) ; il manque leurs projectiles et
+    le reste des décors (3e partie de `docs/MODELES_DECORS.md`).
   - **Mécaniques retenues** par la personne, sur 27 proposées : 1, 2, 3 (Horlogerie), 13, 15, 18, 19, 25 (Cirque). Les autres
     restent des idées pour d'autres mondes.
 
@@ -2086,9 +2086,20 @@ héros :
   |---|---|---|---|
   | **Soldat à clé** | 95 | Rapide, sabre 11 dégâts. | 6 s, puis **arrêté** 3,5 s : dégâts reçus × 2. |
   | **Garde de cuivre** | 150 | Lent, hallebarde 18. **Rien ne le blesse tant qu'il est remonté** : un coup bloqué use 0,35 s de ressort, une chargée ou une spéciale 2 s. | 9 s, puis vulnérable 4,5 s (× 1,25). |
-  | **Arbalétrier à ressort** | 68 | Tire de loin, 12. Un tir use 1 s. | 8 s, puis **affaibli** 5 s : lent (45 %), ne tire plus, × 1,5. |
+  | **Planétaire** | 68 | Magicien. **Bouclier magique** (voir plus bas). Une **étoile filante qui suit le héros**, puis explose sur 1,5 m (12). Un tir use 1 s. | 8 s, puis **affaibli** 5 s : lent (45 %), ne tire plus, plus de bouclier, × 1,5. |
   | **Remonteur** | 62 | Ne se bat pas. Remonte les automates vides (1,3 s, cercle, interrompu par un coup). Fuit le héros. Sans automate : découragé. | — |
   | **Coucou** | 72 | Horloge fixe contre un mur, **intouchable fermée**. Toutes les 6,5 s, l'oiseau sort 2,6 s : 3 salves de 3 rouages (9). Tous les coucous sonnent ensemble. | — |
+
+  **Le Planétaire** (étape 481, demandes du 23/12/2026 ; il prend la place de l'Arbalétrier, mis de côté) :
+  - **L'étoile** (« Elle te suit puis crée une explosion de 1,5 m ») : 7,5 m/s, elle vire de 105° par seconde ; elle explose sur le héros,
+    sur un obstacle, ou toute seule après 3,2 s. Une toutes les 2,4 s.
+  - **Le statut « Bouclier »** : un coup normal, un sort ou une zone ne fait rien (« Bloqué ») ; une attaque **chargée ou spéciale** le
+    **brise** : elle fait ses dégâts, et l'ennemi est Groggy 1,5 s. On ne peut pas en avoir deux.
+  - **Le sort de bouclier** : il **canalise 2 s** (cercles sous lui et sous l'allié) pour donner ce statut à **un allié qui ne l'a pas**. Choix de
+    Claude : l'allié le plus proche du héros, à moins de 12 m ; le bouclier donné dure 12 s ; un sort toutes les 7 s (3 s s'il est
+    interrompu) ; jamais à un boss, un Coucou ou un Garde de cuivre remonté. **Interrompu** par un coup quand il n'a pas de
+    bouclier, ou si on brise le sien.
+  - Le sien s'éteint quand son ressort est vide (sans Groggy), et revient dès qu'il est remonté, ou 10 s après avoir été brisé.
 
   **Le Cirque des cauchemars. Sa règle : les projecteurs** (refaite à l'étape 476, demande du 23/12/2026).
   - **Toutes les 30 s**, un tirage au sort désigne la **Vedette** parmi **toutes les entités présentes** (le héros, ses alliés debout,
@@ -2105,8 +2116,9 @@ héros :
   | **Illusionniste** (13) | 82 | 3 cartes en éventail (9). Toutes les 6 s environ : 3 Illusionnistes à 5 m du héros, pendant 8 s. | Seul le **vrai a une ombre**. Vrai frappé : copies parties, sonné 2,2 s. Faux frappé : une carte, puis fumée (pas de récompense). |
   | **Échassier** (15) | 100 | Pas écrasant annoncé (cercle de 1,6 m, 17). Perché : dégâts reçus × 0,2. | **3 coups** dans les échasses : à terre 4 s, × 1,5. |
   | **Imitateur** (18) | 88 | Gifle (10). Copie le **dernier sort du héros** selon son élément : feu 3 boules, eau 3 jets, vent bourrasque, foudre 3 éclairs annoncés ; neutre : se soigne de 20 %. | Un coup pendant qu'il se prépare (1 s, cercle) l'interrompt. |
-  | **Lanceur de couteaux** (19) | 80 | 3 silhouettes au sol à la suite, sous le héros (14 chacune). | Sortir du contour en 0,95 s. |
+  | **Lanceuse de couteaux** (19, nom choisi par la personne) | 80 | 3 silhouettes au sol à la suite, sous le héros (14 chacune). | Sortir du contour en 0,95 s. |
   | **Acrobates** (25) | 2 × 54 | Toujours par deux. L'un saute sur l'autre (blessé sous 70 %, ou après 8 s) : porteur × 0,55, « Double culbute » (16) ; celui du haut est intouchable et jette des balles (8). | Chargée, spéciale, projection ou étourdissement : séparés et sonnés 1,2 s. |
+  | **Diable en boîte** (étape 483) | 95 | **Fermé, protégé** : il s'approche, rien ne le blesse. À 2 m, « Bouh ! » : il **surgit**, donne 1 ou 2 coups de tête (16), puis se referme (« Il surgit pour frapper », choix de la personne). | Le frapper quand il est **ouvert**, ou briser sa boîte (chargée, spéciale) : dégâts, Groggy, et il reste ouvert 10 s. |
 
 ---
 
