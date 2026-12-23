@@ -1035,7 +1035,8 @@ numero = 123
 date = "23/12/2026"
 resume = "• L'Horlogerie et le Cirque des cauchemars ont leurs vrais décors : murs, piliers, objets et grands bâtiments au loin.
 • Le rouage du Coucou, la carte de l'Illusionniste, la balle des Acrobates et les couteaux de la Lanceuse ont leurs vrais modèles.
-• Les guirlandes, les masques et les cadrans ne dépassent plus des murs."
+• Les guirlandes, les masques et les cadrans ne dépassent plus des murs.
+• Plus de petit rouage ni de balle au milieu du sol : on ne les confond plus avec les tirs des ennemis."
 
 [resource]
 script = ExtResource("1_notes")

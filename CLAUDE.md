@@ -1277,6 +1277,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Projectiles de l'atelier (étape 497) : `FormeAtelier` (`systemes/visuel/forme_atelier.gd`, MeshInstance3D : `fichier` + `objet` ;
   `FormeAtelier.lire(chemin, nom)` static, formes partagées) = UN objet d'un .glb qui en contient plusieurs ; couleurs =
   `acteurs/projectiles/matiere_projectiles.tres` en `material_override` (contour fin). Couteaux de `SilhouetteCouteaux` : 9 copies collées.
+  Jamais dans `DecorMonde.objets_epars` (milieu du sol) un objet qui ressemble à un tir d'ennemi : `objets_au_sol` (étape 498).
 - Effets « juteux » et interface (étapes 485 à 493, 23/12/2026, choix de la personne dans DESIGN.md) :
   `ChiffreDegats.afficher(cible, montant, couleur, coup = false)` : `coup` vrai = un coup direct (grand saut, doré, étoile dès 100 dégâts).
   `CorpsElastique` (`acteurs/joueur/corps_elastique.gd`, `Joueur.elastique`, `rebondir(force)`) ; écrasement des ennemis dans `ReactionCoup`.

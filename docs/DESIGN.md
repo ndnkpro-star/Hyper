@@ -2107,6 +2107,8 @@ héros :
   - **Pas en coop** pour l'instant.
   - **Modèles** : la personne voit avec l'atelier 3D. Tout est livré et en place : les ennemis (étapes 480 à 483), les
     décors (étape 496, 45 pièces) et les projectiles (étape 497). Il restera les boss et mini-boss, à inventer ensemble.
+  - **Pas de faux projectile par terre** (étape 498) : un objet du décor qui ressemble à un tir d'ennemi (petit rouage, balle de
+    jonglage) se pose le long des murs, jamais au milieu du sol. Les petites cartes blanches y restent : celles de l'Illusionniste sont violettes.
   - **Mécaniques retenues** par la personne, sur 27 proposées : 1, 2, 3 (Horlogerie), 13, 15, 18, 19, 25 (Cirque). Les autres
     restent des idées pour d'autres mondes.
 

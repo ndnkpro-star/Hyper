@@ -7894,3 +7894,6 @@ roue...). Le rouage du Coucou, la carte de l'Illusionniste, la balle des Acrobat
 2. F5 → hub → **salle d'essai** → pupitre → « Visiter un monde à part » → **l'Horlogerie**, puis **le Cirque des cauchemars**.
 3. Regarde les murs, les objets, et ce qu'il y a derrière le mur du fond : il change d'une salle à l'autre.
 4. Laisse tirer le **Coucou**, l'**Illusionniste**, les **Acrobates** et la **Lanceuse de couteaux** : tu dois reconnaître leurs projectiles.
+
+**Étape 498, un détail vu sur les photos** : les petits rouages perdus au milieu du sol ressemblaient à ceux que tire le Coucou. On les a
+mis le long des murs, comme la balle de jonglage du Cirque. Un joueur ne doit jamais esquiver un simple décor.
