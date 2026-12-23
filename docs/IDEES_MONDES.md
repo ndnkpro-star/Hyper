@@ -141,3 +141,29 @@ vulnérables qu'une fois qu'ils devront être remontés, d'autres ne seront qu'a
 | 27 | Pondeur (des œufs) | non |
 
 Les « non » restent des idées pour d'autres mondes.
+
+## Le boss de l'Horlogerie : idées autour du bouclier (23/12/2026)
+Demande de la personne : « Je souhaite que le boss possède la fonctionnalité "bouclier" ou qu'il joue avec ». **Rien n'est choisi pour
+l'instant.** Règle gardée partout : seule une attaque chargée ou spéciale agit sur le bouclier (comme pour le Planétaire).
+
+| N° | Boss | Son bouclier |
+|---|---|---|
+| 1 | **Le Général Tic-Tac** | **Un seul bouclier pour deux.** Une chargée ou une spéciale le lui arrache : il tombe, les tapis l'emportent (la foudre les inverse), et le premier qui le touche le prend. Avec lui, le héros est protégé de 3 coups, et sa chargée le lance sur le boss. Le Général le lance aussi (ricochets) : il est alors sans défense. Colère : debout dessus, il fonce comme une toupie, 3 rebonds puis le tournis. |
+| 2 | **Le Grand Horloger** | **Trois anneaux, trois pouvoirs** (rouages, aiguille qui balaie, rappel d'automates). Chaque chargée ou spéciale brise l'anneau de devant : ils tournent, on choisit lequel. Plus d'anneau : à terre 5 s. Colère : un anneau se reforme toutes les 8 s. |
+| 3 | **Le Banquier du temps** | **Il met les coups en banque.** Les dégâts bloqués s'additionnent sur le bouclier. Plein, il rend tout en une onde. Brisé dans le dernier quart (rouge), il explose sur lui, × 2. Colère : il se remplit tout seul. |
+| 4 | **Les jumeaux Tic et Tac** | **Il passe de l'un à l'autre** toutes les 6 s ; seul celui qui ne l'a pas peut être blessé. Rouler entre eux pendant la passe = le voler 5 s. Une seule barre de vie. Colère : passes plus rapides, et fausses passes. |
+
+Pièces à ajouter à n'importe lequel :
+
+| N° | Pièce |
+|---|---|
+| 5 | **Contre parfait** : une chargée pile quand il lève le bouclier : Groggy deux fois plus long. |
+| 6 | **Bouclier-miroir** : il renvoie les tirs et les sorts. |
+| 7 | **La clé dans le dos** : son bouclier marche au ressort ; frapper la clé, derrière lui, le vide plus vite. |
+| 8 | **Il protège ses soldats** : il canalise un bouclier pour ses automates ; l'interrompre lui fait perdre le sien. |
+| 9 | **La grande aiguille** : elle balaie toute la salle ; le seul abri est derrière son bouclier, donc près de lui. |
+| 10 | **La bulle** : il enferme le héros dans son bouclier ; on roule comme une boule, à lancer contre lui. |
+| 11 | **Les éclats** : le bouclier brisé laisse 3 morceaux ; chacun protège d'un coup. |
+| 12 | **Midi sonne** : 12 coups de cloche, 12 ondes à esquiver ; au 12e, son bouclier tombe 4 s. |
+
+Conseil de Claude : le n° 1 avec les pièces 9 et 10.
