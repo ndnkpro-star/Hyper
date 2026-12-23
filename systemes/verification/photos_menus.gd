@@ -56,6 +56,7 @@ static func _le_jeu(photographe: Node, joueur: Joueur, sens: String) -> void:
 	await PhotosRessenti._attendre(photographe, 1.2)
 	await PhotosRessenti._photo(photographe, "jeu-" + sens)
 	boss.queue_free()
+	hud.annonce.visible = false
 	TexteEcran.titre(joueur, "La Dame aux Cierges", "Elle éteint les lumières une à une",
 		StyleVerre.DORE, 1.5)
 	await PhotosRessenti._attendre(photographe, 0.9)

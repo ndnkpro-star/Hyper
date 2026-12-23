@@ -7832,3 +7832,26 @@ passage entre les salles), l'écran discret, et les personnages en 3D dans les d
 6. **Monte de niveau** au milieu des ennemis : la colonne, l'onde qui les repousse, puis les cartes. Garde le doigt sur une carte (elle
    s'écrase), relâche : elle vole vers le héros.
 7. Laisse-toi blesser jusqu'à moins d'un quart de ta vie : la barre et les bords de l'écran battent.
+
+---
+
+## Étape 494 : l'interface en verre fumé (23/12/2026)
+
+**Ce qu'on a fait** : ton style « Verre » (noir fumé, liseré d'or) dans tout le jeu : combat, dialogues, cartes, menus, écran de fin.
+L'écriture est provisoire, en attendant ton choix.
+
+**Notions apprises**
+- **Un seul endroit pour les couleurs** : `style_verre.gd` contient l'or, le verre, la nuit... Avant, chaque écran avait son propre doré.
+  Changer un nombre là-bas change tout le jeu.
+- **Une `StyleBox`** : l'objet que Godot appelle pour dessiner le fond d'un panneau. On a fabriqué la nôtre (`boite_verre.gd`) : elle dessine
+  un dégradé, un reflet et un bord d'or. Tous les panneaux du jeu la reçoivent d'un coup, au démarrage.
+- **Un dégradé avec des triangles** : la carte graphique mélange les couleurs entre les coins d'un triangle. Haut clair, bas sombre : le verre
+  est fait, sans aucune image.
+- **Le BBCode** : des balises dans un texte (`[b]...[/b]`) pour en colorer une partie. Une « expression régulière » trouve les nombres d'une
+  description et les met en or.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot (il y a de nouvelles classes).
+2. F5 → hub → parle à **Zango** : la boîte est en bas, il dépasse au-dessus. Ouvre la **Collectionneuse** et le **maître d'armes**.
+3. Lance une partie : regarde le disque du niveau, la barre de vie, les boutons. Monte de niveau : les nombres des cartes sont en or.
+4. **Pause** : les quatre onglets. Puis abandonne la partie : l'écran de fin.

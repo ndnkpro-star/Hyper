@@ -1354,13 +1354,19 @@ porte**, « Vers le donjon », vers la 1re salle du 1er monde. Deux personnages 
 
 ### L'interface et les effets « juteux » (choix du 23/12/2026)
 Réponses de la personne aux propositions de style :
-- **Le style** : les premières propositions sont refusées, « trop enfantins, trop chargés ». Des 5 suivantes, seul le **Verre** a « une idée (les
-  formes) » : plaques de verre sombre, un liseré fin. Il est à reprendre avec une autre écriture. Références : **Hades 2, Dragon Quest 11**.
+- **Le style** (étape 494) : **« Verre », noir fumé, liseré d'or**. Les premières propositions étaient « trop enfantins, trop chargés » ;
+  références : **Hades 2, Dragon Quest 11**. Réponse du 23/12 : « Presque... le reste est bon je pense ». Ce qui reste ouvert :
+  l'écriture (« la type Chronique et Légende n'est pas mauvaise »).
+  - **Règles** : sobre, peu de traits. Plaques de verre sombre aux coins ronds, un fin bord d'or. L'or pour ce qui compte (titres, choix en
+    cours, nombres d'une description) ; la couleur d'un élément seulement sur sa carte ou son bouton.
+  - **En combat** : le niveau dans un disque dont le bord d'or se remplit (expérience) ; barre de vie fine, ses points écrits au-dessus ;
+    boutons ronds en verre, avec des emojis plutôt que des mots ; le bouton pour interagir, tout en or, appelle le doigt.
+  - **Quand quelqu'un parle** : la boîte est en bas de l'écran, le personnage dépasse au-dessus, le jeu reste visible derrière.
 - **Les petites images** : garder les emojis. **La couleur selon le monde** : non, toujours pareil.
-- **Les personnages qui parlent** (étape 492) : le personnage **3D animé, à côté du texte**, cadré sur le buste. Une longue liste (le
+- **Les personnages qui parlent** (étape 492) : le personnage **3D animé, à côté du texte**, cadré des cuisses à la tête (étape 494). Une longue liste (le
   bestiaire de Zango, plus de 280 lettres) prend toute la largeur, sans portrait. Le Parieur n'a pas de modèle 3D : ses formes simples.
-- **L'écran pendant le combat** (étape 491) : discret. L'or et l'Essence se montrent 3 s quand ils changent ; toujours là au hub, dans les
-  menus, à la boutique et près d'un personnage.
+- **L'écran pendant le combat** (étape 491) : discret. L'or et l'Essence se montrent 3 s quand ils changent ; toujours là au hub, dans le
+  menu Pause et près d'un personnage. Derrière un écran de choix, tout le HUD s'efface (étape 494) : la boutique écrit l'or qui reste.
 
 Les idées « juteuses » retenues (5, 6, 11, 13, 16, 17, 18). **Aucun son** : la personne n'a pas choisi ces idées-là.
 - **Chiffres de dégâts** (485) : ils surgissent, sautent à gauche puis à droite, et retombent. Blancs pour un petit coup, de plus en plus dorés
@@ -1767,7 +1773,7 @@ héros :
   vacille, et quelques-unes (3 ou 4 par salle, loin les unes des autres) **éclairent vraiment** autour
   d'elles : des îlots de lumière chaude dans une lumière froide. Les bords de l'écran sont doucement
   assombris (vignette teintée). Option « Lumières des torches » pour couper les vraies lumières.
-- **Les menus : style « Grimoire »** (étape 187, choix du 03/12/2026 parmi 3 maquettes : Grimoire,
+- **Les menus : style « Grimoire »** (remplacé par « Verre » à l'étape 494, voir « L'interface et les effets « juteux » ») (étape 187, choix du 03/12/2026 parmi 3 maquettes : Grimoire,
   Parchemin, Toon) : panneaux sombres (bleu nuit presque noir) à **bordure dorée**, titres en lettres
   gravées dorées (police Cinzel), texte couleur parchemin dans une écriture de livre ancien (Alegreya),
   boutons sombres à cadre doré (plus clair au survol, contour lumineux quand on les choisit à la manette).

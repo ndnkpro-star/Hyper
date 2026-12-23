@@ -19,16 +19,20 @@ Pour en ajouter : prendre la police complète (paquet Ubuntu `fonts-noto-color-e
 (outil `fonttools`), avec dans `codes.txt` les points de code de TOUS les emojis voulus (anciens et
 nouveaux), sans le sélecteur U+FE0F. N'écrire les emojis dans les données que sans U+FE0F.
 
-## Polices du thème Grimoire (étape 187)
+## Les écritures du style « Verre » (étape 494)
 
-- `titres.ttf` (« Hyper Titres ») : tirée de **Cinzel** (Natanael Gama, licence SIL Open Font License 1.1,
-  voir `OFL_cinzel.txt`), en gras. Lettres gravées dans la pierre, pour les titres et les boutons principaux.
-- `texte.ttf` et `texte_gras.ttf` (« Hyper Texte ») : tirées de **Alegreya** (Huerta Tipográfica, licence
-  SIL Open Font License 1.1, voir `OFL_alegreya.txt`). Une écriture de livre ancien, pour tout le texte.
+**Provisoires** : la personne choisit encore l'écriture des titres (Chronique, Légende, Calame...).
+Un seul outil les change toutes : `outils/polices/preparer_polices.py`. Il resserre aussi les lignes
+de l'écriture des titres (sinon trop espacées, et trop bas dans les boutons).
 
-Elles ont été préparées par `outils/polices/preparer_polices.py` (avec `fonttools`) : une seule graisse,
-seulement les lettres latines (accents compris), des chiffres « alignés » (tous de la même hauteur) et,
-pour Alegreya, un dessin **agrandi de 16 %** : à la même taille, elle est aussi lisible que la police
-d'avant. Comme elles sont modifiées, la licence leur demande un autre nom (« Hyper ... »).
+- `titres.ttf` (« Hyper Titres ») : tirée de **Texturina** (licence SIL Open Font License 1.1, voir
+  `OFL_texturina.txt`). Une écriture de chronique, pour les titres et les boutons.
+- `texte.ttf` et `texte_gras.ttf` (« Hyper Texte ») : tirées de **Mulish** (licence SIL Open Font License
+  1.1, voir `OFL_mulish.txt`). Une écriture droite et claire, pour tout ce qui se lit.
+- Leurs flèches (← ↑ → ↓) viennent d'**Alegreya** (Huerta Tipográfica, même licence, voir `OFL_alegreya.txt`).
+
+Elles sont préparées avec `fonttools` : une seule graisse, seulement les lettres latines (accents
+compris), des chiffres « alignés » (tous de la même hauteur). Comme elles sont modifiées, la licence leur
+demande un autre nom (« Hyper ... »).
 
 Elles sont utilisées par le thème `interface/theme_verre.tres` (avec la police des emojis en secours).

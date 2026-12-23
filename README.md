@@ -118,7 +118,7 @@ hyper/
 │   │                        icône du sort, inventaire (menu Pause), tableau de fin, menus
 │   │                        (maître d'armes, Collectionneuse, pupitre), boîte de dialogue,
 │   │                        rideau (fondus), vignette, commandes tactiles, chiffres de dégâts,
-│   │                        thème Grimoire
+│   │                        thème « Verre » (style_verre.gd, boite_verre.gd)
 │   └── polices/             les polices du thème et des emojis (LISEZMOI : emojis disponibles)
 │
 ├── modeles/                 les modèles 3D (.glb) et leurs textures (.png) ; LISEZMOI

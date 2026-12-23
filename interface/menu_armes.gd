@@ -52,7 +52,7 @@ var coups_nouveaux := PackedStringArray()
 @onready var page_armes: VBoxContainer = $Defilement/Centre/Panneau/Boite/PageArmes
 @onready var page_sorts: VBoxContainer = $Defilement/Centre/Panneau/Boite/PageSorts
 @onready var boite_sorts: VBoxContainer = $Defilement/Centre/Panneau/Boite/PageSorts/Sorts
-@onready var boite_armes: HBoxContainer = $Defilement/Centre/Panneau/Boite/PageArmes/Armes
+@onready var boite_armes: HFlowContainer = $Defilement/Centre/Panneau/Boite/PageArmes/Armes
 @onready var infos_arme: Label = $Defilement/Centre/Panneau/Boite/PageArmes/InfosArme
 @onready var barre_progression: ProgressBar = \
 	$Defilement/Centre/Panneau/Boite/PageArmes/BarreProgression

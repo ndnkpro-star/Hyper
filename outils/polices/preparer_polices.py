@@ -5,6 +5,7 @@
 # Changer l'écriture du jeu = relancer cette commande avec un autre nom (les fichiers gardent le
 # même nom, donc rien d'autre ne change). Les polices d'origine viennent de Google Fonts (OFL).
 import sys
+from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 from fontTools import subset
@@ -58,7 +59,31 @@ def emprunter_les_fleches(police, graisse):
                 table.cmap[code] = nom
 
 
-def preparer(source, axes, cible, famille, style, agrandir=1.0, chiffres_alignes=False):
+# Une écriture de titres prévoit souvent beaucoup de place au-dessus et au-dessous des lettres : un
+# titre sur deux lignes est alors trop espacé, et un texte trop bas dans son bouton. On garde juste
+# la place d'un « É », et autant de place dessous qu'il faut pour que les majuscules soient au milieu.
+def resserrer_les_lignes(police):
+    noms = police.getBestCmap()
+    glyphes = police.getGlyphSet()
+
+    def limites(lettre):
+        crayon = BoundsPen(glyphes)
+        glyphes[noms[ord(lettre)]].draw(crayon)
+        return crayon.bounds
+
+    haut = limites("É")[3]
+    bas = max(haut - limites("H")[3], -limites("g")[1])
+    for table, montee, descente, ecart in (("hhea", "ascent", "descent", "lineGap"),
+                                           ("OS/2", "sTypoAscender", "sTypoDescender", "sTypoLineGap")):
+        setattr(police[table], montee, round(haut))
+        setattr(police[table], descente, -round(bas))
+        setattr(police[table], ecart, 0)
+    police["OS/2"].usWinAscent = round(haut)
+    police["OS/2"].usWinDescent = round(bas)
+
+
+def preparer(source, axes, cible, famille, style, agrandir=1.0, chiffres_alignes=False,
+             resserrer=False):
     police = TTFont(source)
     if axes:
         police = instancer.instantiateVariableFont(police, axes)
@@ -81,6 +106,8 @@ def preparer(source, axes, cible, famille, style, agrandir=1.0, chiffres_alignes
                             glyphe = table_cmap.cmap.get(code)
                             if glyphe in mapping:
                                 table_cmap.cmap[code] = mapping[glyphe]
+    if resserrer:
+        resserrer_les_lignes(police)
     options = subset.Options()
     options.layout_features = ["kern", "liga", "mark", "mkmk", "ccmp", "locl"]
     options.hinting = False
@@ -106,7 +133,8 @@ def preparer(source, axes, cible, famille, style, agrandir=1.0, chiffres_alignes
 
 
 fichier, axes, taille, alignes = ECRITURES_TITRES[TITRES]
-preparer(ENTREE + "/" + fichier, axes, SORTIE + "/titres.ttf", "Hyper Titres", "Bold", taille, alignes)
+preparer(ENTREE + "/" + fichier, axes, SORTIE + "/titres.ttf", "Hyper Titres", "Bold", taille,
+         alignes, resserrer=True)
 fichier, normal, gras, taille, alignes = ECRITURES_TEXTE[TEXTE]
 preparer(ENTREE + "/" + fichier, {"wght": normal}, SORTIE + "/texte.ttf", "Hyper Texte", "Regular",
          taille, alignes)

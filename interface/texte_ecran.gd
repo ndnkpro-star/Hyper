@@ -27,6 +27,8 @@ const TAILLE_COMPTEUR: int = 76
 const TAILLE_COMPTEUR_ETROIT: int = 58
 ## Les bandes noires « cinéma » : cette part de la hauteur de l'écran, en haut et en bas.
 const PART_BANDES: float = 0.1
+## De combien la bande sombre dépasse du titre et de son sous-titre (pixels).
+const MARGE_BANDE: float = 24.0
 
 var fond := Control.new()
 var boite := VBoxContainer.new()
@@ -174,7 +176,9 @@ func _traverser(duree: float) -> void:
 	var hauteur_bandes := taille_ecran.y * PART_BANDES
 	_poser_bande(bande_haut, 0.0, 0.0, -hauteur_bandes, 0.0)
 	_poser_bande(bande_bas, 1.0, 1.0, 0.0, hauteur_bandes)
-	_poser_bande(bande_milieu, 0.42, 0.42, -taille_ecran.y * 0.11, taille_ecran.y * 0.11)
+	_poser_bande(bande_milieu, 0.42, 0.42, 0.0, 0.0)
+	boite.resized.connect(_etendre_la_bande)
+	_etendre_la_bande()
 	bande_haut.position.y = -hauteur_bandes
 	bande_bas.position.y = taille_ecran.y
 	var animation := _animation().set_parallel(true)
@@ -193,6 +197,14 @@ func _traverser(duree: float) -> void:
 	animation.tween_property(bande_haut, "color:a", 0.0, 0.4)
 	animation.tween_property(bande_bas, "color:a", 0.0, 0.4)
 	animation.chain().tween_callback(queue_free)
+
+
+# La bande sombre dépasse un peu des textes, en haut et en bas (sa hauteur n'est connue qu'une fois
+# les textes rangés).
+func _etendre_la_bande() -> void:
+	var moitie := boite.size.y / 2.0 + MARGE_BANDE
+	bande_milieu.offset_top = -moitie
+	bande_milieu.offset_bottom = moitie
 
 
 func _poser_bande(bande: ColorRect, haut: float, bas: float, decalage_haut: float,

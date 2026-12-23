@@ -20,6 +20,8 @@ const MONTRE_DES: int = 2
 const LARGEUR: float = 190.0
 const HAUTEUR: float = 120.0
 const HAUT: float = 204.0
+## Téléphone couché : entre le bouton Pause et celui du sort.
+const HAUT_COUCHE: float = 78.0
 const MARGE_DROITE: float = 18.0
 const TAILLE_NOMBRE: int = 64
 const TAILLE_MOT: int = 20
@@ -67,7 +69,8 @@ func _ready() -> void:
 
 func _se_placer() -> void:
 	set_anchors_preset(Control.PRESET_TOP_LEFT)
-	position = Vector2(Ecran.largeur() - MARGE_DROITE - LARGEUR, HAUT)
+	var haut := HAUT_COUCHE if Ecran.tactile and not Ecran.portrait else HAUT
+	position = Vector2(Ecran.largeur() - MARGE_DROITE - LARGEUR, haut)
 	size = Vector2(LARGEUR, HAUTEUR)
 
 

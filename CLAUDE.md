@@ -927,8 +927,18 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Fontaine de soin construite en code (`niveaux/commun/fontaine.gd`, étape 233).
   Pièces faites en code (`kit_decor.py` : `boule`, `buisson`, `touffe`, `lierre`, `arbre_feuillu`,
   `changer_de_case`) ; verts peints dans les cases (3..6, 3) de `texture_cimetiere.png`.
-- Thème des menus : `interface/theme_grimoire.tres` (réglage du projet `gui/theme/custom`) : polices
-  `interface/polices/texte.ttf`, `texte_gras.ttf` (boutons), `titres.ttf` (emojis en secours), panneaux
+- Style « Verre » de toute l'interface (étape 494, règles dans DESIGN.md) : noir fumé, liseré d'or. Trois outils, à utiliser pour TOUT
+  nouvel écran : `StyleVerre` (`interface/style_verre.gd`, static : couleurs `DORE`, `TEXTE`, `LISERE`..., `ecrire()` = texte à halo posé
+  sur le jeu, `dessiner_creux()` / `remplir_barre()` = barre fine, `dessiner_disque()` = bouton rond, `nombres_en_or(texte)`),
+  `BoiteVerre extends StyleBox` (la plaque : dégradé, `teinte` / `teinte_bis` d'un élément, `liserer()` ; `installer()` la donne aux
+  `PanelContainer` du thème au démarrage), `FondNuit` (à la place d'un `ColorRect` noir ; `force` ; dès 0,7 il cache
+  les nœuds du groupe `sous_la_nuit` = HUD dessiné, par `self_modulate`, sauf si `cache_le_hud` est faux). Jamais une couleur « en dur ».
+  Dialogues : `BoiteDialogue` se place en bas quand un personnage parle (portrait qui dépasse), au milieu sinon ; 2 ou 3 réponses
+  courtes côte à côte. Bouton de la spéciale (tactile) = `Arme.icone_speciale` : à remplir pour toute nouvelle arme.
+  Photos de tous les écrans, debout et couché : `-- --photos --menus` (`systemes/verification/photos_menus.gd`, workflow `photos.yml`).
+- Thème des menus : `interface/theme_verre.tres` (réglage du projet `gui/theme/custom`) : polices
+  `interface/polices/texte.ttf`, `texte_gras.ttf`, `titres.ttf` (titres et boutons ; emojis en secours ; PROVISOIRES, la personne
+  choisit encore : `outils/polices/preparer_polices.py`), panneaux
   (`PanelContainer`), boutons, onglets, barres. Variantes (`theme_type_variation`) : `Titre`, `SousTitre`,
   `Section` (titres de section), `Explication` (texte d'aide), `BoutonPrincipal`, `BoutonRond` (rond « II »
   du menu Pause sur l'écran de choix, en haut à droite comme le bouton tactile), `Onglet` / `SousOnglet`

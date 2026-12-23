@@ -17,10 +17,10 @@ extends Control
 const COTE: float = 16.0
 const ECART: float = 4.0
 ## Où il se place : juste à droite de la barre de vie de la plaque du héros (PlaqueJoueur :
-## plaque à 12 px du bord, barre de vie jusqu'à x = 312 dans la plaque), les deux lignes centrées
-## sur la hauteur de la barre et de ses points.
+## plaque à 12 px du bord, barre de vie jusqu'à x = 312 dans la plaque), la première ligne au
+## niveau de la barre, les autres dessous.
 const GAUCHE: float = 12.0 + 312.0 + 8.0
-const HAUT: float = 12.0 + 34.0 - COTE - ECART / 2.0
+const HAUT: float = 12.0 + 42.0 - COTE / 2.0
 ## Marge à droite de l'écran ; sur un écran tactile, la place du bouton Pause (rond « II »).
 const MARGE_DROITE: float = 12.0
 const MARGE_DROITE_TACTILE: float = 84.0

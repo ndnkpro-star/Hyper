@@ -12,6 +12,9 @@ extends TabContainer
 const COULEUR_SECTION: Color = StyleVerre.DORE
 const COULEUR_TEXTE: Color = StyleVerre.TEXTE
 const COULEUR_GRISEE: Color = Color(0.5, 0.53, 0.58)
+## La taille des titres d'onglets, pour que les quatre tiennent sur la ligne.
+const TAILLE_ONGLETS: int = 19
+const TAILLE_ONGLETS_ETROITE: int = 17
 
 ## Le contenu de l'onglet « Lexique » (donnees/lexique.tres).
 @export var lexique: Lexique
@@ -27,7 +30,14 @@ func _ready() -> void:
 	set_tab_title(1, "Objets")
 	set_tab_title(2, "Lexique")
 	set_tab_title(3, "Options")
+	_adapter_a_l_ecran()
+	Ecran.disposition_changee.connect(_adapter_a_l_ecran)
 	_remplir_lexique()
+
+
+func _adapter_a_l_ecran() -> void:
+	add_theme_font_size_override("font_size",
+		TAILLE_ONGLETS_ETROITE if Ecran.est_etroit() else TAILLE_ONGLETS)
 
 
 # Remplit les deux onglets.

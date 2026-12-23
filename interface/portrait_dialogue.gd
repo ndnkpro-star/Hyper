@@ -10,13 +10,16 @@ extends Control
 
 ## Étape 494 : plus grand, sans cadre ; il dépasse de la boîte, au-dessus et à gauche, et le bas de
 ## son image se fond dans le verre (portrait_dialogue.gdshader).
-## La taille de son image, sur un écran étroit puis large ; la place qu'il garde dans la boîte (le
-## texte commence après), sa plus petite hauteur ; et de combien il sort de la boîte à gauche.
-const TAILLE_ETROITE := Vector2(236.0, 330.0)
-const TAILLE_LARGE := Vector2(272.0, 380.0)
-const PLACE_ETROITE := Vector2(160.0, 150.0)
-const PLACE_LARGE := Vector2(208.0, 170.0)
-const SORTIE_A_GAUCHE: float = 40.0
+## La taille de son image, sur un écran étroit puis large ; et la place qu'il garde dans la boîte
+## (le texte commence après), avec sa plus petite hauteur. Son image s'arrête au bord du texte :
+## tout ce qui dépasse sort de la boîte, à gauche.
+const TAILLE_ETROITE := Vector2(256.0, 330.0)
+const TAILLE_LARGE := Vector2(300.0, 380.0)
+const PLACE_ETROITE := Vector2(164.0, 150.0)
+const PLACE_LARGE := Vector2(214.0, 170.0)
+const DEBORDEMENT_A_DROITE: float = 10.0
+## Sa tête (ou son chapeau) ne prend pas plus que cette part de la largeur de l'image.
+const PART_TETE_MAX: float = 0.74
 ## L'image 3D est dessinée plus grande que sa place : elle reste nette sur un téléphone.
 const FINESSE: float = 1.8
 const FONDU: Shader = preload("res://interface/portrait_dialogue.gdshader")
@@ -77,8 +80,8 @@ func montrer(fiche: DescriptionModele, formes: Array[Node3D], texte: String) -> 
 	var etroit := Ecran.est_etroit()
 	custom_minimum_size = PLACE_ETROITE if etroit else PLACE_LARGE
 	var taille := TAILLE_ETROITE if etroit else TAILLE_LARGE
-	image.offset_left = -SORTIE_A_GAUCHE
-	image.offset_right = taille.x - SORTIE_A_GAUCHE
+	image.offset_right = custom_minimum_size.x + DEBORDEMENT_A_DROITE
+	image.offset_left = image.offset_right - taille.x
 	image.offset_top = -taille.y
 	image.offset_bottom = 0.0
 	if vue == null:
@@ -164,20 +167,24 @@ func _poser_le_personnage(fiche: DescriptionModele, formes: Array[Node3D]) -> vo
 		# (Sans arme en main : une tenue garde son épée et son kunai cachés.)
 		if not fiche.objets_des_armes.is_empty():
 			anime.montrer_objets("")
-		_cadrer(_hauteur_du_cou(fiche), _hauteur_du_crane(fiche))
+		var cou := _hauteur_du_cou(fiche)
+		_cadrer(cou, _hauteur_du_crane(fiche), _largeur_de_la_tete(fiche, cou))
 		return
 	for forme in formes:
 		if forme != null:
 			var copie := forme.duplicate() as Node3D
 			copie.visible = true
 			pivot.add_child(copie)
-	_cadrer(1.15, 2.25)
+	_cadrer(1.15, 2.25, 0.0)
 
 
-# La caméra cadre le personnage des cuisses jusqu'au-dessus de la tête (ou du chapeau).
-func _cadrer(cou: float, crane: float) -> void:
+# La caméra cadre le personnage des cuisses jusqu'au-dessus de la tête (ou du chapeau). Si la tête
+# est trop large (une grande capuche), elle recule : on voit alors un peu plus bas.
+func _cadrer(cou: float, crane: float, largeur_tete: float) -> void:
 	var bas := cou * 0.36
 	var haut := crane + (crane - bas) * 0.05
+	var proportion := float(vue.size.x) / vue.size.y
+	bas = minf(bas, haut - largeur_tete / (PART_TETE_MAX * proportion))
 	var distance := (haut - bas) * 0.5 / tan(deg_to_rad(ANGLE_CAMERA) * 0.5)
 	camera.position = Vector3(0.0, (haut + bas) * 0.5, distance)
 
@@ -191,6 +198,20 @@ func _hauteur_du_cou(fiche: DescriptionModele) -> float:
 		if os >= 0:
 			return squelette.get_bone_global_rest(os).origin.y * fiche.echelle
 	return 1.0
+
+
+# La largeur de la tête : la plus large des formes qui sont toutes au-dessus du cou (les cheveux, le
+# casque, la capuche, le chapeau). 0 si le personnage est fait d'une seule forme.
+func _largeur_de_la_tete(fiche: DescriptionModele, cou: float) -> float:
+	var largeur := 0.0
+	for noeud in anime.find_children("*", "MeshInstance3D", true, false):
+		var forme := noeud as MeshInstance3D
+		if forme.mesh == null or not forme.visible or forme.skin == null:
+			continue
+		var boite := forme.mesh.get_aabb()
+		if boite.position.y * fiche.echelle > cou * 0.8:
+			largeur = maxf(largeur, boite.size.x * fiche.echelle)
+	return largeur
 
 
 # La hauteur du dessus de la tête : la plus haute des formes de son corps (accrochées à la peau)

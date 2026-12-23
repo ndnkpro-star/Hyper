@@ -99,7 +99,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Décor des salles : dalles, murs en pierre, piliers, objets, une allure par monde (étape 185).
   - [x] Ambiance lumineuse des mondes : soleil, ombres colorées, brume, flammes qui brillent et
     éclairent, particules dans l'air, vignette (étape 186).
-  - [x] Style « Grimoire » de tous les menus : thème sombre et doré, polices Cinzel et Alegreya (étape 187).
+  - [x] Style « Grimoire » de tous les menus (remplacé par « Verre » à l'étape 494) : thème sombre et doré, polices Cinzel et Alegreya (étape 187).
   - [x] Cartes de choix animées (montée de niveau, trésor, boutique) : médaillon, bandeau de couleur,
     apparition, survol, reflet (étape 188).
   - [x] Collectionneuse, maître d'armes et inventaire du menu Pause en cartes (étape 189).
@@ -375,7 +375,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 491 : écran discret, l'or et l'Essence seulement quand ils changent.
   - [x] Étape 492 : le personnage qui parle, en 3D et animé, à côté de son texte.
   - [x] Étape 493 : un pan de verre traverse l'écran entre deux salles (idée 18).
-  - [ ] Le style « Verre » sur toute l'interface (écriture, liseré et teinte : la personne choisit sur la page).
+  - [x] Étape 494 : le style « Verre » (noir fumé, liseré d'or) sur toute l'interface.
+  - [ ] L'écriture des titres et des textes : la personne choisit sur la page (provisoire : Texturina et Mulish).
   - [ ] Le boss de l'Horlogerie, d'autres boss pour le Cirque et leurs mini-boss (à inventer avec la personne).
   - [ ] Leur difficulté (à régler en jouant) et la coop.
   - [ ] Les autres idées de `docs/IDEES_GRAPHIQUES.md` : la personne choisit.

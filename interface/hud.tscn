@@ -41,7 +41,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("32_touche")
 
-[node name="Plaque" type="Control" parent="."]
+[node name="Plaque" type="Control" parent="." groups=["sous_la_nuit"]]
 anchors_preset = 0
 offset_left = 12.0
 offset_top = 12.0
@@ -62,16 +62,16 @@ theme_override_font_sizes/font_size = 16
 mouse_filter = 2
 script = ExtResource("25_compteur")
 
-[node name="StatutsHeros" type="Control" parent="."]
+[node name="StatutsHeros" type="Control" parent="." groups=["sous_la_nuit"]]
 anchors_preset = 0
 offset_left = 332.0
-offset_top = 28.0
+offset_top = 46.0
 offset_right = 512.0
-offset_bottom = 104.0
+offset_bottom = 122.0
 mouse_filter = 2
 script = ExtResource("29_statuts_heros")
 
-[node name="BarreBoss" type="Control" parent="."]
+[node name="BarreBoss" type="Control" parent="." groups=["sous_la_nuit"]]
 visible = false
 anchors_preset = 0
 offset_left = 508.0
@@ -81,7 +81,7 @@ offset_bottom = 68.0
 mouse_filter = 2
 script = ExtResource("28_barre_boss")
 
-[node name="CompteurCombo" type="Control" parent="."]
+[node name="CompteurCombo" type="Control" parent="." groups=["sous_la_nuit"]]
 visible = false
 anchors_preset = 0
 offset_left = 512.0
@@ -347,6 +347,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("nuit")
 force = 0.9
+cache_le_hud = false
 
 [node name="Defilement" type="ScrollContainer" parent="EcranPause"]
 layout_mode = 1

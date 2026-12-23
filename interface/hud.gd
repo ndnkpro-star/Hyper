@@ -210,7 +210,7 @@ func _adapter_a_l_ecran() -> void:
 	# Écran étroit : les cartes et les colonnes du tableau s'empilent (« vertical »).
 	cartes.vertical = etroit
 	colonnes.vertical = etroit
-	# Titres en lettres gravées (thème Grimoire), larges : plus petits sur un écran étroit.
+	# Les titres sont larges : plus petits sur un écran étroit.
 	titre_niveau.add_theme_font_size_override("font_size", 44 if etroit else 60)
 	titre_fin.add_theme_font_size_override("font_size", 40 if etroit else 60)
 	# Le menu Pause (et son inventaire) prend la largeur de l'écran, sans dépasser.

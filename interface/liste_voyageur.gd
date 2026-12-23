@@ -2,7 +2,7 @@
 # La liste du Voyageur D.D (étape 272, demande du 11/12/2026) : la MÊME présentation que le
 # trésor de Midas (ListeMidas : cartes rangées par élément, pastilles en haut), mais pour
 # RETIRER des objets de ses parties (jusqu'à ObjetsRetires.MAXIMUM, voir ObjetsRetires).
-# Toucher une carte retire l'objet (cadre lumineux, « ✖ RETIRÉ ») ; la toucher encore le
+# Toucher une carte retire l'objet (cadre lumineux, « RETIRÉ ») ; la toucher encore le
 # remet. « Terminé » (ou Échap) ferme la liste.
 # Étape 281 (demande du 14/12/2026) : le bouton « Tout remettre en jeu » remet d'un coup tous les
 # objets retirés (ObjetsRetires.tout_remettre()) ; il est éteint quand aucun objet n'est retiré.

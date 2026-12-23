@@ -72,9 +72,10 @@ text = "Sorts"
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Armes" type="HBoxContainer" parent="Defilement/Centre/Panneau/Boite/PageArmes"]
+[node name="Armes" type="HFlowContainer" parent="Defilement/Centre/Panneau/Boite/PageArmes"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 8
 alignment = 1
 
 [node name="InfosArme" type="Label" parent="Defilement/Centre/Panneau/Boite/PageArmes"]
