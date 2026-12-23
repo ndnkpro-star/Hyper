@@ -100,8 +100,8 @@ static func _niveau(photographe: Node) -> void:
 		await _photo(photographe, "carte-%d-ecrasee" % etape)
 		carte._rebondir()
 		carte._choisir()
-	for i in 10:
-		await photographe.get_tree().process_frame
+	for i in 9:
+		await _attendre(photographe, 0.045)
 		await _photo(photographe, "vol-%02d" % i)
 
 

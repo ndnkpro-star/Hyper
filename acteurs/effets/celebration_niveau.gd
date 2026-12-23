@@ -20,9 +20,11 @@ const RAYON: float = 5.0
 const POUSSEE_PRES: float = 3.5
 const POUSSEE_LOIN: float = 1.2
 const HAUTEUR_COLONNE: float = 7.0
-const RAYON_COLONNE: float = 0.95
+const RAYON_COLONNE: float = 1.15
 const COULEUR: Color = Color(1.0, 0.8, 0.35)
-const RAYON_DE_LUMIERE: Shader = preload("res://systemes/visuel/rayon_lumiere.gdshader")
+## La première onde recouvre le sol (elle se voit même sur un sol clair), la seconde l'éclaire.
+const COULEUR_ONDE: Color = Color(1.0, 0.7, 0.16)
+const COLONNE_DE_LUMIERE: Shader = preload("res://systemes/visuel/colonne_lumiere.gdshader")
 
 # Les formes, faites une seule fois.
 static var _cylindre: CylinderMesh = null
@@ -82,11 +84,11 @@ func _ready() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_faire_les_formes()
 	# Un halo doré assez large, et un cœur presque blanc.
-	colonnes.append(_colonne(Color(COULEUR, 0.75)))
-	colonnes.append(_colonne(Color(1.0, 0.96, 0.82, 0.9)))
-	for i in 2:
-		ondes.append(_forme(_plaque, MateriauxEffets.image_anneau(), COULEUR, false))
-	flash = _forme(_carre, MateriauxEffets.image_ronde(), Color(1.0, 0.93, 0.7), true)
+	colonnes.append(_colonne(Color(COULEUR, 0.5)))
+	colonnes.append(_colonne(Color(1.0, 0.97, 0.86, 0.7)))
+	ondes.append(_forme(_plaque, MateriauxEffets.image_anneau(), COULEUR_ONDE, false, false))
+	ondes.append(_forme(_plaque, MateriauxEffets.image_anneau(), COULEUR, true, false))
+	flash = _forme(_carre, MateriauxEffets.image_ronde(), Color(1.0, 0.93, 0.7), true, true)
 	flash.position.y = 1.0
 	_lancer_les_etincelles()
 	_process(0.0)
@@ -145,16 +147,16 @@ static func _faire_les_formes() -> void:
 
 func _colonne(couleur: Color) -> MeshInstance3D:
 	var materiau := ShaderMaterial.new()
-	materiau.shader = RAYON_DE_LUMIERE
+	materiau.shader = COLONNE_DE_LUMIERE
 	materiau.set_shader_parameter(&"couleur", couleur)
 	materiau.set_shader_parameter(&"hauteur", HAUTEUR_COLONNE)
 	return _ajouter(_cylindre, materiau)
 
 
 func _forme(
-	forme: PrimitiveMesh, image: Texture2D, couleur: Color, face_camera: bool
+	forme: PrimitiveMesh, image: Texture2D, couleur: Color, additif: bool, face_camera: bool
 ) -> MeshInstance3D:
-	var materiau := MateriauxEffets.materiau_lumineux(image, couleur, true, face_camera)
+	var materiau := MateriauxEffets.materiau_lumineux(image, couleur, additif, face_camera)
 	var instance := _ajouter(forme, materiau)
 	if not face_camera:
 		instance.position.y = EffetPonctuel.HAUTEUR_SOL

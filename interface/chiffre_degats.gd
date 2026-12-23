@@ -38,7 +38,7 @@ const COULEUR_GROS_COUP: Color = Color(1.0, 0.8, 0.32)
 ## À partir de ces dégâts, l'étoile s'ouvre derrière le chiffre ; sa demi-largeur (m) ; et pas deux
 ## étoiles à moins de ce temps (ms) l'une de l'autre (attaques à plusieurs frappes).
 const DEGATS_ETOILE: float = 100.0
-const TAILLE_ETOILE: float = 1.5
+const TAILLE_ETOILE: float = 2.3
 const ECART_ETOILES: int = 180
 const COULEUR_ETOILE: Color = Color(1.0, 0.55, 0.12)
 ## Taille de police VRAIMENT utilisée (une seule) : la taille voulue se fait en agrandissant le
@@ -221,7 +221,7 @@ static func _etoile_partagee() -> ArrayMesh:
 			var angle := TAU * angle_et_rang / branches
 			var pointe := angle_et_rang % 2 == 0
 			# Les pointes de gauche et de droite sont plus longues que celles du haut et du bas.
-			var longueur := (1.0 if absf(cos(angle)) > 0.5 else 0.62) if pointe else 0.2
+			var longueur := (1.0 if absf(cos(angle)) > 0.5 else 0.68) if pointe else 0.3
 			points.append(Vector3(cos(angle), sin(angle), 0.0) * longueur)
 			couleurs.append(COULEUR_ETOILE if pointe else COULEUR_GROS_COUP)
 		points.append(Vector3.ZERO)

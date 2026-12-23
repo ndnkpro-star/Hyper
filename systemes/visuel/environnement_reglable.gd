@@ -12,6 +12,8 @@ extends WorldEnvironment
 
 ## Le noir et blanc du coup final est aussi plus contrasté (en plus, au plus fort).
 const CONTRASTE_NOIR_ET_BLANC: float = 0.35
+## ... et un peu plus sombre (part de luminosité en moins).
+const OMBRE_NOIR_ET_BLANC: float = 0.14
 
 # L'environnement qu'on a déjà réglé (une copie), et les valeurs du lieu avant notre réglage.
 var environnement_regle: Environment = null
@@ -68,7 +70,10 @@ func _appliquer() -> void:
 	)
 	# Rien à changer et rien de réglé par le lieu : on laisse les réglages éteints (moins de calculs).
 	reglage.adjustment_enabled = ajustement_du_lieu or change or gris > 0.0
-	reglage.adjustment_brightness = luminosite_du_lieu * Options.luminosite
+	# (Un peu plus sombre en noir et blanc : un sol clair ne devient pas tout blanc.)
+	reglage.adjustment_brightness = (
+		luminosite_du_lieu * Options.luminosite * (1.0 - OMBRE_NOIR_ET_BLANC * gris)
+	)
 	reglage.adjustment_contrast = (
 		contraste_du_lieu * Options.contraste * (1.0 + CONTRASTE_NOIR_ET_BLANC * gris)
 	)
