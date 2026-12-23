@@ -34,7 +34,8 @@ const ESSENCE := Color(0.5, 0.86, 1.0)
 
 ## Les nombres d'une description, avec leur unité : « +20 % », « 3 s », « 6 coups », « 3e ».
 const NOMBRES: String = "(?:[+×−-] ?)?\\d+(?:[ \\x{00A0}]\\d{3})*(?:[.,]\\d+)?" \
-	+ "(?: ?%|(?:(?:er|re|e)| (?:PV|or|s|m|min|coups?|dégâts|fois|cumuls?|charges?|secondes?))" \
+	+ "(?:[ \\x{00A0}]?%|(?:(?:er|re|e)" \
+	+ "| (?:PV|or|s|m|min|coups?|dégâts|fois|cumuls?|charges?|secondes?))" \
 	+ "(?![a-zA-Zéèêàâîôûùç]))?"
 
 static var _nombres: RegEx = null
@@ -53,8 +54,9 @@ static func police_titres() -> Font:
 static func nombres_en_or(texte: String) -> String:
 	if _nombres == null:
 		_nombres = RegEx.create_from_string(NOMBRES)
-	# Un crochet du texte ne doit pas être pris pour une balise.
-	var propre := texte.replace("[", "[lb]")
+	# Un crochet du texte ne doit pas être pris pour une balise. Une espace insécable avant « % » :
+	# le nombre et son signe restent sur la même ligne.
+	var propre := texte.replace("[", "[lb]").replace(" %", "\u00A0%")
 	return _nombres.sub(propre, "[b][color=#%s]$0[/color][/b]" % DORE.to_html(false), true)
 
 
