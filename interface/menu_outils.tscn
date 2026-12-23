@@ -41,7 +41,6 @@
 [ext_resource type="PackedScene" uid="uid://cyrc8is5rdw8r" path="res://acteurs/ennemis/porte_dalle.tscn" id="39_ennemi"]
 [ext_resource type="PackedScene" uid="uid://yiia7nsg41ye" path="res://acteurs/ennemis/phoque_belier.tscn" id="40_ennemi"]
 [ext_resource type="PackedScene" uid="uid://c05x25bw4bop3" path="res://acteurs/ennemis/marche_noir_boss.tscn" id="41_ennemi"]
-[ext_resource type="PackedScene" uid="uid://d0mnunt6t1rby" path="res://acteurs/pnj/marche_noir_duel.tscn" id="42_duel"]
 [ext_resource type="PackedScene" uid="uid://dje7ucbheo8l2" path="res://acteurs/ennemis/soldat_cle.tscn" id="50_ennemi"]
 [ext_resource type="PackedScene" uid="uid://drm63lu2kq75p" path="res://acteurs/ennemis/garde_cuivre.tscn" id="51_ennemi"]
 [ext_resource type="PackedScene" uid="uid://pj62xatjq6k8" path="res://acteurs/ennemis/arbaletrier.tscn" id="52_ennemi"]
@@ -62,7 +61,7 @@ ennemis = Array[PackedScene]([ExtResource("4_ennemi"), ExtResource("5_ennemi"), 
 catalogue_elements = ExtResource("2_elements")
 catalogue_tresors = ExtResource("3_tresors")
 catalogue_sorts = ExtResource("24_sorts")
-coffres = Array[PackedScene]([ExtResource("21_coffre"), ExtResource("22_coffre"), ExtResource("25_coffre"), ExtResource("26_parieur"), ExtResource("27_frere_de_sang"), ExtResource("28_marche_noir"), ExtResource("29_loterie"), ExtResource("42_duel")])
+coffres = Array[PackedScene]([ExtResource("21_coffre"), ExtResource("22_coffre"), ExtResource("25_coffre"), ExtResource("26_parieur"), ExtResource("27_frere_de_sang"), ExtResource("28_marche_noir"), ExtResource("29_loterie")])
 
 [node name="Fond" type="ColorRect" parent="."]
 anchors_preset = 15

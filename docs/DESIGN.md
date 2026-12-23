@@ -1918,12 +1918,10 @@ héros :
     projette à **5 m**. Pendant le vol : statut **Projeté** (sonné). Les **boss, mini-boss et morceaux de boss** ne sont
     ni attrapés ni projetés, **sauf si le coup les achève** (leur corps vole alors jusqu'au 1er mur) et, depuis
     l'étape 440, **sauf si le boss est étourdi**.
-  - **🪙 Duel du Marché noir (étape 407)** : après **15 salles parfaites** dans la partie (7 avant l'étape 427 ; pas forcément d'affilée), la
-    seule porte suivante mène à la salle « Le Marché noir » (même avant le boss ; une seule fois par partie ; jamais en
-    coop ; ne compte pas comme une salle ; jamais de M le Maudit). Le PNJ du marché noir est au milieu ; en lui parlant :
-    3 boîtes de dialogue « … », « … », « !!! » puis le combat. **Le Marché noir** : **6000 PV** (fixes, pas renforcés par
-    la difficulté ; ses dégâts, eux, suivent la salle), jamais en colère, **pas de sortie tant qu'il vit**. Butin quand il
-    tombe : **comme M le Maudit** (choix de la personne : rangée de coffres, puis 3 bonus généraux), puis les portes.
+  - **🪙 Le Marché noir (étape 407)** : depuis l'étape 477 (demande du 23/12/2026), il est **uniquement le boss du Cirque des
+    cauchemars**, le dernier combat de la partie. **Son duel est retiré** (une salle proposée après 15 salles parfaites, étapes 407 à
+    476), avec son PNJ et ses trois « … ». **12 000 PV** tout rond (ni les + 20 % des boss, ni la difficulté ; ses dégâts, eux,
+    suivent la salle). Il s'énerve à la moitié de ses PV. (Le **marchand** du marché noir, qui vend à 300 or, reste.)
     - **Ouverture** : il lance **Boule de feu niv. 3** (il s'envole, tirs du ciel annoncés au sol). Étape 408 (demande
       du 19/12/2026, « plus théâtral ») : il s'envole **2 fois plus haut** (3,2 m), fait tomber **8 tirs** (3 + 5) et
       reste en l'air jusqu'à ce que le dernier soit tombé ; **en l'air (au-dessus de 1 m) il est hors d'atteinte** :
@@ -1941,8 +1939,9 @@ héros :
       surgissent devant le héros pour le ralentir ; puis rochers et pierre disparaissent.
     - **Kirin 2 canalisé 10 s** : des **orbes d'eau rouges** naissent au hasard dans la salle et volent vers lui ; une orbe
       qui touche le héros lui retire **5 PV**. Choix de la personne : une orbe attrapée est **remplacée** pour qu'il en
-      arrive quand même **50**. À 50 orbes (ou au bout des 10 s) : **foudroiement** → le héros **meurt** (sauf
-      invincible). Une **barre de break violette** apparaît sous lui : **2000 dégâts** pendant la canalisation la brisent
+      arrive quand même **100** (50 avant l'étape 414). À 100 orbes (ou au bout des 10 s) : **foudroiement** → **300 dégâts**,
+      tels quels : ni bonus, ni réduction, ni esquive (étape 477 ; avant, il mourait). Le combat continue, et un autre Kirin vient
+      après 4 actions. Une **barre de break violette** apparaît sous lui : **3000 dégâts** (2000 avant l'étape 477) la brisent
       → « BREAK ! », le sort s'arrête et il est **étourdi 3 s fixes** (il ne peut pas être étourdi pendant la canalisation).
     - **Réglages de l'étape 414 (demande du 20/12/2026)** :
       - **Ruée d'orage** (après la pierre traqueuse) : la ruée a **toujours la portée pour toucher le héros** (elle va
@@ -1999,7 +1998,7 @@ héros :
     Vampire « La lune est rouge », Dame aux Cierges « Toutes les flammes s'éteignent », Loup-garou « La bête prend le
     dessus », Valseuse « Le blizzard entre en piste », Roi des cendres « Que tout brûle ! », Serpent « Une tête ne
     suffit plus ». Les mini-boss gardent l'annonce simple ; pas en coop. M le Maudit ne s'énerve pas ; le
-    Marché noir seulement au Cirque (étape 476 : « Les projecteurs sont à moi ! »), pas en duel.
+    Marché noir, lui, s'énerve depuis l'étape 476 (« Les projecteurs sont à moi ! »).
   - **Salles + 30 % (étape 443)** : la **longueur et la largeur** de toutes les salles sont multipliées par 1,3 (antichambre,
     fontaine et arènes de boss comprises ; au mètre près). Les piliers gardent leur grosseur, les murets s'allongent.
     Les attaques des boss qui dépendent de la salle suivent : Loup-garou (cercle de 10 m, ruée de 20 m), Dame aux Cierges
@@ -2058,17 +2057,15 @@ héros :
     - **Le Cirque vaincu, « Partie terminée »** (étape 473, demande du 22/12/2026) : l'écran de fin, avec la prime de victoire. Les
       mondes normaux qui restaient ne viennent plus. Après le boss du Volcan, le passage s'ouvre aussi ;
     - **Le boss du Cirque : le Marché noir** (étape 475, demande du 23/12/2026 : « l'un des boss du monde », d'autres pourront
-      s'ajouter). Le vaincre termine la partie. Choix de Claude : il apparaît tout seul, comme les autres boss (sans les trois
-      « … » du duel), avec son entrée en scène ; mêmes attaques qu'en duel ; **7200 PV** (6000 × 1,2, la règle des boss de monde) ;
-      les **projecteurs restent allumés** dans son arène, avec leur propre règle (voir plus bas). Son arène est plus
-      grande que celle du duel : à plus de 7 m du héros, il s'approche avant d'agir (3,5 s au plus), pour rester à l'écran
-      même sur un téléphone tenu debout ;
+      s'ajouter). Le vaincre termine la partie. Il apparaît tout seul, comme les autres boss, avec son entrée en scène ;
+      **12 000 PV** (étape 477 ; 7200 avant). Choix de Claude : les **projecteurs restent allumés** dans son arène, avec leur
+      propre règle (voir plus bas) ; à plus de 7 m du héros, il s'approche avant d'agir (3,5 s au plus), pour rester à
+      l'écran même sur un téléphone tenu debout ;
     - la salle du boss compte : finie sans être touché, elle peut être la 14e ;
     - tant que l'Horlogerie n'a **pas de boss**, sa 8e salle ouvre directement le portail du Cirque (pas de coffre ni de bonus de
       boss) ;
     - leurs ennemis ne sont **jamais plus faibles** que ceux des mondes déjà traversés (PV, dégâts, expérience) ;
-    - une fois par partie ; **jamais en coop** ; annonce violette à la 14e, compte « x / 14 » dans le menu Pause ;
-    - le duel du Marché noir (15 salles parfaites) reste possible, aussi dans ces mondes : dans ce cas, ni tapis ni projecteurs.
+    - une fois par partie ; **jamais en coop** ; annonce violette à la 14e, compte « x / 14 » dans le menu Pause.
   - On peut toujours les **visiter** : hub → salle d'essai → pupitre → « Visiter un monde à part » (8 salles, le boss s'il y en a un, puis une porte
     vers le hub : pas d'écran de fin ni de prime de victoire, la visite ne fait pas gagner la partie).
   - **Encore à inventer ensemble** : le boss de l'Horlogerie, d'autres boss pour le Cirque, et leurs mini-boss.
@@ -2098,7 +2095,7 @@ héros :
     chaque ennemi), **à parts égales**. Les 3 projecteurs se mettent à la **suivre**, et elle fait **+ 30 % de dégâts** jusqu'au tirage
     suivant. Passer dans la lumière d'un autre ne donne plus rien.
   - **Contre le Marché noir** : la Vedette est **toujours le héros**. À la moitié de ses PV, il **s'énerve** (cinématique « Les projecteurs
-    sont à moi ! ») : les projecteurs le suivent, lui, jusqu'à la fin du combat. Le duel ne change pas.
+    sont à moi ! ») : les projecteurs le suivent, lui, jusqu'à la fin du combat.
   - Choix de Claude : le 1er tirage a lieu 1 s après l'arrivée des premiers ennemis ; si la Vedette est vaincue, les projecteurs se
     promènent sans bonus pour personne jusqu'au tirage suivant ; pas de tirage sans ennemi ; énervé, le Marché noir ne va
     pas plus vite (son bonus, c'est la lumière) ; sa colère attend la fin de son action (envol, Kirin 2, étourdissement).

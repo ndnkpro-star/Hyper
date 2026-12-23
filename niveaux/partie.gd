@@ -86,10 +86,6 @@ const DUREE_OUVERTURE_MONDE: float = 0.4
 ## Doxe (donnees/salles/antichambre.tres). Pas d'ennemis ; elle ne compte pas dans les salles.
 ## Vide = on entre tout de suite dans le donjon.
 @export var type_antichambre: TypeSalle
-## Le duel du Marché noir (étape 407) : proposé seul, une fois par partie, quand le joueur a fait
-## « salles_parfaites_pour_duel » salles parfaites (jamais en coop).
-@export var type_duel_marche_noir: TypeSalle
-@export var salles_parfaites_pour_duel: int = 15
 ## Les mondes à part (étape 471 ; Jeu.MONDES_A_PART : l'Horlogerie, puis le Cirque) : avec ce nombre
 ## de salles parfaites dans la partie, ils viennent juste après le boss du monde en cours (jamais en
 ## coop). Pour essayer : mets 1 ici, le temps du test.
@@ -142,8 +138,6 @@ var plans_recents: Array[PackedScene] = []
 # dans ce monde.
 var salle_loterie: int = 0
 var loterie_visitee: bool = false
-# Le duel du Marché noir a déjà été proposé (une fois par partie).
-var duel_visite: bool = false
 # Les mondes à part, chargés d'avance (_charger_les_mondes_a_part), et : ont-ils été ajoutés à la
 # partie (une seule fois) ?
 var mondes_a_part: Array[Monde] = []
@@ -302,17 +296,14 @@ func _modeles_du_monde() -> Array[DescriptionModele]:
 
 
 func _entrer_dans_salle(type: TypeSalle) -> void:
-	# L'antichambre ne compte pas : la 1re salle du donjon reste la « salle 1 ». Le duel du
-	# Marché noir non plus (une salle en plus, entre deux salles).
-	var compte := type != type_antichambre and type != type_duel_marche_noir
+	# L'antichambre ne compte pas : la 1re salle du donjon reste la « salle 1 ».
+	var compte := type != type_antichambre
 	if compte:
 		numero_salle += 1
 	type_actuel = type
 	maudit_tente = false
 	if type == type_loterie:
 		loterie_visitee = true
-	if type == type_duel_marche_noir:
-		duel_visite = true
 	portes.clear()
 	# 1. On retire l'ancienne salle (avec ses portes), et les pièges posés par le joueur.
 	for ancienne in conteneur_salle.get_children():
@@ -351,7 +342,7 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	# Un événement de salle ? (une maison de monstres, une fois sur vingt...)
 	evenement_actuel = _tirer_evenement(type)
 	salle_actuelle.evenement = evenement_actuel
-	if compte or type == type_duel_marche_noir:
+	if compte:
 		Statistiques.noter_salle(numero_salle, type == monde.type_boss, _nom_salle())
 	if evenement_actuel != null and evenement_actuel.avec_mini_boss:
 		salle_actuelle.mini_boss = monde.mini_boss
@@ -364,9 +355,6 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	# Les couleurs du monde (le Glacier : sol et murs de glace...).
 	if monde.regle != null:
 		salle_actuelle.graine_regle = hasard.randi()
-		# (Rien au sol pendant le duel du Marché noir : son combat est déjà bien rempli.)
-		if type == type_duel_marche_noir:
-			salle_actuelle.graine_regle = Monde.SANS_REGLE
 	monde.habiller(salle_actuelle)
 	conteneur_salle.add_child(salle_actuelle)
 	salle_actuelle.vague_lancee.connect(_quand_vague_lancee)
@@ -395,8 +383,6 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 func _titre_salle() -> String:
 	if type_actuel == type_antichambre:
 		return "%s, avant %s" % [type_actuel.nom, monde.nom]
-	if type_actuel == type_duel_marche_noir:
-		return "%s · %s" % [monde.nom, type_actuel.nom]
 	if type_actuel == monde.type_boss:
 		return "%s : %s !" % [monde.nom, type_actuel.nom]
 	var titre := "%s · Salle %d / %d · %s" % [
@@ -449,11 +435,6 @@ func _quand_vague_lancee(numero: int, total: int) -> void:
 
 func _quand_salle_terminee() -> void:
 	Reseau.serveur_salle_terminee()
-	# Le duel du Marché noir : la salle n'a pas de vagues, mais ses portes n'apparaissent qu'une
-	# fois le Marché noir vaincu (finir_le_duel, appelée par le PNJ du duel).
-	if type_duel_marche_noir != null and type_actuel == type_duel_marche_noir:
-		_afficher("%s : parle au Marché noir..." % _titre_salle())
-		return
 	# Finie sans perdre un PV ? « Salle parfaite ! » (étape 279).
 	var parfaite := salles_parfaites.terminer(joueur, hud)
 	if parfaite and salles_parfaites.total == salles_parfaites_pour_mondes_a_part \
@@ -488,8 +469,7 @@ func _quand_salle_terminee() -> void:
 
 
 # Quels types derrière les portes ? Le boss à la fin du monde (ou la fin du monde, s'il n'a pas
-# encore de boss), sinon 2 salles au hasard (avec parfois une salle spéciale ou la Loterie) ; et le
-# duel du Marché noir, seul, s'il est mérité.
+# encore de boss), sinon 2 salles au hasard (avec parfois une salle spéciale ou la Loterie).
 func _ouvrir_les_portes_suivantes() -> void:
 	var types: Array[TypeSalle] = []
 	var fin_du_monde := numero_salle >= monde.nombre_salles
@@ -501,8 +481,6 @@ func _ouvrir_les_portes_suivantes() -> void:
 		_ajouter_salles_speciales(types)
 		_proposer_loterie(types)
 		_afficher("Salle terminée ! Choisis une porte.")
-	if _proposer_duel(types):
-		_afficher("Salle terminée ! Le Marché noir t'attend...")
 	types_portes = types
 	ouvrir_portes()
 
@@ -607,19 +585,6 @@ func _proposer_loterie(types: Array[TypeSalle]) -> void:
 		types.append(type_loterie)
 	else:
 		types[types.size() - 1] = type_loterie
-
-
-# Le duel du Marché noir (étape 407) : après « salles_parfaites_pour_duel » salles parfaites
-# dans la partie, c'est la SEULE porte (même avant le boss : il viendra après). Une fois par
-# partie, jamais en coop. Vrai s'il est proposé.
-func _proposer_duel(types: Array[TypeSalle]) -> bool:
-	if type_duel_marche_noir == null or duel_visite or Reseau.en_coop():
-		return false
-	if salles_parfaites.total < salles_parfaites_pour_duel:
-		return false
-	types.clear()
-	types.append(type_duel_marche_noir)
-	return true
 
 
 # Les portes de la salle disparaissent (M le Maudit, combat du Parieur...).
@@ -837,7 +802,7 @@ func _partir_par_la_porte(type: TypeSalle) -> void:
 # ni dans une salle où se trouve une fontaine.
 func _le_maudit_surgit() -> bool:
 	if maudit_tente or scene_maudit == null or type_actuel == monde.type_boss \
-		or type_actuel == type_antichambre or type_actuel == type_duel_marche_noir:
+		or type_actuel == type_antichambre:
 		return false
 	if _salle_a_une_fontaine():
 		return false
@@ -898,21 +863,7 @@ func recompenser_maudit(lieu: Vector3) -> void:
 	hud.offrir_bonus_general()
 
 
-# Le Marché noir est vaincu (MarcheNoirDuel, étape 407) : la salle est finie. Le même butin que
-# M le Maudit, 3 bonus généraux au choix, puis les portes.
-func finir_le_duel(lieu: Vector3) -> void:
-	Ressenti.ralenti_final()
-	await get_tree().create_timer(1.0).timeout
-	if joueur.est_mort or not is_instance_valid(salle_actuelle):
-		return
-	Amelioration.notifier_salle_terminee(joueur)
-	_poser_le_butin(lieu)
-	_ouvrir_les_portes_suivantes()
-	_afficher("Le Marché noir est vaincu ! Ouvre ses coffres.")
-	hud.offrir_bonus_general()
-
-
-# Le butin de M le Maudit et du Marché noir (étape 198) : un coffre au trésor, un trésor de
+# Le butin de M le Maudit (étape 198) : un coffre au trésor, un trésor de
 # Midas (au milieu) et un coffre de statistique, côte à côte, là où il est tombé.
 func _poser_le_butin(lieu: Vector3) -> void:
 	var butin: Array[PackedScene] = []

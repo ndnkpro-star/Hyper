@@ -1045,20 +1045,16 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   ni morceaux de boss SAUF vaincus, dont le corps vole sans physique jusqu'au 1er mur). Boule de feu (3 niveaux) 4 m ;
   `RueeOrage` : `prise` (1er ennemi, traîné à `DISTANCE_PRISE` devant le héros), `projection_fin` 5 m.
   `Attaque.imparable` → `Coup.imparable` : `Joueur.recevoir_coup` ne tente alors ni `Substitution.tenter` ni `BouclierAme.absorber`.
-  Duel du Marché noir (étape 407 ; le même boss est aussi celui du Cirque depuis l'étape 475, sans le PNJ ni le dialogue) : `Partie.type_duel_marche_noir` (`donnees/salles/duel_marche_noir.tres`, `scene_pnj` =
-  `acteurs/pnj/marche_noir_duel.tscn`, `MarcheNoirDuel` : 3 répliques puis `scene_boss`), `salles_parfaites_pour_duel` (7,
-  compte `SallesParfaites.total`, pas la série), `duel_visite` ; `partie._ouvrir_les_portes_suivantes()` (portes normales)
-  puis `_proposer_duel(types)` (remplace TOUTES les portes, même avant le boss ; jamais en coop) ; la salle ne compte pas,
-  pas de Maudit, `_quand_salle_terminee` n'ouvre rien : c'est `Partie.finir_le_duel(lieu)` (appelé à la mort du boss) qui
-  donne le butin (`_poser_le_butin(lieu)`, partagé avec `recompenser_maudit`), les portes et 3 bonus généraux.
-  Boss = `MarcheNoirBoss extends Boss` (`acteurs/ennemis/marche_noir_boss.gd/.tscn`, 6000 PV FIXES, groupe `BarreBoss.GROUPE`,
+  Le Marché noir (étape 407 ; SEULEMENT boss du Cirque depuis l'étape 477 : le duel, son PNJ `MarcheNoirDuel` et sa salle sont
+  RETIRÉS, ne pas les recréer ; le marchand `marche_noir.gd` reste).
+  Boss = `MarcheNoirBoss extends Boss` (`acteurs/ennemis/marche_noir_boss.gd/.tscn`, 12 000 PV EXACTS : son `renforcer_vie()` ne fait rien ; groupe `BarreBoss.GROUPE`,
   `Action` COMBO / PIERRE / BOULE_DE_FEU / MUR, Kirin après `ACTIONS_AVANT_KIRIN` (4), ETOURDI ignoré pendant Kirin,
   `_quand_points_changent` → barre de break) ; effets : `MurPierre` (`acteurs/effets/mur_pierre.gd`, StaticBody3D 3 m, groupe
   `MurPierre.GROUPE` + `FrappeAuSol.GROUPE_FRAPPABLES`, `creer()`, `frapper()`, `eclater(...)`) posé sur `LanceurSort.sort_lance`
   (sort à projectile, pas à effet) ; `PierreTraqueuse` (80 % de la vitesse du héros, statut `petrifie.tres` posé DIRECTEMENT,
   callables `quand_touche` / `quand_finie`, rochers `RocherMeteore`) ; `KirinMarcheNoir` (`acteurs/effets/kirin_marche_noir.gd` :
-  50 orbes rouges remplacées si attrapées, 5 PV chacune, foudroiement mortel, `ajouter_degats()` → break à 2000, `quand_brise`).
-  Pas encore de coop pour ce boss (le duel n'est jamais proposé en coop).
+  100 orbes rouges remplacées si attrapées, 5 PV chacune, `DEGATS_FOUDROIEMENT` 300 tels quels, `ajouter_degats()` → break à `SEUIL_BREAK` 3000, `quand_brise`).
+  Pas encore de coop pour ce boss (ni pour le Cirque).
   Étape 408 : envol de sa Boule de feu niv. 3 = `hauteur_vol` 3,2, `nombre_tirs` 8, phase active finie par `_tirer_du_ciel()`
   (durée de la scène = sécurité) ; `en_l_air()` (> `HAUTEUR_HORS_D_ATTEINTE`) → `peut_etre_touche()` faux et `recevoir_coup`
   ignoré ; le nœud `statuts` monte avec lui.
@@ -1217,14 +1213,14 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Étape 471 : `Partie.salles_parfaites_pour_mondes_a_part` (14, `SallesParfaites.total`) → au boss vaincu,
   `_ajouter_les_mondes_a_part()` les met dans une COPIE de `mondes` après `index_monde`, À LA PLACE des mondes qui restaient
   (étape 473 : le Cirque fini = `_gagner_la_partie()`, titre « Partie terminée ») (chargés d'avance en entrant chez le
-  boss ; jamais en coop ni en visite). Boss du Cirque (étape 475) = `marche_noir_cirque.tscn` (scène héritée de
-  `marche_noir_boss.tscn` = le duel ; `donnees/salles/cirque/boss.tres` : en ajouter un autre = l'ajouter à la liste `ennemis`). Horlogerie : `type_boss` vide → `_ouvrir_la_sortie()` (appelé par
+  boss ; jamais en coop ni en visite). Boss du Cirque (étape 475) = `marche_noir_boss.tscn`
+  (`donnees/salles/cirque/boss.tres` : en ajouter un autre = l'ajouter à la liste `ennemis`). Horlogerie : `type_boss` vide → `_ouvrir_la_sortie()` (appelé par
   `ouvrir_portes()` quand `types_portes` est vide) = portail suivant ; dès que `type_boss` est rempli, le boss est proposé. EN VISITE,
   un boss vaincu passe aussi par `_ouvrir_la_sortie()` (porte vers le hub), JAMAIS par `_gagner_la_partie()` (sa prime d'Essence se
   gagnerait sans jouer la partie) ; `mini_boss` encore vides. Un `Ennemi` peut être créé SANS entrer dans le jeu (`Partie._modeles_du_monde()`, Zango) : il ne fabrique
   jamais de nœud en dehors de `_ready()` (pas de `var x := UnNoeud.new()`), sinon ce nœud reste perdu en mémoire (« orphelins » de
   la vérification). `_reglage_du_monde(nom)` = le plus fort des
-  mondes traversés. `Monde.SANS_REGLE` = pas de tapis ni de projecteurs (duel du Marché noir). Zango les ajoute à son bestiaire.
+  mondes traversés. Zango les ajoute à son bestiaire.
   RÈGLE D'UN MONDE : `Monde.regle` = `RegleMonde` (`systemes/partie/regle_monde.gd` : `installer(salle, graine)`, `sols_de(salle)`) →
   `RegleTapis` / `RegleProjecteurs`. Sol qui bouge : `SolMouvant` (`niveaux/commun/`, static `transporter(corps, delta)` = héros, ennemis,
   alliés ; `vitesse_sous(point)` = tirs ; `foudroyer(point)`) ; bases `TapisRoulant`, `GrandeRoue`. Projecteurs (étape 476) : `TirageVedette`

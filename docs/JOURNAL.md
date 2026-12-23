@@ -7709,3 +7709,30 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
    s'écrit au-dessus de lui. Quand c'est toi, un carré doré se vide en 30 s à droite de ta barre de vie.
 5. Porte « Le boss » : les lumières te suivent. À la moitié de ses PV, le Marché noir rugit et elles passent sur lui.
 6. Pour voir plusieurs tirages vite : `donnees/mondes/regle_projecteurs.tres`, **Duree Vedette** à **5**. **Remets 30** (et 8 salles).
+
+---
+
+## Étape 477 : le Marché noir, seulement au Cirque (23/12/2026)
+
+**Ce qu'on a fait**
+- Le duel du Marché noir est retiré : on ne le combat plus qu'à la fin du Cirque des cauchemars.
+- Il a 12 000 PV. Son Kirin fait 300 dégâts au lieu de tuer, et il faut 3000 dégâts pour l'interrompre.
+
+**Notions apprises**
+- **Retirer, c'est aussi du travail** : le duel était cité à une vingtaine d'endroits (la partie, le menu des outils, le bestiaire, le
+  Lexique...). On cherche son nom dans tout le projet, on enlève chaque mention, puis on cherche encore pour vérifier qu'il n'en reste
+  aucune. Un bout oublié, c'est une erreur à l'ouverture du jeu.
+- **Deux versions n'en font plus qu'une** : la scène du Cirque (`marche_noir_cirque.tscn`) n'existait que pour être différente du duel.
+  Sans duel, elle ne sert plus : ses 4 réglages sont passés dans `marche_noir_boss.tscn`.
+- **Remplacer une fonction** : la salle donne 20 % de PV en plus à tous les boss, avec `renforcer_vie()`. Le Marché noir a sa propre
+  version de cette fonction, qui ne fait rien (`pass`) : ses PV restent exactement ceux de sa fiche. Le bestiaire de Zango appelle
+  maintenant la même fonction : il affiche toujours le vrai nombre.
+- **Une constante** : `DEGATS_FOUDROIEMENT = 300.0` et `SEUIL_BREAK = 3000.0` sont écrits une seule fois, en haut de
+  `kirin_marche_noir.gd`. Pour les régler, on change ce seul endroit.
+
+**Comment tester (éditeur Godot)**
+1. Ferme Godot, fais le Pull, rouvre Godot.
+2. Le plus rapide : hub → salle d'essai → pupitre → « Marche Noir Boss » dans la liste des ennemis. Après 4 actions, il lance Kirin.
+3. Laisse-le finir : « Foudroiement ! 300 ». Dans la salle d'essai, donne-toi d'abord des bonus de vie (Vigueur) pour y survivre.
+4. Le vrai combat : `donnees/mondes/cirque.tres`, **Nombre Salles** à **1**, puis pupitre → « Visiter un monde à part » → le Cirque.
+   **Remets 8** ensuite.

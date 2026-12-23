@@ -184,7 +184,10 @@ attaque_onde = null
 attaque_invocation = null
 creatures = Array[PackedScene]([])
 nom_annonce = "Le Marché noir"
-seuil_colere = 0.0
+seuil_colere = 0.5
+acceleration_colere = 1.0
+couleur_colere = Color(0.95, 0.16, 0.4, 1)
+phrase_colere = "Les projecteurs sont à moi !"
 nom_bestiaire = "Le Marché noir"
 attaques_combo = Array[ExtResource("3_attaque")]([SubResource("Attaque_entaille"), SubResource("Attaque_revers"), SubResource("Attaque_estoc")])
 attaque_pierre = SubResource("Attaque_pierre")
@@ -209,7 +212,7 @@ mesh = SubResource("CapsuleMesh_marche")
 transform = Transform3D(0.6, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.45)
 
 [node name="PointsDeVie" parent="."]
-maximum = 6000.0
+maximum = 12000.0
 
 [node name="Statuts" parent="."]
 hauteur_textes = 2.6

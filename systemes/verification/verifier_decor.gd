@@ -594,6 +594,7 @@ func _essayer_la_fin_de_la_partie() -> void:
 	await _attendre_le_changement(partie)
 	await _attendre(DUREE_ENTREE_BOSS)
 	await _essayer_la_colere_au_cirque()
+	await _essayer_son_kirin(partie.get("joueur"))
 	var hud: Object = partie.get("hud")
 	partie.set("en_visite", true)
 	partie.call("_quand_salle_terminee")
@@ -702,6 +703,31 @@ func _essayer_la_colere_au_cirque() -> void:
 	_dire_la_vedette("boss énervé après %.1f s, jeu figé = %s" % [attente, get_tree().paused])
 	await _attendre(DUREE_COLERE)
 	_dire_la_vedette("combat repris, jeu figé = %s" % get_tree().paused)
+
+
+# Le Kirin du Marché noir (étape 477) : ce que son foudroiement retire à un héros qui a 1000 PV,
+# puis le nombre de dégâts (par paquets de 100) qu'il faut pour remplir sa barre de break.
+func _essayer_son_kirin(heros: Node) -> void:
+	var boss := get_tree().get_first_node_in_group(&"ennemis")
+	if boss == null or heros == null:
+		return
+	var vie: Object = heros.get("points_de_vie")
+	vie.set("maximum", 1000.0)
+	vie.set("actuels", 1000.0)
+	boss.call("_canaliser_kirin")
+	await _attendre(0.3)
+	var avant: float = vie.get("actuels")
+	(boss.get("kirin") as Object).call("_foudroyer")
+	printerr("VERIF Kirin du Marché noir : le héros passe de ", avant, " à ", vie.get("actuels"),
+		" PV, mort = ", heros.get("est_mort"))
+	boss.call("_canaliser_kirin")
+	var degats := 0.0
+	while boss.get("kirin") != null and degats < 20000.0:
+		(boss.get("kirin") as Object).call("ajouter_degats", 100.0)
+		degats += 100.0
+	printerr("VERIF Kirin du Marché noir : brisé après ", degats, " dégâts, étourdi encore ",
+		boss.call("temps_etourdi"), " s")
+	await _attendre(1.0)
 
 
 # Une ligne : la vedette, ceux qui ont vraiment le bonus, et le projecteur le plus loin d'elle.

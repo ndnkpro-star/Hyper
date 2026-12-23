@@ -1,9 +1,0 @@
-[gd_scene format=3 uid="uid://c8onrmn6ptova"]
-
-[ext_resource type="PackedScene" uid="uid://c05x25bw4bop3" path="res://acteurs/ennemis/marche_noir_boss.tscn" id="1_marche_noir"]
-
-[node name="MarcheNoirCirque" instance=ExtResource("1_marche_noir")]
-seuil_colere = 0.5
-acceleration_colere = 1.0
-couleur_colere = Color(0.95, 0.16, 0.4, 1)
-phrase_colere = "Les projecteurs sont à moi !"

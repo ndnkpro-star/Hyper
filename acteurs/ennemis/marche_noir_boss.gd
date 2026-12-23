@@ -1,11 +1,8 @@
 # marche_noir_boss.gd
-# LE MARCHÉ NOIR (étape 407, demande du 19/12/2026). On le combat à deux endroits :
-# - en DUEL : après 15 salles parfaites, sa salle est la seule porte proposée ; le héros lui parle
-#   (« … », « … », « !!! ») et le combat commence. 6000 PV ;
-# - BOSS DU CIRQUE DES CAUCHEMARS (étape 475, demande du 23/12/2026, fiche
-#   donnees/salles/cirque/boss.tres) : il apparaît tout seul, comme les autres boss de monde.
-#   7200 PV (Salle.FACTEUR_VIE_BOSS).
-# Ses PV ne suivent pas la difficulté de la partie ; ses dégâts, si.
+# LE MARCHÉ NOIR (étape 407), le boss du CIRQUE DES CAUCHEMARS (étape 475, fiche
+# donnees/salles/cirque/boss.tres), le dernier combat de la partie. On ne le combat que là : le duel
+# d'avant (une salle proposée après 15 salles parfaites) a été retiré à l'étape 477.
+# 12 000 PV tout rond : ils ne suivent pas la difficulté de la partie ; ses dégâts, si.
 # Il fait des ACTIONS, l'une après l'autre (jamais deux fois la même d'affilée) :
 # - le COMBO : 3 coups de dague, de près ;
 # - la PIERRE TRAQUEUSE (PierreTraqueuse) : il la guide, immobile, et elle poursuit sa cible à
@@ -22,19 +19,17 @@
 #   les pierres partent vers lui (étape 412, MurPierre.retourner).
 # Les sorts et le combo complet comptent chacun pour UNE action. Après 4 actions, il canalise
 # KIRIN 2 pendant 10 s (KirinMarcheNoir) : des orbes d'eau rouges le rejoignent ; à 100, le héros
-# est foudroyé et meurt... sauf s'il remplit la BARRE DE BREAK (2000 dégâts pendant la
+# est foudroyé (300 dégâts)... sauf s'il remplit la BARRE DE BREAK (3000 dégâts pendant la
 # canalisation) : elle est brisée et il est étourdi 3 s tout rond. Pendant la canalisation, rien
 # d'autre ne peut l'étourdir.
 # À TOUT MOMENT : quand le héros lance un sort qui part en projectile, il fait sortir un MUR DE
 # PIERRE de 3 m entre eux (MurPierre), qui arrête le projectile.
-# AU CIRQUE (étape 476, scène marche_noir_cirque.tscn) : les projecteurs éclairent toujours le
-# héros ; à la moitié de ses PV, il s'énerve (la cinématique de colère) et les garde pour lui
-# jusqu'à la fin : + 30 % de dégâts pour celui qui a la lumière. En duel, il ne s'énerve pas
-# (seuil_colere à 0).
+# LES PROJECTEURS du Cirque (étape 476) éclairent toujours le héros ; à la moitié de ses PV, il
+# s'énerve (la cinématique de colère) et les garde pour lui jusqu'à la fin : + 30 % de dégâts pour
+# celui qui a la lumière.
 # MISE EN SCÈNE (étapes 409 et suivantes) : MiseEnSceneMarcheNoir, son nœud enfant (entrée en
 # scène où tout se fige, yeux violets...).
-# Jamais en coop (ni le duel ni le Cirque n'y sont proposés) ; un miroir ne pense pas, comme tout
-# boss.
+# Jamais en coop (le Cirque n'y est pas proposé) ; un miroir ne pense pas, comme tout boss.
 class_name MarcheNoirBoss
 extends Boss
 
@@ -49,9 +44,9 @@ const PAUSE_MIN: float = 0.5
 const PAUSE_MAX: float = 1.1
 ## Trop longtemps sans pouvoir donner son combo (le héros fuit) : il change d'action.
 const APPROCHE_MAX: float = 3.5
-## Boss du Cirque (étape 475) : l'arène est bien plus grande que celle du duel. Plus loin que cette
-## distance (m) du héros, il s'approche avant d'agir (APPROCHE_MAX secondes au plus) : il reste
-## ainsi à l'écran, même sur un téléphone tenu debout.
+## Son arène est grande (étape 475). Plus loin que cette distance (m) du héros, il s'approche avant
+## d'agir (APPROCHE_MAX secondes au plus) : il reste ainsi à l'écran, même sur un téléphone tenu
+## debout.
 const DISTANCE_POUR_AGIR: float = 7.0
 ## Il se place à cette distance (m) derrière son mur avant de le frapper.
 const RECUL_DEVANT_MUR: float = 1.3
@@ -158,11 +153,16 @@ func _ready() -> void:
 	_ecouter_les_sorts.call_deferred()
 	mise_en_scene = MiseEnSceneMarcheNoir.new()
 	add_child(mise_en_scene)
-	# call_deferred : une fois posé et tourné vers le héros (MarcheNoirDuel le fait après add_child).
+	# call_deferred : une fois posé à sa place (la salle le fait juste après add_child).
 	if presentation and not miroir:
 		mise_en_scene.presenter.call_deferred()
 	else:
 		mise_en_scene.allumer_les_yeux.call_deferred()
+
+
+# Ses PV sont exactement ceux de sa fiche (12 000, étape 477) : pas les + 20 % des autres boss.
+func renforcer_vie(_facteur: float) -> void:
+	pass
 
 
 func _physics_process(delta: float) -> void:
@@ -205,10 +205,9 @@ func _choisir_attaque(distance: float) -> Attaque:
 	return null
 
 
-# Boss du Cirque seulement : trop loin du héros, il marche d'abord vers lui (étape 475).
+# Trop loin du héros, il marche d'abord vers lui (étape 475).
 func _doit_s_approcher(distance: float) -> bool:
-	return fin_de_salle_a_sa_mort and distance > DISTANCE_POUR_AGIR \
-		and temps_approche <= APPROCHE_MAX
+	return distance > DISTANCE_POUR_AGIR and temps_approche <= APPROCHE_MAX
 
 
 # Une action commence : elle compte (le Kirin vient après 4).

@@ -4,9 +4,10 @@
 # - Des ORBES D'EAU ROUGES apparaissent au hasard sur le sol et filent vers lui. Une orbe qui
 #   touche le héros lui fait perdre DEGATS_ORBE PV (5) et disparaît... mais une autre apparaît
 #   aussitôt pour la remplacer : il en accumule toujours ORBES_REQUISES (100, étape 414) à la fin.
-# - À 100 orbes accumulées, le nuage FOUDROIE le héros : il meurt.
+# - À 100 orbes accumulées, le nuage FOUDROIE le héros : DEGATS_FOUDROIEMENT (300, étape 477 ;
+#   avant, il mourait à tous les coups). Rien ne les réduit ni ne les évite.
 # - Le seul moyen de l'arrêter : la BARRE DE BREAK violette, sous lui. Elle se remplit avec les
-#   dégâts qu'il reçoit pendant la canalisation ; à SEUIL_BREAK (2000) dégâts, la canalisation est
+#   dégâts qu'il reçoit pendant la canalisation ; à SEUIL_BREAK (3000) dégâts, la canalisation est
 #   brisée (quand_brise : il est alors étourdi 3 s).
 # Le Marché noir le crée (MarcheNoirBoss) et le prévient de ses dégâts (ajouter_degats).
 # Plus DRAMATIQUE (étape 411) : la salle plonge dans le noir, des éclairs l'illuminent par moments
@@ -19,7 +20,8 @@ extends Node3D
 const DUREE: float = 10.0
 const ORBES_REQUISES: int = 100
 const DEGATS_ORBE: float = 5.0
-const SEUIL_BREAK: float = 2000.0
+const DEGATS_FOUDROIEMENT: float = 300.0
+const SEUIL_BREAK: float = 3000.0
 ## Chaque orbe met ce temps (s) à le rejoindre ; elles apparaissent jusqu'à DUREE - TRAJET.
 const TRAJET: float = 1.6
 ## Une orbe qui remplace une orbe attrapée va plus vite (mais pas moins de TRAJET_MIN s).
@@ -183,7 +185,7 @@ func _lancer_une_orbe(trajet: float) -> void:
 # Un point du sol au hasard, pas trop près de lui.
 func _point_au_hasard() -> Vector3:
 	var centre := source.global_position
-	# Jamais trop loin de lui : la salle a grandi (étape 443), pas la difficulté du duel.
+	# Jamais trop loin de lui : la salle a grandi (étape 443), pas la difficulté du combat.
 	var autour := Rect2(centre.x, centre.z, 0.0, 0.0).grow(DISTANCE_MAX_ORBE)
 	var sol := Salle.limites_du_sol(source, 1.0).intersection(autour)
 	var point := centre
@@ -220,7 +222,8 @@ func _deplacer_les_orbes(delta: float) -> void:
 		if touche != null:
 			orbes.remove_at(i)
 			forme.queue_free()
-			_blesser(touche)
+			_blesser(touche, DEGATS_ORBE)
+			ChiffreDegats.afficher(touche, DEGATS_ORBE, COULEUR_ORBE)
 			EffetPonctuel.creer(SCENE_ECLAT, get_parent(), touche.global_position + Vector3.UP,
 				0.6, COULEUR_ORBE)
 			var reste := DUREE - temps - 0.1
@@ -238,13 +241,12 @@ func _heros_touche(point: Vector3, heros: Array[Node]) -> Joueur:
 	return null
 
 
-# Le héros perd 5 PV (tels quels : ni bonus de difficulté, ni réduction).
-func _blesser(joueur: Joueur) -> void:
+# Le héros perd ces PV (tels quels : ni bonus de difficulté, ni réduction).
+func _blesser(joueur: Joueur, degats: float) -> void:
 	if joueur.invincible:
 		return
-	Statistiques.noter_degats_subis(DEGATS_ORBE)
-	joueur.points_de_vie.subir_degats(DEGATS_ORBE)
-	ChiffreDegats.afficher(joueur, DEGATS_ORBE, COULEUR_ORBE)
+	Statistiques.noter_degats_subis(degats)
+	joueur.points_de_vie.subir_degats(degats)
 
 
 # La fin des 10 s : les orbes encore en vol le rejoignent d'un coup (il en a toujours 100).
@@ -271,7 +273,8 @@ func _attendre_le_foudroiement(delta: float) -> void:
 		_foudroyer()
 
 
-# Le nuage frappe chaque héros : il meurt (ses PV tombent à 0, sauf en mode invincible).
+# Le nuage frappe chaque héros : 300 dégâts. S'il y survit, c'est un coup reçu comme un autre (son
+# combo s'arrête, la Rouquine s'en va...), et le combat continue.
 func _foudroyer() -> void:
 	fini = true
 	for noeud in get_tree().get_nodes_in_group(Ennemi.GROUPE_CIBLES):
@@ -282,15 +285,28 @@ func _foudroyer() -> void:
 		TraitLumineux.eclair(lieu, nuage.global_position, joueur.global_position + Vector3.UP,
 			COULEUR_ECLAIR)
 		DisqueExplosion.afficher(lieu, joueur.global_position, 1.6, COULEUR_ECLAIR)
-		ChiffreDegats.afficher_texte(joueur, "Foudroiement !", COULEUR_ECLAIR, 40)
-		if not joueur.invincible:
-			var reste := joueur.points_de_vie.actuels
-			Statistiques.noter_degats_subis(reste)
-			joueur.points_de_vie.subir_degats(reste + 1.0)
+		ChiffreDegats.afficher_texte(joueur, "Foudroiement ! %d" % roundi(DEGATS_FOUDROIEMENT),
+			COULEUR_ECLAIR, 40)
+		_blesser(joueur, DEGATS_FOUDROIEMENT)
+		if joueur.invincible or joueur.est_mort:
+			continue
+		joueur.temps_flash = 0.15
+		if joueur.modele_anime != null:
+			joueur.modele_anime.jouer_action(joueur.modele.anim_touche, 0.35, false)
+		joueur.coup_recu.emit(_coup_de_foudre())
 	Ressenti.quand_explosion()
 	if quand_finie.is_valid():
 		quand_finie.call()
 	_disparaitre()
+
+
+# Le message « le héros est touché » du foudroiement (ses PV sont déjà retirés).
+func _coup_de_foudre() -> Coup:
+	var coup := Coup.new()
+	coup.source = source
+	coup.degats = DEGATS_FOUDROIEMENT
+	coup.imparable = true
+	return coup
 
 
 # --- La barre de break -------------------------------------------------------------------

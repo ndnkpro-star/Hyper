@@ -502,7 +502,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   un ennemi traîné par la Ruée d'orage passe à travers les autres ennemis. En COOP : l'ennemi traîné reste placé par
   le serveur (il n'est pas vraiment traîné, seule la projection finale passe, comme un recul), et les coéquipiers ne
   voient pas le saut en l'air.
-- **Duel du Marché noir (étape 407)** : chiffres choisis par Claude, à régler en jouant : dégâts du combo (14/14/22),
+- **Combat du Marché noir (étape 407)** : chiffres choisis par Claude, à régler en jouant : dégâts du combo (14/14/22),
   Ruée d'orage 30, tirs du ciel 30, éclats du mur 12 × 5 pierres, mur 4 coups pour casser, rochers toutes les 0,45 s,
   ouverture de la Ruée trop courte à voir venir ? (0,35 s). Formes simples (mur et pierre en boîtes/boules, nuage de
   Kirin réutilisé) : de vrais modèles plus tard (atelier 3D). La carte de navigation n'est pas recalculée autour des
@@ -587,15 +587,15 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   - **Difficulté** : × 1,5 pour les PV et l'expérience, ou celle du monde le plus dur déjà traversé (étape 471). À vérifier en
     jouant : les dégâts des ennemis montent à chaque salle. Si le passage s'ouvre après le Glacier, la partie n'a que
     4 mondes (étape 473 : ni Crypte ni Volcan), mais la même prime de victoire : à garder ou à changer ?
-  - **Le Marché noir, boss du Cirque (étape 475)** : 7200 PV, contre environ 14 500 pour les boss du Volcan : trop peu pour le
-    dernier combat de la partie ? On peut le combattre deux fois (duel à 15 salles parfaites, puis le Cirque) : garder les deux ?
-    Les projecteurs restent allumés pendant le combat : encore lisible avec ses propres effets ?
+  - **Le Marché noir, boss du Cirque (étapes 475 et 477)** : 12 000 PV. Foudroiement de Kirin à 300 dégâts : un héros qui a 300 PV
+    ou moins en meurt encore (100 PV au départ, + 5 par niveau, + les bonus de vie). 3000 dégâts en 10 s pour le break : faisable
+    avec chaque arme ? Les projecteurs restent allumés pendant le combat : encore lisible avec ses propres effets ?
   - **La Vedette (étape 476)** : + 30 % pendant 30 s, c'est assez fort ? Avec beaucoup d'ennemis, le héros est rarement choisi
     (1 chance sur 7 contre 6 ennemis). Une Vedette vaincue laisse tout le monde sans bonus jusqu'au tirage suivant : garder,
     ou refaire un tirage tout de suite ? Le temps et le nombre de projecteurs : `donnees/mondes/regle_projecteurs.tres`.
   - **14 salles parfaites** : le nombre se règle dans `niveaux/partie.tscn`, nœud Partie (« Salles Parfaites Pour Mondes A Part »).
   - **Formes provisoires** des ennemis et des décors, en attendant l'atelier 3D ; elles restent en secours ensuite.
   - **Coop** : ces mondes ne sont pas prêts pour la coop (tapis, projecteurs, ressorts, copies de l'Illusionniste...).
-  - **Loterie, marché, duel** : comme dans les autres mondes. Maison de monstres : sans mini-boss (il n'existe pas encore).
+  - **Loterie, marché** : comme dans les autres mondes. Maison de monstres : sans mini-boss (il n'existe pas encore).
   - **Hauteur des murs** : les pans de l'atelier font 4 m, le jeu les ramène à 3 m comme partout (cadrans un peu ovales).
   - **Images de chargement** : aucune ne montre encore ces deux mondes.

@@ -452,7 +452,7 @@ PLANS = [
                         (7.5, 5)],
         'portes': [(-3.5, -6.5), (3.5, -6.5)],
     },
-    {   # La première salle de boss (aussi celle du duel contre le Marché noir).
+    {   # La première salle de boss (aussi celle du Marché noir, au Cirque).
         'nom': 'arene_boss',
         'sols': [(-13, -13, 13, 13)],
         'obstacles': [(-8, -8, 2, 2, 2.5), (8, -8, 2, 2, 2.5), (-8, 8, 2, 2, 2.5), (8, 8, 2, 2, 2.5)],

@@ -1,5 +1,5 @@
 # mise_en_scene_marche_noir.gd
-# La MISE EN SCÈNE du duel contre le Marché noir (étapes 409 et suivantes, demande du 19/12/2026 :
+# La MISE EN SCÈNE du combat contre le Marché noir (étapes 409 et suivantes, demande du 19/12/2026 :
 # « rendre le combat plus théâtral et magistral »). Ce nœud est un enfant du boss
 # (MarcheNoirBoss l'ajoute dans son _ready) : il ne change rien aux règles du combat, il ne fait
 # que ce qu'on voit.

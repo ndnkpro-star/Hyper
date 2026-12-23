@@ -80,8 +80,7 @@ func _quand_monde_choisi(index: int) -> void:
 			monde.multiplicateur_experience)
 	elif index == mondes.size():
 		var note := "PV de base (× le multiplicateur du monde où il surgit). Les mini-boss des " \
-			+ "trois mondes peuvent aussi surgir chez le Parieur. Le Marché noir : 6000 PV en " \
-			+ "duel, 7200 quand il est le boss du Cirque."
+			+ "trois mondes peuvent aussi surgir chez le Parieur."
 		_montrer_liste("Partout", ennemis_partout, 1.0, note)
 	elif index == mondes.size() + 1:
 		_montrer_accueil()
@@ -108,11 +107,10 @@ func _quand_page_fermee(index: int) -> void:
 # multiplicateur_xp : l'expérience du monde (Monde.multiplicateur_experience).
 func _ligne(scene: PackedScene, multiplicateur: float, multiplicateur_xp: float) -> String:
 	var ennemi := scene.instantiate() as Ennemi
+	# Le même calcul que la salle (renforcer_vie : le Marché noir, lui, garde ses 12 000 PV).
+	ennemi.renforcer_vie(Salle.FACTEUR_VIE_BOSS if ennemi is Boss
+		else multiplicateur * Salle.FACTEUR_VIE_ENNEMIS)
 	var pv: float = (ennemi.get_node("PointsDeVie") as PointsDeVie).maximum
-	if ennemi is Boss:
-		pv *= Salle.FACTEUR_VIE_BOSS
-	else:
-		pv *= multiplicateur * Salle.FACTEUR_VIE_ENNEMIS
 	var xp := roundi(ennemi.experience_donnee * multiplicateur_xp)
 	var ligne := "%s — PV %d — XP %d" % [ennemi.nom_bestiaire, roundi(pv), xp]
 	ennemi.free()
