@@ -1,7 +1,7 @@
 # projecteur.gd
 # Un projecteur du Cirque des cauchemars (étape 465, posé par RegleProjecteurs) : un rond de
-# lumière qui se promène lentement dans la salle. Celui qui est dedans est la VEDETTE : ses coups
-# font 30 % de dégâts en plus. C'est vrai pour le héros et ses alliés... et pour les ennemis.
+# lumière. Il se promène lentement dans la salle, ou il SUIT la vedette que TirageVedette lui
+# désigne (étape 476). C'est TirageVedette qui donne le bonus de dégâts : lui, il éclaire.
 class_name Projecteur
 extends Node3D
 
@@ -9,15 +9,27 @@ const GROUPE: StringName = &"projecteurs"
 const VEDETTE: Statut = preload("res://donnees/statuts/vedette.tres")
 const SHADER_SOL: Shader = preload("res://systemes/visuel/projecteur_sol.gdshader")
 const SHADER_FAISCEAU: Shader = preload("res://systemes/visuel/projecteur_faisceau.gdshader")
-## On regarde qui est dans la lumière tant de fois par seconde.
-const INTERVALLE: float = 0.2
-## Le faisceau : sa longueur (m), le rayon de la lampe, et de combien il penche vers le fond.
+## Le faisceau : sa longueur (m), le rayon de la lampe, et de quel côté chaque projecteur penche
+## (ils viennent de trois côtés du fond, et se croisent sur la vedette).
 const LONGUEUR: float = 9.0
 const RAYON_LAMPE: float = 0.3
-const PENTE := Vector3(0.16, 1.0, -0.34)
+const PENTES: Array[Vector3] = [
+	Vector3(-0.42, 1.0, -0.26), Vector3(0.05, 1.0, -0.4), Vector3(0.48, 1.0, -0.22)
+]
 ## Le projecteur s'arrête un peu entre deux promenades (s).
 const PAUSE: float = 0.8
 const HAUTEUR: float = 0.035
+## Il suit la vedette : à quelle vitesse il la rattrape (plus grand = plus vite), à quelle distance
+## (m) de ses pieds il se pose, et sa ronde autour d'elle (tours par seconde).
+const NERVOSITE: float = 5.0
+const ECART_VEDETTE: float = 0.75
+const RONDE: float = 0.12
+## Les trois ronds se superposent alors : ils sont plus petits, et leur lumière plus légère.
+const TAILLE_VEDETTE: float = 0.72
+const FORCE_LIBRE: float = 0.34
+const FORCE_VEDETTE: float = 0.2
+## Le temps (s) pendant lequel il bouge encore quand le jeu est figé (voir bouger_en_pause).
+const SURSIS: float = 2.0
 
 var rayon: float = 2.5
 var vitesse: float = 1.5
@@ -25,10 +37,17 @@ var sols: Array[Rect2] = []
 var hasard := RandomNumberGenerator.new()
 var cible := Vector3.ZERO
 var pause: float = 0.0
-var avant_controle: float = 0.0
+var pente: Vector3 = PENTES[0]
+# Celui qu'il suit (null : il se promène), et sa place autour de lui (un angle).
+var suivie: Node3D = null
+var angle: float = 0.0
+var force: float = FORCE_LIBRE
+var sursis: float = 0.0
+var matiere_sol: ShaderMaterial = null
 
 
-static func creer(large: float, rapidite: float, lieux: Array[Rect2], graine: int) -> Projecteur:
+static func creer(large: float, rapidite: float, lieux: Array[Rect2], graine: int,
+		numero: int = 0) -> Projecteur:
 	var projecteur := Projecteur.new()
 	projecteur.rayon = large
 	projecteur.vitesse = rapidite
@@ -36,6 +55,7 @@ static func creer(large: float, rapidite: float, lieux: Array[Rect2], graine: in
 	projecteur.hasard.seed = graine
 	projecteur.position = projecteur._un_lieu()
 	projecteur.cible = projecteur._un_lieu()
+	projecteur.pente = PENTES[numero % PENTES.size()]
 	projecteur._dessiner()
 	return projecteur
 
@@ -44,23 +64,49 @@ func _ready() -> void:
 	add_to_group(GROUPE)
 
 
-## Vrai si ce point est dans le rond de lumière (la hauteur ne compte pas).
-func eclaire(point: Vector3) -> bool:
-	var ecart := point - global_position
-	return Vector2(ecart.x, ecart.z).length() <= rayon
+## Suit ce personnage, à cette place (un angle) autour de lui. null : il se promène de nouveau.
+func suivre(corps: Node3D, place: float = 0.0) -> void:
+	suivie = corps
+	angle = place
+
+
+## Il bouge encore SURSIS secondes, même si le jeu est figé (une cinématique).
+func bouger_en_pause() -> void:
+	sursis = SURSIS
+	process_mode = Node.PROCESS_MODE_ALWAYS
 
 
 func _physics_process(delta: float) -> void:
-	_se_promener(delta)
-	avant_controle -= delta
-	if avant_controle > 0.0:
+	if sursis > 0.0:
+		sursis -= delta
+		if sursis <= 0.0:
+			process_mode = Node.PROCESS_MODE_INHERIT
+	var suit := is_instance_valid(suivie)
+	if suit:
+		_poursuivre(delta)
+	else:
+		_se_promener(delta)
+	_regler_la_lumiere(suit, delta)
+
+
+# Droit vers la vedette : très vite de loin, en douceur de près.
+func _poursuivre(delta: float) -> void:
+	angle += TAU * RONDE * delta
+	var but := suivie.global_position + Vector3(cos(angle), 0.0, sin(angle)) * ECART_VEDETTE
+	but.y = global_position.y
+	global_position = global_position.lerp(but, 1.0 - exp(-NERVOSITE * delta))
+
+
+# Rond plus petit et plus léger sur la vedette, large et franc quand il se promène.
+func _regler_la_lumiere(suit: bool, delta: float) -> void:
+	var voulue := FORCE_VEDETTE if suit else FORCE_LIBRE
+	if is_equal_approx(force, voulue):
 		return
-	avant_controle = INTERVALLE
-	for groupe: StringName in [&"joueur", Ennemi.GROUPE_ALLIES, &"ennemis"]:
-		for noeud in get_tree().get_nodes_in_group(groupe):
-			var corps := noeud as Node3D
-			if corps != null and eclaire(corps.global_position):
-				_mettre_en_vedette(corps)
+	force = move_toward(force, voulue, delta * 0.4)
+	var part := inverse_lerp(FORCE_LIBRE, FORCE_VEDETTE, force)
+	var taille := lerpf(1.0, TAILLE_VEDETTE, part)
+	scale = Vector3(taille, 1.0, taille)
+	matiere_sol.set_shader_parameter(&"force", force)
 
 
 func _se_promener(delta: float) -> void:
@@ -71,12 +117,6 @@ func _se_promener(delta: float) -> void:
 	if position.is_equal_approx(cible):
 		cible = _un_lieu()
 		pause = PAUSE
-
-
-func _mettre_en_vedette(corps: Node3D) -> void:
-	var statuts := corps.get(&"statuts") as Statuts
-	if statuts != null:
-		statuts.appliquer(VEDETTE, null)
 
 
 # Un point au hasard sur le sol de la salle (les grands morceaux de sol plus souvent).
@@ -100,6 +140,7 @@ func _dessiner() -> void:
 	rond.size = Vector2.ONE * rayon * 2.0
 	var tache := _forme(rond, SHADER_SOL)
 	tache.position.y = HAUTEUR
+	matiere_sol = tache.material_override as ShaderMaterial
 	var cone := CylinderMesh.new()
 	cone.height = LONGUEUR
 	cone.top_radius = RAYON_LAMPE
@@ -111,7 +152,7 @@ func _dessiner() -> void:
 	var faisceau := _forme(cone, SHADER_FAISCEAU)
 	# Le cône penche (sa lampe est au-dessus du mur du fond), mais son pied reste à plat.
 	faisceau.transform = Transform3D(
-		Basis(Vector3.RIGHT, PENTE, Vector3.BACK), PENTE * LONGUEUR * 0.5 + Vector3.UP * HAUTEUR
+		Basis(Vector3.RIGHT, pente, Vector3.BACK), pente * LONGUEUR * 0.5 + Vector3.UP * HAUTEUR
 	)
 
 

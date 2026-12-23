@@ -38,6 +38,11 @@ const DUREE_PAR_SALLE: float = 3.0
 ## temps laissé à l'écran de fin pour s'afficher.
 const DUREE_ENTREE_BOSS: float = 5.0
 const DUREE_FIN: float = 3.0
+## Les projecteurs du Cirque (étape 476) : nombre de tirages au sort essayés d'un coup (chacun doit
+## sortir aussi souvent), et le temps (s) laissé au Marché noir pour finir son action et s'énerver.
+const TIRAGES: int = 1200
+const ATTENTE_COLERE: float = 25.0
+const BUDDY: String = "res://donnees/bonus/buddy.tres"
 const GROUPES_SUIVIS: Array[StringName] = [
 	&"ennemis", &"effets_ennemis", &"projectiles", &"pieges", &"orbes", &"invocations",
 ]
@@ -523,6 +528,8 @@ func _traverser_les_mondes() -> void:
 			await _attendre_le_changement(partie)
 			await _attendre(DUREE_PAR_SALLE)
 			_noter_la_memoire("monde %d, %s" % [index + 1, type.get("nom")])
+			if type == a_visiter[0]:
+				await _essayer_les_projecteurs(partie)
 		salles_avant += int(monde.get("nombre_salles"))
 	if is_instance_valid(joueur):
 		joueur.set("invulnerable", false)
@@ -577,6 +584,7 @@ func _essayer_la_fin_de_la_partie() -> void:
 	partie.call("_changer_de_salle", monde.get("type_boss"))
 	await _attendre_le_changement(partie)
 	await _attendre(DUREE_ENTREE_BOSS)
+	await _essayer_la_colere_au_cirque()
 	var hud: Object = partie.get("hud")
 	partie.set("en_visite", true)
 	partie.call("_quand_salle_terminee")
@@ -587,12 +595,85 @@ func _essayer_la_fin_de_la_partie() -> void:
 	for boss in get_tree().get_nodes_in_group(&"ennemis"):
 		var vie: Object = boss.get("points_de_vie")
 		printerr("VERIF boss de ", monde.get("nom"), " : ", boss.get("nom_bestiaire"), ", ",
-			vie.get("actuels"), " PV, vaincu")
+			vie.get("maximum"), " PV, vaincu")
 		vie.call("subir_degats", float(vie.get("actuels")) + 1.0)
 	await _attendre(DUREE_FIN)
 	printerr("VERIF fin de la partie, ", monde.get("nom"), " : écran affiché = ",
 		(hud.get("ecran_fin") as Control).visible, ", titre « ", (hud.get("titre_fin") as Label).text,
 		" », jeu arrêté = ", get_tree().paused, ", portes ", _textes_des_portes(partie))
+
+
+# Les projecteurs du Cirque (étape 476), dans une salle pleine, avec Buddy en plus : combien de fois
+# chacun sort au tirage, qui a le bonus de dégâts, et si les projecteurs l'ont rejoint.
+func _essayer_les_projecteurs(partie: Node) -> void:
+	var tirage := get_tree().get_first_node_in_group(&"tirage_vedette")
+	if tirage == null:
+		return
+	_dire_la_vedette("premier tirage")
+	var joueur := partie.get("joueur") as Node
+	(load(BUDDY) as Resource).call("appliquer", joueur)
+	await _attendre(0.5)
+	var fois: Dictionary = {}
+	for entite: Node in tirage.call("entites"):
+		fois[entite] = 0
+	for _i in TIRAGES:
+		tirage.call("tirer")
+		fois[tirage.get("vedette")] = int(fois.get(tirage.get("vedette"), 0)) + 1
+	var parts := PackedStringArray()
+	for entite: Node in fois:
+		parts.append("%s %d" % [_nom_de(entite), fois[entite]])
+	printerr("VERIF projecteurs, ", TIRAGES, " tirages : ", ", ".join(parts))
+	await _attendre(1.5)
+	_dire_la_vedette("après 1,5 s")
+	var buddy := joueur.get_node_or_null(^"Buddy")
+	if buddy != null:
+		buddy.queue_free()
+
+
+# Le Marché noir au Cirque : la lumière est au héros ; à moitié de ses PV, il s'énerve et la prend.
+func _essayer_la_colere_au_cirque() -> void:
+	var boss := get_tree().get_first_node_in_group(&"ennemis")
+	if boss == null:
+		return
+	_dire_la_vedette("boss calme")
+	var vie: Object = boss.get("points_de_vie")
+	vie.call("subir_degats", float(vie.get("actuels")) * 0.55)
+	var attente := 0.0
+	while is_instance_valid(boss) and boss.get("a_la_lumiere") == false and attente < ATTENTE_COLERE:
+		await _attendre(0.1)
+		attente += 0.1
+	_dire_la_vedette("boss énervé après %.1f s, jeu figé = %s" % [attente, get_tree().paused])
+	await _attendre(DUREE_COLERE)
+	_dire_la_vedette("combat repris, jeu figé = %s" % get_tree().paused)
+
+
+# Une ligne : la vedette, ceux qui ont vraiment le bonus, et le projecteur le plus loin d'elle.
+func _dire_la_vedette(moment: String) -> void:
+	var tirage := get_tree().get_first_node_in_group(&"tirage_vedette")
+	if tirage == null:
+		printerr("VERIF projecteurs, ", moment, " : aucun tirage")
+		return
+	var vedette := tirage.get("vedette") as Node3D
+	var bonus := PackedStringArray()
+	for entite: Node in tirage.call("entites"):
+		var statuts: Object = entite.get("statuts")
+		if bool(statuts.call("a_le_statut", &"vedette")):
+			bonus.append("%s × %.2f" % [_nom_de(entite),
+				float(statuts.call("produit", &"facteur_degats_infliges"))])
+	var loin := 0.0
+	if vedette != null:
+		for projecteur: Node3D in tirage.get("projecteurs"):
+			loin = maxf(loin, projecteur.global_position.distance_to(vedette.global_position))
+	printerr("VERIF projecteurs, ", moment, " : vedette ", _nom_de(vedette), ", bonus [",
+		", ".join(bonus), "], le plus loin à %.1f m, encore %.0f s" % [loin,
+		float(tirage.get("temps_restant"))])
+
+
+func _nom_de(noeud: Node) -> String:
+	if noeud == null:
+		return "personne"
+	var nom: Variant = noeud.get("nom_bestiaire")
+	return str(nom) if nom != null and str(nom) != "" else str(noeud.name)
 
 
 func _textes_des_portes(partie: Node) -> Array[String]:

@@ -357,6 +357,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [ ] Le reste des modèles 3D de ces deux mondes : autres décors (`docs/MODELES_DECORS.md` 3e commande) et les
     10 ennemis (`docs/MODELES_ENNEMIS.md`).
   - [x] Étape 475 : le Marché noir, boss du Cirque des cauchemars.
+  - [x] Étape 476 : les projecteurs suivent une Vedette tirée au sort toutes les 30 s ; la colère du Marché noir.
   - [ ] Le boss de l'Horlogerie, d'autres boss pour le Cirque et leurs mini-boss (à inventer avec la personne).
   - [ ] Leur difficulté (à régler en jouant) et la coop.
   - [ ] Les autres idées de `docs/IDEES_GRAPHIQUES.md` : la personne choisit.

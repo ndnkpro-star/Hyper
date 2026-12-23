@@ -590,6 +590,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   - **Le Marché noir, boss du Cirque (étape 475)** : 7200 PV, contre environ 14 500 pour les boss du Volcan : trop peu pour le
     dernier combat de la partie ? On peut le combattre deux fois (duel à 15 salles parfaites, puis le Cirque) : garder les deux ?
     Les projecteurs restent allumés pendant le combat : encore lisible avec ses propres effets ?
+  - **La Vedette (étape 476)** : + 30 % pendant 30 s, c'est assez fort ? Avec beaucoup d'ennemis, le héros est rarement choisi
+    (1 chance sur 7 contre 6 ennemis). Une Vedette vaincue laisse tout le monde sans bonus jusqu'au tirage suivant : garder,
+    ou refaire un tirage tout de suite ? Le temps et le nombre de projecteurs : `donnees/mondes/regle_projecteurs.tres`.
   - **14 salles parfaites** : le nombre se règle dans `niveaux/partie.tscn`, nœud Partie (« Salles Parfaites Pour Mondes A Part »).
   - **Formes provisoires** des ennemis et des décors, en attendant l'atelier 3D ; elles restent en secours ensuite.
   - **Coop** : ces mondes ne sont pas prêts pour la coop (tapis, projecteurs, ressorts, copies de l'Illusionniste...).

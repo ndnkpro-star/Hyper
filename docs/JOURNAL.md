@@ -7675,3 +7675,31 @@ Pendant ce combat, le jeu ramait. Trois causes, trouvées en lisant le code :
    « Le boss » : le Marché noir fait son entrée, et sa barre de vie s'affiche.
 4. Une fois vaincu, une porte « Fin de la visite » ramène au hub.
 5. **Remets 8** ensuite.
+
+---
+
+## Étape 476 : les projecteurs du Cirque choisissent une Vedette (23/12/2026)
+
+**Ce qu'on a fait**
+- Toutes les 30 s, le jeu tire au sort quelqu'un dans la salle : toi, un allié ou un ennemi. Les trois projecteurs le suivent, et il fait
+  30 % de dégâts en plus jusqu'au tirage suivant.
+- Contre le Marché noir (au Cirque), la lumière est toujours pour toi. À la moitié de ses PV, il s'énerve et la garde pour lui.
+
+**Notions apprises**
+- **Un tirage à parts égales** : on met tout le monde dans une liste, puis on tire un numéro entre 0 et la dernière place
+  (`randi_range(0, liste.size() - 1)`). Chacun a la même chance. La vérification automatique fait 1200 tirages d'un coup et
+  compte combien de fois chacun sort.
+- **Séparer celui qui décide de celui qui montre** : avant, chaque projecteur regardait qui était dans sa lumière et donnait le bonus.
+  Maintenant, un seul nœud (`TirageVedette`) choisit et donne le bonus ; les projecteurs ne font que suivre. Trois lumières ne peuvent
+  donc plus donner trois réponses différentes.
+- **Une scène héritée** : `marche_noir_cirque.tscn` reprend tout le Marché noir du duel et ne change que 4 réglages (sa colère). Si on
+  règle une attaque du duel, elle change aussi au Cirque, mais le duel, lui, reste sans colère.
+
+**Comment tester (éditeur Godot)**
+1. Ferme Godot, fais le Pull, rouvre Godot.
+2. Ouvre `donnees/mondes/cirque.tres` et mets **Nombre Salles** à **1**.
+3. Lance le jeu : hub → salle d'essai → pupitre → « Visiter un monde à part » → le Cirque.
+4. Résultat attendu : une seconde après l'arrivée des ennemis, les trois lumières filent vers l'un d'eux (ou vers toi), et « Vedette »
+   s'écrit au-dessus de lui. Quand c'est toi, un carré doré se vide en 30 s à droite de ta barre de vie.
+5. Porte « Le boss » : les lumières te suivent. À la moitié de ses PV, le Marché noir rugit et elles passent sur lui.
+6. Pour voir plusieurs tirages vite : `donnees/mondes/regle_projecteurs.tres`, **Duree Vedette** à **5**. **Remets 30** (et 8 salles).

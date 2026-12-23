@@ -27,6 +27,10 @@
 # d'autre ne peut l'étourdir.
 # À TOUT MOMENT : quand le héros lance un sort qui part en projectile, il fait sortir un MUR DE
 # PIERRE de 3 m entre eux (MurPierre), qui arrête le projectile.
+# AU CIRQUE (étape 476, scène marche_noir_cirque.tscn) : les projecteurs éclairent toujours le
+# héros ; à la moitié de ses PV, il s'énerve (la cinématique de colère) et les garde pour lui
+# jusqu'à la fin : + 30 % de dégâts pour celui qui a la lumière. En duel, il ne s'énerve pas
+# (seuil_colere à 0).
 # MISE EN SCÈNE (étapes 409 et suivantes) : MiseEnSceneMarcheNoir, son nœud enfant (entrée en
 # scène où tout se fige, yeux violets...).
 # Jamais en coop (ni le duel ni le Cirque n'y sont proposés) ; un miroir ne pense pas, comme tout
@@ -136,6 +140,9 @@ var obstacles_traverses: Array[PhysicsBody3D] = []
 var lanceur_ecoute: LanceurSort = null
 ## Vrai pendant son entrée en scène : il attend (MiseEnSceneMarcheNoir).
 var en_presentation: bool = false
+# Sa colère attend qu'il ait fini son action ; et, une fois qu'il a rugi, la lumière est à lui.
+var colere_en_attente: bool = false
+var a_la_lumiere: bool = false
 # Fabriquée dans _ready, pas ici : la partie crée parfois ce boss juste pour lire ses réglages, sans
 # le poser dans le jeu. Sa mise en scène restait alors perdue en mémoire (étape 475).
 var mise_en_scene: MiseEnSceneMarcheNoir = null
@@ -169,6 +176,8 @@ func _physics_process(delta: float) -> void:
 		temps_approche += delta
 	_tenir_l_etourdissement(delta)
 	super(delta)
+	if colere_en_attente:
+		_s_enerver()
 	_tirer_du_ciel(delta)
 	_animer_le_vol(delta)
 	_eclairs_de_ruee()
@@ -608,6 +617,30 @@ func _quand_points_changent(actuels: float, maximum: float) -> void:
 	if actuels < vie_avant and is_instance_valid(kirin):
 		kirin.ajouter_degats(vie_avant - actuels)
 	vie_avant = actuels
+
+
+# --- La colère et les projecteurs du Cirque (étape 476) --------------------------------------
+
+# En plein envol, en plein Kirin, étourdi... : il finit d'abord, puis il s'énerve.
+func _s_enerver() -> void:
+	colere_en_attente = etat != Etat.POURSUITE
+	if not colere_en_attente:
+		super()
+
+
+# Il rugit : les projecteurs quittent le héros et se tournent vers lui, le jeu encore figé.
+func montrer_la_colere() -> void:
+	super()
+	a_la_lumiere = true
+	get_tree().call_group(TirageVedette.GROUPE, &"braquer", self)
+
+
+## Qui les projecteurs suivent pendant son combat (demandé par TirageVedette) : le héros, puis
+## lui-même dès qu'il s'est énervé.
+func vedette_des_projecteurs() -> Node3D:
+	if a_la_lumiere:
+		return self
+	return get_tree().get_first_node_in_group(GROUPE_CIBLES) as Node3D
 
 
 # --- Les murs de pierre ---------------------------------------------------------------------

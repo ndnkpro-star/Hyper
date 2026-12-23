@@ -48,6 +48,8 @@ var point_suivi: Node3D = null
 # Le ZOOM (étape 409 : la mise en scène du Marché noir) : la distance à la cible est multipliée
 # par ce nombre (1 = normal ; 0,5 = deux fois plus près ; 1,3 = un peu plus loin).
 var zoom: float = 1.0
+# Le zoom où elle est en train d'aller (le même que « zoom » une fois arrivée).
+var zoom_voulu: float = 1.0
 var animation_zoom: Tween = null
 
 
@@ -116,6 +118,7 @@ static func zoomer(depuis: Node, facteur: float, duree: float) -> void:
 
 
 func _aller_au_zoom(facteur: float, duree: float) -> void:
+	zoom_voulu = facteur
 	if animation_zoom != null:
 		animation_zoom.kill()
 		animation_zoom = null

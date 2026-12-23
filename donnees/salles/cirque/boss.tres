@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://pbybprju14" path="res://systemes/partie/type_salle.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://2mw0mcclh5p1" path="res://niveaux/salles/arene_boss.tscn" id="p_arene_boss"]
-[ext_resource type="PackedScene" uid="uid://c05x25bw4bop3" path="res://acteurs/ennemis/marche_noir_boss.tscn" id="e_marche_noir"]
+[ext_resource type="PackedScene" uid="uid://c8onrmn6ptova" path="res://acteurs/ennemis/marche_noir_cirque.tscn" id="e_marche_noir"]
 
 [resource]
 script = ExtResource("1_script")

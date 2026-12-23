@@ -1217,8 +1217,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Étape 471 : `Partie.salles_parfaites_pour_mondes_a_part` (14, `SallesParfaites.total`) → au boss vaincu,
   `_ajouter_les_mondes_a_part()` les met dans une COPIE de `mondes` après `index_monde`, À LA PLACE des mondes qui restaient
   (étape 473 : le Cirque fini = `_gagner_la_partie()`, titre « Partie terminée ») (chargés d'avance en entrant chez le
-  boss ; jamais en coop ni en visite). Boss du Cirque (étape 475) = `marche_noir_boss.tscn` (`donnees/salles/cirque/boss.tres` : en
-  ajouter un autre = l'ajouter à la liste `ennemis`). Horlogerie : `type_boss` vide → `_ouvrir_la_sortie()` (appelé par
+  boss ; jamais en coop ni en visite). Boss du Cirque (étape 475) = `marche_noir_cirque.tscn` (scène héritée de
+  `marche_noir_boss.tscn` = le duel ; `donnees/salles/cirque/boss.tres` : en ajouter un autre = l'ajouter à la liste `ennemis`). Horlogerie : `type_boss` vide → `_ouvrir_la_sortie()` (appelé par
   `ouvrir_portes()` quand `types_portes` est vide) = portail suivant ; dès que `type_boss` est rempli, le boss est proposé. EN VISITE,
   un boss vaincu passe aussi par `_ouvrir_la_sortie()` (porte vers le hub), JAMAIS par `_gagner_la_partie()` (sa prime d'Essence se
   gagnerait sans jouer la partie) ; `mini_boss` encore vides. Un `Ennemi` peut être créé SANS entrer dans le jeu (`Partie._modeles_du_monde()`, Zango) : il ne fabrique
@@ -1227,8 +1227,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   mondes traversés. `Monde.SANS_REGLE` = pas de tapis ni de projecteurs (duel du Marché noir). Zango les ajoute à son bestiaire.
   RÈGLE D'UN MONDE : `Monde.regle` = `RegleMonde` (`systemes/partie/regle_monde.gd` : `installer(salle, graine)`, `sols_de(salle)`) →
   `RegleTapis` / `RegleProjecteurs`. Sol qui bouge : `SolMouvant` (`niveaux/commun/`, static `transporter(corps, delta)` = héros, ennemis,
-  alliés ; `vitesse_sous(point)` = tirs ; `foudroyer(point)`) ; bases `TapisRoulant`, `GrandeRoue`. Projecteurs : `Projecteur` pose le statut
-  `vedette.tres`. Tout nouvel allié qui marche doit appeler `SolMouvant.transporter`.
+  alliés ; `vitesse_sous(point)` = tirs ; `foudroyer(point)`) ; bases `TapisRoulant`, `GrandeRoue`. Projecteurs (étape 476) : `TirageVedette`
+  (`niveaux/commun/tirage_vedette.gd`, un par salle, posé par `RegleProjecteurs` : `tirer()` toutes les `duree_vedette` s parmi
+  `entites()` = groupes joueur, alliés, ennemis ; pose le statut `vedette.tres`, commande les `Projecteur.suivre(corps)`) ; un boss
+  impose sa vedette avec une fonction `vedette_des_projecteurs()` (groupe `BarreBoss.GROUPE`) ; `braquer(corps)` marche jeu figé.
+  Colère du Marché noir : `MarcheNoirBoss._s_enerver()` attend l'état POURSUITE ; `CameraSuiveuse.zoom_voulu` = le zoom où elle va
+  (à rendre après une scène, plutôt que `zoom`). Tout nouvel allié qui marche doit appeler `SolMouvant.transporter`.
   ENNEMIS : corps provisoires faits en code = nœud `CorpsProvisoire` (`systemes/visuel/ennemis/corps_provisoire.gd`, `nom` →
   `CorpsHorlogerie.creer` / `CorpsCirque.creer`, `creer_bras`, `place_du_bras` ; dort dès que `Ennemi.modele` est rempli : il faudra alors
   rebrancher clé, aiguille, échasses, miroir). « Être remonté » = nœud `Corps/Ressort` (`Ressort`, `acteurs/ennemis/ressort.gd`, réglages

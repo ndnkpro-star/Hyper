@@ -21,6 +21,8 @@ const IMAGES_CALME: int = 12
 const IMAGES_MESUREES: int = 50
 ## Le combat du boss : on le photographie après chacune de ces attentes (s), l'une après l'autre.
 const MOMENTS_BOSS: Array[float] = [1.1, 4.0, 2.0, 3.0, 3.0, 3.0, 4.0, 4.0]
+## Puis on lui retire la moitié de ses PV : quand il rugit, après chacune de ces attentes (s).
+const MOMENTS_COLERE: Array[float] = [0.15, 0.6, 0.8, 3.0, 3.0]
 ## Le texte des captures est coupé en morceaux de cette longueur (une ligne du journal).
 const LIGNE_CAPTURE: int = 3000
 const QUALITE_JPG: float = 0.82
@@ -128,9 +130,23 @@ func _regarder_le_boss(index: int) -> void:
 		await _attendre(MOMENTS_BOSS[numero])
 		await _capturer("%d-boss-%d" % [index, numero])
 	await _mesurer("%d boss" % index)
+	await _regarder_sa_colere(index)
 	# « En attente » AVANT de l'enlever : sinon la salle serait finie, et la partie gagnée.
 	salle.en_attente = true
 	get_tree().call_group(&"ennemis", "queue_free")
+
+
+# Le boss s'énerve (étape 476) : il rugit, et les projecteurs du Cirque quittent le héros pour lui.
+func _regarder_sa_colere(index: int) -> void:
+	var boss := get_tree().get_first_node_in_group(&"ennemis") as MarcheNoirBoss
+	if boss == null:
+		return
+	boss.points_de_vie.subir_degats(boss.points_de_vie.maximum * 0.55)
+	while is_instance_valid(boss) and not boss.a_la_lumiere:
+		await get_tree().process_frame
+	for numero in MOMENTS_COLERE.size():
+		await _attendre(MOMENTS_COLERE[numero])
+		await _capturer("%d-colere-%d" % [index, numero])
 
 
 # Les ennemis d'un monde à part, un par un puis ensemble (étape 462, voir EssaiEnnemis).

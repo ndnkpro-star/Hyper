@@ -83,7 +83,7 @@ Le feu brûle les ronces et ouvre des passages.
 
 ## 5. Le Cirque des cauchemars (illusions)
 **Ambiance** : chapiteau rouge et or dans la nuit, guirlandes, miroirs déformants, rideaux.
-**La règle du monde : les projecteurs.** Dans la lumière, tout le monde frappe 30 % plus fort (le héros comme les ennemis).
+**La règle du monde : les projecteurs.** Dans la lumière, tout le monde frappe 30 % plus fort (le héros comme les ennemis). (Changée à l'étape 476 : voir DESIGN.md.)
 
 | Ennemi | Sa mécanique | Comment le battre | Repris de |
 |---|---|---|---|

@@ -1998,7 +1998,8 @@ héros :
     est **protégé 1 s**. Phrases : Boss des Ruines « Les pierres tremblent ! », Écho « Chaque écho se dédouble »,
     Vampire « La lune est rouge », Dame aux Cierges « Toutes les flammes s'éteignent », Loup-garou « La bête prend le
     dessus », Valseuse « Le blizzard entre en piste », Roi des cendres « Que tout brûle ! », Serpent « Une tête ne
-    suffit plus ». Les mini-boss gardent l'annonce simple ; pas en coop. M le Maudit et le Marché noir ne s'énervent pas.
+    suffit plus ». Les mini-boss gardent l'annonce simple ; pas en coop. M le Maudit ne s'énerve pas ; le
+    Marché noir seulement au Cirque (étape 476 : « Les projecteurs sont à moi ! »), pas en duel.
   - **Salles + 30 % (étape 443)** : la **longueur et la largeur** de toutes les salles sont multipliées par 1,3 (antichambre,
     fontaine et arènes de boss comprises ; au mètre près). Les piliers gardent leur grosseur, les murets s'allongent.
     Les attaques des boss qui dépendent de la salle suivent : Loup-garou (cercle de 10 m, ruée de 20 m), Dame aux Cierges
@@ -2059,7 +2060,7 @@ héros :
     - **Le boss du Cirque : le Marché noir** (étape 475, demande du 23/12/2026 : « l'un des boss du monde », d'autres pourront
       s'ajouter). Le vaincre termine la partie. Choix de Claude : il apparaît tout seul, comme les autres boss (sans les trois
       « … » du duel), avec son entrée en scène ; mêmes attaques qu'en duel ; **7200 PV** (6000 × 1,2, la règle des boss de monde) ;
-      les **projecteurs restent allumés** dans son arène (+ 30 % de dégâts dans la lumière, pour lui aussi). Son arène est plus
+      les **projecteurs restent allumés** dans son arène, avec leur propre règle (voir plus bas). Son arène est plus
       grande que celle du duel : à plus de 7 m du héros, il s'approche avant d'agir (3,5 s au plus), pour rester à l'écran
       même sur un téléphone tenu debout ;
     - la salle du boss compte : finie sans être touché, elle peut être la 14e ;
@@ -2092,8 +2093,15 @@ héros :
   | **Remonteur** | 62 | Ne se bat pas. Remonte les automates vides (1,3 s, cercle, interrompu par un coup). Fuit le héros. Sans automate : découragé. | — |
   | **Coucou** | 72 | Horloge fixe contre un mur, **intouchable fermée**. Toutes les 6,5 s, l'oiseau sort 2,6 s : 3 salves de 3 rouages (9). Tous les coucous sonnent ensemble. | — |
 
-  **Le Cirque des cauchemars. Sa règle : les projecteurs.** 3 ronds de lumière (rayon 2,5 m) se promènent dans chaque salle. Dans la
-  lumière, on est **Vedette** : + 30 % de dégâts, pour le héros comme pour les ennemis.
+  **Le Cirque des cauchemars. Sa règle : les projecteurs** (refaite à l'étape 476, demande du 23/12/2026).
+  - **Toutes les 30 s**, un tirage au sort désigne la **Vedette** parmi **toutes les entités présentes** (le héros, ses alliés debout,
+    chaque ennemi), **à parts égales**. Les 3 projecteurs se mettent à la **suivre**, et elle fait **+ 30 % de dégâts** jusqu'au tirage
+    suivant. Passer dans la lumière d'un autre ne donne plus rien.
+  - **Contre le Marché noir** : la Vedette est **toujours le héros**. À la moitié de ses PV, il **s'énerve** (cinématique « Les projecteurs
+    sont à moi ! ») : les projecteurs le suivent, lui, jusqu'à la fin du combat. Le duel ne change pas.
+  - Choix de Claude : le 1er tirage a lieu 1 s après l'arrivée des premiers ennemis ; si la Vedette est vaincue, les projecteurs se
+    promènent sans bonus pour personne jusqu'au tirage suivant ; pas de tirage sans ennemi ; énervé, le Marché noir ne va
+    pas plus vite (son bonus, c'est la lumière) ; sa colère attend la fin de son action (envol, Kirin 2, étourdissement).
 
   | Ennemi | PV | Comportement | Comment le battre |
   |---|---|---|---|

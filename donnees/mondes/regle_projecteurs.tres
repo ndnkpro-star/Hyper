@@ -7,3 +7,4 @@ script = ExtResource("1_script")
 nombre = 3
 rayon = 2.5
 vitesse = 1.5
+duree_vedette = 30.0

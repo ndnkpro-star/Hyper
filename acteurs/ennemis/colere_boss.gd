@@ -143,7 +143,8 @@ func _prendre_la_camera() -> void:
 	if camera == null:
 		return
 	mode_camera = camera.process_mode
-	zoom_avant = camera.zoom
+	# Le zoom où elle allait, pas celui de cet instant : elle revient peut-être d'un autre effet.
+	zoom_avant = camera.zoom_voulu
 	point_avant = camera.point_suivi
 	camera.process_mode = Node.PROCESS_MODE_ALWAYS
 	camera.point_suivi = point_camera
