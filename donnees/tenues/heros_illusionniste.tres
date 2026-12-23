@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Tenue" format=3 uid="uid://bkmwyr43m3n8o"]
+
+[ext_resource type="Script" uid="uid://dj4mwusgr5ms8" path="res://systemes/visuel/tenue.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bhbw4p68fc52c" path="res://donnees/modeles/heros_illusionniste.tres" id="2_modele"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "L'Illusionniste"
+icone = "🔮"
+description = "Une longue robe violette et rose à traîne, et des manches qui cachent ses tours."
+modele = ExtResource("2_modele")

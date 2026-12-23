@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths:
       - "systemes/verification/photographe.gd"
+      - "systemes/verification/photos_tenues.gd"
       - ".github/workflows/photos.yml"
   workflow_dispatch:
 
@@ -28,7 +29,8 @@ jobs:
       fail-fast: false
       matrix:
         # « --effets » : les effets de l'atelier 3D, de leur début à leur fin (étape 468).
-        quoi: ["--monde 0", "--monde 1", "--monde 2", "--monde 3", "--monde 2 --effets"]
+        # « --tenues » : les tenues du héros et les personnages du hub (étape 479).
+        quoi: ["--monde 0", "--monde 1", "--monde 2", "--monde 3", "--monde 2 --effets", "--monde 0 --tenues"]
     container:
       image: barichello/godot-ci:4.7.2
     steps:

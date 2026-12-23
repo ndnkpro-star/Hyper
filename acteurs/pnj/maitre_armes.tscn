@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bx4irdrmhy5v4" path="res://acteurs/pnj/maitre_armes.gd" id="1_maitre"]
 [ext_resource type="PackedScene" uid="uid://d211r2hivwri5" path="res://interface/menu_armes.tscn" id="2_menu"]
+[ext_resource type="Script" uid="uid://dbh1vkvcjbjhh" path="res://acteurs/pnj/modele_pnj.gd" id="20_modele_pnj"]
+[ext_resource type="Resource" uid="uid://c3ip765g583fj" path="res://donnees/modeles/maitre_armes.tres" id="21_modele"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_corps"]
 radius = 0.45
@@ -53,6 +55,11 @@ mesh = SubResource("CylinderMesh_chapeau")
 [node name="Epee" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.7, 0)
 mesh = SubResource("BoxMesh_lame")
+
+[node name="Modele" type="Node3D" parent="."]
+script = ExtResource("20_modele_pnj")
+modele = ExtResource("21_modele")
+formes_simples = Array[NodePath]([NodePath("../Corps"), NodePath("../Chapeau"), NodePath("../Epee")])
 
 [node name="ZoneDialogue" type="Area3D" parent="."]
 

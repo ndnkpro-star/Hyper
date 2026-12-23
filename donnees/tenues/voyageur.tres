@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Tenue" format=3 uid="uid://dcwkdf5w2vhk5"]
+
+[ext_resource type="Script" uid="uid://dj4mwusgr5ms8" path="res://systemes/visuel/tenue.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bv1ljdp5hsclc" path="res://donnees/modeles/voyageur.tres" id="2_modele"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Le Voyageur D.D"
+icone = "🧭"
+description = "Un drap en lambeaux qui claque au vent, et dessous, des bras d'argent."
+modele = ExtResource("2_modele")

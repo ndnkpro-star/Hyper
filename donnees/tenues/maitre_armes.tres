@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Tenue" format=3 uid="uid://crodlkjnvtsno"]
+
+[ext_resource type="Script" uid="uid://dj4mwusgr5ms8" path="res://systemes/visuel/tenue.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://c3ip765g583fj" path="res://donnees/modeles/maitre_armes.tres" id="2_modele"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Maître d'armes"
+icone = "🔥"
+description = "Le grand kasa blanc, la robe à volants, le katana dans le dos et des mains de braise."
+modele = ExtResource("2_modele")

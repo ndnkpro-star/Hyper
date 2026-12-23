@@ -8,6 +8,7 @@
 # Avec « --angles » : plusieurs petits essais par scène, pour choisir le meilleur angle (CADRES).
 # Avec « --effets » (étape 468) : à la place des scènes, les effets de l'atelier 3D vus par la
 # caméra DU JEU, en petites photos de leur début à leur fin (EFFETS), et le nombre de dessins.
+# Avec « --tenues » (étape 479) : les tenues du héros et les personnages du hub (PhotosTenues).
 extends Node
 
 const ScriptPartie := preload("res://niveaux/partie.gd")
@@ -104,13 +105,16 @@ func _travailler() -> void:
 	await _images(30)
 	Options.definir_qualite(Options.Qualite.BELLE)
 	_affiner_les_contours()
+	var mots := OS.get_cmdline_user_args()
+	var tenues := mots.has("--tenues")
+	if tenues:
+		await PhotosTenues.du_hub(self)
 	Jeu.commencer_partie()
 	while partie == null:
 		await get_tree().process_frame
 		partie = get_tree().get_first_node_in_group(&"partie") as ScriptPartie
 	await _attendre_la_salle()
 	joueur = partie.joueur
-	var mots := OS.get_cmdline_user_args()
 	var numero := int(mots[mots.find("--monde") + 1]) if mots.has("--monde") else 0
 	if numero > 0:
 		partie._entrer_dans_monde(numero)
@@ -118,7 +122,9 @@ func _travailler() -> void:
 	if mots.has("--effets"):
 		for nom: String in EFFETS:
 			await _suivre_un_effet(nom)
-	for nom: String in [] if mots.has("--effets") else SCENES[numero]:
+	if tenues:
+		await PhotosTenues.de_la_partie(self)
+	for nom: String in [] if mots.has("--effets") or tenues else SCENES[numero]:
 		await _preparer_la_salle(REPERES[nom])
 		await call("_scene_" + nom)
 		await _photographier(numero, nom)
@@ -538,11 +544,12 @@ func _cadrer(angle: String, debout: bool, cadre: Array) -> void:
 	camera.rotate_object_local(Vector3.BACK, deg_to_rad(cadre[2]))
 
 
+# (Angle « libre » : la caméra est déjà placée, voir PhotosTenues.)
 func _prendre(nom: String, taille: Vector2i, angle: String, cadre: Array) -> void:
 	if angle == "jeu":
 		camera.global_transform = partie.camera.global_transform
 		camera.fov = partie.camera.fov
-	else:
+	elif angle != "libre":
 		_cadrer(angle, taille.y > taille.x, cadre)
 	vue.size = taille * AGRANDI
 	vue.world_3d = get_viewport().find_world_3d()

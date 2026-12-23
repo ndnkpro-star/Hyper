@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Tenue" format=3 uid="uid://bq74ca5s8vs0x"]
+
+[ext_resource type="Script" uid="uid://dj4mwusgr5ms8" path="res://systemes/visuel/tenue.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://np8sx5e0gp7j" path="res://donnees/modeles/maitre_armes_ronin.tres" id="2_modele"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Rônin de braise"
+icone = "🌾"
+description = "Le Maître d'armes en voyageur : kasa de paille, masque bleu nuit et ruban rouge."
+modele = ExtResource("2_modele")

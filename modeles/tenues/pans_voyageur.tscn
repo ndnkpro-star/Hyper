@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://xitpqcyksxf7"]
+
+[ext_resource type="Script" uid="uid://cgx6a82bvs6i5" path="res://systemes/visuel/echarpe_flottante.gd" id="1_echarpe"]
+
+[node name="PansVoyageur" type="Node3D"]
+
+[node name="PanDroit" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24, 0.127, -0.26)
+script = ExtResource("1_echarpe")
+longueur = 0.96
+largeur_depart = 0.3
+largeur_bout = 0.06
+couleur = Color(0.7, 0.66, 0.51, 1)
+phase = 0.0
+souplesse = 10.0
+
+[node name="PanMilieu" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.127, -0.26)
+script = ExtResource("1_echarpe")
+longueur = 1.18
+largeur_depart = 0.36
+largeur_bout = 0.07
+couleur = Color(0.55, 0.51, 0.38, 1)
+phase = 1.7
+souplesse = 9.0
+
+[node name="PanGauche" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.127, -0.26)
+script = ExtResource("1_echarpe")
+longueur = 0.9
+largeur_depart = 0.28
+largeur_bout = 0.06
+couleur = Color(0.7, 0.66, 0.51, 1)
+phase = 3.1
+souplesse = 11.0

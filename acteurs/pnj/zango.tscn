@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://b3y72hnsdy5ov" path="res://acteurs/ennemis/maudit.tscn" id="7_maudit"]
 [ext_resource type="Script" uid="uid://bguahbqs61wvt" path="res://systemes/partie/monde.gd" id="8_monde"]
 [ext_resource type="Resource" uid="uid://dvcgpm6l6vxdr" path="res://donnees/tenues/catalogue.tres" id="9_tenues"]
+[ext_resource type="Script" uid="uid://dbh1vkvcjbjhh" path="res://acteurs/pnj/modele_pnj.gd" id="20_modele_pnj"]
+[ext_resource type="Resource" uid="uid://w5gwo0cq2qmy" path="res://donnees/modeles/zango.tres" id="21_modele"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_corps"]
 radius = 0.45
@@ -48,6 +50,11 @@ mesh = SubResource("CapsuleMesh_corps")
 [node name="Accessoire" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.1, -0.2)
 mesh = SubResource("BoxMesh_accessoire")
+
+[node name="Modele" type="Node3D" parent="."]
+script = ExtResource("20_modele_pnj")
+modele = ExtResource("21_modele")
+formes_simples = Array[NodePath]([NodePath("../Corps"), NodePath("../Accessoire")])
 
 [node name="Nom" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://np8sx5e0gp7j"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+animations_en_plus = PackedStringArray("res://modeles/animations/taijutsu.glb", "res://modeles/animations/bras_leves.glb", "res://modeles/animations/epee.glb")
+anim_coup_de_poing = "Taijutsu_Poing"
+anim_coup_de_pied = "Taijutsu_Pied"
+fichier = "res://modeles/heros/maitre_armes_ronin.glb"
+objets_caches = PackedStringArray("katana_main")
+objets_des_armes = {
+"epee": "katana_main",
+"jet": "res://modeles/armes/kunai_en_main.tscn"
+}
+objets_caches_par_arme = {
+"epee": PackedStringArray("katana_dos")
+}

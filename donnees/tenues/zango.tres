@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Tenue" format=3 uid="uid://dpq2jh1iq3b8v"]
+
+[ext_resource type="Script" uid="uid://dj4mwusgr5ms8" path="res://systemes/visuel/tenue.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://w5gwo0cq2qmy" path="res://donnees/modeles/zango.tres" id="2_modele"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Zango le Dozo"
+icone = "🌿"
+description = "La veste verte du chasseur dozo, ses gris-gris et ses lunettes de soleil."
+modele = ExtResource("2_modele")

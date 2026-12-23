@@ -10,7 +10,12 @@
 [ext_resource type="Resource" uid="uid://dpabsjg5mbrxq" path="res://donnees/tenues/nuit.tres" id="8_nuit"]
 [ext_resource type="Resource" uid="uid://b2w3l0fjtohdd" path="res://donnees/tenues/ninja.tres" id="9_ninja"]
 [ext_resource type="Resource" uid="uid://u613457to3f8" path="res://donnees/tenues/boxeur.tres" id="10_boxeur"]
+[ext_resource type="Resource" uid="uid://dpq2jh1iq3b8v" path="res://donnees/tenues/zango.tres" id="11_zango"]
+[ext_resource type="Resource" uid="uid://bkmwyr43m3n8o" path="res://donnees/tenues/heros_illusionniste.tres" id="12_heros_illusionniste"]
+[ext_resource type="Resource" uid="uid://dcwkdf5w2vhk5" path="res://donnees/tenues/voyageur.tres" id="13_voyageur"]
+[ext_resource type="Resource" uid="uid://crodlkjnvtsno" path="res://donnees/tenues/maitre_armes.tres" id="14_maitre_armes"]
+[ext_resource type="Resource" uid="uid://bq74ca5s8vs0x" path="res://donnees/tenues/maitre_armes_ronin.tres" id="15_maitre_armes_ronin"]
 
 [resource]
 script = ExtResource("1_script")
-tenues = Array[ExtResource("2_tenue")]([ExtResource("3_acier"), ExtResource("4_ivoire"), ExtResource("5_clan"), ExtResource("6_sables"), ExtResource("7_bronze"), ExtResource("8_nuit"), ExtResource("9_ninja"), ExtResource("10_boxeur")])
+tenues = Array[ExtResource("2_tenue")]([ExtResource("3_acier"), ExtResource("4_ivoire"), ExtResource("5_clan"), ExtResource("6_sables"), ExtResource("7_bronze"), ExtResource("8_nuit"), ExtResource("9_ninja"), ExtResource("10_boxeur"), ExtResource("11_zango"), ExtResource("12_heros_illusionniste"), ExtResource("13_voyageur"), ExtResource("14_maitre_armes"), ExtResource("15_maitre_armes_ronin")])
