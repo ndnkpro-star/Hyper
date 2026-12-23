@@ -7970,6 +7970,7 @@ des cylindres), que l'atelier 3D remplacera. Il est dans la salle d'essai et à 
 **Ce qu'on a fait** : l'atelier 3D a livré les 4 derniers grands décors du fond, ceux du Glacier : le phare devant une vague gelée, le village
 d'igloos sur ses piliers, le palais de glace et son flocon géant, le dragon enroulé autour de son œuf. Ils remplacent les versions
 simples. Tous les mondes ont maintenant leurs vrais grands décors.
+Trois images de chargement ont été refaites pour les montrer.
 
 **Notion apprise**
 - **Un seul nombre peut régler un problème** : dans la salle la plus étroite, deux de ces décors se touchaient. L'atelier avait calculé la bonne

@@ -1073,7 +1073,8 @@ resume = "• L'Horlogerie a son boss : Le Banquier du temps (10 000 PV). Son co
 script = ExtResource("2_mise_a_jour")
 numero = 128
 date = "23/12/2026"
-resume = "• Nouveaux grands décors au loin dans le Glacier : le phare et sa vague gelée, le village d'igloos, le palais de glace et le dragon endormi."
+resume = "• Nouveaux grands décors au loin dans le Glacier : le phare et sa vague gelée, le village d'igloos, le palais de glace et le dragon endormi.
+• On les voit aussi sur deux images de chargement."
 
 [resource]
 script = ExtResource("1_notes")
