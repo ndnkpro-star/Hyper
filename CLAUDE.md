@@ -1219,6 +1219,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   perte). Photos faites par le PHOTOGRAPHE : `-- --photos [--angles] --monde N` (`systemes/verification/photographe.gd`, workflow
   `photos.yml`) : une fonction `_scene_<nom>()` par image, jeu figé, caméra à part dans un `SubViewport`. Refaire une image =
   changer sa scène ou son angle (`CADRES`), pousser, puis `outils/essais/lire_captures.py` et `outils/essais/ranger_images.py`.
+  JAMAIS d'image de l'Horlogerie ni du Cirque dans `SCENES` (demande du 23/12/2026).
   Traces au sol d'un `EffetAtelier` (`objets_fixes`) : posées à `HAUTEUR_TRACE` même si l'effet éclate en l'air.
 - Mondes à part (étapes 460 à 467, 22/12/2026, règles dans DESIGN.md) : `Jeu.MONDES_A_PART` (`donnees/mondes/horlogerie.tres`,
   `cirque.tres` ; PAS dans `partie.tscn`), visités par `Jeu.visiter(monde)` (pupitre de la salle d'essai, `Partie.en_visite`).

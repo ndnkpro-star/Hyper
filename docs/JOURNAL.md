@@ -7914,3 +7914,16 @@ le dragon vaincu, le heaume du démon et l'escalier des géants. Elles remplacen
 1. **Ferme Godot**, fais le Pull, rouvre Godot (attends la fin de l'importation des modèles).
 2. F5 → lance une partie : dans chaque salle des **Ruines**, regarde derrière le mur du fond. Le décor change à chaque salle.
 3. Même chose dans la **Crypte** et le **Volcan**, plus loin dans la partie.
+
+## Étape 500 : les images de chargement avec les nouveaux décors (23/12/2026)
+
+**Ce qu'on a fait** : les 9 scènes montrées pendant les chargements ont été photographiées à nouveau (chacune debout et couchée, donc 18
+images). On y voit les nouveaux décors du fond, et la Crypte est plus claire. L'Horlogerie et le Cirque n'y apparaissent pas : c'est voulu.
+
+**Notion apprise**
+- **Remplacer un fichier sans rien casser** : les nouvelles images portent exactement le même nom que les anciennes, au même endroit. Le code
+  ne connaît que ce nom, il n'y a donc rien d'autre à changer.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot (attends la fin de l'importation des images).
+2. F5 → lance une partie : l'image apparaît sous « Chargement… ». Reviens au hub et recommence, elle change à chaque fois.

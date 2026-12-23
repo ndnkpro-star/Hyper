@@ -11,6 +11,7 @@ extends Control
 
 const DOSSIER: String = "res://interface/chargement/"
 ## Chaque scène : le nom de ses fichiers, son titre, et une phrase courte.
+## Jamais de scène de l'Horlogerie ni du Cirque ici (demande du 23/12/2026).
 const SCENES: Array[Array] = [
 	["blaster", "Blaster", "5 charges de Plasma : ton 3e coup tire un rayon de feu."],
 	["tempete_de_fuego", "Tempête de fuego", "Un coup de vent sur un ennemi qui a 10 Brûlures."],

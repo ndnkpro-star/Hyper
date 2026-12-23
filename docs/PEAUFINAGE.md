@@ -604,7 +604,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   - **Loterie, marché** : comme dans les autres mondes. Maison de monstres : sans mini-boss (il n'existe pas encore).
   - **Hauteur des murs** : les pans de l'atelier font 4 m, le jeu les ramène à 3 m comme partout (cadrans un peu ovales).
     Les guirlandes, les masques et les cadrans accrochés sont rapetissés sans être déformés (étape 496).
-  - **Images de chargement** : aucune ne montre encore ces deux mondes.
+  - ~~**Images de chargement** : aucune ne montre ces deux mondes.~~ C'est voulu (demande du 23/12/2026) : ne pas en ajouter.
 - **Effets « juteux » (étapes 485 à 493)**, à régler en jouant :
   - **Montée de niveau** : les cartes s'ouvrent environ 0,6 s plus tard qu'avant ; trop long quand on monte souvent ?
   - **Coup final** : à chaque fin de salle. Le garder seulement pour les boss, si on s'en lasse ?
