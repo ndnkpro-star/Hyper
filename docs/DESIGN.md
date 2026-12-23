@@ -2110,6 +2110,14 @@ héros :
   - On peut toujours les **visiter** : hub → salle d'essai → pupitre → « Visiter un monde à part » (8 salles, le boss s'il y en a un, puis une porte
     vers le hub : pas d'écran de fin ni de prime de victoire, la visite ne fait pas gagner la partie).
   - **Encore à inventer ensemble** : d'autres boss pour le Cirque, et les mini-boss des deux mondes.
+  - **Le boss de l'Horlogerie CHANGE DE FORME (demande de la personne, 23/12/2026 au soir)** : les boss du jeu sont trop « humanoïdes » ; celui-ci
+    doit être une **créature**, plus impressionnante et plus originale (ses exemples : Bongo Bongo, l'Ender Dragon, Mother Brain). Les
+    mécaniques peuvent changer. **RÈGLE pour TOUS les prochains boss (« J'aime beaucoup ces nouveaux
+    designs, garde en tête ces inspirations originales pour la conception des prochains boss ») : partir d'une créature ou d'une machine à la
+    silhouette surprenante, liée à son monde, dont la forme fait la mécanique (bouclier, point faible, parties à détruire) ; jamais un
+    humanoïde par défaut ; toujours une planche de croquis avant de choisir.** Quatre idées proposées
+    (`docs/croquis/boss_horlogerie_idees.jpg`), celles qui ne seront pas prises restent en réserve pour d'autres boss : 1 la Veuve de minuit (araignée-montre), 2 le Cerveau de l'usine, 3 le Dragon à ressort, 4 l'Œil du
+    carillon. Choix : en attente. Le banquier ci-dessous reste dans le jeu jusque-là.
   - **Le boss de l'Horlogerie : Le Banquier du temps (combat validé par la personne le 23/12/2026, programmé aux étapes 502 à 504).** Ses choix : le
     bouclier-banque, le contre parfait, la grande aiguille, 5,5 m de haut. Chiffres réglables. 10 000 PV, aucun ennemi appelé.
     - **Bouclier** = la porte ronde de son ventre-coffre, avec un cadran. Les coups sont « Bloqués » et font avancer l'aiguille : 100

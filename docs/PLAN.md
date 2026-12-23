@@ -387,7 +387,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 502 : le Banquier du temps, son bouclier-banque et son contre parfait (corps provisoire en formes simples).
   - [x] Étape 503 : ses attaques (porte, canne, pièces d'or, midi, Grande aiguille et son abri) et sa colère (pluie de pièces).
   - [x] Étape 504 : sa place dans l'Horlogerie et dans la salle d'essai, un essai automatique de chaque règle.
-  - [ ] Mettre le modèle du Banquier quand l'atelier 3D l'aura livré.
+  - [ ] Boss de l'Horlogerie : choisir sa nouvelle forme (4 créatures proposées, `docs/croquis/`), adapter le combat, puis commander le modèle.
   - [ ] D'autres boss pour le Cirque, et les mini-boss des deux mondes (à inventer avec la personne).
   - [ ] Leur difficulté (à régler en jouant) et la coop.
   - [ ] Les autres idées de `docs/IDEES_GRAPHIQUES.md` : la personne choisit.

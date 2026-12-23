@@ -1,7 +1,8 @@
 # Commande de modèles pour l'atelier 3D : les ennemis de l'Horlogerie et du Cirque (22/12/2026)
 
-> 🔨 **À FAIRE : le boss de l'Horlogerie, « Le Banquier du temps »** (demande du 23/12/2026). C'est la **commande n° 2**, tout en bas de
-> cette page. La commande n° 1 (les ennemis) est terminée.
+> ⏸️ **EN PAUSE : le boss de l'Horlogerie** (23/12/2026 au soir). Il **change de forme** : la personne ne veut plus d'un humanoïde. **Ne pas
+> modéliser le banquier** ; une nouvelle commande suivra son choix (`docs/croquis/boss_horlogerie_idees.jpg`).
+> C'est la **commande n° 2**, tout en bas de cette page. La commande n° 1 (les ennemis) est terminée.
 
 > ✅ **Livrés et dans le jeu le 23/12/2026** (étapes 480 à 483) : les 10 ennemis, plus un onzième demandé par la personne, le
 > **Diable en boîte** (Cirque). Le **Planétaire** (un magicien) remplace l'Arbalétrier, mis de côté ; le Lanceur de couteaux est
@@ -78,7 +79,9 @@ disparitions, les ombres, la couleur du miroir, les chutes et les projections.
 
 # Commande n° 2 : le boss de l'Horlogerie, « Le Banquier du temps » (23/12/2026)
 
-> 🔨 **À faire.** Combat inventé et **validé avec la personne** le 23/12/2026 (`docs/DESIGN.md`, « Le Banquier du temps »). Le combat est
+> ⏸️ **EN PAUSE, ne pas commencer** : ce boss change de forme (il ne sera plus un humanoïde). Cette commande sera réécrite.
+>
+> Combat inventé et **validé avec la personne** le 23/12/2026 (`docs/DESIGN.md`, « Le Banquier du temps »). Le combat est
 > **programmé** (étapes 502 à 504) avec un corps provisoire fait de formes simples : il attend ce modèle. Les **règles communes** de la
 > commande n° 1 valent aussi ici, sauf la limite de triangles et la **clé dans le dos** : il n'en a **pas** (chez ses voisins, elle veut dire
 > « attends qu'il soit vide » ; ici, ce serait un faux indice).

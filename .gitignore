@@ -12,3 +12,4 @@ Thumbs.db
 
 # Cache de Python (scripts du dossier outils/).
 __pycache__/
+docs/croquis/rendus/
