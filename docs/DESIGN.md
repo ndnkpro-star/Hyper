@@ -2103,7 +2103,7 @@ héros :
       propre règle (voir plus bas) ; à plus de 7 m du héros, il s'approche avant d'agir (3,5 s au plus), pour rester à
       l'écran même sur un téléphone tenu debout ;
     - la salle du boss compte : finie sans être touché, elle peut être la 14e ;
-    - l'Horlogerie a son boss (étape 504) : le Banquier du temps, après la 8e salle. Le vaincre donne le coffre et le bonus de boss,
+    - l'Horlogerie a son boss (étapes 504 et 508) : la Veuve de minuit, après la 8e salle. Le vaincre donne le coffre et le bonus de boss,
       puis le portail du Cirque ;
     - leurs ennemis ne sont **jamais plus faibles** que ceux des mondes déjà traversés (PV, dégâts, expérience) ;
     - une fois par partie ; **jamais en coop** ; annonce violette à la 14e, compte « x / 14 » dans le menu Pause.
@@ -2116,30 +2116,34 @@ héros :
     designs, garde en tête ces inspirations originales pour la conception des prochains boss ») : partir d'une créature ou d'une machine à la
     silhouette surprenante, liée à son monde, dont la forme fait la mécanique (bouclier, point faible, parties à détruire) ; jamais un
     humanoïde par défaut ; toujours une planche de croquis avant de choisir.** Quatre idées proposées
-    (`docs/croquis/boss_horlogerie_idees.jpg`), celles qui ne seront pas prises restent en réserve pour d'autres boss : 1 la Veuve de minuit (araignée-montre), 2 le Cerveau de l'usine, 3 le Dragon à ressort, 4 l'Œil du
-    carillon. Choix : en attente. Le banquier ci-dessous reste dans le jeu jusque-là.
-  - **Le boss de l'Horlogerie : Le Banquier du temps (combat validé par la personne le 23/12/2026, programmé aux étapes 502 à 504).** Ses choix : le
-    bouclier-banque, le contre parfait, la grande aiguille, 5,5 m de haut. Chiffres réglables. 10 000 PV, aucun ennemi appelé.
-    - **Bouclier** = la porte ronde de son ventre-coffre, avec un cadran. Les coups sont « Bloqués » et font avancer l'aiguille : 100
-      dégâts = 1 heure, 2 heures au plus par coup ; un éclair = 1 heure. Seule une attaque **chargée ou spéciale** le brise.
-    - **Brisé avant 9 h** : Groggy 1,5 s, sans bouclier 6 s. **Brisé dans le rouge (9 h à midi)** : il explose sur lui, dégâts en banque × 2
-      (1 800 à 2 400), à terre 4 s, sans bouclier 10 s. **À midi** : il rend tout (onde de 9 m, 40 dégâts, 1,2 s pour réagir), retour à zéro.
-    - **Contre parfait** : une chargée pendant les 0,8 s où il reprend sa porte = Groggy 3 s, et la porte retombe.
-    - **Point faible** : sans la porte, coups dans le coffre ouvert (son ventre) × 1,5.
-    - **Attaques** : Coup de porte (4,5 m, 0,9 s, 22 + poussée 6 m), Balayage de canne (5,5 m sur 180°, 1,1 s, 24), 5 Pièces d'or en
-      éventail (16 m, 0,8 s, 10 chacune), **Grande aiguille** (toute la salle, 2,5 s, 45 ; la roulade ne suffit pas ; seul abri : entre
-      la porte plantée et lui, coffre à portée de coups).
-    - **Colère (50 %)** : le chapeau tombe, le verre du cadran casse, le coffre rougit ; l'aiguille avance toute seule d'1 heure par
-      seconde ; Pluie de pièces (6 cercles de 1,5 m de rayon, 1,2 s, 20). **À 20 %** : fissures lumineuses et vapeur (visuel).
-    - **Choix de Claude en le programmant** : un **cadran de lumière au sol** autour de lui, lisible même de dos (midi = le haut de
-      l'écran ; blanc et qui se vide = le temps qu'il reste sans sa porte) ; il devient transparent si le héros est caché derrière lui ; il va
-      **au centre de la salle** pour la Grande aiguille et **les tapis roulants s'arrêtent** pendant qu'elle tourne. Les coups des **alliés**
-      sont bloqués **sans** faire avancer l'aiguille. On peut encore briser la porte pendant les 1,2 s de « midi ». Le × 1,5 demande de
-      frapper de **face**. Il finit son geste avant de s'énerver. La caméra recule de 75 % pendant son entrée et sa colère.
+    (`docs/croquis/boss_horlogerie_idees.jpg`). **Choix de la personne : la n° 1, la Veuve de minuit.** Les trois autres restent en réserve
+    pour d'autres boss : le Cerveau de l'usine, le Dragon à ressort, l'Œil du carillon.
+  - **Le boss de l'Horlogerie : La Veuve de minuit (étapes 506 à 508 ; elle remplace le Banquier du temps).** Une montre à gousset géante devenue
+    araignée, 12 pattes, une par heure. Demande de la personne : « intégrer le fait qu'elle possède un cadran sur son dos dans son gameplay ».
+    Gardés de l'ancien combat : la banque, le quart rouge, le contre parfait, la Grande aiguille. 10 000 PV, aucun ennemi appelé. Chiffres réglables.
+    - **LE CADRAN DE SON DOS commande tout.** Son aiguille **pointe toujours vers le héros** : la patte de cette heure va frapper là. Fermé, il
+      la protège (« Bloqué »), mais **chaque coup avance l'heure** (100 dégâts = 1 heure, 2 au plus par coup, 1 pour un éclair) : la patte
+      change, et un coup qui s'annonçait sur le héros passe à côté.
+    - **Le faire sauter** : seulement une attaque **chargée ou spéciale**. Avant 9 h : Groggy 1,5 s, ouvert 6 s. **Dans le rouge (9 h à
+      minuit)** : il explose sur elle, dégâts en banque × 2, elle s'effondre 4 s, ouvert 10 s. **À minuit** : ses 12 pattes frappent, une
+      onde de 9 m, 40 dégâts, 1,2 s pour réagir ; retour à zéro.
+    - **Point faible : le sablier de rubis**, sous le cadran : × 1,5, d'où qu'on frappe. **Contre parfait** : une chargée pendant les 0,8 s où le
+      cadran se referme = Groggy 3 s, rouvert 6 s.
+    - **Attaques** : Patte de l'heure (là où est le héros, 7 m au plus, 0,9 s, 22 + poussée de 6 m), Ronde des heures (12 cercles autour
+      d'elle, un par patte, l'un après l'autre comme une aiguille : on marche avec elle ; 1 s, 22), 5 Rouages crachés (16 m, 0,8 s, 10
+      chacun), **Grande aiguille** (toute la salle, 2,5 s, 45, la roulade ne suffit pas ; seul abri, en bleu : **sous son cadran levé**, dans
+      son dos ; les tapis roulants s'arrêtent).
+    - **Colère (50 %)** : l'aiguille avance toute seule (1 heure par seconde) ; **elle saute au plafond**, son ombre est un cadran qui suit le héros,
+      s'arrête dans le rouge, et à minuit elle tombe (4,2 m, 35 + poussée). Un coup bloqué sur l'ombre n'existe pas : on esquive. À 20 % : vapeur.
+    - **Entrée** : une simple horloge au mur ; « DONG ! », les pattes sortent, elle bondit. **Mort** : les pattes se recroquevillent, elle se retourne.
+    - **Choix de Claude en la programmant** : les 12 pattes marchent toutes seules (chaque pied reste planté, elle enjambe les piliers) ; on
+      peut passer **sous elle** entre les pattes, seul le corps arrête ; elle devient transparente si elle cache le héros ; un second cadran, de
+      lumière, au sol, seulement quand le vrai est illisible (ouvert : le temps qu'il reste ; au plafond : son ombre). Les coups des
+      **alliés** sont bloqués **sans** avancer l'heure. La caméra recule de 85 % pendant son entrée et sa colère.
   - PV et expérience des ennemis **× 1,5** en visite ; dans une partie, au moins comme le monde d'avant (Crypte × 2, Volcan × 2,5).
   - **Pas en coop** pour l'instant.
   - **Modèles** : la personne voit avec l'atelier 3D. Tout est livré et en place : les ennemis (étapes 480 à 483), les
-    décors (étape 496, 45 pièces) et les projectiles (étape 497). Restent le Banquier du temps (commandé le 23/12/2026 ; corps provisoire en attendant) et les boss et mini-boss à inventer.
+    décors (étape 496, 45 pièces) et les projectiles (étape 497). Restent la Veuve de minuit (commandée le 23/12/2026 ; corps provisoire en attendant) et les boss et mini-boss à inventer.
   - **Pas de faux projectile par terre** (étape 498) : un objet du décor qui ressemble à un tir d'ennemi (petit rouage, balle de
     jonglage) se pose le long des murs, jamais au milieu du sol. Les petites cartes blanches y restent : celles de l'Illusionniste sont violettes.
   - **Mécaniques retenues** par la personne, sur 27 proposées : 1, 2, 3 (Horlogerie), 13, 15, 18, 19, 25 (Cirque). Les autres

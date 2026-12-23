@@ -144,7 +144,8 @@ Les « non » restent des idées pour d'autres mondes.
 
 ## Le boss de l'Horlogerie : idées autour du bouclier (23/12/2026)
 Demande de la personne : « Je souhaite que le boss possède la fonctionnalité "bouclier" ou qu'il joue avec ». **Choisi par la
-personne le 23/12/2026 : le n° 3, le Banquier du temps, avec les pièces 5 et 9, et 5,5 m de haut** (détail plus bas). Règle gardée partout : seule une attaque chargée ou spéciale agit sur le bouclier (comme pour le Planétaire).
+personne le 23/12/2026 : le n° 3, le Banquier du temps, avec les pièces 5 et 9**, puis **remplacé le même jour par la Veuve de minuit**, qui garde ses
+règles (voir `docs/DESIGN.md`). Règle gardée partout : seule une attaque chargée ou spéciale agit sur le bouclier (comme pour le Planétaire).
 
 | N° | Boss | Son bouclier |
 |---|---|---|
@@ -168,7 +169,7 @@ Pièces à ajouter à n'importe lequel :
 
 Conseil de Claude : le n° 1 avec les pièces 9 et 10.
 
-**Quand ses mécaniques seront décidées** (demande de la personne, 23/12/2026) : écrire la commande pour l'atelier 3D dans
+**Pour chaque nouveau boss, une fois ses mécaniques décidées** (demande de la personne, 23/12/2026) : écrire la commande pour l'atelier 3D dans
 `docs/MODELES_ENNEMIS.md`, avec :
 - son nom, son rôle, et sa taille en mètres ;
 - la liste de ses attaques : ce que le joueur voit, à quelle distance elles touchent, combien de temps il a pour réagir ;
@@ -178,26 +179,7 @@ Conseil de Claude : le n° 1 avec les pièces 9 et 10.
 - les objets à part : armes, projectiles, ennemis qu'il appelle ;
 - le nombre maximum de triangles et le squelette à utiliser.
 
-### Le Banquier du temps : le combat VALIDÉ (23/12/2026)
-**Validé par la personne** (« Oui le combat me va »), **programmé** aux étapes 502 à 504. Règles : `docs/DESIGN.md` ; commande des modèles : `docs/MODELES_ENNEMIS.md`, commande n° 2.
-- **Allure** : un automate banquier géant, haut-de-forme, monocle, canne à pommeau d'engrenage. Son ventre est un **coffre-fort**. Son
-  bouclier est la **porte ronde de ce coffre**, avec un cadran d'horloge dessus.
-- **La jauge** : l'aiguille du cadran. 100 dégâts bloqués = 1 heure ; un seul coup avance de 2 heures au plus. Rouge de 9 h à midi.
-- **Brisé avant 9 h** : Groggy 1,5 s, sans bouclier 6 s. **Brisé dans le rouge** : explosion, dégâts en banque × 2 (1 800 à 2 400), à terre
-  4 s, sans bouclier 10 s. **Midi** : il rend tout, une onde de 9 m (1,2 s pour réagir, 40 dégâts), et l'aiguille repart de zéro.
-- **Contre parfait** : il reprend sa porte en 0,8 s, avec un éclat ; une chargée à ce moment : Groggy 3 s, et la porte retombe.
-- **Point faible** : sans la porte, le coffre est ouvert et brille : coups dans le ventre × 1,5.
-- **La foudre** (règle du monde) : un éclair sur la porte avance l'aiguille d'une heure.
-- 10 000 PV. Pas d'ennemi appelé.
-
-| Attaque | Ce qu'on voit | Portée | Pour réagir | Dégâts |
-|---|---|---|---|---|
-| Coup de porte | Il recule la porte puis la projette devant lui. | 4,5 m devant (100°) | 0,9 s | 22 + poussée de 6 m |
-| Balayage de canne | La canne passe derrière lui, puis grand arc. | 5,5 m (180°) | 1,1 s | 24 |
-| Pièces d'or | Il lève son chapeau et lance 5 pièces en éventail. | 16 m | 0,8 s | 10 par pièce |
-| Grande aiguille | Il plante la porte au sol, une aiguille géante fait le tour de la salle. Abri en bleu entre la porte et lui. | Toute la salle | 2,5 s | 45, la roulade ne suffit pas |
-| Pluie de pièces (colère) | 6 pièces géantes tombent, cercles au sol. | Cercles de 1,5 m | 1,2 s | 20 |
-
-- **Pendant la Grande aiguille**, à l'abri, on est derrière la porte : le coffre est à portée de coups.
-- **Colère (50 %)** : le chapeau tombe, le verre du cadran casse, le coffre rougit. L'aiguille avance toute seule d'une heure par seconde.
-- **À 20 %** : des fissures laissent passer la lumière, la vapeur sort de partout (visuel seulement).
+### Du Banquier du temps à la Veuve de minuit (23/12/2026)
+Le Banquier (un automate géant dont le bouclier était la porte de son ventre-coffre) a été programmé puis **remplacé** : la personne trouvait les boss trop
+« humanoïdes ». La Veuve garde ses règles (la banque, le quart rouge, le contre parfait, la Grande aiguille) et les met sur son dos. **Ses idées en
+réserve** pour un autre personnage : le chapeau qui tombe pendant la colère, les pièces géantes qui pleuvent, l'ennemi qui plante sa porte pour s'abriter.

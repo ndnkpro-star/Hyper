@@ -387,7 +387,11 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 502 : le Banquier du temps, son bouclier-banque et son contre parfait (corps provisoire en formes simples).
   - [x] Étape 503 : ses attaques (porte, canne, pièces d'or, midi, Grande aiguille et son abri) et sa colère (pluie de pièces).
   - [x] Étape 504 : sa place dans l'Horlogerie et dans la salle d'essai, un essai automatique de chaque règle.
-  - [ ] Boss de l'Horlogerie : choisir sa nouvelle forme (4 créatures proposées, `docs/croquis/`), adapter le combat, puis commander le modèle.
+  - [x] Boss de l'Horlogerie : une nouvelle forme choisie sur 4 créatures, la **Veuve de minuit** (elle remplace le Banquier du temps).
+  - [x] Étape 506 : son corps (montre-araignée, 12 pattes qui marchent toutes seules) et le cadran de son dos, au cœur du combat.
+  - [x] Étape 507 : ses attaques (patte de l'heure, ronde des heures, rouages, minuit, Grande aiguille) et sa colère (le plafond).
+  - [x] Étape 508 : son entrée (l'horloge du mur), un essai automatique de chaque règle, la commande pour l'atelier 3D.
+  - [ ] Son vrai modèle, quand l'atelier 3D l'aura livré (`docs/MODELES_ENNEMIS.md`, commande n° 2).
   - [ ] D'autres boss pour le Cirque, et les mini-boss des deux mondes (à inventer avec la personne).
   - [ ] Leur difficulté (à régler en jouant) et la coop.
   - [ ] Les autres idées de `docs/IDEES_GRAPHIQUES.md` : la personne choisit.

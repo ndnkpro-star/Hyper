@@ -1,8 +1,7 @@
 # Commande de modèles pour l'atelier 3D : les ennemis de l'Horlogerie et du Cirque (22/12/2026)
 
-> ⏸️ **EN PAUSE : le boss de l'Horlogerie** (23/12/2026 au soir). Il **change de forme** : la personne ne veut plus d'un humanoïde. **Ne pas
-> modéliser le banquier** ; une nouvelle commande suivra son choix (`docs/croquis/boss_horlogerie_idees.jpg`).
-> C'est la **commande n° 2**, tout en bas de cette page. La commande n° 1 (les ennemis) est terminée.
+> 🕸 **À FAIRE : la commande n° 2, le boss de l'Horlogerie, « La Veuve de minuit »** (tout en bas de cette page, réécrite le 23/12/2026). Elle
+> remplace le Banquier du temps, annulé. La commande n° 1 (les ennemis) est terminée.
 
 > ✅ **Livrés et dans le jeu le 23/12/2026** (étapes 480 à 483) : les 10 ennemis, plus un onzième demandé par la personne, le
 > **Diable en boîte** (Cirque). Le **Planétaire** (un magicien) remplace l'Arbalétrier, mis de côté ; le Lanceur de couteaux est
@@ -77,159 +76,83 @@ disparitions, les ombres, la couleur du miroir, les chutes et les projections.
 
 ---
 
-# Commande n° 2 : le boss de l'Horlogerie, « Le Banquier du temps » (23/12/2026)
+# Commande n° 2 : le boss de l'Horlogerie, « La Veuve de minuit » (23/12/2026)
 
-> ⏸️ **EN PAUSE, ne pas commencer** : ce boss change de forme (il ne sera plus un humanoïde). Cette commande sera réécrite.
->
-> Combat inventé et **validé avec la personne** le 23/12/2026 (`docs/DESIGN.md`, « Le Banquier du temps »). Le combat est
-> **programmé** (étapes 502 à 504) avec un corps provisoire fait de formes simples : il attend ce modèle. Les **règles communes** de la
-> commande n° 1 valent aussi ici, sauf la limite de triangles et la **clé dans le dos** : il n'en a **pas** (chez ses voisins, elle veut dire
-> « attends qu'il soit vide » ; ici, ce serait un faux indice).
+> Elle remplace « Le Banquier du temps » (**annulé** : ne plus le modéliser, ses 23 animations ne servent plus). Forme choisie par la personne
+> sur `docs/croquis/boss_horlogerie_idees.jpg` (la n° 1). Le combat est **déjà programmé** (étapes 506 à 508), avec un corps provisoire fait
+> de formes simples (`acteurs/ennemis/formes_veuve.gd`, qui donne les places exactes) : il attend ce modèle.
 
 ## La fiche en bref (à lire en premier ; le détail est dessous)
 | | |
 |---|---|
-| **Qui** | Le Banquier du temps, boss de l'Horlogerie : un automate banquier géant, lent et sûr de lui. |
-| **Allure** | Cuivre, laiton et acier. Ventru, petites jambes solides, haut-de-forme, monocle, moustache ou favoris de métal. Pas de clé dans le dos. |
-| **Taille** | 5,5 m avec le chapeau, 4,6 m sans (le héros : 2 m). Corps ≤ 3 m de large, ≤ 2,2 m de profondeur. |
-| **Son ventre** | Un coffre-fort ouvert : trou rond de 2,2 m, penché de 20° vers le haut, plein d'or qui brille. **C'est son point faible.** |
-| **Main gauche** | Son bouclier : la porte ronde du coffre, ⌀ 2,8 m × 0,5 m, penchée de 25° vers le haut, avec un **cadran d'horloge** (12 repères, quart rouge de 9 h à midi, une grosse aiguille). |
-| **Main droite** | Une canne à pommeau d'engrenage. |
-| **Ce qui change** | À 50 % de vie : le chapeau tombe (un rouage tourne sur son crâne), le verre du cadran casse, le coffre rougit. À 20 % : fissures lumineuses. |
-| **Objets à part** | Une pièce d'or (⌀ 0,5 m), une pièce géante (⌀ 2,6 m), une aiguille d'horloge géante (20 m). |
-| **Animations** | 23 : 7 pour se déplacer et réagir, 8 pour ses attaques, 6 pour le bouclier, 2 de mise en scène. |
-| **Limites** | 9 000 triangles, son propre squelette rigide de 30 os au plus. |
-| **Fichiers** | `banquier.glb`, `banquier_texture.png`, `banquier_objets.glb`, `FICHE.md`. |
+| **Qui** | La Veuve de minuit, boss de l'Horlogerie : une **montre à gousset géante devenue araignée**, élégante et inquiétante. |
+| **Allure** | Métal noir bleuté cerclé de laiton, 12 longues pattes qui sont des **aiguilles d'horloge**, 8 yeux de rubis, 2 crochets d'acier. |
+| **Taille** | Environ 10 m de large pattes posées, 4 m de haut (le héros : 2 m). Le boîtier : ⌀ 4,9 m. |
+| **Le plus important** | Le **cadran d'émail sur son dos**, à plat et bien dégagé : tout le combat se lit dessus. |
+| **Son point faible** | Sous le cadran, un **sablier de rubis** couché dans le mécanisme. |
+| **Animations** | **Aucune. Pas de squelette non plus** : le jeu fait bouger chaque morceau lui-même. |
+| **Ce qu'il faut livrer** | **10 objets à part** dans un seul fichier, chacun avec son origine au bon endroit. |
+| **Limites** | 9 000 triangles à l'écran (les pattes comptent 12 fois). |
+| **Fichiers** | `veuve_minuit.glb`, `veuve_minuit_texture.png`, `FICHE.md`. |
 
-**Les trois choses à ne pas rater** : le cadran se lit en une seconde sur un téléphone, vu d'en haut ; le coffre ouvert attire l'œil ; les gestes
-qui préviennent (`Coup_de_porte`, `Balayage_canne`, `Leve_porte`) se reconnaissent de loin.
+**Les trois choses à ne pas rater** : le cadran bien plat et bien clair ; les pattes fines et pointues, qu'on compte d'un coup d'œil ; une
+silhouette d'araignée **vue d'en haut** (la caméra est à 16 m, presque au-dessus).
 
-## Son nom, son rôle, sa taille
-- **Nom** : Le Banquier du temps. **Fichiers** : `banquier.glb` + `banquier_texture.png`, et `banquier_objets.glb` (les objets à part).
-- **Rôle** : le boss de l'Horlogerie. Lent, énorme, sûr de lui. **Son bouclier met en banque les coups qu'il bloque** ; quand il est plein, il
-  rend tout d'un coup. Le joueur doit le briser juste avant, avec une attaque chargée ou spéciale.
-- **Taille** : **5,5 m de haut avec le chapeau** (≈ 4,6 m sans), le héros fait 2 m. Corps ≤ 3 m de large et ≤ 2,2 m de profondeur ; bouclier et
-  canne dépassent.
-- **Allure** : un **automate banquier** de cuivre, laiton et acier, ventru, petites jambes solides : haut-de-forme, monocle, costume de banquier,
-  moustache ou favoris de métal, **canne à pommeau d'engrenage** dans la main droite. **Son ventre est un coffre-fort** : un trou rond de
-  2,2 m, plein d'or et de rouages qui brillent, **penché de 20° vers le haut** pour qu'on le voie d'en haut. **Son bouclier est la porte ronde de
-  ce coffre**, tenue à la main gauche.
+## Qui elle est, et comment on la combat
+Cachée au mur, elle ressemble à une simple horloge. Elle sonne minuit, ses pattes sortent, elle bondit. Une patte par heure.
+- **L'aiguille de son dos pointe vers le héros** : la patte de cette heure va frapper là.
+- **Le cadran fermé bloque tout**, mais chaque coup fait avancer l'heure. De 9 h à minuit, c'est le **quart rouge** : une attaque chargée ou
+  spéciale fait sauter le cadran, et tout explose sur elle. À minuit, ses 12 pattes frappent ensemble.
+- **Cadran ouvert**, on voit le mécanisme et le sablier de rubis : les coups y font plus mal.
+- **En colère** (à la moitié de sa vie), ses yeux et le sablier flamboient, elle saute au plafond, et son ombre est un cadran.
 
-## Le bouclier : la porte du coffre (le plus important)
-Ronde, **⌀ 2,8 m, 0,5 m d'épaisseur**, acier et laiton, gros verrous. Sur sa face avant, un **cadran d'horloge** : c'est la jauge du combat.
-- Tenue devant le ventre, **penchée de 25° vers le haut**, sinon la caméra (en haut) ne voit pas le cadran.
-- **12 gros repères** ; le quart de **9 h à midi est rouge**. Une seule aiguille, large, très contrastée. À lire en une seconde sur un téléphone.
-- C'est un **objet à part**, accroché à un os `porte` : le jeu le cache quand le boss le perd, pose une copie au sol, puis la fait revenir.
+## Les 10 objets (noms exacts, dans `veuve_minuit.glb`)
+Chaque objet est **à la racine du fichier**, sans parent, sans animation. **L'avant du jeu est +Z** (le -Y de Blender) : la tête et « midi » sont
+de ce côté. Le dessus est vers le haut.
 
-## Ses attaques
-« Pour réagir » = le temps entre le début du geste et le coup : la durée de l'élan dans l'animation. Les distances partent de ses pieds.
+**Cinq objets partagent la même origine : le milieu du boîtier.** Les dessiner **à plat** (c'est le jeu qui penche la montre de 28°).
 
-| Attaque | Ce que le joueur voit | Où elle touche | Pour réagir |
+| Objet | Taille | Place (par rapport au milieu du boîtier) | Ce que c'est |
 |---|---|---|---|
-| **Coup de porte** | Il ramène la porte contre lui, puis la projette devant lui à bout de bras. | 4,5 m devant, 100° | 0,9 s |
-| **Balayage de canne** | La canne passe loin derrière son épaule, puis fauche un demi-cercle au ras du sol, de sa droite vers sa gauche. | 5,5 m, 180° | 1,1 s |
-| **Pièces d'or** | Il soulève son chapeau, plonge la main dedans et lance 5 pièces en éventail. | 16 m | 0,8 s |
-| **Grande aiguille** | Il plante sa porte debout à 3 m devant lui, lève la canne, frappe le sol : une aiguille d'horloge géante fait le tour de la salle. Le seul abri est entre la porte et lui. | Toute la salle | 2,5 s |
-| **Il rend tout** (bouclier plein) | La porte tremble, il la lève au-dessus de sa tête et l'abat à plat : une onde dorée part. | 9 m tout autour | 1,2 s |
-| **Pluie de pièces** (en colère) | Il puise à pleines mains dans son coffre et jette tout en l'air : 6 pièces géantes retombent sur des cercles. | 6 cercles de 1,5 m de rayon | 1,2 s (après le jet) |
+| `corps` | ⌀ 4,9 m, 2,3 m d'épaisseur | de -1,75 m à +0,55 m de haut | Le boîtier noir, bombé dessous, cerclé de laiton cranté. À l'arrière : la charnière, puis le remontoir et son anneau (jusqu'à 4,4 m du milieu). Tout autour, **12 rotules** pour les pattes. Creux au-dessus. |
+| `mecanisme` | ⌀ 4 m | de +0,26 à +0,6 m | Le fond du boîtier et 4 gros rouages. On ne le voit que cadran ouvert. |
+| `sablier` | 2,4 m de long, ⌀ 1,3 m | centre à +0,8 m, couché vers l'avant | **Le point faible** : deux ampoules de rubis, deux bouts dorés. La chose la plus lumineuse du corps. Il doit rester à part. |
+| `couvercle` | ⌀ 4,2 m, 0,35 m d'épaisseur | de +0,33 à **+0,70 m** | Dessus : l'émail ivoire (rayon 1,9 m). Dessous : du cuivre rayonnant, qu'on voit quand il se lève. Il s'ouvre autour de sa charnière, à **2,1 m derrière** et +0,4 m de haut (le jeu s'en charge). |
+| `aiguille` | 1,6 m de long | posée à +0,8 m, pivot au milieu, **pointée sur midi** (+Z) | Une grosse flèche noire, très lisible, qui ne dépasse pas 1,42 m du centre. |
 
-## Ses animations (noms exacts)
-Durées en secondes. Les moments de coup doivent être **exacts** ; le reste peut bouger de ± 0,2 s. Les écrire dans la `FICHE.md`.
+**Sur l'émail, laisser vide l'anneau entre 1,4 et 1,9 m du centre** : plat, à +0,70 m exactement. Le jeu y dessine les 12 repères, le quart rouge et
+la couronne qui se remplit. Au milieu (0,6 m de rayon), un **sablier rouge** peint, la marque de la veuve noire.
 
-**Déplacements et réactions**
+**Les cinq autres** ont chacun leur origine :
 
-| Animation | Durée | Boucle | Ce qu'il fait |
+| Objet | Taille | Origine | Ce que c'est |
 |---|---|---|---|
-| `Repos` | 2,4 | oui | Porte devant lui, il tapote sa canne au rythme d'une horloge. |
-| `Marche` | 1,4 | oui | Pas lourds, au rythme d'un tic-tac ; il avance à 2,4 m/s dans le jeu. Donner la vitesse du pas dessiné. |
-| `Repos_sans_porte` | 2,4 | oui | Gêné : le bras gauche essaie de cacher le coffre ouvert, sans y arriver. |
-| `Marche_sans_porte` | 1,2 | oui | Pareil en marchant, plus pressé. |
-| `Bloque` | 0,3 | non | Le coup sonne sur la porte, il ne bouge presque pas. |
-| `Touche` | 0,4 | non | Il tressaute, des pièces sautent dans le coffre. |
-| `Mort` | 2,2 | non | Il ralentit cran par cran, tombe à genoux (1,1 s) puis en avant (1,8 s), et **reste au sol**. |
+| `tete` | 2,1 × 1,6 × 1,9 m, crochets en plus | au milieu de la tête | Une boule noire à col de laiton (vers l'arrière), 2 crochets d'acier recourbés vers le bas. **Sans les yeux.** |
+| `yeux` | 8 boules de 13 à 23 cm de rayon | la même que `tete` | Les 8 yeux de rubis, 4 de chaque côté, tournés vers l'avant **et vers le haut**, pour que la caméra les voie. À part : le jeu les fait briller. |
+| `cuisse` | **2,3 m** de long, ⌀ 0,55 m au plus | à la hanche ; s'étend vers **+Z** | De la hanche au genou : une rotule de laiton à chaque bout, du métal noir un peu plus clair entre les deux. |
+| `patte` | **4,1 m** de long, ⌀ 0,5 m au plus | au genou ; s'étend vers **+Z**, la pointe à 4,1 m | Du genou au sol : une **aiguille d'horloge** noire, un anneau de laiton aux deux tiers, la pointe en fer de lance d'acier. |
+| `grande_aiguille` | 20 × 1,6 × 0,5 m | au gros bout ; s'étend vers **+Z** | Une aiguille géante en laiton, pointe en flèche. Elle fait le tour de la salle. |
 
-**Attaques**
-
-| Animation | Durée | Boucle | Le coup part à | Ce qu'il fait |
-|---|---|---|---|---|
-| `Coup_de_porte` | 1,9 | non | **0,9** | voir le tableau des attaques |
-| `Balayage_canne` | 2,2 | non | **1,1** | la canne au plus loin derrière à 0,9 s |
-| `Pieces` | 1,5 | non | **0,8** | les 5 pièces quittent la main droite |
-| `Pieces_colere` | 1,5 | non | **0,8** | la même attaque **sans chapeau** : il prend les pièces dans son coffre |
-| `Grande_aiguille` | 2,8 | non | **2,5** | porte plantée à **0,8 s** (son centre à 3 m de ses pieds : le héros se cache dans l'espace entre les deux), canne levée, sol frappé à 2,5 s |
-| `Aiguille_tenue` | 1,0 | oui | — | canne plantée, il tremble sous l'effort pendant que l'aiguille tourne (≈ 3 s) |
-| `Rend_tout` | 2,0 | non | **1,2** | la porte touche le sol à 1,2 s |
-| `Pluie_de_pieces` | 1,4 | non | **0,6** | les pièces partent en l'air |
-
-**Le bouclier**
-
-| Animation | Durée | Boucle | Ce qu'il fait |
-|---|---|---|---|
-| `Leve_porte` | 0,8 | non | Bras gauche tendu et vide, la porte revient dans sa main à **0,6 s** ; il se remet en garde. **C'est le moment du contre parfait** : le geste doit se voir de loin. |
-| `Porte_brisee` | 0,5 | non | Le bras gauche est rejeté en arrière, la porte lui échappe à **0,1 s**. |
-| `Groggy` | 1,5 | oui | Debout, il titube, la tête tourne, le coffre grand ouvert vers l'avant. |
-| `Explosion` | 1,0 | non | Le coffre explose dans son ventre : la porte lui échappe à 0,1 s, il décolle à peine et tombe **assis** (0,6 s). |
-| `A_terre` | 1,5 | oui | Assis, jambes écartées, bras ballants, le coffre ouvert **bien face à l'avant et vers le haut**. |
-| `Se_releve` | 1,0 | non | Il se relève en s'aidant de la canne. |
-
-**Mise en scène** (le jeu arrête tout et zoome sur lui)
-
-| Animation | Durée | Boucle | Ce qu'il fait |
-|---|---|---|---|
-| `Entree` | 2,6 | non | Il soulève son chapeau, salue, puis claque la porte devant lui à **1,8 s**. |
-| `Colere` | 3,1 | non | Il se fige et tremble ; à **1,2 s** il explose de rage : le chapeau saute de sa tête et le verre du cadran casse. |
-
-## Ses phases : ce qui change sur son corps
-| Moment | Ce qu'on voit | À livrer |
-|---|---|---|
-| Début | Chapeau, cadran intact, or qui brille en **doré** dans le coffre. | — |
-| **50 % de vie : la colère** | **Le chapeau tombe** et découvre un gros rouage qui tourne sur son crâne (bien visible d'en haut). **Le verre du cadran casse.** Le coffre **rougit**. | `chapeau`, `rouage_tete`, `vitre`, `vitre_cassee`, matériau `banquier_coffre` |
-| **20 % de vie** | **Des fissures lumineuses** courent sur le corps, la vapeur sort de partout. | `fissures`, points `vapeur_1` à `vapeur_4` |
-
-## Son point faible
-**Le coffre ouvert, dans son ventre.** Sans la porte, les coups y font 1,5 fois plus de dégâts. Il doit attirer l'œil : l'intérieur a son propre
-matériau qui brille, l'endroit le plus lumineux du corps, et il ne se cache jamais derrière un bras dans `Groggy` et `A_terre`.
-
-## Les parties mobiles (dans `banquier.glb`)
-Des **objets enfants** à part, avec ces noms exacts. Le jeu les cache, les fait tourner ou change leur couleur. Aucune animation n'y touche, sauf
-`porte` et `chapeau`.
-
-| Nom | Ce que c'est | Ce que le jeu en fait |
-|---|---|---|
-| `porte` | Le bouclier entier (les 4 suivants sont ses enfants). Origine au centre. | Le cache, le pose au sol, le fait revenir. |
-| `aiguille` | L'aiguille du cadran, **posée sur midi**, origine au centre du cadran, axe = l'avant de la porte. | La tourne : 1 heure = 30°. |
-| `quart_rouge` | Le quart de 9 h à midi, avec son propre matériau `banquier_rouge`. | L'allume quand l'aiguille y entre. |
-| `vitre`, `vitre_cassee` | Le verre intact ; le verre étoilé (même place). | Montre l'un ou l'autre. |
-| `chapeau` | Le haut-de-forme, sur un os `chapeau`. | Le cache à la fin de `Colere`. |
-| `rouage_tete` | Le rouage du crâne, sous le chapeau. Origine en son centre. | Le fait tourner. |
-| `fissures` | Des fentes lumineuses, à peine au-dessus de la surface du corps. | Les montre à 20 % de vie. |
-| `vapeur_1` à `vapeur_4` | 4 points vides : les deux épaules, le dos, le crâne. | De la vapeur en sort. |
-
-Matériaux à part, en plus de la texture : `banquier_coffre` (intérieur du coffre, doré), `banquier_rouge` (quart rouge), `banquier_lueur` (yeux,
-monocle, fissures). Tous en « émission », force 1.
-
-## Les objets à part (dans `banquier_objets.glb`)
-Un objet à la racine par ligne, sans animation, comme `projectiles_mondes.glb`.
-
-| Objet | Taille | Origine | Ce qu'on voit |
-|---|---|---|---|
-| `piece` | ⌀ 0,5 × 0,1 m | au milieu, couchée | La pièce d'or qu'il lance : un sablier gravé sur chaque face, bord cranté. |
-| `piece_geante` | ⌀ 2,6 × 0,35 m | au milieu, couchée | La même, en énorme : elle tombe du ciel à plat. |
-| `grande_aiguille` | 20 × 1,6 × 0,5 m | au gros bout, sur l'axe ; pointe vers **+Z** | Une aiguille d'horloge en laiton, droite, pointe en cœur ou en flèche. Le jeu peut l'allonger de 20 % : pas de détail rond au milieu. |
-
-**Il n'appelle aucun ennemi.** La canne fait partie de `banquier.glb` : il ne la lâche jamais.
-
-## Triangles et squelette
-- `banquier.glb` : **9 000 triangles au plus**, porte et chapeau compris (il est seul à l'écran, mais c'est un téléphone). Objets : `piece` ≤ 150,
-  `piece_geante` ≤ 400, `grande_aiguille` ≤ 400.
-- **Squelette : le sien**, façon pantin comme le Garde de cuivre (chaque pièce est rigide et suit un seul os), **30 os au plus**. Pas celui du
-  chevalier : ses proportions sont trop différentes. Os demandés par leur nom : `porte`, `chapeau`, `tete`, `torse`, `main.r`, `main.l`.
-- Origine au sol entre les pieds, avant vers **+Z**, échelle 1. Rien sous le sol, sauf dans `Mort` (3 cm au plus).
+Le jeu dessine **12 fois** `cuisse` et `patte` : une seule de chaque suffit. Les longueurs 2,3 et 4,1 m doivent être **exactes** (il calcule le genou avec).
 
 ## Ce que le jeu fait en code (rien à livrer)
-L'aiguille qui avance, la couleur du coffre, l'onde dorée, la vapeur, les éclats du verre et de l'explosion, les cercles et l'abri bleu au sol, l'aiguille
-géante qui tourne et passe au-dessus de la porte, la porte qui tombe et qui revient, un second cadran de lumière au sol autour de lui (visible
-même quand il tourne le dos).
+La marche des 12 pattes (chaque pied reste planté, elle enjambe les piliers), l'aiguille qui tourne, le cadran qui sonne, s'ouvre et saute, les 12 repères
+et la couronne d'or, les yeux qui flamboient, la vapeur et les rouages qui jaillissent, l'entrée (l'horloge du mur), le saut au plafond, son ombre,
+sa mort (les pattes se recroquevillent), la transparence quand elle cache le héros.
 
-**Ordre conseillé** : 1. deux ou trois idées d'allure à choisir par la personne ; 2. le corps et la porte ; 3. `Repos`, `Marche`, `Coup_de_porte`,
-`Leve_porte`, `Porte_brisee`, `Groggy` (assez pour un premier essai dans le jeu) ; 4. les autres animations ; 5. `banquier_objets.glb`.
+## Triangles et couleurs
+| Objet | Triangles au plus | | Objet | Triangles au plus |
+|---|---|---|---|---|
+| `corps` | 1 800 | | `tete` | 700 |
+| `mecanisme` | 900 | | `yeux` | 500 |
+| `sablier` | 400 | | `cuisse` | 130 (× 12) |
+| `couvercle` | 800 | | `patte` | 170 (× 12) |
+| `aiguille` | 100 | | `grande_aiguille` | 400 |
+
+- **Une seule matière**, avec la texture-palette de l'atelier (`veuve_minuit_texture.png`). Pas de lueur, pas de transparence : le jeu s'en charge.
+- Le métal noir doit rester **bleuté et assez clair** (≈ `#3A3A52`) : le sol de l'Horlogerie est sombre, un vrai noir disparaît.
+- Contour noir de 3 à 6 cm ajouté par le jeu : pas de détail plus fin que 8 cm.
+
+**Ordre conseillé** : 1. deux ou trois idées d'allure à choisir par la personne ; 2. `corps`, `couvercle`, `aiguille`, `tete`, `yeux` ; 3. `cuisse` et `patte` ;
+4. `mecanisme`, `sablier`, `grande_aiguille`. Pour juger une image : poser 12 pattes autour (hanches à 1,95 m du milieu et 2 m de haut, genoux à
+3,5 m du milieu et 3,7 m de haut, pieds à 5,15 m), le boîtier à 2,75 m de haut penché de 28° vers la tête, la tête 2,15 m devant à 1,75 m de haut.

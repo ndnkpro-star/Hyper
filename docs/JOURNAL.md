@@ -7980,3 +7980,29 @@ Trois images de chargement ont été refaites pour les montrer.
 1. **Ferme Godot**, fais le Pull, rouvre Godot (attends la fin de l'importation des modèles).
 2. F5 → lance une partie et va jusqu'au **Glacier** (monde 2). Derrière le mur du fond de chaque salle, il y a **deux** grands décors, différents
    d'une salle à l'autre.
+
+## Étapes 506 à 508 : la Veuve de minuit, le nouveau boss de l'Horlogerie (23/12/2026)
+
+**Ce qu'on a fait** : le Banquier du temps laisse sa place à une **araignée-montre géante**. Elle a 12 pattes, une par heure, et un **cadran sur le dos** qui
+commande tout le combat : son aiguille te vise, tes coups avancent l'heure, et dans le quart rouge on peut le faire sauter. Son corps est
+**provisoire** (des formes simples) en attendant l'atelier 3D.
+
+**Notions apprises**
+- **Faire marcher un personnage sans animation** : chaque pied reste planté dans le sol pendant que le corps avance. Quand il est trop loin de sa
+  place, la patte fait un pas. Le jeu connaît la hanche et le pied : il calcule où mettre le genou, comme le 3e sommet d'un triangle dont on
+  connaît les trois côtés. On appelle ça la **cinématique inverse**. Avantage : elle marche bien dans tous les sens, même poussée, et enjambe les piliers.
+- **Une forme peut porter les règles** : avant, la jauge du boss était un cadran posé sur un bouclier. Maintenant le cadran EST le boss : il montre qui est
+  visé, il protège, il compte les coups, il cache le point faible. Moins de choses à expliquer, plus de choses à voir.
+- **Garder ce qui marche** : les règles du Banquier avaient chacune leur essai automatique. On a changé la forme et gardé ces essais : on sait tout de suite si
+  une règle s'est cassée en route.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot.
+2. F5 → hub → **salle d'essai** → pupitre → ennemis → **La Veuve de minuit**.
+3. Regarde l'aiguille sur son dos : elle pointe vers toi. Quand une patte se lève, frappe le corps avec tes coups normaux : l'aiguille tourne, la patte
+   qui frappe n'est plus la même, le coup passe à côté.
+4. Continue jusqu'au **rouge** (après 9 h), puis lance une attaque **chargée** : le cadran saute, elle s'effondre. Frappe le sablier rouge.
+5. Quand le cadran se referme (éclat bleu), lance une chargée : **contre parfait**.
+6. Pendant la **Grande aiguille**, cours dans la zone **bleue**, derrière elle, sous son cadran levé.
+7. À la moitié de sa vie, elle saute au plafond : sors de son **ombre** avant que l'aiguille arrive à minuit.
+8. Pour voir son entrée à sa vraie place : pupitre → « Visiter un monde à part » → l'Horlogerie (8 salles, puis elle).

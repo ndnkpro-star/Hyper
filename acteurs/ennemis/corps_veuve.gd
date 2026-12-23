@@ -14,6 +14,7 @@ class_name CorpsVeuve
 extends Node3D
 
 const FICHIER: String = "res://modeles/creatures/veuve_minuit.glb"
+const TEXTURE: String = "res://modeles/creatures/veuve_minuit_texture.png"
 const NOMBRE_DE_PATTES: int = 12
 ## Le boîtier : son rayon (m), la place de son milieu, et de combien il penche vers la tête (rad).
 const RAYON_BOITIER: float = 2.45
@@ -103,6 +104,11 @@ func _ready() -> void:
 	materiau_rubis.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	materiau_rubis.vertex_color_use_as_albedo = true
 	materiau_rubis.vertex_color_is_srgb = true
+	# (Les couleurs du modèle de l'atelier sont dans une image ; celles des formes provisoires, sur
+	# les formes elles-mêmes.)
+	if ResourceLoader.exists(TEXTURE):
+		veuve.materiau.albedo_texture = load(TEXTURE) as Texture2D
+		materiau_rubis.albedo_texture = veuve.materiau.albedo_texture
 	materiau_transparent = _copie_transparente(veuve.materiau)
 	add_child(dessin)
 	boitier.transform = Transform3D(Basis(Vector3.RIGHT, PENTE_BOITIER), PLACE_BOITIER)
