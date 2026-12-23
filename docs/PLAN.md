@@ -384,7 +384,10 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 497 : les projectiles de ces deux mondes (rouage, carte, balle, couteaux), faits par l'atelier 3D.
   - [x] Étape 498 : plus d'objet du décor qu'on prend pour un tir d'ennemi au milieu du sol.
   - [x] Le boss de l'Horlogerie inventé avec la personne : « Le Banquier du temps » (combat validé, modèles commandés à l'atelier 3D).
-  - [ ] Programmer le Banquier du temps (possible avant les modèles, avec un corps simple).
+  - [x] Étape 502 : le Banquier du temps, son bouclier-banque et son contre parfait (corps provisoire en formes simples).
+  - [x] Étape 503 : ses attaques (porte, canne, pièces d'or, midi, Grande aiguille et son abri) et sa colère (pluie de pièces).
+  - [x] Étape 504 : sa place dans l'Horlogerie et dans la salle d'essai, un essai automatique de chaque règle.
+  - [ ] Mettre le modèle du Banquier quand l'atelier 3D l'aura livré.
   - [ ] D'autres boss pour le Cirque, et les mini-boss des deux mondes (à inventer avec la personne).
   - [ ] Leur difficulté (à régler en jouant) et la coop.
   - [ ] Les autres idées de `docs/IDEES_GRAPHIQUES.md` : la personne choisit.

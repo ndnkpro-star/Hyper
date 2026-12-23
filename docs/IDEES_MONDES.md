@@ -179,7 +179,7 @@ Conseil de Claude : le n° 1 avec les pièces 9 et 10.
 - le nombre maximum de triangles et le squelette à utiliser.
 
 ### Le Banquier du temps : le combat VALIDÉ (23/12/2026)
-**Validé par la personne** (« Oui le combat me va »). Règles : `docs/DESIGN.md` ; commande des modèles : `docs/MODELES_ENNEMIS.md`, commande n° 2.
+**Validé par la personne** (« Oui le combat me va »), **programmé** aux étapes 502 à 504. Règles : `docs/DESIGN.md` ; commande des modèles : `docs/MODELES_ENNEMIS.md`, commande n° 2.
 - **Allure** : un automate banquier géant, haut-de-forme, monocle, canne à pommeau d'engrenage. Son ventre est un **coffre-fort**. Son
   bouclier est la **porte ronde de ce coffre**, avec un cadran d'horloge dessus.
 - **La jauge** : l'aiguille du cadran. 100 dégâts bloqués = 1 heure ; un seul coup avance de 2 heures au plus. Rouge de 9 h à midi.

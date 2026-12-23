@@ -2103,14 +2103,14 @@ héros :
       propre règle (voir plus bas) ; à plus de 7 m du héros, il s'approche avant d'agir (3,5 s au plus), pour rester à
       l'écran même sur un téléphone tenu debout ;
     - la salle du boss compte : finie sans être touché, elle peut être la 14e ;
-    - tant que l'Horlogerie n'a **pas de boss**, sa 8e salle ouvre directement le portail du Cirque (pas de coffre ni de bonus de
-      boss) ;
+    - l'Horlogerie a son boss (étape 504) : le Banquier du temps, après la 8e salle. Le vaincre donne le coffre et le bonus de boss,
+      puis le portail du Cirque ;
     - leurs ennemis ne sont **jamais plus faibles** que ceux des mondes déjà traversés (PV, dégâts, expérience) ;
     - une fois par partie ; **jamais en coop** ; annonce violette à la 14e, compte « x / 14 » dans le menu Pause.
   - On peut toujours les **visiter** : hub → salle d'essai → pupitre → « Visiter un monde à part » (8 salles, le boss s'il y en a un, puis une porte
     vers le hub : pas d'écran de fin ni de prime de victoire, la visite ne fait pas gagner la partie).
   - **Encore à inventer ensemble** : d'autres boss pour le Cirque, et les mini-boss des deux mondes.
-  - **Le boss de l'Horlogerie : Le Banquier du temps (combat validé par la personne le 23/12/2026, PAS ENCORE PROGRAMMÉ).** Ses choix : le
+  - **Le boss de l'Horlogerie : Le Banquier du temps (combat validé par la personne le 23/12/2026, programmé aux étapes 502 à 504).** Ses choix : le
     bouclier-banque, le contre parfait, la grande aiguille, 5,5 m de haut. Chiffres réglables. 10 000 PV, aucun ennemi appelé.
     - **Bouclier** = la porte ronde de son ventre-coffre, avec un cadran. Les coups sont « Bloqués » et font avancer l'aiguille : 100
       dégâts = 1 heure, 2 heures au plus par coup ; un éclair = 1 heure. Seule une attaque **chargée ou spéciale** le brise.
@@ -2123,12 +2123,15 @@ héros :
       la porte plantée et lui, coffre à portée de coups).
     - **Colère (50 %)** : le chapeau tombe, le verre du cadran casse, le coffre rougit ; l'aiguille avance toute seule d'1 heure par
       seconde ; Pluie de pièces (6 cercles de 1,5 m de rayon, 1,2 s, 20). **À 20 %** : fissures lumineuses et vapeur (visuel).
-    - **À prévoir en le programmant** (Claude) : un cadran de lumière au sol autour de lui, lisible même de dos ; il devient transparent
-      si le héros est caché derrière lui ; la Grande aiguille se lance près du centre de la salle, pour que l'abri soit atteignable.
+    - **Choix de Claude en le programmant** : un **cadran de lumière au sol** autour de lui, lisible même de dos (midi = le haut de
+      l'écran ; blanc et qui se vide = le temps qu'il reste sans sa porte) ; il devient transparent si le héros est caché derrière lui ; il va
+      **au centre de la salle** pour la Grande aiguille et **les tapis roulants s'arrêtent** pendant qu'elle tourne. Les coups des **alliés**
+      sont bloqués **sans** faire avancer l'aiguille. On peut encore briser la porte pendant les 1,2 s de « midi ». Le × 1,5 demande de
+      frapper de **face**. Il finit son geste avant de s'énerver. La caméra recule de 75 % pendant son entrée et sa colère.
   - PV et expérience des ennemis **× 1,5** en visite ; dans une partie, au moins comme le monde d'avant (Crypte × 2, Volcan × 2,5).
   - **Pas en coop** pour l'instant.
   - **Modèles** : la personne voit avec l'atelier 3D. Tout est livré et en place : les ennemis (étapes 480 à 483), les
-    décors (étape 496, 45 pièces) et les projectiles (étape 497). Restent le Banquier du temps (commandé le 23/12/2026) et les boss et mini-boss à inventer.
+    décors (étape 496, 45 pièces) et les projectiles (étape 497). Restent le Banquier du temps (commandé le 23/12/2026 ; corps provisoire en attendant) et les boss et mini-boss à inventer.
   - **Pas de faux projectile par terre** (étape 498) : un objet du décor qui ressemble à un tir d'ennemi (petit rouage, balle de
     jonglage) se pose le long des murs, jamais au milieu du sol. Les petites cartes blanches y restent : celles de l'Illusionniste sont violettes.
   - **Mécaniques retenues** par la personne, sur 27 proposées : 1, 2, 3 (Horlogerie), 13, 15, 18, 19, 25 (Cirque). Les autres

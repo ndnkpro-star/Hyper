@@ -78,9 +78,28 @@ disparitions, les ombres, la couleur du miroir, les chutes et les projections.
 
 # Commande n° 2 : le boss de l'Horlogerie, « Le Banquier du temps » (23/12/2026)
 
-> 🔨 **À faire.** Combat inventé et **validé avec la personne** le 23/12/2026 (`docs/DESIGN.md`, « Le Banquier du temps »). Le boss n'est pas
-> encore programmé. Les **règles communes** de la commande n° 1 valent aussi ici, sauf la limite de triangles et la **clé dans le dos** : il n'en
-> a **pas** (chez ses voisins, elle veut dire « attends qu'il soit vide » ; ici, ce serait un faux indice).
+> 🔨 **À faire.** Combat inventé et **validé avec la personne** le 23/12/2026 (`docs/DESIGN.md`, « Le Banquier du temps »). Le combat est
+> **programmé** (étapes 502 à 504) avec un corps provisoire fait de formes simples : il attend ce modèle. Les **règles communes** de la
+> commande n° 1 valent aussi ici, sauf la limite de triangles et la **clé dans le dos** : il n'en a **pas** (chez ses voisins, elle veut dire
+> « attends qu'il soit vide » ; ici, ce serait un faux indice).
+
+## La fiche en bref (à lire en premier ; le détail est dessous)
+| | |
+|---|---|
+| **Qui** | Le Banquier du temps, boss de l'Horlogerie : un automate banquier géant, lent et sûr de lui. |
+| **Allure** | Cuivre, laiton et acier. Ventru, petites jambes solides, haut-de-forme, monocle, moustache ou favoris de métal. Pas de clé dans le dos. |
+| **Taille** | 5,5 m avec le chapeau, 4,6 m sans (le héros : 2 m). Corps ≤ 3 m de large, ≤ 2,2 m de profondeur. |
+| **Son ventre** | Un coffre-fort ouvert : trou rond de 2,2 m, penché de 20° vers le haut, plein d'or qui brille. **C'est son point faible.** |
+| **Main gauche** | Son bouclier : la porte ronde du coffre, ⌀ 2,8 m × 0,5 m, penchée de 25° vers le haut, avec un **cadran d'horloge** (12 repères, quart rouge de 9 h à midi, une grosse aiguille). |
+| **Main droite** | Une canne à pommeau d'engrenage. |
+| **Ce qui change** | À 50 % de vie : le chapeau tombe (un rouage tourne sur son crâne), le verre du cadran casse, le coffre rougit. À 20 % : fissures lumineuses. |
+| **Objets à part** | Une pièce d'or (⌀ 0,5 m), une pièce géante (⌀ 2,6 m), une aiguille d'horloge géante (20 m). |
+| **Animations** | 23 : 7 pour se déplacer et réagir, 8 pour ses attaques, 6 pour le bouclier, 2 de mise en scène. |
+| **Limites** | 9 000 triangles, son propre squelette rigide de 30 os au plus. |
+| **Fichiers** | `banquier.glb`, `banquier_texture.png`, `banquier_objets.glb`, `FICHE.md`. |
+
+**Les trois choses à ne pas rater** : le cadran se lit en une seconde sur un téléphone, vu d'en haut ; le coffre ouvert attire l'œil ; les gestes
+qui préviennent (`Coup_de_porte`, `Balayage_canne`, `Leve_porte`) se reconnaissent de loin.
 
 ## Son nom, son rôle, sa taille
 - **Nom** : Le Banquier du temps. **Fichiers** : `banquier.glb` + `banquier_texture.png`, et `banquier_objets.glb` (les objets à part).

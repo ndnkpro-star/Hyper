@@ -1227,8 +1227,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `_ajouter_les_mondes_a_part()` les met dans une COPIE de `mondes` après `index_monde`, À LA PLACE des mondes qui restaient
   (étape 473 : le Cirque fini = `_gagner_la_partie()`, titre « Partie terminée ») (chargés d'avance en entrant chez le
   boss ; jamais en coop ni en visite). Boss du Cirque (étape 475) = `marche_noir_boss.tscn`
-  (`donnees/salles/cirque/boss.tres` : en ajouter un autre = l'ajouter à la liste `ennemis`). Horlogerie : `type_boss` vide → `_ouvrir_la_sortie()` (appelé par
-  `ouvrir_portes()` quand `types_portes` est vide) = portail suivant ; dès que `type_boss` est rempli, le boss est proposé. EN VISITE,
+  (`donnees/salles/cirque/boss.tres` : en ajouter un autre = l'ajouter à la liste `ennemis`). Boss de l'Horlogerie (étape 504) =
+  `banquier_temps.tscn` (`donnees/salles/horlogerie/boss.tres`). `_ouvrir_la_sortie()` (appelé par `ouvrir_portes()` quand `types_portes` est
+  vide) = portail suivant d'un monde sans boss. EN VISITE,
   un boss vaincu passe aussi par `_ouvrir_la_sortie()` (porte vers le hub), JAMAIS par `_gagner_la_partie()` (sa prime d'Essence se
   gagnerait sans jouer la partie) ; `mini_boss` encore vides. Un `Ennemi` peut être créé SANS entrer dans le jeu (`Partie._modeles_du_monde()`, Zango) : il ne fabrique
   jamais de nœud en dehors de `_ready()` (pas de `var x := UnNoeud.new()`), sinon ce nœud reste perdu en mémoire (« orphelins » de
@@ -1262,6 +1263,13 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Planetaire extends AutomateTireur` (`_canaliser...` : bouclier donné à un allié), `EtoileFilante extends Projectile` (suit la cible).
   `DiableEnBoite` (étape 483) : `boite` FERMEE / OUVERTURE / OUVERTE / FERMETURE / BRISEE, `est_protege()`. Tout nouvel ennemi protégé : même règle
   (seules `Arme.Partie.CHARGEE` et `SPECIALE` passent et brisent, puis Groggy), et l'ajouter à `ProjectionEnnemi.peut_projeter()`.
+  Le Banquier du temps (étapes 502 à 504, règles dans DESIGN.md) : `BanquierTemps extends Boss` (`acteurs/ennemis/banquier_temps.gd` = les
+  RÈGLES : `porte` EN_MAIN / PLANTEE / AU_SOL / REPRISE, `heures`, `est_protege()`, `dans_le_rouge()`, `_commencer(attaque)`,
+  `_mettre_en_banque()`, `_briser_la_porte()`, `_contrer()`) ; l'IMAGE à part : `CorpsBanquier` (`corps_banquier.gd`, corps provisoire à
+  remplacer par le modèle de l'atelier ; `creer_une_porte()`, `regler_le_cadran()`), `CadranBanquier` (cadran au sol, `cadran_sol.gdshader`),
+  `PorteBanquier` (porte au sol / plantée), `GrandeAiguille` (`est_a_l_abri(point)`), `PieceGeante extends FrappeAuSol`. `Boss.recul_camera`
+  (1 par défaut, 1,75 pour lui) : entrée et colère d'un très grand boss. `SolMouvant.tout_arreter(oui)` : sols à l'arrêt. Essai de chaque règle :
+  `systemes/verification/essai_banquier.gd` (lignes « VERIF Banquier ») ; photos : `-- --photos --banquier` (`photos_banquier.gd`).
   Pas de coop dans ces mondes. Banc d'essai : `essai_ennemis.gd` joue chaque ennemi du monde (lignes « ENNEMI », photos `N-ennemi-*`).
   Commandes à l'atelier : 3e partie de `docs/MODELES_DECORS.md` et `docs/MODELES_ENNEMIS.md`.
 - Personnages du hub en 3D (étape 479) : `ModelePnj` (`acteurs/pnj/modele_pnj.gd`) pose la fiche d'une tenue sur un PNJ et le tourne vers le

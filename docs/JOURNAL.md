@@ -7942,3 +7942,25 @@ orbes d'eau ne changent pas : ce sont des effets des éléments, pas des sorts. 
 1. **Ferme Godot**, fais le Pull, rouvre Godot.
 2. F5 → va à la **salle d'essai**, prends un sort au pupitre et lance-le sur le mannequin : la Boule de feu affiche environ 120 (plus avec tes bonus).
 3. Au hub, chez le **maître d'armes**, onglet Sorts : les chiffres écrits sur les cartes sont les nouveaux.
+
+## Étapes 502 à 504 : le Banquier du temps, le boss de l'Horlogerie (23/12/2026)
+
+**Ce qu'on a fait** : le combat qu'on a inventé ensemble est programmé en entier. Le boss a un **corps provisoire** (des boules, des boîtes et
+des cylindres), que l'atelier 3D remplacera. Il est dans la salle d'essai et à la fin de l'Horlogerie.
+
+**Notions apprises**
+- **Une machine à états** : sa porte est toujours dans UN état parmi quatre (en main, plantée, au sol, en train de revenir). Chaque règle demande
+  d'abord « dans quel état est la porte ? ». On évite ainsi les cas impossibles, comme une porte brisée deux fois.
+- **Séparer les règles et l'image** : un script tient les règles du combat (`banquier_temps.gd`), un autre dessine le corps
+  (`corps_banquier.gd`). Quand le vrai modèle arrivera, on changera le deuxième sans toucher au premier.
+- **Un essai automatique** : à chaque envoi, GitHub joue chaque règle du combat tout seul (trois coups bloqués, un contre parfait, l'abri...) et écrit
+  le résultat. Si un changement futur casse une règle, on le saura tout de suite.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot.
+2. F5 → hub → **salle d'essai** → pupitre → ennemis → **Le Banquier du temps**.
+3. Frappe-le avec tes coups normaux : « Bloqué », et l'aiguille avance (sur sa porte et au sol autour de lui).
+4. Attends que l'aiguille soit dans le **rouge** (après 9 h), puis lance une attaque **chargée** : tout explose, il tombe assis. Frappe son ventre, de face.
+5. Quand sa porte revient dans sa main avec un éclat, lance une chargée : **contre parfait**.
+6. Pendant la **Grande aiguille**, cours dans la zone **bleue**, entre lui et sa porte.
+7. Pour le voir à sa vraie place : pupitre → « Visiter un monde à part » → l'Horlogerie (8 salles, puis lui).
