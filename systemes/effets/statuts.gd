@@ -273,7 +273,8 @@ func couleur_dominante() -> Color:
 		var actif := valeur as StatutActif
 		if actif.statut.immobilise:
 			return actif.statut.couleur
-		couleur = actif.statut.couleur
+		if actif.statut.teinte_le_porteur:
+			couleur = actif.statut.couleur
 	return couleur
 
 

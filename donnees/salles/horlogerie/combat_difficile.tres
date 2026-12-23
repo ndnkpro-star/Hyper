@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://c1co6cj23bx2l" path="res://niveaux/salles/salle_vestibule.tscn" id="p_salle_vestibule"]
 [ext_resource type="PackedScene" uid="uid://dje7ucbheo8l2" path="res://acteurs/ennemis/soldat_cle.tscn" id="e_soldat_cle"]
 [ext_resource type="PackedScene" uid="uid://drm63lu2kq75p" path="res://acteurs/ennemis/garde_cuivre.tscn" id="e_garde_cuivre"]
-[ext_resource type="PackedScene" uid="uid://pj62xatjq6k8" path="res://acteurs/ennemis/arbaletrier.tscn" id="e_arbaletrier"]
+[ext_resource type="PackedScene" uid="uid://chaujfg4r4c8p" path="res://acteurs/ennemis/planetaire.tscn" id="e_planetaire"]
 [ext_resource type="PackedScene" uid="uid://cwvvi4y4w1hld" path="res://acteurs/ennemis/remonteur.tscn" id="e_remonteur"]
 [ext_resource type="PackedScene" uid="uid://dy5412ca6jbxe" path="res://acteurs/ennemis/coucou.tscn" id="e_coucou"]
 
@@ -23,7 +23,7 @@ nom = "Combat difficile"
 description = "XP × 1,5"
 couleur = Color(1, 0.45, 0.25, 1)
 plans = Array[PackedScene]([ExtResource("p_salle_cour"), ExtResource("p_salle_galerie"), ExtResource("p_salle_croix"), ExtResource("p_salle_alcoves"), ExtResource("p_salle_equerre"), ExtResource("p_salle_murets"), ExtResource("p_salle_nef"), ExtResource("p_salle_eboulis"), ExtResource("p_salle_t"), ExtResource("p_salle_vestibule")])
-ennemis = Array[PackedScene]([ExtResource("e_soldat_cle"), ExtResource("e_soldat_cle"), ExtResource("e_soldat_cle"), ExtResource("e_garde_cuivre"), ExtResource("e_garde_cuivre"), ExtResource("e_arbaletrier"), ExtResource("e_arbaletrier"), ExtResource("e_remonteur"), ExtResource("e_coucou")])
+ennemis = Array[PackedScene]([ExtResource("e_soldat_cle"), ExtResource("e_soldat_cle"), ExtResource("e_soldat_cle"), ExtResource("e_garde_cuivre"), ExtResource("e_garde_cuivre"), ExtResource("e_planetaire"), ExtResource("e_planetaire"), ExtResource("e_remonteur"), ExtResource("e_coucou")])
 vagues = Array[int]([3, 3, 4])
 multiplicateur_experience = 1.5
 poids = 3.0

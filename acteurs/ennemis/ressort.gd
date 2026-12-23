@@ -12,7 +12,7 @@
 # Chaque automate réagit à sa façon au ressort vide, avec les réglages ci-dessous :
 # - Soldat à clé : très rapide, puis il s'arrête net et reçoit le double de dégâts ;
 # - Garde de cuivre : intouchable tant qu'il est remonté (« bloque_les_coups ») ;
-# - Arbalétrier : seulement affaibli (il marche lentement et ne tire plus).
+# - Planétaire : seulement affaibli (il se traîne, ne tire plus, et n'a plus de bouclier).
 class_name Ressort
 extends Node3D
 

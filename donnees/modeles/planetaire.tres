@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://b4pumlqc8hyth"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/creatures/planetaire.glb"
+moment_du_coup = 0.64
+anim_repos = "Repos"
+anim_marche = "Marche"
+anim_course = "Marche"
+vitesse_marche = 3.3
+vitesse_course = 3.3
+anim_roulade = ""
+anim_touche = "Touche"
+anim_mort = "Mort"
+anim_taille = "Sort"
+anim_balayage = "Sort"
+anim_estoc = "Sort"
+anim_tournoiement = "Sort"
+anim_lancer = "Sort"
+anim_ecrasement = "Sort"
+anim_coup_de_poing = "Sort"
+anim_sort = "Sort"

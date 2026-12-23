@@ -68,6 +68,10 @@ extends Resource
 ## choisissent plus comme cible). Ex. « Invisible », après la Substitution de l'arme de jet.
 @export var invisible: bool = false
 
+## Si faux : le corps du porteur ne prend pas la couleur du statut (ex. le Bouclier magique : ses
+## anneaux se voient assez).
+@export var teinte_le_porteur: bool = true
+
 @export_group("Cumuls")
 ## Nombre maximum de cumuls (« stacks »). 1 = pas de cumul.
 @export var cumuls_max: int = 1

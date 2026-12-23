@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://coytoop7dkita"]
+
+[ext_resource type="Script" uid="uid://bh45a6nh1mx2l" path="res://acteurs/effets/bouclier_magique.gd" id="1_script"]
+
+[node name="BouclierMagique" type="Node3D"]
+script = ExtResource("1_script")

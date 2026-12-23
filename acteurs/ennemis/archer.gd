@@ -15,6 +15,9 @@ extends Ennemi
 @export var distance_max: float = 9.0
 ## Temps (s) minimum entre deux tirs.
 @export var recharge_tir: float = 1.5
+## D'où part son tir : à cette hauteur (m), et à cette distance (m) devant lui.
+@export var hauteur_tir: float = 1.1
+@export var distance_tir: float = 0.6
 
 var temps_avant_tir: float = 1.0
 
@@ -69,7 +72,8 @@ func _debut_attaque_active() -> void:
 	fleche.direction = direction_regard()
 	# On l'ajoute à la salle (pas à l'archer) : elle continue sa route s'il meurt.
 	get_parent().add_child(fleche)
-	fleche.global_position = global_position + Vector3(0.0, 1.1, 0.0) + direction_regard() * 0.6
+	fleche.global_position = global_position + Vector3.UP * hauteur_tir \
+		+ direction_regard() * distance_tir
 	# Puis il ira se mettre à l'abri.
 	_commencer_abri()
 

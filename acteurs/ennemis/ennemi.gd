@@ -578,7 +578,7 @@ func direction_regard() -> Vector3:
 
 # Appelée par une attaque du joueur qui nous touche.
 func recevoir_coup(coup: Coup) -> void:
-	if etat == Etat.MORT or temps_apparition > 0.0:
+	if etat == Etat.MORT or temps_apparition > 0.0 or BouclierMagique.bloque(self, coup):
 		return
 	# Intangible (un spectre qui prépare son attaque) : le coup le traverse.
 	if est_intangible():

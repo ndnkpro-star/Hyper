@@ -2,7 +2,7 @@
 # Un AUTOMATE de l'Horlogerie qui se bat au corps à corps (étape 462) : le Soldat à clé et le
 # Garde de cuivre. C'est un ennemi de base, plus un RESSORT (nœud « Ressort » de sa scène, voir
 # ressort.gd, où sont tous les réglages) : remonté, il se bat ; vide, il s'arrête.
-# L'Arbalétrier a le même ressort, mais il tire de loin : voir automate_tireur.gd.
+# Le Planétaire a le même ressort, mais il tire de loin : voir automate_tireur.gd.
 class_name Automate
 extends Ennemi
 

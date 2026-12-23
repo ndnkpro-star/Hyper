@@ -43,7 +43,7 @@
 [ext_resource type="PackedScene" uid="uid://c05x25bw4bop3" path="res://acteurs/ennemis/marche_noir_boss.tscn" id="41_ennemi"]
 [ext_resource type="PackedScene" uid="uid://dje7ucbheo8l2" path="res://acteurs/ennemis/soldat_cle.tscn" id="50_ennemi"]
 [ext_resource type="PackedScene" uid="uid://drm63lu2kq75p" path="res://acteurs/ennemis/garde_cuivre.tscn" id="51_ennemi"]
-[ext_resource type="PackedScene" uid="uid://pj62xatjq6k8" path="res://acteurs/ennemis/arbaletrier.tscn" id="52_ennemi"]
+[ext_resource type="PackedScene" uid="uid://chaujfg4r4c8p" path="res://acteurs/ennemis/planetaire.tscn" id="52_ennemi"]
 [ext_resource type="PackedScene" uid="uid://cwvvi4y4w1hld" path="res://acteurs/ennemis/remonteur.tscn" id="53_ennemi"]
 [ext_resource type="PackedScene" uid="uid://dy5412ca6jbxe" path="res://acteurs/ennemis/coucou.tscn" id="54_ennemi"]
 [ext_resource type="PackedScene" uid="uid://bo38rgjofek5p" path="res://acteurs/ennemis/illusionniste.tscn" id="55_ennemi"]
