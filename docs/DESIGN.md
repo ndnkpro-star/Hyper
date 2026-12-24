@@ -123,11 +123,16 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
 - **Coups à débloquer** (utilisations) : Demi-lune 30 (18 dégâts, l'épée passe au-dessus de la tête, **projette** à 3,5 m), Harpon de lame 80
   (14, lancée à **6 m** au bout d'une chaîne, **ramène** l'ennemi touché, voir plus bas), **Fend-terre** 250 (42, saut périlleux avant, entaille de
   4,6 m dans le sol, **brise les boucliers**), **Assaut aérien** 400 (ruée de 2,5 m, 2 coups de pied de 7 qui soulèvent, puis 20 qui **projettent** à
-  6 m), Onde tranchante 500, Traversée 1000, Saut en vrille 1100 (2 × 24, bond de 5 m, la 2e frappe **projette** à 4 m). « Fend-terre » et « Assaut aérien » : noms de Claude.
+  6 m), Onde tranchante 500, Traversée 1000 (29,5, refaite à l'étape 547), Saut en vrille 1100 (2 × 24, bond de 5 m, la 2e frappe **projette** à 6 m). « Fend-terre » et « Assaut aérien » : noms de Claude.
 - **Étape 529 (demande du 24/12/2026)** : le **Harpon de lame** a une priorité invisible : il vise d'abord le **dernier ennemi projeté** par l'arme du
   héros (dans les 2,5 s, à 6 m au plus) ; le héros se tourne vers lui et la lame traverse les autres. **Coup de grâce** plus rapide (0,6 s en tout au
   lieu de 1 s) : décollage, salto, plongeon, silhouettes dorées. **Assaut aérien** : + 1 m de projection (le nom du coup manquait
   dans la demande ; confirmé par la personne le 24/12/2026). **Fente** et **Retraite tranchante** retirées.
+- **Étape 547 (demande du 24/12/2026)** : **Saut en vrille** : tout va 50 % plus vite (préparation, bond, frappes), projection + 2 m (6 m). **Harpon** :
+  portée 7 m, 20 % plus rapide. **Traversée** : une roulade INVINCIBLE qui amène le héros **devant** l'ennemi (avant : derrière), puis une grande entaille
+  avec son liseré ; dégâts 19,5 → **29,5** (le nom du coup manquait dans la demande « + 10 » : c'est l'hypothèse de Claude). **Coup de grâce** : une fois
+  lancé, il aboutit **toujours** : un ennemi qui se relève, ou debout depuis moins de 0,35 s, retombe sous le héros ; si l'ennemi disparaît, un autre à
+  terre prend sa place, sinon la spéciale est rendue. Son plongeon a un **liseré doré**.
 - **Retirés** (demande) : Taille, Coup puissant, Moulinet, Écrasement, Percée, Marque élémentaire, Double entaille, Coup de pommeau, et la spéciale
   **Estoc**. Un joueur qui les avait dans son combo sauvé retrouve le combo de départ.
 - **Coup fort** (`Coup.est_fort()`) : ce qui brise un bouclier = attaque chargée, spéciale, ou un coup avec `Attaque.brise_boucliers` (Fend-terre).
@@ -962,7 +967,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   |---|---|
   | ~~Combo / Tourbillon / Estoc d'Aquafulgur~~ | **retirés à l'étape 204** (demande du 05/12/2026) : Aquafulgur n'a plus que Kirin et Kirin 2, **proposées seules** (pas de cartes sans élément pour compléter, `Element.cartes_seules`) : Kirin est donc le **premier et unique choix** la 1re fois qu'on choisit Aquafulgur |
   | 🐉 Kirin (refait à l'étape 216, demande du 06/12/2026) | les orbes d'eau du joueur **s'envolent** (après 0,3 s au sol) et forment au-dessus de lui un **énorme nuage noir** qui le suit (même d'une salle à l'autre) et **grossit avec chaque orbe** (**35 au plus** ; le nombre d'orbes est écrit au milieu du nuage). Dès **10 orbes** : **pluie** sur le terrain, **+5 PV toutes les 2 s** au joueur jusqu'à la fin du nuage. À **15 orbes, puis toutes les 5 orbes** (20, 25, 30, 35) : **foudroiement**, un gros éclair bleu qui tombe sur l'ennemi qui a **le plus d'ennemis autour de lui** (à égalité, le plus proche du joueur) : **100 dégâts** + 1 charge de foudre à **chaque ennemi dans 3,5 m** (coup du joueur : ses bonus comptent). **Après le 5e foudroiement** (à 35 orbes), le nuage **se dissipe**. Un nouveau nuage ne peut commencer à se former que **30 s après la fin** du précédent ; pendant ce temps (et quand le nuage est plein), les orbes restent **au sol, normales** (soin ou dégâts au contact). Choix du 06/12/2026 : éclairs à 15, 20, 25, 30, 35 (pas à 10) ; orbes normales pendant l'attente. Choix faits sans demander : un foudroiement sans ennemi à toucher **attend** le prochain ennemi ; 0,6 s au moins entre deux foudroiements ; une orbe en route ne soigne ni ne blesse, et le Typhon mystique ne la capture pas. Avant l'étape 216 : orbes noires à 3 vies qui lançaient un éclair de 30 dégâts au 3e contact. **Étape 236 (demande du 07/12/2026)** : dégâts et soins **divisés par 2** (avant : 200 dégâts, 5 PV par seconde) ; le nuage est **un peu transparent** (alpha 0,55, sans contour noir : on voit le terrain à travers) et **plus haut** (8 m au-dessus du joueur et 2,5 m vers le haut de l'écran sur un téléphone debout, 6 m sur un écran large ; 5,5 m avant) . **Étape 255 (demande du 11/12/2026), refait en DEUX TEMPS** : 1) **il se charge** : plus de pluie ; **toutes les 5 orbes**, un **éclair** classique (`eclair.tres`, 30 dégâts + 1 charge de foudre) sur l'ennemi le plus proche du joueur ; 2) **plein (35 orbes)**, **il pleut pendant 35 s** (le temps restant est écrit au milieu du nuage) : +5 PV toutes les 2 s et **un foudroiement toutes les 5 s** ; puis il se dissipe et le suivant attend 30 s. Un éclair ou un foudroiement sans ennemi à toucher attend le prochain ennemi |
-  | 🐉 Kirin 2 (après Kirin ; refait à l'étape 216, demande du 06/12/2026) | le nuage peut contenir **50 orbes** (au lieu de 35 ; 45 à l'étape 216, 50 depuis l'étape 218), donc **8 foudroiements** (à 15, 20, ..., 50 orbes) avant de se dissiper ; foudroiements à **150 dégâts** (au lieu de 100) ; pluie à **10 PV toutes les 2 s** (au lieu de 5) (étape 236 : divisés par 2, avant 300 dégâts et 10 PV par seconde). (Avant l'étape 216 : chaque éclair du joueur passait par l'orbe d'eau la plus proche et la chargeait.) **Étape 255** : plein à 50 orbes, il pleut pendant **50 s** (au lieu de 35), foudroiements 150, pluie 10 PV. |
+  | 🐉 Kirin 2 (après Kirin ; refait à l'étape 216, demande du 06/12/2026) | le nuage peut contenir **50 orbes** (au lieu de 35 ; 45 à l'étape 216, 50 depuis l'étape 218), donc **8 foudroiements** (à 15, 20, ..., 50 orbes) avant de se dissiper ; foudroiements à **150 dégâts** (au lieu de 100) ; pluie à **10 PV toutes les 2 s** (au lieu de 5) (étape 236 : divisés par 2, avant 300 dégâts et 10 PV par seconde). (Avant l'étape 216 : chaque éclair du joueur passait par l'orbe d'eau la plus proche et la chargeait.) **Étape 255** : plein à 50 orbes, il pleut pendant **50 s** (au lieu de 35), foudroiements 150, pluie 10 PV. **Étape 548** (demande du 24/12/2026) : il faut l'**Eau niveau 9 ET la Foudre niveau 9**. |
   | 💨⚡ Supersub (Vent niveau 7 + Foudre niveau 7 ; étape 172, demande du 03/12/2026) | Effet |
   |---|---|
   | Combo Supersub | **tous les coups** du combo portent le vent ET la foudre (charges ; les premiers attirent, le dernier repousse) ; le dernier pose **2 charges de foudre** |
@@ -1307,6 +1312,15 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
   peut pas mourir en payant), et s'il n'y a plus rien à proposer. Le prix repart à 10 % dans une autre salle.
 - Pour le tester : bac à sable, pupitre → « Poser : Frere De Sang ».
 
+### Le Repos des Danaïdes (étape 549, demande du 24/12/2026)
+- **Salle spéciale** sans ennemis : **1 chance sur 20** de remplacer une porte (chiffre de Claude ; le Parieur et le Frère de sang : 1 sur 40).
+- Au milieu, un **bassin** : une grande **jarre percée** perd son eau par cinq trous, et deux jarres penchées la remplissent sans fin (la légende des
+  Danaïdes). **The Lover** (l'ange de l'Ébullition) flotte au-dessus de l'eau. Le bassin est dessiné par le programme (`BassinDanaides`).
+- On lui parle : **15 % des PV max** contre de l'or. Premier prix selon le monde : **20, 30, 40, 50** (puis 50) ; **× 2,7** à chaque achat dans cette
+  salle (20, 54, 146, 394...). Refus sans rien prendre : vie pleine, pas assez d'or, malus Anti-soin. Le prix repart de zéro dans une autre salle.
+- Le **Shopper** est toujours là (`TypeSalle.avec_shopper`), sauf s'il n'a plus rien à vendre. **M le Maudit** n'y vient jamais.
+- Pour le tester : bac à sable, pupitre → « Poser : Repos Danaides ».
+
 ### Fin de partie : le tableau de statistiques
 Affiché après la mort **et** après la victoire, avant le retour au hub.
 - **Résumé** : durée (les pauses ne comptent pas), salle atteinte, niveau atteint, ennemis vaincus.
@@ -1643,6 +1657,7 @@ Les idées « juteuses » retenues (5, 6, 11, 13, 16, 17, 18). **Aucun son** : l
 - **+20 %** pour les 8 boss de monde : Boss des Ruines 1 866 (1 555, valeur de `boss.tscn` ; la vie est maintenant
   écrite dans `boss_ruines.tscn`), Écho des Ruines 1 740, Vampire 6 739, Dame aux Cierges 6 240, Loup-garou 4 666,
   Valseuse de givre 4 680, Roi des cendres 8 064, Serpent des braises 8 640. Les mini-boss ne changent pas.
+- **Étape 547 (demande du 24/12/2026)** : - 10 % pour les deux boss du 1er monde : Boss des Ruines **1 680**, Écho des Ruines **1 566**.
 
 ### Ennemis
 Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés le 01/12/2026, puis +20 % le 02/12/2026, boss compris).
@@ -2070,6 +2085,11 @@ héros :
       inflige aux autres **30 % de ses PV max** ; 💀 **La buveuse** (Neutre) : chaque ennemi tué **par le sort** donne **+1 %** de dégâts pour
       toute la partie (**+5 %** pour un boss ou un mini-boss, 0 pour une invocation ; la Rouquine et l'Âme sœur comptent) ; 🌊 **Sillage
       d'écume** (Vent) : un ennemi déplacé laisse une **orbe d'eau** là où il était.
+    - **1 objet** (étape 548, demande du 24/12/2026) : 🏺 **Jarre des Danaïdes** (Eau, 90 or, 35 Essence, nom de Claude). Après **20 gouttes d'eau
+      lancées**, la suivante est une grosse goutte qui met l'ennemi **à terre** (1,2 s). Un **boss** compte les gouttes **reçues** : la 20e le met à
+      terre, étourdi 2 s (la Veuve, le Serpent, le Marché noir et Gambit restent debout) ; protégé, il attend que son bouclier s'ouvre. **20 s** avant
+      la chute suivante (chaque boss a les siennes) ; les gouttes lancées pendant ce temps comptent. Une grosse goutte perdue n'est pas perdue : la
+      jarre reste pleine.
     - **Parchemin explosif** (son explosion) et **Kunai explosif** : **projettent** à 4 m.
     - **Ruée d'orage** : 1 m plus loin (8 m, 9 m au niveau 3), 20 % plus rapide, projection de fin 5 → **7,5 m**.
   - **Colère des boss (étape 442)** : quand un des 8 **boss de monde** s'énerve (moitié de ses PV), une **cinématique** de

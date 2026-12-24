@@ -1,7 +1,11 @@
 # Commande d'animations pour l'atelier 3D : l'épée et le Foo fighter (24/12/2026)
 
 **LIVRÉ le 24/12/2026 : les 7 animations de l'épée** (étape 540), plus le geste de l'Onde tranchante (`Epee_Onde_Tranchante`, étape 539).
-**Reste à faire : `Taijutsu_Foo_Fighter`** (en attendant, le jeu enchaîne des coups de poing déjà livrés).
+**LIVRÉ aussi : `Taijutsu_Foo_Fighter`** (étape 546). Tout ce qui suit est donc fait.
+
+**Facultatif, une 9e animation : `Epee_Traversee`** (étape 547 : le coup a changé). Durée 0,60 s, dans `modeles/animations/epee.glb`. Le héros plonge en
+avant et fait UNE roulade complète (de 0 à 38 %), se relève genoux pliés, épée dans le dos, et tranche de bas en haut (**la lame passe à 40 %**), puis se
+redresse. Il reste sur place : c'est le jeu qui le fait avancer. En attendant, le jeu fait tourner le modèle tout seul.
 
 Huit animations du HÉROS à faire. En attendant, le jeu marche déjà : chaque coup joue une animation de secours.
 Dès que les fichiers sont livrés sous ces noms, le jeu les prend tout seul (rien à programmer).

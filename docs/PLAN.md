@@ -410,6 +410,10 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 541 : la scène des combinaisons élémentaires (Kirin, Plasma, Supersub, Typhon, Tempête de fuego, The Lover, The Loved).
   - [x] Étapes 542 à 545 : l'image coupée sur iPhone : mémoire graphique mesurée puis réduite, panneau en français, toujours la bonne version du jeu,
     progression enregistrée à chaque salle.
+  - [x] Étape 546 : la vraie animation du Foo fighter (atelier 3D).
+  - [x] Étape 547 : épée (Saut en vrille, Harpon, Traversée refaite, Coup de grâce qui aboutit toujours) et PV des boss du 1er monde.
+  - [x] Étape 548 : la Jarre des Danaïdes (objet d'eau) et le nouveau prérequis de Kirin 2.
+  - [x] Étape 549 : la salle « Repos des Danaïdes ».
   - [x] Étape 517 : l'expérience à la fin de la salle, ralenti final de 1 s, dégâts à la couleur de l'élément, réglages (Aimant brutal, Pied volant, Ruée d'orage...).
   - [x] Étape 524 : le Coup de grâce se recharge en 2 s.
   - [x] Étape 518 : trois objets (Dernière étincelle, La buveuse, Sillage d'écume) et l'Essence de poursuite refaite.

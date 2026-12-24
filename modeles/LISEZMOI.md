@@ -66,7 +66,7 @@
     squelette du chevalier (armature « Rig », mêmes 41 os que `chevalier.glb` et `voleur_capuche.glb`). Le jeu les
     ajoute à celles du modèle grâce à `animations_en_plus` dans la fiche (`donnees/modeles/*.tres`). Chacun garde
     sa petite texture à côté (`<nom>_texture.png`, le fichier y renvoie) et ses `.import` (comme `loup_garou.glb`) :
-    - `taijutsu.glb` : les 17 coups du Taijutsu (`Taijutsu_Uppercut`, `Taijutsu_Rafale`...), fiches du héros ;
+    - `taijutsu.glb` : les coups du Taijutsu (`Taijutsu_Uppercut`, `Taijutsu_Rafale`... et `Taijutsu_Foo_Fighter`, étape 546), fiches du héros ;
     - `bras_leves.glb` : `Bras_leves` (bras levés au-dessus de la tête, en boucle), fiches du héros et du Marché noir.
   - `allies/` (étapes 424 et 425) : les compagnons de l'Ébullition, à leur taille du jeu (échelle 1), fiches
     `donnees/modeles/the_lover.tres` et `the_loved.tres` (posées dans la carte : `AmeliorationCompagnon.modele`) :

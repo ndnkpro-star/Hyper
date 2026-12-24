@@ -642,3 +642,10 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   - **Finesse de l'écran** : limitée à 2 en qualité Normale ; les textes sont-ils assez nets ? (sinon qualité Belle, ou `Options.NETTETE`.)
   - **Fouet de l'Osa niv. 2 et 3** : chiffres de Claude (15 % puis 20 %).
   - **Coop** : la flaque, le Foo fighter et la chute des étourdis sont dessinés chez le joueur ; à essayer à plusieurs.
+- **3e lot du 24/12/2026 (étapes 546 à 549)**, chiffres de Claude à régler en jouant :
+  - **Repos des Danaïdes** : 1 chance sur 20 par porte. Assez fréquent ? Le prix (× 2,7) limite-t-il assez les achats quand on a beaucoup d'or ?
+  - **Jarre des Danaïdes** : 1,2 s à terre pour un ennemi, 2 s pour un boss. Avec le Coup de grâce, c'est une exécution toutes les 20 s.
+  - **Traversée** : + 10 dégâts, c'est l'hypothèse de Claude (le nom du coup manquait dans la demande).
+  - **Animation de la Traversée** : le programme fait tourner le héros. Une vraie animation est proposée à l'atelier (`docs/ANIMATIONS_EPEE.md`).
+  - **Le bassin des Danaïdes** est dessiné par le programme : l'atelier 3D pourrait en faire un plus beau.
+  - **Coop** : la Jarre et le Repos des Danaïdes sont à essayer à plusieurs (chacun paie et se soigne pour lui).

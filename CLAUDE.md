@@ -227,8 +227,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Attaque.statut_pose` / `duree_statut_pose` : statut posé par le coup,
   via `Ennemi._poser_statut_du_coup()`, sauf si `Ennemi.etourdi_par_les_coups` est faux (golem de glace ;
   les boss sont étourdis, leur attaque en cours est coupée par `_changer_etat(Etat.ETOURDI)`).
-  `Attaque.traverse_la_cible` (Traversée) : roulade pendant la préparation (`combat_joueur._commencer_traversee()`,
-  `joueur.invulnerable`, exceptions de collision joueur/ennemis retirées par `_finir_traversee()`).
+  Ruée à travers les ennemis (Danse des ombres : `Attaque.traverse_tout`) : `combat_joueur._commencer_traversee()`,
+  `joueur.invulnerable`, exceptions de collision joueur/ennemis retirées par `_finir_traversee()`. La Traversée de l'épée n'en est
+  plus une (étape 547) : c'est une technique, `TechniqueTraversee` (`Attaque.traverse_la_cible` RETIRÉ).
   Bonus d'élément à effets en plus (`BonusElement.recharge_rendue_si_victoire`, `eclair_sur_les_ennemis_marques`)
   → réglages de l'attaque copiée (`Attaque.recharge_rendue_si_victoire` via `CombatJoueur.quand_coup_porte()`,
   `Attaque.element_eclair` via `_frapper_les_ennemis_marques()` ; `BonusElement.facteur_recul` →
@@ -1359,6 +1360,16 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `FicheSort.ouvrir(menu, sort, decrire)` (niveaux 2 et 3, « ??? ») ; `CarteChoix.appui_long_actif` + signal `appui_long` (appui, clic droit, touche du
   sort). `ShurikenToupie extends ShurikenRevenant` (Toupie céleste, `donnees/armes/jet/toupie_celeste.tres`) : arrêt au bout de l'aller, statut « En
   l'air ». Tout ce qui est posé au sol dans le monde 1 passe au-dessus de ses dalles (5 cm). Essai en vrai : `-- --photos --reglages` (`EssaiReglages`).
+- 3e lot du 24/12/2026 (étapes 546 à 549, règles dans DESIGN.md) :
+  Coup de grâce : `ProjectionEnnemi.juste_debout(cible)` (relevé depuis < 0,35 s), `recoucher(cible)`, `temps_avant_le_sol(cible)` ; `TechniqueGrace`
+  tient sa cible à terre jusqu'au coup (`_tenir_la_cible()`), en change si elle disparaît, sinon rend la spéciale. Une technique qui dure tient sa cible
+  dans l'état qu'il lui faut, au lieu de le vérifier au départ.
+  GOUTTES : toute goutte d'eau est un `ProjectileChercheur`, qui prévient `ObjetChuteGoutte` (Jarre des Danaïdes : `quand_lancee(goutte)`,
+  `quand_touche(goutte, corps)` ; comptes en meta sur le héros et sur chaque boss, `_boss_de(corps)`, `_est_protege(boss)`) ; `fait_tomber` = la grosse.
+  Prérequis « ET » : `Bonus.element_aussi_requis` (même niveau que `nombre_bonus_element_requis` ; Kirin 2 : Eau 9 et Foudre 9).
+  REPOS DES DANAÏDES : `donnees/salles/repos_danaides.tres` (salle spéciale), PNJ `acteurs/pnj/danaides/repos_danaides.gd` (`prix()`, `soin(joueur)`,
+  groupe `fontaines` = pas de Maudit), décor en code `BassinDanaides` ; `TypeSalle.avec_shopper` = Shopper toujours là. Essai :
+  `-- --photos --reglages --danaides` (`EssaiDanaides`).
 - Livraison de l'atelier du 24/12/2026 (étapes 537 à 543) :
   SCÈNE DES COMBINAISONS (étape 541) : `CinematiqueCombinaison.declencher(joueur, fiche, acteur)` (`acteurs/effets/cinematique_combinaison.gd`), fiches
   `SceneCombinaison` (`donnees/combinaisons/*.tres` : `a_chaque_fois`, `animation`, couleurs, `titre`, `phrase`, `role`) ; toute nouvelle combinaison a sa

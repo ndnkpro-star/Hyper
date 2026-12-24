@@ -8237,3 +8237,27 @@ le héros fait un grand geste.
 2. Au hub, lis le panneau devant la statue : il doit dire « Mise à jour n° 139 » (ou plus).
 3. Joue une partie. Puis Pause > Options > Image : si le téléphone a coupé l'image, le nombre de fois et l'endroit y sont écrits.
 4. Compare les qualités **Normale** et **Belle** : si tu préfères la finesse de Belle et que rien ne se coupe, garde-la.
+
+## Étapes 546 à 549 : l'épée, la Jarre et le Repos des Danaïdes (24/12/2026)
+
+**Ce qu'on a fait** : le Foo fighter a sa vraie animation ; le Saut en vrille et le Harpon vont plus vite et plus loin ; la Traversée amène le héros
+devant sa cible ; le Coup de grâce touche toujours ; un objet d'eau fait tomber les ennemis ; et une nouvelle salle vend des soins.
+
+**Notions apprises**
+- **Le bug du Coup de grâce** : la règle demandait « est-il à terre ? » au départ, mais l'ennemi continuait de se relever pendant le saut. Le héros
+  arrivait sur un ennemi debout. Une action qui dure doit **tenir** sa cible dans l'état dont elle a besoin, pas seulement la vérifier au début.
+- **Une petite tolérance** : un ennemi debout depuis moins de 0,35 s compte encore comme « à terre ». Le joueur a appuyé au bon moment, à un clin d'œil
+  près : le jeu lui donne raison. Presque tous les jeux d'action font ça.
+- **Un objet qui compte** : la Jarre n'a pas de code à elle dans chaque sort d'eau. Toutes les gouttes sont le même projectile (`ProjectileChercheur`) :
+  il la prévient quand il part et quand il touche. Une seule porte d'entrée, et les prochaines gouttes compteront toutes seules.
+- **Les comptes sont notés sur celui qu'ils concernent** : les gouttes lancées sur le héros, les gouttes reçues sur chaque boss (`set_meta`). Le fichier
+  de l'objet, lui, est partagé : y écrire un nombre le changerait pour tout le monde.
+- **Un prix qui se multiplie** : 20 × 2,7 × 2,7... = `premier * pow(2.7, achats)`. Après 5 achats, il est 143 fois plus cher : le jeu n'a pas besoin de
+  limiter le nombre d'achats, le prix s'en charge.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot (attends la fin de l'importation).
+2. F5 → hub → **salle d'essai** → pupitre : « Poser : Repos Danaides », puis « + 100 or » plusieurs fois. Fais-toi blesser, et parle à The Lover (E).
+3. Pupitre : prends la **Jarre des Danaïdes** et des cartes d'eau (Combo d'eau, Fiole d'averse). Frappe : après 20 gouttes, la grosse fait tomber.
+4. Épée : fais tomber un ennemi (Demi-lune), attends qu'il **commence à se relever**, puis lance le Coup de grâce : il touche.
+5. Maître d'armes : mets la **Traversée** dans ton combo : tu dois te relever devant l'ennemi, sans avoir été touché.
