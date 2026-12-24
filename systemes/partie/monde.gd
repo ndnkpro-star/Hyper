@@ -32,6 +32,11 @@ extends Resource
 ## pas de règle.
 @export var regle: RegleMonde
 
+## Un autre monde qui peut prendre sa place dans la partie (étape 528 : l'Échiquier pour la
+## Crypte), une fois sur deux, au hasard. Vide = toujours lui. (Un chemin, pas une fiche : elle
+## n'est chargée que si elle est tirée.)
+@export_file("*.tres") var jumeau: String = ""
+
 @export_group("Décor")
 ## Matériaux qui remplacent ceux des plans de salle (vide = garder ceux du plan).
 @export var materiau_sol: Material

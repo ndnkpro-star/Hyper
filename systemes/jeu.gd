@@ -25,9 +25,10 @@ const MONDES_A_PART: Array[String] = [
 	"res://donnees/mondes/horlogerie.tres",
 	"res://donnees/mondes/cirque.tres",
 ]
-## Les mondes en construction (étape 509) : on ne peut que les visiter, depuis la salle d'essai.
-## L'Échiquier rejoindra la partie quand ses deux boss seront prêts.
-const MONDES_EN_ESSAI: Array[String] = ["res://donnees/mondes/echiquier.tres"]
+## Les mondes JUMEAUX (étape 528) : l'Échiquier prend la place de la Crypte, une partie sur deux au
+## hasard (Monde.jumeau, tiré par _tirer_les_jumeaux dans partie.gd). Ici, la liste pour ceux qui
+## montrent tous les mondes : Zango, le pupitre de la salle d'essai, les essais de GitHub.
+const MONDES_JUMEAUX: Array[String] = ["res://donnees/mondes/echiquier.tres"]
 ## Changement de lieu (étape 249) : images attendues avant (pour que l'écran « Chargement… »
 ## soit bien affiché) et après (le temps que le nouveau lieu se construise), puis le fondu (s).
 const IMAGES_AVANT_CHANGEMENT: int = 2

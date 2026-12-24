@@ -44,7 +44,7 @@ func _quand_onglet_choisi(index: int) -> void:
 
 func _montrer_sommaire() -> void:
 	# Les mondes à part (étape 471) : chargés seulement quand on ouvre le bestiaire.
-	for chemin: String in Jeu.MONDES_A_PART + Jeu.MONDES_EN_ESSAI:
+	for chemin: String in Jeu.MONDES_A_PART + Jeu.MONDES_JUMEAUX:
 		var a_part := load(chemin) as Monde
 		if a_part != null and not a_part in mondes:
 			mondes.append(a_part)
@@ -76,8 +76,8 @@ func _quand_monde_choisi(index: int) -> void:
 				+ "PV × 3, coups +30 %, XP et or × 3."
 		if monde.resource_path in Jeu.MONDES_A_PART:
 			note += " Monde à part : on y entre avec 14 salles parfaites dans la partie."
-		if monde.resource_path in Jeu.MONDES_EN_ESSAI:
-			note += " Monde en construction : on le visite depuis la salle d'essai."
+		if monde.resource_path in Jeu.MONDES_JUMEAUX:
+			note += " Il prend la place de la Crypte une partie sur deux, au hasard."
 		_montrer_liste(monde.nom, _scenes_du_monde(monde), monde.multiplicateur_vie_ennemis, note,
 			monde.multiplicateur_experience)
 	elif index == mondes.size():

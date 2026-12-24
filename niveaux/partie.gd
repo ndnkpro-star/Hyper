@@ -173,11 +173,29 @@ func _ready() -> void:
 		type_antichambre = null
 		en_visite = true
 		Jeu.monde_visite = null
+	else:
+		_tirer_les_jumeaux()
 	Statistiques.commencer(mondes[0].nombre_salles)
 	rideau = Rideau.new()
 	add_child(rideau)
 	# On attend que toute la scène soit prête avant de construire la première salle.
 	_entrer_dans_monde.call_deferred(0)
+
+
+# Un monde a parfois un JUMEAU (étape 528 : l'Échiquier, celui de la Crypte) : à chaque partie, on
+# tire lequel des deux on va traverser. Jamais en coop (l'Échiquier n'y est pas prêt), ni pendant
+# les essais de GitHub (ils passent toujours par les mêmes mondes).
+func _tirer_les_jumeaux() -> void:
+	if Reseau.en_coop() or not OS.get_cmdline_user_args().is_empty():
+		return
+	# (Une nouvelle liste : celle de la scène ne doit pas changer.)
+	var liste: Array[Monde] = []
+	for un_monde in mondes:
+		var tire: Monde = null
+		if not un_monde.jumeau.is_empty() and hasard.randf() < 0.5:
+			tire = load(un_monde.jumeau) as Monde
+		liste.append(tire if tire != null else un_monde)
+	mondes = liste
 
 
 # Entre dans un monde : son décor (ciel, lumière), puis sa première salle.

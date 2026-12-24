@@ -129,11 +129,11 @@ func _verifier() -> void:
 	_quitter()
 
 
-# Les mondes à part (l'Horlogerie, le Cirque) et ceux en essai (l'Échiquier) : listes dans jeu.gd.
+# Les mondes à part (l'Horlogerie, le Cirque) et les jumeaux (l'Échiquier) : listes dans jeu.gd.
 func _mondes_a_part() -> Array[String]:
 	var liste: Array[String] = []
 	liste.assign(get_node(^"/root/Jeu").get("MONDES_A_PART"))
-	liste.append_array(get_node(^"/root/Jeu").get("MONDES_EN_ESSAI") as Array)
+	liste.append_array(get_node(^"/root/Jeu").get("MONDES_JUMEAUX") as Array)
 	return liste
 
 
@@ -519,6 +519,7 @@ func _traverser_les_mondes() -> void:
 	_noter_la_memoire("avant la traversée")
 	# Avec les mondes à part (étape 471), à la place qu'ils prennent dans une vraie partie.
 	_ouvrir_les_mondes_a_part(partie)
+	_ajouter_les_jumeaux(partie)
 	var mondes: Array = partie.get("mondes")
 	var salles_avant := 0
 	for index in mondes.size():
@@ -574,6 +575,18 @@ func _ouvrir_les_mondes_a_part(partie: Node) -> void:
 			" : ", " > ".join(noms))
 	partie.set("index_monde", 0)
 	parfaites.set("total", 0)
+
+
+# Le jumeau d'un monde (étape 528 : l'Échiquier, celui de la Crypte), juste après lui : la traversée
+# passe par les deux, alors qu'une vraie partie n'en garde qu'un.
+func _ajouter_les_jumeaux(partie: Node) -> void:
+	var liste: Array = (partie.get("mondes") as Array).duplicate()
+	for monde: Resource in partie.get("mondes"):
+		var jumeau := str(monde.get("jumeau"))
+		if not jumeau.is_empty():
+			liste.insert(liste.find(monde) + 1, load(jumeau))
+			printerr("VERIF jumeau de ", monde.get("nom"), " : ", jumeau)
+	partie.set("mondes", liste)
 
 
 # La dernière salle d'un monde qui n'a pas encore de boss (aucun en ce moment) : le portail du monde
