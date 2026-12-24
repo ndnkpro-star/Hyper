@@ -33,6 +33,7 @@ ground_horizon_color = Color(0.78, 0.78, 0.78, 1)
 
 [sub_resource type="Sky" id="Sky_echiquier"]
 sky_material = SubResource("Ciel_echiquier")
+radiance_size = 1
 
 [sub_resource type="Environment" id="Environnement_echiquier"]
 background_mode = 2

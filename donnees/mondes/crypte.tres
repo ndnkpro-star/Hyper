@@ -32,6 +32,7 @@ ground_horizon_color = Color(0.42, 0.48, 0.42, 1)
 
 [sub_resource type="Sky" id="Sky_crypte"]
 sky_material = SubResource("Ciel_crypte")
+radiance_size = 1
 
 [sub_resource type="Environment" id="Environnement_crypte"]
 background_mode = 2

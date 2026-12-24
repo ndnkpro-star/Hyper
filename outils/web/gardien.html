@@ -25,6 +25,7 @@
 	var CLE_COUPURES = "hyper_coupures";
 	var CLE_EN_COURS = "hyper_en_cours";
 	var debut = Date.now();
+	var retour = 0; // Le moment où la personne est revenue sur la page (0 = jamais partie).
 	var coupee = false;
 
 	// --- 1. La bonne version ---
@@ -89,7 +90,10 @@
 		}
 	}
 	window.setInterval(suivre, 5000);
-	document.addEventListener("visibilitychange", suivre);
+	document.addEventListener("visibilitychange", function () {
+		if (document.visibilityState === "visible") { retour = Date.now(); }
+		suivre();
+	});
 	window.addEventListener("pagehide", function () { ecrire(CLE_EN_COURS, null); });
 
 	function montrer(etat) {
@@ -100,6 +104,7 @@
 			+ "<p>Le téléphone a repris la mémoire graphique du jeu. Ça peut arriver quand il est très "
 			+ "chargé, ou en revenant d'une autre application.</p>"
 			+ "<p>Tes armes, ton Essence et tes exploits sont gardés. La partie en cours est perdue.</p>"
+			+ "<p>Si ça recommence : Pause, Options, qualité « Économe ».</p>"
 			+ "<button type='button'>Relancer le jeu</button><small></small></div>";
 		fond.querySelector("small").textContent = etat;
 		fond.querySelector("button").addEventListener("click", function () {
@@ -116,7 +121,10 @@
 		if (coupee) { return; }
 		coupee = true;
 		var cachee = document.visibilityState !== "visible";
-		var etat = (window.hyper_etat || "démarrage") + (cachee ? " · en arrière-plan" : "");
+		// Juste après un retour sur la page : c'est le téléphone qui a tout repris entre-temps.
+		var revenue = !cachee && retour > 0 && Date.now() - retour < 20000;
+		var etat = (window.hyper_etat || "démarrage")
+			+ (cachee ? " · en arrière-plan" : revenue ? " · en revenant sur la page" : "");
 		noter("coupure", etat, VERSION, minutes());
 		ecrire(CLE_EN_COURS, null);
 		montrer(etat + " · " + minutes() + " min · version " + VERSION);

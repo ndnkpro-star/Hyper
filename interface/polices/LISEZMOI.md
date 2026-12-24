@@ -18,6 +18,8 @@ Pour en ajouter : prendre la police complète (paquet Ubuntu `fonts-noto-color-e
 `pyftsubset NotoColorEmoji.ttf --unicodes-file=codes.txt --output-file=emoji.ttf --no-layout-closure`
 (outil `fonttools`), avec dans `codes.txt` les points de code de TOUS les emojis voulus (anciens et
 nouveaux), sans le sélecteur U+FE0F. N'écrire les emojis dans les données que sans U+FE0F.
+Puis `python3 outils/polices/alleger_emojis.py interface/polices/emoji.ttf` (étape 544) : les emojis un
+peu réduits (116 points de large) prennent 4 fois moins de mémoire graphique, sans différence visible.
 
 ## Les écritures du style « Verre » (étape 494)
 

@@ -24,6 +24,12 @@ const DELAI_SAUVEGARDE: float = 0.5
 # sens, puis agrandie : presque moitié moins de travail ; les textes restent nets), et le lissage
 # des bords en escalier (MSAA).
 const FINESSE: Array[float] = [0.75, 1.0, 1.0]
+# Moins de mémoire graphique (étape 544 : le téléphone coupait l'image du jeu quand il en prenait
+# trop). NETTETE : sur la version web, la finesse de l'écran à ne pas dépasser (0 = toute celle de
+# l'appareil ; un iPhone est à 3). OMBRES : la taille de l'image où le soleil dessine les ombres
+# (deux fois plus grande = quatre fois plus de mémoire, et de travail à chaque image).
+const NETTETE: Array[int] = [2, 2, 0]
+const OMBRES: Array[int] = [2048, 2048, 4096]
 const LISSAGE: Array[Viewport.MSAA] = [
 	Viewport.MSAA_DISABLED, Viewport.MSAA_DISABLED, Viewport.MSAA_2X,
 ]
@@ -129,6 +135,8 @@ func _appliquer_la_qualite() -> void:
 	var fenetre := get_tree().root
 	fenetre.scaling_3d_scale = FINESSE[qualite]
 	fenetre.msaa_3d = LISSAGE[qualite]
+	PageWeb.limiter_la_nettete(NETTETE[qualite])
+	RenderingServer.directional_shadow_atlas_set_size(OMBRES[qualite], true)
 
 
 # Le bouton « Par défaut » de la section Image : luminosité et contraste à 100 %.

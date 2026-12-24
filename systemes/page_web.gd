@@ -6,6 +6,25 @@ class_name PageWeb
 extends RefCounted
 
 const AU_HUB: String = "Hub"
+# Un iPhone dessine 9 points là où le jeu en compte 1 (3 dans chaque sens) : à cette taille, c'est
+# très fin, mais l'écran entier prend plus de la moitié de la mémoire des images. Ce petit bout de
+# JavaScript répond à Godot, quand il demande la finesse de l'écran, un nombre qui ne dépasse pas
+# « hyper_nettete » (0 = la vraie finesse). Godot le redemande sans arrêt : le changement se voit
+# tout de suite, sans recharger la page.
+const LIMITEUR: String = """
+window.hyper_nettete = %d;
+if (!window.hyper_nettete_posee) {
+	window.hyper_nettete_posee = true;
+	try {
+		var vraie = Object.getOwnPropertyDescriptor(window, "devicePixelRatio")
+			|| Object.getOwnPropertyDescriptor(Object.getPrototypeOf(window), "devicePixelRatio");
+		Object.defineProperty(window, "devicePixelRatio", { configurable: true, get: function () {
+			var finesse = vraie.get.call(window) || 1;
+			return window.hyper_nettete > 0 ? Math.min(finesse, window.hyper_nettete) : finesse;
+		} });
+	} catch (erreur) { console.log("Finesse de l'écran non réglable : " + erreur); }
+}
+"""
 
 
 # Où en est le jeu (« Le Glacier, salle 3 · Combat »). La page le garde jusqu'au prochain.
@@ -13,6 +32,13 @@ static func noter(etat: String) -> void:
 	if OS.has_feature("web"):
 		# JSON.stringify : le texte devient une phrase que JavaScript sait lire (avec ses « " »).
 		JavaScriptBridge.eval("window.hyper_etat = %s;" % JSON.stringify(etat))
+
+
+# La finesse de l'écran à ne pas dépasser (étape 544) : 2 points par côté, ou 0 = sans limite.
+# Toujours un nombre entier : sinon la taille de l'image ne tomberait pas juste.
+static func limiter_la_nettete(maximum: int) -> void:
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval(LIMITEUR % maximum)
 
 
 # Les dernières coupures (la plus récente à la fin) : { date, sorte, etat, version, minutes }.

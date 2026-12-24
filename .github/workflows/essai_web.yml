@@ -68,6 +68,9 @@ jobs:
         with:
           name: web
           path: build/web
+      # La page telle qu'elle est publiée, avec son gardien.
+      - name: Préparer la page
+        run: python3 outils/web/preparer_page.py build/web "$GITHUB_SHA"
       - name: Ouvrir le jeu dans Chrome
         run: |
           mkdir -p "$RUNNER_TEMP/essai" && cd "$RUNNER_TEMP/essai"

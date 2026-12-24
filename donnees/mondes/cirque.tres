@@ -32,6 +32,7 @@ ground_horizon_color = Color(0.36, 0.18, 0.42, 1)
 
 [sub_resource type="Sky" id="Sky_cirque"]
 sky_material = SubResource("Ciel_cirque")
+radiance_size = 1
 
 [sub_resource type="Environment" id="Environnement_cirque"]
 background_mode = 2

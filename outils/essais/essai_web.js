@@ -38,8 +38,8 @@ const serveur = http.createServer((demande, reponse) => {
 	let contenu = fs.readFileSync(fichier);
 	if (nom === "index.html" && argumentsDuJeu.length) {
 		const page = contenu.toString();
-		if (!page.includes('"args":[]')) console.log("ATTENTION : « args » introuvable dans la page");
-		contenu = page.replace('"args":[]', '"args":' + JSON.stringify(argumentsDuJeu));
+		if (!/"args": ?\[\]/.test(page)) console.log("ATTENTION : « args » introuvable dans la page");
+		contenu = page.replace(/"args": ?\[\]/, '"args":' + JSON.stringify(argumentsDuJeu));
 	}
 	reponse.writeHead(200, { "Content-Type": TYPES[path.extname(nom)] || "application/octet-stream" });
 	reponse.end(contenu);
@@ -111,8 +111,11 @@ function compter() {
 			if (f && Object.keys(f.niveaux).length === 1) f.niveaux.reductions = Object.values(f.niveaux)[0] / 3;
 		});
 		remplacer("bindBuffer", (c, b) => { tampon[c] = b; });
-		remplacer("bufferData", (c, d) => {
-			if (tampon[c]) memoire.tampons.set(tampon[c], typeof d === "number" ? d : (d ? d.byteLength : 0));
+		// (Godot donne TOUTE la mémoire du jeu, plus l'endroit et la longueur : c'est elle qu'on compte.)
+		remplacer("bufferData", (c, d, usage, debut, longueur) => {
+			const octets = typeof d === "number" ? d
+				: !d ? 0 : longueur ? longueur * (d.BYTES_PER_ELEMENT || 1) : d.byteLength;
+			if (tampon[c]) memoire.tampons.set(tampon[c], octets);
 		});
 		remplacer("deleteBuffer", b => memoire.tampons.delete(b));
 		remplacer("bindRenderbuffer", (c, r) => { rendu = r; });
@@ -147,7 +150,14 @@ function compter() {
 			const o = Object.values(f.niveaux).reduce((x, y) => x + y, 0);
 			images += o; ajouter(f.texte, o);
 		}
-		for (const o of memoire.tampons.values()) formes += o;
+		const tailles = {};
+		for (const o of memoire.tampons.values()) {
+			formes += o;
+			const g = tailles[o] || (tailles[o] = [0, 0]);
+			g[0] += 1; g[1] += o;
+		}
+		const lourds = Object.entries(tailles).sort((x, y) => y[1][1] - x[1][1]).slice(0, 8)
+			.map(([o, [n, t]]) => n + " x " + (o / 1024).toFixed(0) + " Ko = " + Mo(t)).join(" ; ");
 		for (const f of memoire.rendus.values()) { rendus += f.octets; ajouter("rendu " + f.texte, f.octets); }
 		const gros = Object.entries(groupes).sort((x, y) => y[1][1] - x[1][1]).slice(0, 12)
 			.map(([t, [n, o]]) => n + " x " + t + " = " + Mo(o)).join(" ; ");
@@ -156,8 +166,17 @@ function compter() {
 		return "CARTE images " + Mo(images) + " (" + memoire.textures.size + "), rendus " + Mo(rendus)
 			+ ", formes " + Mo(formes) + " (" + memoire.tampons.size + "), écran ~" + Mo(ecran)
 			+ " (" + (t ? t.width + "x" + t.height : "?") + "), TOTAL " + Mo(images + rendus + formes + ecran)
-			+ " Mo | jeu (wasm) " + Mo(memoire.wasm ? memoire.wasm.buffer.byteLength : 0) + " Mo\n    " + gros;
+			+ " Mo | jeu (wasm) " + Mo(memoire.wasm ? memoire.wasm.buffer.byteLength : 0) + " Mo\n    " + gros
+			+ "\n    formes : " + lourds;
 	};
+	// Le moment où la mémoire du jeu grossit (elle ne rétrécit jamais).
+	let avant = 0;
+	setInterval(() => {
+		const octets = memoire.wasm ? memoire.wasm.buffer.byteLength : 0;
+		if (octets > avant) console.log("NAVIGATEUR mémoire du jeu : " + (avant / 1048576).toFixed(0)
+			+ " -> " + (octets / 1048576).toFixed(0) + " Mo");
+		avant = octets;
+	}, 100);
 	const ecrire = console.log;
 	console.log = function (...a) {
 		ecrire.apply(console, a);

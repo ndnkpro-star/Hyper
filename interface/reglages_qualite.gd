@@ -9,7 +9,8 @@ const EXPLICATIONS: Array[String] = [
 	"Le jeu le plus fluide : sans les grands décors, et une image 3D un peu moins fine. À choisir"
 	+ " si le jeu rame ou si le téléphone chauffe.",
 	"Tout le décor des mondes. Le meilleur équilibre.",
-	"Encore plus de détails, et des bords plus lisses. Pour un appareil récent.",
+	"Encore plus de détails, et des bords plus lisses. Prend beaucoup plus de mémoire : à éviter"
+	+ " si l'image du jeu s'est déjà coupée.",
 ]
 
 var boutons: Array[Button] = []
