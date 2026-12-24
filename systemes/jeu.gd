@@ -105,6 +105,7 @@ func _changer_de_scene(chemin: String) -> void:
 	if changement_en_cours:
 		return
 	changement_en_cours = true
+	PageWeb.noter(PageWeb.AU_HUB if chemin == SCENE_HUB else "Départ")
 	rideau.fermer_tout_de_suite(true)
 	for _i in IMAGES_AVANT_CHANGEMENT:
 		await get_tree().process_frame

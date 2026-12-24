@@ -1,0 +1,124 @@
+// essai_gardien.js — essaie la page du jeu préparée par preparer_page.py dans un vrai navigateur,
+// avec un faux moteur (quelques secondes). Usage : node essai_gardien.js <page exportée par Godot>
+"use strict";
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const http = require("http");
+const { execFileSync } = require("child_process");
+const { chromium } = require("playwright");
+
+const FAUX_MOTEUR = `
+function Engine(config) { window.__config = config; }
+Engine.getMissingFeatures = function () { return []; };
+Engine.prototype.startGame = function () {
+	const c = document.getElementById("canvas");
+	window.__gl = c.getContext("webgl2");
+	c.addEventListener("webglcontextlost", function () { alert("WebGL context lost, please reload the page"); });
+	const pack = window.__config.mainPack || window.__config.executable + ".pck";
+	return Promise.all([fetch(pack), fetch(window.__config.executable + ".wasm")]).then(function (r) {
+		window.__charge = r.map(function (x) { return x.status; }).join(",");
+		// (Une partie ne commence jamais aussitôt.)
+		setTimeout(function () { window.hyper_etat = "Monde 2, salle 3"; }, 400);
+	});
+};`;
+
+function construire(version, contenu) {
+	const dossier = fs.mkdtempSync(path.join(os.tmpdir(), "page_"));
+	fs.copyFileSync(process.argv[2], path.join(dossier, "index.html"));
+	fs.writeFileSync(path.join(dossier, "index.js"), FAUX_MOTEUR);
+	fs.writeFileSync(path.join(dossier, "index.wasm"), "moteur");
+	fs.writeFileSync(path.join(dossier, "index.pck"), contenu);
+	fs.writeFileSync(path.join(dossier, "index.audio.worklet.js"), "");
+	console.log(execFileSync("python3", [path.join(__dirname, "preparer_page.py"), dossier, version]).toString().trim());
+	return dossier;
+}
+
+let echecs = 0;
+function verifier(quoi, juste, detail) {
+	console.log((juste ? "OK    " : "ÉCHEC ") + quoi + (detail ? " : " + detail : ""));
+	if (!juste) echecs += 1;
+}
+
+(async () => {
+	const V1 = construire("1111111111", "jeu 1");
+	const V2 = construire("2222222222", "jeu 2");
+	// Ce que le site répond : la page (peut-être une vieille copie) et la version publiée.
+	let page_servie = () => V1;
+	let publiee = V1;
+	let pages = 0;
+	let lenteur = 0;
+	const serveur = http.createServer(async (demande, reponse) => {
+		const adresse = new URL(demande.url, "http://x");
+		const nom = adresse.pathname.slice(1) || "index.html";
+		// (Une vraie ouverture seulement : pas la demande qui rafraîchit la copie gardée.)
+		if (demande.headers["sec-fetch-dest"] === "document") pages += 1;
+		if (nom === "version.txt") await new Promise(ok => setTimeout(ok, lenteur));
+		const dossier = nom === "index.html" ? page_servie(adresse) : publiee;
+		const fichier = path.join(dossier, path.basename(nom));
+		if (!fs.existsSync(fichier)) { reponse.writeHead(404); reponse.end(); return; }
+		reponse.writeHead(200, { "Content-Type": nom.endsWith(".html") ? "text/html"
+			: nom.endsWith(".js") ? "text/javascript" : "application/octet-stream" });
+		reponse.end(fs.readFileSync(fichier));
+	});
+	await new Promise(ok => serveur.listen(0, "127.0.0.1", ok));
+	const adresse = "http://127.0.0.1:" + serveur.address().port + "/";
+	const navigateur = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+	const contexte = await navigateur.newContext({ viewport: { width: 428, height: 790 }, deviceScaleFactor: 2 });
+	const page = await contexte.newPage();
+	const alertes = [];
+	page.on("dialog", d => { alertes.push(d.message()); d.dismiss(); });
+	page.on("pageerror", e => verifier("pas d'erreur dans la page", false, String(e)));
+	const ouvrir = async () => { pages = 0; await page.goto(adresse); await page.waitForTimeout(900); };
+
+	await ouvrir();
+	verifier("page à jour : une seule ouverture", pages === 1 && await page.evaluate("hyper_version") === "1111111111");
+	verifier("les fichiers du jeu se chargent", await page.evaluate("__charge") === "200,200");
+
+	publiee = V2;
+	page_servie = a => (a.searchParams.has("v") ? V2 : V1);
+	await ouvrir();
+	verifier("vieille copie gardée : elle va chercher la nouvelle",
+		pages === 2 && await page.evaluate("hyper_version") === "2222222222", pages + " ouvertures");
+	verifier("l'adresse redevient normale", page.url() === adresse, page.url());
+	verifier("les fichiers neufs se chargent", await page.evaluate("__charge") === "200,200");
+
+	page_servie = () => V1;
+	await ouvrir();
+	verifier("site pas encore prêt : elle n'essaie qu'une fois", pages === 2, pages + " ouvertures");
+
+	lenteur = 700;
+	await ouvrir();
+	verifier("réponse lente, partie commencée : on ne la coupe pas",
+		pages === 1 && await page.evaluate("hyper_version") === "1111111111", pages + " ouverture");
+	lenteur = 0;
+
+	page_servie = () => V2;
+	await ouvrir();
+	await page.evaluate(() => __gl.getExtension("WEBGL_lose_context").loseContext());
+	await page.waitForTimeout(400);
+	verifier("coupure : le message en anglais n'apparaît plus", alertes.length === 0, alertes.join());
+	const panneau = await page.locator("#gardien").innerText();
+	verifier("coupure : le panneau explique", /coupée/.test(panneau) && /Monde 2, salle 3/.test(panneau));
+	await page.screenshot({ path: path.join(os.tmpdir(), "gardien.png") });
+	pages = 0;
+	await page.click("#gardien button");
+	await page.waitForTimeout(900);
+	verifier("le bouton relance le jeu", pages === 1 && await page.locator("#gardien").count() === 0);
+	const liste = JSON.parse(await page.evaluate("hyper_coupures()"));
+	verifier("la coupure est notée", liste.length === 1 && liste[0].sorte === "coupure", JSON.stringify(liste));
+
+	await page.waitForTimeout(5200);
+	await page.reload();
+	await page.waitForTimeout(500);
+	verifier("une page rechargée normalement n'est pas une coupure",
+		JSON.parse(await page.evaluate("hyper_coupures()")).length === 1);
+	await page.waitForTimeout(5200);
+	const autre = await contexte.newPage();
+	await autre.goto(adresse);
+	verifier("un arrêt brutal est noté", JSON.parse(await autre.evaluate("hyper_coupures()")).pop().sorte === "arret");
+	await navigateur.close();
+	serveur.close();
+	console.log(echecs === 0 ? "GARDIEN OK" : "GARDIEN : " + echecs + " échec(s)");
+	process.exit(echecs === 0 ? 0 : 1);
+})();

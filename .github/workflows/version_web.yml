@@ -74,6 +74,36 @@ jobs:
           cp build/web/index.pck build/essai/jeu.pck
           timeout 335 stdbuf -oL -eL build/essai/jeu.x86_64 --headless -- --verifier-decor
 
+      - name: Garder le jeu exporté pour l'étape suivante
+        uses: actions/upload-artifact@v4
+        with:
+          name: jeu_exporte
+          path: build/web
+          retention-days: 1
+
+  # Étape 543 : des fichiers aux noms neufs à chaque version, et le « gardien » de la page
+  # (outils/web/) : plus jamais une vieille version du jeu ressortie par le navigateur.
+  preparer:
+    name: Préparer la page
+    needs: construire
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer les outils
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: outils/web
+
+      - name: Récupérer le jeu exporté
+        uses: actions/download-artifact@v4
+        with:
+          name: jeu_exporte
+          path: build/web
+
+      - name: Préparer la page
+        run: |
+          python3 outils/web/preparer_page.py build/web "$GITHUB_SHA"
+          ls -la build/web
+
       - name: Préparer la publication
         uses: actions/upload-pages-artifact@v3
         with:
@@ -81,7 +111,7 @@ jobs:
 
   publier:
     name: Publier sur GitHub Pages
-    needs: construire
+    needs: preparer
     runs-on: ubuntu-latest
     environment:
       name: github-pages

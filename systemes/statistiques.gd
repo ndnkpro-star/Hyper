@@ -106,8 +106,10 @@ func noter_salle(numero: int, est_boss: bool, nom_salle: String = "") -> void:
 	boss_atteint = est_boss
 	if not nom_salle.is_empty():
 		nom_salle_atteinte = nom_salle
-	# Les exploits sont sauvegardés à chaque salle (si le jeu est fermé en pleine partie).
+	# Tout est sauvegardé à chaque salle (si le jeu est fermé, ou coupé, en pleine partie).
 	Exploits.sauvegarder_si_besoin()
+	Progression.sauvegarder()
+	PageWeb.noter("%s, salle %d · %s" % [monde_atteint, numero, nom_salle_atteinte])
 
 
 # Un coup porté par le joueur à un ennemi.

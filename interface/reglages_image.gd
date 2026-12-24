@@ -40,6 +40,14 @@ func _ready() -> void:
 	bouton.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	bouton.pressed.connect(Options.remettre_image_par_defaut)
 	add_child(bouton)
+	# Les coupures de l'image notées par la page (étape 543) : rien s'il n'y en a jamais eu.
+	var coupures := PageWeb.texte_des_coupures()
+	if not coupures.is_empty():
+		var note := Label.new()
+		note.text = coupures
+		note.theme_type_variation = &"Explication"
+		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		add_child(note)
 	Options.image_changee.connect(_afficher)
 	_afficher()
 

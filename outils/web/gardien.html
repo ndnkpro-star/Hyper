@@ -1,0 +1,127 @@
+<!-- Le GARDIEN de la page (étape 543), ajouté en haut de la page du jeu par preparer_page.py.
+  1. La bonne version : le navigateur garde une copie de la page, et la ressort parfois des jours
+     plus tard (onglet rouvert après une coupure). Au démarrage, la page demande donc au site le
+     numéro de la dernière version (version.txt, jamais gardé en copie) ; si elle est vieille, elle
+     va chercher la nouvelle, à une adresse que le navigateur ne connaît pas encore (« ?v=... »).
+  2. La coupure de l'image : quand le téléphone reprend la mémoire graphique (« WebGL context
+     lost »), le jeu ne peut plus rien dessiner. Au lieu du message en anglais, un panneau explique
+     ce qui s'est passé et relance le jeu. Chaque coupure est notée (lue par etat_page.gd). -->
+<style>
+#gardien { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center;
+	justify-content: center; background: #07070bf2; padding: 24px;
+	font-family: Georgia, "Times New Roman", serif; color: #e9e2d0; text-align: center; }
+#gardien > div { max-width: 420px; padding: 28px 24px; border: 1px solid #c9a35a;
+	border-radius: 14px; background: linear-gradient(#1c1a22, #0e0d13); }
+#gardien h1 { margin: 0 0 14px; font-size: 24px; color: #e8c477; font-weight: normal; }
+#gardien p { margin: 0 0 14px; font-size: 17px; line-height: 1.45; }
+#gardien button { font: inherit; font-size: 19px; padding: 13px 26px; color: #1a1408;
+	background: #e8c477; border: 0; border-radius: 10px; }
+#gardien small { display: block; margin-top: 16px; font-size: 13px; color: #9c9484; }
+</style>
+<script>
+(function () {
+	"use strict";
+	var VERSION = "@VERSION@";
+	var CLE_COUPURES = "hyper_coupures";
+	var CLE_EN_COURS = "hyper_en_cours";
+	var debut = Date.now();
+	var coupee = false;
+
+	// --- 1. La bonne version ---
+	var adresse = new URL(window.location.href);
+	var demandee = adresse.searchParams.get("v");
+	if (demandee !== null) {
+		// L'adresse redevient normale (pour un signet, ou l'écran d'accueil du téléphone).
+		adresse.searchParams.delete("v");
+		window.history.replaceState(null, "", adresse.href);
+		// Et la vieille copie gardée à cette adresse est remplacée par la page neuve.
+		fetch(adresse.href, { cache: "reload" }).catch(function () {});
+	}
+	function ouvrir(version) {
+		var nouvelle = new URL(window.location.href);
+		nouvelle.searchParams.set("v", version);
+		window.location.replace(nouvelle.href);
+	}
+	function lire_la_version() {
+		return fetch("version.txt?" + Date.now(), { cache: "no-store" }).then(function (reponse) {
+			return reponse.ok ? reponse.text() : "";
+		}).then(function (texte) {
+			texte = texte.trim();
+			return /^[0-9a-f]{7,40}$/.test(texte) ? texte : "";
+		}).catch(function () { return ""; });
+	}
+	lire_la_version().then(function (derniere) {
+		// (« demandee » : on vient déjà d'aller la chercher ; le site n'a pas fini de la publier.)
+		// (Réponse très lente, et une partie déjà commencée : on ne la coupe pas.)
+		var libre = !window.hyper_etat || window.hyper_etat === "Hub";
+		if (libre && derniere !== "" && derniere !== VERSION && derniere !== demandee) {
+			ouvrir(derniere);
+		}
+	});
+
+	// --- 2. La coupure de l'image ---
+	function lire(cle) {
+		try { return JSON.parse(window.localStorage.getItem(cle)); } catch (erreur) { return null; }
+	}
+	function ecrire(cle, valeur) {
+		try {
+			if (valeur === null) { window.localStorage.removeItem(cle); }
+			else { window.localStorage.setItem(cle, JSON.stringify(valeur)); }
+		} catch (erreur) { /* mémoire du navigateur fermée (navigation privée) : tant pis */ }
+	}
+	function noter(sorte, etat, version, minutes) {
+		var liste = lire(CLE_COUPURES);
+		if (!Array.isArray(liste)) { liste = []; }
+		liste.push({ date: new Date().toLocaleString("fr-FR"), sorte: sorte, etat: String(etat || ""),
+			version: version, minutes: minutes });
+		ecrire(CLE_COUPURES, liste.slice(-8));
+	}
+	function minutes() { return Math.round((Date.now() - debut) / 60000); }
+
+	// La dernière fois, le jeu a-t-il disparu d'un coup (page tuée par le téléphone, sans message) ?
+	var avant = lire(CLE_EN_COURS);
+	if (avant && avant.visible) { noter("arret", avant.etat, avant.version, avant.minutes); }
+	ecrire(CLE_EN_COURS, null);
+	function suivre() {
+		if (window.hyper_etat && !coupee) {
+			ecrire(CLE_EN_COURS, { etat: window.hyper_etat, version: VERSION, minutes: minutes(),
+				visible: document.visibilityState === "visible" });
+		}
+	}
+	window.setInterval(suivre, 5000);
+	document.addEventListener("visibilitychange", suivre);
+	window.addEventListener("pagehide", function () { ecrire(CLE_EN_COURS, null); });
+
+	function montrer(etat) {
+		var fond = document.createElement("div");
+		fond.id = "gardien";
+		fond.innerHTML = "<div role='alertdialog' aria-labelledby='gardien_titre'>"
+			+ "<h1 id='gardien_titre'>L'image du jeu s'est coupée</h1>"
+			+ "<p>Le téléphone a repris la mémoire graphique du jeu. Ça peut arriver quand il est très "
+			+ "chargé, ou en revenant d'une autre application.</p>"
+			+ "<p>Tes armes, ton Essence et tes exploits sont gardés. La partie en cours est perdue.</p>"
+			+ "<button type='button'>Relancer le jeu</button><small></small></div>";
+		fond.querySelector("small").textContent = etat;
+		fond.querySelector("button").addEventListener("click", function () {
+			// Toujours la dernière version, à une adresse neuve.
+			lire_la_version().then(function (derniere) { ouvrir(derniere || VERSION); });
+		});
+		fond.style.display = "flex";
+		document.body.appendChild(fond);
+	}
+	// « true » : avant tout le monde, donc avant le message en anglais de Godot, qu'on arrête.
+	window.addEventListener("webglcontextlost", function (evenement) {
+		evenement.preventDefault();
+		evenement.stopImmediatePropagation();
+		if (coupee) { return; }
+		coupee = true;
+		var cachee = document.visibilityState !== "visible";
+		var etat = (window.hyper_etat || "démarrage") + (cachee ? " · en arrière-plan" : "");
+		noter("coupure", etat, VERSION, minutes());
+		ecrire(CLE_EN_COURS, null);
+		montrer(etat + " · " + minutes() + " min · version " + VERSION);
+	}, true);
+	window.hyper_version = VERSION;
+	window.hyper_coupures = function () { return JSON.stringify(lire(CLE_COUPURES) || []); };
+})();
+</script>
