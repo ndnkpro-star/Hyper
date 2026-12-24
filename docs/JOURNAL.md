@@ -8207,3 +8207,31 @@ le héros fait un grand geste.
 3. Prends **The Lover** et lance ton sort : une scène à chaque flèche. **Trop souvent ?** Ouvre `donnees/combinaisons/the_lover.tres` et décoche
    « A Chaque Fois » : une scène par salle, puis le geste seul.
 4. Épée : essaie l'**Onde tranchante** sans élément, puis avec du feu, de l'eau, du vent, de la foudre.
+
+## Étapes 542 à 544 : l'image qui se coupe et la vieille version (24/12/2026)
+
+**Le bug** : sur iPhone, l'écran devient noir avec « WebGL context lost », puis le jeu repart sur une version vieille de plusieurs jours.
+
+**Ce qu'on a trouvé**
+- **La vieille version** : le navigateur garde une copie de la page. Après la coupure, il ressortait cette copie sans demander au site s'il y avait du
+  nouveau. La page compare maintenant son numéro à celui du site (`version.txt`), et va chercher la bonne.
+- **La coupure** : une carte graphique a sa propre mémoire. Quand un jeu en prend beaucoup, le téléphone peut la reprendre d'un coup. On l'a mesurée dans
+  un vrai navigateur (étape 542), puis on a enlevé ce qui ne se voyait pas (étape 544).
+
+**Notions apprises**
+- **Mesurer avant de corriger** : on ne devine pas ce qui prend de la place, on le compte. Les images prenaient environ 190 Mo à la taille d'un iPhone,
+  dont la moitié pour des choses qu'on ne voyait pas.
+- **Deux fois plus fin = quatre fois plus lourd** : une image a une largeur ET une hauteur. L'ombre du soleil passe de 4096 à 2048 points de côté : quatre
+  fois moins de mémoire, et de travail à chaque image.
+- **La finesse d'un écran** : un iPhone a 3 points par côté là où le jeu en compte 1, donc 9 en tout. À 2 par côté (4 en tout), l'œil ne voit presque pas
+  la différence, et tout l'écran pèse deux fois moins.
+- **Ranger des images dans une image** : Godot range les lettres dans des carrés de 256 points. Un emoji en faisait 136 : un seul par carré, le reste
+  était perdu. Réduit à 116, il en tient quatre.
+- **Prévoir l'échec** : on ne peut pas empêcher un téléphone de reprendre sa mémoire. Alors la page l'explique, note où c'est arrivé, et la sauvegarde se
+  fait à chaque salle.
+
+**Comment tester**
+1. Sur ton téléphone, ouvre le jeu et recharge la page **une fois** (la première fois seulement).
+2. Au hub, lis le panneau devant la statue : il doit dire « Mise à jour n° 139 » (ou plus).
+3. Joue une partie. Puis Pause > Options > Image : si le téléphone a coupé l'image, le nombre de fois et l'endroit y sont écrits.
+4. Compare les qualités **Normale** et **Belle** : si tu préfères la finesse de Belle et que rien ne se coupe, garde-la.
