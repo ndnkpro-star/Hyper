@@ -5,9 +5,9 @@
 [node name="TraceCroix" type="Node3D"]
 script = ExtResource("1_trace")
 avec_onde = false
-duree = 0.4
+duree = 0.52
 angle_debut = 150.0
 angle_fin = 30.0
-epaisseur = 0.3
+epaisseur = 0.42
 duree_coup = 0.06
-duree_effacement = 0.26
+duree_effacement = 0.4

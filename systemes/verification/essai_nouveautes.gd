@@ -7,6 +7,8 @@ class_name EssaiNouveautes
 extends RefCounted
 
 const ETOURDI: Statut = preload("res://donnees/statuts/etourdi.tres")
+## Le héros frappe vers la droite de l'écran : vu de profil, on juge mieux ses gestes.
+const DE_PROFIL := Vector3(0.94, 0.0, -0.34)
 ## Chaque coup : la distance (m) de l'ennemi, et les moments des photos (en images du jeu).
 const COUPS := {
 	"coup_bondissant": [2.2, [4, 9, 13, 17, 21, 27, 36, 50]],
@@ -34,7 +36,9 @@ static func _un_coup(photographe: Node, coup: String) -> void:
 	var reglages: Array = COUPS[coup]
 	await _place(photographe, "epee")
 	var distance: float = reglages[0]
-	var devant: Ennemi = photographe._poser("squelette", Vector3(0.0, 0.0, 1.4 - distance), 20.0)
+	var depart := Vector3(-0.8, 0.0, 0.6)
+	photographe._placer_le_heros(depart, depart + DE_PROFIL)
+	var devant: Ennemi = photographe._poser("squelette", depart + DE_PROFIL * distance, 20.0)
 	await photographe._images(40)
 	var vie := devant.points_de_vie.actuels
 	photographe._frapper("epee/" + coup)
@@ -107,6 +111,7 @@ static func _le_foo_fighter_et_le_boss(photographe: Node) -> void:
 	joueur.combat._lancer_speciale()
 	await photographe._images(30)
 	print("ESSAI foo fighter, boss debout : recharge ", snappedf(joueur.combat.recharge_speciale, 0.1))
+	photographe._placer_le_heros(Vector3(0.0, 0.0, 1.2), Vector3(0.0, 0.0, -0.6))
 	boss.statuts.appliquer(ETOURDI, joueur, null, 1, 2.0)
 	var vie := boss.points_de_vie.actuels
 	joueur.combat._lancer_speciale()

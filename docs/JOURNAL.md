@@ -8081,6 +8081,8 @@ le Pion gladiateur, la Tour en char, l'Augure, le Destrier, César et l'Impérat
   retiré à la fin. Règle d'or : **tout ce qu'il change sur le héros** (invulnérable, collisions, caméra), **il le rend** dans `terminer()`.
 - **Garder un nom de fichier** : la Prise de lutte a changé de nom et de coups, mais son fichier s'appelle toujours `prise_de_lutte.tres`. La sauvegarde du
   joueur retient ce chemin : si on le changeait, son choix serait perdu.
+- **Dessiner par-dessus** (étape 523) : la carte graphique cache ce qui est derrière un objet (le « test de profondeur »). Une trace de lame juste devant
+  le héros était donc cachée par lui et par l'ennemi ; `depth_test_disabled` dans son shader la dessine toujours au-dessus.
 - **« Appuyé » ou « vient d'appuyer »** : `is_action_just_pressed` répond oui une seule fois, au moment de l'appui ; `is_action_pressed` répond oui tant
   que le doigt reste dessus. La flaque commence avec le premier et dure grâce au second.
 

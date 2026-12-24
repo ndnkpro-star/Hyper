@@ -743,7 +743,8 @@ func _mettre_a_jour_visuel() -> void:
 		else:
 			visuel_arc.cacher()
 	elif coup_actif:
-		visuel_arc.montrer(attaque_en_cours, 0.45, false, echelle)
+		# (Un coup d'épée qui dessine sa propre trace : la zone au sol se fait discrète.)
+		visuel_arc.montrer(attaque_en_cours, 0.14 if technique is TechniqueEpee else 0.45, false, echelle)
 	else:
 		visuel_arc.cacher()
 	var echelle_lame := echelle if attaque_en_cours != null or en_charge else 1.0

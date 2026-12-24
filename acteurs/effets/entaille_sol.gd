@@ -11,7 +11,7 @@ extends EffetPonctuel
 const COULEUR_CREVASSE := Color(0.09, 0.06, 0.07, 0.95)
 const PIERRES: int = 12
 ## Largeur (m) de la crevasse au plus large, pour une entaille de 4 m.
-const LARGEUR: float = 0.62
+const LARGEUR: float = 0.8
 
 # Les formes de la crevasse et de ses bords (longues de 1 m), et la pierre : faites une seule fois.
 static var _crevasse: ArrayMesh = null
@@ -63,7 +63,8 @@ func _poser_forme(
 	materiau.render_priority = priorite
 	instance.material_override = materiau
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	instance.position.y = HAUTEUR_SOL - 0.03 + en_plus - position.y
+	# (Au-dessus des dalles des Ruines, posées à 0,05 m, et de leurs ombres peintes.)
+	instance.position.y = HAUTEUR_SOL + 0.012 + en_plus - position.y
 	add_child(instance)
 	return instance
 
@@ -72,7 +73,7 @@ func _poser_forme(
 func _soulever_les_pierres() -> void:
 	if _pierre == null:
 		_pierre = BoxMesh.new()
-		_pierre.size = Vector3(0.34, 0.2, 0.42)
+		_pierre.size = Vector3(0.42, 0.26, 0.5)
 	var toutes := MultiMesh.new()
 	toutes.transform_format = MultiMesh.TRANSFORM_3D
 	toutes.mesh = _pierre
@@ -97,7 +98,7 @@ func _soulever_les_pierres() -> void:
 	pierres.position.y = -0.4 - position.y
 	add_child(pierres)
 	var mouvement := pierres.create_tween()
-	mouvement.tween_property(pierres, "position:y", 0.06 - position.y, 0.1) \
+	mouvement.tween_property(pierres, "position:y", 0.12 - position.y, 0.1) \
 		.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
 	mouvement.tween_interval(maxf(duree - 0.75, 0.1))
 	mouvement.tween_property(pierres, "position:y", -0.45 - position.y, 0.5) \

@@ -48,7 +48,7 @@ func _fissurer() -> void:
 	materiau.render_priority = -15
 	fissure.material_override = materiau
 	fissure.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	fissure.position.y = HAUTEUR_SOL - 0.02 - position.y
+	fissure.position.y = HAUTEUR_SOL + 0.012 - position.y
 	fissure.rotation.y = randf() * TAU
 	add_child(fissure)
 	var rayon := taille * PART_FISSURE
