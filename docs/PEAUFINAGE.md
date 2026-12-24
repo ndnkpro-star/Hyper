@@ -626,5 +626,4 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   - **Épée sans étourdissement** : le Coup de pommeau retiré, l'épée seule n'étourdit plus (foudre, sorts, objets ou projections pour le Coup de grâce).
   - **Foo fighter** : 355 dégâts sans bonus (dont 189 au dernier coup), et toutes les cartes de l'attaque chargée comptent : trop fort plus tard ?
   - **Flaque** : intouchable pendant toute la source (8 à 10 s) : trop sûr contre un boss ?
-  - **Traces au sol des effets de l'atelier** (`EffetAtelier.HAUTEUR_TRACE` 0,02 m) : cachées sous les dalles des Ruines (0,05 m) ; les remonter ?
   - **Coop** : la flaque, le Foo fighter et la chute des étourdis sont dessinés chez le joueur ; à essayer à plusieurs.

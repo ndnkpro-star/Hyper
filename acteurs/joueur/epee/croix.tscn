@@ -7,5 +7,6 @@
 script = ExtResource("1_script")
 scene_trace = ExtResource("2_scene_trace")
 taille_trace = 1.7
+rayon_croisement = 1.42
 hauteur_trace = 1.0
 avance_trace = 1.3

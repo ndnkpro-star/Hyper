@@ -7,6 +7,8 @@ extends TechniqueEpee
 
 ## L'angle (degrés) des deux branches avec la verticale.
 @export var angle_branche: float = 45.0
+## À quelle distance du centre de l'arc (pour une taille de 1) se croisent les deux branches.
+@export var rayon_croisement: float = 0.9
 ## Les animations des deux coups, tant que l'atelier n'a pas livré la sienne.
 @export var animations: PackedStringArray = [
 	"1H_Melee_Attack_Slice_Diagonal", "1H_Melee_Attack_Slice_Horizontal"]
@@ -40,5 +42,5 @@ func _tracer_une_branche() -> void:
 	var devant := _au_sol(joueur.direction_regard()).normalized()
 	var croisement := joueur.global_position + Vector3.UP * hauteur_trace + devant * avance_trace
 	# (Le milieu de l'arc, en haut du cercle, est au croisement du X.)
-	TraceLame.poser(scene_trace, lieu_des_effets(), croisement - base.y * taille * 0.9, base,
-		taille, couleur())
+	var centre := croisement - base.y * taille * rayon_croisement
+	TraceLame.poser(scene_trace, lieu_des_effets(), centre, base, taille, couleur())

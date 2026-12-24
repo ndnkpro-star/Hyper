@@ -25,6 +25,10 @@ static var _croissants: Dictionary = {}
 ## Temps (s) que met la lame à parcourir l'arc, puis la trace à s'effacer.
 @export var duree_coup: float = 0.1
 @export var duree_effacement: float = 0.2
+## Longueur de la queue (1 = tout l'arc) : la trace s'efface derrière la lame.
+@export var queue: float = 0.9
+## Temps (s) pendant lequel la trace entière reste là avant de s'effacer (le X).
+@export var tenue: float = 0.0
 
 
 static func poser(scene: PackedScene, parent: Node, centre: Vector3, base: Basis,
@@ -46,12 +50,15 @@ func _ready() -> void:
 	materiau.render_priority = 2
 	materiau.set_shader_parameter("couleur", teinte if teinte.a > 0.0 else Color(0.8, 0.9, 1.0))
 	materiau.set_shader_parameter("avance", 0.0)
+	materiau.set_shader_parameter("queue", queue)
 	croissant.material_override = materiau
 	add_child(croissant)
 	var animation := croissant.create_tween()
 	animation.tween_property(materiau, "shader_parameter/avance", 1.0, duree_coup) \
 		.set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
-	animation.tween_property(materiau, "shader_parameter/avance", 1.95, duree_effacement)
+	if tenue > 0.0:
+		animation.tween_interval(tenue)
+	animation.tween_property(materiau, "shader_parameter/avance", 1.05 + queue, duree_effacement)
 
 
 # Un croissant : épais au milieu, pointu aux deux bouts, de angle_debut à angle_fin.

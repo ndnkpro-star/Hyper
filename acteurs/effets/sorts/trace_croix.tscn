@@ -6,8 +6,11 @@
 script = ExtResource("1_trace")
 avec_onde = false
 duree = 0.52
-angle_debut = 150.0
-angle_fin = 30.0
+angle_debut = 122.0
+angle_fin = 58.0
+rayon = 1.6
 epaisseur = 0.42
 duree_coup = 0.06
-duree_effacement = 0.4
+duree_effacement = 0.2
+queue = 2.2
+tenue = 0.2

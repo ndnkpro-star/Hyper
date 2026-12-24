@@ -8,4 +8,4 @@ script = ExtResource("1_script")
 scene_trace = ExtResource("2_scene_trace")
 taille_trace = 2.3
 hauteur_trace = 0.9
-inclinaison = 34.0
+inclinaison = 40.0
