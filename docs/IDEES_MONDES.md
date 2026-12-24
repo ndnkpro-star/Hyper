@@ -184,62 +184,71 @@ Le Banquier (un automate géant dont le bouclier était la porte de son ventre-c
 « humanoïdes ». La Veuve garde ses règles (la banque, le quart rouge, le contre parfait, la Grande aiguille) et les met sur son dos. **Ses idées en
 réserve** pour un autre personnage : le chapeau qui tombe pendant la colère, les pièces géantes qui pleuvent, l'ennemi qui plante sa porte pour s'abriter.
 
-## Deux nouveaux mondes : l'Échiquier et un univers connu (demande du 24/12/2026)
-« Un monde sur la thématique des échecs, noir et blanc, avec comme ennemis des pièces d'échecs » ; pour le second, « un univers déjà
-existant », intéressant à dessiner et par ses ennemis. **Rien n'est encore codé.** Les chiffres sont des points de départ. Croquis :
-`docs/croquis/echiquier_arene.jpg` (script `echiquier_arene.py`), `docs/croquis/univers_connus.jpg` (script `univers_connus.py`) ;
-anciennes versions : `echiquier_ruines.jpg`, `mondes_nouveaux_idees.jpg`.
+## Deux nouveaux mondes : l'Échiquier et le Lac noir (demandes du 24/12/2026)
+**Rien n'est encore codé.** Les chiffres sont des points de départ. Page à lire et à cocher : « Deux nouveaux mondes ». Croquis dans
+`docs/croquis/` : `echiquier_arene.jpg` (script `echiquier_arene.py`), `lac_noir.jpg` (`lac_noir.py`), `dimensions.jpg` (`dimensions.py`),
+`univers_connus.jpg` (`univers_connus.py`) ; anciennes versions : `echiquier_ruines.jpg`, `mondes_nouveaux_idees.jpg`.
 
-### L'Échiquier : une arène de gladiateurs en ruine
-**DÉCIDÉ par la personne le 24/12/2026** (« cette DA est très bonne ») :
-- **noir et blanc**, ruines en plein air construites comme le monde 1 (`ConstructeurPleinAir`), remparts en damier ;
-- **le sol est un échiquier, mais seulement pour la beauté** : les cases ne comptent dans aucune règle. Longues fissures, dalles cassées,
-  morceaux manquants, et, **au hasard dans chaque salle, des trous d'obus et des tranchées** (bourrelet de terre, suie, pieux, planches) ;
-- **les pièces ont vieilli** : mousse, herbe, lierre, coulures de pluie, éclats, fentes ; quelques-unes sont **à moitié enterrées** ;
-- **tous les grands décors du fond** (un par salle) : le Cavalier géant (arrivée), les pièces enterrées, l'arène effondrée, le Fou cassé en
-  deux, la main de pierre qui tient un pion, la pendule arrêtée, les pièces prises, l'échiquier brisé, le Roi renversé, la Tour en ruine ;
-- **des souvenirs de guerre et de gladiateurs** : lances, glaives, boucliers, casques, étendards des deux camps, roue de char, trophée ;
-- horizon : des silhouettes de pièces à la place des montagnes ;
-- **le Pion gladiateur** : bouclier, épée, casque et tenue légère de gladiateur. Il a le statut « Bouclier » (`bouclier.tres` : seules la
-  chargée et la spéciale le brisent, puis Groggy). Tant qu'il l'a, il **saute devant un allié visé par un projectile** et le prend à sa
-  place. Il frappe avec son épée ;
-- **la Tour en char** : une tour dans un char romain tiré par deux cavaliers d'échecs. Elle se place à la verticale ou à l'horizontale du
-  joueur, puis fonce en ligne droite sur lui (bande rouge ; un mur la sonne ; poussée : `ProjectionJoueur`, `Phoque-bélier`) ;
-- **boss : les Deux Mains** (« j'aime beaucoup l'idée ») : les mains des joueurs invisibles, une blanche et une noire ; elles abattent des
-  pièces géantes et donnent des pichenettes (poussée) ; pouce baissé, elles écrasent ; pouce levé, elles relèvent un pion. Une main qui
-  tient une pièce est protégée (chargée ou spéciale). Colère : elles soulèvent le plateau, tout glisse.
+### L'Échiquier : une arène de gladiateurs en ruine (DÉCIDÉ)
+« Le rendu du monde des échecs est impeccable, c'est ce que je veux » : les croquis sont la référence à suivre.
+- **Noir et blanc**, ruines en plein air construites comme le monde 1 (`ConstructeurPleinAir`), remparts en damier.
+- **Le sol est un échiquier, mais seulement pour la beauté** : les cases ne comptent dans aucune règle. Longues fissures, dalles cassées,
+  morceaux manquants ; au hasard dans chaque salle, des **trous d'obus** (bourrelet de terre, suie) et des **chemins de terre** qui
+  serpentent là où les dalles ont été enlevées (deux ornières, cailloux, dalles empilées au bord). Les tranchées sont retirées. Tout cela
+  est décoratif : on marche dessus normalement, rien de solide.
+- **Les pièces ont vieilli** : mousse, herbe, lierre, coulures de pluie, éclats, fentes ; quelques-unes sont **à moitié enterrées**.
+- **Dix grands décors** (un par salle) : le Cavalier géant (arrivée), les pièces enterrées, l'arène effondrée, le Fou cassé en deux, la
+  main de pierre qui tient un pion, la pendule arrêtée, les pièces prises, l'échiquier brisé, le Roi renversé, la Tour en ruine.
+- **Souvenirs de guerre et de gladiateurs** : lances, glaives, boucliers, casques, étendards des deux camps, roue de char, trophée.
+- Horizon : des silhouettes de pièces à la place des montagnes.
+- **Règle : chacun son tour.** Toutes les 8 s, un camp joue ; l'autre attend et reçoit 30 % de dégâts en plus.
 
-**À CHOISIR** (la personne veut 1 ou 2 pièces qui font de la magie) :
-
-| Pièce | A (conseil) | B |
+| Ennemi | Couleur | Ce qu'il fait |
 |---|---|---|
-| **Fou** | **L'Augure, magie** : prêtre-devin, reste loin ; croix de lumière en diagonale qui explose, oiseaux chercheurs, relève un pion une fois. C'est lui que les pions protègent. | **Le Rétiaire, combat** : filet qui immobilise 1 s, puis trident ; il doit aller ramasser son filet. |
-| **Cavalier** | **Le Lancier, combat** : tête de cheval, saute en L par-dessus murs et pions, retombe la lance en avant (rond rouge) ; lance plantée 1 s. | **Le Destrier, soutien** : porte l'étendard, ses alliés proches frappent plus vite ; une chargée fait tomber l'étendard. |
-| **Reine** (mini-boss) | **L'Impératrice, magie** : huit lances de lumière dans les huit directions ; pouce baissé = colonne de lumière sous le héros ; grâce = relève un pion. Sans lances : 3 s sans défense. | **La Championne, combat** : ruées dans les huit directions, entailles qui explosent après 1 s. |
+| **Pion gladiateur** | les deux | Bouclier (`bouclier.tres` : seules la chargée et la spéciale le brisent, puis Groggy). Tant qu'il l'a, il saute devant un allié visé par un projectile et le prend à sa place. Frappe à l'épée. |
+| **Tour en char** | les deux | Char romain tiré par deux cavaliers d'échecs. Se place à la verticale ou à l'horizontale du héros, puis fonce tout droit (bande rouge ; poussée ; un mur la sonne). |
+| **L'Augure** (Fou) | blanc | Magie, reste loin : croix de lumière en diagonale qui explose, oiseaux chercheurs, relève un pion une fois. C'est lui que les pions protègent. |
+| **Le Destrier** (Cavalier) | noir | Soutien : porte l'étendard, ses alliés proches frappent plus vite ; galope en rond, rue vers l'arrière ; une chargée fait tomber l'étendard. |
+| **L'Impératrice** (Reine) | noir | Mini-boss, magie : huit lances de lumière dans les huit directions, pouce baissé (colonne de lumière sous le héros), grâce (relève un pion). Sans lances : 3 s sans défense. |
+| **César** (Roi) | les deux | Sur une litière portée par deux pions, il fuit ; vaincu = échec et mat (sa couleur s'écroule, Groggy 4 s). |
 
-- **Roi** : César sur une litière portée par deux pions, il fuit ; vaincu = échec et mat (sa couleur s'écroule, Groggy 4 s). Ou pas de roi.
-- **Règle du monde** : A (conseil) « chacun son tour » : toutes les 8 s, un camp joue, l'autre attend et reçoit 30 % de dégâts en plus ;
-  B « la faveur de la foule » : les combos la gagnent, les coups reçus la perdent, une couronne de laurier renforce 10 s ; ou aucune.
-- **Tranchées** : A (conseil) pour le décor seulement ; B elles protègent des tirs, mais on y marche moins vite.
-- **Second boss** : Gambit, la boîte affamée (conseil ; fermée = protégée, ouverte = elle avale et recrache les pièces, point faible = le Roi
-  avalé) ; ou l'Hydre des cavaliers (trois têtes à assommer à la suite).
+- **Boss** (un tiré au sort) : **les Deux Mains** (les mains des joueurs invisibles : pièces géantes abattues, pichenettes, pouce baissé =
+  écrase, pouce levé = relève un pion ; une main qui tient une pièce est protégée ; colère : elles soulèvent le plateau, tout glisse) et
+  **Gambit, la boîte affamée** (fermée = protégée, bondit ; ouverte = sa langue attrape les pièces et les recrache ; point faible : le Roi
+  avalé ; colère : la moitié de la salle se referme comme un livre).
+- **Retirés par la personne** : le Lancier (cavalier blanc), la Championne (reine blanche), le Rétiaire (fou noir). L'Hydre des cavaliers
+  n'a pas été choisie.
+- **À CHOISIR** : le Destrier saute-t-il aussi en L, par-dessus murs et pions (idée du Lancier) ? Où placer ce monde : A (conseil) au
+  tirage, 3e monde = Crypte ou Échiquier ; B à la suite (5e monde) ; C caché.
 
-### Le second monde : quel univers connu ?
-Seuls **les Arcanes** ont retenu l'attention de la personne (la Nuit des yokai, le Monde de papier et la Borne d'arcade sont écartés).
-1. **Le Tombeau du pharaon** (conseil : le plus fort choc de couleurs après le noir et blanc). Règle « la pesée des cœurs » : une balance
-   penche selon les ennemis vaincus et les coups reçus ; du côté où elle tombe, les statues tirent. Vase canope, Momie (bandelettes qui
-   attirent, le feu les brûle), Scarabée (soleil en boule à renvoyer), Œil d'Horus (rayon, se cacher derrière une colonne). Boss : Ammout
-   la Dévoreuse, crocodile, lion et hippopotame, la balance sur le dos.
-2. **Les Arcanes** (tarot). Règle « le tirage » : une carte parmi trois à l'entrée de chaque salle, à l'endroit (aide) ou à l'envers. Épée
-   (vent), Coupe (eau), Bâton (feu), Denier (or) ; en plus, les grandes cartes : le Pendu, la Roue de Fortune, l'Ermite, le Soleil. Boss :
-   la Lune et ses phases.
-3. **Vingt mille lieues sous les mers** (Jules Verne). Règle « les bulles » : frappées, elles enferment 3 s le premier touché. Scaphandrier
-   (harpon, tuyau d'air dans le dos), Baudroie, Bernard-l'ermite au canon, Méduse. Boss : le Kraken coiffé d'une épave.
-4. **Le Pays des merveilles** (Lewis Carroll, version nuit ; proche de l'Échiquier par son damier). Règle « grandir, rapetisser ».
-   Soldats-cartes, Théière, Chat au sourire, Chenille. Boss : le Jabberwock.
-5. **Le Bestiaire enluminé** (monstres des marges des livres du Moyen Âge). Règle « l'encre fraîche » : le Copiste redessine les vaincus.
-   Escargot de joute, Lapin à la hache, Copiste, Grylle. Boss : la Lettrine, une lettre qui se déroule en dragon.
+### Le Lac noir (CHOISI : « le 4e monde que tu proposes est parfait, partons dessus »)
+Demande : un monde « alternatif », comme l'ultime de Mordekaiser, les Chemins de l'Attaque des Titans, la dimension d'Obito et Kakashi.
+Une eau noire sans fin, lisse comme un miroir, sous une éclipse rouge. On marche dessus. Peu de couleurs : noir, rouge, os.
+- **L'idée du monde : le reflet ne montre pas la même chose.** En haut tout est mort, dans l'eau tout est encore vivant. Grands décors : les
+  Côtes géantes (arrivée), le Trône vide (une reine assise dans l'eau), la Porte (ouverte et lumineuse, quelqu'un attend), l'Arbre mort
+  (en fleur), le Pont rompu (entier, lanternes allumées), le Navire échoué (toutes voiles dehors), le Phare tombé (il éclaire toujours).
+- **Vu du téléphone, tout se passe dans l'eau** : ciel rouge et éclipse reflétés, ronds sous les pas, la Baleine qui passe dessous.
+- Pour le code : pas de vrai miroir (interdit en Compatibility, trop cher). Le « reflet » = une copie retournée sous une eau
+  à moitié transparente, donc un modèle différent ne coûte rien de plus. À mesurer au banc d'essai.
+- **Règle : le reflet dit la vérité.** Les ennemis plongent ; seul leur reflet reste visible et montre où ils ressortent. L'eau conduit la
+  foudre (un éclair touche aussi les ennemis à moins de 4 m). Le feu fait remonter tout de suite un ennemi qui a plongé.
+- **Ennemis** : **le Reflet** (double du héros, refait ses coups 2 s après lui ; ses coups blessent ses alliés ; lance son sort une fois),
+  **le Héron de craie** (immobile, coup de bec en ligne ; touché, il plonge et ressort derrière), **le Lotus** (ne bouge pas, se referme
+  2 s sur celui qui passe, ennemis compris ; une roulade libère), **la Stèle** (son œil pétrifie 1,5 s ceux qui le regardent ; œil fermé,
+  la pierre arrête tout).
+- **Boss** (un tiré au sort, aucun n'est humanoïde) : **la Baleine d'en dessous** (squelette géant, éclipse à la place de l'œil : bondit et
+  retombe, aspire la salle, côtes en cage ; point faible : son cœur rouge quand elle retombe ; colère : l'eau bascule vers sa gueule) et
+  **l'Éclipse** (elle n'est plus dans le ciel : lames de sa couronne, attire tout même les tirs, plonge ; le disque avale les coups, seul son
+  « diamant » de lumière est fragile ; colère : éclipse totale, on ne voit plus que les reflets).
+- **À CHOISIR, l'entrée** : A (conseil) une flaque noire, une fois par partie : le reflet du héros l'y attire, 4 salles et un boss, puis
+  retour au même endroit ; on peut ne pas y aller. B en mourant, une fois par partie : boss vaincu = le héros revit avec la moitié de ses
+  PV. C une porte normale. **Les boss** : les deux, un seul, ou à changer.
 
-### Où les placer ?
-**A (conseil)** : au tirage, 3e monde = Crypte ou Échiquier, 4e = Volcan ou second monde (partie pas plus longue). **B** : à la suite
-(6 mondes). **C** : cachés, avec un exploit pour y entrer.
+### Gardés en réserve
+- **Autres dimensions** (`dimensions.jpg`). *Les Sentiers* : désert clair, arbre de lumière ; les ennemis sont reliés par des fils, ce que
+  l'un subit, l'autre en subit la moitié (éléments compris) ; Modelé, Phalène, Fuseau, Potier ; boss la Grande Fileuse. *Le Hors-monde* :
+  blocs gris dans le vide, deux passages en spirale ; Absent, Bloc, Pli ; boss le Regard. *Les Limbes* : royaume des morts, la dîme des
+  âmes ; Armure vide, Passeur, Glas ; boss la Couronne sans roi.
+- **Univers connus** (`univers_connus.jpg`) : les Arcanes (avaient retenu l'attention ; boss la Lune), le Tombeau du pharaon (Ammout),
+  Vingt mille lieues sous les mers (le Kraken coiffé d'une épave), le Pays des merveilles (le Jabberwock), le Bestiaire enluminé (la
+  Lettrine). Écartés : la Nuit des yokai, le Monde de papier, la Borne d'arcade.

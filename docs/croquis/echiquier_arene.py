@@ -117,6 +117,28 @@ def dalle(p, con, z, ep, couleur, pente=(0.0, 0.0)):
 PROFOND = 0.95
 
 
+def chemin(p, q, l, t, graine=1):
+    """Un chemin de terre battue, là où les dalles ont été enlevées : deux ornières de char, des cailloux, des dalles empilées au bord."""
+    g = random.Random(graine); n = [((b - a).normalized()) for a, b in zip(q, q[1:])]; n = [V((-d.y, d.x, 0)) for d in n + n[-1:]]
+    def bande_(o, w, z, c, bruit=0.0):
+        c1 = [q[k] + n[k] * (o + w * (1 + g.uniform(-bruit, bruit))) for k in range(len(q))]; c2 = [q[k] + n[k] * (o - w * (1 + g.uniform(-bruit, bruit))) for k in range(len(q))]
+        p.ajouter([(v.x, v.y, z) for v in c1] + [(v.x, v.y, z) for v in c2], [[len(q) + k, len(q) + k + 1, k + 1, k] for k in range(len(q) - 1)], c, True)
+    bande_(0, l * 0.62, 0.030, "terre2", 0.22); bande_(0, l * 0.40, 0.042, "terre3", 0.18)
+    for o in (-0.36, 0.36): bande_(o * l, 0.085, 0.054, "terre", 0.35)
+    for k in range(1, len(q) - 1):
+        for s in (-1, 1):
+            o = q[k] + n[k] * s * l * g.uniform(0.52, 0.72); e = g.uniform(0.10, 0.24)
+            if g.random() < 0.55: p.pierre((o.x, o.y, 0.02), (e, e * 0.8, e * 0.6), ("dalle_b2", "dalle_n2", "terre2", "dalle_b")[g.randrange(4)], (g.uniform(-15, 15), 0, g.uniform(0, 90)), 0.03, 0.04)
+            elif g.random() < 0.6: [p.pointe((o.x + 0.07 * j, o.y, 0), (o.x + 0.16 * j, o.y - 0.05, g.uniform(0.25, 0.42)), 0.05, ("mousse", "mousse2")[j % 2], 3) for j in (-1, 0, 1)]
+
+
+def pile_de_dalles(p, x, y, t, rz=0.0, k=4):
+    """Les dalles enlevées, empilées au bord du chemin."""
+    g = random.Random(int(x * 7 + y * 3) + k)
+    for i in range(k): p.pierre((x + g.uniform(-0.12, 0.12), y + g.uniform(-0.12, 0.12), 0.12 + 0.2 * i), (t * 0.86, t * 0.86, 0.18), ("dalle_n", "dalle_b")[i % 2], (0, 0, rz + g.uniform(-14, 14)), 0.025, 0.02)
+    with p.dans(placer(x + t * 0.62, y - t * 0.30, 0.52, 0, 58, rz)): p.pierre((0, 0, 0), (t * 0.82, t * 0.82, 0.17), "dalle_n" if k % 2 else "dalle_b", chanfrein=0.025)
+
+
 def cratere(p, x, y, r, graine=1):
     """Un trou d'obus : un bourrelet de terre, un creux sombre, de la suie et des morceaux de dalles soulevés."""
     g = random.Random(graine); n = 18; bosse = [g.uniform(0.90, 1.10) for _ in range(n)]
@@ -130,40 +152,19 @@ def cratere(p, x, y, r, graine=1):
         a = 2 * math.pi * k / 13 + g.uniform(-0.2, 0.2); d = r * g.uniform(1.1, 1.75); s = g.uniform(0.16, 0.46) * min(1.0, r); p.pierre((x + math.cos(a) * d, y + math.sin(a) * d, 0.16), (s, s * 0.85, 0.14), ("dalle_b", "dalle_n", "dalle_b2", "dalle_n2")[k % 4], (g.uniform(-30, 30), g.uniform(-34, 34), g.uniform(0, 90)), 0.02, 0.05)
 
 
-def tranchee(p, pts, l, graine=1, planche=0.5):
-    """Une tranchée en zigzag : fond de terre, talus des deux côtés, pieux, planches, un petit pont."""
-    g = random.Random(graine); q = [V((*a, 0)) for a in pts]; lg = 0.0; tot = sum((b - a).length for a, b in zip(q, q[1:]))
-    def dedans(o):      # dans le creux d'un autre bout de la tranchée
-        return any((o - a).dot(b - a) > 0 > (o - b).dot(b - a) and abs((o - a).cross((b - a).normalized()).z) < l / 2 - 0.12 for a, b in zip(q, q[1:]))
-    for i, (a, b) in enumerate(zip(q, q[1:])):
-        d = (b - a).normalized(); n = V((-d.y, d.x, 0)); L = (b - a).length
-        for s in (-1, 1):
-            for k in range(int(L / 0.42) + 1):
-                o = a + d * min(L, k * 0.42) + n * s * (l / 2 + g.uniform(0.24, 0.36)); e = g.uniform(0.20, 0.31); dedans(o) or p.boule((o.x, o.y, 0.12), (e, e * 0.9, g.uniform(0.13, 0.24)), ("terre2", "terre3", "terre2", "terre")[g.randrange(4)], 1, 0.10)
-            for k in range(int(L / 0.62)):      # le bois qui tient la terre
-                o = a + d * (0.3 + k * 0.62) + n * s * (l / 2 - 0.05); dedans(o) or p.pierre((o.x, o.y, -PROFOND), (0.13, 0.13, PROFOND + g.uniform(0.18, 0.46)), "cuir", (g.uniform(-5, 5), g.uniform(-5, 5), math.degrees(math.atan2(d.y, d.x))), 0.02)
-            for z in (-0.52, -0.16): p.tube([a + n * s * (l / 2 - 0.02) + V((0, 0, z)), b + n * s * (l / 2 - 0.02) + V((0, 0, z + g.uniform(-0.05, 0.05)))], [0.09, 0.09], "cuir", 4, 0.0, aplati=0.4)
-        if lg <= planche * tot < lg + L:
-            o = a + d * (planche * tot - lg)
-            for k in (-1, 0, 1): c = o + d * k * 0.31; p.pierre((c.x, c.y, 0.30), (0.27, l + 1.2, 0.09), "cuir", (g.uniform(-3, 3), 0, math.degrees(math.atan2(d.y, d.x)) + g.uniform(-5, 5)), 0.02)
-        lg += L
-
-
-def sol_casse(x0, y0, n, m, t, graine=4, trous=0.13, fissures=(), manque=(), pas_ici=(), crateres=(), tranchees=()):
+def sol_casse(x0, y0, n, m, t, graine=4, trous=0.13, fissures=(), manque=(), pas_ici=(), crateres=(), chemins=()):
     """fissures : des lignes brisées [(x, y), ...] qui fendent toutes les dalles qu'elles croisent."""
-    h = random.Random(graine); p = Piece("damier", graine); creux = bool(crateres or tranchees)
+    h = random.Random(graine); p = Piece("damier", graine); creux = bool(crateres); chemins = [(courbe([(*a, 0) for a in q], 5), l) for q, l in chemins]
     if creux:      # le vrai sol descend, pour laisser la place aux trous ; un sol plat l'entoure
         bpy.context.scene.objects["Sol"].location.z = -PROFOND; a, b, c, d, w = x0 - n * t / 2, x0 + n * t / 2, y0 - m * t / 2, y0 + m * t / 2, 300
         for u0, v0, u1, v1 in ((-w, -w, w, c), (-w, d, w, w), (-w, c, a, d), (b, c, w, d)): p.ajouter([(u0, v0, 0), (u1, v0, 0), (u1, v1, 0), (u0, v1, 0)], [[0, 1, 2, 3]], "herbe", True)
         p.ajouter([(a, c, -PROFOND + 0.02), (b, c, -PROFOND + 0.02), (b, d, -PROFOND + 0.02), (a, d, -PROFOND + 0.02)], [[0, 1, 2, 3]], "fond", True)
         for i, q in enumerate(crateres): cratere(p, *q, graine + i)
-        for i, q in enumerate(tranchees): tranchee(p, *q[:2], graine + i, *q[2:])
-    tr = [(V((*a, 0)), V((*b, 0)), l) for q, l, *_ in tranchees for a, b in zip(q, q[1:])]
+    for i, (q, l) in enumerate(chemins): chemin(p, q, l, t, graine + i)
+    def au_chemin(c):      # la distance au chemin le plus proche, en largeurs
+        return min((min((c - v).length for v in q) / l for q, l in chemins), default=99.0)
     def creuser(bouts, c, r):
-        """Enlève des morceaux de dalle ce qui tombe dans une tranchée ou un trou d'obus."""
-        for a, b, l in tr:
-            d = (b - a).normalized(); s = (c - a).dot(d)
-            if -r * 0.4 < s < (b - a).length + r * 0.4 and abs((c - a).dot(V((-d.y, d.x, 0)))) < l / 2 + r * 1.42: nn = V((-d.y, d.x, 0)); bouts = [k for q in bouts for k in (couper(q, a + nn * l / 2, nn), couper(q, a - nn * l / 2, -nn)) if len(k) > 2 and aire(k) > 0.02]
+        """Enlève des morceaux de dalle ce qui tombe dans un trou d'obus."""
         for x, y, R in crateres:
             o = V((x, y, 0)); e = c - o
             if e.length < R * 0.75: return []
@@ -177,6 +178,8 @@ def sol_casse(x0, y0, n, m, t, graine=4, trous=0.13, fissures=(), manque=(), pas
             if creux:
                 for b in creuser([[(x - t / 2, y - t / 2), (x + t / 2, y - t / 2), (x + t / 2, y + t / 2), (x - t / 2, y + t / 2)]], c, r): dalle(p, b, 0.02, PROFOND, "terre")
             if any((c - V((q[0], q[1], 0))).length < q[2] * 0.75 for q in crateres): continue
+            pres = au_chemin(c)
+            if pres < 0.66: continue
             tire = h.random()
             if (i, j) in manque or (tire < (trous * 2.0 if bord else trous * 0.5) and (i, j) not in pas_ici):      # une dalle partie : de la terre, des morceaux, de l'herbe
                 for k in range(h.randint(3, 6)): s = h.uniform(0.12, 0.30); p.pierre((x + h.uniform(-r, r) * 0.75, y + h.uniform(-r, r) * 0.75, 0.0), (s, s * 0.8, s * 0.55), h.choice(("dalle_b2", "dalle_n2", "terre2")), (h.uniform(-12, 12), 0, h.uniform(0, 90)), 0.03, 0.03)
@@ -187,7 +190,7 @@ def sol_casse(x0, y0, n, m, t, graine=4, trous=0.13, fissures=(), manque=(), pas
             for a, b in segs:
                 d = (b - a).normalized(); s = max(0.0, min((b - a).length, (c - a).dot(d)))
                 if (a + d * s - c).length < t * 0.62: nn = V((-d.y, d.x, 0)); bouts = [k for q in bouts for k in (couper(q, a + nn * 0.045, nn), couper(q, a - nn * 0.045, -nn)) if len(k) > 2 and aire(k) > 0.02]
-            if h.random() < (0.55 if bord else 0.24):      # un coin ou un bord cassé
+            if h.random() < (0.72 if pres < 1.25 else 0.55 if bord else 0.24):      # un coin ou un bord cassé
                 k = h.randrange(4); q = V((x + (r if k in (1, 2) else -r), y + (r if k > 1 else -r), 0)); nn = (c - q).normalized(); nn = (nn + V((h.uniform(-0.4, 0.4), h.uniform(-0.4, 0.4), 0))).normalized(); q = q + nn * h.uniform(0.18, 0.55) * t * 0.6
                 petits = [couper(b, q - nn * 0.05, -nn) for b in bouts]; bouts = [couper(b, q, nn) for b in bouts] + ([] if h.random() < 0.55 else petits)
             for b in bouts:
@@ -197,7 +200,7 @@ def sol_casse(x0, y0, n, m, t, graine=4, trous=0.13, fissures=(), manque=(), pas
             if h.random() < 0.5:      # une fissure fine, qui ne traverse pas
                 a = h.uniform(0, 6.28); q = [V((x + math.cos(a) * r * 0.9, y + math.sin(a) * r * 0.9, 0.17))]
                 for _ in range(4): a2 = a + math.pi + h.uniform(-0.9, 0.9); q.append(q[-1] + V((math.cos(a2), math.sin(a2), 0)) * t * 0.17)
-                q = [v for v in q if abs(v.x - x) < r and abs(v.y - y) < r and not any((v - V((*k[:2], v.z))).length < k[2] * 1.2 for k in crateres) and not any(abs((v - a).dot(V((-(b - a).normalized().y, (b - a).normalized().x, 0)))) < l / 2 + 0.3 for a, b, l in tr)]
+                q = [v for v in q if abs(v.x - x) < r and abs(v.y - y) < r and not any((v - V((*k[:2], v.z))).length < k[2] * 1.2 for k in crateres)]
                 if len(q) > 2: ruban(p, q, [V((0, 0, 1))] * len(q), [0.05 * t] + [0.032 * t] * (len(q) - 2) + [0.008], "fente_n" if col.startswith("dalle_n") else "fente", 0.012)
             if h.random() < 0.20:
                 for k in range(5): p.boule((x + h.choice((-1, 1)) * r + h.uniform(-0.1, 0.1), y + h.uniform(-r, r), 0.10), (h.uniform(0.08, 0.18), h.uniform(0.08, 0.2), 0.07), ("mousse", "mousse2")[k % 2], 1, 0.1)
@@ -216,12 +219,6 @@ def glaive(p, l=0.92):
 
 def lance(p, h=2.7, r=0.045):
     p.tube([(0, 0, 0), (0, 0, h)], [r, r], "cuir", 6, 0.0); p.profil([(-0.05, h - 0.04), (0.05, h - 0.04), (0.13, h + 0.14), (0, h + 0.52), (-0.13, h + 0.14)], -0.025, 0.025, "lame", 0.0); p.tour([(h - 0.14, r * 1.7), (h, r * 1.7)], "fer2", 6)
-
-
-def trident(p, h=2.3):
-    p.tube([(0, 0, 0), (0, 0, h)], [0.045, 0.045], "cuir", 6, 0.0); p.tour([(h - 0.12, 0.08), (h + 0.02, 0.08)], "fer2", 6)
-    for s in (-1, 1): p.tube([(0, 0, h - 0.02), (s * 0.20, 0, h + 0.06), (s * 0.26, 0, h + 0.30), (s * 0.24, 0, h + 0.62)], [0.05, 0.055, 0.05, 0.0], "lame", 5, 0.0)
-    p.tube([(0, 0, h), (0, 0, h + 0.74)], [0.055, 0.0], "lame", 5, 0.0)
 
 
 def rond_de_guerre(p, r=0.5, c="blanc", c2="noir2"):
@@ -408,41 +405,6 @@ def fou_augure(p, noir=True):
         with p.dans(placer(x, y, z, 0, 0, r)): oiseau(p, t=s)
 
 
-def filet(p, l=1.25, h=1.55):
-    """Un filet lesté qui pend de la main : des mailles en losange, des plombs en bas."""
-    def q(u, v): return V(((u - 0.5) * l * (0.30 + 0.85 * v) + 0.10 * math.sin(v * 4), 0.16 * math.sin(u * 11 + v * 2) * (0.35 + v), -h * v * (1 - 0.10 * math.cos(u * 9))))
-    n, m = 7, 7
-    for i in range(-m, n + 1):
-        for s in (0, 1):
-            pts = [q((k / m * n + i) / n if s == 0 else 1 - (k / m * n + i) / n, k / m) for k in range(m + 1) if -0.01 <= (k / m * n + i) / n <= 1.01]
-            if len(pts) > 1: p.tube(pts, [0.02] * len(pts), "corde", 4, 0.0)
-    for v0, v1, u in ((0, 1, 0), (0, 1, 1)): p.tube([q(u, k / 6) for k in range(7)], [0.03] * 7, "corde", 5, 0.0)
-    p.tube([q(k / 12, 1) for k in range(13)], [0.034] * 13, "corde", 5, 0.0)
-    for k in range(7): p.boule(q(k / 6, 1) + V((0, 0, -0.05)), 0.075, "fer2", 1)
-
-
-def fou_retiaire(p, noir=False):
-    """Le Rétiaire : le gladiateur au filet et au trident ; son casque lisse à une fente est déjà une tête de fou."""
-    c, c2, o = camp(noir)
-    corps(p, c, c2, (-0.62, -0.34, 1.22), (0.84, -0.36, 1.58), ((-0.28, 0.18), (0.28, -0.20)), haut=1.12)
-    with p.dans(placer(0, -0.02, 0.10)):
-        p.tour([(1.54, 0.26), (1.66, 0.36), (1.88, 0.40), (2.16, 0.32), (2.38, 0.16), (2.46, 0.05)], "fer", 20); p.boule((0, 0, 2.52), 0.10, c2, 2)
-        with p.dans(placer(0.02, 0, 1.94, 0, 38, 0)): p.pierre((0, -0.32, -0.09), (0.74, 0.24, 0.17), "trou", chanfrein=0.0); p.pierre((0, -0.355, -0.04), (0.50, 0.22, 0.08), "magie2", chanfrein=0.0)
-    with p.dans(placer(-0.62, -0.38, 1.22, 8, -10, 0) @ placer(0, 0, -1.12)): trident(p, 2.35)
-    with p.dans(placer(0.92, -0.44, 1.60, 0, -6, -10)): filet(p)
-
-
-def cavalier_lancier(p, noir=False):
-    """Le Lancier : un guerrier à tête de cheval. Il saute en L et retombe la lance en avant."""
-    c, c2, o = camp(noir)
-    corps(p, c, c2, (-0.66, -0.34, 1.42), (0.56, -0.46, 1.36), ((-0.30, 0.22), (0.30, -0.24)), haut=1.22)
-    with p.dans(placer(-0.10, 0.02, 1.70, 0, 0, -26) @ Matrix.Scale(0.66, 4)):
-        tete_cheval(p, c, c2, o); p.profil([(0.40, 1.68), (0.98, 1.06), (1.10, 1.12), (0.52, 1.78)], -0.16, 0.16, "fer", 0.03)
-        p.tube(courbe([(0.10, 0, 1.80), (0.06, 0, 2.30), (-0.30, 0, 2.55), (-0.85, 0, 2.30)], 2), [0.07, 0.14, 0.20, 0.24, 0.22, 0.16, 0.0], c2, 7, 0.0)
-    with p.dans(placer(-0.66, -0.38, 1.42, 26, -24, 0) @ placer(0, 0, -1.25)): lance(p, 2.7, 0.055)
-    with p.dans(placer(0.60, -0.60, 1.34, 0, 0, 16)): rond_de_guerre(p, 0.52, c, "noir2" if not noir else "blanc2")
-
-
 def destrier(p, noir=True):
     """Le Destrier : un cheval de guerre entier, qui porte l'étendard de son camp. Il regarde +x."""
     c, c2, o = camp(noir)
@@ -490,22 +452,31 @@ def reine_imperatrice(p, noir=True):
     anneau(p, (0, 0.62, 2.35), 1.12, 0.045, "magie", "y", 32)
 
 
-def reine_championne(p, noir=False):
-    """La Championne : une gladiatrice couronnée, deux lames courbes ; elle fonce dans les huit directions."""
-    c, c2, o = camp(noir)
-    p.tube(courbe([(-0.05, 0.22, 1.98), (0.15, 0.62, 1.40), (-0.10, 0.95, 0.70), (0.25, 1.35, 0.35)], 3), [0.18, 0.28, 0.36, 0.42, 0.46, 0.50, 0.52, 0.52, 0.50, 0.40], c2, 8, 0.0, aplati=0.16)
-    with p.dans(Matrix.Scale(1.18, 4)):
-        corps(p, c, c2, (-0.72, -0.42, 1.36), (0.74, -0.40, 1.10), ((-0.36, 0.26), (0.34, -0.26)), haut=1.20)
-        p.tour([(1.10, 0.31), (1.30, 0.345), (1.50, 0.38), (1.62, 0.36), (1.66, 0.24)], "fer", 16)
-        for s in (-1, 1): p.boule((s * 0.36, 0, 1.62), (0.21, 0.22, 0.16), "fer", 2); p.pointe((s * 0.45, 0, 1.66), (s * 0.74, 0, 1.86), 0.10, "fer2", 5)
-        with p.dans(placer(0, 0, -0.92)):
-            p.tour([(2.70, 0.16), (2.80, 0.27), (3.02, 0.33), (3.26, 0.36), (3.27, 0.43), (3.36, 0.45), (3.38, 0.30)], [c, "fer", "fer", "fer2", "fer2", c2], 20)
-            for k in range(8): a = math.radians(45 * k + 22.5); d = V((math.cos(a), math.sin(a), 0)); p.pointe(d * 0.39 + V((0, 0, 3.34)), d * 0.56 + V((0, 0, 3.74)), 0.11, "fer2" if noir else "fer", 5)
-            p.pierre((0, -0.31, 2.98), (0.46, 0.08, 0.10), "trou", chanfrein=0.0)
-            for s in (-1, 1): p.pierre((s * 0.12, -0.335, 3.005), (0.12, 0.06, 0.05), "magie2", chanfrein=0.0)
-            for k in range(-2, 3): p.tube([(k * 0.055, -0.325, 2.78), (k * 0.065, -0.335, 2.94)], [0.014, 0.014], "trou", 4, 0.0)
-        for s, q, r in ((-1, (-0.72, -0.44, 1.36), (30, -30, 0)), (1, (0.74, -0.42, 1.10), (38, 48, 0))):      # deux lames courbes
-            with p.dans(placer(*q, *r)): p.tube([(0, 0, -0.16), (0, 0, 0.14)], [0.05, 0.05], "cuir", 6, 0.0); p.pierre((0, 0, 0.12), (0.26, 0.12, 0.07), "fer2", chanfrein=0.02); p.profil([(-0.07, 0.18), (0.07, 0.18), (0.10 * 1, 0.60), (0.05, 0.92), (-0.16, 1.26), (-0.05, 0.90), (-0.05, 0.60)], -0.022, 0.022, "lame", 0.0)
+def roi_cesar(p, noir=False):
+    """César : le roi des échecs, couronné de laurier, sur une litière portée par deux pions. Il avance vers -Y."""
+    c, c2, o = camp(noir); t = "tissu_n" if noir else "tissu"
+    for y in (-1.62, 1.62):
+        with p.dans(placer(0, y, 0)):
+            corps(p, c, c2, (-0.50, -0.02, 1.42), (0.50, -0.02, 1.42), ((-0.22, 0.14), (0.24, -0.16)), manche=False)
+            with p.dans(placer(0, -0.02, 1.80)): casque_gladiateur(p, c, c2, "magie2" if noir else "oeil_b")
+    for s in (-1, 1): p.tube([(s * 0.50, -2.25, 1.44), (s * 0.50, 2.25, 1.44)], [0.07, 0.07], "cuir", 7, 0.0); [p.boule((s * 0.50, y, 1.44), 0.12, "magie", 1) for y in (-2.28, 2.28)]
+    p.pierre((0, 0, 1.48), (1.36, 1.72, 0.16), c2, chanfrein=0.04); p.pierre((0, 0, 1.62), (1.22, 1.56, 0.08), "magie", chanfrein=0.02)
+    for i in range(6):      # la frange en damier
+        for s in (-1, 1): p.pierre((s * 0.69, -0.70 + 0.28 * i, 1.26), (0.04, 0.27, 0.26), ("blanc", "noir2")[i % 2], chanfrein=0.0)
+    p.profil([(-0.58, 1.66), (0.58, 1.66), (0.62, 2.70), (0.40, 3.02), (0, 3.14), (-0.40, 3.02), (-0.62, 2.70)], 0.56, 0.72, c2, 0.04)      # le dossier
+    with p.dans(placer(0, -0.02, 1.68)):
+        p.tour([(0.0, 0.56), (0.12, 0.60), (0.20, 0.52), (0.50, 0.42), (0.86, 0.30), (1.04, 0.32), (1.20, 0.26)], [c2, c2, c, c, c, c], 20)
+        for k in range(9): a = 2 * math.pi * k / 9; p.tube([(math.cos(a) * 0.53, math.sin(a) * 0.53, 0.18), (math.cos(a) * 0.40, math.sin(a) * 0.40, 0.55), (math.cos(a) * 0.29, math.sin(a) * 0.29, 0.92)], [0.045, 0.04, 0.015], t, 5, 0.0)
+        p.tube(courbe([(0.30, -0.02, 1.12), (0.02, -0.36, 0.92), (-0.34, -0.26, 0.58), (-0.50, 0.02, 0.34)], 3), [0.09] * 10, "magie", 6, 0.0, aplati=0.4)      # l'écharpe d'or
+        p.tour([(1.18, 0.18), (1.19, 0.42), (1.26, 0.44), (1.27, 0.24), (1.34, 0.24)], c2, 20)
+        p.tour([(1.32, 0.16), (1.42, 0.25), (1.62, 0.30), (1.86, 0.36), (1.88, 0.40), (1.96, 0.41), (1.98, 0.28), (2.10, 0.12)], [c, c, c, c2, c2, c2, c2], 20)
+        p.pierre((0, 0, 2.08), (0.10, 0.10, 0.40), c, chanfrein=0.02); p.pierre((0, 0, 2.24), (0.30, 0.10, 0.10), c, chanfrein=0.02)      # la croix du roi
+        for s in (-1, 1):
+            with p.dans(placer(s * 0.11, -0.27, 1.60, 0, s * -10, 0)): p.pierre((0, 0, -0.03), (0.15, 0.08, 0.075), o, chanfrein=0.0)
+            for k in range(6):      # le laurier
+                a = math.radians(-90 + s * (24 + 24 * k)); d = V((math.cos(a), math.sin(a), 0)); b = V((-d.y, d.x, 0)) * s; q = d * 0.37 + V((0, 0, 1.86)); feuille_(p, [q, q + b * 0.10 + V((0, 0, 0.09)) + d * 0.05, q + b * 0.24 + V((0, 0, 0.10)) + d * 0.08, q + b * 0.11 + V((0, 0, -0.03)) + d * 0.05], "magie")
+            m = V((s * 0.62, -0.42, 0.86 if s > 0 else 1.10)); q = courbe([(s * 0.26, 0, 1.10), (s * 0.54, -0.08, 0.92), m], 3); p.tube(q, [0.11, 0.12, 0.13, 0.14, 0.13, 0.10, 0.09][:len(q)], c, 8, 0.0); p.boule(m, 0.10, c2, 2)
+        p.boule((-0.62, -0.46, 1.26), 0.15, "magie", 2)      # le globe d'or
 
 
 # ------------------------------------------------------------------ les nouveaux repères
@@ -624,13 +595,18 @@ def portrait(nom, f, az=20, h=20, rz=0.0, marge=1.22, fiss=((-4.0, 2.2), (-1.4, 
 
 def pion(): portrait("pion", pion_gladiateur, 14, 14, -4)
 def tour(): portrait("tour", tour_en_char, 16, 20, -30, 1.12, taille=(1200, 800))
-def fou_a(): portrait("fou_a", fou_augure, 14, 14, -8, noir=False)
-def fou_b(): portrait("fou_b", fou_retiaire, 14, 14, -10)
-def cavalier_a(): portrait("cavalier_a", cavalier_lancier, 14, 14, -10)
-def cavalier_b(): portrait("cavalier_b", destrier, 14, 14, -40)
-def reine_a(): portrait("reine_a", reine_imperatrice, 10, 17, -4, 1.12)
-def reine_b(): portrait("reine_b", reine_championne, 14, 14, -10)
+def augure(): portrait("augure", fou_augure, 14, 14, -8, noir=False)
+def cavalier(): portrait("cavalier", destrier, 14, 14, -40)
+def reine(): portrait("reine", reine_imperatrice, 10, 17, -4, 1.12)
+def roi(): portrait("roi", roi_cesar, 14, 18, -34, 1.14)
 
+
+def famille():
+    """Tous les ennemis de l'Échiquier, avec le héros pour la taille."""
+    p = Piece("famille", 3); z = 0.13
+    for x, y, a, f, n in ((-6.6, 1.8, -28, tour_en_char, False), (0.4, 3.2, 0, reine_imperatrice, True), (7.6, 2.0, -26, roi_cesar, False), (-2.9, 1.0, 14, fou_augure, False), (3.7, 0.6, -38, destrier, True), (-4.9, -1.9, 12, pion_gladiateur, False), (5.9, -1.9, -18, pion_gladiateur, True)):
+        with p.dans(placer(x, y, z, 0, 0, a)): f(p, n)
+    image("ar_famille", [p.en_objet(C)] + heros(0.4, -2.4), [sol_casse(0, 0, 15, 9, 1.7, 23, 0.06, [((-12, -3.4), (-5, -4.0), (1, -3.0), (7, -4.2), (12, -3.2))])] + herbe((-18, 18), (-12, 20), 60, eviter=lambda x, y: abs(x) < 13 and abs(y) < 8), ARENE, 0, 17, (1600, 800), 1.06)
 
 def boule_de_feu(p, x, y, z, d):
     d = V(d).normalized(); q = V((x, y, z)); p.boule(q, 0.34, "flamme", 2); p.boule(q + d * 0.10, 0.24, "flamme2", 2)
@@ -662,7 +638,7 @@ def arrivee():
     r = Piece("murs", 3); rempart(r, -20, -7.2, 8.5, [3, 3, 2, 3, 2, 1, 1]); rempart(r, 5.0, 17, 8.5, [1, 2, 2, 3, 2, 3, 3]); vieillir(r, 34, 6, 20, 16, 0.8, 3)
     for x in (-14.2, 14.0): r.lierre(courbe([(x, 7.8, 2.4), (x - 0.2, 7.75, 1.6), (x + 0.1, 7.75, 0.8)]), taille=0.5, pas=0.28, large=0.25)
     o = [r.en_objet(C), er.fait("cav", REPERES["cavalier_geant"], 1.0, 24, z=-0.2, t=1.28), er.fait("fou", REPERES["fou_casse"], -14.0, 18.0, rz=-4, t=1.15), er.fait("ech", REPERES["echiquier_brise"], 17.6, 23.5, rz=-14, t=1.0), er.fait("tour", REPERES["tour_en_ruine"], -25.5, 38, t=1.6),
-         sol_casse(0, 1.2, 9, 7, 1.75, 6, 0.15, [((-8.0, 4.4), (-4.6, 3.3), (-1.8, 4.6), (1.2, 3.6), (4.0, 5.2), (8.4, 4.4)), ((-1.8, 4.6), (-2.9, 1.0), (-1.7, -1.6), (-3.0, -5.4)), ((4.0, 5.2), (3.2, 2.2), (5.0, -0.4), (4.2, -5.2))], {(2, 5), (3, 5), (8, 4)}, crateres=((-4.4, 0.6, 1.15), (0.9, 4.9, 0.8)), tranchees=((((1.6, -1.3), (3.4, 0.1), (5.2, -1.0), (7.9, 0.4)), 1.55),))]
+         sol_casse(0, 1.2, 9, 7, 1.75, 6, 0.15, [((-8.0, 4.4), (-4.6, 3.3), (-1.8, 4.6), (1.2, 3.6), (4.0, 5.2), (8.4, 4.4)), ((-1.8, 4.6), (-2.9, 1.0), (-1.7, -1.6), (-3.0, -5.4)), ((4.0, 5.2), (3.2, 2.2), (5.0, -0.4), (4.2, -5.2))], {(2, 5), (3, 5), (8, 4)}, crateres=((-4.4, 0.6, 1.15), (5.4, 3.9, 0.9)), chemins=((((3.2, -6.4), (2.4, -3.6), (0.9, -1.0), (2.3, 1.8), (1.0, 4.6), (1.7, 7.6), (0.6, 11.4)), 1.5),))]
     p = Piece("renverse", 3)
     with p.dans(placer(-8.4, 2.9, 0, 0, 0, 28) @ Matrix.Scale(0.40, 4)): er.roi_renverse(p)
     with p.dans(placer(10.2, 3.9, 0.55, 0, 86, -160) @ Matrix.Scale(0.42, 4)): entiere(p, "pion", True)
@@ -678,6 +654,7 @@ def arrivee():
     with g.dans(placer(11.4, 10.6, 0)): trophee(g)
     for x, y, a, b in ((-1.6, 9.2, 14, 10), (-0.9, 9.6, 8, -14), (2.4, 7.4, 18, 6), (-6.9, 7.2, 10, -16)): plantee(g, x, y, lance, (a, b), h=2.3)
     with g.dans(placer(-11.6, 6.4, 0.55, 60, 0, 20)): roue(g, 0.72)
+    pile_de_dalles(g, 4.8, -1.6, 1.4, 18, 4)
     o += [p.en_objet(C), g.en_objet(C), bois([(-32, 36), (-27, 40), (-12, 38), (-7, 42), (13, 41), (22, 36), (28, 33), (32, 38), (-36, 28), (38, 28), (9, 46), (-18, 44)])]
     o += herbe((-26, 30), (-6, 40), 260, eviter=lambda x, y: abs(x) < 8.2 and -5.4 < y < 7.8) + lointain() + heros(-0.9, 1.6)
     vue("ar_arrivee", o, ARENE, (0.2, -21.5, 9.2), (0.2, 16.0, 3.9), 50, (1600, 1000))
@@ -694,16 +671,17 @@ def tel():
     with q.dans(placer(-5.4, 13.0, -2.4, 6, 20, 0) @ Matrix.Scale(0.62, 4)): entiere(q, "dame", False)
     with q.dans(placer(7.4, 12.4, -1.8, 6, -20, 0) @ Matrix.Scale(0.60, 4)): entiere(q, "roi", True)
     vieillir(q, 30, 10, 12, 14, 0.5, 5); terre(q, -4.6, 12.9, 1.3, 0.35, 1); terre(q, 6.8, 12.3, 1.3, 0.35, 2)
-    g = Piece("guerre", 4); plantee(g, -6.1, 7.9, etendard, (4, 4), h=3.9); plantee(g, 0.4, 8.0, etendard, (4, -3), h=3.7, noir=False); champ_de_bataille(g, -5.6, 3.6, 0.9, 10); champ_de_bataille(g, 5.7, 4.2, 0.85, -30, False); champ_de_bataille(g, -4.6, -7.6, 0.9, 40)
+    g = Piece("guerre", 4); plantee(g, -6.1, 7.9, etendard, (4, 4), h=3.9); plantee(g, 0.4, 8.0, etendard, (4, -3), h=3.7, noir=False); champ_de_bataille(g, -5.6, 3.6, 0.9, 10); champ_de_bataille(g, 6.6, 2.6, 0.85, -30, False); champ_de_bataille(g, -4.6, -7.6, 0.9, 40)
     for x, y in ((3.6, -6.8), (4.1, -7.2), (-6.4, 0.6)): plantee(g, x, y, lance, (12, 10), h=1.9)
     e = Piece("ennemis", 5)
     with e.dans(placer(0.2, 5.3, 0.13, 0, 0, -90) @ Matrix.Scale(0.82, 4)): tour_en_char(e, False)
     for x, y, z in ((-3.4, 3.4, -12), (3.6, 3.0, 18), (-2.9, -3.6, 160)):
         with e.dans(placer(x, y, 0.13, 0, 0, z)): pion_gladiateur(e, y < 0)
-    with e.dans(placer(4.1, -3.2, 0.13, 0, 0, 140)): fou_augure(e, True)
+    with e.dans(placer(3.5, -2.9, 0.05, 0, 0, 140)): fou_augure(e, False)
+    pile_de_dalles(e, 5.6, -0.4, 1.3, 14, 3)
     d = Piece("traits", 1); bande(d, 0.2, 2.4, 0.2, -5.6, 2.0)
     f1 = ((-6.3, 2.0), (-3.6, 1.2), (-1.4, 2.4), (1.6, 1.4), (4.0, 2.6), (6.3, 2.0)); f2 = ((-1.4, 2.4), (-2.2, -0.6), (-0.9, -3.0), (-2.0, -6.0)); f3 = ((4.0, 2.6), (3.2, -0.8), (4.6, -3.6))
-    o = [r.en_objet(C), q.en_objet(C), g.en_objet(C), e.en_objet(C), d.en_objet(C), sol_casse(0, 0.4, 8, 8, 1.55, 27, 0.11, [f1, f2, f3], {(1, 5), (2, 1), (5, 6)}, crateres=((-4.2, 0.5, 1.0), (1.9, -4.7, 0.62)), tranchees=((((1.9, 0.9), (3.9, -0.1), (6.2, 0.9)), 1.35, 0.84),)), er.fait("cav", REPERES["cavalier_geant"], 1.6, 15.6, z=-1.5, t=0.60, tourne=-60)]
+    o = [r.en_objet(C), q.en_objet(C), g.en_objet(C), e.en_objet(C), d.en_objet(C), sol_casse(0, 0.4, 8, 8, 1.55, 27, 0.11, [f1, f2, f3], {(1, 5), (2, 1), (5, 6)}, crateres=((-4.2, 0.5, 1.0), (-2.1, -5.0, 0.62)), chemins=((((3.6, -7.6), (3.0, -4.6), (4.3, -1.8), (3.3, 0.9), (4.4, 3.6), (3.2, 6.4), (3.6, 8.2)), 1.45),)), er.fait("cav", REPERES["cavalier_geant"], 1.6, 15.6, z=-1.5, t=0.60, tourne=-60)]
     o += herbe((-9, 9), (-14, 26), 150, eviter=lambda x, y: abs(x) < 6.3 and abs(y - 0.4) < 6.3) + heros(0.3, -1.4)
     sol = bpy.context.scene.objects["Sol"]; sol.scale = (4, 4, 1); pl.ECRAN, pl.TAILLE_VUE = (1080, 2340), 1080
     f = D / "rendus" / "e_ar_tel.png"; vue_du_jeu(nouvelle_camera("Camera"), o, sol, f, (0.6, -0.4, 0.0), plein_ecran=(150, 1900), ambiance=ARENE); f.with_suffix(".exr").unlink(); print("CASE tel")
@@ -723,13 +701,14 @@ def un_repere(cle):
 
 
 def terrain():
-    """Le sol de près : une tranchée et des trous d'obus."""
-    g = Piece("guerre", 4); champ_de_bataille(g, 6.0, -2.2, 1.0, 12); plantee(g, -1.5, 3.9, etendard, (6, 8), h=3.8)
-    for x, y, a, b in ((-0.4, 3.0, 14, 12), (2.7, 3.4, 8, -16)): plantee(g, x, y, lance, (a, b), h=2.1)
-    with g.dans(placer(-6.3, 2.4, 0.62, 56, 0, 20)): roue(g, 0.72)
-    o = [g.en_objet(C)] + heros(0.7, -1.4)
-    sol = sol_casse(0, 0, 11, 9, 1.7, 17, 0.10, [((-9, -2.6), (-4.6, -3.4), (-1.6, -2.4), (2.0, -3.6), (9, -2.8))], crateres=((-3.7, -1.1, 1.35), (4.6, -0.6, 0.85), (2.4, 5.2, 0.9)), tranchees=((((-7.6, 1.6), (-4.6, 2.8), (-1.9, 1.3), (1.6, 2.6), (4.2, 1.5), (9.0, 2.9)), 1.6),))
-    vue("ar_terrain", o + [sol] + herbe((-14, 14), (-10, 14), 60, eviter=lambda x, y: abs(x) < 9.6 and abs(y) < 8), ARENE, (1.2, -13.0, 11.6), (0.1, 0.5, 0.0), 44, (1200, 800))
+    """Le sol de près : un chemin où les dalles ont été enlevées, des trous d'obus."""
+    g = Piece("guerre", 4); champ_de_bataille(g, 6.4, -2.6, 1.0, 12); plantee(g, -2.7, 4.7, etendard, (6, 8), h=3.8)
+    for x, y, a, b in ((-1.6, 4.2, 14, 12), (4.6, 4.2, 8, -16)): plantee(g, x, y, lance, (a, b), h=2.1)
+    pile_de_dalles(g, -2.6, -2.4, 1.4, 12, 4); pile_de_dalles(g, 4.4, 0.0, 1.4, -20, 3)
+    with g.dans(placer(1.9, 4.0, 0.62, 56, 0, 20)): roue(g, 0.72)
+    o = [g.en_objet(C)] + heros(0.5, -1.2)
+    sol = sol_casse(0, 0, 11, 9, 1.7, 17, 0.08, [((-9, -2.6), (-6.6, -3.4), (-4.6, -2.4))], crateres=((-5.0, 0.8, 1.35), (6.2, 2.4, 0.95)), chemins=((((-3.2, -9.4), (-0.6, -5.4), (0.9, -2.0), (0.2, 1.0), (-1.6, 3.4), (0.4, 6.2), (3.4, 8.6)), 1.7),))
+    vue("ar_terrain", o + [sol] + herbe((-14, 14), (-10, 14), 60, eviter=lambda x, y: abs(x) < 9.6 and abs(y) < 8), ARENE, (1.2, -13.0, 11.6), (0.1, 0.3, 0.0), 44, (1200, 800))
 
 
 def boss(nom, f, hx, hy, az, h):
@@ -743,7 +722,7 @@ def mains(): boss("mains", mn.mains, 0.6, -4.2, 10, 28)
 def hydre(): boss("hydre", mn.hydre, -2.6, -5.6, 14, 26)
 
 
-SCENES = ("terrain", "gambit", "mains", "hydre", "pion", "tour", "protege", "charge", "fou_a", "fou_b", "cavalier_a", "cavalier_b", "reine_a", "reine_b", "arrivee", "tel")
+SCENES = ("terrain", "gambit", "mains", "hydre", "pion", "tour", "protege", "charge", "augure", "cavalier", "reine", "roi", "famille", "arrivee", "tel")
 if __name__ == "__main__":
     (D / "rendus").mkdir(exist_ok=True)
     for nom in sys.argv[1:]:
