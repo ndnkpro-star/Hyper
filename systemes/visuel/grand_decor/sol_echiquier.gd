@@ -29,8 +29,8 @@ const RAYON_MILIEU: float = 2.4
 
 const IVOIRE := Color(0.8, 0.78, 0.74)
 const IVOIRE_USE := Color(0.7, 0.68, 0.65)
-const NUIT := Color(0.23, 0.23, 0.28)
-const NUIT_USEE := Color(0.29, 0.29, 0.34)
+const NUIT := Color(0.165, 0.165, 0.205)
+const NUIT_USEE := Color(0.215, 0.215, 0.26)
 const JOINTS := Color(0.12, 0.115, 0.13)
 const TERRE := Color(0.35, 0.34, 0.34)
 const TERRE_SOMBRE := Color(0.27, 0.26, 0.27)
