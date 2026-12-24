@@ -122,6 +122,9 @@ pause={
 
 3d/physics_engine="Jolt Physics"
 common/physics_interpolation=true
+jolt_physics_3d/limits/temporary_memory_buffer_size=8
+jolt_physics_3d/limits/max_body_pairs=8192
+jolt_physics_3d/limits/max_contact_constraints=4096
 
 [rendering]
 
@@ -129,3 +132,4 @@ renderer/rendering_method="mobile"
 textures/vram_compression/import_etc2_astc=true
 lights_and_shadows/directional_shadow/size=2048
 lights_and_shadows/directional_shadow/size.mobile=2048
+gl_compatibility/item_buffer_size=2048

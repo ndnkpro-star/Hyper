@@ -1373,7 +1373,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `essai_web.yml`) : lignes « CARTE » du journal (images, formes, tampons, mémoire du moteur après chaque lieu). Règles (étape 544) : tout nouveau
   `Sky` a `radiance_size = 1` ; ombre du soleil et finesse de l'écran selon la qualité (`Options.OMBRES`, `Options.NETTETE` →
   `PageWeb.limiter_la_nettete()`, un nombre ENTIER) ; après avoir refait `emoji.ttf`, lancer `outils/polices/alleger_emojis.py` ; pas de nouvelle taille
-  d'écriture sans besoin (chaque taille garde ses propres images de lettres).
+  d'écriture sans besoin (chaque taille garde ses propres images de lettres). `project.godot` (étape 545) : `gl_compatibility/item_buffer_size` 2048
+  (dessin des menus : 21 réserves de 2 Mo avec la valeur de Godot) et limites de Jolt réduites (réserve de calcul de la physique).
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
   « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`
