@@ -213,6 +213,8 @@ static func _l_onde(photographe: Node, element: String) -> void:
 	var depart := Vector3(-3.0, 0.0, 0.8)
 	photographe._placer_le_heros(depart, depart + EssaiReglages.PROFIL)
 	await photographe._images(30)
+	# (Le Blaster, pris plus tôt dans l'essai, retire le feu de l'arme : on le lui rend.)
+	photographe.joueur.elements_retires_de_l_arme.clear()
 	var attaque := (load("res://donnees/armes/epee/onde_tranchante.tres") as Attaque).copier()
 	if not element.is_empty():
 		attaque.elements.append(load("res://donnees/elements/%s.tres" % element) as Element)
