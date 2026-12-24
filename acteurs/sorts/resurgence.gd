@@ -8,18 +8,21 @@
 # ennemis dans l'eau.
 # Étape 522 (demande du 24/12/2026) : dans l'eau, le héros garde le bouton du sort appuyé et se
 # change en FLAQUE (FlaqueHeros) : il glisse dans l'eau, rien ne le touche, et il blesse les ennemis
-# au-dessus de lui. S'il reste des utilisations du sort, l'appui lance d'abord une autre source.
+# au-dessus de lui.
+# Étape 530 (demande du 24/12/2026) : le sort se lance aussi pendant un coup ou une roulade, sans le
+# couper (Sort.lancable_a_tout_moment). Avec plusieurs utilisations : DANS l'eau, le bouton change
+# toujours le héros en flaque ; dehors, il pose une autre source. Son dessin : SourceResurgence.
 class_name Resurgence
 extends EffetSort
 
 ## Toutes les sources de la salle : la flaque du héros peut passer de l'une à l'autre.
 const GROUPE: StringName = &"resurgences"
 const SCENE_ECLABOUSSURE: PackedScene = preload("res://acteurs/effets/sorts/impact_eau.tscn")
+## La grande gerbe d'eau de l'atelier 3D : quand la source jaillit, et à la fin au niveau 3.
+const SCENE_GERBE: PackedScene = preload("res://acteurs/effets/sorts/impact_torrent.tscn")
 const COULEUR: Color = Color(0.3, 0.6, 1.0)
 ## Temps (s) pour que la flaque apparaisse, et pour qu'elle disparaisse à la fin.
 const DUREE_FONDU: float = 0.4
-## Opacité de la flaque (0 = invisible, 1 = opaque).
-const OPACITE_EAU: float = 0.35
 
 ## Temps (s) pendant lequel la source reste.
 @export var duree: float = 8.0
@@ -29,6 +32,8 @@ const OPACITE_EAU: float = 0.35
 @export var intervalle_mouille: float = 1.0
 ## Temps (s) entre deux orbes d'eau crachées.
 @export var intervalle_orbes: float = 2.0
+## Les petits jets d'eau autour du grand (un dessin : plus nombreux à chaque niveau).
+@export var petits_jets: int = 3
 ## Niveau 3 : la source jaillit à la fin (l'attaque du sort sur tous les ennemis dans l'eau).
 @export var jaillit_a_la_fin: bool = false
 
@@ -47,29 +52,37 @@ var avant_orbe: float = 0.0
 var crachat: float = 0.0
 # L'élément du sort (Eau) : son statut est le Mouillé.
 var element: Element = null
-# Les dessins : la flaque, la colonne d'eau et la bulle qui danse au-dessus.
-var flaque: MeshInstance3D = null
-var colonne: MeshInstance3D = null
-var bulle: MeshInstance3D = null
+# L'eau, les jets et les gouttes.
+var dessin: SourceResurgence = null
 # Le héros changé en flaque (null : il ne l'est pas).
 var flaque_heros: FlaqueHeros = null
+# Bouton appuyé dans l'eau en pleine roulade : la flaque attend la fin de la roulade.
+var flaque_demandee: bool = false
 
 
 func commencer() -> void:
 	add_to_group(GROUPE)
 	element = sort.element_du_sort()
 	global_position = au_sol(global_position)
-	_dessiner()
+	dessin = SourceResurgence.new()
+	add_child(dessin)
+	dessin.construire(self, rayon, petits_jets)
 	avant_mouille = intervalle_mouille
 	avant_orbe = minf(1.0, intervalle_orbes)
-	EffetPonctuel.creer(SCENE_ECLABOUSSURE, lieu_des_effets(), global_position, 1.5, COULEUR)
+	_faire_jaillir(1.7)
 
 
 func _physics_process(delta: float) -> void:
 	temps += delta
-	_animer()
-	if flaque_heros != null and not Input.is_action_pressed("sort"):
-		_redevenir_soi()
+	_animer(delta)
+	if not Input.is_action_pressed("sort"):
+		flaque_demandee = false
+		if flaque_heros != null:
+			_redevenir_soi()
+	elif flaque_demandee and joueur.peut_agir():
+		flaque_demandee = false
+		if prend_le_bouton():
+			_devenir_une_flaque()
 	if temps >= duree:
 		_finir()
 		return
@@ -83,48 +96,26 @@ func _physics_process(delta: float) -> void:
 		_cracher_une_orbe()
 
 
-# Une flaque bleue au sol, une colonne d'eau au centre et une bulle au-dessus.
-func _dessiner() -> void:
-	var disque := CylinderMesh.new()
-	disque.top_radius = rayon
-	disque.bottom_radius = rayon
-	disque.height = 0.04
-	flaque = ajouter_forme(disque, Color(COULEUR, OPACITE_EAU))
-	flaque.position.y = 0.05
-	var cylindre := CylinderMesh.new()
-	cylindre.top_radius = 0.12
-	cylindre.bottom_radius = 0.35
-	cylindre.height = 0.9
-	colonne = ajouter_forme(cylindre, Color(0.55, 0.8, 1.0, 0.7))
-	colonne.position.y = 0.45
-	var sphere := SphereMesh.new()
-	sphere.radius = 0.25
-	sphere.height = 0.5
-	bulle = ajouter_forme(sphere, Color(0.75, 0.9, 1.0, 0.8))
+# La source apparaît puis s'efface (0 = invisible, 1 = pleine).
+func _animer(delta: float) -> void:
+	crachat = maxf(crachat - delta, 0.0)
+	var presence := clampf(minf(temps, duree - temps) / DUREE_FONDU, 0.0, 1.0)
+	dessin.animer(delta, presence, crachat)
 
 
-# La flaque apparaît puis s'efface, la colonne ondule, la bulle danse.
-func _animer() -> void:
-	crachat = maxf(crachat - get_physics_process_delta_time(), 0.0)
-	var visibilite := clampf(minf(temps, duree - temps) / DUREE_FONDU, 0.0, 1.0)
-	var materiau := flaque.material_override as StandardMaterial3D
-	materiau.albedo_color.a = OPACITE_EAU * visibilite
-	flaque.scale = Vector3(lerpf(0.3, 1.0, visibilite), 1.0, lerpf(0.3, 1.0, visibilite))
-	var vague := sin(temps * 6.0)
-	var hauteur := visibilite * (1.0 + 0.15 * vague + 2.0 * crachat)
-	colonne.scale = Vector3(1.0 + 0.08 * vague, maxf(hauteur, 0.01), 1.0 + 0.08 * vague)
-	colonne.position.y = 0.45 * colonne.scale.y
-	bulle.position.y = 0.95 * visibilite + 0.12 * sin(temps * 4.0)
-	bulle.scale = Vector3.ONE * maxf(visibilite, 0.01)
+# Une grande gerbe d'eau au centre de la source.
+func _faire_jaillir(taille: float) -> void:
+	EffetPonctuel.creer(SCENE_GERBE, lieu_des_effets(), global_position, taille)
+	EffetPonctuel.creer(SCENE_ECLABOUSSURE, lieu_des_effets(), global_position, taille * 1.2, COULEUR)
 
 
-# Chaque ennemi dans l'eau prend 1 Mouillé (une petite onde montre le moment).
+# Chaque ennemi dans l'eau prend 1 Mouillé (une onde brillante montre le moment).
 func _mouiller() -> void:
+	dessin.battre()
 	if element == null:
 		return
 	for ennemi in ennemis_autour(global_position, rayon):
 		ennemi.appliquer_element(element, joueur)
-	DisqueExplosion.afficher(lieu_des_effets(), global_position, rayon, COULEUR)
 
 
 # Une orbe d'eau retombe quelque part dans la flaque (sur le sol où l'on peut marcher).
@@ -150,17 +141,24 @@ func poser_une_orbe(lieu: Vector3) -> void:
 
 # --- Le héros en flaque d'eau (étape 522) ---------------------------------------------------
 
-# Plus aucune utilisation du sort, et le héros dans l'eau : le bouton sert à se changer en flaque.
+# Le héros est dans l'eau (de cette source ou d'une autre) : le bouton sert à se changer en flaque,
+# même s'il reste des utilisations du sort (étape 530). Hors de l'eau, il lance une autre source.
 func prend_le_bouton() -> bool:
 	if flaque_heros != null:
 		return true
-	return lanceur.charges <= 0 and temps < duree - DUREE_FONDU and _heros_dans_l_eau() \
-		and joueur.peut_agir()
+	return temps < duree - DUREE_FONDU and _heros_dans_l_eau()
 
 
 func bouton_sort() -> void:
 	if flaque_heros != null:
 		return
+	if joueur.peut_agir():
+		_devenir_une_flaque()
+	else:
+		flaque_demandee = true
+
+
+func _devenir_une_flaque() -> void:
 	joueur.combat.interrompre()
 	flaque_heros = FlaqueHeros.new()
 	add_child(flaque_heros)
@@ -218,5 +216,5 @@ func _finir() -> void:
 		for ennemi in ennemis_autour(global_position, rayon):
 			frapper_ennemi(ennemi, attaque, global_position)
 		DisqueExplosion.afficher(lieu_des_effets(), global_position, rayon, COULEUR)
-		EffetPonctuel.creer(SCENE_ECLABOUSSURE, lieu_des_effets(), global_position, rayon, COULEUR)
+		_faire_jaillir(3.0)
 	queue_free()

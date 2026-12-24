@@ -55,7 +55,7 @@ extends Resource
 ## (Âme sœur, étape 404 : une seule alliée à la fois).
 @export var une_seule_utilisation: bool = false
 ## Si coché : le sort se lance aussi pendant une roulade, une attaque ou une spéciale, sans
-## les couper (ex. la Bourrasque). Jamais quand le joueur est étourdi.
+## les couper (ex. la Bourrasque, la Résurgence). Jamais quand le joueur est étourdi.
 @export var lancable_a_tout_moment: bool = false
 ## Son élément, pour le ranger chez le maître d'armes. Vide = l'élément de son attaque.
 @export var element: Element
