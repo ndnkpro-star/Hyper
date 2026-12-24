@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="RegleTours" format=3 uid="uid://c7s4vsie5q8rl"]
+
+[ext_resource type="Script" uid="uid://cj3vc0dswtbms" path="res://systemes/partie/regle_tours.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+duree_tour = 8.0
+duree_camp_vide = 2.5

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://b4yd4myejpgk"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/creatures/imperatrice.glb"
+moment_du_coup = 0.55
+anim_roulade = ""
+anim_touche = "Touche"
+anim_mort = "Mort"
+anim_repos = "Repos"
+anim_marche = "Marche"
+anim_course = "Marche"
+vitesse_marche = 2.6
+vitesse_course = 2.6
+anim_taille = "Lances"
+anim_balayage = "Lances"
+anim_estoc = "Lances"
+anim_tournoiement = "Lances"
+anim_lancer = "Lances"
+anim_ecrasement = "Lances"
+anim_coup_de_poing = "Lances"
+anim_sort = "Lances"

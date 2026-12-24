@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://bxvb6lvyubqcg"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/creatures/cesar.glb"
+texture = "res://modeles/creatures/cesar_noir_texture.png"
+moment_du_coup = 0.5
+anim_roulade = ""
+anim_touche = "Touche"
+anim_mort = "Mort"
+anim_repos = "Repos"
+anim_marche = "Marche"
+anim_course = "Marche"
+vitesse_marche = 3.4
+vitesse_course = 3.4
+anim_taille = "Ordre"
+anim_balayage = "Ordre"
+anim_estoc = "Ordre"
+anim_tournoiement = "Ordre"
+anim_lancer = "Ordre"
+anim_ecrasement = "Ordre"
+anim_coup_de_poing = "Ordre"
+anim_sort = "Ordre"

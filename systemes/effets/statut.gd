@@ -16,6 +16,9 @@ extends Resource
 ## au-dessus de lui depuis l'étape 249 (petits carrés en haut de l'écran), sauf les bonus
 ## importants qui changent sa façon de jouer (Substitution, Plasma, Supersub, Surcharge...).
 @export var montre_sur_le_heros: bool = false
+## Écrire son nom au-dessus de la tête d'un ENNEMI (faux : on le voit autrement, ex. « Attend son
+## tour » et son petit sablier, étape 510).
+@export var montre_sur_les_ennemis: bool = true
 
 @export_group("Effets")
 ## Dégâts infligés chaque seconde tant que le statut dure (0 = aucun).

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://cw1slnijufqqs"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/creatures/destrier.glb"
+moment_du_coup = 0.6
+anim_roulade = ""
+anim_touche = "Touche"
+anim_mort = "Mort"
+anim_repos = "Repos"
+anim_marche = "Marche"
+anim_course = "Galop"
+vitesse_marche = 2.4
+vitesse_course = 5.2
+quatre_pattes = true
+anim_taille = "Ruade"
+anim_balayage = "Ruade"
+anim_estoc = "Ruade"
+anim_tournoiement = "Ruade"
+anim_lancer = "Ruade"
+anim_ecrasement = "Ruade"
+anim_coup_de_poing = "Ruade"
+anim_sort = "Ruade"

@@ -395,8 +395,9 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [ ] D'autres boss pour le Cirque, et les mini-boss des deux mondes (à inventer avec la personne).
   - [x] Étape 509 : un nouveau monde en construction, **l'Échiquier** (arène en ruine, sol en échiquier cassé, 8 salles), à visiter depuis la salle d'essai.
   - [x] Étape 515 : son décor définitif, 39 pièces faites par l'atelier 3D (elles remplacent celles du jeu).
-  - [ ] Étape 510 : sa règle, « chacun son tour ».
-  - [ ] Étapes 511 à 514 : ses six ennemis (Pion, Tour, Augure, Destrier, Impératrice, César), puis leurs vrais modèles.
+  - [x] Étape 510 : sa règle, « chacun son tour ».
+  - [x] Étapes 511 à 514 : ses six ennemis (Pion, Tour, Augure, Destrier, Impératrice, César), avec des modèles provisoires.
+  - [ ] Leurs vrais modèles, quand l'atelier 3D les livrera.
   - [ ] Ses deux boss (les Deux Mains, Gambit), puis sa place dans la partie (3e monde, tiré au sort avec la Crypte).
   - [ ] Leur difficulté (à régler en jouant) et la coop.
   - [ ] Les autres idées de `docs/IDEES_GRAPHIQUES.md` : la personne choisit.

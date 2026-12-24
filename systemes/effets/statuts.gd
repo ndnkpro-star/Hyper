@@ -541,7 +541,9 @@ func _retirer(tag: StringName) -> void:
 # Ce statut a-t-il son nom écrit au-dessus du porteur ? Oui pour les ennemis ; pour le héros
 # (textes_au_dessus faux), seulement les bonus importants (Statut.montre_sur_le_heros, étape 260).
 func _a_une_etiquette(statut: Statut) -> bool:
-	return textes_au_dessus or statut.montre_sur_le_heros
+	if statut.montre_sur_le_heros:
+		return true
+	return textes_au_dessus and statut.montre_sur_les_ennemis
 
 
 func _creer_etiquette(couleur: Color) -> Label3D:

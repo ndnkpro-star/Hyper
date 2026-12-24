@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://fblpwdqnitw6"]
+
+[ext_resource type="Script" uid="uid://dsah1c2fwdljn" path="res://acteurs/effets/sablier_attente.gd" id="1_script"]
+
+[node name="SablierAttente" type="MeshInstance3D"]
+cast_shadow = 0
+script = ExtResource("1_script")

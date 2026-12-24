@@ -1278,6 +1278,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `docs/IDEES_MONDES.md`) : `ConstructeurEchiquier extends ConstructeurPleinAir` (chemins, trous d'obus, `SolEchiquier` = tout le damier en UNE forme,
   sous les ronds rouges des attaques), `GrandDecorEchiquier` (repère posé d'après sa boîte `boite_de`, étendards, horizon). Ses 39 pièces =
   `modeles/decors/decor_echiquier.glb`, faites par l'atelier 3D (étape 515) : ne pas les refaire ici. `energie_soleil` 0,35 : ses murs sont presque blancs.
+  RÈGLE (étape 510) : `RegleTours` → `TourDeJeu` (`niveaux/commun/tour_de_jeu.gd`, `TourDeJeu.de(noeud)`, `rejouer(camp, temps)`) + `SablierTours` ; `Camp`
+  (`acteurs/ennemis/camp.gd`, static : `de(ennemi)` lit sa variable `camp`, `attend(ennemi)`, `pieces()`, `place_libre()`) ; statut `attend_son_tour.tres`
+  (`Statut.montre_sur_les_ennemis` faux = pas de texte). ENNEMIS (étapes 511 à 514) : base `PieceEchecs` (`camp` -1 = tiré à l'arrivée, `modele_noir`, `_avant_le_modele()`,
+  `AnimationSonne`, `_sonner(duree)`) → `PionGladiateur`, `TourEnChar`, `Augure`, `Destrier`, `Cesar` ; `Imperatrice extends Boss` (mini-boss, a son propre `camp`).
+  Toute nouvelle pièce, boss compris : une variable `camp`, et rien faire si `Camp.attend(self)`. `PionTombe` + `Relevement` = relever un pion ; `LumiereAuSol` = cercle ou croix.
+  Modèles PROVISOIRES (`outils/modeles/construire_ennemis_echiquier.py`) : l'atelier les remplace, mêmes noms de fichiers et d'animations. Pas de coop.
 - Personnages du hub en 3D (étape 479) : `ModelePnj` (`acteurs/pnj/modele_pnj.gd`) pose la fiche d'une tenue sur un PNJ et le tourne vers le
   héros proche. Photos de toutes les tenues : `-- --photos --tenues` (`systemes/verification/photos_tenues.gd`, workflow `photos.yml`).
 - Héros touché (étape 484) : `EffetTouche` (`interface/effet_touche.gd` + `.gdshader`, 1er nœud du HUD, donc sous le reste), branché sur

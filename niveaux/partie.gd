@@ -283,6 +283,10 @@ func _modeles_du_monde() -> Array[DescriptionModele]:
 			var fiche := (noeud as Ennemi).modele
 			if fiche != null and not modeles.has(fiche):
 				modeles.append(fiche)
+			# Une pièce de l'Échiquier a un 2e modèle quand elle est noire.
+			var noire: Variant = noeud.get("modele_noir")
+			if noire is DescriptionModele and not modeles.has(noire):
+				modeles.append(noire)
 			# Les créatures qu'il invoque (un boss, un nécromancien) ont leur modèle aussi.
 			var creatures: Variant = noeud.get("creatures")
 			if creatures is Array:

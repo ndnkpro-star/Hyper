@@ -78,6 +78,10 @@ static func peut_projeter(cible: Ennemi) -> bool:
 	# L'Échassier, tant qu'il est sur ses échasses.
 	if cible is Echassier and not (cible as Echassier).est_au_sol():
 		return cible.etat == Ennemi.Etat.MORT
+	# L'Échiquier : César tant qu'on le porte, le Destrier en plein saut, le Pion derrière son
+	# bouclier ou sous un brancard.
+	if _piece_intouchable(cible):
+		return cible.etat == Ennemi.Etat.MORT
 	# Un ennemi au bouclier magique ; le Garde de cuivre, tant que son ressort est remonté ; le
 	# Diable, tant que sa boîte est fermée ; la Veuve de minuit, tant que son cadran est fermé.
 	if BouclierMagique.protege(cible) \
@@ -90,6 +94,18 @@ static func peut_projeter(cible: Ennemi) -> bool:
 	if cible is Boss and (cible as Boss).temps_etourdi() <= 0.0:
 		return false
 	return cible.peut_etre_touche()
+
+
+# Une pièce de l'Échiquier qu'on ne peut pas projeter en ce moment.
+static func _piece_intouchable(cible: Ennemi) -> bool:
+	if cible is Cesar:
+		return not (cible as Cesar).a_pied
+	if cible is Destrier:
+		return (cible as Destrier).en_vol
+	if cible is PionGladiateur:
+		var pion := cible as PionGladiateur
+		return pion.est_protege() or pion.porte_pour != null
+	return false
 
 
 ## Le temps (s) qu'il reste à cet ennemi à être étourdi (0 = il ne l'est pas) : le statut Étourdi,

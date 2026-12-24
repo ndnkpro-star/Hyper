@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://cj0c87bfwug8i"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/creatures/pion_gladiateur.glb"
+texture = "res://modeles/creatures/pion_gladiateur_noir_texture.png"
+moment_du_coup = 0.58
+anim_roulade = ""
+anim_touche = "Touche"
+anim_mort = "Mort"
+anim_repos = "Repos"
+anim_marche = "Marche"
+anim_course = "Marche"
+vitesse_marche = 2.6
+vitesse_course = 3.6
+anim_taille = "Glaive"
+anim_balayage = "Glaive"
+anim_estoc = "Glaive"
+anim_tournoiement = "Glaive"
+anim_lancer = "Glaive"
+anim_ecrasement = "Glaive"
+anim_coup_de_poing = "Glaive"
+anim_sort = "Glaive"

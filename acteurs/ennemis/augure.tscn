@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://bxohqltnp2nff"]
+
+[ext_resource type="PackedScene" uid="uid://bqvwqinvm7xqx" path="res://acteurs/ennemis/ennemi.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://bruvbbxn2hwhp" path="res://acteurs/ennemis/augure.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="3_attaque"]
+[ext_resource type="Resource" uid="uid://c08whidgvw1kd" path="res://donnees/modeles/augure.tres" id="20_modele"]
+[ext_resource type="PackedScene" uid="uid://kly4j56282h1" path="res://acteurs/projectiles/oiseau_lumiere.tscn" id="6_projectile"]
+
+[sub_resource type="Resource" id="Attaque_croix"]
+script = ExtResource("3_attaque")
+recul = 5.0
+portee = 0.5
+angle = 60.0
+avancee = 0.0
+facteur_deplacement = 0.0
+nom = "Croix de lumière"
+degats = 14.0
+duree_preparation = 0.65
+duree_active = 0.1
+duree_recuperation = 0.6
+couleur = Color(1, 0.82, 0.38, 1)
+animation = "Croix"
+
+[sub_resource type="Resource" id="Attaque_oiseaux"]
+script = ExtResource("3_attaque")
+recul = 3.0
+portee = 0.5
+angle = 60.0
+avancee = 0.0
+facteur_deplacement = 0.0
+nom = "Oiseaux de lumière"
+degats = 7.0
+duree_preparation = 0.5
+duree_active = 0.1
+duree_recuperation = 0.5
+scene_projectile = ExtResource("6_projectile")
+vitesse_projectile = 6.0
+portee_projectile = 40.0
+nombre_projectiles = 3
+ecart_projectiles = 80.0
+couleur = Color(1, 0.82, 0.38, 1)
+animation = "Oiseaux"
+
+[sub_resource type="Resource" id="Attaque_relever"]
+script = ExtResource("3_attaque")
+recul = 0.0
+portee = 0.5
+angle = 60.0
+avancee = 0.0
+facteur_deplacement = 0.0
+nom = "Relever un pion"
+degats = 0.0
+duree_preparation = 2.0
+duree_active = 0.1
+duree_recuperation = 0.4
+couleur = Color(1, 0.82, 0.38, 1)
+animation = "Releve_un_pion"
+
+[sub_resource type="CapsuleShape3D" id="Forme_corps"]
+radius = 0.42
+height = 1.8
+
+[node name="Augure" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+modele = ExtResource("20_modele")
+camp = 0
+couleur = Color(0.92, 0.9, 0.84, 1)
+vitesse = 2.8
+attaque = SubResource("Attaque_croix")
+attaque_oiseaux = SubResource("Attaque_oiseaux")
+attaque_relever = SubResource("Attaque_relever")
+experience_donnee = 13.0
+or_donne = 7
+nom_bestiaire = "Augure"
+
+[node name="Collision" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Forme_corps")
+
+[node name="Corps" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="PointsDeVie" parent="."]
+maximum = 58.0
+
+[node name="Statuts" parent="."]
+hauteur_textes = 3.2

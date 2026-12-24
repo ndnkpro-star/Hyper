@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://my60qi5mfwsv"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Étendard"
+tag = &"cadence_etendard"
+couleur = Color(1, 0.8, 0.35, 1)
+duree = 1.0
+montre_sur_les_ennemis = false
+facteur_vitesse = 1.15
+facteur_vitesse_attaque = 1.35
+teinte_le_porteur = false

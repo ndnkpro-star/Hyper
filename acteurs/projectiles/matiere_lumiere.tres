@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bmy5db5520m4j"]
+
+[sub_resource type="StandardMaterial3D" id="Contour"]
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(0.55, 0.33, 0.08, 1)
+grow = true
+grow_amount = 0.025
+
+[resource]
+next_pass = SubResource("Contour")
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1, 0.9, 0.6, 1)

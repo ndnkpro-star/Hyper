@@ -47,6 +47,8 @@ func _scenes_du_monde(monde: Monde) -> Array[PackedScene]:
 		for scene in type.ennemis:
 			if not scene in liste:
 				liste.append(scene)
+	if monde.mini_boss != null and not monde.mini_boss in liste:
+		liste.append(monde.mini_boss)
 	return liste
 
 
@@ -99,6 +101,8 @@ func _special(ennemi: Ennemi) -> int:
 func _est_protege(ennemi: Ennemi) -> bool:
 	if ennemi is DiableEnBoite:
 		return (ennemi as DiableEnBoite).est_protege()
+	if ennemi is PionGladiateur:
+		return (ennemi as PionGladiateur).est_protege()
 	return BouclierMagique.protege(ennemi)
 
 

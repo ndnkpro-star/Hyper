@@ -8042,3 +8042,25 @@ légères. On garde les siennes, et on retire les nôtres. Les ennemis de ce mon
 2. F5 → hub → **salle d'essai** → pupitre → **visiter un monde** → **l'Échiquier**.
 3. Première salle : le grand Cavalier est derrière le mur du fond. Change de salle : le grand décor change à chaque fois.
 4. Regarde le sol : des dalles fendues, un chemin de terre, un trou d'obus. On marche dessus normalement, rien n'est solide.
+
+## Étapes 510 à 514 : l'Échiquier, sa règle et ses six ennemis (24/12/2026)
+
+**Ce qu'on a fait** : l'Échiquier se joue. Toutes les 8 s, c'est au tour d'un camp, les blancs ou les noirs ; l'autre attend sans bouger et reçoit 30 % de
+dégâts en plus. Un grand sablier en haut de l'écran montre à qui c'est. Ses six ennemis sont là, avec des modèles provisoires animés par le jeu :
+le Pion gladiateur, la Tour en char, l'Augure, le Destrier, César et l'Impératrice (mini-boss).
+
+**Notions apprises**
+- **Une base commune** : les six ennemis partagent le même script de base (`piece_echecs.gd`) : leur couleur, l'attente de leur tour, l'animation « sonné ».
+  Chaque ennemi n'écrit que ce qu'il a de différent. C'est l'**héritage**.
+- **Un arbitre à part** : aucun ennemi ne compte les 8 secondes. Un seul nœud, `TourDeJeu`, donne le tour et pose un statut sur ceux qui attendent. Les
+  ennemis regardent juste s'ils portent ce statut.
+- **Deviner un tir** : pour sauter devant un allié, le Pion prolonge la route de chaque projectile et regarde s'il passe à moins de 45 cm de quelqu'un.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot (attends la fin de l'importation).
+2. F5 → hub → **salle d'essai** → pupitre → **visiter un monde** → **l'Échiquier**.
+3. Regarde le sablier en haut : frappe les pièces qui ont un petit sablier au-dessus de la tête, esquive les autres.
+4. **Pion** : tes coups sont « Bloqués ». Une attaque chargée brise son bouclier. Lance un sort sur un autre ennemi : le Pion saute devant.
+5. **Tour en char** : reste en face d'elle, dos à un mur éloigné, puis écarte-toi de la bande rouge : elle s'écrase et reste sonnée.
+6. Au pupitre, choisis **César** : vaincs ses deux porteurs, puis lui. Ajoute d'autres pièces de sa couleur avant, pour voir l'échec et mat.
+7. Au pupitre, choisis **l'Impératrice** : place-toi entre deux lances, puis frappe pendant ses 3 s sans défense.

@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://djqieqbenspw3"]
+
+[ext_resource type="PackedScene" uid="uid://bqvwqinvm7xqx" path="res://acteurs/ennemis/ennemi.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://bmif4t7cfm6xy" path="res://acteurs/ennemis/pion_gladiateur.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="3_attaque"]
+[ext_resource type="Resource" uid="uid://b0pgs3h30dj3e" path="res://donnees/modeles/pion_gladiateur_blanc.tres" id="20_modele"]
+[ext_resource type="Resource" uid="uid://cj0c87bfwug8i" path="res://donnees/modeles/pion_gladiateur_noir.tres" id="21_modele"]
+
+[sub_resource type="Resource" id="Attaque_glaive"]
+script = ExtResource("3_attaque")
+recul = 5.0
+portee = 1.7
+angle = 70.0
+avancee = 0.6
+facteur_deplacement = 0.0
+nom = "Coup de glaive"
+degats = 11.0
+duree_preparation = 0.55
+duree_active = 0.15
+duree_recuperation = 0.65
+couleur = Color(1, 0.3, 0.15, 1)
+animation = "Glaive"
+
+[sub_resource type="CapsuleShape3D" id="Forme_corps"]
+radius = 0.45
+height = 1.7
+
+[node name="PionGladiateur" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+modele = ExtResource("20_modele")
+couleur = Color(0.9, 0.88, 0.82, 1)
+vitesse = 3.4
+attaque = SubResource("Attaque_glaive")
+experience_donnee = 9.0
+or_donne = 4
+nom_bestiaire = "Pion gladiateur"
+modele_noir = ExtResource("21_modele")
+
+[node name="Collision" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("Forme_corps")
+
+[node name="Corps" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="PointsDeVie" parent="."]
+maximum = 72.0
+
+[node name="Statuts" parent="."]
+hauteur_textes = 2.5

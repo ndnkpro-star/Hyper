@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://dwrk7sfcde6os"]
+
+[ext_resource type="PackedScene" uid="uid://bm33e1qy6k5gr" path="res://acteurs/ennemis/boss.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://bc7ndjvm12tqp" path="res://acteurs/ennemis/imperatrice.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="3_attaque"]
+[ext_resource type="Resource" uid="uid://b4yd4myejpgk" path="res://donnees/modeles/imperatrice.tres" id="20_modele"]
+[ext_resource type="PackedScene" uid="uid://ctf7265os2qws" path="res://acteurs/projectiles/lance_lumiere.tscn" id="6_projectile"]
+
+[sub_resource type="Resource" id="Attaque_lances"]
+script = ExtResource("3_attaque")
+recul = 5.0
+portee = 0.5
+angle = 60.0
+avancee = 0.0
+facteur_deplacement = 0.0
+nom = "Les huit lances"
+degats = 13.0
+duree_preparation = 0.7
+duree_active = 0.1
+duree_recuperation = 0.2
+scene_projectile = ExtResource("6_projectile")
+vitesse_projectile = 11.0
+portee_projectile = 20.0
+couleur = Color(1, 0.82, 0.38, 1)
+animation = "Lances"
+
+[sub_resource type="Resource" id="Attaque_pouce"]
+script = ExtResource("3_attaque")
+recul = 5.0
+portee = 0.5
+angle = 60.0
+avancee = 0.0
+facteur_deplacement = 0.0
+nom = "Pouce baissé"
+degats = 15.0
+duree_preparation = 0.75
+duree_active = 0.1
+duree_recuperation = 0.5
+couleur = Color(1, 0.82, 0.38, 1)
+animation = "Pouce_bas"
+
+[sub_resource type="Resource" id="Attaque_grace"]
+script = ExtResource("3_attaque")
+recul = 0.0
+portee = 0.5
+angle = 60.0
+avancee = 0.0
+facteur_deplacement = 0.0
+nom = "Sa grâce"
+degats = 0.0
+duree_preparation = 2.0
+duree_active = 0.1
+duree_recuperation = 0.4
+couleur = Color(1, 0.82, 0.38, 1)
+animation = "Pouce_haut"
+
+[sub_resource type="CapsuleShape3D" id="Forme_corps"]
+radius = 0.6
+height = 2.2
+
+[node name="Imperatrice" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+modele = ExtResource("20_modele")
+couleur = Color(0.24, 0.24, 0.3, 1)
+vitesse = 2.6
+or_donne = 40
+essence_donnee = 12
+experience_donnee = 100.0
+attaque_balayage = null
+attaque_charge = null
+attaque_onde = null
+attaque_invocation = null
+attaque_lances = SubResource("Attaque_lances")
+attaque_pouce = SubResource("Attaque_pouce")
+attaque_grace = SubResource("Attaque_grace")
+nom_annonce = "L'Impératrice"
+seuil_colere = 0.5
+acceleration_colere = 1.25
+couleur_colere = Color(0.35, 0.25, 0.4, 1)
+lueur_colere = Color(1, 0.75, 0.3, 0.5)
+nom_bestiaire = "L'Impératrice"
+
+[node name="Collision" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("Forme_corps")
+
+[node name="Corps" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="PointsDeVie" parent="."]
+maximum = 1500.0
+
+[node name="Statuts" parent="."]
+hauteur_textes = 3.7
+multiplicateur_cumuls = 2

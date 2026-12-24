@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://ctfnis1o142i"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/creatures/tour_char.glb"
+texture = "res://modeles/creatures/tour_char_noir_texture.png"
+moment_du_coup = 0.5
+anim_roulade = ""
+anim_touche = "Touche"
+anim_mort = "Mort"
+anim_repos = "Repos"
+anim_marche = "Marche"
+anim_course = "Marche"
+vitesse_marche = 3.2
+vitesse_course = 3.2
+quatre_pattes = true
+anim_taille = "Charge"
+anim_balayage = "Charge"
+anim_estoc = "Charge"
+anim_tournoiement = "Charge"
+anim_lancer = "Charge"
+anim_ecrasement = "Charge"
+anim_coup_de_poing = "Charge"
+anim_sort = "Charge"

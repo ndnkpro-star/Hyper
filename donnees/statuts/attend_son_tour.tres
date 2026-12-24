@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://kdtiir7o1yv4"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://fblpwdqnitw6" path="res://acteurs/effets/sablier_attente.tscn" id="2_sablier"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Attend son tour"
+tag = &"attend_son_tour"
+couleur = Color(0.98, 0.85, 0.52, 1)
+duree = 30.0
+montre_sur_les_ennemis = false
+degats_recus_en_plus = 0.3
+teinte_le_porteur = false
+scene_pendant = ExtResource("2_sablier")

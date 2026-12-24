@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://kly4j56282h1"]
+
+[ext_resource type="Script" uid="uid://c5lmlqfwt0gtu" path="res://acteurs/projectiles/oiseau_lumiere.gd" id="1_projectile"]
+[ext_resource type="Script" uid="uid://cfbluqoa86ulq" path="res://systemes/visuel/forme_atelier.gd" id="2_forme"]
+[ext_resource type="Material" uid="uid://bmy5db5520m4j" path="res://acteurs/projectiles/matiere_lumiere.tres" id="3_matiere"]
+[ext_resource type="PackedScene" uid="uid://1uciqjagnxgm" path="res://acteurs/effets/sorts/impact_lumiere.tscn" id="4_impact"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_zone"]
+radius = 0.26
+
+[sub_resource type="Gradient" id="Gradient_rond"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rond"]
+gradient = SubResource("Gradient_rond")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_halo"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.78, 0.3, 0.5)
+albedo_texture = SubResource("GradientTexture2D_rond")
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_halo"]
+material = SubResource("StandardMaterial3D_halo")
+size = Vector2(1.1, 1.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trainee"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_rond")
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_trainee"]
+material = SubResource("StandardMaterial3D_trainee")
+
+[sub_resource type="Gradient" id="Gradient_trainee"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 0.93, 0.65, 0.9, 1, 0.75, 0.3, 0.6, 0.8, 0.45, 0.1, 0)
+
+[node name="OiseauLumiere" type="Area3D"]
+script = ExtResource("1_projectile")
+scene_impact = ExtResource("4_impact")
+virage = 85.0
+duree_max = 5.0
+tours = 0.0
+
+[node name="Zone" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_zone")
+
+[node name="Forme" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="Corps" type="MeshInstance3D" parent="Forme"]
+material_override = ExtResource("3_matiere")
+cast_shadow = 0
+script = ExtResource("2_forme")
+fichier = "res://modeles/effets/petites_echiquier.glb"
+objet = "oiseau"
+
+[node name="AileGauche" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0.04, 0)
+material_override = ExtResource("3_matiere")
+cast_shadow = 0
+script = ExtResource("2_forme")
+fichier = "res://modeles/effets/petites_echiquier.glb"
+objet = "aile_gauche"
+
+[node name="AileDroite" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 0.04, 0)
+material_override = ExtResource("3_matiere")
+cast_shadow = 0
+script = ExtResource("2_forme")
+fichier = "res://modeles/effets/petites_echiquier.glb"
+objet = "aile_droite"
+
+[node name="Halo" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("QuadMesh_halo")
+
+[node name="Trainee" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 16
+lifetime = 0.4
+lifetime_randomness = 0.3
+mesh = SubResource("QuadMesh_trainee")
+emission_shape = 1
+emission_sphere_radius = 0.12
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.2
+initial_velocity_max = 0.6
+scale_amount_min = 0.14
+scale_amount_max = 0.3
+color_ramp = SubResource("Gradient_trainee")

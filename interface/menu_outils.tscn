@@ -53,6 +53,12 @@
 [ext_resource type="PackedScene" uid="uid://bucgc4d25s1tj" path="res://acteurs/ennemis/acrobate.tscn" id="59_ennemi"]
 [ext_resource type="PackedScene" uid="uid://dht8cktr4n4ms" path="res://acteurs/ennemis/diable_en_boite.tscn" id="60_ennemi"]
 [ext_resource type="PackedScene" uid="uid://bp124pc783dv3" path="res://acteurs/ennemis/veuve_minuit.tscn" id="61_ennemi"]
+[ext_resource type="PackedScene" uid="uid://djqieqbenspw3" path="res://acteurs/ennemis/pion_gladiateur.tscn" id="62_ennemi"]
+[ext_resource type="PackedScene" uid="uid://d141f7yns123i" path="res://acteurs/ennemis/tour_en_char.tscn" id="63_ennemi"]
+[ext_resource type="PackedScene" uid="uid://bxohqltnp2nff" path="res://acteurs/ennemis/augure.tscn" id="64_ennemi"]
+[ext_resource type="PackedScene" uid="uid://bpexr6grim7no" path="res://acteurs/ennemis/destrier.tscn" id="65_ennemi"]
+[ext_resource type="PackedScene" uid="uid://dwrk7sfcde6os" path="res://acteurs/ennemis/imperatrice.tscn" id="66_ennemi"]
+[ext_resource type="PackedScene" uid="uid://ps0h0ndq31y" path="res://acteurs/ennemis/cesar.tscn" id="67_ennemi"]
 [ext_resource type="Script" uid="uid://d3sbxmoslimje" path="res://interface/fond_nuit.gd" id="nuit"]
 
 [node name="MenuOutils" type="CanvasLayer"]
@@ -60,7 +66,7 @@ visible = false
 process_mode = 3
 layer = 5
 script = ExtResource("1_menu")
-ennemis = Array[PackedScene]([ExtResource("4_ennemi"), ExtResource("5_ennemi"), ExtResource("6_ennemi"), ExtResource("7_ennemi"), ExtResource("8_ennemi"), ExtResource("9_ennemi"), ExtResource("10_ennemi"), ExtResource("11_ennemi"), ExtResource("12_ennemi"), ExtResource("13_ennemi"), ExtResource("14_ennemi"), ExtResource("15_ennemi"), ExtResource("16_ennemi"), ExtResource("17_ennemi"), ExtResource("18_ennemi"), ExtResource("19_ennemi"), ExtResource("20_ennemi"), ExtResource("23_ennemi"), ExtResource("30_ennemi"), ExtResource("31_ennemi"), ExtResource("32_ennemi"), ExtResource("33_ennemi"), ExtResource("34_ennemi"), ExtResource("35_ennemi"), ExtResource("36_ennemi"), ExtResource("37_ennemi"), ExtResource("38_ennemi"), ExtResource("39_ennemi"), ExtResource("40_ennemi"), ExtResource("41_ennemi"), ExtResource("50_ennemi"), ExtResource("51_ennemi"), ExtResource("52_ennemi"), ExtResource("53_ennemi"), ExtResource("54_ennemi"), ExtResource("55_ennemi"), ExtResource("56_ennemi"), ExtResource("57_ennemi"), ExtResource("58_ennemi"), ExtResource("59_ennemi"), ExtResource("60_ennemi"), ExtResource("61_ennemi")])
+ennemis = Array[PackedScene]([ExtResource("4_ennemi"), ExtResource("5_ennemi"), ExtResource("6_ennemi"), ExtResource("7_ennemi"), ExtResource("8_ennemi"), ExtResource("9_ennemi"), ExtResource("10_ennemi"), ExtResource("11_ennemi"), ExtResource("12_ennemi"), ExtResource("13_ennemi"), ExtResource("14_ennemi"), ExtResource("15_ennemi"), ExtResource("16_ennemi"), ExtResource("17_ennemi"), ExtResource("18_ennemi"), ExtResource("19_ennemi"), ExtResource("20_ennemi"), ExtResource("23_ennemi"), ExtResource("30_ennemi"), ExtResource("31_ennemi"), ExtResource("32_ennemi"), ExtResource("33_ennemi"), ExtResource("34_ennemi"), ExtResource("35_ennemi"), ExtResource("36_ennemi"), ExtResource("37_ennemi"), ExtResource("38_ennemi"), ExtResource("39_ennemi"), ExtResource("40_ennemi"), ExtResource("41_ennemi"), ExtResource("50_ennemi"), ExtResource("51_ennemi"), ExtResource("52_ennemi"), ExtResource("53_ennemi"), ExtResource("54_ennemi"), ExtResource("55_ennemi"), ExtResource("56_ennemi"), ExtResource("57_ennemi"), ExtResource("58_ennemi"), ExtResource("59_ennemi"), ExtResource("60_ennemi"), ExtResource("61_ennemi"), ExtResource("62_ennemi"), ExtResource("63_ennemi"), ExtResource("64_ennemi"), ExtResource("65_ennemi"), ExtResource("66_ennemi"), ExtResource("67_ennemi")])
 catalogue_elements = ExtResource("2_elements")
 catalogue_tresors = ExtResource("3_tresors")
 catalogue_sorts = ExtResource("24_sorts")
