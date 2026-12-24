@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AmbianceMonde" format=3 uid="uid://cxkjsd5i08vdj"]
+
+[ext_resource type="Script" uid="uid://iw0t0m2eq7o7" path="res://systemes/visuel/ambiance_monde.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+couleur_soleil = Color(1, 0.97, 0.92, 1)
+energie_soleil = 1.0
+hauteur_soleil = 44.0
+direction_soleil = -42.0
+couleur_ombres = Color(0.46, 0.46, 0.52, 1)
+energie_ombres = 0.55
+couleur_brume = Color(0.72, 0.72, 0.73, 1)
+densite_brume = 0.005
+halo = 0.25
+seuil_halo = 1.25
+saturation = 1.0
+contraste = 1.08
+couleur_vignette = Color(0.05, 0.05, 0.08, 1)
+force_vignette = 0.3

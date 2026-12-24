@@ -198,6 +198,8 @@ func _entrer_dans_monde(index: int) -> void:
 		environnement.environment = monde.environnement
 	if soleil != null:
 		soleil.light_color = monde.couleur_lumiere
+	if monde.decor != null and monde.decor.grand_decor is GrandDecor:
+		(monde.decor.grand_decor as GrandDecor).recommencer()
 	# L'ambiance lumineuse du monde (soleil, ombres, brume, halo, vignette).
 	if monde.ambiance != null:
 		monde.ambiance.appliquer(environnement, soleil, vignette)

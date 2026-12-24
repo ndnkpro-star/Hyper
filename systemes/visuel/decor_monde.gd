@@ -84,6 +84,9 @@ extends Resource
 ## dehors, une prairie avec des arbres (jamais au sud, pour ne pas cacher le héros).
 ## Construit par ConstructeurPleinAir. Faux = le sol tout pavé, comme dans un donjon.
 @export var plein_air: bool = false
+## En plein air : une prairie avec des coins pavés, ou un échiquier géant en ruine (étape 509,
+## ConstructeurEchiquier).
+@export_enum("Prairie", "Échiquier") var sol_du_dehors: int = 0
 ## Les dalles du bord des coins pavés (cassées), un peu enfoncées : l'herbe pousse dans leurs creux.
 @export var dalles_bord: PackedStringArray = []
 ## Rayon (m) de la place pavée au centre de la salle.
@@ -139,7 +142,9 @@ func construire(salle: Node) -> void:
 	var lieu := salle as Node3D
 	if lieu == null:
 		return
-	if plein_air:
+	if plein_air and sol_du_dehors == 1:
+		ConstructeurEchiquier.new(self, lieu).construire()
+	elif plein_air:
 		ConstructeurPleinAir.new(self, lieu).construire()
 	else:
 		ConstructeurDecor.new(self, lieu).construire()

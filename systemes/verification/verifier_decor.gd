@@ -129,10 +129,11 @@ func _verifier() -> void:
 	_quitter()
 
 
-# Les mondes à part, l'Horlogerie et le Cirque (la liste est dans jeu.gd).
+# Les mondes à part (l'Horlogerie, le Cirque) et ceux en essai (l'Échiquier) : listes dans jeu.gd.
 func _mondes_a_part() -> Array[String]:
 	var liste: Array[String] = []
 	liste.assign(get_node(^"/root/Jeu").get("MONDES_A_PART"))
+	liste.append_array(get_node(^"/root/Jeu").get("MONDES_EN_ESSAI") as Array)
 	return liste
 
 

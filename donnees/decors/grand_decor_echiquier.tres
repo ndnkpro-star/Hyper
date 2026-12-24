@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="GrandDecorEchiquier" format=3 uid="uid://b81uklob8rqk"]
+
+[ext_resource type="Script" uid="uid://c6mgcjpjxj5mv" path="res://systemes/visuel/grand_decor/grand_decor_echiquier.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+reperes = PackedStringArray("cavalier_geant", "pieces_enterrees", "arene_effondree", "fou_casse", "main_de_pierre", "pendule_arretee", "pieces_prises", "echiquier_brise", "roi_renverse", "tour_en_ruine")
+repere_d_arrivee = "cavalier_geant"

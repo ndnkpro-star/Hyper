@@ -99,7 +99,7 @@ func _construire(message: String) -> void:
 			continue
 		for bonus in catalogue.bonus:
 			_ajouter_bouton(boite_tresors, bonus.nom_avec_icone(), _donner.bind(bonus))
-	for chemin in Jeu.MONDES_A_PART:
+	for chemin: String in Jeu.MONDES_A_PART + Jeu.MONDES_EN_ESSAI:
 		var monde := load(chemin) as Monde
 		if monde != null:
 			_ajouter_bouton(boite_mondes, monde.nom, _visiter.bind(monde))

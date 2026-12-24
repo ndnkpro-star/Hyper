@@ -30,11 +30,12 @@ jobs:
     name: Mesurer et photographier (monde ${{ matrix.monde }})
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    # Un ordinateur par monde, tous en même temps (0 = les Ruines, et le hub ; 4 et 5 = les mondes à part).
+    # Un ordinateur par monde, tous en même temps (0 = les Ruines, et le hub ; 4 et 5 = les mondes à part,
+    # 6 = l'Échiquier, en essai).
     strategy:
       fail-fast: false
       matrix:
-        monde: [0, 1, 2, 3, 4, 5]
+        monde: [0, 1, 2, 3, 4, 5, 6]
     container:
       image: barichello/godot-ci:4.7.2
     steps:

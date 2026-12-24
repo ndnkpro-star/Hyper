@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DecorMonde" format=3 uid="uid://ya4rqx6i8pkm"]
+
+[ext_resource type="Script" uid="uid://dy8is25l1dr3j" path="res://systemes/visuel/decor_monde.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://b81uklob8rqk" path="res://donnees/decors/grand_decor_echiquier.tres" id="2_grand"]
+
+[resource]
+script = ExtResource("1_script")
+dalles = PackedStringArray("dalle")
+murs = PackedStringArray("rempart_damier", "rempart_damier", "rempart_creneaux", "rempart_creneaux", "rempart_meurtriere", "rempart_niche")
+mur_devant = "muret_damier"
+piliers = PackedStringArray("pilier_tour", "pilier_tour_noire", "pilier_pion")
+muret = "muret_damier"
+objets_au_sol = PackedStringArray("pion_enterre", "fou_enterre", "dame_enterree", "pion_couche", "roi_couche", "tour_cassee", "pile_de_dalles", "armes_b", "buisson_gris_a", "buisson_gris_b", "pile_de_dalles")
+objets_par_10_m = 1.1
+lumieres_max = 0
+plein_air = true
+sol_du_dehors = 1
+variation_hauteur_murs = 0.4
+murs_effondres = PackedStringArray("muret_damier")
+chance_effondre = 0.18
+colonnes_murs = PackedStringArray("pilier_tour", "pilier_tour_noire")
+ecart_colonnes = 8.0
+largeur_colonnes = 1.7
+touffes = PackedStringArray("touffe_grise_a", "touffe_grise_b")
+touffes_par_10_m2 = 1.0
+arbres = PackedStringArray("sapin_noir_grand", "sapin_noir_moyen", "arbre_noir", "sapin_noir_grand")
+ecart_arbres = 4.2
+plantes_basses = PackedStringArray("buisson_gris_a", "buisson_gris_b", "touffe_grise_a", "pion_enterre", "touffe_grise_b", "pion_couche")
+kit_atelier = "res://modeles/decors/decor_echiquier.glb"
+porte = "porte_echiquier"
+couleur_ombres_contact = Color(0.04, 0.04, 0.07, 0.42)
+grand_decor = ExtResource("2_grand")
+couleur_poussiere = Color(0.78, 0.77, 0.75, 1)

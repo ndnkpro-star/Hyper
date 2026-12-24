@@ -25,6 +25,9 @@ const MONDES_A_PART: Array[String] = [
 	"res://donnees/mondes/horlogerie.tres",
 	"res://donnees/mondes/cirque.tres",
 ]
+## Les mondes en construction (étape 509) : on ne peut que les visiter, depuis la salle d'essai.
+## L'Échiquier rejoindra la partie quand ses deux boss seront prêts.
+const MONDES_EN_ESSAI: Array[String] = ["res://donnees/mondes/echiquier.tres"]
 ## Changement de lieu (étape 249) : images attendues avant (pour que l'écran « Chargement… »
 ## soit bien affiché) et après (le temps que le nouveau lieu se construise), puis le fondu (s).
 const IMAGES_AVANT_CHANGEMENT: int = 2

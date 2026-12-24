@@ -20,6 +20,8 @@ static var _sacs: Dictionary = {}
 ## sans remettre le même tant que tous n'ont pas été vus. Des noms de pièces.
 @export var reperes: PackedStringArray = []
 @export_range(0, 2) var reperes_par_salle: int = 1
+## Celui de la première salle du monde (vide = au hasard), qu'on voit sur la carte postale.
+@export var repere_d_arrivee: String = ""
 
 @export_group("Mer (l'étendue tout en bas)")
 ## Vrai = la salle est perchée au-dessus d'une étendue (banquise, brume, lave).
@@ -73,12 +75,23 @@ func construire(chantier: ConstructeurDecor) -> void:
 	_ajouter_le_reste(chantier, boite)
 
 
+## On entre dans ce monde : son repère d'arrivée ressort (les autres restent dans leur sac).
+func recommencer() -> void:
+	if not repere_d_arrivee.is_empty():
+		_sacs.erase(resource_path)
+
+
 # Tire les repères de cette salle : comme dans un sac de billes, on ne remet les billes que quand
 # il est vide. Ainsi deux salles de suite n'ont pas le même arrière-plan.
 func _tirer_les_reperes(hasard: RandomNumberGenerator) -> PackedStringArray:
 	var tires := PackedStringArray()
 	if not repere_d_essai.is_empty() and reperes.has(repere_d_essai):
 		tires.append(repere_d_essai)
+	elif not _sacs.has(resource_path) and reperes.has(repere_d_arrivee):
+		tires.append(repere_d_arrivee)
+		var reste := reperes.duplicate()
+		reste.remove_at(reste.find(repere_d_arrivee))
+		_sacs[resource_path] = reste
 	while tires.size() < mini(reperes_par_salle, reperes.size()):
 		var sac: PackedStringArray = _sacs.get(resource_path, PackedStringArray())
 		if sac.is_empty():

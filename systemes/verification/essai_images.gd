@@ -61,8 +61,8 @@ func _essayer() -> void:
 		await get_tree().process_frame
 		partie = get_tree().get_first_node_in_group(&"partie") as ScriptPartie
 	await _attendre_la_salle()
-	# Les mondes à part (étape 460) ont les numéros suivants : 4, 5...
-	for chemin in Jeu.MONDES_A_PART:
+	# Les mondes à part (étape 460) ont les numéros suivants : 4, 5..., puis ceux en essai : 6.
+	for chemin: String in Jeu.MONDES_A_PART + Jeu.MONDES_EN_ESSAI:
 		var a_part := load(chemin) as Monde
 		if a_part != null:
 			partie.mondes.append(a_part)
@@ -110,7 +110,7 @@ func _essayer_le_monde(index: int) -> void:
 	await _photographier_les_reperes(index)
 	if index == 0:
 		await _photographier_le_heros_touche(index)
-	if monde.resource_path in Jeu.MONDES_A_PART and not paysage:
+	if monde.resource_path in Jeu.MONDES_A_PART + Jeu.MONDES_EN_ESSAI and not paysage:
 		await _regarder_le_boss(index)
 		await _essayer_les_ennemis(index)
 
