@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SceneCombinaison" format=3 uid="uid://dg72oxg7wqrnt"]
+
+[ext_resource type="Script" uid="uid://cqvb5gc027h25" path="res://systemes/effets/scene_combinaison.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+a_chaque_fois = true
+animation = "Combo_Kirin"
+couleur = Color(0.3, 0.6, 1, 1)
+couleur_bis = Color(0.7, 0.6, 1, 1)
+titre = "Kirin"
+phrase = "Le ciel tombe dans sa main"
+biais = 22.0
+role = 1
+attente_max = 8.0

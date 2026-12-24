@@ -27,6 +27,8 @@ const TAILLE_COMPTEUR: int = 76
 const TAILLE_COMPTEUR_ETROIT: int = 58
 ## Les bandes noires « cinéma » : cette part de la hauteur de l'écran, en haut et en bas.
 const PART_BANDES: float = 0.1
+## La hauteur normale d'un titre sur l'écran (0 = en haut, 1 = en bas).
+const HAUTEUR_TITRE: float = 0.42
 ## De combien la bande sombre dépasse du titre et de son sous-titre (pixels).
 const MARGE_BANDE: float = 24.0
 
@@ -41,15 +43,18 @@ var bande_haut := ColorRect.new()
 var bande_bas := ColorRect.new()
 
 
-# Un titre qui traverse l'écran (« duree » : le temps où il reste immobile au milieu).
+# Un titre qui traverse l'écran (« duree » : le temps où il reste immobile au milieu ; « hauteur » :
+# sa place, 0 = en haut de l'écran, 1 = en bas).
 static func titre(depuis: Node, principal: String, second: String, couleur: Color,
-		duree: float) -> TexteEcran:
+		duree: float, hauteur: float = HAUTEUR_TITRE) -> TexteEcran:
 	var ecran := _creer(depuis, principal, couleur, _taille(TAILLE_TITRE, TAILLE_TITRE_ETROIT))
 	if ecran == null:
 		return null
 	ecran.sous_titre.text = second
 	ecran.sous_titre.visible = not second.is_empty()
 	ecran.trait_dore.visible = ecran.sous_titre.visible
+	ecran.boite.anchor_top = hauteur
+	ecran.boite.anchor_bottom = hauteur
 	ecran._traverser(duree)
 	return ecran
 
@@ -119,8 +124,8 @@ func _construire(principal: String, couleur: Color, taille: int) -> void:
 	# La boîte des textes : toute la largeur, centrée sur sa ligne (au milieu de l'écran).
 	boite.anchor_left = 0.0
 	boite.anchor_right = 1.0
-	boite.anchor_top = 0.42
-	boite.anchor_bottom = 0.42
+	boite.anchor_top = HAUTEUR_TITRE
+	boite.anchor_bottom = HAUTEUR_TITRE
 	boite.grow_vertical = Control.GROW_DIRECTION_BOTH
 	boite.alignment = BoxContainer.ALIGNMENT_CENTER
 	boite.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -176,7 +181,7 @@ func _traverser(duree: float) -> void:
 	var hauteur_bandes := taille_ecran.y * PART_BANDES
 	_poser_bande(bande_haut, 0.0, 0.0, -hauteur_bandes, 0.0)
 	_poser_bande(bande_bas, 1.0, 1.0, 0.0, hauteur_bandes)
-	_poser_bande(bande_milieu, 0.42, 0.42, 0.0, 0.0)
+	_poser_bande(bande_milieu, boite.anchor_top, boite.anchor_top, 0.0, 0.0)
 	boite.resized.connect(_etendre_la_bande)
 	_etendre_la_bande()
 	bande_haut.position.y = -hauteur_bandes

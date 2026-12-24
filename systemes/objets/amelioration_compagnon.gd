@@ -15,6 +15,8 @@ extends Amelioration
 ## Son modèle 3D animé (étapes 424-425, fait par l'atelier 3D). Vide, ou fichier absent : il garde
 ## ses formes simples.
 @export var modele: DescriptionModele
+## La petite scène du héros quand le compagnon arrive (étape 541) ; vide : il arrive simplement.
+@export var scene_arrivee: SceneCombinaison
 
 
 func appliquer(joueur: Joueur) -> void:

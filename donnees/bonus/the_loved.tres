@@ -4,9 +4,11 @@
 [ext_resource type="Resource" uid="uid://tthyrb33i0oa" path="res://donnees/elements/ebullition.tres" id="2_ebullition"]
 [ext_resource type="Resource" uid="uid://c5x4eeml3ak7m" path="res://donnees/bonus/the_lover.tres" id="3_the_lover"]
 [ext_resource type="Resource" uid="uid://cuw352w4vo5rj" path="res://donnees/modeles/the_loved.tres" id="4_modele"]
+[ext_resource type="Resource" uid="uid://b6s30p0rnc5xg" path="res://donnees/combinaisons/the_loved.tres" id="9_scene"]
 
 [resource]
 script = ExtResource("1_script")
+scene_arrivee = ExtResource("9_scene")
 modele = ExtResource("4_modele")
 rayon_provocation = 8.0
 duree_provocation = 4.0

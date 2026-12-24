@@ -97,3 +97,4 @@ func _faire_venir() -> void:
 	compagnon.top_level = true
 	joueur.add_child(compagnon)
 	ChiffreDegats.afficher_texte(joueur, "%s !" % reglages.nom, reglages.couleur)
+	CinematiqueCombinaison.declencher(joueur, reglages.scene_arrivee, compagnon)

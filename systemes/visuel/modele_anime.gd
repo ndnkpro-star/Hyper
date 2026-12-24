@@ -255,6 +255,18 @@ func _montrer_objet_en_main(chemin: String, visible_ou_non: bool) -> void:
 	objet.visible = visible_ou_non
 
 
+# Où est sa main droite en ce moment, dans le monde (« secours » s'il n'a pas cet os).
+func place_de_la_main(secours: Vector3) -> Vector3:
+	if instance_modele == null:
+		return secours
+	for trouve in instance_modele.find_children("*", "Skeleton3D", true, false):
+		var squelette := trouve as Skeleton3D
+		var os := squelette.find_bone(description.os_main_droite)
+		if os >= 0:
+			return squelette.global_transform * squelette.get_bone_global_pose(os).origin
+	return secours
+
+
 # À appeler à chaque image : repos, marche ou course selon la vitesse (m/s), sauf pendant
 # une action. L'animation de marche/course est accélérée ou ralentie pour suivre la vitesse.
 func mettre_a_jour(delta: float, vitesse: float) -> void:

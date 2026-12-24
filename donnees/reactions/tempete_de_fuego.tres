@@ -4,9 +4,11 @@
 [ext_resource type="Resource" uid="uid://nq58lw2g6byx" path="res://donnees/statuts/brulure.tres" id="2_brulure"]
 [ext_resource type="PackedScene" uid="uid://dimomirybidrh" path="res://acteurs/effets/tornade_feu.tscn" id="3_tornade"]
 [ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="4_vent"]
+[ext_resource type="Resource" uid="uid://ccnqk77pwra7t" path="res://donnees/combinaisons/tempete_de_fuego.tres" id="9_scene"]
 
 [resource]
 script = ExtResource("1_script")
+scene_combinaison = ExtResource("9_scene")
 nom = "Tempête de fuego"
 element_declencheur = ExtResource("4_vent")
 statut_requis = ExtResource("2_brulure")

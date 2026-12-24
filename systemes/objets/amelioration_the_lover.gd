@@ -37,6 +37,8 @@ extends AmeliorationCompagnon
 @export var part_vie_heros_fleche: float = 2.0
 ## Longueur (m) de la flèche.
 @export var longueur_fleche: float = 3.0
+## La petite scène du héros, juste avant que la flèche parte (étape 541).
+@export var scene_fleche: SceneCombinaison
 ## Temps (s) de repos après chaque lien ou flèche.
 @export var repos: float = 1.0
 

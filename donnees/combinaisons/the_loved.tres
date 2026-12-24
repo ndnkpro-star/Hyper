@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SceneCombinaison" format=3 uid="uid://b6s30p0rnc5xg"]
+
+[ext_resource type="Script" uid="uid://cqvb5gc027h25" path="res://systemes/effets/scene_combinaison.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+a_chaque_fois = true
+animation = "Combo_Ebullition"
+couleur = Color(1, 0.55, 0.7, 1)
+couleur_bis = Color(0.3, 0.6, 1, 1)
+titre = "The Loved"
+phrase = "Personne ne touche à ceux qu'il aime"
+biais = 16.0
+role = 2
+attente_max = 60.0

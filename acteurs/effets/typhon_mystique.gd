@@ -11,6 +11,8 @@
 class_name TyphonMystique
 extends Node3D
 
+# La petite scène qui se joue à ce moment-là (étape 541).
+const SCENE_COMBINAISON: SceneCombinaison = preload("res://donnees/combinaisons/typhon.tres")
 const COULEUR: Color = Color(0.35, 0.75, 1.0)
 # Vitesse (m/s) à laquelle une orbe rejoint sa place (assez pour suivre le joueur qui court).
 const VITESSE_ORBES: float = 25.0
@@ -115,6 +117,7 @@ func _quand_sort_lance(_sort: Sort) -> void:
 		eau.commencer(reglages)
 		set_physics_process(true)
 		ChiffreDegats.afficher_texte(joueur, reglages.nom, COULEUR)
+		CinematiqueCombinaison.declencher(joueur, SCENE_COMBINAISON)
 
 
 # Les orbes d'eau du terrain qui ne tournent pas déjà (ni en route vers le nuage de Kirin).

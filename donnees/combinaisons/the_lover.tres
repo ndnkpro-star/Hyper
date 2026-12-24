@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SceneCombinaison" format=3 uid="uid://df6voy166x2q6"]
+
+[ext_resource type="Script" uid="uid://cqvb5gc027h25" path="res://systemes/effets/scene_combinaison.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+a_chaque_fois = true
+animation = "Combo_Ebullition"
+couleur = Color(1, 0.55, 0.7, 1)
+couleur_bis = Color(1, 0.85, 0.35, 1)
+titre = "Flèche du cataclysme"
+phrase = "L'amour ne rate jamais sa cible"
+biais = 16.0
+role = 0
+attente_max = 1.0

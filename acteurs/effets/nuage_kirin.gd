@@ -25,6 +25,9 @@ const NOM_NOEUD: String = "NuageKirin"
 # Le foudroiement de l'atelier 3D : l'éclair et son impact au sol.
 const SCENE_PILIER: PackedScene = preload("res://acteurs/effets/sorts/pilier_kirin.tscn")
 const SCENE_IMPACT: PackedScene = preload("res://acteurs/effets/sorts/impact_kirin.tscn")
+# La petite scène quand le nuage est chargé (étape 541), et le rayon de l'impact de son éclair (m).
+const SCENE_COMBINAISON: SceneCombinaison = preload("res://donnees/combinaisons/kirin.tres")
+const RAYON_IMPACT_SCENE: float = 1.8
 # Le nuage est un peu TRANSPARENT (alpha 0,55, étape 236) : on voit le terrain à travers.
 # Bleu-gris clair depuis l'étape 327 (modèle choisi par Nicolas, avant : presque noir).
 const COULEUR_NUAGE: Color = Color(0.38, 0.44, 0.62, 0.55)
@@ -216,6 +219,7 @@ func _commencer_la_pluie() -> void:
 	temps_foudroiement = 0.0
 	pluie.emitting = true
 	ChiffreDegats.afficher_texte(joueur, "Pluie de Kirin", COULEUR_SOIN)
+	CinematiqueCombinaison.declencher(joueur, SCENE_COMBINAISON, self)
 
 
 # La pluie : un soin toutes les « intervalle_pluie » secondes, un foudroiement toutes les
@@ -341,6 +345,19 @@ func _montrer_le_pilier(parent: Node, depart: Vector3, point: Vector3, rayon: fl
 		var cote := Vector3(cos(angle), 0.1, sin(angle)) * rayon * 0.7
 		TraitLumineux.eclair(parent, depart, point + cote, COULEUR_FOUDRE)
 	DisqueExplosion.afficher(parent, point, rayon, COULEUR_FOUDRE)
+
+
+## L'éclair de la petite scène (étape 541) : du nuage à la main du héros, avec son impact au sol.
+## Pour l'image seulement (aucun dégât), et il continue pendant la pause.
+static func montrer_le_pilier_en_scene(parent: Node, depart: Vector3, main: Vector3) -> void:
+	var pilier := EffetAtelier.poser(SCENE_PILIER, parent, depart)
+	if pilier != null:
+		pilier.process_mode = Node.PROCESS_MODE_ALWAYS
+		pilier.etirer(depart, main)
+	var au_sol := Vector3(main.x, 0.0, main.z)
+	var impact := EffetAtelier.poser(SCENE_IMPACT, parent, au_sol, RAYON_IMPACT_SCENE)
+	if impact != null:
+		impact.process_mode = Node.PROCESS_MODE_ALWAYS
 
 
 # Kirin 2 : tous les « foudroiements_par_zone » foudroiements, le sol s'électrise sous l'ennemi

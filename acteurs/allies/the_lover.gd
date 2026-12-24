@@ -31,6 +31,8 @@ const RAYONS_ABRI: Array[float] = [3.0, 6.0]
 const DIRECTIONS_ABRI: int = 10
 const HAUTEUR_POITRINE: float = 0.9
 const PLEINE_VIE: float = 0.999
+# La petite scène du héros commence ce temps (s) avant que la flèche parte (étape 541).
+const AVANCE_SCENE: float = 0.1
 # Avec son modèle : il vole (l'auréole monte vers 2 m) : sa barre de vie est au-dessus.
 const HAUTEUR_BARRE_MODELE: float = 2.2
 # Ses animations (modèle de l'atelier 3D, étape 424) et le moment où elles agissent : la flèche
@@ -58,6 +60,8 @@ var rayon_lien: MeshInstance3D
 var boule: MeshInstance3D
 var materiau_boule: StandardMaterial3D
 var ailes: Array[MeshInstance3D] = []
+# La petite scène de cette flèche a déjà été demandée.
+var scene_demandee: bool = false
 # Les cercles magiques de la canalisation : sous lui, et sous sa cible (étape 416).
 var cercle_lanceur: CercleCanalisation = null
 var cercle_cible: CercleCanalisation = null
@@ -83,7 +87,13 @@ func _agir(delta: float) -> Vector3:
 			if cible != null:
 				_tourner_vers(cible.global_position - global_position, delta)
 			_marquer_la_cible(cible, COULEUR_OR)
-			if temps_etat >= r.canalisation_fleche:
+			# Son arc est tendu : le héros a sa petite scène, puis la flèche part.
+			if not scene_demandee and cible != null \
+					and temps_etat >= r.canalisation_fleche - AVANCE_SCENE:
+				scene_demandee = true
+				CinematiqueCombinaison.declencher(joueur, r.scene_fleche)
+			if temps_etat >= r.canalisation_fleche \
+					and not CinematiqueCombinaison.se_prepare(r.scene_fleche):
 				_tirer_la_fleche(r)
 				_changer_etat(Etat.REPOS)
 			return Vector3.ZERO
@@ -186,6 +196,7 @@ func _commencer(action: Etat) -> void:
 		_marquer_la_cible(cible_lien, COULEUR_LIEN)
 		_jouer_cale(ANIM_LIEN, MOMENT_LIEN, r.canalisation_lien)
 	else:
+		scene_demandee = false
 		_montrer_la_canalisation(COULEUR_OR, r.canalisation_fleche)
 		ChiffreDegats.afficher_texte(self, "Flèche du cataclysme…", COULEUR_OR)
 		_marquer_la_cible(_ennemi_le_plus_solide(), COULEUR_OR)

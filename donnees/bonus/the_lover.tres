@@ -5,9 +5,11 @@
 [ext_resource type="Resource" uid="uid://cf30youix4yih" path="res://donnees/statuts/lien_d_amour.tres" id="3_lien"]
 [ext_resource type="Resource" uid="uid://858bqxxfcfyo" path="res://donnees/attaques/fleche_cataclysme.tres" id="4_fleche"]
 [ext_resource type="Resource" uid="uid://canhowdq35dr5" path="res://donnees/modeles/the_lover.tres" id="5_modele"]
+[ext_resource type="Resource" uid="uid://df6voy166x2q6" path="res://donnees/combinaisons/the_lover.tres" id="9_scene"]
 
 [resource]
 script = ExtResource("1_script")
+scene_fleche = ExtResource("9_scene")
 modele = ExtResource("5_modele")
 distance_securite = 5.0
 attente_abri_max = 4.0

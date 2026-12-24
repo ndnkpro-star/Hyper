@@ -1,0 +1,483 @@
+# cinematique_combinaison.gd
+# LA SCÈNE D'UNE COMBINAISON ÉLÉMENTAIRE (étape 541, demande du 24/12/2026 : « que le jeu s'arrête
+# le temps de l'animation »). Quand Kirin, le Plasma, le Supersub, le Typhon mystique, la Tempête
+# de fuego ou un compagnon de l'Ébullition se déclenche, le héros fait un grand geste (animations
+# de l'atelier 3D), réglé par une fiche SceneCombinaison (donnees/combinaisons/*.tres) :
+# 1. L'APPROCHE (0,35 s) : TOUT LE JEU EST EN PAUSE ; la caméra s'approche et DESCEND (vu de dessus,
+#    son casque cacherait le geste), la salle s'assombrit, il range ses armes et se tourne ;
+# 2. LE GESTE (1,8 s) : il se charge, puis LE COUP (0,933 s) : un flash, deux ondes au sol, l'écran
+#    tremble, et le nom de la combinaison traverse l'écran ;
+# 3. LE RETOUR (0,35 s) : tout est rendu, et le héros ne peut pas être touché pendant 1 s.
+# Même principe que ColereBoss (la colère des boss). Deux autres cas :
+# - LE GESTE SEUL (fiche non cochée « à chaque fois », et déjà vue dans cette salle ; ou en coop, où
+#   l'on ne peut pas figer les autres) : ni pause, ni caméra, ni titre ; il s'arrête dès que le
+#   héros bouge ou attaque ;
+# - rien du tout : une autre scène est en cours, ou le héros n'a pas été libre à temps.
+class_name CinematiqueCombinaison
+extends Node3D
+
+enum Etape { ATTENTE, APPROCHE, GESTE, RETOUR, FINIE, ATTENTE_GESTE_SEUL, GESTE_SEUL }
+
+## Durées (s, temps réel). L'animation fait 1,8 s, son coup tombe à 0,933 s ; l'éclair de Kirin met
+## 0,07 s à tomber : il part juste avant.
+const DUREE_APPROCHE: float = 0.35
+const DUREE_ANIMATION: float = 1.8
+const MOMENT_DU_COUP: float = 0.933
+const MOMENT_DE_LA_FOUDRE: float = 0.87
+const DUREE_RETOUR: float = 0.35
+## Le geste seul va plus vite, et n'attend pas longtemps que le héros soit libre.
+const DUREE_GESTE_SEUL: float = 1.0
+const ATTENTE_GESTE_SEUL: float = 1.2
+## Salle finie : des cartes à choisir vont peut-être s'ouvrir ; on attend ce calme (s).
+const CALME_SALLE_FINIE: float = 1.5
+## Le héros ne peut pas être touché pendant ce temps (s) quand le jeu repart.
+const PROTECTION: float = 1.0
+## La caméra : deux fois plus près, plus basse de tant de degrés (téléphone debout, écran large).
+const ZOOM: float = 0.5
+const DESCENTE_PORTRAIT: float = -30.0
+const DESCENTE_PAYSAGE: float = -20.0
+## S'il y a un obstacle entre elle et lui : elle descend moins (parts essayées, dans l'ordre).
+const PARTS_DESCENTE: Array[float] = [1.0, 0.65, 0.35]
+const HAUTEUR_CAMERA: float = 0.9
+const LUMIERE: float = 0.3
+const TAILLE_ONDE: float = 8.0
+const ECART_ONDES: float = 0.14
+## La hauteur du titre sur l'écran (0 = en haut) : en bas, pour ne pas cacher le geste.
+const HAUTEUR_TITRE: float = 0.74
+## Au-dessus du HUD, sous le grand titre (TexteEcran : 5).
+const COUCHE: int = 4
+## « Mains nues » : cette arme cache l'épée ET le bouclier du modèle.
+const SANS_ARME: String = "taijutsu"
+
+# La scène du moment (une seule à la fois) : elle attend, ou elle se joue.
+static var active: CinematiqueCombinaison = null
+
+var fiche: SceneCombinaison = null
+var joueur: Joueur = null
+# Celui qui a un rôle dans la scène (le nuage de Kirin, un compagnon), ou null.
+var acteur: Node3D = null
+var etape: Etape = Etape.ATTENTE
+# Le temps passé à attendre (s, pauses non comptées), et depuis quand rien d'autre ne se passe.
+var attente: float = 0.0
+var calme: float = 0.0
+var reste_geste: float = DUREE_GESTE_SEUL
+var modele: ModeleAnime = null
+var angle_avant: float = 0.0
+var point_camera := Node3D.new()
+var ecran: CanvasLayer = null
+var flash: ColorRect = null
+var etincelles: CPUParticles3D = null
+var chiffres_caches: Array[Node3D] = []
+# La caméra, et ses réglages d'avant (rendus à la fin).
+var camera: CameraSuiveuse = null
+var mode_camera: Node.ProcessMode = Node.PROCESS_MODE_INHERIT
+var zoom_avant: float = 1.0
+var penchant_avant: float = 0.0
+var point_avant: Node3D = null
+var assombrie: bool = false
+
+
+## La combinaison de cette fiche vient de se déclencher. Appelée par son effet (NuageKirin...).
+static func declencher(le_joueur: Joueur, la_fiche: SceneCombinaison,
+		son_acteur: Node3D = null) -> void:
+	if la_fiche == null or not is_instance_valid(le_joueur) or le_joueur.est_mort:
+		return
+	var son_modele := le_joueur.modele_anime
+	if son_modele == null or not son_modele.a_l_animation(la_fiche.animation):
+		return
+	if is_instance_valid(active):
+		return
+	var scene := CinematiqueCombinaison.new()
+	scene.fiche = la_fiche
+	scene.joueur = le_joueur
+	scene.acteur = son_acteur
+	if Reseau.en_coop() or (not la_fiche.a_chaque_fois and scene._deja_vue()):
+		scene.etape = Etape.ATTENTE_GESTE_SEUL
+	else:
+		active = scene
+	le_joueur.add_child(scene)
+
+
+## Vrai si la scène de cette fiche va commencer d'un instant à l'autre (l'ange retient sa flèche).
+static func se_prepare(la_fiche: SceneCombinaison) -> bool:
+	return is_instance_valid(active) and active.fiche == la_fiche \
+		and active.etape == Etape.ATTENTE
+
+
+func _ready() -> void:
+	point_camera.position = Vector3.UP * HAUTEUR_CAMERA
+	add_child(point_camera)
+	if etape == Etape.ATTENTE:
+		process_mode = Node.PROCESS_MODE_ALWAYS
+		if fiche.role == SceneCombinaison.Role.ARRIVEE and is_instance_valid(acteur):
+			acteur.visible = false
+
+
+func _exit_tree() -> void:
+	# Le héros disparaît en pleine scène (on quitte la partie...) : tout est rendu.
+	_liberer()
+	_montrer_l_acteur()
+	if active == self:
+		active = null
+
+
+func _process(delta: float) -> void:
+	var reel := delta / maxf(Engine.time_scale, 0.01)
+	match etape:
+		Etape.ATTENTE:
+			_attendre(reel)
+		Etape.ATTENTE_GESTE_SEUL:
+			_attendre_pour_le_geste(reel)
+		Etape.GESTE_SEUL:
+			_suivre_le_geste(delta)
+
+
+# --- Avant la scène ------------------------------------------------------------------------
+
+func _attendre(reel: float) -> void:
+	if not is_instance_valid(joueur) or joueur.est_mort or attente > fiche.attente_max:
+		queue_free()
+		return
+	if get_tree().paused:
+		calme = 0.0
+		return
+	attente += reel
+	calme = 0.0 if _autre_chose_se_passe() else calme + reel
+	if calme <= 0.0 or (_plus_d_ennemis() and calme < CALME_SALLE_FINIE):
+		return
+	if _heros_pret():
+		_commencer()
+
+
+# Un ralenti, des cartes qui vont s'ouvrir, l'entrée d'un boss, un changement de salle...
+func _autre_chose_se_passe() -> bool:
+	if Engine.time_scale < 0.95 or ColereBoss.en_cours or CartePostale.en_cours \
+			or joueur.process_mode == Node.PROCESS_MODE_DISABLED:
+		return true
+	if joueur.experience.reserve > 0.0 and _plus_d_ennemis():
+		return true
+	var partie := get_tree().get_first_node_in_group(&"partie")
+	if partie != null and partie.get("changement_en_cours") == true:
+		return true
+	var hud := get_tree().get_first_node_in_group(&"hud") as Hud
+	return hud != null and (hud.choix_en_cours or hud.fete_en_cours or hud.niveaux_en_attente > 0
+		or hud.generaux_en_attente > 0 or hud.cadeaux_en_attente > 0)
+
+
+func _plus_d_ennemis() -> bool:
+	return get_tree().get_first_node_in_group(CombatJoueur.GROUPE_CIBLES) == null
+
+
+# Il a les pieds sur terre, et rien ne le tient (roulade, chute, sort qui le pilote, bond...).
+func _heros_pret() -> bool:
+	if not joueur.peut_agir() or joueur.invulnerable or joueur.combat.en_ombre \
+			or joueur.combat.avancee_saut_perilleux() >= 0.0:
+		return false
+	var technique := joueur.combat.technique
+	return not is_instance_valid(technique) or (technique.hauteur_du_heros() < 0.05
+		and is_zero_approx(technique.tour_du_heros()))
+
+
+# La salle (ou le lieu, dans la salle d'essai) de la dernière scène de cette fiche : notée sur lui.
+func _cle() -> StringName:
+	return StringName("scene_" + fiche.resource_path.get_file().get_basename())
+
+
+func _lieu() -> int:
+	var arbre := joueur.get_tree()
+	var salle := arbre.get_first_node_in_group(Salle.GROUPE)
+	if salle == null:
+		salle = arbre.current_scene
+	return salle.get_instance_id() if salle != null else 0
+
+
+func _deja_vue() -> bool:
+	return int(joueur.get_meta(_cle(), -1)) == _lieu()
+
+
+# --- 1. L'approche ---------------------------------------------------------------------------
+
+func _commencer() -> void:
+	etape = Etape.APPROCHE
+	joueur.set_meta(_cle(), _lieu())
+	get_tree().paused = true
+	modele = joueur.modele_anime
+	_preparer_le_heros()
+	_cacher_les_chiffres()
+	_prendre_la_camera()
+	if not ObscuriteSalle.est_assombrie(self):
+		assombrie = true
+		ObscuriteSalle.assombrir(self, LUMIERE, DUREE_APPROCHE)
+	_creer_l_ecran()
+	# La suite, au temps réel (un ralenti du jeu ne la ralentit pas).
+	var suite := create_tween().set_ignore_time_scale(true)
+	suite.tween_interval(DUREE_APPROCHE)
+	suite.tween_callback(_faire_le_geste)
+	if fiche.role == SceneCombinaison.Role.FOUDRE:
+		suite.tween_interval(MOMENT_DE_LA_FOUDRE)
+		suite.tween_callback(_faire_tomber_la_foudre)
+		suite.tween_interval(MOMENT_DU_COUP - MOMENT_DE_LA_FOUDRE)
+	else:
+		suite.tween_interval(MOMENT_DU_COUP)
+	suite.tween_callback(_frapper)
+	suite.tween_interval(DUREE_ANIMATION - MOMENT_DU_COUP)
+	suite.tween_callback(_revenir)
+	suite.tween_interval(DUREE_RETOUR)
+	suite.tween_callback(queue_free)
+
+
+# Il range ses armes et se tourne vers la caméra (son dessin seulement : lui, il garde son
+# orientation, et la retrouvera à la fin).
+func _preparer_le_heros() -> void:
+	modele.process_mode = Node.PROCESS_MODE_ALWAYS
+	modele.montrer_objets(SANS_ARME)
+	modele.voiler(Color.TRANSPARENT)
+	modele.pivoter_en_avant(0.0, 0.0)
+	modele.scale = modele.echelle_normale
+	if modele.bras_en_arriere != null:
+		modele.bras_en_arriere.suivre(1.0, false)
+	angle_avant = modele.rotation.y
+	# (La caméra est vers +Z : un demi-tour depuis « tout droit », et un peu de biais.)
+	var voulu := PI + deg_to_rad(fiche.biais)
+	var ecart := wrapf(voulu - joueur.global_rotation.y, -PI, PI)
+	_tourner_le_modele(angle_avant + ecart, DUREE_APPROCHE)
+
+
+func _tourner_le_modele(angle: float, duree: float) -> void:
+	var animation := create_tween().set_ignore_time_scale(true)
+	animation.tween_property(modele, "rotation:y", angle, duree) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+# Les chiffres et les textes en vol resteraient figés devant lui : on les cache pendant la scène.
+func _cacher_les_chiffres() -> void:
+	for noeud in ChiffreDegats.en_vol:
+		var chiffre := noeud as Node3D
+		if is_instance_valid(chiffre) and chiffre.visible:
+			chiffre.visible = false
+			chiffres_caches.append(chiffre)
+
+
+func _prendre_la_camera() -> void:
+	camera = get_viewport().get_camera_3d() as CameraSuiveuse
+	if camera == null:
+		return
+	mode_camera = camera.process_mode
+	# Le zoom et le penchant où elle allait, pas ceux de cet instant.
+	zoom_avant = camera.zoom_voulu
+	penchant_avant = camera.penchant_voulu
+	point_avant = camera.point_suivi
+	camera.process_mode = Node.PROCESS_MODE_ALWAYS
+	camera.point_suivi = point_camera
+	CameraSuiveuse.zoomer(self, ZOOM, DUREE_APPROCHE)
+	CameraSuiveuse.pencher(self, _descente_libre(), DUREE_APPROCHE)
+
+
+# De combien elle peut descendre sans qu'un pilier ou un mur ne le cache.
+func _descente_libre() -> float:
+	var voulue := DESCENTE_PORTRAIT if Ecran.portrait else DESCENTE_PAYSAGE
+	for part in PARTS_DESCENTE:
+		if _vue_degagee(voulue * part):
+			return voulue * part
+	return 0.0
+
+
+func _vue_degagee(degres: float) -> bool:
+	var depart := joueur.global_position + Vector3.UP * HAUTEUR_CAMERA
+	var place := camera.decalage_droit.rotated(Vector3.RIGHT, -deg_to_rad(degres)) * ZOOM
+	var requete := PhysicsRayQueryParameters3D.create(depart, depart + place)
+	var exclus: Array[RID] = [joueur.get_rid()]
+	for i in 12:
+		requete.exclude = exclus
+		var choc := get_world_3d().direct_space_state.intersect_ray(requete)
+		if choc.is_empty():
+			return true
+		# (Le mur du bas de l'écran n'est qu'un muret : sa collision est haute, pas son dessin.)
+		var corps := choc["collider"] as Node3D
+		var muret := corps != null and corps.get_parent().name == &"Murs"
+		if not muret and Projectile.est_un_obstacle(corps):
+			return false
+		exclus.append(choc["rid"])
+	return true
+
+
+# --- 2. Le geste -----------------------------------------------------------------------------
+
+func _faire_le_geste() -> void:
+	etape = Etape.GESTE
+	modele.jouer_action(fiche.animation, DUREE_ANIMATION)
+	_allumer_les_etincelles()
+
+
+# Kirin : l'éclair tombe du nuage dans sa main, tendue vers le sol (pour l'image : aucun dégât).
+func _faire_tomber_la_foudre() -> void:
+	if not is_instance_valid(acteur):
+		return
+	var main := modele.place_de_la_main(joueur.global_position)
+	NuageKirin.montrer_le_pilier_en_scene(joueur.get_parent(), acteur.global_position, main)
+
+
+# LE COUP : le flash, les deux ondes, le tremblement, le titre.
+func _frapper() -> void:
+	_montrer_l_acteur()
+	if etincelles != null:
+		etincelles.emitting = false
+	Ressenti.secouer(0.85)
+	flash.color = Color(fiche.couleur.lightened(0.4), 0.7)
+	var animation := create_tween().set_ignore_time_scale(true)
+	animation.tween_property(flash, "color:a", 0.0, 0.4).set_ease(Tween.EASE_OUT)
+	ColereBoss.poser_une_onde(self, fiche.couleur, TAILLE_ONDE, 0.0)
+	ColereBoss.poser_une_onde(self, fiche.couleur_bis, TAILLE_ONDE * 0.8, ECART_ONDES)
+	var titre := TexteEcran.titre(self, fiche.titre.to_upper(), fiche.phrase,
+		fiche.couleur.lightened(0.15), 0.55, HAUTEUR_TITRE)
+	if titre != null:
+		titre.process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+# Un compagnon qui arrive apparaît au moment du coup, dans un éclat (ou dès que la scène s'arrête).
+func _montrer_l_acteur() -> void:
+	if fiche.role != SceneCombinaison.Role.ARRIVEE or not is_instance_valid(acteur) \
+			or acteur.visible:
+		return
+	acteur.visible = true
+	if etape != Etape.GESTE or not acteur.is_inside_tree():
+		return
+	var eclat := EffetPonctuel.creer(LanceurSort.SCENE_ECLAT_LANCER, joueur.get_parent(),
+		acteur.global_position + Vector3.UP, 2.2, fiche.couleur)
+	if eclat != null:
+		eclat.process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+# --- 3. Le retour ------------------------------------------------------------------------------
+
+func _revenir() -> void:
+	etape = Etape.RETOUR
+	_tourner_le_modele(angle_avant, DUREE_RETOUR)
+	modele.arreter_action()
+	modele.mettre_a_jour(0.0, 0.0)
+	_rendre_ses_armes()
+	_rendre_la_camera(DUREE_RETOUR)
+	_rendre_la_lumiere(DUREE_RETOUR)
+
+
+# Rend tout ce que la scène a pris, et remet le jeu en marche (ne fait rien si elle n'a pas
+# commencé, ni la 2e fois).
+func _liberer() -> void:
+	if not etape in [Etape.APPROCHE, Etape.GESTE, Etape.RETOUR]:
+		return
+	etape = Etape.FINIE
+	_rendre_la_camera(0.0)
+	_rendre_la_lumiere(0.0)
+	if is_instance_valid(camera):
+		camera.process_mode = mode_camera
+	if is_instance_valid(modele):
+		modele.process_mode = Node.PROCESS_MODE_INHERIT
+		modele.rotation.y = angle_avant
+		modele.arreter_action()
+		_rendre_ses_armes()
+	for chiffre in chiffres_caches:
+		if is_instance_valid(chiffre):
+			chiffre.visible = true
+	joueur.protection_restante = maxf(joueur.protection_restante, PROTECTION)
+	# (Un écran de choix s'est ouvert entre-temps ? Le jeu reste arrêté derrière lui.)
+	var hud := get_tree().get_first_node_in_group(&"hud") as Hud
+	get_tree().paused = hud != null and (hud.ecran_niveau.visible or hud.ecran_fin.visible)
+
+
+func _rendre_ses_armes() -> void:
+	var arme := joueur.combat.arme
+	modele.montrer_objets(arme.identifiant if arme != null else "")
+
+
+func _rendre_la_camera(duree: float) -> void:
+	if not is_instance_valid(camera) or camera.point_suivi != point_camera:
+		return
+	camera.point_suivi = point_avant if is_instance_valid(point_avant) else null
+	if camera.is_inside_tree():
+		CameraSuiveuse.zoomer(camera, zoom_avant, duree)
+		CameraSuiveuse.pencher(camera, penchant_avant, duree)
+
+
+func _rendre_la_lumiere(duree: float) -> void:
+	if not assombrie:
+		return
+	assombrie = false
+	ObscuriteSalle.eclaircir(self, duree)
+
+
+# --- Le geste seul ---------------------------------------------------------------------------
+
+# Il finit d'abord son coup ou son sort ; s'il n'est jamais tranquille, tant pis pour le geste.
+func _attendre_pour_le_geste(reel: float) -> void:
+	attente += reel
+	if attente > ATTENTE_GESTE_SEUL or joueur.est_mort:
+		queue_free()
+		return
+	if not _heros_tranquille() or not joueur.modele_anime.action.is_empty():
+		return
+	etape = Etape.GESTE_SEUL
+	modele = joueur.modele_anime
+	modele.jouer_action(fiche.animation, DUREE_GESTE_SEUL)
+	Reseau.partager_geste(fiche.animation, 0.0, DUREE_GESTE_SEUL)
+
+
+# Dès qu'il bouge ou qu'il attaque, le geste s'arrête (sinon il glisserait dans sa pose).
+func _suivre_le_geste(delta: float) -> void:
+	reste_geste -= delta
+	if not is_instance_valid(modele) or modele.action != fiche.animation or reste_geste <= 0.0:
+		queue_free()
+	elif not _heros_tranquille():
+		modele.arreter_action()
+		queue_free()
+
+
+func _heros_tranquille() -> bool:
+	return joueur.peut_agir() and joueur.combat.etat == CombatJoueur.Etat.LIBRE \
+		and Vector2(joueur.velocity.x, joueur.velocity.z).length() < 0.3
+
+
+# --- Le décor de la scène ----------------------------------------------------------------------
+
+func _creer_l_ecran() -> void:
+	ecran = CanvasLayer.new()
+	ecran.layer = COUCHE
+	add_child(ecran)
+	flash = ColorRect.new()
+	flash.color = Color(fiche.couleur, 0.0)
+	flash.set_anchors_preset(Control.PRESET_FULL_RECT)
+	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ecran.add_child(flash)
+
+
+# Des étincelles des deux couleurs, qui se ramassent sur lui pendant qu'il se charge.
+func _allumer_les_etincelles() -> void:
+	etincelles = CPUParticles3D.new()
+	etincelles.amount = 40
+	etincelles.lifetime = 0.55
+	etincelles.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE_SURFACE
+	etincelles.emission_sphere_radius = 1.9
+	etincelles.gravity = Vector3.ZERO
+	etincelles.initial_velocity_min = 0.0
+	etincelles.initial_velocity_max = 0.0
+	etincelles.radial_accel_min = -13.0
+	etincelles.radial_accel_max = -10.0
+	etincelles.scale_amount_min = 0.5
+	etincelles.scale_amount_max = 1.2
+	etincelles.local_coords = true
+	var couleurs := Gradient.new()
+	couleurs.interpolation_mode = Gradient.GRADIENT_INTERPOLATE_CONSTANT
+	couleurs.offsets = PackedFloat32Array([0.0, 0.5])
+	couleurs.colors = PackedColorArray(
+		[fiche.couleur.lightened(0.25), fiche.couleur_bis.lightened(0.25)])
+	etincelles.color_initial_ramp = couleurs
+	var forme := QuadMesh.new()
+	forme.size = Vector2.ONE * 0.15
+	etincelles.mesh = forme
+	var materiau := MateriauxEffets.materiau_lumineux(MateriauxEffets.image_ronde(), Color.WHITE,
+		true, true)
+	materiau.vertex_color_use_as_albedo = true
+	GardeMateriaux.garder(materiau)
+	etincelles.material_override = materiau
+	etincelles.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	etincelles.position.y = 1.0
+	add_child(etincelles)

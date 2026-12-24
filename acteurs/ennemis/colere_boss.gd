@@ -192,8 +192,8 @@ func _rugir() -> void:
 	animation.tween_property(flash, "color:a", 0.0, 0.45).set_ease(Tween.EASE_OUT)
 	bord.modulate.a = 1.0
 	animation.tween_property(bord, "modulate:a", 0.0, DUREE_RUGISSEMENT)
-	_poser_une_onde(0.0)
-	_poser_une_onde(ECART_ONDES)
+	poser_une_onde(self, couleur, TAILLE_ONDE, 0.0)
+	poser_une_onde(self, couleur, TAILLE_ONDE, ECART_ONDES)
 	var poussiere := EffetPonctuel.creer(SCENE_POUSSIERE, boss.get_parent(),
 		boss.global_position + Vector3.UP * 0.3, 2.8, Color(0.55, 0.5, 0.45))
 	if poussiere != null:
@@ -214,13 +214,15 @@ func _lever_les_bras(modele: ModeleAnime) -> void:
 		modele.jouer_action(modele.description.anim_sort, 1.2)
 
 
-# Une onde de sa couleur, à plat sur le sol, qui s'étend et s'efface.
-func _poser_une_onde(attente: float) -> void:
+## Une onde de cette couleur, à plat sur le sol sous « parent », qui s'étend jusqu'à « taille »
+## mètres et s'efface (aussi pour les scènes des combinaisons, étape 541).
+static func poser_une_onde(parent: Node3D, sa_couleur: Color, taille: float,
+		attente: float) -> void:
 	var onde := MeshInstance3D.new()
 	var forme := PlaneMesh.new()
 	forme.size = Vector2.ONE
 	onde.mesh = forme
-	var materiau := MateriauxEffets.materiau_lumineux(MateriauxEffets.image_anneau(), couleur,
+	var materiau := MateriauxEffets.materiau_lumineux(MateriauxEffets.image_anneau(), sa_couleur,
 		true, false)
 	GardeMateriaux.garder(materiau)
 	onde.material_override = materiau
@@ -228,11 +230,11 @@ func _poser_une_onde(attente: float) -> void:
 	onde.position.y = 0.08
 	onde.scale = Vector3.ONE * 0.6
 	onde.visible = false
-	add_child(onde)
+	parent.add_child(onde)
 	var animation := onde.create_tween().set_ignore_time_scale(true)
 	animation.tween_interval(attente)
 	animation.tween_callback(onde.show)
-	animation.tween_property(onde, "scale", Vector3.ONE * TAILLE_ONDE, DUREE_ONDE) \
+	animation.tween_property(onde, "scale", Vector3.ONE * taille, DUREE_ONDE) \
 		.set_ease(Tween.EASE_OUT)
 	animation.parallel().tween_property(materiau, "albedo_color:a", 0.0, DUREE_ONDE)
 	animation.tween_callback(onde.queue_free)

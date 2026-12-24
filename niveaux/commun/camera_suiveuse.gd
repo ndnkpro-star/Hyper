@@ -54,6 +54,8 @@ var animation_zoom: Tween = null
 # Le PENCHANT (étape 526 : le plateau de l'Échiquier penche) : la caméra bascule de tant de degrés
 # autour de ce qu'elle suit, vers une vue plus de dessus (0 = normal).
 var penchant: float = 0.0
+# Le penchant où elle est en train d'aller (le même une fois arrivée).
+var penchant_voulu: float = 0.0
 var animation_penchant: Tween = null
 # Sa place et son orientation sans ce penchant.
 var decalage_droit: Vector3 = Vector3.ZERO
@@ -141,7 +143,8 @@ func _aller_au_zoom(facteur: float, duree: float) -> void:
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
-# La caméra de la scène bascule peu à peu de « degres », en « duree » secondes (0 = droite).
+# La caméra de la scène bascule peu à peu de « degres », en « duree » secondes (0 = droite ;
+# négatif : elle descend, pour voir un visage ou un geste, étape 541).
 static func pencher(depuis: Node, degres: float, duree: float) -> void:
 	var camera := depuis.get_viewport().get_camera_3d() as CameraSuiveuse
 	if camera != null:
@@ -149,6 +152,7 @@ static func pencher(depuis: Node, degres: float, duree: float) -> void:
 
 
 func _basculer(degres: float, duree: float) -> void:
+	penchant_voulu = degres
 	if animation_penchant != null:
 		animation_penchant.kill()
 		animation_penchant = null

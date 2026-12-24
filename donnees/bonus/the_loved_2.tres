@@ -7,9 +7,11 @@
 [ext_resource type="Resource" uid="uid://4l4v7awku2m1" path="res://donnees/bonus/the_loved.tres" id="5_the_loved"]
 [ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="6_feu"]
 [ext_resource type="Resource" uid="uid://bak0drucnkglq" path="res://donnees/elements/eau.tres" id="7_eau"]
+[ext_resource type="Resource" uid="uid://b6s30p0rnc5xg" path="res://donnees/combinaisons/the_loved.tres" id="9_scene"]
 
 [resource]
 script = ExtResource("1_script")
+scene_arrivee = ExtResource("9_scene")
 modele = ExtResource("4_modele")
 rayon_provocation = 8.0
 duree_provocation = 4.0

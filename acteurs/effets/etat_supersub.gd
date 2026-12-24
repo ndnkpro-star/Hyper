@@ -8,6 +8,8 @@ class_name EtatSupersub
 extends Node3D
 
 const NOM_NOEUD: StringName = &"EtatSupersub"
+# La petite scène qui se joue à ce moment-là (étape 541).
+const SCENE_COMBINAISON: SceneCombinaison = preload("res://donnees/combinaisons/supersub.tres")
 const COULEUR_FOUDRE: Color = Color(0.7, 0.6, 1.0)
 const COULEUR_VENT: Color = Color(0.7, 1.0, 0.85)
 const RAYON_ANNEAU: float = 1.3
@@ -87,6 +89,7 @@ func _commencer() -> void:
 	anneau.visible = true
 	set_physics_process(true)
 	ChiffreDegats.afficher_texte(joueur, "SUPERSUB !", COULEUR_FOUDRE, 64)
+	CinematiqueCombinaison.declencher(joueur, SCENE_COMBINAISON)
 
 
 func _intervalle_perte() -> float:

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SceneCombinaison" format=3 uid="uid://bgw8vibqydo4d"]
+
+[ext_resource type="Script" uid="uid://cqvb5gc027h25" path="res://systemes/effets/scene_combinaison.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+a_chaque_fois = false
+animation = "Combo_Njord"
+couleur = Color(0.3, 0.6, 1, 1)
+couleur_bis = Color(0.7, 1, 0.85, 1)
+titre = "Typhon mystique"
+phrase = "La mer se lève"
+biais = 20.0
+role = 0
+attente_max = 3.0

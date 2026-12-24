@@ -11,6 +11,8 @@ class_name EtatPlasma
 extends Node
 
 const NOM_NOEUD: StringName = &"EtatPlasma"
+# La petite scène qui se joue à ce moment-là (étape 541).
+const SCENE_COMBINAISON: SceneCombinaison = preload("res://donnees/combinaisons/plasma.tres")
 const COULEUR: Color = Color(1.0, 0.82, 0.25)
 ## Hauteur (m) d'où part le rayon (à peu près la poitrine du héros).
 const HAUTEUR_RAYON: float = 1.0
@@ -96,6 +98,7 @@ func _commencer() -> void:
 		LanceurSort.SCENE_ECLAT_LANCER, joueur.get_parent(),
 		joueur.global_position + Vector3(0.0, 1.0, 0.0), 2.0, COULEUR
 	)
+	CinematiqueCombinaison.declencher(joueur, SCENE_COMBINAISON)
 
 
 func _finir() -> void:

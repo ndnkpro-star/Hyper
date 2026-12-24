@@ -27,6 +27,8 @@ extends Resource
 ## Temps (s) pendant lequel l'ennemi qui l'a déclenchée ne peut plus la déclencher (0 = aucun).
 ## Ex. Tempête de fuego : 10 s (étape 255).
 @export var delai_par_ennemi: float = 0.0
+## La petite scène du héros quand elle a lieu (étape 541) ; vide : aucune.
+@export var scene_combinaison: SceneCombinaison
 
 
 # Essaie de déclencher la réaction sur « cible », que « coup » vient de toucher.
@@ -61,6 +63,7 @@ func essayer(cible: Ennemi, coup: Coup) -> bool:
 	effet.global_position = Vector3(pied.x, joueur.global_position.y, pied.z)
 	ChiffreDegats.afficher_texte(cible, nom + " !", statut_requis.couleur, 60)
 	Ressenti.quand_explosion()
+	CinematiqueCombinaison.declencher(joueur, scene_combinaison)
 	return true
 
 
