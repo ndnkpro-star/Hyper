@@ -241,11 +241,11 @@ func _construire_le_socle() -> void:
 	var devant := bas.z + 1.02
 	for bande: Array in [[1.0, 0.085, COULEUR_OR], [0.86, 0.1, TheatreLoterie.VELOURS]]:
 		var large := float(bande[0])
-		var haut := float(bande[1])
+		var epaisseur := float(bande[1])
 		var longueur := 2.1 - (1.0 - large)
 		etabli.boite(
 			Transform3D(Basis.IDENTITY, Vector3(0.0, 0.0, devant + longueur / 2.0)),
-			Vector3(large * 2.0, haut, longueur), bande[2] as Color
+			Vector3(large * 2.0, epaisseur, longueur), bande[2] as Color
 		)
 	FormesDecor.montrer(self, etabli.fermer(FormesDecor.materiau_toon(false)), true)
 

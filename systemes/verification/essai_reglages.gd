@@ -183,11 +183,12 @@ static func _resurgence_en_plein_coup(photographe: Node) -> void:
 	var vie := cible.points_de_vie.actuels
 	photographe._frapper("epee/croix")
 	await photographe._images(4)
-	await _appuyer_sur_le_sort(photographe, 1)
+	# (Godot ne voit un appui fait par le code qu'au pas suivant.)
+	await _appuyer_sur_le_sort(photographe, 3)
 	Input.action_release(&"sort")
 	var en_cours := joueur.combat.attaque_en_cours != null
 	var sources := photographe.get_tree().get_node_count_in_group(Resurgence.GROUPE)
-	await photographe._images(40)
+	await PhotosRessenti._suivre(photographe, "resurgence-plein-coup", [3, 10, 40])
 	print("ESSAI Résurgence en plein coup : coup toujours en cours ", en_cours, ", sources ", sources,
 		", dégâts du coup ", snappedf(vie - cible.points_de_vie.actuels, 0.1))
 
@@ -254,7 +255,8 @@ static func _le_maitre_d_armes(photographe: Node) -> void:
 	await PhotosRessenti._photo(photographe, "appui-long-inconnu")
 	print("ESSAI appui long : fenêtre ", _fiche(menu) != null, ", niveau 2 connu ",
 		NiveauxDeSort.deja_eu(sort.niveau_suivant))
-	_fiche(menu).fermer()
+	if _fiche(menu) != null:
+		_fiche(menu).fermer()
 	Progression.donnees.set_value(NiveauxDeSort.SECTION, NiveauxDeSort.CLE, PackedStringArray([
 		BOULE.niveau_suivant.resource_path, BOULE.niveau_suivant.niveau_suivant.resource_path]))
 	await PhotosRessenti._attendre(photographe, 0.2)
@@ -287,6 +289,8 @@ static func _appuyer_sur_une_carte(photographe: Node, menu: Node, duree: float) 
 	var lieu := carte.get_global_rect().position + Vector2(60.0, 40.0)
 	for appuye: bool in [true, false]:
 		var clic := InputEventMouseButton.new()
+		# (Comme un doigt : un vrai clic de souris ferait quitter le mode tactile.)
+		clic.device = InputEvent.DEVICE_ID_EMULATION
 		clic.button_index = MOUSE_BUTTON_LEFT
 		clic.pressed = appuye
 		clic.position = lieu

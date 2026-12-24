@@ -73,7 +73,7 @@ func _toucher(cible: Node3D, sens: Vector3) -> void:
 		return
 	if ennemi.etat == Ennemi.Etat.MORT or not ProjectionEnnemi.peut_projeter(ennemi):
 		return
-	ennemi.statuts.appliquer(statut_en_l_air)
+	ennemi.statuts.appliquer(statut_en_l_air, null)
 
 
 # Les anneaux d'air montent du sol l'un après l'autre en s'élargissant, et s'effacent en haut.
