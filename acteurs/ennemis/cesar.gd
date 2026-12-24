@@ -19,6 +19,8 @@ const DUREE_CHUTE: float = 0.8
 const DISTANCE_DE_FUITE: float = 9.0
 # La litière penche (degrés) du côté du porteur qui manque.
 const PENTE_LITIERE: float = 7.0
+# La litière cassée reste à terre ce temps (s), puis s'enfonce dans le sol.
+const DUREE_LITIERE_CASSEE: float = 6.0
 const COULEUR_MAT := Color(1.0, 0.82, 0.35)
 
 @export_group("Litière")
@@ -134,8 +136,30 @@ func _tomber_de_la_litiere() -> void:
 	modele.anim_touche = "Touche_a_pied"
 	modele_anime.changer_de_posture("Peur", "Course")
 	modele_anime.jouer_action(ANIM_CHUTE, DUREE_CHUTE)
-	# La litière reste un instant à terre, puis disparaît.
-	get_tree().create_timer(DUREE_CHUTE, false).timeout.connect(_montrer_l_objet.bind(LITIERE, false))
+	# (Juste avant la fin de sa chute : ensuite, ses animations n'ont plus de litière.)
+	get_tree().create_timer(DUREE_CHUTE * 0.93, false).timeout.connect(_laisser_la_litiere)
+
+
+# La litière cassée reste là où elle est tombée : une copie figée, qui ne le suit plus.
+func _laisser_la_litiere() -> void:
+	if etat == Etat.MORT or modele_anime == null or get_parent() == null:
+		return
+	var litiere := modele_anime.find_child(LITIERE, true, false) as MeshInstance3D
+	if litiere == null or litiere.mesh == null:
+		return
+	var copie := MeshInstance3D.new()
+	copie.mesh = litiere.mesh
+	if litiere.skin != null:
+		copie.mesh = litiere.bake_mesh_from_current_skeleton_pose()
+	for i in litiere.get_surface_override_material_count():
+		copie.set_surface_override_material(i, litiere.get_active_material(i))
+	get_parent().add_child(copie)
+	copie.global_transform = litiere.global_transform
+	litiere.visible = false
+	var disparition := copie.create_tween()
+	disparition.tween_interval(DUREE_LITIERE_CASSEE)
+	disparition.tween_property(copie, "position:y", copie.position.y - 2.0, 1.2)
+	disparition.tween_callback(copie.queue_free)
 
 
 # --- Fuir et ordonner --------------------------------------------------------------------------

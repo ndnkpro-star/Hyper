@@ -118,7 +118,7 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
 | Combo 2 | X | 2 × 9,5 | deux entailles croisées |
 | Combo 3 | (vide) | | À remplir chez le maître d'armes avec un coup débloqué |
 | Chargée | Tourbillon | 39 | Coup circulaire tout autour du personnage |
-| Spéciale | 🗡 Coup de grâce | 100 | il faut un ennemi **à terre** (projeté ou étourdi) : le héros saute sur lui, **peu importe la distance**, et lui plante l'épée dans le ventre. Personne à terre : la spéciale est rendue. Recharge 6 s (choix de Claude) |
+| Spéciale | 🗡 Coup de grâce | 100 | il faut un ennemi **à terre** (projeté ou étourdi) : le héros saute sur lui, **peu importe la distance**, et lui plante l'épée dans le ventre. Personne à terre : la spéciale est rendue. Recharge 2 s (demande du 24/12/2026 ; 6 s avant) |
 
 - **Coups à débloquer** (utilisations) : Demi-lune 30 (18 dégâts, l'épée passe au-dessus de la tête, **projette** à 3,5 m), Harpon de lame 80
   (14, lancée à **4 m** au bout d'une chaîne, **ramène** le 1er ennemi touché), Fente 160, **Fend-terre** 250 (34, saut périlleux avant, entaille de
@@ -139,7 +139,7 @@ l'estoc pouvait seulement « couper le combo » (réglage « Spéciale coupe com
 « Attaque spéciale (une au choix) », on choisit la spéciale de l'arme (sauvegardé, par arme) :
 | Spéciale (épée) | Effet | Recharge |
 |---|---|---|
-| 🗡 Coup de grâce (de base, étape 520 ; avant : l'Estoc) | saute sur un ennemi à terre et lui plante l'épée : 100 dégâts | 6 s |
+| 🗡 Coup de grâce (de base, étape 520 ; avant : l'Estoc) | saute sur un ennemi à terre et lui plante l'épée : 100 dégâts | 2 s |
 | 🧪 **Potion** | ne frappe pas : le héros boit une potion, **+50 PV** (éclat vert) | **1 min 30** depuis le 07/12/2026 (2 minutes depuis l'étape 225 ; avant : 50 coups qui touchent un ennemi ; 25 avant l'étape 216) |
 - La recharge **en coups** compte les coups de l'arme (combo et attaque chargée, projectiles compris) qui
   touchent un ennemi ; **un coup = un ennemi touché** (un coup qui touche 3 ennemis compte 3). Les sorts,

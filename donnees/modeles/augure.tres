@@ -5,7 +5,10 @@
 [resource]
 script = ExtResource("1_script")
 fichier = "res://modeles/creatures/augure.glb"
-moment_du_coup = 0.5
+moment_du_coup = 0.58
+moments_du_coup = {
+"Oiseaux": 0.45
+}
 anim_roulade = ""
 anim_touche = "Touche"
 anim_mort = "Mort"

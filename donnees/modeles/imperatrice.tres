@@ -5,7 +5,12 @@
 [resource]
 script = ExtResource("1_script")
 fichier = "res://modeles/creatures/imperatrice.glb"
+objets_caches = PackedStringArray("lance")
 moment_du_coup = 0.55
+moments_du_coup = {
+"Pouce_bas": 0.67,
+"Pouce_haut": 0.9
+}
 anim_roulade = ""
 anim_touche = "Touche"
 anim_mort = "Mort"

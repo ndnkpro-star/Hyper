@@ -8094,3 +8094,20 @@ le Pion gladiateur, la Tour en char, l'Augure, le Destrier, César et l'Impérat
 5. Pupitre → sort **Résurgence** : lance-le, puis **garde le bouton appuyé** sans sortir de l'eau. Glisse sous un ennemi, puis relâche.
 6. Pupitre → « Poser : **Loterie** » : approche-toi, les rideaux s'ouvrent ; parle au forain.
 7. En partie : bats tous les ennemis d'une salle. L'arc pâle autour de ton niveau se remplit pendant le combat ; les cartes arrivent à la fin.
+
+## Étapes 524 et 525 : le Coup de grâce en 2 s, et les vrais ennemis de l'Échiquier (24/12/2026)
+
+**Ce qu'on a fait** : la spéciale de l'épée revient en 2 s. Les six ennemis de l'Échiquier ont leurs modèles définitifs, faits par l'atelier 3D ; ils
+remplacent mes marionnettes. Leurs animations montrent ce qu'ils perdent : le bouclier arraché, l'étendard planté, la litière cassée.
+
+**Notions apprises**
+- **Garder les mêmes noms** : les fichiers de l'atelier portent les noms de mes modèles provisoires. Il a suffi de les remplacer, sans toucher aux scènes.
+- **La vitesse des pieds** : une animation de marche est faite pour une vitesse (ici 1,5 m/s). Si l'ennemi va plus vite, le jeu accélère l'animation
+  d'autant, sinon ses pieds glissent. C'est le réglage `vitesse_marche` de la fiche du modèle.
+- **Caler deux personnages** : les porteurs de César copient à chaque image l'instant de SON animation. Sans cela, ils finiraient par marcher à contretemps.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot (attends la fin de l'importation).
+2. F5 → hub → **salle d'essai** → pupitre → **visiter un monde** → **l'Échiquier**.
+3. Frappe un Pion avec une attaque **chargée** : son bouclier s'envole et tombe derrière lui.
+4. Avec l'épée, étourdis ou projette un ennemi, puis enchaîne deux **Coups de grâce** : le bouton revient en 2 s.

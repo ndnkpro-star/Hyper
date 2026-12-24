@@ -5,15 +5,15 @@
 [resource]
 script = ExtResource("1_script")
 fichier = "res://modeles/creatures/destrier.glb"
-moment_du_coup = 0.6
+moment_du_coup = 0.56
 anim_roulade = ""
 anim_touche = "Touche"
 anim_mort = "Mort"
 anim_repos = "Repos"
 anim_marche = "Marche"
 anim_course = "Galop"
-vitesse_marche = 2.4
-vitesse_course = 5.2
+vitesse_marche = 1.3
+vitesse_course = 5.4
 quatre_pattes = true
 anim_taille = "Ruade"
 anim_balayage = "Ruade"

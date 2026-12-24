@@ -1279,7 +1279,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   (`Statut.montre_sur_les_ennemis` faux = pas de texte). ENNEMIS (étapes 511 à 514) : base `PieceEchecs` (`camp` -1 = tiré à l'arrivée, `modele_noir`, `_avant_le_modele()`,
   `AnimationSonne`, `_sonner(duree)`) → `PionGladiateur`, `TourEnChar`, `Augure`, `Destrier`, `Cesar` ; `Imperatrice extends Boss` (mini-boss, a son propre `camp`).
   Toute nouvelle pièce, boss compris : une variable `camp`, et rien faire si `Camp.attend(self)`. `PionTombe` + `Relevement` = relever un pion ; `LumiereAuSol` = cercle ou croix.
-  Modèles PROVISOIRES (`outils/modeles/construire_ennemis_echiquier.py`) : l'atelier les remplace, mêmes noms de fichiers et d'animations. Pas de coop.
+  Modèles de l'atelier 3D (étape 525, réglages dans leurs `FICHE.md`) : `DescriptionModele.moments_du_coup` = { animation : moment où elle porte } quand
+  un ennemi a plusieurs attaques ; leurs animations `Brise` / `Tombe` / `Chute` montrent elles-mêmes l'objet perdu par terre : ne le cacher qu'à la fin
+  (`bouclier_a_terre`, `etendard_a_terre`, `Cesar._laisser_la_litiere()`). Pas de coop.
 - Personnages du hub en 3D (étape 479) : `ModelePnj` (`acteurs/pnj/modele_pnj.gd`) pose la fiche d'une tenue sur un PNJ et le tourne vers le
   héros proche. Photos de toutes les tenues : `-- --photos --tenues` (`systemes/verification/photos_tenues.gd`, workflow `photos.yml`).
 - Héros touché (étape 484) : `EffetTouche` (`interface/effet_touche.gd` + `.gdshader`, 1er nœud du HUD, donc sous le reste), branché sur

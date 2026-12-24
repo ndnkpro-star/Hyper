@@ -396,11 +396,12 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 509 : un nouveau monde en construction, **l'Échiquier** (arène en ruine, sol en échiquier cassé, 8 salles), à visiter depuis la salle d'essai.
   - [x] Étape 515 : son décor définitif, 39 pièces faites par l'atelier 3D (elles remplacent celles du jeu).
   - [x] Étape 510 : sa règle, « chacun son tour ».
-  - [x] Étapes 511 à 514 : ses six ennemis (Pion, Tour, Augure, Destrier, Impératrice, César), avec des modèles provisoires.
-  - [ ] Leurs vrais modèles, quand l'atelier 3D les livrera.
+  - [x] Étapes 511 à 514 : ses six ennemis (Pion, Tour, Augure, Destrier, Impératrice, César).
+  - [x] Étape 525 : leurs vrais modèles, faits par l'atelier 3D.
   - [ ] Ses deux boss (les Deux Mains, Gambit), puis sa place dans la partie (3e monde, tiré au sort avec la Crypte).
   - [ ] Leur difficulté (à régler en jouant) et la coop.
   - [x] Étape 517 : l'expérience à la fin de la salle, ralenti final de 1 s, dégâts à la couleur de l'élément, réglages (Aimant brutal, Pied volant, Ruée d'orage...).
+  - [x] Étape 524 : le Coup de grâce se recharge en 2 s.
   - [x] Étape 518 : trois objets (Dernière étincelle, La buveuse, Sillage d'écume) et l'Essence de poursuite refaite.
   - [x] Étape 519 : la Loterie devient un spectacle (rideaux, projecteurs, roue dorée).
   - [x] Étape 520 : l'épée refaite (6 nouveaux coups, spéciale Coup de grâce) ; un ennemi étourdi tombe à terre.

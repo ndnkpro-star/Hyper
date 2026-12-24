@@ -1,8 +1,9 @@
 # pion_gladiateur.gd
 # Le PION GLADIATEUR (l'Échiquier, étape 511) : un glaive, et un GRAND BOUCLIER.
 # - Tant qu'il l'a, les coups ne lui font rien (« Bloqué ») : seule une attaque CHARGÉE ou SPÉCIALE
-#   passe et le BRISE (il est alors Groggy). Il en reprend un « delai_nouveau_bouclier » s plus
-#   tard. Sonné, ou en portant la litière de César, il n'est pas protégé.
+#   passe et le BRISE (il est alors Groggy, le bouclier à terre). Il en reprend un
+#   « delai_nouveau_bouclier » s plus tard. Sonné, ou en portant la litière de César, il n'est
+#   pas protégé.
 # - Avec son bouclier, il SAUTE DEVANT UN ALLIÉ visé par un tir du héros et le prend à sa place
 #   (l'Augure d'abord), même quand il attend son tour.
 # - L'Augure et l'Impératrice peuvent le relever une fois (voir pion_tombe.gd).
@@ -11,8 +12,10 @@ extends PieceEchecs
 
 const BOUCLIER: String = "bouclier"
 const GLAIVE: String = "glaive"
-const ANIM_GARDE: String = "Garde"
+const ANIM_GARDE: String = "Garde_repos"
+const ANIM_MARCHE: String = "Marche"
 const ANIM_PORTE: String = "Porte"
+const ANIM_PORTE_REPOS: String = "Porte_repos"
 const ANIM_RELEVE: String = "Releve"
 const COULEUR_BOUCLIER := Color(0.86, 0.8, 0.68)
 # « Bloqué » n'est écrit qu'une fois par INTERVALLE_BLOQUE s ; il recule d'une part du coup.
@@ -37,6 +40,8 @@ const DUREE_SAUT_MIN: float = 0.12
 @export var portee_saut: float = 4.8
 
 var a_son_bouclier: bool = true
+## Arraché, il reste par terre à côté de lui tant qu'il est sonné (son animation l'y pose).
+var bouclier_a_terre: bool = false
 var temps_sans_bouclier: float = 0.0
 var temps_avant_bloque: float = 0.0
 var temps_avant_saut: float = 1.0
@@ -71,6 +76,8 @@ func _physics_process(delta: float) -> void:
 		_porter_la_litiere(delta)
 		return
 	temps_avant_saut = maxf(temps_avant_saut - delta, 0.0)
+	if bouclier_a_terre and not statuts.est_immobilise():
+		_faire_disparaitre_le_bouclier()
 	if not a_son_bouclier and etat == Etat.POURSUITE and temps_apparition <= 0.0:
 		temps_sans_bouclier -= delta
 		if temps_sans_bouclier <= 0.0:
@@ -115,6 +122,7 @@ func _bloquer(coup: Coup) -> void:
 
 func _briser_le_bouclier() -> void:
 	a_son_bouclier = false
+	bouclier_a_terre = true
 	temps_sans_bouclier = delai_nouveau_bouclier
 	temps_de_saut = 0.0
 	_montrer_son_equipement()
@@ -125,23 +133,34 @@ func _briser_le_bouclier() -> void:
 	_sonner(STATUT_GROGGY.duree)
 
 
+# Il n'est plus sonné : le bouclier brisé, par terre derrière lui, part en poussière.
+func _faire_disparaitre_le_bouclier() -> void:
+	bouclier_a_terre = false
+	_montrer_son_equipement()
+	EffetPonctuel.creer(SCENE_POUSSIERE, get_parent(),
+		global_position - direction_regard() * 0.9 + Vector3.UP * 0.2, 0.8, COULEUR_BOUCLIER)
+
+
 func _reprendre_un_bouclier() -> void:
 	a_son_bouclier = true
+	bouclier_a_terre = false
 	_montrer_son_equipement()
 	EffetPonctuel.creer(SCENE_POUSSIERE, get_parent(), global_position + Vector3.UP * 0.9, 0.9,
 		COULEUR_BOUCLIER)
 
 
-# Ce qu'il a dans les mains ; caché derrière son bouclier, il avance en garde.
+# Ce qu'il a dans les mains ; à l'arrêt, il se cache derrière son bouclier.
 func _montrer_son_equipement() -> void:
-	_montrer_l_objet(BOUCLIER, a_son_bouclier and porte_pour == null)
+	_montrer_l_objet(BOUCLIER, (a_son_bouclier or bouclier_a_terre) and porte_pour == null)
 	_montrer_l_objet(GLAIVE, porte_pour == null)
 	if modele_anime == null:
 		return
 	if porte_pour != null:
-		modele_anime.changer_de_posture(ANIM_PORTE, ANIM_PORTE)
+		modele_anime.changer_de_posture(ANIM_PORTE_REPOS, ANIM_PORTE)
+	elif a_son_bouclier:
+		modele_anime.changer_de_posture(ANIM_GARDE, ANIM_MARCHE)
 	else:
-		modele_anime.changer_de_posture("", ANIM_GARDE if a_son_bouclier else "")
+		modele_anime.changer_de_posture()
 
 
 # --- Sauter devant un allié ------------------------------------------------------------------
@@ -234,6 +253,7 @@ func lacher_la_litiere() -> void:
 		remove_collision_exception_with(porte_pour)
 	porte_pour = null
 	a_son_bouclier = false
+	bouclier_a_terre = false
 	temps_sans_bouclier = 3.0
 	velocity = Vector3.ZERO
 	recul = Vector3.ZERO
@@ -270,13 +290,21 @@ func _mourir() -> void:
 	porte_pour = null
 	if not releve:
 		PionTombe.poser(self)
+	bouclier_a_terre = false
+	_montrer_son_equipement()
 	super()
 	if is_instance_valid(cesar):
 		cesar.perdre_un_porteur(self)
 
 
-# À l'arrêt sous la litière : il ne marche pas sur place.
+# Sous la litière, il marche au pas de César : leurs deux animations durent autant, on les cale.
 func _animer_modele(teinte: Color) -> void:
 	super(teinte)
-	if porte_pour != null and Vector2(velocity.x, velocity.z).length() < 0.15:
-		modele_anime.figer(ANIM_PORTE, 0.0, 0.2)
+	if not is_instance_valid(porte_pour) or porte_pour.modele_anime == null:
+		return
+	var pas := porte_pour.modele_anime.lecteur
+	var le_sien := modele_anime.lecteur
+	if pas == null or le_sien == null or pas.current_animation != ANIM_MARCHE \
+			or le_sien.current_animation != ANIM_PORTE:
+		return
+	modele_anime.suivre_a_distance(ANIM_PORTE, pas.current_animation_position, pas.speed_scale)

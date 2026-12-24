@@ -26,6 +26,8 @@ extends Resource
 ## Le moment où le coup porte dans les animations d'attaque (0,4 = aux 40 % de l'animation) :
 ## sert à caler l'animation sur le moment où l'attaque touche vraiment.
 @export_range(0.1, 0.9) var moment_du_coup: float = 0.4
+## Les animations dont le coup porte à un AUTRE moment : { nom de l'animation : moment }.
+@export var moments_du_coup: Dictionary = {}
 ## Les objets du modèle à cacher avec une arme : { identifiant de l'arme : noms des objets }.
 ## Par défaut (étape 417) : les boucliers des chevaliers KayKit, cachés avec le Taijutsu
 ## (mains nues).

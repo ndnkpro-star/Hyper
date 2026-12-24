@@ -35,6 +35,12 @@ func suivre(statuts: Statuts, modele: ModeleAnime, delta: float) -> void:
 		temps += delta
 		if temps >= duree_entree * 0.95:
 			modele.jouer_en_boucle(boucle, duree_boucle, 0.25)
+		elif modele.action != entree and modele.a_l_animation(entree) and not modele.est_mort:
+			# Un autre coup l'a coupée : elle reprend où elle en était (ce qu'il a perdu ne revient
+			# pas dans ses mains).
+			modele.jouer_action(entree, duree_entree)
+			modele.lecteur.seek(
+				modele.lecteur.get_animation(entree).length * temps / duree_entree, true)
 	elif en_cours:
 		modele.arreter_action()
 	en_cours = sonne

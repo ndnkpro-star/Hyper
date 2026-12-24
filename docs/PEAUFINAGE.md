@@ -622,7 +622,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
     un vrai téléphone : les petits textes se lisent-ils bien ? Les graisses et les tailles se règlent dans `outils/polices/preparer_polices.py`.
   - **L'image du Siphon** (🌑) est sombre sur un fond sombre.
 - **Lot du 24/12/2026 (étapes 517 à 522)**, chiffres de Claude à régler en jouant :
-  - **Coup de grâce** : recharge de 6 s. L'objet « Coup de grâce » (dégâts × 2 sur les étourdis) porte le même nom : en renommer un ?
+  - **Coup de grâce** : recharge de 2 s (demande du 24/12/2026). L'objet « Coup de grâce » (dégâts × 2 sur les étourdis) porte le même nom : en renommer un ?
   - **Épée sans étourdissement** : le Coup de pommeau retiré, l'épée seule n'étourdit plus (foudre, sorts, objets ou projections pour le Coup de grâce).
   - **Foo fighter** : 355 dégâts sans bonus (dont 189 au dernier coup), et toutes les cartes de l'attaque chargée comptent : trop fort plus tard ?
   - **Flaque** : intouchable pendant toute la source (8 à 10 s) : trop sûr contre un boss ?

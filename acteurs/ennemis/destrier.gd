@@ -34,6 +34,8 @@ const HAUTEUR_DU_SAUT: float = 1.5
 @export_group("")
 
 var a_son_etendard: bool = true
+## Arraché, il reste planté à côté de lui tant qu'il est sonné (son animation l'y plante).
+var etendard_a_terre: bool = false
 var temps_sans_etendard: float = 0.0
 var temps_avant_aura: float = 0.0
 var anneau: AnneauEtendard = null
@@ -81,10 +83,16 @@ func _physics_process(delta: float) -> void:
 # --- L'étendard --------------------------------------------------------------------------------
 
 func _porter_l_etendard(delta: float) -> void:
+	if etendard_a_terre and not statuts.est_immobilise():
+		etendard_a_terre = false
+		_montrer_l_objet(ETENDARD, false)
+		EffetPonctuel.creer(SCENE_POUSSIERE, get_parent(), global_position + Vector3.UP * 0.6, 1.2,
+			COULEUR_ETENDARD)
 	if not a_son_etendard:
 		temps_sans_etendard -= delta
 		if temps_sans_etendard <= 0.0 and etat == Etat.POURSUITE:
 			a_son_etendard = true
+			etendard_a_terre = false
 			_montrer_l_objet(ETENDARD, true)
 			ChiffreDegats.afficher_texte(self, "Étendard relevé !", COULEUR_ETENDARD)
 	anneau.visible = a_son_etendard
@@ -108,7 +116,7 @@ func _perdre_l_etendard() -> void:
 	a_son_etendard = false
 	temps_sans_etendard = delai_etendard
 	anneau.visible = false
-	_montrer_l_objet(ETENDARD, false)
+	etendard_a_terre = true
 	EffetPonctuel.creer(SCENE_POUSSIERE, get_parent(), global_position + Vector3.UP * 1.4, 1.4,
 		COULEUR_ETENDARD)
 	ChiffreDegats.afficher_texte(self, "Étendard à terre !", COULEUR_ETENDARD)

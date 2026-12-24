@@ -13,8 +13,8 @@ const SANS_DEFENSE: Statut = preload("res://donnees/statuts/sans_defense.tres")
 const PETITES_CHOSES: String = "res://modeles/effets/petites_echiquier.glb"
 const MATIERE: Material = preload("res://acteurs/projectiles/matiere_lumiere.tres")
 const NOMBRE_DE_LANCES: int = 8
-## Les lances tournent en rayons autour de ce point, derrière elle.
-const CENTRE_COURONNE := Vector3(0.0, 2.05, 0.55)
+## Les lances tournent en rayons autour de ce point : le milieu de son cercle d'or.
+const CENTRE_COURONNE := Vector3(0.0, 2.12, 0.68)
 const RAYON_COURONNE: float = 1.25
 const TAILLE_LANCE: float = 0.62
 const TOURS_COURONNE: float = 0.06

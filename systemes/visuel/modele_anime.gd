@@ -367,7 +367,6 @@ func jouer_attaque(attaque: Attaque, vitesse_attaque: float = 1.0) -> void:
 		return
 	var moment := attaque.duree_preparation + attaque.duree_active / 2.0
 	var rythme := maxf(vitesse_attaque, 0.01)
-	var duree := moment / description.moment_du_coup / rythme
 	# Un coup répété tant que le bouton est tenu (la Rafale) : son animation tourne en boucle, un
 	# tour par phase active (étape 422), jusqu'à la fin de la récupération.
 	if attaque.repetee_tant_que_tenue and a_l_animation(attaque.animation):
@@ -378,7 +377,8 @@ func jouer_attaque(attaque: Attaque, vitesse_attaque: float = 1.0) -> void:
 	var nom := attaque.animation
 	if not a_l_animation(nom):
 		nom = description.animation_du_geste(attaque.geste_reel())
-	jouer_action(nom, duree)
+	var part := float(description.moments_du_coup.get(nom, description.moment_du_coup))
+	jouer_action(nom, moment / part / rythme)
 
 
 # Il apparaît : son animation d'apparition (ex. un squelette qui sort de terre), sinon

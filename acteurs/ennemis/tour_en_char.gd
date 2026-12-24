@@ -172,5 +172,5 @@ func _animer_modele(teinte: Color) -> void:
 		etat_anime = Etat.PREPARATION
 		attaque_animee = attaque
 	elif etat == Etat.ACTIVE:
-		modele_anime.jouer_en_boucle(ANIM_CHARGE, 0.4, 0.15)
+		modele_anime.jouer_en_boucle(ANIM_CHARGE, 0.26, 0.15)
 	super(teinte)
