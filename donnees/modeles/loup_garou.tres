@@ -6,8 +6,13 @@
 script = ExtResource("1_script")
 fichier = "res://modeles/creatures/loup_garou.glb"
 echelle = 1.57
+moments_du_coup = {
+"Loup_Saut_Griffe": 0.474
+}
 vitesse_marche = 4.0
 vitesse_course = 9.3
+anim_course_droite = "Loup_Course_Droite"
+anim_course_gauche = "Loup_Course_Gauche"
 anim_invocation = "Cheer"
 anim_taille = "Unarmed_Melee_Attack_Punch_A"
 anim_balayage = "2H_Melee_Attack_Slice"

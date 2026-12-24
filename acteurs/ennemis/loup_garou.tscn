@@ -81,6 +81,7 @@ duree_recuperation = 0.8
 avancee = 20.0
 facteur_deplacement = 0.0
 couleur = Color(1, 0.2, 0.1, 1)
+animation = "Loup_Saut_Griffe"
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_loup_garou"]
 radius = 1.05

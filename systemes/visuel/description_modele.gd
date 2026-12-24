@@ -64,6 +64,10 @@ extends Resource
 ## Vitesse (m/s) à laquelle l'animation de course est jouée à vitesse normale (taille 1).
 @export var vitesse_course: float = 6.0
 @export var anim_roulade: String = "Dodge_Forward"
+## Sa course en cercle autour de sa proie (Boss.attaque_course), en boucle : la proie à sa DROITE,
+## puis à sa GAUCHE (vide = sa course normale). Ex. le Loup-garou (étape 537).
+@export var anim_course_droite: String = ""
+@export var anim_course_gauche: String = ""
 ## Vrai : en course, le buste se penche et les bras partent tendus vers l'arrière
 ## (CourseBrasEnArriere, par-dessus l'animation de course ; tenue Ninja de l'ombre, étape 249).
 @export var course_bras_en_arriere: bool = false

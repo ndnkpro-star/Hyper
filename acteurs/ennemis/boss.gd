@@ -22,6 +22,8 @@ extends Ennemi
 
 # La course du loup : il bondit dès que le joueur est à moins de 1 m du bord de sa ligne.
 const MARGE_LIGNE_RUEE: float = 1.0
+# Un tour de son animation de course en cercle (s), à sa vitesse normale (Vitesse Course).
+const DUREE_TOUR_COURSE: float = 0.467
 
 ## Attaque utilisée quand le joueur est proche.
 @export var attaque_balayage: Attaque
@@ -503,6 +505,7 @@ func _courir_en_cercle() -> void:
 	pas.y = 0.0
 	if pas.length() > 0.01:
 		_regarder_vers(pas)
+	_jouer_la_course(vitesse)
 	# On le place directement : il court par-dessus tout (comme un loup qui bondit).
 	global_position = Vector3(voulu.x, global_position.y, voulu.z)
 	# Assez couru, et le joueur est sur la ligne : il s'arrête et prépare sa ruée.
@@ -510,6 +513,17 @@ func _courir_en_cercle() -> void:
 	var sur_le_cercle := absf(rayon_actuel - rayon_course) < 0.5
 	if temps_dans_etat >= duree_course_tiree and sur_le_cercle and _joueur_sur_la_ligne():
 		_changer_etat(Etat.RECUPERATION)
+
+
+# Son modèle court la tête tournée vers le centre du cercle, donc vers sa proie : à sa droite ou à
+# sa gauche selon le sens. Redemandée à chaque pas, la boucle ne repart pas du début.
+func _jouer_la_course(vitesse: float) -> void:
+	if modele_anime == null:
+		return
+	var nom := modele.anim_course_droite if sens_course > 0.0 else modele.anim_course_gauche
+	if modele_anime.a_l_animation(nom):
+		var tour := DUREE_TOUR_COURSE * vitesse_course / maxf(vitesse, 0.1)
+		modele_anime.jouer_en_boucle(nom, tour, 0.2)
 
 
 # Le joueur est-il sur la ligne que la ruée va parcourir (du boss, à travers le centre) ?
