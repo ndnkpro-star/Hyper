@@ -402,6 +402,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 527 : son 2e boss, **Gambit, la boîte affamée** (modèle de l'atelier 3D ; gueule, langue, pions crachés, le livre).
   - [x] Étape 528 : sa place dans la partie : le 3e monde est la Crypte ou l'Échiquier, au hasard.
   - [ ] Leur difficulté (à régler en jouant) et la coop.
+  - [x] Étapes 529 à 534 : 2e lot du 24/12/2026 : épée (Coup de grâce, harpon, vrille ; Fente et Retraite retirées), Résurgence (eau visible, pendant un
+    combo), tapis de la Loterie, niveaux de sort jamais sautés, Fouet de l'Osa niv. 2 et 3, appui long chez le maître d'armes, Toupie céleste.
   - [x] Étape 517 : l'expérience à la fin de la salle, ralenti final de 1 s, dégâts à la couleur de l'élément, réglages (Aimant brutal, Pied volant, Ruée d'orage...).
   - [x] Étape 524 : le Coup de grâce se recharge en 2 s.
   - [x] Étape 518 : trois objets (Dernière étincelle, La buveuse, Sillage d'écume) et l'Essence de poursuite refaite.

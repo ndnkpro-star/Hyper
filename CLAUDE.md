@@ -516,7 +516,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   dans `donnees/bonus/catalogue_sorts.tres` (pupitre), + un `Deblocage` et son exploit.
 - Typhon mystique (Njord) : `AmeliorationTyphon` (réglages ; `appliquer()` ajoute au joueur le nœud
   `TyphonMystique`, `acteurs/effets/typhon_mystique.gd`, `TyphonMystique.de(noeud)` ; Typhon 2 et 3 = même classe,
-  la dernière carte prise règle : `acceleration_par_statut`, `taille_orbes` lu par `OrbeEau._ready()`, `orbes_max` (étape 278 : 6, 12,
+  la dernière carte prise règle : `acceleration_par_statut`, `taille_orbes` lu par `OrbeEau._ready()`, `orbes_max` (9, 18,
   0 = sans limite ; les plus proches d'abord)), branché sur les signaux `LanceurSort.sort_lance`
   (tout sort lancé) et `Statuts.statut_applique` (Vent arrière reçu = +1 s). Orbe capturée :
   `OrbeEau.capturer()` / `liberer()` / `capturee` (ni usure, ni soin, ni coup, ni `exploser`).
@@ -1344,6 +1344,16 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Essai de tout ce lot en vrai : `-- --photos --nouveautes` (`EssaiNouveautes`, lignes « ESSAI » du journal, + `PhotosNouveautes`) ; une seule séance :
   `gh api -X POST repos/<dépôt>/actions/workflows/photos.yml/dispatches -f ref=main -f 'inputs[quoi]=--monde 0 --nouveautes'`.
   Animations commandées à l'atelier : `docs/ANIMATIONS_EPEE.md`.
+- 2e lot du 24/12/2026 (étapes 529 à 534, règles dans DESIGN.md) :
+  `TechniqueVrille` (Saut en vrille : la dernière frappe projette) ; `TechniqueHarpon.proie` = `ProjectionEnnemi.dernier_projete()` d'abord ; Fente et
+  Retraite tranchante RETIRÉES. `Resurgence.prend_le_bouton()` ne regarde plus les utilisations (dans l'eau = flaque) ; son dessin = `SourceResurgence`
+  (`acteurs/sorts/source_resurgence.gd` + `.gdshader`). `Hud._proposer_niveau()` : le niveau traité = `experience.niveau - niveaux_en_attente`, le sort
+  s'améliore dès que `niveau >= 10 × niveau_sort` (jamais d'égalité : on peut gagner plusieurs niveaux d'un coup). `Hud.DELAI_AVANT_CHOIX` 0,45 /
+  `DELAI_ENTRE_DEUX_CHOIX` 0,25 ; `hud.gd` est à 998 lignes. Tout sort a 3 niveaux (aussi le Fouet de l'Osa) : un nouveau sort aussi.
+  `NiveauxDeSort` (`systemes/progression/niveaux_de_sort.gd`, static : `noter()` appelé par `LanceurSort`, `deja_eu()` ; seulement en partie) ;
+  `FicheSort.ouvrir(menu, sort, decrire)` (niveaux 2 et 3, « ??? ») ; `CarteChoix.appui_long_actif` + signal `appui_long` (appui, clic droit, touche du
+  sort). `ShurikenToupie extends ShurikenRevenant` (Toupie céleste, `donnees/armes/jet/toupie_celeste.tres`) : arrêt au bout de l'aller, statut « En
+  l'air ». Tout ce qui est posé au sol dans le monde 1 passe au-dessus de ses dalles (5 cm). Essai en vrai : `-- --photos --reglages` (`EssaiReglages`).
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
   « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`

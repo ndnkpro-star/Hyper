@@ -8137,3 +8137,29 @@ ou l'Échiquier, tiré au hasard à chaque partie.
 6. Mets un pion entre elle et toi quand sa langue part : c'est lui qu'elle avale.
 7. À la moitié de sa vie, elle devient un **livre** : va du côté qui n'est pas rouge, puis change de côté.
 8. En partie : lance plusieurs parties. Après le Glacier, tu arrives tantôt dans la Crypte, tantôt à l'Échiquier.
+
+## Étapes 529 à 534 : l'épée plus vive, une eau vivante et la Toupie céleste (24/12/2026)
+
+**Ce qu'on a fait** : le Coup de grâce, le harpon et le Saut en vrille sont refaits ; la Résurgence a une vraie eau et se lance au milieu d'un combo ;
+le maître d'armes montre les niveaux 2 et 3 d'un sort quand on reste appuyé dessus ; l'arme de jet a un nouveau coup, la Toupie céleste.
+
+**Notions apprises**
+- **Un bug caché par un autre changement** : l'amélioration du sort était proposée « quand le niveau EST 10 ». Depuis que l'expérience arrive d'un bloc à la
+  fin de la salle, on peut passer de 9 à 11 : le 10 n'est jamais vu. La règle est devenue « quand le niveau est AU MOINS 10 et que le sort n'a pas
+  encore son niveau 2 ». Comparer avec `>=` résiste mieux aux sauts qu'une égalité.
+- **Hériter pour n'écrire que la différence** : la Toupie céleste `extends ShurikenRevenant` (la Lune revenante). Elle sait déjà partir et revenir ; on n'a
+  écrit que l'arrêt au milieu. `super._faire_demi_tour()` appelle la version du parent quand c'est l'heure de rentrer.
+- **L'appui long** : quand le doigt se pose, on lance un petit compte à rebours (0,42 s). S'il est toujours là, au même endroit, c'est un appui long ;
+  s'il a bougé, il fait défiler la liste ; s'il est parti avant, c'est un choix.
+- **Deux surfaces au même endroit clignotent** : le tapis de la Loterie et les dalles étaient presque à la même hauteur ; la carte graphique ne savait pas
+  laquelle dessiner devant (« z-fighting »). Le tapis est maintenant épais et passe nettement au-dessus.
+- **Une eau faite de formules** : le dessin de la source est un petit programme (shader) qui mélange des vagues rondes et des reflets qui bougent. Aucune
+  image, une seule forme : ce n'est presque rien pour le téléphone.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot (attends la fin de l'importation).
+2. F5 → hub → **maître d'armes** → onglet **Sorts** : reste appuyé (ou clic droit) sur un sort. Les niveaux jamais obtenus affichent « ??? ».
+3. **Salle d'essai**, épée : mets le Harpon après un coup qui projette ; il va chercher l'ennemi projeté. Puis la spéciale sur un ennemi à terre.
+4. Pupitre → sort **Résurgence** : lance-le au milieu d'un combo. Dans l'eau, garde le bouton appuyé ; change son niveau avec le pupitre (5 m, 7 m).
+5. Arme de jet : la **Toupie céleste** se débloque après 200 utilisations (3 m, 1 s sur place, puis elle revient).
+6. En partie : finis une salle en gagnant deux niveaux ; les choix s'enchaînent vite, et aux niveaux 10 et 20 ton sort s'améliore toujours.

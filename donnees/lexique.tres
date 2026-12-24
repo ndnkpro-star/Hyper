@@ -215,7 +215,7 @@ script = ExtResource("2_entree")
 categorie = "Personnages du hub"
 titre = "Le maître d'armes"
 icone = "⚔"
-texte = "Choisis ton arme, compose ton combo (les coups se débloquent en jouant ; un coup jamais obtenu s'affiche « ??? »), choisis ton attaque spéciale (pour l'épée : le Coup de grâce ou la Potion ; pour l'arme de jet : le Piège à kunai ou la Substitution ; pour le Taijutsu : la Marque de rappel, le Foo fighter ou la Poursuite lunaire) et ton sort de départ. Un « ! » au-dessus de lui (et « ⚔ ! » en haut à droite) : un nouveau coup t'attend."
+texte = "Choisis ton arme, compose ton combo (les coups se débloquent en jouant ; un coup jamais obtenu s'affiche « ??? »), choisis ton attaque spéciale (pour l'épée : le Coup de grâce ou la Potion ; pour l'arme de jet : le Piège à kunai ou la Substitution ; pour le Taijutsu : la Marque de rappel, le Foo fighter ou la Poursuite lunaire) et ton sort de départ. RESTE APPUYÉ sur un sort pour voir ce qu'il fait aux niveaux 2 et 3 (« ??? » : tu ne les as encore jamais eus). Un « ! » au-dessus de lui (et « ⚔ ! » en haut à droite) : un nouveau coup t'attend."
 
 [sub_resource type="Resource" id="Entree_28"]
 script = ExtResource("2_entree")
@@ -378,14 +378,14 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Typhon mystique"
 icone = "🌀"
-texte = "Carte des 💧💨 Njord. Quand tu lances ton sort (n'importe lequel) et qu'il y a au moins une orbe d'eau sur le terrain, les orbes d'eau volent vers toi et tourbillonnent autour de toi (un tour par seconde) : 6 au plus (les plus proches de toi), 12 avec Typhon mystique 2, toutes avec Typhon mystique 3. Chaque orbe inflige 5 dégâts à chaque ennemi qu'elle touche, une fois par tour (10 avec Typhon mystique 3). Pendant le typhon, les orbes sont indestructibles : elles ne soignent pas, ne s'évaporent pas et n'explosent pas. Durée : 3 s, +1 s par Vent arrière que tu portes au lancer, puis +1 s à chaque nouveau Vent arrière reçu pendant le typhon. À la fin, les orbes restent là où elles sont et reprennent leur vie normale."
+texte = "Carte des 💧💨 Njord. Quand tu lances ton sort (n'importe lequel) et qu'il y a au moins une orbe d'eau sur le terrain, les orbes d'eau volent vers toi et tourbillonnent autour de toi (un tour par seconde) : 9 au plus (les plus proches de toi), 18 avec Typhon mystique 2, toutes avec Typhon mystique 3. Chaque orbe inflige 5 dégâts à chaque ennemi qu'elle touche, une fois par tour (10 avec Typhon mystique 3). Pendant le typhon, les orbes sont indestructibles : elles ne soignent pas, ne s'évaporent pas et n'explosent pas. Durée : 3 s, +1 s par Vent arrière que tu portes au lancer, puis +1 s à chaque nouveau Vent arrière reçu pendant le typhon. À la fin, les orbes restent là où elles sont et reprennent leur vie normale."
 
 [sub_resource type="Resource" id="Entree_66"]
 script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Typhon mystique 2 et 3"
 icone = "🌀"
-texte = "Cartes des 💧💨 Njord, après Typhon mystique. Typhon mystique 2 (Njord niveau 3) : jusqu'à 12 orbes, et pendant le typhon, tes orbes d'eau tournent 15 % plus vite pour chaque Vent arrière que tu portes (+45 % avec 3). Typhon mystique 3 (après le 2, Njord niveau 5) : plus de limite d'orbes, tes orbes d'eau sont 50 % plus grosses, tout le temps, et pendant le typhon chacune inflige 10 dégâts par tour au lieu de 5."
+texte = "Cartes des 💧💨 Njord, après Typhon mystique. Typhon mystique 2 (Njord niveau 3) : jusqu'à 18 orbes, et pendant le typhon, tes orbes d'eau tournent 15 % plus vite pour chaque Vent arrière que tu portes (+45 % avec 3). Typhon mystique 3 (après le 2, Njord niveau 5) : plus de limite d'orbes, tes orbes d'eau sont 50 % plus grosses, tout le temps, et pendant le typhon chacune inflige 10 dégâts par tour au lieu de 5."
 
 [sub_resource type="Resource" id="Entree_67"]
 script = ExtResource("2_entree")
@@ -462,7 +462,7 @@ script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Fouet de l'Osa"
 icone = "🌟"
-texte = "Le sort neutre (à choisir chez le maître d'armes, onglet Sorts, ⭐ Neutre ; débloqué chez la Collectionneuse) : à chaque lancer, tu te soignes de 10 % de ta vie maximum, puis pendant 7 s tu attaques 10 % plus vite, tu te déplaces 10 % plus vite et tes coups font 10 % de dégâts en plus. Tous tes alliés présents (Buddy...) reçoivent le même bonus et sont soignés de 10 % de LEUR vie maximum (et quand Buddy Agilité le lance, toi aussi). En coop, tes coéquipiers à moins de 10 m de toi le reçoivent aussi (bonus et soin de 10 % de LEUR vie). Recharge : 30 s."
+texte = "Le sort neutre (à choisir chez le maître d'armes, onglet Sorts, ⭐ Neutre ; débloqué chez la Collectionneuse) : à chaque lancer, tu te soignes de 10 % de ta vie maximum, puis pendant 7 s tu attaques 10 % plus vite, tu te déplaces 10 % plus vite et tes coups font 10 % de dégâts en plus. Tous tes alliés présents (Buddy...) reçoivent le même bonus et sont soignés de 10 % de LEUR vie maximum (et quand Buddy Agilité le lance, toi aussi). En coop, tes coéquipiers à moins de 10 m de toi le reçoivent aussi (bonus et soin de 10 % de LEUR vie). Recharge : 30 s. Niveau 2 : soin de 15 % et +15 % partout, pendant 8 s. Niveau 3 : 20 % et +20 %, pendant 10 s, recharge 25 s."
 
 [sub_resource type="Resource" id="Entree_60"]
 script = ExtResource("2_entree")
@@ -538,7 +538,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "L'arme de jet"
 icone = "🎯"
-texte = "Une arme à distance (choisie chez le maître d'armes) : son combo lance des shurikens et des kunai ; l'attaque chargée lance un kunai explosif qui PROJETTE les ennemis soufflés (avec l'aide à la visée : vers l'ennemi le plus proche quand tu la lâches sans diriger le héros). Des coups à débloquer en jouant, à mettre dans ton combo : 🌙 Lune revenante (30 utilisations : un grand shuriken qui revient comme un boomerang ; il touche à l'aller ET au retour ; si tu le rattrapes, tu gagnes « Lune rattrapée » : tes attaques vont 50 % plus vite pendant 2,5 s), Grues de papier (150 utilisations : trois talismans qui se plient en grandes grues de papier et chassent chacune un ennemi, par-dessus les murs ; 7 dégâts par grue), 📜 Parchemin explosif (350 utilisations : tu le lances devant toi en faisant un saut périlleux arrière de 3,5 m ; il s'accroche au premier ennemi touché (il le suit), à un mur, ou tombe au sol au bout de 5 m, et explose 2 s plus tard (rayon 1,5 m) en projetant les ennemis, même si le porteur meurt avant) et 🌑 Danse des ombres (450 utilisations : tu te tournes vers l'ennemi le plus proche, deviens une ombre et fonces sur 6 m, invincible, à travers les ennemis, puis te retournes vers lui ; tu plantes un kunai d'ombre dans chacun, et ils explosent tous ensemble 1 s après la ruée (rayon 1,2 m)). Quand un coup lance plusieurs projectiles (Deux shurikens, Trois kunai, Grues...), un ennemi touché par plusieurs d'entre eux reçoit tous leurs dégâts, mais une seule fois leurs effets (brûlure, charge, effets d'objets...). Deux attaques spéciales au choix. 🪤 Piège à kunai (recharge 5 s) : posé à tes pieds, il explose quand un ennemi entre dans son cercle. 💨 Substitution (recharge 15 s) : pendant 2 s, le premier coup que tu reçois ne te fait rien ; une bûche apparaît à ta place dans un nuage de fumée et explose (rayon 2 m), et tu réapparais derrière l'ennemi qui t'a frappé, tourné vers lui."
+texte = "Une arme à distance (choisie chez le maître d'armes) : son combo lance des shurikens et des kunai ; l'attaque chargée lance un kunai explosif qui PROJETTE les ennemis soufflés (avec l'aide à la visée : vers l'ennemi le plus proche quand tu la lâches sans diriger le héros). Des coups à débloquer en jouant, à mettre dans ton combo : 🌙 Lune revenante (30 utilisations : un grand shuriken qui revient comme un boomerang ; il touche à l'aller ET au retour ; si tu le rattrapes, tu gagnes « Lune rattrapée » : tes attaques vont 50 % plus vite pendant 2,5 s), Grues de papier (150 utilisations : trois talismans qui se plient en grandes grues de papier et chassent chacune un ennemi, par-dessus les murs ; 7 dégâts par grue), Toupie céleste (200 utilisations : un grand shuriken part à 3 m, s'y arrête et tourne 1 s ; il met EN L'AIR les ennemis qu'il touche, puis revient vers toi), 📜 Parchemin explosif (350 utilisations : tu le lances devant toi en faisant un saut périlleux arrière de 3,5 m ; il s'accroche au premier ennemi touché (il le suit), à un mur, ou tombe au sol au bout de 5 m, et explose 2 s plus tard (rayon 1,5 m) en projetant les ennemis, même si le porteur meurt avant) et 🌑 Danse des ombres (450 utilisations : tu te tournes vers l'ennemi le plus proche, deviens une ombre et fonces sur 6 m, invincible, à travers les ennemis, puis te retournes vers lui ; tu plantes un kunai d'ombre dans chacun, et ils explosent tous ensemble 1 s après la ruée (rayon 1,2 m)). Quand un coup lance plusieurs projectiles (Deux shurikens, Trois kunai, Grues...), un ennemi touché par plusieurs d'entre eux reçoit tous leurs dégâts, mais une seule fois leurs effets (brûlure, charge, effets d'objets...). Deux attaques spéciales au choix. 🪤 Piège à kunai (recharge 5 s) : posé à tes pieds, il explose quand un ennemi entre dans son cercle. 💨 Substitution (recharge 15 s) : pendant 2 s, le premier coup que tu reçois ne te fait rien ; une bûche apparaît à ta place dans un nuage de fumée et explose (rayon 2 m), et tu réapparais derrière l'ennemi qui t'a frappé, tourné vers lui."
 
 [sub_resource type="Resource" id="Entree_74"]
 script = ExtResource("2_entree")
@@ -727,7 +727,7 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Résurgence"
 icone = "💧"
-texte = "Sort d'eau (à débloquer chez la Collectionneuse). Une source jaillit du sol, là où tu es, pour 8 s. Les ennemis dans son eau (3 m autour) prennent 1 Mouillé par seconde (à 5 Mouillé, des gouttes jaillissent sur eux), et elle crache une orbe d'eau toutes les 2 s : ramasse-la pour te soigner. LA FLAQUE : dans l'eau, garde le bouton du sort appuyé : tu te changes en flaque, tu glisses où tu veux dans l'eau, rien ne peut te toucher, et les ennemis sous lesquels tu passes perdent 10 PV par seconde. Relâche pour redevenir toi. S'il te reste des utilisations du sort, l'appui lance d'abord une autre source (tu peux glisser de l'une à l'autre si elles se touchent). Recharge 14 s. Niveau 2 : 10 s, 4,5 m, une orbe toutes les 1,5 s ; en flaque : 20 PV par seconde, tu régénères 1 PV et une orbe naît chaque seconde. Niveau 3 : 5 m, et à la fin, la source jaillit : 80 dégâts et 3 Mouillé ; en flaque : 40 PV par seconde et 2 PV régénérés."
+texte = "Sort d'eau (à débloquer chez la Collectionneuse). Une source jaillit du sol, là où tu es, pour 8 s. Les ennemis dans son eau (3 m autour) prennent 1 Mouillé par seconde (à 5 Mouillé, des gouttes jaillissent sur eux), et elle crache une orbe d'eau toutes les 2 s : ramasse-la pour te soigner. Tu peux la lancer au milieu d'un combo : ton coup continue. LA FLAQUE : dans l'eau, garde le bouton du sort appuyé : tu te changes en flaque, tu glisses où tu veux dans l'eau, rien ne peut te toucher, et les ennemis sous lesquels tu passes perdent 10 PV par seconde. Relâche pour redevenir toi. PLUSIEURS UTILISATIONS : dans l'eau, le bouton te change toujours en flaque ; hors de l'eau, il pose une nouvelle source (tu peux glisser de l'une à l'autre si elles se touchent). Recharge 19 s. Niveau 2 : 10 s, 5 m, une orbe toutes les 1,5 s ; en flaque : 20 PV par seconde, tu régénères 1 PV et une orbe naît chaque seconde. Niveau 3 : 7 m, et à la fin, la source jaillit : 80 dégâts et 3 Mouillé ; en flaque : 40 PV par seconde et 2 PV régénérés."
 
 [sub_resource type="Resource" id="Entree_101"]
 script = ExtResource("2_entree")
@@ -881,7 +881,7 @@ script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Projeté"
 icone = ""
-texte = "Un ennemi projeté s'envole, tourne sur lui-même, s'écrase au sol, rebondit une fois, reste À TERRE un instant puis se relève (la Boule de feu, la Ruée d'orage, le Parchemin et le Kunai explosifs, la Demi-lune et l'Assaut aérien de l'épée, la Paume du dragon, le Retourné acrobatique...). Tant qu'il est à terre, l'épée peut l'achever (le Coup de grâce). S'il heurte un mur, il s'y plaque avant de tomber. S'il heurte un autre ennemi (coups du Taijutsu), les deux prennent des dégâts et sont sonnés. La Poursuite lunaire (Taijutsu) rattrape le dernier ennemi projeté et l'arrête net. Un BOSS ou un mini-boss ne peut être projeté que pendant qu'il est ÉTOURDI (charges de foudre, un mur qu'il percute, le BREAK du Marché noir...), ou si le coup l'a vaincu."
+texte = "Un ennemi projeté s'envole, tourne sur lui-même, s'écrase au sol, rebondit une fois, reste À TERRE un instant puis se relève (la Boule de feu, la Ruée d'orage, le Parchemin et le Kunai explosifs, la Demi-lune, l'Assaut aérien et le Saut en vrille de l'épée, la Paume du dragon, le Retourné acrobatique...). Tant qu'il est à terre, l'épée peut l'achever (le Coup de grâce). S'il heurte un mur, il s'y plaque avant de tomber. S'il heurte un autre ennemi (coups du Taijutsu), les deux prennent des dégâts et sont sonnés. La Poursuite lunaire (Taijutsu) rattrape le dernier ennemi projeté et l'arrête net. Un BOSS ou un mini-boss ne peut être projeté que pendant qu'il est ÉTOURDI (charges de foudre, un mur qu'il percute, le BREAK du Marché noir...), ou si le coup l'a vaincu."
 
 [sub_resource type="Resource" id="Entree_124"]
 script = ExtResource("2_entree")
@@ -923,7 +923,7 @@ script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "En l'air"
 icone = ""
-texte = "Un ennemi lancé en l'air (Uppercut céleste, Salto fouetté du Taijutsu) n'agit plus pendant 1 s et prend 25 % de dégâts en plus. Les boss et mini-boss restent au sol."
+texte = "Un ennemi lancé en l'air (Uppercut céleste et Salto fouetté du Taijutsu, Toupie céleste de l'arme de jet) n'agit plus pendant 1 s et prend 25 % de dégâts en plus. Les boss et mini-boss restent au sol."
 
 [sub_resource type="Resource" id="Entree_130"]
 script = ExtResource("2_entree")
@@ -1210,7 +1210,7 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "L'épée"
 icone = "🗡"
-texte = "Ton arme de départ. Son combo commence par le Coup bondissant (tu bondis et tu abats ta lame) et le X (deux entailles croisées). À débloquer en l'utilisant : la Demi-lune (fait tourner l'épée au-dessus de ta tête : projette), le Harpon de lame (4 m : ramène le premier ennemi touché jusqu'à toi), la Fente, le Fend-terre (un salto, puis une longue entaille dans le sol : BRISE les boucliers), l'Assaut aérien (une ruée, deux coups de pied, puis un coup d'épée qui projette), l'Onde tranchante, la Retraite tranchante, la Traversée et le Saut en vrille. Attaque chargée : le Tourbillon. Spéciales : le Coup de grâce ou la Potion."
+texte = "Ton arme de départ. Son combo commence par le Coup bondissant (tu bondis et tu abats ta lame) et le X (deux entailles croisées). À débloquer en l'utilisant : la Demi-lune (fait tourner l'épée au-dessus de ta tête : projette), le Harpon de lame (6 m : ramène un ennemi jusqu'à toi ; il va d'abord chercher le dernier ennemi que tu viens de projeter, même derrière un autre), le Fend-terre (un salto, puis une longue entaille dans le sol : BRISE les boucliers), l'Assaut aérien (une ruée, deux coups de pied, puis un coup d'épée qui projette à 6 m), l'Onde tranchante, la Traversée et le Saut en vrille (un bond de 5 m, deux frappes tout autour de toi, la 2e projette). Attaque chargée : le Tourbillon. Spéciales : le Coup de grâce ou la Potion."
 
 [sub_resource type="Resource" id="Entree_171"]
 script = ExtResource("2_entree")

@@ -58,7 +58,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 
 ## Maîtrise des armes
 - **Seuils de déblocage** des coups (30, 80, 150, 250) volontairement rapides pour les tests : à ralentir.
-- **Équilibrage des nouveaux coups** (Fente, Moulinet, Écrasement).
+- **Équilibrage des nouveaux coups** de l'épée (Harpon de lame, Fend-terre, Assaut aérien, Saut en vrille).
 - **Combo de départ de l'épée à 2 coups** (étape 129) : la **Lame ardente** (« le 3e coup du combo »)
   ne sert à rien tant que le joueur n'a pas placé un 3e coup. La garder ainsi, ou la changer en
   « le dernier coup du combo » ?
@@ -622,8 +622,12 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
     un vrai téléphone : les petits textes se lisent-ils bien ? Les graisses et les tailles se règlent dans `outils/polices/preparer_polices.py`.
   - **L'image du Siphon** (🌑) est sombre sur un fond sombre.
 - **Lot du 24/12/2026 (étapes 517 à 522)**, chiffres de Claude à régler en jouant :
-  - **Coup de grâce** : recharge de 2 s (demande du 24/12/2026). L'objet « Coup de grâce » (dégâts × 2 sur les étourdis) porte le même nom : en renommer un ?
+  - **Coup de grâce** : recharge de 6 s (demande du 24/12/2026). L'objet « Coup de grâce » (dégâts × 2 sur les étourdis) porte le même nom : en renommer un ?
   - **Épée sans étourdissement** : le Coup de pommeau retiré, l'épée seule n'étourdit plus (foudre, sorts, objets ou projections pour le Coup de grâce).
   - **Foo fighter** : 355 dégâts sans bonus (dont 189 au dernier coup), et toutes les cartes de l'attaque chargée comptent : trop fort plus tard ?
-  - **Flaque** : intouchable pendant toute la source (8 à 10 s) : trop sûr contre un boss ?
+  - **Flaque** : intouchable pendant toute la source (8 à 10 s) : trop sûr contre un boss ? Encore plus vrai avec les sources de 7 m (étape 530).
+  - **Résurgence de 7 m** : presque toute une petite salle ; à surveiller avec plusieurs utilisations (sources côte à côte).
+  - **Saut en vrille** : 48 dégâts et une projection, autant qu'une attaque chargée ; ses 1 100 utilisations le justifient-elles ?
+  - **Toupie céleste** (étape 534) : 3 passages, 1 s d'ennemis en l'air : trop forte en boucle dans un combo ? Un modèle de l'atelier 3D serait plus beau.
+  - **Fouet de l'Osa niv. 2 et 3** : chiffres de Claude (15 % puis 20 %).
   - **Coop** : la flaque, le Foo fighter et la chute des étourdis sont dessinés chez le joueur ; à essayer à plusieurs.
