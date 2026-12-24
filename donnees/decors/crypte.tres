@@ -7,7 +7,7 @@
 script = ExtResource("1_script")
 palette = "res://modeles/kaykit/donjon/palette_crypte.png"
 kit_en_plus = "res://modeles/kaykit/cimetiere/pieces_cimetiere.glb"
-dalles = PackedStringArray("dalle", "dalle", "dalle", "dalle", "dalle", "dalle_cassee_a", "dalle_cassee_a", "dalle_cassee_b", "dalle_cassee_b", "terre_a")
+dalles = PackedStringArray("sol_eclate_a", "sol_eclate_a", "sol_eclate_a", "sol_eclate_a", "sol_eclate_b", "sol_eclate_b", "sol_eclate_b", "sol_eclate_c", "sol_eclate_c", "sol_eclate_c", "sol_entier_a", "sol_entier_a", "sol_entier_b", "sol_entier_b", "sol_entier_c", "sol_entier_c", "sol_flaque_a", "sol_flaque_a", "sol_flaque_b", "sol_flaque_c", "sol_grille", "sol_grille", "sol_ossuaire_a", "sol_ossuaire_b")
 murs = PackedStringArray("mur", "mur", "mur", "mur_arche", "mur_arche", "mur_fenetre")
 objets_au_sol = PackedStringArray("pierre_tombale", "pierre_tombale", "tombe", "stele_a", "stele_b", "cercueil", "crane_bougie", "cage_thoracique", "bougies_cimetiere", "lanterne", "autel")
 objets_par_10_m = 2.0
