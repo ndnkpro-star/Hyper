@@ -609,25 +609,8 @@ func _laisser_un_vrai_pion(point: Vector3) -> void:
 		_appeler_un_pion(point)
 
 
-# Un pion de sa couleur. Comme toute invocation : ni expérience, ni or, ni Essence.
 func _appeler_un_pion(point: Vector3) -> void:
-	if scene_pion == null or not is_inside_tree():
-		return
-	var place := Camp.place_libre(self, _au_sol_le_plus_proche(point))
-	if place == Vector3.INF:
-		return
-	var pion := scene_pion.instantiate() as PieceEchecs
-	pion.camp = camp
-	pion.renforcer_vie(multiplicateur_vie_invocations * PionTombe.PART_DE_VIE)
-	pion.multiplicateur_vie_invocations = multiplicateur_vie_invocations
-	pion.multiplicateur_degats = multiplicateur_degats
-	pion.experience_donnee = 0.0
-	pion.or_donne = 0
-	pion.essence_donnee = 0
-	pion.add_to_group(&"invocations")
-	get_parent().add_child(pion)
-	pion.global_position = place
-	pion.reset_physics_interpolation()
+	PieceEchecs.appeler_un_pion(self, scene_pion, camp, _au_sol_le_plus_proche(point))
 
 
 # --- Les ordres du chef -------------------------------------------------------------------

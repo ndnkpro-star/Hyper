@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://pbybprju14" path="res://systemes/partie/type_salle.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://2mw0mcclh5p1" path="res://niveaux/salles/arene_boss.tscn" id="p_arene_boss"]
 [ext_resource type="PackedScene" uid="uid://b6yt1qji8rd7i" path="res://acteurs/ennemis/deux_mains.tscn" id="e_mains"]
+[ext_resource type="PackedScene" uid="uid://bpf23arokjh71" path="res://acteurs/ennemis/gambit.tscn" id="e_gambit"]
 
 [resource]
 script = ExtResource("1_script")
@@ -10,7 +11,7 @@ nom = "Le boss"
 description = "Qui joue cette partie ?"
 couleur = Color(0.7, 1, 0.7, 1)
 plans = Array[PackedScene]([ExtResource("p_arene_boss")])
-ennemis = Array[PackedScene]([ExtResource("e_mains")])
+ennemis = Array[PackedScene]([ExtResource("e_mains"), ExtResource("e_gambit")])
 vagues = Array[int]([1])
 multiplicateur_experience = 1.0
 poids = 0.0

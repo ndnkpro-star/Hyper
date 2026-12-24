@@ -75,8 +75,9 @@ static func peut_projeter(cible: Ennemi) -> bool:
 		return false
 	if cible is AnneauSerpent or cible is StatueEcho or cible is MiroirGivre or cible is Coucou:
 		return false
-	# Une image de l'Illusionniste ; une des Deux Mains (même vaincue, elle tombe sur place).
-	if (cible is Illusionniste and (cible as Illusionniste).faux) or cible is MainGeante:
+	# Une image de l'Illusionniste ; une des Deux Mains, ou Gambit (même vaincues, elles restent là).
+	if (cible is Illusionniste and (cible as Illusionniste).faux) or cible is MainGeante \
+			or cible is Gambit:
 		return false
 	# L'Échassier, tant qu'il est sur ses échasses.
 	if cible is Echassier and not (cible as Echassier).est_au_sol():

@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://bpf23arokjh71"]
+
+[ext_resource type="PackedScene" uid="uid://bm33e1qy6k5gr" path="res://acteurs/ennemis/boss.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://dc57if64538u8" path="res://acteurs/ennemis/gambit.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="3_attaque"]
+[ext_resource type="PackedScene" uid="uid://coaeytff0cuhy" path="res://acteurs/effets/onde_de_choc.tscn" id="4_onde"]
+[ext_resource type="PackedScene" uid="uid://djqieqbenspw3" path="res://acteurs/ennemis/pion_gladiateur.tscn" id="5_pion"]
+
+[sub_resource type="Resource" id="Attaque_bond"]
+script = ExtResource("3_attaque")
+nom = "Le bond"
+geste = 6
+degats = 20.0
+recul = 11.0
+portee = 3.9
+angle = 360.0
+duree_preparation = 0.95
+duree_active = 0.45
+duree_recuperation = 0.42
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.3, 0.16, 1)
+
+[sub_resource type="Resource" id="Attaque_langue"]
+script = ExtResource("3_attaque")
+nom = "La langue"
+geste = 5
+degats = 10.0
+recul = 0.0
+portee = 8.4
+angle = 20.0
+duree_preparation = 0.85
+duree_active = 0.22
+duree_recuperation = 0.9
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.3, 0.16, 1)
+largeur_rectangle = 1.9
+
+[sub_resource type="Resource" id="Attaque_morsure"]
+script = ExtResource("3_attaque")
+nom = "La morsure"
+geste = 6
+degats = 24.0
+recul = 9.0
+portee = 5.4
+angle = 60.0
+duree_preparation = 0.6
+duree_active = 0.16
+duree_recuperation = 0.75
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.3, 0.16, 1)
+largeur_rectangle = 5.2
+
+[sub_resource type="Resource" id="Attaque_crachat"]
+script = ExtResource("3_attaque")
+nom = "Le pion craché"
+geste = 5
+degats = 16.0
+recul = 6.0
+portee = 0.5
+angle = 60.0
+duree_preparation = 0.75
+duree_active = 0.12
+duree_recuperation = 0.6
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.3, 0.16, 1)
+
+[sub_resource type="Resource" id="Attaque_livre"]
+script = ExtResource("3_attaque")
+nom = "Le livre"
+geste = 7
+degats = 0.0
+recul = 0.0
+portee = 0.5
+angle = 60.0
+duree_preparation = 1.0
+duree_active = 6.0
+duree_recuperation = 0.6
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.3, 0.16, 1)
+
+[sub_resource type="Resource" id="Attaque_page"]
+script = ExtResource("3_attaque")
+nom = "La page"
+geste = 6
+degats = 34.0
+recul = 14.0
+portee = 0.5
+angle = 60.0
+duree_preparation = 0.1
+duree_active = 0.1
+duree_recuperation = 0.1
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.3, 0.16, 1)
+
+[sub_resource type="Resource" id="Attaque_onde"]
+script = ExtResource("3_attaque")
+nom = "L'onde du bond"
+geste = 6
+degats = 12.0
+recul = 5.0
+portee = 0.5
+angle = 60.0
+duree_preparation = 0.1
+duree_active = 0.1
+duree_recuperation = 0.1
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.3, 0.16, 1)
+
+[sub_resource type="BoxShape3D" id="Forme_boite"]
+size = Vector3(7.6, 2.6, 4.1)
+
+[node name="Gambit" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+attaque_bond = SubResource("Attaque_bond")
+attaque_langue = SubResource("Attaque_langue")
+attaque_morsure = SubResource("Attaque_morsure")
+attaque_crachat = SubResource("Attaque_crachat")
+attaque_livre = SubResource("Attaque_livre")
+attaque_page = SubResource("Attaque_page")
+attaque_onde_bond = SubResource("Attaque_onde")
+scene_onde = ExtResource("4_onde")
+scene_pion = ExtResource("5_pion")
+modele = null
+vitesse = 0.0
+vitesse_rotation = 4.0
+couleur = Color(1, 1, 1, 1)
+or_donne = 60
+essence_donnee = 20
+experience_donnee = 150.0
+resistance_recul = 1.0
+traverse_les_obstacles = true
+duree_apparition = 1.6
+attaque_balayage = null
+attaque_charge = null
+attaque_onde = null
+attaque_invocation = null
+creatures = Array[PackedScene]([])
+nom_annonce = "Gambit"
+seuil_colere = 0.5
+couleur_colere = Color(1, 0.8, 0.76, 1)
+phrase_colere = "Échec. Et miam."
+recul_camera = 1.7
+sous_titre_entree = "La boîte affamée. Elle a déjà mangé le Roi."
+couleur_entree = Color(1, 0.76, 0.3, 1)
+nom_bestiaire = "Gambit, la boîte affamée"
+
+[node name="Collision" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+shape = SubResource("Forme_boite")
+
+[node name="Corps" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Yeux" parent="Corps"]
+visible = false
+
+[node name="PointsDeVie" parent="."]
+maximum = 6400.0
+
+[node name="Statuts" parent="."]
+hauteur_textes = 5.6

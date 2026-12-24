@@ -1,6 +1,6 @@
 # photos_echecs.gd
-# Les boss de l'Échiquier (étape 526) pour le photographe (« -- --photos --echecs ») : dans leur
-# vraie salle, l'entrée, chaque coup, la colère, le plateau qui penche et la fin. Chaque règle est
+# Les Deux Mains (étape 526), boss de l'Échiquier, pour le photographe (« --photos --echecs ») :
+# dans leur vraie salle, l'entrée, chaque coup, la colère, le plateau et la fin. Chaque règle est
 # aussi mesurée (lignes « ESSAI ») : ce que perd le héros, ce que perd le boss, qui joue.
 class_name PhotosEchecs
 extends RefCounted

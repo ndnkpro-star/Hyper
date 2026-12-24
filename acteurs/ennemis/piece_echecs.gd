@@ -22,6 +22,29 @@ var releve: bool = false
 var sonne: AnimationSonne = null
 
 
+## Un boss de l'Échiquier (les Deux Mains, Gambit) fait venir un vrai pion de ce camp près de ce
+## point. Comme toute invocation : ni expérience, ni or, ni Essence.
+static func appeler_un_pion(boss: Ennemi, scene: PackedScene, son_camp: int,
+		point: Vector3) -> void:
+	if scene == null or not boss.is_inside_tree():
+		return
+	var place := Camp.place_libre(boss, point)
+	if place == Vector3.INF:
+		return
+	var pion := scene.instantiate() as PieceEchecs
+	pion.camp = son_camp
+	pion.renforcer_vie(boss.multiplicateur_vie_invocations * PionTombe.PART_DE_VIE)
+	pion.multiplicateur_vie_invocations = boss.multiplicateur_vie_invocations
+	pion.multiplicateur_degats = boss.multiplicateur_degats
+	pion.experience_donnee = 0.0
+	pion.or_donne = 0
+	pion.essence_donnee = 0
+	pion.add_to_group(&"invocations")
+	boss.get_parent().add_child(pion)
+	pion.global_position = place
+	pion.reset_physics_interpolation()
+
+
 func _ready() -> void:
 	if camp == Camp.SANS:
 		camp = Camp.le_moins_nombreux(self)
