@@ -34,6 +34,7 @@ var materiau := StandardMaterial3D.new()
 
 func _ready() -> void:
 	add_to_group(GROUPE)
+	collision_mask |= Projectile.COUCHE_DES_MAINS
 	temps_restant = duree
 	materiau.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	materiau.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA

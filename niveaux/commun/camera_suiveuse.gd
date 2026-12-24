@@ -51,6 +51,13 @@ var zoom: float = 1.0
 # Le zoom où elle est en train d'aller (le même que « zoom » une fois arrivée).
 var zoom_voulu: float = 1.0
 var animation_zoom: Tween = null
+# Le PENCHANT (étape 526 : le plateau de l'Échiquier penche) : la caméra bascule de tant de degrés
+# autour de ce qu'elle suit, vers une vue plus de dessus (0 = normal).
+var penchant: float = 0.0
+var animation_penchant: Tween = null
+# Sa place et son orientation sans ce penchant.
+var decalage_droit: Vector3 = Vector3.ZERO
+var rotation_droite: Vector3 = Vector3.ZERO
 
 
 # _ready() est appelée une seule fois, quand le nœud apparaît dans le jeu.
@@ -86,6 +93,8 @@ func _adapter_a_l_ecran() -> void:
 		rotation = rotation_paysage
 		keep_aspect = Camera3D.KEEP_HEIGHT
 		fov = champ_paysage
+	decalage_droit = decalage_actif
+	rotation_droite = rotation
 	recentrer()
 
 
@@ -94,8 +103,9 @@ func _adapter_a_l_ecran() -> void:
 func recentrer() -> void:
 	if cible == null:
 		return
-	# (Un changement de salle remet aussi le zoom normal.)
+	# (Un changement de salle remet aussi le zoom normal, et la caméra droite.)
 	_aller_au_zoom(1.0, 0.0)
+	_basculer(0.0, 0.0)
 	global_position = cible.global_position + decalage_actif
 	# On prévient Godot que ce saut est voulu, pour qu'il ne l'adoucisse pas.
 	reset_physics_interpolation()
@@ -129,6 +139,33 @@ func _aller_au_zoom(facteur: float, duree: float) -> void:
 	animation_zoom = create_tween().set_ignore_time_scale(true)
 	animation_zoom.tween_property(self, "zoom", facteur, duree) \
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+# La caméra de la scène bascule peu à peu de « degres », en « duree » secondes (0 = droite).
+static func pencher(depuis: Node, degres: float, duree: float) -> void:
+	var camera := depuis.get_viewport().get_camera_3d() as CameraSuiveuse
+	if camera != null:
+		camera._basculer(degres, duree)
+
+
+func _basculer(degres: float, duree: float) -> void:
+	if animation_penchant != null:
+		animation_penchant.kill()
+		animation_penchant = null
+	if duree <= 0.0 or not is_inside_tree():
+		_poser_le_penchant(degres)
+		return
+	animation_penchant = create_tween()
+	animation_penchant.tween_method(_poser_le_penchant, penchant, degres, duree) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+# Elle tourne autour de l'axe gauche-droite : plus haut, moins en arrière, et le regard suit.
+func _poser_le_penchant(degres: float) -> void:
+	penchant = degres
+	var angle := deg_to_rad(degres)
+	decalage_actif = decalage_droit.rotated(Vector3.RIGHT, -angle)
+	rotation = rotation_droite - Vector3(angle, 0.0, 0.0)
 
 
 # Fait trembler l'image (appelée par l'autoload Ressenti) ; les tremblements s'additionnent.

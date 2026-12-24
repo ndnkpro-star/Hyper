@@ -48,6 +48,7 @@ var nuage: NuageKirin = null
 
 func _ready() -> void:
 	add_to_group(&"orbes")
+	collision_mask |= Projectile.COUCHE_DES_MAINS
 	forme.scale = Vector3.ONE * taille_depart
 	# Typhon mystique 3 : l'orbe entière (dessin ET zone qui touche) est plus grosse.
 	var typhon := TyphonMystique.de(lanceur)

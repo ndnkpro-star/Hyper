@@ -125,7 +125,10 @@ func _process(_delta: float) -> void:
 func _chercher_le_boss() -> void:
 	if is_instance_valid(boss) and not boss.points_de_vie.est_mort():
 		return
-	for noeud in get_tree().get_nodes_in_group(&"ennemis"):
+	# (Les Deux Mains : leur chef n'est pas dans le groupe des ennemis, seulement dans le nôtre.)
+	var candidats := get_tree().get_nodes_in_group(&"ennemis")
+	candidats.append_array(get_tree().get_nodes_in_group(GROUPE))
+	for noeud in candidats:
 		var ennemi := noeud as Ennemi
 		if ennemi != null and not ennemi.points_de_vie.est_mort() and _est_a_montrer(ennemi):
 			boss = ennemi

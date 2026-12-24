@@ -62,6 +62,6 @@ func quand_statut_pose(joueur: Joueur, ennemi: Ennemi, statut: Statut) -> void:
 		return
 	var etat := EtatPlasma.de(joueur)
 	if etat != null:
-		var nombre := charges_si_boss if ennemi is Boss else 1
+		var nombre := charges_si_boss if Boss.compte_comme_boss(ennemi) else 1
 		# Plus tard (fin de l'image) : on est en pleine pose de l'étourdissement.
 		etat.gagner_charge.call_deferred(nombre)

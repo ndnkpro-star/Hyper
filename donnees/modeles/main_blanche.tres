@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://b0t2pwa1kq534"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/creatures/deux_mains.glb"
+echelle = 1.0
+texture = "res://modeles/creatures/deux_mains_blanc_texture.png"
+anim_repos = "Repos"
+anim_marche = "Repos"
+anim_course = "Repos"
+anim_roulade = ""
+anim_touche = "Touche"
+anim_mort = "Mort"
+anim_sort = ""
+anim_taille = ""
+anim_balayage = ""
+anim_estoc = ""
+anim_tournoiement = ""
+anim_lancer = ""
+anim_ecrasement = ""
+anim_coup_de_poing = ""
+anim_bras_leves = ""

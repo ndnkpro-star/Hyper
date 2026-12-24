@@ -13,6 +13,7 @@
 # Avec « --menus » (étape 494) : tous les écrans de l'interface, debout et couché (PhotosMenus).
 # Avec « --nouveautes » (étape 519) : la Loterie, les coups de l'épée... (PhotosNouveautes).
 # Avec « --veuve » (étape 508) : le combat de la Veuve de minuit, le boss de l'Horlogerie.
+# Avec « --echecs » (étape 526) : les boss de l'Échiquier.
 extends Node
 
 const ScriptPartie := preload("res://niveaux/partie.gd")
@@ -134,10 +135,13 @@ func _travailler() -> void:
 		await PhotosMenus.tout(self)
 	if mots.has("--veuve"):
 		await PhotosVeuve.tout(self)
+	if mots.has("--echecs"):
+		await PhotosEchecs.tout(self)
 	if mots.has("--nouveautes"):
 		await PhotosNouveautes.tout(self)
 	var a_part := mots.has("--effets") or tenues or mots.has("--ressenti") \
-		or mots.has("--menus") or mots.has("--veuve") or mots.has("--nouveautes")
+		or mots.has("--menus") or mots.has("--veuve") or mots.has("--nouveautes") \
+		or mots.has("--echecs")
 	for nom: String in [] if a_part else SCENES[numero]:
 		await _preparer_la_salle(REPERES[nom])
 		await call("_scene_" + nom)

@@ -133,7 +133,7 @@ func _tirer_rayon() -> void:
 			coup.cumuls_bonus[element] = int(coup.cumuls_bonus.get(element, 0)) \
 				+ reglages.cumuls_brulure_rayon - 1
 		# Contre un boss (boss de monde, mini-boss, M le Maudit) : dégâts × 1,34 (réglage de la carte).
-		if ennemi is Boss:
+		if Boss.compte_comme_boss(ennemi):
 			coup.degats *= reglages.facteur_degats_boss
 		# Un coup du joueur qui ne vient pas de l'arme (partie -1) : il garde son feu.
 		joueur.preparer_coup(coup, -1, 0)

@@ -75,7 +75,8 @@ static func peut_projeter(cible: Ennemi) -> bool:
 		return false
 	if cible is AnneauSerpent or cible is StatueEcho or cible is MiroirGivre or cible is Coucou:
 		return false
-	if cible is Illusionniste and (cible as Illusionniste).faux:
+	# Une image de l'Illusionniste ; une des Deux Mains (même vaincue, elle tombe sur place).
+	if (cible is Illusionniste and (cible as Illusionniste).faux) or cible is MainGeante:
 		return false
 	# L'Échassier, tant qu'il est sur ses échasses.
 	if cible is Echassier and not (cible as Echassier).est_au_sol():
@@ -226,6 +227,8 @@ static func est_a_terre(cible: Ennemi) -> bool:
 	var noeud := cible.get_node_or_null(NOM_NOEUD) as ProjectionEnnemi
 	if noeud != null and noeud.chute != null and noeud.chute.est_a_terre():
 		return true
+	if cible is MainGeante:
+		return (cible as MainGeante).est_tombee()
 	return cible is Boss and not peut_tomber(cible) and (cible as Boss).temps_etourdi() > 0.0
 
 

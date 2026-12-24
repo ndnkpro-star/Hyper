@@ -13,6 +13,7 @@ on:
       - "systemes/verification/photos_ressenti.gd"
       - "systemes/verification/photos_menus.gd"
       - "systemes/verification/photos_veuve.gd"
+      - "systemes/verification/photos_echecs.gd"
       - ".github/workflows/photos.yml"
   workflow_dispatch:
     inputs:
@@ -41,8 +42,9 @@ jobs:
         # « --ressenti » : l'écran entier pendant les effets « juteux » (étape 491).
         # « --menus » : tous les écrans de l'interface, debout et couché (étape 494).
         # « --veuve » : le combat du boss de l'Horlogerie (étape 508).
+        # « --echecs » : les boss de l'Échiquier (étape 526).
         # « --nouveautes » : la Loterie, les coups de l'épée, la flaque... (étape 519).
-        quoi: ${{ github.event.inputs.quoi && fromJson(format('["{0}"]', github.event.inputs.quoi)) || fromJson('["--monde 0", "--monde 1", "--monde 2", "--monde 3", "--monde 2 --effets", "--monde 0 --tenues", "--monde 0 --ressenti", "--monde 0 --menus", "--monde 0 --veuve", "--monde 0 --nouveautes"]') }}
+        quoi: ${{ github.event.inputs.quoi && fromJson(format('["{0}"]', github.event.inputs.quoi)) || fromJson('["--monde 0", "--monde 1", "--monde 2", "--monde 3", "--monde 2 --effets", "--monde 0 --tenues", "--monde 0 --ressenti", "--monde 0 --menus", "--monde 0 --veuve", "--monde 0 --echecs", "--monde 0 --nouveautes"]') }}
     container:
       image: barichello/godot-ci:4.7.2
     steps:

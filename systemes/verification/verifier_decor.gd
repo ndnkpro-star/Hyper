@@ -400,6 +400,8 @@ func _essayer_le_boss(scene: PackedScene, salle: Node3D, joueur: Node3D) -> void
 		"VERIF boss ", nom, " : essayé (jeu en pause = ", get_tree().paused,
 		"), encore là = ", is_instance_valid(boss)
 	)
+	if is_instance_valid(boss):
+		boss.queue_free()
 	for groupe: StringName in [&"ennemis", &"effets_ennemis", &"projectiles"]:
 		for noeud in get_tree().get_nodes_in_group(groupe):
 			noeud.queue_free()

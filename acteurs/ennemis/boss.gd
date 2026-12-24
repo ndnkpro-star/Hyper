@@ -258,6 +258,12 @@ func _toucher_les_cibles() -> void:
 	super()
 
 
+## Cet ennemi compte-t-il comme un boss ? (Un boss, ou une des Deux Mains : elles portent la vie du
+## leur.)
+static func compte_comme_boss(ennemi: Node) -> bool:
+	return ennemi is Boss or ennemi is MainGeante
+
+
 ## Le temps (s) qu'il lui reste à être étourdi (0 = il est debout). Étourdi, un boss peut être
 ## PROJETÉ comme un autre ennemi (étape 440, voir ProjectionEnnemi.peut_projeter).
 func temps_etourdi() -> float:

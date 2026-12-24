@@ -33,11 +33,14 @@ var arrivee_saut := Vector3.ZERO
 
 
 # Cet ennemi peut-il être changé en grenouille ? Pas un boss (ni mini-boss, ni M le Maudit), ni un
-# morceau de boss (anneau du Serpent, statue de l'Écho, miroir de la Valseuse), ni s'il l'est déjà.
+# morceau de boss (anneau du Serpent, statue de l'Écho, miroir de la Valseuse, une des Deux
+# Mains), ni s'il l'est déjà.
 static func peut_transformer(ennemi: Ennemi) -> bool:
 	if ennemi == null or not ennemi.peut_etre_touche():
 		return false
-	if ennemi is Boss or ennemi is AnneauSerpent or ennemi is StatueEcho or ennemi is MiroirGivre:
+	if Boss.compte_comme_boss(ennemi):
+		return false
+	if ennemi is AnneauSerpent or ennemi is StatueEcho or ennemi is MiroirGivre:
 		return false
 	return not ennemi.statuts.a_le_statut(TAG)
 

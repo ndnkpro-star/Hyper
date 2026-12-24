@@ -12,6 +12,10 @@ extends Area3D
 const GROUPE: StringName = &"projectiles"
 # Nom du nœud du sol de chaque lieu (salles, hub, bac à sable) : ce n'est pas un obstacle.
 const NOM_SOL: StringName = &"Sol"
+## Les corps qu'on peut frapper mais contre lesquels personne ne bute (les Deux Mains, étape 526)
+## sont sur cette couche de collision, à part : tout ce qui touche les ennemis par sa zone
+## (projectiles, orbes, zones au sol) doit la regarder aussi.
+const COUCHE_DES_MAINS: int = 2
 
 ## Vitesse de rotation de la forme, en degrés par seconde (un shuriken qui tourne).
 @export var rotation_forme: float = 0.0
@@ -70,6 +74,7 @@ var trainee_allumee: bool = false
 
 func _ready() -> void:
 	add_to_group(GROUPE)
+	collision_mask |= COUCHE_DES_MAINS
 	body_entered.connect(_quand_un_corps_entre)
 	# Le projectile « regarde » dans sa direction (un kunai vole pointe en avant).
 	if direction.length() > 0.01:
