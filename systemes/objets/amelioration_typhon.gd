@@ -34,10 +34,13 @@ extends Amelioration
 ## Typhon mystique 3 : la taille des orbes d'eau du joueur (1,5 = 50 % plus grosses), toujours,
 ## pas seulement pendant le typhon (voir OrbeEau._ready).
 @export var taille_orbes: float = 1.0
-## Nombre d'orbes au plus qui tournent à la fois (étape 278, demande du 14/12/2026) : 6 avec
-## Typhon mystique 1, 12 avec le 2 ; 0 = sans limite (Typhon mystique 3). Les plus proches du
+## Nombre d'orbes au plus qui tournent à la fois (étapes 278 et 532) : 9 avec
+## Typhon mystique 1, 18 avec le 2 ; 0 = sans limite (Typhon mystique 3). Les plus proches du
 ## joueur sont capturées d'abord.
 @export var orbes_max: int = 0
+## Typhon mystique 3 (étape 536) : les orbes deviennent le corps d'un dragon d'eau, au lieu du ruban
+## d'eau des Typhons 1 et 2 (étape 535). Seulement le dessin : les coups ne changent pas.
+@export var dragon: bool = false
 
 
 func appliquer(joueur: Joueur) -> void:

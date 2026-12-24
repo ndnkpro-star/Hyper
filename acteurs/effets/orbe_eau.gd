@@ -19,6 +19,8 @@ const COULEUR_SOIN: Color = Color(0.35, 1.0, 0.55)
 # Kirin : le temps (s) où elle grossit au sol avant de s'envoler, et sa vitesse de vol (m/s).
 const DELAI_ENVOL: float = 0.3
 const VITESSE_ENVOL: float = 12.0
+# Prise dans un Typhon mystique, elle tourne à cette hauteur (m, pour une orbe de taille 1).
+const HAUTEUR_CAPTUREE: float = 0.8
 
 ## Points de vie rendus au joueur qui la ramasse (8 avant l'étape 40, 4 avant l'étape 83,
 ## 2 avant l'étape 152). L'amélioration Ressac 2 en ajoute (Joueur.soin_orbes_en_plus).
@@ -67,7 +69,7 @@ func _physics_process(delta: float) -> void:
 	if capturee:
 		# Son temps de vie ne s'écoule pas ; elle est à sa taille normale, un peu plus haute.
 		forme.scale = Vector3.ONE
-		forme.position.y = 0.8
+		forme.position.y = HAUTEUR_CAPTUREE
 		return
 	temps += delta
 	# Elle flotte doucement de haut en bas.
@@ -147,6 +149,8 @@ func capturer() -> void:
 # Fin du Typhon mystique : elle reprend sa vie normale, là où elle se trouve.
 func liberer() -> void:
 	capturee = false
+	# (Le dragon du Typhon mystique 3 l'avait peut-être cachée dans son corps.)
+	forme.visible = true
 
 
 # Elle explose (Torrent niv. 3) : « nombre » gouttes partent vers les ennemis les plus proches,

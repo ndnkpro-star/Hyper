@@ -6,9 +6,9 @@
 # affichent une copie qui bouge pareil, SANS aucun effet de jeu. Un modèle 3D animé (ModeleAnime,
 # ex. The Lover et The Loved, étapes 424-425) est décrit par sa fiche : les autres le recréent et
 # suivent son animation ; de même un modèle d'effet de l'atelier 3D (ModeleEffet, étape 434 : la
-# tige du Paratonnerre...), décrit par son fichier. Les éclairs (TraitLumineux) sont
-# partagés à part : chaque éclair tracé est retracé. C'est un enfant de l'autoload Reseau («
-# /root/Reseau/Reflets », même chemin partout pour les @rpc).
+# tige du Paratonnerre...), décrit par son fichier, et l'eau du Typhon mystique (EauTyphon, étape
+# 535). Les éclairs (TraitLumineux) sont partagés à part : chaque éclair tracé est retracé. C'est
+# un enfant de l'autoload Reseau (« /root/Reseau/Reflets », même chemin partout pour les @rpc).
 class_name RefletsReseau
 extends Node
 
@@ -83,6 +83,8 @@ static func _etat_de(forme: Node) -> Array:
 		lecteur = (forme as ModeleEffet).lecteur
 	else:
 		etat.append(_couleur(forme as MeshInstance3D))
+		if forme is EauTyphon:
+			etat.append((forme as EauTyphon).etat())
 		return etat
 	etat.append(Color.WHITE)
 	if lecteur != null and lecteur.is_playing():
@@ -103,6 +105,8 @@ func _formes(effet: Node) -> Array[Node]:
 	for noeud in candidats:
 		if noeud is ModeleAnime or noeud is ModeleEffet:
 			formes.append(noeud)
+		elif noeud is EauTyphon:
+			formes.append(noeud)
 		elif noeud is MeshInstance3D and (noeud as MeshInstance3D).mesh is PrimitiveMesh \
 				and not modeles.any(func(modele: Node) -> bool: return modele.is_ancestor_of(noeud)):
 			formes.append(noeud)
@@ -118,6 +122,9 @@ func _decrire(formes: Array[Node]) -> Array:
 			continue
 		if noeud is ModeleEffet:
 			description.append(["ModeleEffet", {"fichier": (noeud as ModeleEffet).fichier}, {}])
+			continue
+		if noeud is EauTyphon:
+			description.append(["EauTyphon", {}, {}])
 			continue
 		var mesh_instance := noeud as MeshInstance3D
 		var proprietes := {}
@@ -168,6 +175,9 @@ func _description(lieu: String, numero: int, description: Array) -> void:
 			continue
 		if str(donnees[0]) == "ModeleEffet":
 			_recreer_l_effet(racine, donnees[1] as Dictionary)
+			continue
+		if str(donnees[0]) == "EauTyphon":
+			racine.add_child(EauTyphon.new())
 			continue
 		var mesh_instance := MeshInstance3D.new()
 		mesh_instance.top_level = true
@@ -238,6 +248,9 @@ func _positions(lieu: String, numero: int, etat: Array) -> void:
 			if donnees.size() >= 6:
 				(noeud as ModeleEffet).suivre_a_distance(str(donnees[3]), float(donnees[4]),
 						float(donnees[5]))
+		elif noeud is EauTyphon:
+			if donnees.size() >= 4:
+				(noeud as EauTyphon).suivre_a_distance(donnees[3] as Array)
 		elif noeud is MeshInstance3D:
 			var materiau := (noeud as MeshInstance3D).material_override as StandardMaterial3D
 			materiau.albedo_color = donnees[2] as Color

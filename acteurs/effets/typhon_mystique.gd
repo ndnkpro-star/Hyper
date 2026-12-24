@@ -7,6 +7,7 @@
 # Les orbes capturées volent vers leur place sur le cercle, puis tournent avec lui. Chacune
 # frappe chaque ennemi qu'elle croise, au plus une fois par tour. À la fin, elles sont relâchées
 # là où elles sont et reprennent leur vie normale.
+# Le dessin de l'eau (ruban, ou dragon avec Typhon mystique 3) est à part : EauTyphon.
 class_name TyphonMystique
 extends Node3D
 
@@ -26,6 +27,8 @@ var angle: float = 0.0
 var touches: Dictionary = {}
 # Un anneau d'eau au sol, visible pendant le typhon.
 var anneau: MeshInstance3D
+# L'eau qui relie les orbes : un ruban, ou un dragon (étapes 535 et 536).
+var eau: EauTyphon
 
 
 # Ajoute l'effet au joueur (une seule fois, même si la carte était reprise).
@@ -53,6 +56,10 @@ func _ready() -> void:
 	joueur.statuts.statut_applique.connect(_quand_statut_applique)
 	anneau = _creer_anneau()
 	anneau.visible = false
+	eau = EauTyphon.new()
+	eau.name = "Eau"
+	eau.porteur = joueur
+	add_child(eau)
 	set_physics_process(false)
 
 
@@ -105,6 +112,7 @@ func _quand_sort_lance(_sort: Sort) -> void:
 		angle = 0.0
 		touches.clear()
 		anneau.visible = true
+		eau.commencer(reglages)
 		set_physics_process(true)
 		ChiffreDegats.afficher_texte(joueur, reglages.nom, COULEUR)
 
@@ -148,6 +156,7 @@ func _physics_process(delta: float) -> void:
 	var cumuls := joueur.statuts.cumuls_de(reglages.statut_prolongeant)
 	var vitesse := reglages.tours_par_seconde * (1.0 + reglages.acceleration_par_statut * cumuls)
 	angle += TAU * vitesse * delta
+	eau.suivre(angle, orbes.size(), TAU * vitesse)
 	for i in orbes.size():
 		var orbe := orbes[i]
 		# Les orbes sont réparties régulièrement sur le cercle.
@@ -155,6 +164,8 @@ func _physics_process(delta: float) -> void:
 		var place := joueur.global_position
 		place += Vector3(cos(angle_orbe), 0.0, sin(angle_orbe)) * reglages.rayon
 		orbe.global_position = orbe.global_position.move_toward(place, VITESSE_ORBES * delta)
+		# Le corps du dragon passe sur l'orbe : elle en fait partie, on ne la dessine plus.
+		orbe.forme.visible = not eau.recouvre(i)
 		_frapper_avec(orbe)
 
 
@@ -182,6 +193,7 @@ func _finir() -> void:
 	touches.clear()
 	temps_restant = 0.0
 	anneau.visible = false
+	eau.arreter()
 	set_physics_process(false)
 
 

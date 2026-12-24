@@ -16,6 +16,11 @@ static func tout(photographe: Node) -> void:
 	Options.definir_qualite(Options.Qualite.ECONOME)
 	Ecran.tactile = true
 	PhotosRessenti.photos.clear()
+	# « --reglages --typhon » : seulement le ruban et le dragon d'eau (étapes 535 et 536).
+	if OS.get_cmdline_user_args().has("--typhon"):
+		await EssaiTyphon.tout(photographe)
+		PhotosRessenti.ecrire_tout()
+		return
 	photographe.get_window().size = LARGE
 	await photographe._images(20)
 	await _les_bonds(photographe)

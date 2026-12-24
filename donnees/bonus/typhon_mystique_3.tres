@@ -24,6 +24,7 @@ rayon = 2.0
 tours_par_seconde = 1.0
 acceleration_par_statut = 0.15
 taille_orbes = 1.5
+dragon = true
 element_requis = ExtResource("2_njord")
 bonus_requis = ExtResource("5_requis")
 element_des_bonus_requis = ExtResource("2_njord")

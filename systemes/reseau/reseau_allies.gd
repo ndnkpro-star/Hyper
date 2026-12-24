@@ -81,7 +81,8 @@ func _envoyer_orbes(joueur: Joueur) -> void:
 		var numero := orbe.get_instance_id()
 		mes_orbes[numero] = orbe
 		var armee := orbe.temps >= orbe.delai_armement and orbe.nuage == null and not orbe.capturee
-		liste.append([numero, orbe.scene_file_path, orbe.global_position, armee, orbe.soin])
+		liste.append([numero, orbe.scene_file_path, orbe.global_position, armee, orbe.soin,
+				orbe.forme.visible])
 	if not liste.is_empty() or orbes_envoyees:
 		_orbes_allies.rpc(_lieu(), liste)
 	orbes_envoyees = not liste.is_empty()
@@ -105,6 +106,8 @@ func _orbes_allies(endroit: String, liste: Array) -> void:
 			copies[numero] = copie
 		(copie as OrbeDistante).recevoir(donnees[2] as Vector3, bool(donnees[3]))
 		(copie as OrbeDistante).soin = float(donnees[4])
+		# (Une orbe cachée dans le corps du dragon du Typhon mystique 3 ne se voit pas non plus ici.)
+		(copie as OrbeDistante).visible = donnees.size() < 6 or bool(donnees[5])
 	_retirer_absents(copies, vues)
 	orbes_allies[qui] = copies
 
