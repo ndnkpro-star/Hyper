@@ -168,7 +168,7 @@ func _pas_a_pas(chemin_monde: String, chemin_constructeur: String, etapes: Array
 	for propriete in PROPRIETES:
 		var valeur: Variant = decor.get(propriete)
 		printerr("VERIF     ", propriete, " = ", valeur, " (", type_string(typeof(valeur)), ")")
-	_chercher_dans_le_fichier(decor.resource_path, "dalle_cassee_a")
+	_chercher_dans_le_fichier(decor.resource_path, str(decor.get("dalles")[0]))
 	var salle := (load(DOSSIER_PLANS + "salle_cour.tscn") as PackedScene).instantiate()
 	var forme := salle.get_node_or_null(^"Sol/Forme")
 	var maillage: Variant = forme.get("mesh") if forme != null else null
@@ -179,6 +179,7 @@ func _pas_a_pas(chemin_monde: String, chemin_constructeur: String, etapes: Array
 	printerr("VERIF     constructeur = ", constructeur)
 	constructeur.call("_lire_kit", decor.get("kit"))
 	constructeur.call("_lire_kit", decor.get("kit_en_plus"))
+	constructeur.call("_lire_kit", decor.get("kit_atelier"))
 	var dalle: Variant = constructeur.call("_piece_au_hasard", decor.get("dalles"))
 	printerr("VERIF     une dalle = ", dalle)
 	for etape in etapes:

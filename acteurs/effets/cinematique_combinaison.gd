@@ -48,6 +48,8 @@ const HAUTEUR_TITRE: float = 0.74
 const COUCHE: int = 4
 ## « Mains nues » : cette arme cache l'épée ET le bouclier du modèle.
 const SANS_ARME: String = "taijutsu"
+# Un allié plus près que ça (m), à côté ou devant lui, est caché pendant la scène.
+const DISTANCE_ALLIES: float = 2.6
 
 # La scène du moment (une seule à la fois) : elle attend, ou elle se joue.
 static var active: CinematiqueCombinaison = null
@@ -67,6 +69,7 @@ var point_camera := Node3D.new()
 var ecran: CanvasLayer = null
 var flash: ColorRect = null
 var etincelles: CPUParticles3D = null
+# Ce que la scène cache (les chiffres en vol, un allié devant lui), remontré à la fin.
 var chiffres_caches: Array[Node3D] = []
 # La caméra, et ses réglages d'avant (rendus à la fin).
 var camera: CameraSuiveuse = null
@@ -204,6 +207,7 @@ func _commencer() -> void:
 	modele = joueur.modele_anime
 	_preparer_le_heros()
 	_cacher_les_chiffres()
+	_cacher_les_allies()
 	_prendre_la_camera()
 	if not ObscuriteSalle.est_assombrie(self):
 		assombrie = true
@@ -256,6 +260,19 @@ func _cacher_les_chiffres() -> void:
 		if is_instance_valid(chiffre) and chiffre.visible:
 			chiffre.visible = false
 			chiffres_caches.append(chiffre)
+
+
+# Un allié collé à lui (Buddy, The Loved...) le cacherait : la caméra descend tout près. (Celui qui
+# a un rôle dans la scène reste.)
+func _cacher_les_allies() -> void:
+	for noeud in get_tree().get_nodes_in_group(Ennemi.GROUPE_ALLIES):
+		var allie := noeud as Node3D
+		if allie == null or allie == acteur or not allie.visible:
+			continue
+		var ecart := allie.global_position - joueur.global_position
+		if ecart.z > -0.8 and Vector2(ecart.x, ecart.z).length() < DISTANCE_ALLIES:
+			allie.visible = false
+			chiffres_caches.append(allie)
 
 
 func _prendre_la_camera() -> void:

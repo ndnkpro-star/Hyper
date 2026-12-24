@@ -1,0 +1,127 @@
+# essai_memoire.gd
+# LA MÉMOIRE GRAPHIQUE (étape 542), mesurée par GitHub dans un vrai navigateur, sur la version web
+# du jeu (« -- --essai-memoire », voir .github/workflows/essai_web.yml et outils/essais/essai_web.js).
+# Sur un iPhone, quand le jeu prend trop de mémoire, Safari coupe son image (« WebGL context
+# lost »). Ce script traverse le hub, tous les mondes (une salle, puis le boss), lance chaque sort,
+# ouvre le menu Pause, revient au hub... et recommence : la page note, à chaque ligne « MEMOIRE »,
+# ce que la carte graphique garde. Un nombre qui monte à chaque tour = une fuite.
+# Avec « --monde N » : seulement ce monde ; « --tours N » : le nombre de tours (2 sinon).
+extends Node
+
+const ScriptPartie := preload("res://niveaux/partie.gd")
+const SORTS: CatalogueSorts = preload("res://donnees/sorts/catalogue.tres")
+const BUDDY: Bonus = preload("res://donnees/bonus/buddy.tres")
+## Au bout de tant de secondes, on s'arrête quoi qu'il arrive.
+const DUREE_MAX: float = 1500.0
+## Images laissées à chaque lieu avant de le mesurer (le dessin est lent sans carte graphique).
+const IMAGES: int = 12
+
+var partie: ScriptPartie = null
+var tours_voulus: int = 2
+var monde_voulu: int = -1
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	var mots := OS.get_cmdline_user_args()
+	if mots.has("--tours"):
+		tours_voulus = int(mots[mots.find("--tours") + 1])
+	if mots.has("--monde"):
+		monde_voulu = int(mots[mots.find("--monde") + 1])
+	get_tree().create_timer(DUREE_MAX, true, false, true).timeout.connect(_finir)
+	_essayer.call_deferred()
+
+
+func _finir() -> void:
+	print("MEMOIRE fin")
+
+
+func _essayer() -> void:
+	await _images(IMAGES)
+	_noter("hub")
+	for tour in tours_voulus:
+		await _une_partie(tour + 1)
+		Jeu.aller_au_hub()
+		await _images(IMAGES * 2)
+		while Jeu.changement_en_cours:
+			await _images(1)
+		await _images(IMAGES)
+		_noter("tour %d, retour au hub" % (tour + 1))
+	_finir()
+
+
+func _une_partie(tour: int) -> void:
+	Jeu.commencer_partie()
+	partie = null
+	while partie == null:
+		await get_tree().process_frame
+		partie = get_tree().get_first_node_in_group(&"partie") as ScriptPartie
+	await _attendre_la_salle()
+	partie.joueur.invulnerable = true
+	partie.joueur.appliquer_bonus(BUDDY)
+	var tous: Array[Monde] = partie.mondes.duplicate()
+	for chemin: String in Jeu.MONDES_A_PART + Jeu.MONDES_JUMEAUX:
+		tous.append(load(chemin) as Monde)
+	partie.mondes = tous
+	for index in partie.mondes.size():
+		if monde_voulu >= 0 and index != monde_voulu:
+			continue
+		partie._entrer_dans_monde(index)
+		await _attendre_la_salle()
+		_noter("tour %d, monde %d, entrée" % [tour, index + 1])
+		if index == maxi(monde_voulu, 0):
+			await _lancer_les_sorts(tour)
+			await _ouvrir_la_pause(tour)
+		var boss := partie.mondes[index].type_boss
+		if boss != null:
+			partie._changer_de_salle(boss)
+			await _attendre_la_salle()
+			_noter("tour %d, monde %d, boss" % [tour, index + 1])
+
+
+func _lancer_les_sorts(tour: int) -> void:
+	for sort: Sort in SORTS.sorts:
+		partie.joueur.lanceur_sort.equiper(sort)
+		partie.joueur.lanceur_sort.lancer()
+		await _images(IMAGES)
+	_noter("tour %d, tous les sorts" % tour)
+
+
+func _ouvrir_la_pause(tour: int) -> void:
+	var touche := InputEventAction.new()
+	touche.action = &"pause"
+	for appuye: bool in [true, false]:
+		touche.pressed = appuye
+		Input.parse_input_event(touche)
+		await _images(2)
+	for onglets: Node in get_tree().root.find_children("Onglets", "TabContainer", true, false):
+		if (onglets as TabContainer).is_visible_in_tree():
+			for numero in (onglets as TabContainer).get_tab_count():
+				(onglets as TabContainer).current_tab = numero
+				await _images(4)
+	_noter("tour %d, menu Pause (en pause : %s)" % [tour, get_tree().paused])
+	for appuye: bool in [true, false]:
+		touche.pressed = appuye
+		Input.parse_input_event(touche)
+		await _images(2)
+
+
+func _images(nombre: int) -> void:
+	for _i in nombre:
+		await get_tree().process_frame
+
+
+func _attendre_la_salle() -> void:
+	await _images(2)
+	while partie.changement_en_cours or partie.salle_actuelle == null or CartePostale.en_cours:
+		await get_tree().process_frame
+	await _images(IMAGES)
+
+
+func _noter(lieu: String) -> void:
+	print("MEMOIRE %s | images du jeu %.1f Mo, formes %.1f Mo, en tout %.1f Mo" % [
+		lieu,
+		Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1048576.0,
+		Performance.get_monitor(Performance.RENDER_BUFFER_MEM_USED) / 1048576.0,
+		Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0,
+	])

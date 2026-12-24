@@ -31,11 +31,13 @@ static func tout(photographe: Node) -> void:
 		await _une_scene(photographe, nom, MOMENTS)
 	await _le_geste_seul(photographe)
 	await _pres_du_bord(photographe)
+	# (The Loved est resté à côté du héros : la scène doit le cacher.)
 	photographe.get_window().size = LARGE
 	await photographe._images(20)
 	await _une_scene(photographe, "kirin", [62, 78, 90])
 	await _une_scene(photographe, "supersub", [62, 78, 90])
 	photographe.get_window().size = EssaiReglages.LARGE
+	_renvoyer_le_compagnon(photographe)
 	await photographe._images(20)
 	for coup: String in COUPS:
 		await _un_coup(photographe, coup)
@@ -182,6 +184,16 @@ static func _pres_du_bord(photographe: Node) -> void:
 	await _attendre(photographe, false, 400)
 
 
+# Le compagnon de l'essai s'en va : il cacherait les coups d'épée.
+static func _renvoyer_le_compagnon(photographe: Node) -> void:
+	var appel := AppelCompagnon.de(photographe.joueur)
+	if appel == null:
+		return
+	if is_instance_valid(appel.compagnon):
+		appel.compagnon.queue_free()
+	appel.queue_free()
+
+
 static func _un_coup(photographe: Node, coup: String) -> void:
 	await EssaiNouveautes._place(photographe, "epee")
 	var depart := Vector3(-1.2, 0.0, 0.8)
@@ -205,8 +217,10 @@ static func _l_onde(photographe: Node, element: String) -> void:
 	if not element.is_empty():
 		attaque.elements.append(load("res://donnees/elements/%s.tres" % element) as Element)
 	photographe.joueur.combat._lancer(attaque, false, Arme.Partie.COMBO)
-	await PhotosRessenti._suivre(photographe, "onde-" + element,
-		[8, 16, 21, 27, 33, 60] if element.is_empty() else [21, 28])
+	var moments: Array[int] = [21, 28]
+	if element.is_empty():
+		moments = [8, 16, 21, 27, 33, 60]
+	await PhotosRessenti._suivre(photographe, "onde-" + element, moments)
 	await photographe._images(60)
 
 
