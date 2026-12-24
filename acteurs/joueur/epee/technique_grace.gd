@@ -10,6 +10,8 @@
 # Étape 529 (« plus rapide et dynamique ») : il décolle d'un coup dans la poussière, fait un salto
 # en montant, se suspend un court instant, puis PLONGE lame la première ; des silhouettes dorées
 # restent derrière lui, et l'impact ouvre un anneau de lumière.
+# Étape 540 : son animation (atelier 3D) attend avec lui, l'épée retournée, si l'ennemi est encore
+# en l'air (sinon il la planterait dans le vide).
 class_name TechniqueGrace
 extends TechniqueEpee
 
@@ -38,6 +40,8 @@ var attente: float = 0.0
 var tour: float = 0.0
 var avant_silhouette: float = 0.0
 var frappe: bool = false
+# La vitesse de l'animation du coup, gardée pendant qu'elle est figée (0 = elle avance).
+var vitesse_du_geste: float = 0.0
 # Ce que la technique change, à rendre à la fin.
 var protege: bool = false
 var sans_collision: Ennemi = null
@@ -94,6 +98,9 @@ func _physics_process(delta: float) -> void:
 			and combat.temps_dans_etat > duree * 0.5:
 		attente += delta
 		combat.temps_dans_etat = duree * 0.5
+		_figer_le_geste(delta)
+	else:
+		_reprendre_le_geste()
 	var part := combat._progression(duree)
 	hauteur = sommet * _courbe_du_saut(part)
 	tour = TAU * smoothstep(0.0, fin_du_salto, part)
@@ -107,6 +114,28 @@ func _physics_process(delta: float) -> void:
 	joueur.velocity = Vector3.ZERO
 	joueur.global_position = Vector3(place.x, depart.y, place.z)
 	tourner_vers(cible.global_position)
+
+
+# Son animation s'arrête sur l'image du moment (« delta » : ce temps d'attente ne compte pas dans
+# la durée du geste).
+func _figer_le_geste(delta: float) -> void:
+	var modele := joueur.modele_anime
+	if modele == null or modele.lecteur == null or modele.action != attaque.animation:
+		return
+	if vitesse_du_geste <= 0.0:
+		vitesse_du_geste = modele.lecteur.speed_scale
+		modele.lecteur.speed_scale = 0.0
+	modele.temps_action += delta
+
+
+func _reprendre_le_geste() -> void:
+	if vitesse_du_geste <= 0.0:
+		return
+	var modele := joueur.modele_anime
+	# (Si un autre geste a commencé entre-temps, il a déjà sa propre vitesse.)
+	if modele != null and modele.lecteur != null and modele.action == attaque.animation:
+		modele.lecteur.speed_scale = vitesse_du_geste
+	vitesse_du_geste = 0.0
 
 
 # Il monte très vite, ralentit en haut, puis plonge de plus en plus vite (0 = au sol, 1 = en haut).
@@ -170,6 +199,7 @@ func terminer() -> void:
 	tour = 0.0
 	if not is_instance_valid(joueur):
 		return
+	_reprendre_le_geste()
 	if protege:
 		rendre_vulnerable()
 		protege = false

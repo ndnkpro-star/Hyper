@@ -250,6 +250,9 @@ func _disparaitre() -> void:
 		trainee.reparent(get_parent())
 		trainee.emitting = false
 		get_tree().create_timer(trainee.lifetime).timeout.connect(trainee.queue_free)
+	# La bourrasque de l'Onde tranchante se défait là où elle est (étape 539).
+	if is_instance_valid(forme) and forme is BourrasqueOnde:
+		(forme as BourrasqueOnde).finir()
 	queue_free()
 
 

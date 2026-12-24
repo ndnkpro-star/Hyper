@@ -483,7 +483,9 @@ func _mettre_a_jour_miroir(miroir: Ennemi, d: Array) -> void:
 func _retirer_absents(images: Dictionary, vus: Dictionary) -> void:
 	for id: int in images.keys():
 		if not vus.has(id):
-			if is_instance_valid(images[id]):
+			if is_instance_valid(images[id]) and images[id] is ProjectileDistant:
+				(images[id] as ProjectileDistant).partir()
+			elif is_instance_valid(images[id]):
 				(images[id] as Node).queue_free()
 			images.erase(id)
 

@@ -6,6 +6,8 @@
 # Étape 529 : le dernier ennemi que le héros vient de PROJETER avec son arme passe avant tous les
 # autres, s'il est à portée : le héros se tourne vers lui, où qu'il soit, et la lame ne s'arrête pas
 # sur ceux qui sont devant lui.
+# Étape 540 : la chaîne part de la MAIN du héros (l'os de sa main droite) : son animation le fait
+# se retourner et tirer la chaîne par-dessus son épaule.
 class_name TechniqueHarpon
 extends TechniqueEpee
 
@@ -14,6 +16,8 @@ enum Phase { ATTENTE, ALLER, RETOUR, FINI }
 const HAUTEUR_LAME: float = 1.05
 ## L'ennemi ramené s'arrête à cette distance (m) du héros, de bord à bord.
 const MARGE_ARRIVEE: float = 0.35
+## Près du héros (moins que ces mètres), la lame rejoint peu à peu sa main.
+const DISTANCE_RETOUR_EN_MAIN: float = 1.4
 
 ## Portée (m) et largeur (m, de chaque côté) de la lame.
 @export var portee_lance: float = 6.0
@@ -35,10 +39,14 @@ var proie: Ennemi = null
 # Où en était la lame quand elle repart vers la main.
 var depart_retour: float = 0.0
 var part_retour: float = 0.0
+# Le squelette du héros et l'os de sa main droite (-1 : pas de modèle, on prend un point fixe).
+var squelette: Skeleton3D = null
+var os_de_la_main: int = -1
 
 
 func commencer() -> void:
 	_viser()
+	_chercher_la_main()
 
 
 # Vers l'ennemi qu'il vient de projeter ; sinon, vers celui qui est devant lui.
@@ -144,9 +152,28 @@ func _placer() -> void:
 	if not is_instance_valid(harpon):
 		return
 	var droite := direction.cross(Vector3.UP)
-	var main := joueur.global_position + Vector3.UP * HAUTEUR_LAME + droite * 0.28
+	var depart := joueur.global_position + Vector3.UP * HAUTEUR_LAME + droite * 0.28
+	var main := _place_de_la_main(depart)
+	# La lame vole droit devant lui ; tout près, elle part de sa main et y revient.
+	depart = main.lerp(depart, clampf(parcouru / DISTANCE_RETOUR_EN_MAIN, 0.0, 1.0))
 	var vrille := parcouru * 5.0
-	harpon.placer(main, main + direction * maxf(parcouru, 0.3), direction, vrille)
+	harpon.placer(main, depart + direction * maxf(parcouru, 0.3), direction, vrille)
+
+
+func _chercher_la_main() -> void:
+	var modele := joueur.modele_anime
+	if modele == null or modele.instance_modele == null:
+		return
+	for trouve in modele.instance_modele.find_children("*", "Skeleton3D", true, false):
+		squelette = trouve as Skeleton3D
+		os_de_la_main = squelette.find_bone(modele.description.os_main_droite)
+		return
+
+
+func _place_de_la_main(secours: Vector3) -> Vector3:
+	if os_de_la_main < 0 or not is_instance_valid(squelette):
+		return secours
+	return squelette.global_transform * squelette.get_bone_global_pose(os_de_la_main).origin
 
 
 # La distance (m) avant le 1er mur ou obstacle devant le héros.

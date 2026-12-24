@@ -8,7 +8,10 @@ extends Node3D
 var cible: Vector3 = Vector3.ZERO
 
 
-static func creer(parent: Node, chemin_scene: String, lieu: Vector3) -> ProjectileDistant:
+# « elements » : ceux que porte l'Onde tranchante d'un coéquipier (BourrasqueOnde, étape 539).
+static func creer(
+	parent: Node, chemin_scene: String, lieu: Vector3, elements := PackedStringArray()
+) -> ProjectileDistant:
 	var image := ProjectileDistant.new()
 	image.name = "ProjectileDistant"
 	image.cible = lieu
@@ -19,9 +22,20 @@ static func creer(parent: Node, chemin_scene: String, lieu: Vector3) -> Projecti
 		var vrai := scene.instantiate() as Node3D
 		var forme := vrai.get_node_or_null(^"Forme") as Node3D
 		if forme != null:
-			image.add_child(forme.duplicate() as Node3D)
+			var copie := forme.duplicate() as Node3D
+			if copie is BourrasqueOnde:
+				(copie as BourrasqueOnde).recevoir_coop(elements)
+			image.add_child(copie)
 		vrai.free()
 	return image
+
+
+# Le vrai tir a disparu : son image aussi (une bourrasque se défait sur place).
+func partir() -> void:
+	for enfant in get_children():
+		if enfant is BourrasqueOnde:
+			(enfant as BourrasqueOnde).finir()
+	queue_free()
 
 
 func recevoir(lieu: Vector3, angle: float) -> void:

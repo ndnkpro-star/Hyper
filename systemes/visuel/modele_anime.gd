@@ -144,7 +144,8 @@ func _ajouter_les_animations_en_plus() -> void:
 static func _bibliotheque_de(fichier: String) -> AnimationLibrary:
 	if not _animations_chargees.has(fichier):
 		var bibliotheque: AnimationLibrary = null
-		var scene := _charger(fichier)
+		# (Pas _charger() : son corps et son image, inutiles ici, resteraient en mémoire pour rien.)
+		var scene := load(fichier) as PackedScene if ResourceLoader.exists(fichier) else null
 		if scene != null:
 			var instance := scene.instantiate()
 			var lecteur_du_fichier := instance.find_child("AnimationPlayer", true, false) as AnimationPlayer

@@ -309,7 +309,8 @@ func _envoyer_tirs_allies() -> void:
 		var tir := noeud as Projectile
 		if tir == null or tir.groupe_cibles == &"joueur" or tir.scene_file_path.is_empty():
 			continue
-		liste.append([tir.get_instance_id(), tir.scene_file_path, tir.global_position, tir.rotation.y])
+		liste.append([tir.get_instance_id(), tir.scene_file_path, tir.global_position,
+				tir.rotation.y, BourrasqueOnde.reglages_coop(tir)])
 	var id := multiplayer.get_unique_id()
 	if not liste.is_empty() or tirs_allies.has(-id):
 		_tirs_allies.rpc(_lieu(), liste)
@@ -334,7 +335,9 @@ func _tirs_allies(endroit: String, liste: Array) -> void:
 		vus[id] = true
 		var image: Variant = images.get(id)
 		if not is_instance_valid(image):
-			image = ProjectileDistant.creer(salle, str(donnees[1]), donnees[2] as Vector3)
+			var elements: PackedStringArray = donnees[4] if donnees.size() > 4 else PackedStringArray()
+			image = ProjectileDistant.creer(
+					salle, str(donnees[1]), donnees[2] as Vector3, elements)
 			images[id] = image
 		(image as ProjectileDistant).recevoir(donnees[2], float(donnees[3]))
 	_retirer_absents(images, vus)

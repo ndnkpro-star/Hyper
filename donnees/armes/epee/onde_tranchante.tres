@@ -22,3 +22,4 @@ portee_projectile = 6.0
 perforant = true
 couleur = Color(0.75, 0.9, 1, 1)
 balayage_inverse = false
+animation = "Epee_Onde_Tranchante"
