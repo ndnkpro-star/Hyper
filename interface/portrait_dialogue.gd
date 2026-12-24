@@ -168,7 +168,8 @@ func _poser_le_personnage(fiche: DescriptionModele, formes: Array[Node3D]) -> vo
 		if not fiche.objets_des_armes.is_empty():
 			anime.montrer_objets("")
 		var cou := _hauteur_du_cou(fiche)
-		_cadrer(cou, _hauteur_du_crane(fiche), _largeur_de_la_tete(fiche, cou))
+		var largeur := maxf(_largeur_de_la_tete(fiche, cou), fiche.largeur_portrait)
+		_cadrer(cou, _hauteur_du_crane(fiche), largeur, fiche.hauteur_de_vol)
 		return
 	for forme in formes:
 		if forme != null:
@@ -179,14 +180,15 @@ func _poser_le_personnage(fiche: DescriptionModele, formes: Array[Node3D]) -> vo
 
 
 # La caméra cadre le personnage des cuisses jusqu'au-dessus de la tête (ou du chapeau). Si la tête
-# est trop large (une grande capuche), elle recule : on voit alors un peu plus bas.
-func _cadrer(cou: float, crane: float, largeur_tete: float) -> void:
+# est trop large (une grande capuche), elle recule : on voit alors un peu plus bas. « vol » : la
+# hauteur à laquelle il flotte.
+func _cadrer(cou: float, crane: float, largeur_tete: float, vol: float = 0.0) -> void:
 	var bas := cou * 0.36
 	var haut := crane + (crane - bas) * 0.05
 	var proportion := float(vue.size.x) / vue.size.y
 	bas = minf(bas, haut - largeur_tete / (PART_TETE_MAX * proportion))
 	var distance := (haut - bas) * 0.5 / tan(deg_to_rad(ANGLE_CAMERA) * 0.5)
-	camera.position = Vector3(0.0, (haut + bas) * 0.5, distance)
+	camera.position = Vector3(0.0, (haut + bas) * 0.5 + vol, distance)
 
 
 # La hauteur du bas de la tête (l'os de la tête, au repos).

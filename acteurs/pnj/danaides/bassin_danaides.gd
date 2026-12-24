@@ -18,8 +18,8 @@ const HAUTEUR_EAU: float = 0.34
 const HAUTEUR_BORD: float = 0.42
 const COTES: int = 20
 
-const MARBRE := Color(0.86, 0.83, 0.86)
-const MARBRE_OMBRE := Color(0.64, 0.61, 0.69)
+const MARBRE := Color(0.73, 0.7, 0.72)
+const MARBRE_OMBRE := Color(0.54, 0.51, 0.6)
 const FOND := Color(0.2, 0.36, 0.55)
 const TERRE := Color(0.79, 0.42, 0.28)
 const TERRE_CLAIRE := Color(0.9, 0.58, 0.4)

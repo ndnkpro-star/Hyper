@@ -53,6 +53,10 @@ extends Resource
 @export_file("*.glb", "*.gltf", "*.tscn") var objet_tete: String = ""
 ## Le nom de l'os de la tête, dans le squelette du modèle.
 @export var os_tete: String = "head"
+## Son portrait dans les dialogues : la hauteur (m) à laquelle il flotte pendant son animation de
+## repos (The Lover), et la largeur (m) à laisser voir (0 = celle de sa tête ; plus pour des ailes).
+@export var hauteur_de_vol: float = 0.0
+@export var largeur_portrait: float = 0.0
 
 @export_group("Déplacements")
 @export var anim_repos: String = "Idle"

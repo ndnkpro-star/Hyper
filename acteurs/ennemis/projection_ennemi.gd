@@ -255,7 +255,8 @@ static func juste_debout(cible: Ennemi) -> bool:
 	var noeud := cible.get_node_or_null(NOM_NOEUD) as ProjectionEnnemi
 	if noeud == null or noeud.releve_a == 0 or not cible.peut_etre_touche():
 		return false
-	return Time.get_ticks_msec() - noeud.releve_a <= TEMPS_JUSTE_DEBOUT * 1000.0
+	var pas := Engine.get_physics_frames() - noeud.releve_a
+	return pas <= TEMPS_JUSTE_DEBOUT * Engine.physics_ticks_per_second
 
 
 ## Il se relève, ou vient de le faire : il retombe à la renverse (étape 547).
@@ -430,7 +431,7 @@ func _s_ecrase_contre_un_mur() -> bool:
 # La chute est finie. Vaincu : son corps peut maintenant disparaître.
 func _finir() -> void:
 	set_physics_process(false)
-	releve_a = Time.get_ticks_msec()
+	releve_a = Engine.get_physics_frames()
 	if vaincu and ennemi.disparition != null and ennemi.disparition.is_valid():
 		ennemi.disparition.play()
 

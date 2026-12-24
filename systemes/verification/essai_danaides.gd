@@ -11,6 +11,7 @@ const LARGE := Vector2i(840, 480)
 const JARRE: Bonus = preload("res://donnees/objets/jarre_des_danaides.tres")
 const MOUILLE: Statut = preload("res://donnees/statuts/mouille.tres")
 const KIRIN_2: Bonus = preload("res://donnees/bonus/kirin_2.tres")
+const BOUTIQUE: CatalogueBonus = preload("res://donnees/bonus/catalogue_boutique.tres")
 const REPOS: TypeSalle = preload("res://donnees/salles/repos_danaides.tres")
 const DEPART := Vector3(-2.6, 0.0, 1.0)
 
@@ -96,7 +97,7 @@ static func _le_harpon(photographe: Node) -> void:
 # Le même coup, lancé à tous les moments : l'ennemi tombe, est à terre, se relève, est debout.
 static func _la_grace(photographe: Node) -> void:
 	var joueur: Joueur = photographe.joueur
-	for attente: int in [3, 20, 45, 55, 65, 75, 85, 95, 110, 160]:
+	for attente: int in [20, 75, 82, 85, 88, 92, 96, 100, 104, 108, 114, 160]:
 		var cible := await _en_place(photographe, "epee", "squelette", 4.0)
 		joueur.combat.recharge_speciale = 0.0
 		var vie := cible.points_de_vie.actuels
@@ -236,6 +237,9 @@ static func _la_salle(photographe: Node) -> void:
 	joueur.or_possede = 0
 	joueur.gagner_or(130)
 	photographe.partie.numero_salle = 4
+	# (La sauvegarde de cette machine est neuve : sans objet débloqué, le Shopper ne vient pas.)
+	for objet: Bonus in BOUTIQUE.bonus.slice(0, 6):
+		Progression.donnees.set_value("collection", objet.resource_path, true)
 	photographe.partie._changer_de_salle(REPOS)
 	await photographe._images(2)
 	await photographe._attendre_la_salle()

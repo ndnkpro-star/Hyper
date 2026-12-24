@@ -6,6 +6,9 @@
 script = ExtResource("1_script")
 fichier = "res://modeles/allies/the_lover.glb"
 objets_caches_par_arme = {}
+os_tete = "tete"
+hauteur_de_vol = 0.47
+largeur_portrait = 1.0
 anim_repos = "Vol"
 anim_marche = "Deplacement"
 anim_course = "Deplacement"
