@@ -230,5 +230,6 @@ function compter() {
 		for (let i = 0; i < texte.length; i += 3000) console.log("CAPTURE_LIGNE " + texte.slice(i, i + 3000));
 		console.log("CAPTURE_FIN " + nom);
 	}
-	process.exit(0);
+	// On ne quitte que quand tout est écrit (sinon la fin des photos se perd en route).
+	process.stdout.write("Fin de l'essai\n", () => process.exit(0));
 })();
