@@ -21,6 +21,11 @@ static func tout(photographe: Node) -> void:
 		await EssaiTyphon.tout(photographe)
 		PhotosRessenti.ecrire_tout()
 		return
+	# « --reglages --combinaisons » : la livraison de l'atelier du 24/12/2026 (étapes 537 à 541).
+	if OS.get_cmdline_user_args().has("--combinaisons"):
+		await EssaiCombinaisons.tout(photographe)
+		PhotosRessenti.ecrire_tout()
+		return
 	photographe.get_window().size = LARGE
 	await photographe._images(20)
 	await _les_bonds(photographe)
