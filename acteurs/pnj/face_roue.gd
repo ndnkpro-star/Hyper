@@ -1,7 +1,9 @@
 # face_roue.gd
 # La face de la grande roue de la Loterie (étape 273, fluidité) : ses parts colorées, leurs
-# séparations dorées, et pour chaque part son emoji (au bord) et son texte (plus près du centre).
+# séparations dorées, et pour chaque part son emoji dans un médaillon.
 # Étape 519 : des parts en pierres précieuses (dégradés), des joncs d'or, des médaillons.
+# Étape 531 (demande du 24/12/2026) : plus aucun texte blanc sur les lots, des emojis plus grands et
+# un losange d'or à la place ; le nom du lot s'affiche en grand quand la roue s'arrête.
 # Tout est dessiné UNE SEULE FOIS dans une image (un SubViewport, une « fenêtre » hors écran
 # qui ne se redessine pas), et cette image est collée sur un disque : 1 seul dessin par image
 # de jeu. Avant, chaque séparation et chaque texte était un objet 3D à part (une soixantaine de
@@ -11,38 +13,35 @@
 class_name FaceRoue
 extends Control
 
-# Taille de l'image (en pixels, carrée) : assez pour des textes nets quand la caméra s'approche.
+# Taille de l'image (en pixels, carrée) : assez pour des emojis nets quand la caméra s'approche.
 const TAILLE_IMAGE: int = 1024
 # Nombre de côtés du disque (et de petits morceaux d'arc de chaque part).
 const COTES_DISQUE: int = 64
 const PAS_PAR_PART: int = 10
 const COULEUR_OR: Color = Color(0.96, 0.75, 0.34)
 const COULEUR_OR_SOMBRE: Color = Color(0.55, 0.35, 0.12)
-const COULEUR_TEXTE: Color = Color(1.0, 0.93, 0.76)
-const COULEUR_CONTOUR: Color = Color(0.07, 0.03, 0.06)
 const COULEUR_FOND: Color = Color(0.09, 0.06, 0.1)
-const POLICE_TITRE: String = "res://interface/polices/titres.ttf"
 # Les places et tailles des dessins, en parts du rayon de la roue (étape 519 : laque et or).
 const BORD_PARTS: float = 0.9
-const RAYON_MEDAILLON: float = 0.72
-const TAILLE_MEDAILLON: float = 0.145
-const RAYON_TEXTE: float = 0.46
+const RAYON_MEDAILLON: float = 0.69
+const TAILLE_MEDAILLON: float = 0.172
+# Le losange d'or, entre le moyeu et le médaillon : sa place, sa demi-longueur, sa demi-largeur.
+const RAYON_LOSANGE: float = 0.42
+const LOSANGE := Vector2(0.026, 0.055)
 const DEBUT_SEPARATION: float = 0.2
 const LARGEUR_SEPARATION: float = 0.02
-# Hauteur des lettres : celle de l'emoji, et celle du texte quand il y a 8 lots ou moins.
-const HAUTEUR_EMOJI: float = 0.18
-const HAUTEUR_TEXTE: float = 0.165
-const EPAISSEUR_CONTOUR: float = 0.035
+# Hauteur de l'emoji.
+const HAUTEUR_EMOJI: float = 0.225
 # La face est juste devant le corps en bois de la roue.
 const ECART_DEVANT: float = 0.09
 
-# Les lots { "icone", "texte", "couleur" } et le rayon de la roue (m), réglés par creer().
+# Les lots { "icone", "couleur" } et le rayon de la roue (m), réglés par creer().
 var lots: Array[Dictionary] = []
 var rayon: float = 1.7
 
 
 # Crée la face de la roue (un disque de ce rayon) et l'ajoute à « disque ».
-# « lots » : une liste de dictionnaires { "icone", "texte", "couleur" }.
+# « lots » : une liste de dictionnaires { "icone", "couleur" }.
 static func creer(disque: Node3D, les_lots: Array[Dictionary], le_rayon: float) -> MeshInstance3D:
 	# La fenêtre hors écran : fond transparent, sans 3D, dessinée une seule fois.
 	var vue := SubViewport.new()
@@ -111,13 +110,9 @@ func _draw() -> void:
 	_cercle(centre, BORD_PARTS * echelle, 0.016 * echelle, COULEUR_OR)
 	_cercle(centre, 0.985 * echelle, 0.02 * echelle, COULEUR_OR)
 	_cercle(centre, 0.3 * echelle, 0.012 * echelle, COULEUR_OR)
-	# Les séparations dorées, puis le médaillon et le texte de chaque part.
+	# Les séparations dorées, puis le losange et le médaillon de chaque part.
 	var police := get_theme_default_font()
-	var police_titre := load(POLICE_TITRE) as Font
 	var taille_emoji := roundi(HAUTEUR_EMOJI * echelle)
-	# Plus de 8 lots : les parts sont plus étroites, le texte un peu plus petit.
-	var taille_texte := roundi(HAUTEUR_TEXTE * echelle * minf(1.0, 8.0 / nombre))
-	var contour := roundi(EPAISSEUR_CONTOUR * echelle)
 	for i in nombre:
 		var direction := _direction(i * part)
 		for filet: Array in [[1.0, COULEUR_OR_SOMBRE], [0.45, COULEUR_OR]]:
@@ -131,9 +126,8 @@ func _draw() -> void:
 		var couleur := lots[i]["couleur"] as Color
 		draw_circle(lieu, TAILLE_MEDAILLON * echelle, COULEUR_OR)
 		draw_circle(lieu, (TAILLE_MEDAILLON - 0.016) * echelle, couleur.darkened(0.72))
-		_ecrire(police, str(lots[i]["icone"]), taille_emoji, 0, lieu, milieu)
-		_ecrire(police_titre, str(lots[i]["texte"]), taille_texte, contour,
-			centre + _direction(milieu) * RAYON_TEXTE * echelle, milieu)
+		_dessiner_un_losange(centre, milieu, echelle)
+		_poser_l_emoji(police, str(lots[i]["icone"]), taille_emoji, lieu, milieu)
 	draw_set_transform(Vector2.ZERO)
 
 
@@ -171,22 +165,24 @@ static func _direction(angle: float) -> Vector2:
 	return Vector2(sin(angle), -cos(angle))
 
 
-# Écrit un texte centré sur « lieu », son haut tourné vers le bord de la roue (comme sur une
-# vraie roue), avec un contour sombre pour bien le lire sur toutes les couleurs.
-func _ecrire(
-	police: Font, texte: String, taille: int, contour: int, lieu: Vector2,
-	angle: float
-) -> void:
-	if texte.is_empty() or police == null:
+func _dessiner_un_losange(centre: Vector2, angle: float, echelle: float) -> void:
+	var loin := _direction(angle) * echelle
+	var cote := loin.orthogonal() * LOSANGE.x
+	draw_colored_polygon(PackedVector2Array([
+		centre + loin * (RAYON_LOSANGE + LOSANGE.y), centre + loin * RAYON_LOSANGE + cote,
+		centre + loin * (RAYON_LOSANGE - LOSANGE.y), centre + loin * RAYON_LOSANGE - cote,
+	]), COULEUR_OR)
+
+
+# Un emoji centré sur « lieu », son haut tourné vers le bord de la roue (comme sur une vraie roue).
+func _poser_l_emoji(police: Font, emoji: String, taille: int, lieu: Vector2, angle: float) -> void:
+	if emoji.is_empty() or police == null:
 		return
 	draw_set_transform(lieu, angle)
-	var largeur := police.get_string_size(texte, HORIZONTAL_ALIGNMENT_LEFT, -1, taille).x + 4.0
-	# La ligne de base : le texte est centré en hauteur sur « lieu ».
+	var largeur := police.get_string_size(emoji, HORIZONTAL_ALIGNMENT_LEFT, -1, taille).x + 4.0
+	# La ligne de base : il est centré en hauteur sur « lieu ». (Il garde ses propres couleurs.)
 	var base := (police.get_ascent(taille) - police.get_descent(taille)) / 2.0
-	var depart := Vector2(-largeur / 2.0, base)
-	if contour > 0:
-		draw_string_outline(police, depart, texte, HORIZONTAL_ALIGNMENT_CENTER, largeur,
-			taille, contour, COULEUR_CONTOUR)
-	# (Un emoji garde ses propres couleurs : on ne teinte que les textes.)
-	draw_string(police, depart, texte, HORIZONTAL_ALIGNMENT_CENTER, largeur, taille,
-		COULEUR_TEXTE if contour > 0 else Color.WHITE)
+	draw_string(police, Vector2(-largeur / 2.0, base), emoji, HORIZONTAL_ALIGNMENT_CENTER, largeur,
+		taille)
+	# (La forme suivante se dessine de nouveau sans rotation.)
+	draw_set_transform(Vector2.ZERO)

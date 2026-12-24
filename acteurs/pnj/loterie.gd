@@ -53,7 +53,7 @@ const DUREE_FETE: float = 2.0
 ## Le modèle 3D du forain : le mage, en costume rouge et or (donnees/modeles/forain.tres).
 @export var modele: DescriptionModele
 
-# Les lots de la roue : { "genre", "bonus", "icone", "texte", "nom", "couleur" }.
+# Les lots de la roue : { "genre", "bonus", "icone", "nom", "detail", "couleur" }.
 var lots: Array[Dictionary] = []
 var dialogue: BoiteDialogue = null
 var anime: ModeleAnime = null
@@ -95,32 +95,32 @@ func _preparer_lots() -> void:
 		if bonus != null:
 			lots.append({
 				"genre": Lot.BONUS, "bonus": bonus, "icone": bonus.icone,
-				"texte": "×1-%d" % prises_max_bonus, "nom": bonus.nom,
+				"nom": bonus.nom,
 			})
 	lots.append({
-		"genre": Lot.NIVEAUX, "icone": "⭐", "texte": "+%d niv" % nombre_niveaux,
+		"genre": Lot.NIVEAUX, "icone": "⭐",
 		"nom": "%d niveaux" % nombre_niveaux,
 	})
 	lots.append({
-		"genre": Lot.OR, "icone": "🪙", "texte": str(or_gagne), "nom": "%d pièces d'or" % or_gagne,
+		"genre": Lot.OR, "icone": "🪙", "nom": "%d pièces d'or" % or_gagne,
 	})
 	if scene_coffre_midas != null:
 		lots.append({
-			"genre": Lot.MIDAS, "icone": "👑", "texte": "Midas", "nom": "Un trésor de Midas",
+			"genre": Lot.MIDAS, "icone": "👑", "nom": "Un trésor de Midas",
 		})
 	lots.append({
-		"genre": Lot.SUPER_BINGO, "icone": "🎰", "texte": "Bingo",
+		"genre": Lot.SUPER_BINGO, "icone": "🎰",
 		"nom": "SUPER BINGO",
 		"detail": "%d améliorations générales à choisir" % nombre_bingo,
 	})
 	lots.append({
-		"genre": Lot.RELANCES, "icone": "🔄", "texte": "+%d" % relances_boutique,
+		"genre": Lot.RELANCES, "icone": "🔄",
 		"nom": "Choix supplémentaire",
 		"detail": "%d relances chez le Shopper" % relances_boutique,
 	})
 	var pourcentage := roundi(reduction_fidelite * 100.0)
 	lots.append({
-		"genre": Lot.FIDELITE, "icone": "🎫", "texte": "-%d%%" % pourcentage,
+		"genre": Lot.FIDELITE, "icone": "🎫",
 		"nom": "Carte de fidélité",
 		"detail": "-%d %% chez le Shopper" % pourcentage,
 	})
@@ -135,7 +135,7 @@ func _parler() -> void:
 		dialogue = scene_dialogue.instantiate() as BoiteDialogue
 		dialogue.personnage = modele
 		add_child(dialogue)
-	# Étape 259 : un message court (le détail des lots s'affiche sur la roue elle-même).
+	# Étape 259 : un message court (le nom du lot s'affiche en grand quand il tombe).
 	var message := "Approchez ! Un tirage GRATUIT de la grande roue !\n" \
 		+ "Bonus, niveaux, 🪙, trésor de Midas, SUPER BINGO... Un seul tirage !"
 	var choix := PackedStringArray(["Tourner la roue !", "Plus tard"])

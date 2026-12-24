@@ -59,8 +59,8 @@ func _process(delta: float) -> void:
 			animation.set_speed_scale(3.0)
 
 
-# Construit la roue : une part par lot, avec sa couleur, son emoji et un petit texte.
-# « lots » : une liste de dictionnaires { "icone", "texte", "couleur" }.
+# Construit la roue : une part par lot, avec sa couleur et son emoji.
+# « lots » : une liste de dictionnaires { "icone", "couleur" }.
 func remplir(lots: Array[Dictionary]) -> void:
 	nombre_lots = lots.size()
 	_construire_le_socle()
@@ -218,7 +218,8 @@ func _construire_le_disque(lots: Array[Dictionary]) -> void:
 
 
 # Le meuble : un grand coin de laque noire qui porte le théâtre penché, sa marche bordée d'or et
-# un tapis de velours déroulé vers le public.
+# un tapis de velours déroulé vers le public : épais (étape 531), il passe au-dessus des dalles du
+# premier monde, qui dépassent de l'herbe de 5 cm (avant, il se mélangeait à elles).
 func _construire_le_socle() -> void:
 	var penche := deg_to_rad(INCLINAISON)
 	var demi := TheatreLoterie.DEMI_LARGEUR + 0.1
@@ -238,14 +239,13 @@ func _construire_le_socle() -> void:
 		Vector3(demi * 2.0 + 0.98, 0.045, 1.58), COULEUR_OR)
 	# Le tapis : la marche, puis le sol.
 	var devant := bas.z + 1.02
-	for bande: Array in [[1.0, 0.0, COULEUR_OR], [0.86, 0.004, TheatreLoterie.VELOURS]]:
+	for bande: Array in [[1.0, 0.085, COULEUR_OR], [0.86, 0.1, TheatreLoterie.VELOURS]]:
 		var large := float(bande[0])
-		var dessus := Vector3.UP * (0.02 + float(bande[1]))
-		var fin := devant + 2.1 - (1.0 - large)
-		etabli.carre(
-			Vector3(-large, 0.0, devant) + dessus, Vector3(large, 0.0, devant) + dessus,
-			Vector3(large, 0.0, fin) + dessus, Vector3(-large, 0.0, fin) + dessus,
-			Vector3.UP, bande[2] as Color
+		var haut := float(bande[1])
+		var longueur := 2.1 - (1.0 - large)
+		etabli.boite(
+			Transform3D(Basis.IDENTITY, Vector3(0.0, 0.0, devant + longueur / 2.0)),
+			Vector3(large * 2.0, haut, longueur), bande[2] as Color
 		)
 	FormesDecor.montrer(self, etabli.fermer(FormesDecor.materiau_toon(false)), true)
 
