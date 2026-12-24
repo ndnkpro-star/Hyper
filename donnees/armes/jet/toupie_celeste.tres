@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://cbq3dkinnnppk"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://cq6xsbu5gp2j4" path="res://acteurs/projectiles/shuriken_toupie.tscn" id="2_projectile"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Toupie céleste"
+description = "S'arrête à 3 m et tourne 1 s : ennemis en l'air. Puis revient."
+degats = 7.8
+recul = 1.5
+portee = 1.0
+angle = 120.0
+duree_preparation = 0.16
+duree_active = 0.1
+duree_recuperation = 0.34
+avancee = 0.0
+facteur_deplacement = 0.3
+vitesse_projectile = 14.0
+portee_projectile = 3.0
+rayon_explosion = 0.0
+nombre_projectiles = 1
+ecart_projectiles = 0.0
+perforant = true
+couleur = Color(0.6, 0.95, 1, 1)
+balayage_inverse = false
+scene_projectile = ExtResource("2_projectile")

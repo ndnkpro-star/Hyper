@@ -1,0 +1,267 @@
+[gd_scene format=3 uid="uid://cq6xsbu5gp2j4"]
+
+[ext_resource type="Script" uid="uid://bg85yn7g2dek6" path="res://acteurs/projectiles/shuriken_toupie.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://d0wbo8wvte246" path="res://donnees/statuts/en_l_air.tres" id="2_statut"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_zone"]
+radius = 1.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_acier"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.3, 0.36, 0.46, 1)
+roughness = 0.45
+emission_enabled = true
+emission = Color(0.35, 0.75, 0.85, 1)
+emission_energy_multiplier = 0.22
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_moyeu"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.2, 0.2, 0.3, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trou"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.05, 0.05, 0.07, 1)
+roughness = 0.45
+
+[sub_resource type="PrismMesh" id="PrismMesh_lame"]
+material = SubResource("StandardMaterial3D_acier")
+left_to_right = 0.2
+size = Vector3(0.435, 0.696, 0.1015)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_moyeu"]
+material = SubResource("StandardMaterial3D_moyeu")
+top_radius = 0.2175
+bottom_radius = 0.2175
+height = 0.145
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_trou"]
+material = SubResource("StandardMaterial3D_trou")
+top_radius = 0.087
+bottom_radius = 0.087
+height = 0.1624
+radial_segments = 8
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_anneau"]
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0.7, 1, 0.98, 1)
+roughness = 0.45
+emission_enabled = true
+emission = Color(0.5, 0.95, 1, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="TorusMesh" id="TorusMesh_anneau"]
+material = SubResource("StandardMaterial3D_anneau")
+inner_radius = 0.2175
+outer_radius = 0.29
+rings = 16
+ring_segments = 6
+
+[sub_resource type="Gradient" id="Gradient_rond"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rond"]
+gradient = SubResource("Gradient_rond")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trainee"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_rond")
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_trainee"]
+material = SubResource("StandardMaterial3D_trainee")
+size = Vector2(0.6, 0.6)
+
+[sub_resource type="Curve" id="Curve_trainee"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.15), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_trainee"]
+offsets = PackedFloat32Array(0.00, 0.50, 1.00)
+colors = PackedColorArray(0.8, 1.0, 1.0, 0.55, 0.55, 0.9, 1.0, 0.25, 0.45, 0.75, 1.0, 0.0)
+
+[sub_resource type="PrismMesh" id="PrismMesh_arete"]
+material = SubResource("StandardMaterial3D_anneau")
+left_to_right = 0.2
+size = Vector3(0.2, 0.42, 0.115)
+
+[sub_resource type="TorusMesh" id="TorusMesh_souffle"]
+inner_radius = 0.94
+outer_radius = 1.0
+rings = 40
+ring_segments = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_souffle1"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(0.6, 0.95, 1, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_souffle2"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(0.6, 0.95, 1, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_souffle3"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(0.6, 0.95, 1, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_traits"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_rond")
+billboard_mode = 2
+
+[sub_resource type="QuadMesh" id="QuadMesh_traits"]
+material = SubResource("StandardMaterial3D_traits")
+size = Vector2(0.09, 0.75)
+
+[sub_resource type="Gradient" id="Gradient_traits"]
+offsets = PackedFloat32Array(0.00, 0.25, 1.00)
+colors = PackedColorArray(0.7, 1.0, 1.0, 0.0, 0.8, 1.0, 1.0, 0.75, 0.5, 0.85, 1.0, 0.0)
+
+[node name="ShurikenToupie" type="Area3D"]
+script = ExtResource("1_script")
+statut_en_l_air = ExtResource("2_statut")
+vitesse_au_bout = 0.45
+facteur_retour = 1.35
+rotation_forme = 900.0
+
+[node name="Zone" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_zone")
+
+[node name="Forme" type="Node3D" parent="."]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0, 0)
+
+[node name="Lame1" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.4495)
+cast_shadow = 0
+mesh = SubResource("PrismMesh_lame")
+
+[node name="Lame2" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(0, -1, 0, 0, 0, 1, -1, 0, 0, -0.4495, 0, 0)
+cast_shadow = 0
+mesh = SubResource("PrismMesh_lame")
+
+[node name="Lame3" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(-1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0.4495)
+cast_shadow = 0
+mesh = SubResource("PrismMesh_lame")
+
+[node name="Lame4" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(0, 1, 0, 0, 0, 1, 1, 0, 0, 0.4495, 0, 0)
+cast_shadow = 0
+mesh = SubResource("PrismMesh_lame")
+
+[node name="Moyeu" type="MeshInstance3D" parent="Forme"]
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_moyeu")
+
+[node name="Trou" type="MeshInstance3D" parent="Forme"]
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_trou")
+
+[node name="Anneau" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.029, 0)
+cast_shadow = 0
+mesh = SubResource("TorusMesh_anneau")
+
+[node name="Arete1" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.52)
+cast_shadow = 0
+mesh = SubResource("PrismMesh_arete")
+
+[node name="Arete2" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(0, -1, 0, 0, 0, 1, -1, 0, 0, -0.52, 0, 0)
+cast_shadow = 0
+mesh = SubResource("PrismMesh_arete")
+
+[node name="Arete3" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(-1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0.52)
+cast_shadow = 0
+mesh = SubResource("PrismMesh_arete")
+
+[node name="Arete4" type="MeshInstance3D" parent="Forme"]
+transform = Transform3D(0, 1, 0, 0, 0, 1, 1, 0, 0, 0.52, 0, 0)
+cast_shadow = 0
+mesh = SubResource("PrismMesh_arete")
+
+[node name="Trainee" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 14
+lifetime = 0.18
+lifetime_randomness = 0.3
+mesh = SubResource("QuadMesh_trainee")
+emission_shape = 1
+emission_sphere_radius = 0.435
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, 0.0, 0)
+initial_velocity_min = 0.0
+initial_velocity_max = 0.1
+scale_amount_min = 0.6
+scale_amount_max = 1.0
+scale_amount_curve = SubResource("Curve_trainee")
+color_ramp = SubResource("Gradient_trainee")
+
+[node name="Souffle" type="Node3D" parent="."]
+visible = false
+
+[node name="Anneau1" type="MeshInstance3D" parent="Souffle"]
+material_override = SubResource("StandardMaterial3D_souffle1")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_souffle")
+
+[node name="Anneau2" type="MeshInstance3D" parent="Souffle"]
+material_override = SubResource("StandardMaterial3D_souffle2")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_souffle")
+
+[node name="Anneau3" type="MeshInstance3D" parent="Souffle"]
+material_override = SubResource("StandardMaterial3D_souffle3")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_souffle")
+
+[node name="Traits" type="CPUParticles3D" parent="Souffle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+cast_shadow = 0
+emitting = false
+amount = 22
+lifetime = 0.42
+lifetime_randomness = 0.3
+mesh = SubResource("QuadMesh_traits")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.2
+emission_ring_radius = 1.1
+emission_ring_inner_radius = 0.5
+direction = Vector3(0, 1, 0)
+spread = 4.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 3.4
+initial_velocity_max = 5.2
+scale_amount_min = 0.6
+scale_amount_max = 1.1
+color_ramp = SubResource("Gradient_traits")
