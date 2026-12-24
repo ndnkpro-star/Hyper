@@ -21,6 +21,7 @@ LONGUEUR = 12.0
 CONTOUR = 0.032
 MARINE = (0.02, 0.09, 0.27)
 AZUR = (0.09, 0.42, 0.93)
+VAGUE = (0.12, 0.55, 0.93)
 CLAIR = (0.35, 0.78, 1.0)
 ECUME = (0.9, 0.98, 1.0)
 IVOIRE = (1.0, 0.93, 0.7)
@@ -151,7 +152,7 @@ def loft(f, profils, couleur_haut, couleur_bas, cotes=12, carre=2.5):
 def la_tete(f):
     loft(f, [(-0.12, 0.0, 0.25, 0.24), (0.1, 0.05, 0.33, 0.29), (0.32, 0.09, 0.37, 0.27), (0.5, 0.08, 0.31, 0.2),
              (0.68, 0.05, 0.235, 0.14), (0.88, 0.05, 0.225, 0.125), (1.03, 0.055, 0.25, 0.135), (1.14, 0.03, 0.19, 0.09)],
-         AZUR, ECUME)
+         VAGUE, ECUME)
     # La mâchoire du bas, ouverte.
     loft(f, [(0.16, -0.17, 0.25, 0.09), (0.45, -0.24, 0.22, 0.07), (0.75, -0.31, 0.18, 0.055), (0.95, -0.34, 0.12, 0.04)],
          NUIT, ECUME)
@@ -175,7 +176,7 @@ def la_tete(f):
         tube(f, [(c * 0.2, 0.05, 1.05), (c * 0.52, 0.12, 1.14), (c * 0.82, 0.1, 0.82), (c * 0.92, 0.04, 0.25), (c * 1.12, 0.1, -0.35),
                  (c * 1.02, 0.02, -0.95)], [0.04, 0.036, 0.03, 0.024, 0.0], (ECUME, CLAIR), 0, cotes=5, souple=(0.0, 1.0), n=14)
         # Les oreilles en nageoire.
-        tube(f, [(c * 0.3, 0.12, 0.1), (c * 0.55, 0.2, -0.12), (c * 0.7, 0.24, -0.42)], [0.1, 0.12, 0.0], (AZUR, ECUME), 0,
+        tube(f, [(c * 0.3, 0.12, 0.1), (c * 0.55, 0.2, -0.12), (c * 0.7, 0.24, -0.42)], [0.1, 0.12, 0.0], (VAGUE, ECUME), 0,
              plat=(1.0, 0.3), n=5)
     # La crinière : des mèches d'écume tout autour du cou, sauf dessous.
     for rang, (nombre, recul, long, ecart) in enumerate([(9, 0.02, 0.72, 0.34), (8, 0.3, 0.8, 0.3)]):
@@ -185,7 +186,7 @@ def la_tete(f):
             l = long * (1.0 + 0.18 * (k % 2))
             tube(f, [(c * 0.24, s * 0.22, -recul), (c * (0.3 + ecart * 0.55), s * (0.28 + ecart * 0.5), -recul - l * 0.45),
                      (c * (0.26 + ecart), s * (0.26 + ecart * 0.7), -recul - l)], [0.1, 0.12, 0.0],
-                 ((ECUME, CLAIR) if rang == 0 else (CLAIR, AZUR)), recul, cotes=4, souple=(0.0, 0.8), n=5)
+                 ((ECUME, CLAIR) if rang == 0 else (CLAIR, VAGUE)), recul, cotes=4, souple=(0.0, 0.8), n=5)
     # La barbe.
     for x, l in ((-0.1, 0.34), (0.0, 0.5), (0.1, 0.34)):
         tube(f, [(x, -0.33, 0.8), (x * 1.6, -0.48, 0.66), (x * 2.2, -0.5, 0.72 - l)], [0.05, 0.05, 0.0], (ECUME, CLAIR), 0, cotes=4,
@@ -205,7 +206,7 @@ def le_reste(f):
     for d in (2.3, 6.6):
         for c in (-1.0, 1.0):
             tube(f, [(c * 0.26, -0.12, -d), (c * 0.62, -0.16, -d - 0.12), (c * 0.74, -0.3, -d + 0.2), (c * 0.76, -0.36, -d + 0.36)],
-                 [0.15, 0.1, 0.075, 0.07, 0.0], (AZUR, AZUR), d, n=7)
+                 [0.15, 0.1, 0.075, 0.07, 0.0], (VAGUE, CLAIR), d, n=7)
             for e in (-0.6, 0.0, 0.6):
                 tube(f, [(c * 0.75, -0.34, -d + 0.26), (c * 0.75 + e * 0.16, -0.34, -d + 0.42), (c * 0.75 + e * 0.26, -0.44, -d + 0.56)],
                      [0.05, 0.04, 0.0], (ECUME, ECUME), d, cotes=4, n=4)

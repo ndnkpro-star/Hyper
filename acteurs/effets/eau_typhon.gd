@@ -18,6 +18,8 @@ const COULEUR_GOUTTES := Color(0.72, 0.92, 1.0, 0.95)
 # Temps (s) pour apparaître et pour disparaître.
 const DUREE_ARRIVEE: float = 0.35
 const DUREE_DEPART: float = 0.3
+# Le dragon, lui, rentre dans sa perle : la queue d'abord, la tête en dernier.
+const DUREE_RETOUR_DRAGON: float = 0.5
 # Le dragon : la vitesse (m/s) à laquelle son corps s'allonge, sa plus petite et sa plus grande
 # longueur (m), ce qu'il a en plus derrière la dernière orbe, et sa grosseur (avec 1, puis avec
 # « ORBES_ADULTE » orbes ou plus).
@@ -102,7 +104,9 @@ func _physics_process(_delta: float) -> void:
 func _process(delta: float) -> void:
 	if not visible:
 		return
-	var duree := DUREE_ARRIVEE if actif else DUREE_DEPART
+	var duree := DUREE_ARRIVEE
+	if not actif:
+		duree = DUREE_RETOUR_DRAGON if dragon else DUREE_DEPART
 	presence = move_toward(presence, 1.0 if actif else 0.0, delta / duree)
 	gouttes.emitting = actif
 	if presence <= 0.0 and not actif:
@@ -128,12 +132,18 @@ func _animer_le_dragon(delta: float) -> void:
 	# Le corps passe sur toutes les orbes (la dernière est juste derrière la perle).
 	var cercle := TAU * rayon * (orbes - 1) / float(maxi(orbes, 1))
 	var voulue := clampf(cercle + LONGUEUR_QUEUE, LONGUEUR_MIN, LONGUEUR_MAX)
-	longueur = move_toward(longueur, voulue, VITESSE_ALLONGEMENT * delta)
+	if actif:
+		longueur = move_toward(longueur, voulue, VITESSE_ALLONGEMENT * delta)
 	var age := clampf((orbes - 1) / float(ORBES_ADULTE - 1), 0.0, 1.0)
 	grosseur = lerpf(GROSSEUR_JEUNE, GROSSEUR_ADULTE, age)
-	matiere.set_shader_parameter("longueur", maxf(longueur, 0.5))
 	# Il jaillit en dépassant un peu sa taille, puis se pose.
 	var jaillit := presence * (1.0 + 0.35 * sin(PI * presence))
+	var reste := 1.0
+	if not actif:
+		# Il rentre dans la perle : son corps raccourcit d'abord, sa tête disparaît à la fin.
+		reste = clampf((presence - 0.2) / 0.8, 0.0, 1.0)
+		jaillit = clampf(presence / 0.35, 0.0, 1.0)
+	matiere.set_shader_parameter("longueur", maxf(longueur * reste, 0.5))
 	matiere.set_shader_parameter("grosseur", maxf(grosseur * jaillit, 0.01))
 
 

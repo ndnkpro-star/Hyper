@@ -15,8 +15,9 @@ uniform float rayon = 2.0;
 uniform float hauteur = 0.8;
 // La longueur d'une traînée (en radians sur le cercle).
 uniform float trainee = 2.4;
-uniform vec3 sombre : source_color = vec3(0.07, 0.36, 0.9);
-uniform vec3 clair : source_color = vec3(0.24, 0.68, 1.0);
+// (Foncées exprès : la lumière du jeu les éclaircit beaucoup, et les orbes, claires, doivent ressortir.)
+uniform vec3 sombre : source_color = vec3(0.03, 0.22, 0.68);
+uniform vec3 clair : source_color = vec3(0.09, 0.48, 0.92);
 uniform vec3 ecume : source_color = vec3(0.92, 0.99, 1.0);
 
 varying float derriere;
@@ -58,5 +59,5 @@ void fragment() {
 	float bord = smoothstep(0.58, 0.72, 1.0 - abs(dot(normalize(NORMAL), VIEW))) * 0.9;
 	float blanc = max(filet, bord);
 	ALBEDO = mix(couleur, ecume, blanc);
-	ALPHA = mix(0.82, 0.96, blanc) * smoothstep(0.0, 0.22, corps);
+	ALPHA = mix(0.9, 0.98, blanc) * smoothstep(0.0, 0.22, corps);
 }

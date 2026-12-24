@@ -69,6 +69,9 @@ void fragment() {
 		couleur = contour;
 	} else if (UV.y > 0.5) {
 		couleur *= eclaire;
+		// Le même bord d'eau que le corps, sinon les pattes et la tête paraissent en plastique.
+		float arete = 1.0 - abs(dot(normalize(NORMAL), VIEW));
+		couleur = mix(couleur, ecume, smoothstep(0.62, 0.8, arete) * 0.5);
 	} else {
 		float haut = sin(UV.x * TAU);
 		couleur = mix(ventre, mix(flanc, dos, smoothstep(0.32, 0.38, haut)), smoothstep(-0.28, -0.22, haut));

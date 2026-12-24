@@ -55,7 +55,7 @@ static func _un_typhon(photographe: Node, nom: String, nombre: int, moments: Arr
 		await photographe._images(1)
 		images += 1
 	var perdu := vie - cible.points_de_vie.actuels
-	await PhotosRessenti._suivre(photographe, "%s-%02d-fin" % [nom, nombre], [6, 14])
+	await PhotosRessenti._suivre(photographe, "%s-%02d-fin" % [nom, nombre], [6, 14, 20, 26])
 	await photographe._images(20)
 	var rendues := 0
 	for orbe: Variant in orbes:
