@@ -1359,6 +1359,18 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `FicheSort.ouvrir(menu, sort, decrire)` (niveaux 2 et 3, « ??? ») ; `CarteChoix.appui_long_actif` + signal `appui_long` (appui, clic droit, touche du
   sort). `ShurikenToupie extends ShurikenRevenant` (Toupie céleste, `donnees/armes/jet/toupie_celeste.tres`) : arrêt au bout de l'aller, statut « En
   l'air ». Tout ce qui est posé au sol dans le monde 1 passe au-dessus de ses dalles (5 cm). Essai en vrai : `-- --photos --reglages` (`EssaiReglages`).
+- Livraison de l'atelier du 24/12/2026 (étapes 537 à 543) :
+  SCÈNE DES COMBINAISONS (étape 541) : `CinematiqueCombinaison.declencher(joueur, fiche, acteur)` (`acteurs/effets/cinematique_combinaison.gd`), fiches
+  `SceneCombinaison` (`donnees/combinaisons/*.tres` : `a_chaque_fois`, `animation`, couleurs, `titre`, `phrase`, `role`) ; toute nouvelle combinaison a sa
+  fiche et l'appelle quand elle se déclenche. Même principe que `ColereBoss` (jeu en pause) : ce que la scène change est rendu dans `_liberer()`.
+  `BourrasqueOnde` = nœud « Forme » de l'Onde tranchante (`finir()` appelé par `Projectile._disparaitre()`, `reglages_coop()`).
+  PAGE WEB (étape 543) : après l'export, `outils/web/preparer_page.py` (travail « Préparer la page » de `version_web.yml`) donne aux fichiers un nom tiré
+  de leur contenu, écrit `version.txt` et ajoute `outils/web/gardien.html` en haut de la page : version périmée → va chercher la neuve ; « webglcontextlost »
+  → panneau en français. `PageWeb.noter(etat)` (`systemes/page_web.gd`) dit à la page où on en est ; `PageWeb.coupures()` = les coupures notées (Pause >
+  Options > Image). Si une mise à jour de Godot change sa page, `preparer_page.py` s'arrête et rien n'est publié : l'adapter. Essai en quelques secondes :
+  `node outils/web/essai_gardien.js <page exportée par Godot>`. `Statistiques.noter_salle()` enregistre la progression à chaque salle.
+  MÉMOIRE GRAPHIQUE (étape 542) : `-- --essai-memoire [--monde N] [--tours N]` dans un vrai navigateur (`outils/essais/essai_web.js`, workflow
+  `essai_web.yml`) : lignes « CARTE » du journal (images, formes, tampons, mémoire du moteur après chaque lieu).
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
   « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`

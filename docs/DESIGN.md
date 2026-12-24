@@ -1418,6 +1418,16 @@ Les idées « juteuses » retenues (5, 6, 11, 13, 16, 17, 18). **Aucun son** : l
 - Le Boss des Ruines a enfin son nom sur sa barre de vie (« Le Boss des Ruines » au lieu de « Le mini-boss »).
 - En solo, l'annonce rouge « M le Maudit vous attaque ! » est retirée (le titre la remplace) ; gardée en coop.
 
+### La scène des combinaisons élémentaires (étape 541, demande du 24/12/2026)
+- Quand une combinaison se déclenche, **le jeu s'arrête le temps de l'animation** (2,5 s) : la caméra s'approche et descend, la salle s'assombrit, le
+  héros range ses armes, fait son grand geste (un par combinaison), et le nom de la combinaison traverse l'écran. Il est **intouchable 1 s** ensuite.
+- **Fréquence** (choix de la personne) : **à chaque activation** pour Kirin, le Plasma, le Supersub, The Lover (**chaque flèche** ; la personne jugera si
+  c'est trop souvent) et The Loved ; **une fois par salle, puis le geste seul** pour la Tempête de fuego et le Typhon mystique. Réglage : la case
+  « A Chaque Fois » de `donnees/combinaisons/*.tres`.
+- **Le geste seul** ne fige rien : il s'arrête dès que le héros bouge ou attaque. En **coop**, c'est toujours le geste seul (on ne fige pas les autres).
+- Le héros roule, vole ou est à terre : la scène l'attend un peu, sinon elle n'a pas lieu (l'effet, lui, a toujours lieu).
+- Un allié collé au héros est caché pendant la scène (étape 542) : il serait devant la caméra.
+
 ### Mini-boss
 - **Récompense du boss d'un monde** (étape 125, demande du 02/12/2026) : à sa mort, en plus du portail vers le
   monde suivant, un **coffre de statistique** apparaît devant le portail : **un bonus général au choix**

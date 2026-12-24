@@ -8185,3 +8185,25 @@ deviennent un dragon d'eau enroulé autour du héros. Seulement du dessin : aucu
 2. F5 → hub → **salle d'essai** → pupitre : prends **Typhon mystique** et une carte qui crée des orbes d'eau (**Source de Njord** : la spéciale en pose 3).
 3. Pose quelques orbes, puis lance ton sort : le ruban apparaît. Avec beaucoup d'orbes, il devient un anneau.
 4. Prends **Typhon mystique 2**, puis **3**, et recommence : cette fois, c'est le dragon. Avec 1 ou 2 orbes il est petit ; avec 9, il fait tout le tour.
+
+## Étapes 537 à 541 : la livraison de l'atelier 3D et la scène des combinaisons (24/12/2026)
+
+**Ce qu'on a fait** : le Loup-garou court et bondit avec ses nouvelles animations ; la Crypte a son sol « les eaux mortes » ; l'Onde tranchante est une
+bourrasque à la couleur de l'élément ; sept coups d'épée ont leur vraie animation ; et quand une combinaison élémentaire se déclenche, le jeu se fige et
+le héros fait un grand geste.
+
+**Notions apprises**
+- **Arrêter le jeu sans tout arrêter** : `get_tree().paused = true` fige tout, sauf les nœuds en `PROCESS_MODE_ALWAYS`. Pour la scène, seuls la caméra,
+  le modèle du héros et la scène elle-même continuent.
+- **Tout rendre, quoi qu'il arrive** : la scène emprunte la caméra, la lumière, les armes du héros. Une seule fonction (`_liberer()`) rend tout ; elle est
+  aussi appelée si la scène disparaît en route (changement de salle). Sans ça, un oubli laisserait la caméra de travers pour toute la partie.
+- **Une case à cocher plutôt qu'un nombre dans le code** : « à chaque fois » ou « une fois par salle » se règle dans une fiche
+  (`donnees/combinaisons/*.tres`), sans toucher un script.
+- **Caler une animation sur la règle** : l'attaque dure ce que dit sa fiche ; l'animation est jouée plus ou moins vite pour que sa lame touche au bon moment.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot (attends la fin de l'importation).
+2. F5 → hub → **salle d'essai** → pupitre : prends la carte **Kirin** et une carte qui crée des orbes d'eau, puis remplis le nuage : la scène se joue.
+3. Prends **The Lover** et lance ton sort : une scène à chaque flèche. **Trop souvent ?** Ouvre `donnees/combinaisons/the_lover.tres` et décoche
+   « A Chaque Fois » : une scène par salle, puis le geste seul.
+4. Épée : essaie l'**Onde tranchante** sans élément, puis avec du feu, de l'eau, du vent, de la foudre.

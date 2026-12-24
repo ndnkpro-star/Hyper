@@ -1,5 +1,8 @@
 # Commande d'animations pour l'atelier 3D : l'épée et le Foo fighter (24/12/2026)
 
+**LIVRÉ le 24/12/2026 : les 7 animations de l'épée** (étape 540), plus le geste de l'Onde tranchante (`Epee_Onde_Tranchante`, étape 539).
+**Reste à faire : `Taijutsu_Foo_Fighter`** (en attendant, le jeu enchaîne des coups de poing déjà livrés).
+
 Huit animations du HÉROS à faire. En attendant, le jeu marche déjà : chaque coup joue une animation de secours.
 Dès que les fichiers sont livrés sous ces noms, le jeu les prend tout seul (rien à programmer).
 

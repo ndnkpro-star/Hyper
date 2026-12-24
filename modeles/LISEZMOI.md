@@ -163,3 +163,10 @@ Leurs `.obj.import` ont `generate_tangents=false` (pas de coordonnées de textur
 `outils/modeles/construire_typhon.py` (Python + numpy, sans Blender) ; tout droits, ce sont les shaders du jeu qui les
 enroulent autour du héros. Son `.import` est sans LOD ni compression : les shaders lisent des nombres dans ses UV.
 
+## Livraison de l'atelier 3D du 24/12/2026 (étapes 537 à 541)
+- `creatures/loup_garou.glb` relivré : + `Loup_Course_Gauche`, `Loup_Course_Droite`, `Loup_Saut_Griffe`.
+- `decors/decor_crypte.glb` relivré : + 12 dalles `sol_*` (« les eaux mortes »), liste `dalles` de `donnees/decors/crypte.tres`.
+- `effets/onde_tranchante/` : la bourrasque (`onde*.glb`) et ses petits effets (`petits_*.glb`), un fichier par élément, jouées par `BourrasqueOnde`.
+- `animations/epee.glb` relivré : + `Epee_Onde_Tranchante` et les 7 coups commandés dans `docs/ANIMATIONS_EPEE.md`.
+- `animations/combinaisons.glb` : les 6 gestes `Combo_*` de la scène des combinaisons, cités par les fiches du héros (`animations_en_plus`).
+
