@@ -71,6 +71,9 @@ static func _un_moment_de_jeu(photographe: Node, boss: Gambit) -> void:
 # Fermée, un petit coup puis un gros ; forcée ; ouverte, de dos puis de face.
 static func _la_coquille(photographe: Node, boss: Gambit) -> void:
 	await _au_calme(photographe, boss)
+	# (C'est aux Noirs de jouer : pendant qu'elle attend son tour, elle rouvrirait sa gueule.)
+	TourDeJeu.de(boss).rejouer(Camp.NOIR, 8.0)
+	await photographe._images(2)
 	boss.fermer()
 	await photographe._images(30)
 	var bloque := _coup(photographe, boss, false, false)
