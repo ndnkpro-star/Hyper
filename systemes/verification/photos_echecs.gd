@@ -39,9 +39,11 @@ static func _entrer(photographe: Node, scene: String) -> Boss:
 	partie.salle_actuelle.en_attente = false
 	for tour in 240:
 		await photographe._images(1)
-		for noeud in photographe.get_tree().get_nodes_in_group(&"ennemis"):
-			if noeud is Boss:
-				return noeud as Boss
+		# (Le chef des Deux Mains quitte tout de suite le groupe des ennemis.)
+		for groupe: StringName in [&"ennemis", BarreBoss.GROUPE]:
+			for noeud in photographe.get_tree().get_nodes_in_group(groupe):
+				if noeud is Boss:
+					return noeud as Boss
 	print("ESSAI : pas de boss ", scene)
 	return null
 
@@ -52,6 +54,7 @@ static func _les_deux_mains(photographe: Node) -> void:
 	var boss := await _entrer(photographe, "res://acteurs/ennemis/deux_mains.tscn") as DeuxMains
 	if boss == null:
 		return
+	await photographe._images(2)
 	await _suivre(photographe, "mains-entree", [30, 70, 110, 150, 200])
 	while boss.temps_apparition > 0.0:
 		await photographe._images(1)
