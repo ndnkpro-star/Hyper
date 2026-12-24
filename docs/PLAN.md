@@ -392,7 +392,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 507 : ses attaques (patte de l'heure, ronde des heures, rouages, minuit, Grande aiguille) et sa colère (le plafond).
   - [x] Étape 508 : son entrée (l'horloge du mur), un essai automatique de chaque règle, la commande pour l'atelier 3D.
   - [x] Étape 516 : son vrai modèle, fait par l'atelier 3D (10 morceaux ; il remplace le corps provisoire).
-  - [ ] D'autres boss pour le Cirque, et les mini-boss des deux mondes (à inventer avec la personne).
+  - [ ] D'autres boss pour le Cirque (à inventer avec la personne). Les mini-boss des deux mondes : mis de côté pour le peaufinage (24/12/2026).
   - [x] Étape 509 : un nouveau monde en construction, **l'Échiquier** (arène en ruine, sol en échiquier cassé, 8 salles), à visiter depuis la salle d'essai.
   - [x] Étape 515 : son décor définitif, 39 pièces faites par l'atelier 3D (elles remplacent celles du jeu).
   - [x] Étape 510 : sa règle, « chacun son tour ».

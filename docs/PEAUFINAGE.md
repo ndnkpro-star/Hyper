@@ -590,6 +590,10 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   - **Carte postale** : 2,9 s à chaque monde ; pas en coop (les autres joueurs n'attendraient pas).
   - **Traces de pas** (Glacier) : celles du héros seulement, 9 s.
 - **Horlogerie et Cirque (étapes 460 à 467)**, à régler en jouant :
+  - **À CRÉER : un mini-boss pour l'Horlogerie et un pour le Cirque** (mis de côté par la personne le 24/12/2026). Les autres mondes ont le leur ;
+    ici, la « Maison de monstres » finit sans mini-boss. À inventer ensemble : des **créatures ou des machines originales, pas des humanoïdes** ;
+    celui de l'Horlogerie peut jouer avec le ressort à remonter et les tapis roulants, celui du Cirque avec les projecteurs et la Vedette.
+    Ensuite : une commande à l'atelier 3D, puis `mini_boss` dans `donnees/mondes/horlogerie.tres` et `cirque.tres`, la salle d'essai et le Lexique.
   - **Difficulté** : × 1,5 pour les PV et l'expérience, ou celle du monde le plus dur déjà traversé (étape 471). À vérifier en
     jouant : les dégâts des ennemis montent à chaque salle. Si le passage s'ouvre après le Glacier, la partie n'a que
     4 mondes (étape 473 : ni Crypte ni Volcan), mais la même prime de victoire : à garder ou à changer ?
@@ -607,7 +611,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   - **Formes provisoires** des décors : remplacées par l'atelier 3D (étape 496) ; elles restent en secours si un fichier manque.
   - **Couteaux plantés** (étape 497) : agrandis d'un quart pour bien se voir. **Lueur des projectiles** : 45 % (`matiere_projectiles.tres`).
   - **Coop** : ces mondes ne sont pas prêts pour la coop (tapis, projecteurs, ressorts, copies de l'Illusionniste...).
-  - **Loterie, marché** : comme dans les autres mondes. Maison de monstres : sans mini-boss (il n'existe pas encore).
+  - **Loterie, marché** : comme dans les autres mondes. Maison de monstres : sans mini-boss (à créer, voir plus haut).
   - **Hauteur des murs** : les pans de l'atelier font 4 m, le jeu les ramène à 3 m comme partout (cadrans un peu ovales).
     Les guirlandes, les masques et les cadrans accrochés sont rapetissés sans être déformés (étape 496).
   - ~~**Images de chargement** : aucune ne montre ces deux mondes.~~ C'est voulu (demande du 23/12/2026) : ne pas en ajouter.

@@ -2152,7 +2152,7 @@ héros :
     - une fois par partie ; **jamais en coop** ; annonce violette à la 14e, compte « x / 14 » dans le menu Pause.
   - On peut toujours les **visiter** : hub → salle d'essai → pupitre → « Visiter un monde à part » (8 salles, le boss s'il y en a un, puis une porte
     vers le hub : pas d'écran de fin ni de prime de victoire, la visite ne fait pas gagner la partie).
-  - **Encore à inventer ensemble** : d'autres boss pour le Cirque, et les mini-boss des deux mondes.
+  - **Encore à inventer ensemble** : d'autres boss pour le Cirque. Les mini-boss des deux mondes : au peaufinage (`docs/PEAUFINAGE.md`).
   - **Le boss de l'Horlogerie CHANGE DE FORME (demande de la personne, 23/12/2026 au soir)** : les boss du jeu sont trop « humanoïdes » ; celui-ci
     doit être une **créature**, plus impressionnante et plus originale (ses exemples : Bongo Bongo, l'Ender Dragon, Mother Brain). Les
     mécaniques peuvent changer. **RÈGLE pour TOUS les prochains boss (« J'aime beaucoup ces nouveaux
