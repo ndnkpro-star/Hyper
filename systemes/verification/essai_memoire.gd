@@ -1,6 +1,6 @@
 # essai_memoire.gd
 # LA MÉMOIRE GRAPHIQUE (étape 542), mesurée par GitHub dans un vrai navigateur, sur la version web
-# du jeu (« -- --essai-memoire », voir .github/workflows/essai_web.yml et outils/essais/essai_web.js).
+# du jeu (« -- --essai-memoire », lancé par .github/workflows/essai_web.yml).
 # Sur un iPhone, quand le jeu prend trop de mémoire, Safari coupe son image (« WebGL context
 # lost »). Ce script traverse le hub, tous les mondes (une salle, puis le boss), lance chaque sort,
 # ouvre le menu Pause, revient au hub... et recommence : la page note, à chaque ligne « MEMOIRE »,
