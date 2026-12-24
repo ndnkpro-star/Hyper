@@ -8208,7 +8208,7 @@ le héros fait un grand geste.
    « A Chaque Fois » : une scène par salle, puis le geste seul.
 4. Épée : essaie l'**Onde tranchante** sans élément, puis avec du feu, de l'eau, du vent, de la foudre.
 
-## Étapes 542 à 544 : l'image qui se coupe et la vieille version (24/12/2026)
+## Étapes 542 à 545 : l'image qui se coupe et la vieille version (24/12/2026)
 
 **Le bug** : sur iPhone, l'écran devient noir avec « WebGL context lost », puis le jeu repart sur une version vieille de plusieurs jours.
 
@@ -8227,6 +8227,8 @@ le héros fait un grand geste.
   la différence, et tout l'écran pèse deux fois moins.
 - **Ranger des images dans une image** : Godot range les lettres dans des carrés de 256 points. Un emoji en faisait 136 : un seul par carré, le reste
   était perdu. Réduit à 116, il en tient quatre.
+- **Réserver à la bonne taille** (étape 545) : un moteur réserve de la place d'avance, pour les plus gros jeux. Le nôtre gardait 21 réserves de 2 Mo rien
+  que pour dessiner ses menus : elles passent à 256 Ko, et Godot en ajoute une s'il en manque. Pareil pour les calculs de la physique (32 Mo → 8 Mo).
 - **Prévoir l'échec** : on ne peut pas empêcher un téléphone de reprendre sa mémoire. Alors la page l'explique, note où c'est arrivé, et la sauvegarde se
   fait à chaque salle.
 

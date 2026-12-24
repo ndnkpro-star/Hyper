@@ -408,7 +408,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étapes 537 à 540 (livraison de l'atelier 3D) : course et bond du Loup-garou, sol « les eaux mortes » de la Crypte, Onde tranchante aux couleurs
     des éléments, animations des 7 coups d'épée.
   - [x] Étape 541 : la scène des combinaisons élémentaires (Kirin, Plasma, Supersub, Typhon, Tempête de fuego, The Lover, The Loved).
-  - [x] Étapes 542 à 544 : l'image coupée sur iPhone : mémoire graphique mesurée puis réduite, panneau en français, toujours la bonne version du jeu,
+  - [x] Étapes 542 à 545 : l'image coupée sur iPhone : mémoire graphique mesurée puis réduite, panneau en français, toujours la bonne version du jeu,
     progression enregistrée à chaque salle.
   - [x] Étape 517 : l'expérience à la fin de la salle, ralenti final de 1 s, dégâts à la couleur de l'élément, réglages (Aimant brutal, Pied volant, Ruée d'orage...).
   - [x] Étape 524 : le Coup de grâce se recharge en 2 s.
