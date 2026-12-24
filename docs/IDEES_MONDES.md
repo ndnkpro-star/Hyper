@@ -183,3 +183,49 @@ Conseil de Claude : le n° 1 avec les pièces 9 et 10.
 Le Banquier (un automate géant dont le bouclier était la porte de son ventre-coffre) a été programmé puis **remplacé** : la personne trouvait les boss trop
 « humanoïdes ». La Veuve garde ses règles (la banque, le quart rouge, le contre parfait, la Grande aiguille) et les met sur son dos. **Ses idées en
 réserve** pour un autre personnage : le chapeau qui tombe pendant la colère, les pièces géantes qui pleuvent, l'ennemi qui plante sa porte pour s'abriter.
+
+## Deux nouveaux mondes : l'Échiquier et un univers connu (demande du 24/12/2026)
+« Un monde sur la thématique des échecs, noir et blanc, avec comme ennemis des pièces d'échecs » ; pour le second, « un univers déjà
+existant », intéressant à dessiner et par ses ennemis. **Propositions : rien n'est encore choisi ni codé.** Croquis :
+`docs/croquis/mondes_nouveaux_idees.jpg` (script `mondes_nouveaux.py`). Les chiffres sont des points de départ.
+
+### L'Échiquier
+**Ambiance** : un damier suspendu dans le noir, des pièces géantes autour. Tout est noir ou blanc ; les seules couleurs sont le
+héros, ses sorts et le rouge du danger. Les cases visées par une attaque deviennent rouges et suivent les vrais déplacements des échecs.
+**La règle du monde : chacun son tour.** Toutes les 8 s, on change de camp. Les pièces du camp qui joue bougent et frappent ;
+les autres dorment (figées, yeux éteints, 30 % de dégâts reçus en plus).
+
+| Pièce | Sa mécanique | Comment la battre | Repris de |
+|---|---|---|---|
+| **Pion** | Avance en rang ; ses 2 lames ne frappent qu'en diagonale. S'il traverse la salle : promu en petite Dame. | Rester pile en face de lui. | Soldat à clé |
+| **Tour** | Fonce sur toute une ligne ou une colonne, écrase même ses alliés. | Mettre d'autres pièces sur sa route ; un mur l'assomme. | Phoque-bélier, charge du Roi des cendres |
+| **Fou** | Glisse en diagonale, lance une croix de lames ; ne touche que les cases de sa couleur. | Se tenir sur une case de l'autre couleur. | Disque de l'Écho |
+| **Cavalier** | Saute en L par-dessus murs et pièces (L dessiné au sol). | Quitter la case d'arrivée : il reste planté 1 s. | `FrappeAuSol`, Envol |
+| **Roi** | Ne se bat pas, fuit une case à la fois ; échange une fois sa place avec une Tour (roque). | Vaincu = échec et mat : sa couleur s'écroule, Groggy 4 s. | Âme sœur (échange), Groggy |
+
+**Mini-boss, la Dame** : huit lames dans les huit directions ; près d'elle, les seules cases sûres sont celles du saut du Cavalier.
+**Boss A, Gambit, la boîte affamée** (conseil) : la boîte de rangement vivante. Fermée = protégée, elle bondit ; ouverte, elle avale
+et recrache les pièces de la salle ; point faible = le Roi avalé, au fond de sa gueule. Colère : la moitié de la salle se referme
+comme un livre.
+**Boss B, les Deux Mains** (conseil) : les mains des joueurs invisibles, une blanche et une noire, chacune son tour ; elles abattent des
+pièces géantes et donnent des pichenettes (poussée). Une main qui tient une pièce est protégée (chargée ou spéciale pour la casser).
+Colère : elles soulèvent le plateau, tout glisse.
+**En réserve, l'Hydre des cavaliers** : trois têtes de cheval qui frappent en L ; il faut assommer les trois à la suite.
+
+### Le second monde : quatre univers connus
+1. **La Nuit des yokai** (conseil : le plus coloré après le noir et blanc, et ses ennemis réagissent aux éléments). Règle « les objets
+   dorment » : des objets du décor sont des yokai endormis ; frappés en premier, ils se réveillent étourdis, sinon ils attaquent dans le
+   dos. Parapluie borgne (s'ouvre contre les tirs, le vent l'emporte), Lanterne fendue (feu, l'eau l'éteint), Kappa (renversé, il perd
+   l'eau de son crâne et sa force), Daruma (toujours debout, enrage quand son 2e œil se peint). Boss : Namazu, le silure des séismes,
+   cloué par une pierre sacrée qu'il faut renfoncer.
+2. **Le Monde de papier** (origamis, livres animés). Règle « la page tourne » (30 s : une page balaie la salle, le décor change). Cocotte,
+   Grue, Grenouille, Renard, qui se replient en un autre animal à mi-vie ; le feu se propage, l'eau les ramollit. Boss : le Grand Pli
+   (dragon, grue, bateau).
+3. **La Borne d'arcade** (premiers jeux vidéo ; inspiré, jamais copié). Règle « les blocs tombent » (une ligne complète explose).
+   Envahisseurs, Serpent, Raquettes. Boss : la Borne, qui change de jeu ; point faible = la fente à pièces.
+4. **Les Arcanes** (tarot). Règle « le tirage » : une carte parmi trois à l'entrée de chaque salle, à l'endroit (aide) ou à l'envers.
+   Épée (vent), Coupe (eau), Bâton (feu), Denier (or). Boss : la Lune et ses phases.
+
+### Où les placer ?
+**A (conseil)** : au tirage, 3e monde = Crypte ou Échiquier, 4e = Volcan ou second monde (partie pas plus longue). **B** : à la suite
+(6 mondes). **C** : cachés, avec un exploit pour y entrer.
