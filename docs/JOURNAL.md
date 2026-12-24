@@ -8006,3 +8006,23 @@ commande tout le combat : son aiguille te vise, tes coups avancent l'heure, et d
 6. Pendant la **Grande aiguille**, cours dans la zone **bleue**, derrière elle, sous son cadran levé.
 7. À la moitié de sa vie, elle saute au plafond : sors de son **ombre** avant que l'aiguille arrive à minuit.
 8. Pour voir son entrée à sa vraie place : pupitre → « Visiter un monde à part » → l'Horlogerie (8 salles, puis elle).
+
+## Étapes 509 et 515 : l'Échiquier, un nouveau monde en construction (24/12/2026)
+
+**Ce qu'on a fait** : un nouveau monde, tout en noir et blanc : une arène de gladiateurs en ruine où deux armées d'échecs se sont battues. Le sol est
+un échiquier cassé, avec des chemins de terre et des trous d'obus, différents dans chaque salle. Derrière le mur, une pièce géante : un cavalier, un
+Roi renversé, une main qui tient un pion...
+L'atelier 3D a livré les **39 pièces** du décor. On les a comparées aux nôtres, une par une : mêmes noms, mêmes tailles, mais plus belles et un peu plus
+légères. On garde les siennes, et on retire les nôtres. Les ennemis de ce monde ne sont pas encore là : des Porte-dalles les remplacent.
+
+**Notions apprises**
+- **Un nom bien choisi évite du travail** : le jeu demande une pièce par son nom (« rempart_damier »). Comme l'atelier a gardé les mêmes noms, il a suffi de
+  remplacer deux fichiers. Aucune ligne de code à changer.
+- **Une première version sert à avancer** : nos pièces simples ont permis de régler la lumière, le sol et les salles sans attendre. Quand la vraie version
+  arrive, on jette l'ancienne sans regret.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot (attends la fin de l'importation).
+2. F5 → hub → **salle d'essai** → pupitre → **visiter un monde** → **l'Échiquier**.
+3. Première salle : le grand Cavalier est derrière le mur du fond. Change de salle : le grand décor change à chaque fois.
+4. Regarde le sol : des dalles fendues, un chemin de terre, un trou d'obus. On marche dessus normalement, rien n'est solide.

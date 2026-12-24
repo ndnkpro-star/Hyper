@@ -1,6 +1,6 @@
 # Commande de modèles pour l'atelier 3D : les décors des 4 mondes (22/12/2026)
 
-> ♟ **À FAIRE : la 4e commande, l'Échiquier** (tout en bas de cette page, 24/12/2026). Les trois premières sont livrées.
+> ✅ **Les quatre commandes sont livrées et dans le jeu.** La 4e, l'Échiquier (tout en bas de cette page), depuis l'étape 515 (24/12/2026).
 
 > ✅ **Tout est livré et dans le jeu** (étape 453, 22/12/2026) : les 4 kits, 34 pièces et 3 images de vitraux, rangés dans
 > `modeles/decors/`. Pour changer une pièce : relivrer le même fichier `decor_<monde>.glb` (mêmes noms de pièces).
@@ -266,9 +266,10 @@ objets. **Les ennemis** de ces deux mondes sont dans un autre fichier : `docs/MO
 
 > Un nouveau monde, **validé par la personne** (« Le rendu du monde des échecs est impeccable, c'est ce que je veux »). **Les croquis sont la
 > référence** : `docs/croquis/echiquier_arene.jpg`, et surtout leurs scripts, faits avec la `Piece` de l'atelier (`outils/decor.py`) :
-> `docs/croquis/echiquier_ruines.py` et `echiquier_arene.py`. Une **première version de tout le kit** en est déjà sortie et sert dans le jeu :
-> `outils/decor/construire_echiquier.py` → `modeles/decors/decor_echiquier.glb` (39 pièces). Le plus simple est de **partir d'elle** et de
-> l'embellir pièce par pièce. Relivrer le même fichier, avec **les mêmes noms** : le jeu prend la place tout seul.
+> `docs/croquis/echiquier_ruines.py` et `echiquier_arene.py`.
+>
+> ✅ **LIVRÉE et dans le jeu** (étape 515, 24/12/2026) : les 39 pièces, `modeles/decors/decor_echiquier.glb` et sa palette. Elles remplacent la
+> première version faite par le jeu, qui est retirée. Pour changer une pièce : relivrer les deux fichiers, avec les mêmes noms.
 
 **L'ambiance** : une arène de gladiateurs en ruine, en plein air, où deux armées de pièces d'échecs se sont battues pendant des siècles. Tout est
 **noir et blanc** (blanc ivoire chaud, noir bleuté, gris de pierre) ; la seule couleur est un **vert-gris passé** : mousse, lierre, herbe.

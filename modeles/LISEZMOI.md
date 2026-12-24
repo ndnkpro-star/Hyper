@@ -91,6 +91,7 @@
     Étape 472 : `decor_horlogerie.glb` et `decor_cirque.glb` (la porte et 3 murs chacun), complétés à l'étape 496 : 21 et
     24 pièces (murs, piliers, objets, 4 grands repères chacun). Étape 499 : les grands repères de l'arrière-plan ajoutés aux
     Ruines (21 pièces), à la Crypte (15) et au Volcan (6). Étape 505 : ceux du Glacier (11 pièces).
+    Étape 515 : `decor_echiquier.glb` (39 pièces : tout le décor de l'Échiquier, sauf le sol et l'horizon, faits en code).
   - `effets/projectiles_mondes.glb` (étape 497) : 4 projectiles, un objet à la racine chacun (`rouage`, `carte`, `couteau`,
     `balle_jongle`), sans animation, origine au milieu, devant vers +Z. Le jeu en prend un par son nom avec `FormeAtelier`.
   - `effets/sorts/` (étapes 468 à 470) : `tempete_fuego.glb` (`Naissance`, `Tourne` en boucle, `Fin`) et `sol_fuego.glb`

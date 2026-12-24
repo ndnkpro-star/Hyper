@@ -185,7 +185,7 @@ Le Banquier (un automate géant dont le bouclier était la porte de son ventre-c
 réserve** pour un autre personnage : le chapeau qui tombe pendant la colère, les pièces géantes qui pleuvent, l'ennemi qui plante sa porte pour s'abriter.
 
 ## Deux nouveaux mondes : l'Échiquier et le Lac noir (demandes du 24/12/2026)
-**L'Échiquier est en construction (étape 509 et suivantes) ; le Lac noir n'est pas codé.** Les chiffres sont des points de départ. Page à lire et à cocher : « Deux nouveaux mondes ». Croquis dans
+**L'Échiquier est en construction (étape 509 et suivantes ; son décor est complet, fait par l'atelier 3D, étape 515) ; le Lac noir n'est pas codé.** Les chiffres sont des points de départ. Page à lire et à cocher : « Deux nouveaux mondes ». Croquis dans
 `docs/croquis/` : `echiquier_arene.jpg` (script `echiquier_arene.py`), `lac_noir.jpg` (`lac_noir.py`), `lac_noir_reflet.jpg` (`lac_noir_reflet.py`), `dimensions.jpg` (`dimensions.py`),
 `univers_connus.jpg` (`univers_connus.py`) ; anciennes versions : `echiquier_ruines.jpg`, `mondes_nouveaux_idees.jpg`.
 

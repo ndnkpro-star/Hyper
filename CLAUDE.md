@@ -1274,6 +1274,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   règle : `systemes/verification/essai_veuve.gd` (lignes « VERIF Veuve ») ; photos : `-- --photos --veuve` (`photos_veuve.gd`).
   Pas de coop dans ces mondes. Banc d'essai : `essai_ennemis.gd` joue chaque ennemi du monde (lignes « ENNEMI », photos `N-ennemi-*`).
   Commandes à l'atelier : 3e partie de `docs/MODELES_DECORS.md` et `docs/MODELES_ENNEMIS.md`.
+- L'Échiquier (étapes 509 et 515 ; EN CONSTRUCTION : `Jeu.MONDES_EN_ESSAI`, visité depuis le pupitre, pas dans une partie ; décisions dans
+  `docs/IDEES_MONDES.md`) : `ConstructeurEchiquier extends ConstructeurPleinAir` (chemins, trous d'obus, `SolEchiquier` = tout le damier en UNE forme,
+  sous les ronds rouges des attaques), `GrandDecorEchiquier` (repère posé d'après sa boîte `boite_de`, étendards, horizon). Ses 39 pièces =
+  `modeles/decors/decor_echiquier.glb`, faites par l'atelier 3D (étape 515) : ne pas les refaire ici. `energie_soleil` 0,35 : ses murs sont presque blancs.
 - Personnages du hub en 3D (étape 479) : `ModelePnj` (`acteurs/pnj/modele_pnj.gd`) pose la fiche d'une tenue sur un PNJ et le tourne vers le
   héros proche. Photos de toutes les tenues : `-- --photos --tenues` (`systemes/verification/photos_tenues.gd`, workflow `photos.yml`).
 - Héros touché (étape 484) : `EffetTouche` (`interface/effet_touche.gd` + `.gdshader`, 1er nœud du HUD, donc sous le reste), branché sur
