@@ -12,6 +12,7 @@
 # Avec « --ressenti » (étape 491) : l'écran entier pendant les effets « juteux » (PhotosRessenti).
 # Avec « --menus » (étape 494) : tous les écrans de l'interface, debout et couché (PhotosMenus).
 # Avec « --nouveautes » (étape 519) : la Loterie, les coups de l'épée... (PhotosNouveautes).
+# Avec « --reglages » : le 2e lot du 24/12/2026, étapes 529 à 534 (EssaiReglages).
 # Avec « --veuve » (étape 508) : le combat de la Veuve de minuit, le boss de l'Horlogerie.
 # Avec « --echecs » (étape 526) : les Deux Mains ; « --gambit » (étape 527) : Gambit.
 extends Node
@@ -141,9 +142,11 @@ func _travailler() -> void:
 		await PhotosGambit.tout(self)
 	if mots.has("--nouveautes"):
 		await PhotosNouveautes.tout(self)
+	if mots.has("--reglages"):
+		await EssaiReglages.tout(self)
 	var a_part := mots.has("--effets") or tenues or mots.has("--ressenti") \
 		or mots.has("--menus") or mots.has("--veuve") or mots.has("--nouveautes") \
-		or mots.has("--echecs") or mots.has("--gambit")
+		or mots.has("--echecs") or mots.has("--gambit") or mots.has("--reglages")
 	for nom: String in [] if a_part else SCENES[numero]:
 		await _preparer_la_salle(REPERES[nom])
 		await call("_scene_" + nom)

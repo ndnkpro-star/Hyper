@@ -97,6 +97,7 @@ var _lignes: VBoxContainer = VBoxContainer.new()
 ## Un appui (clic ou toucher) a commencé sur la carte, et où.
 var _appui: bool = false
 var _numero_appui: int = 0
+var _position_doigt := Vector2.ZERO
 var _position_appui: Vector2 = Vector2.ZERO
 var _survolee: bool = false
 var _active: bool = false
@@ -268,6 +269,7 @@ func _gui_input(event: InputEvent) -> void:
 		if clic.pressed:
 			_appui = true
 			_position_appui = clic.global_position
+			_position_doigt = clic.global_position
 			_ecraser()
 			_attendre_un_appui_long()
 		elif _appui:
@@ -278,6 +280,10 @@ func _gui_input(event: InputEvent) -> void:
 			if not glisse and Rect2(Vector2.ZERO, size).has_point(clic.position):
 				_choisir()
 		# Pas de accept_event() : le ScrollContainer parent doit aussi recevoir l'appui.
+		return
+	var mouvement := event as InputEventMouseMotion
+	if mouvement != null:
+		_position_doigt = mouvement.global_position
 		return
 	if event.is_action_pressed("ui_accept") and not event.is_echo():
 		accept_event()
@@ -296,7 +302,7 @@ func _attendre_un_appui_long() -> void:
 	await get_tree().create_timer(DUREE_APPUI_LONG, true, false, true).timeout
 	if not _appui or numero != _numero_appui or not is_visible_in_tree():
 		return
-	if get_global_mouse_position().distance_to(_position_appui) > DEPLACEMENT_MAX:
+	if _position_doigt.distance_to(_position_appui) > DEPLACEMENT_MAX:
 		return
 	_appui = false
 	_rebondir()
