@@ -77,7 +77,7 @@ func frapper() -> void:
 		cible = ennemi_le_plus_proche(joueur.global_position, portee_autour)
 	if cible == null:
 		# Rien à attraper : la spéciale n'est pas perdue.
-		combat.recharge_speciale = 0.0
+		combat._rendre_la_speciale()
 		ChiffreDegats.afficher_texte(joueur, "Personne à saisir", couleur)
 		finir_la_frappe()
 		return

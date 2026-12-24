@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ObjetOrbeDeplacement" format=3 uid="uid://bp0se2mmwk3h1"]
+
+[ext_resource type="Script" uid="uid://dixqw7lsjdt8j" path="res://systemes/objets/objet_orbe_deplacement.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bak0drucnkglq" path="res://donnees/elements/eau.tres" id="2_eau"]
+[ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="3_vent"]
+
+[resource]
+script = ExtResource("1_script")
+element_orbe = ExtResource("2_eau")
+famille = ExtResource("3_vent")
+prix = 80
+nom = "Sillage d'écume"
+description = "Un ennemi que tu déplaces (repoussé, attiré ou projeté) laisse une orbe d'eau là où il se tenait."
+couleur = Color(0.7, 1, 0.85, 1)
+couleur = Color(0.7, 1, 0.85, 1)
+icone = "🌊"

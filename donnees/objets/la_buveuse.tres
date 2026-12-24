@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ObjetBuveuse" format=3 uid="uid://dcjaxsyu62p3n"]
+
+[ext_resource type="Script" uid="uid://deatvspk5naso" path="res://systemes/objets/objet_buveuse.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+part_par_ennemi = 0.01
+part_par_boss = 0.05
+prix = 100
+nom = "La buveuse"
+description = "Chaque ennemi tué par ton sort : +1 % de dégâts jusqu'à la fin de la partie (+5 % pour un boss, rien pour une invocation)."
+couleur = Color(0.95, 0.88, 0.65, 1)
+icone = "💀"

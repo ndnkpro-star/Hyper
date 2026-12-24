@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ObjetExplosionVictoire" format=3 uid="uid://pf20ms8mlh4i"]
+
+[ext_resource type="Script" uid="uid://cjewkrsowmuk3" path="res://systemes/objets/objet_explosion_victoire.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="2_feu"]
+[ext_resource type="Resource" uid="uid://bhblq3t28rdp1" path="res://donnees/attaques/derniere_etincelle.tres" id="3_attaque"]
+[ext_resource type="PackedScene" uid="uid://ytt60yt7xycp" path="res://acteurs/effets/sorts/impact_boule_feu.tscn" id="4_explosion"]
+
+[resource]
+script = ExtResource("1_script")
+rayon = 3.0
+part_de_vie = 0.3
+attaque = ExtResource("3_attaque")
+scene_explosion = ExtResource("4_explosion")
+famille = ExtResource("2_feu")
+prix = 90
+nom = "Dernière étincelle"
+description = "Un ennemi qui meurt explose : les ennemis à 3 m perdent 30 % de ses PV max et prennent 1 Brûlure."
+couleur = Color(1, 0.42, 0.12, 1)
+icone = "🧨"

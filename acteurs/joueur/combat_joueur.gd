@@ -89,6 +89,9 @@ var recharge_speciale: float = 0.0
 # Spéciale qui se recharge en coups (la Potion, étape 214) : coups de l'arme qui touchent un
 # ennemi qu'il faut encore donner avant qu'elle soit prête (0 = prête).
 var coups_avant_speciale: int = 0
+# La spéciale en cours est une utilisation gratuite (SpecialeOfferte) ; elle a déjà été rendue.
+var speciale_gratuite: bool = false
+var speciale_rendue: bool = false
 # Les cibles déjà touchées par la frappe en cours (une seule fois chacune).
 var cibles_touchees: Array[Node3D] = []
 # La frappe en cours (0, puis 1... pour un coup à plusieurs frappes, ex. la Double entaille).
@@ -274,7 +277,10 @@ func _viser_pour_la_chargee(attaque: Attaque) -> void:
 
 
 func _speciale_prete() -> bool:
-	return recharge_speciale <= 0.0 and coups_avant_speciale <= 0 and arme.attaque_speciale != null
+	if arme.attaque_speciale == null:
+		return false
+	return (recharge_speciale <= 0.0 and coups_avant_speciale <= 0) \
+		or SpecialeOfferte.nombre(joueur) > 0
 
 
 func _lancer_speciale() -> void:
@@ -284,8 +290,13 @@ func _lancer_speciale() -> void:
 	# Une Traversée en cours (Danse des ombres du combo) est rangée : invulnérabilité et
 	# collisions redeviennent normales avant que la spéciale parte.
 	_finir_traversee()
-	# Recharge en coups qui touchent (la Potion) ou en secondes (l'Estoc...).
-	if arme.coups_recharge_speciale > 0:
+	# Une utilisation gratuite (l'Essence de poursuite) ne touche pas à la recharge. Sinon :
+	# recharge en coups qui touchent (la Potion) ou en secondes (les autres).
+	speciale_rendue = false
+	speciale_gratuite = SpecialeOfferte.depenser(joueur)
+	if speciale_gratuite:
+		pass
+	elif arme.coups_recharge_speciale > 0:
 		coups_avant_speciale = _coups_recharge_speciale()
 	else:
 		recharge_speciale = _duree_recharge_speciale()
@@ -295,6 +306,18 @@ func _lancer_speciale() -> void:
 	_lancer(arme.attaque_speciale, false, Arme.Partie.SPECIALE)
 	# Une technique qui retient la recharge (la Marque de rappel posée, étape 417) : prête aussitôt.
 	if is_instance_valid(technique) and technique.retient_la_recharge():
+		_rendre_la_speciale()
+
+
+# La spéciale n'a pas servi (coupée avant de frapper, ou sans cible) : on la rend, une seule fois.
+# Une utilisation gratuite est redonnée ; la vraie recharge, elle, n'avait pas bougé.
+func _rendre_la_speciale() -> void:
+	if speciale_rendue:
+		return
+	speciale_rendue = true
+	if speciale_gratuite:
+		SpecialeOfferte.donner(joueur)
+	else:
 		recharge_speciale = 0.0
 		coups_avant_speciale = 0
 
@@ -656,7 +679,7 @@ func avancee_saut_perilleux() -> float:
 
 # De 0 (vient d'être lancée) à 1 (prête) : la recharge de l'attaque spéciale, pour l'affichage.
 func progression_recharge_speciale() -> float:
-	if arme == null:
+	if arme == null or SpecialeOfferte.nombre(joueur) > 0:
 		return 1.0
 	if arme.coups_recharge_speciale > 0:
 		return clampf(1.0 - float(coups_avant_speciale) / _coups_recharge_speciale(), 0.0, 1.0)
@@ -789,10 +812,8 @@ func peut_etre_interrompu() -> bool:
 func interrompre() -> void:
 	# Une spéciale coupée AVANT de frapper (une roulade pendant sa préparation) est rendue :
 	# sinon la Potion, par exemple, serait perdue pour 2 minutes sans avoir soigné.
-	# (Pas la Poursuite offerte par l'Essence de poursuite : la vraie spéciale n'a pas servi.)
 	if etat == Etat.PREPARATION and attaque_en_cours == arme.attaque_speciale:
-		recharge_speciale = 0.0
-		coups_avant_speciale = 0
+		_rendre_la_speciale()
 	en_charge = false
 	demande_suivante = false
 	joueur.elan = Vector3.ZERO

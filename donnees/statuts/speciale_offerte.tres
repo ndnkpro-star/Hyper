@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://dscxb3cp8di07"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Spéciale gratuite"
+tag = &"speciale_offerte"
+couleur = Color(0.82, 0.74, 1, 1)
+duree = 3.0
+montre_sur_le_heros = true
+teinte_le_porteur = false
+cumuls_max = 9
