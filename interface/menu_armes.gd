@@ -10,7 +10,7 @@
 # dans le combo change simplement de place (pas de doublon). « Retirer le coup »
 # vide l'emplacement choisi (le combo garde toujours au moins un coup).
 # Onglet « Sorts » : tous les sorts du jeu (ce qu'ils font, leurs dégâts) ; on y
-# choisit son sort de départ.
+# choisit son sort de départ. Rester appuyé sur un sort montre ses niveaux 2 et 3 (FicheSort).
 # Chaque changement est sauvegardé tout de suite.
 # Une arme ou un sort pas encore débloqué chez la Collectionneuse est affiché
 # « verrouillé » : on peut le regarder, mais pas le choisir.
@@ -24,7 +24,8 @@ const COULEUR_VERROUILLE: Color = Color(0.55, 0.55, 0.6)
 # Ce qu'on montre à la place du nom d'un coup jamais obtenu (étape 328).
 const COUP_SECRET: String = "???"
 const TEXTE_AIDE: String = "Choisis un emplacement du combo, puis un coup débloqué pour l'y placer."
-const TEXTE_AIDE_SORTS: String = "Choisis le sort avec lequel tu commences chaque partie."
+const TEXTE_AIDE_SORTS: String = "Choisis le sort avec lequel tu commences chaque partie. " \
+	+ "Reste appuyé sur un sort pour voir ses niveaux 2 et 3."
 # Largeur du contenu du menu, au plus ; et la place prise par les marges (panneau + écran).
 const LARGEUR_MAX: float = 720.0
 const MARGES: float = 88.0
@@ -447,6 +448,8 @@ func _creer_carte_sort(sort: Sort, depart: Sort) -> CarteChoix:
 		carte.disabled = true
 	carte.choisie = sort == depart
 	carte.pressed.connect(_choisir_sort_de_depart.bind(sort))
+	carte.appui_long_actif = sort.niveau_suivant != null
+	carte.appui_long.connect(func() -> void: FicheSort.ouvrir(self, sort, _decrire_sort))
 	return carte
 
 

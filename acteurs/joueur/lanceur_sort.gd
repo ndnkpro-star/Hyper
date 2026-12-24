@@ -61,6 +61,7 @@ func equiper(nouveau_sort: Sort) -> void:
 	sort_de_base = nouveau_sort
 	# Le nouveau sort arrive directement au niveau déjà atteint.
 	sort = nouveau_sort.version_au_niveau(niveau_sort) if nouveau_sort != null else null
+	NiveauxDeSort.noter(sort_de_base, sort)
 	recharge_restante = 0.0
 	charges = charges_max()
 	sort_change.emit(sort)
@@ -88,6 +89,7 @@ func ameliorer() -> void:
 		return
 	sort = sort.niveau_suivant
 	niveau_sort = sort.niveau
+	NiveauxDeSort.noter(sort_de_base, sort)
 	recharge_restante = 0.0
 	charges = charges_max()
 	sort_change.emit(sort)

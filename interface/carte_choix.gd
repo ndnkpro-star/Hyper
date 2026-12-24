@@ -17,6 +17,9 @@ extends PanelContainer
 
 ## Envoyé quand on choisit la carte (jamais quand elle est éteinte).
 signal pressed
+## Étape 533, si « appui_long_actif » : on est resté appuyé dessus (ou clic droit, ou la touche du
+## sort), même éteinte. L'appui ne la choisit alors pas.
+signal appui_long
 
 ## Taille du médaillon rond de l'emoji (en pixels), et dans une carte compacte.
 const TAILLE_MEDAILLON: float = 78.0
@@ -33,6 +36,8 @@ const LUEUR := Color(StyleVerre.DORE, 0.4)
 ## Au-delà de ce déplacement (en pixels) entre l'appui et le relâchement,
 ## c'est un glissement (pour faire défiler la liste), pas un choix.
 const DEPLACEMENT_MAX: float = 16.0
+## Le temps (s) à rester appuyé pour un appui long.
+const DUREE_APPUI_LONG: float = 0.42
 ## Grossissement de la carte survolée ou sélectionnée, et au plus fort d'une « fête ».
 const ECHELLE_ACTIVE: float = 1.035
 const ECHELLE_FETE: float = 1.08
@@ -74,6 +79,7 @@ var choisie: bool = false:
 	set(valeur):
 		choisie = valeur
 		_mettre_a_jour_apparence()
+var appui_long_actif: bool = false
 ## Couleur principale de la carte (élément, sort...) et 2e couleur (élément combiné).
 var couleur: Color = Color.WHITE
 var couleur_bis: Color = Color(0, 0, 0, 0)
@@ -90,6 +96,7 @@ var _texte: RichTextLabel = RichTextLabel.new()
 var _lignes: VBoxContainer = VBoxContainer.new()
 ## Un appui (clic ou toucher) a commencé sur la carte, et où.
 var _appui: bool = false
+var _numero_appui: int = 0
 var _position_appui: Vector2 = Vector2.ZERO
 var _survolee: bool = false
 var _active: bool = false
@@ -254,12 +261,15 @@ func figer() -> void:
 func _gui_input(event: InputEvent) -> void:
 	var clic := event as InputEventMouseButton
 	if clic != null:
+		if clic.button_index == MOUSE_BUTTON_RIGHT and clic.pressed and appui_long_actif:
+			appui_long.emit()
 		if clic.button_index != MOUSE_BUTTON_LEFT:
 			return
 		if clic.pressed:
 			_appui = true
 			_position_appui = clic.global_position
 			_ecraser()
+			_attendre_un_appui_long()
 		elif _appui:
 			# Relâché sur la carte, sans avoir glissé : c'est un choix.
 			_appui = false
@@ -272,6 +282,25 @@ func _gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept") and not event.is_echo():
 		accept_event()
 		_choisir()
+	elif appui_long_actif and event.is_action_pressed("sort"):
+		accept_event()
+		appui_long.emit()
+
+
+# Toujours appuyé au même endroit après DUREE_APPUI_LONG : c'est un appui long, plus un choix.
+func _attendre_un_appui_long() -> void:
+	if not appui_long_actif:
+		return
+	_numero_appui += 1
+	var numero := _numero_appui
+	await get_tree().create_timer(DUREE_APPUI_LONG, true, false, true).timeout
+	if not _appui or numero != _numero_appui or not is_visible_in_tree():
+		return
+	if get_global_mouse_position().distance_to(_position_appui) > DEPLACEMENT_MAX:
+		return
+	_appui = false
+	_rebondir()
+	appui_long.emit()
 
 
 func _notification(what: int) -> void:
