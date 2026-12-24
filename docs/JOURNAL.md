@@ -8064,3 +8064,31 @@ le Pion gladiateur, la Tour en char, l'Augure, le Destrier, César et l'Impérat
 5. **Tour en char** : reste en face d'elle, dos à un mur éloigné, puis écarte-toi de la bande rouge : elle s'écrase et reste sonnée.
 6. Au pupitre, choisis **César** : vaincs ses deux porteurs, puis lui. Ajoute d'autres pièces de sa couleur avant, pour voir l'échec et mat.
 7. Au pupitre, choisis **l'Impératrice** : place-toi entre deux lances, puis frappe pendant ses 3 s sans défense.
+
+## Étapes 517 à 522 : l'épée refaite, le Foo fighter, la flaque et la Loterie en spectacle (24/12/2026)
+
+**Ce qu'on a fait**
+- **Règles** : l'expérience arrive à la fin de la salle ; le ralenti du dernier coup dure 1 s entière ; les dégâts ont la couleur de leur élément.
+- **Épée** : 8 anciens coups et l'Estoc retirés ; 6 nouveaux coups (Coup bondissant, X, Demi-lune, Harpon de lame, Fend-terre, Assaut aérien) et une
+  spéciale, le Coup de grâce, qui achève un ennemi à terre. Un ennemi étourdi tombe maintenant à terre.
+- **Taijutsu** : le Foo fighter remplace la Prise de lutte (17 coups de poing, puis × 4, × 16, × 42).
+- **Résurgence** : dans l'eau, garde le bouton du sort appuyé pour devenir une flaque.
+- **Objets** : Dernière étincelle, La buveuse, Sillage d'écume ; l'Essence de poursuite offre une spéciale gratuite.
+- **Loterie** : une scène, des rideaux, des projecteurs, une roue dorée.
+
+**Notions apprises**
+- **Une technique = un petit script posé sur le coup** : le Coup bondissant, le Harpon, le Foo fighter... Chacun a son script, créé quand le coup part et
+  retiré à la fin. Règle d'or : **tout ce qu'il change sur le héros** (invulnérable, collisions, caméra), **il le rend** dans `terminer()`.
+- **Garder un nom de fichier** : la Prise de lutte a changé de nom et de coups, mais son fichier s'appelle toujours `prise_de_lutte.tres`. La sauvegarde du
+  joueur retient ce chemin : si on le changeait, son choix serait perdu.
+- **« Appuyé » ou « vient d'appuyer »** : `is_action_just_pressed` répond oui une seule fois, au moment de l'appui ; `is_action_pressed` répond oui tant
+  que le doigt reste dessus. La flaque commence avec le premier et dure grâce au second.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot (attends la fin de l'importation).
+2. F5 → hub → **maître d'armes** : l'épée a sa nouvelle liste de coups. Mets la Demi-lune en 3e coup si elle est débloquée.
+3. **Salle d'essai**, avec des squelettes : Coup bondissant, X, puis un coup qui projette ; dès que l'ennemi est à terre, appuie sur la **spéciale**.
+4. Choisis le **Taijutsu** et le Foo fighter chez le maître d'armes ; en salle d'essai, colle-toi à un squelette et appuie sur la spéciale.
+5. Pupitre → sort **Résurgence** : lance-le, puis **garde le bouton appuyé** sans sortir de l'eau. Glisse sous un ennemi, puis relâche.
+6. Pupitre → « Poser : **Loterie** » : approche-toi, les rideaux s'ouvrent ; parle au forain.
+7. En partie : bats tous les ennemis d'une salle. L'arc pâle autour de ton niveau se remplit pendant le combat ; les cartes arrivent à la fin.

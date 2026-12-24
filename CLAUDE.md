@@ -224,7 +224,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   (ex. `Piege extends Projectile`, groupe `pieges`, retiré au changement de salle). `Attaque.description` :
   effet spécial d'un coup, affiché chez le maître d'armes. `Attaque.nombre_frappes` (joueur) : la phase
   active est coupée en frappes, `cibles_touchees` vidée à chaque frappe (`attaque_a_touche` pour la 1re).
-  `Attaque.statut_pose` / `duree_statut_pose` : statut posé par le coup (Coup de pommeau → Étourdi),
+  `Attaque.statut_pose` / `duree_statut_pose` : statut posé par le coup,
   via `Ennemi._poser_statut_du_coup()`, sauf si `Ennemi.etourdi_par_les_coups` est faux (golem de glace ;
   les boss sont étourdis, leur attaque en cours est coupée par `_changer_etat(Etat.ETOURDI)`).
   `Attaque.traverse_la_cible` (Traversée) : roulade pendant la préparation (`combat_joueur._commencer_traversee()`,
@@ -1101,12 +1101,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   crochets `commencer()`, `frapper()` (signal `frappe_lancee`), `quand_coup_porte()`, `terminer()` (TOUT ce qu'elle change y
   est rendu), `retient_la_recharge()` (spéciale), `hauteur_du_heros()` ; outils `ennemis_autour()`, `ennemi_devant()`,
   `ennemi_le_plus_proche()`, `frapper_ennemi()`, `finir_la_frappe()`, `tourner_vers()`, `jouer_animation(nom, geste, duree)`.
-  Une attaque de portée 0 avec technique ne frappe que par sa technique (Pied volant, Ricochet, Prise de lutte).
+  Une attaque de portée 0 avec technique ne frappe que par sa technique (Pied volant, Ricochet, Foo fighter, Harpon de lame, Coup de grâce...).
   `Attaque.repetee_tant_que_tenue` (Rafale : part dès la charge pleine, phase active relancée tant que le bouton est tenu,
   `frappe_lancee` émis une seule fois ; héros planté, `peut_tourner`). Statut `en_l_air.tres` (scène `EnLAir`, tag
   `EnLAir.TAG`, `TechniqueEnLAir`) ; projections qui se cognent = `TechniqueProjection` + `ChocTaijutsu` (solo seulement) ;
-  `MarqueRappel` (groupe `pieges`, recopiée par les reflets) ; Prise de lutte = `TechniquePrise` + `ChuteLutte` (nœud
-  ajouté à l'ennemi lancé). Toute projection ou mise en l'air d'un ennemi passe par `ProjectionEnnemi.peut_projeter()`.
+  `MarqueRappel` (groupe `pieges`, recopiée par les reflets) ; (Prise de lutte : remplacée par le Foo fighter, étape 521.) Toute projection ou mise en l'air d'un ennemi passe par `ProjectionEnnemi.peut_projeter()`.
   ANIMATIONS EN PLUS : `Attaque.animation` (nom d'animation, prioritaire sur `geste` si le modèle l'a,
   `ModeleAnime.a_l_animation()`), fichiers d'animations seules `DescriptionModele.animations_en_plus` (fiches du héros :
   `res://modeles/animations/taijutsu.glb` + `bras_leves.glb`, livrés par l'atelier 3D aux étapes 422-423 ; absent = ignoré),
@@ -1121,9 +1120,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Étape 429 : `CombatJoueur.vitesse_du_coup()` (statuts × Cadence pour le combo et la Rafale) = LA vitesse d'un coup du
   héros (jeu, animation `jouer_attaque`, coop `_action`) ; `Attaque.attaque_finale` (lancée en CHARGEE quand la Rafale
   s'arrête, comptée par `Arme.attaques_de_la_partie`) ; `combat_joueur.gd` est à 994 lignes : nouveau comportement
-  ailleurs. Chocs de la Lutte : `ChocsPhysiques` (`acteurs/ennemis/chocs_physiques.gd`, static : `masse(ennemi)`,
-  `apres_le_choc(...)`, `distance_de_vol(vitesse)`) ; `ChuteLutte` relance l'ennemi heurté (dictionnaire `frappes`
-  partagé : un coup par ennemi et par lancer). Étape 430 : `ProjectionEnnemi` retient `lanceur`, `moment`, `par_un_combo`
+  ailleurs. Étape 430 : `ProjectionEnnemi` retient `lanceur`, `moment`, `par_un_combo`
   (`ReactionCoup` passe `par_combo`) ; `ProjectionEnnemi.dernier_projete(joueur, memoire)` / `arreter(cible)` (coop :
   `Reseau.envoyer_recul` à zéro) ; Poursuite lunaire = `TechniquePoursuite` (`poursuite.tscn`, spéciale
   `poursuite_lunaire.tres`).
@@ -1160,8 +1157,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   (`Boss.temps_etourdi()`, à redéfinir pour un boss qui a son propre étourdissement, ex. BREAK du Marché noir) ; toujours
   passer par `peut_projeter()`, jamais par `is Boss`. Objets : `ObjetProjectionEnChaine` (Quilles de Borée : `de(joueur)`,
   `heurter(...)`, appelé par `ProjectionEnnemi._heurter_les_voisins()`, liste `heurtes` partagée par lancer),
-  `ObjetEssencePoursuite.quand_projete(joueur, cible)` (static) → `PoursuiteImposee.lancer(...)`
-  (`acteurs/joueur/taijutsu/poursuite_imposee.gd` : attend que le héros puisse agir ; `TechniquePoursuite.cible_imposee`),
+  `ObjetEssencePoursuite.quand_projete(joueur, cible)` (static) → `SpecialeOfferte.donner(joueur)` (étape 518),
   `ObjetSpecialeRenforcee` (Médaille : statut `speciale_renforcee.tres`). `ChocsPhysiques.rayon(corps)` (static).
   `combat_joueur.gd` est à 975 lignes.
   COLÈRE DES BOSS (étape 442) : `ColereBoss.preparer(boss)` (`acteurs/ennemis/colere_boss.gd`, fin de `Boss._s_enerver()`) :
@@ -1314,6 +1310,28 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Entre deux salles : `Rideau.fermer()` / `ouvrir()` = `PanDeVerre` (`avancee` 0 → 1 → 2) ; `fermer_tout_de_suite()` = image et fondu.
   Photos de tout l'écran : `-- --photos --ressenti` (`systemes/verification/photos_ressenti.gd`, workflow `photos.yml`).
   `hud.gd` est à 996 lignes (PLEIN). Pas de son, pas de couleur par monde, emojis gardés (choix de la personne).
+- Lot du 24/12/2026 (étapes 517 à 522, règles dans DESIGN.md) :
+  XP de la salle en RÉSERVE (`Experience.reserve`, versée à la fin de la salle : ne jamais donner l'XP d'un combat autrement) ; ralenti final incoupable
+  de 1 s (`Ressenti.ralenti_final()`, à attendre avec `Ressenti.attendre_la_fin_du_ralenti()` avant d'ouvrir un écran) ; chiffre d'un coup =
+  `ChiffreDegats.afficher_coup(cible, coup)` (couleur de l'élément) ; `partie._offrir_un_bonus_general()`.
+  COUP FORT : `Coup.est_fort()` / `Coup.partie_forte(partie, attaque)` (static) = chargée, spéciale ou `Attaque.brise_boucliers` (Fend-terre) : TOUT nouveau
+  test « ce coup brise-t-il ? » passe par là, plus jamais par la partie seule.
+  À TERRE : `ProjectionEnnemi.faire_tomber(cible, sens)`, `est_a_terre(cible)`, `dans_les_airs()`, `tenir_a_terre(cible, secondes)`, `plaquer(cible)` ;
+  un ennemi étourdi tombe tout seul (`Statuts._tomber_si_etourdi`) ; `ChuteProjetee` phase BASCULE, `DUREE_AU_SOL` 0,5.
+  ÉPÉE : techniques dans `acteurs/joueur/epee/` (`TechniqueEpee` = trace de lame, `TechniqueBond`, `TechniqueCroix`, `TechniqueHarpon`, `TechniqueAssaut`,
+  `TechniqueGrace`), effets `TraceLame.poser(...)`, `EntailleSol`, `LameHarpon`. Crochets de `TechniqueCoup` : `tour_du_heros()` (angle du modèle vers l'avant, ignoré si
+  le modèle a l'animation du coup ; `tour_en_boule` faux = seulement penché), `rendre_vulnerable()` (à appeler dans `terminer()` : ne jamais « rendre »
+  l'ancienne valeur d'`invulnerable`, une roulade pouvait être en cours).
+  FOO FIGHTER : `TechniqueFooFighter` (`foo_fighter.tscn`) ; son réglage garde le fichier `prise_de_lutte.tres` (sauvegardes). `ChuteLutte` et `TechniquePrise`
+  n'existent plus ; `ChocsPhysiques` n'a plus que `rayon(corps)`.
+  FLAQUE : `FlaqueHeros` (`acteurs/sorts/flaque_heros.gd`), enfant de `Resurgence` (groupe `Resurgence.GROUPE`, `garder_dans_l_eau(point)`) ; héros
+  piloté, collisions à 0 puis rendues ; `EffetSort.texte_du_bouton()` = texte sous le bouton tactile du sort.
+  OBJETS : `ObjetExplosionVictoire`, `ObjetBuveuse` (`part_gagnee(joueur)`), `ObjetOrbeDeplacement` ; spéciales gratuites : `SpecialeOfferte.donner(joueur)` /
+  `nombre()` / `depenser()` (3 s). `PoursuiteImposee` n'existe plus.
+  LOTERIE : `TheatreLoterie` (scène, rideaux, projecteurs), `SpectacleLoterie` (le tirage, l'annonce du lot).
+  Essai de tout ce lot en vrai : `-- --photos --nouveautes` (`EssaiNouveautes`, lignes « ESSAI » du journal, + `PhotosNouveautes`) ; une seule séance :
+  `gh api -X POST repos/<dépôt>/actions/workflows/photos.yml/dispatches -f ref=main -f 'inputs[quoi]=--monde 0 --nouveautes'`.
+  Animations commandées à l'atelier : `docs/ANIMATIONS_EPEE.md`.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
   « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`

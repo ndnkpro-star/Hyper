@@ -400,6 +400,13 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [ ] Leurs vrais modèles, quand l'atelier 3D les livrera.
   - [ ] Ses deux boss (les Deux Mains, Gambit), puis sa place dans la partie (3e monde, tiré au sort avec la Crypte).
   - [ ] Leur difficulté (à régler en jouant) et la coop.
+  - [x] Étape 517 : l'expérience à la fin de la salle, ralenti final de 1 s, dégâts à la couleur de l'élément, réglages (Aimant brutal, Pied volant, Ruée d'orage...).
+  - [x] Étape 518 : trois objets (Dernière étincelle, La buveuse, Sillage d'écume) et l'Essence de poursuite refaite.
+  - [x] Étape 519 : la Loterie devient un spectacle (rideaux, projecteurs, roue dorée).
+  - [x] Étape 520 : l'épée refaite (6 nouveaux coups, spéciale Coup de grâce) ; un ennemi étourdi tombe à terre.
+  - [x] Étape 521 : le Foo fighter (à la place de la Prise de lutte).
+  - [x] Étape 522 : Résurgence, le héros se change en flaque d'eau.
+  - [ ] Les 8 animations commandées à l'atelier 3D (`docs/ANIMATIONS_EPEE.md`) : le jeu les prendra tout seul.
   - [ ] Les autres idées de `docs/IDEES_GRAPHIQUES.md` : la personne choisit.
   - [x] Réglages du 05/12/2026 (étape 203) : bouton Pause en haut à droite pendant les choix, Fureur du
     loup-garou divisée par 2, Bourrasque × 2 dégâts, Roulade tempête 1,5 fois plus loin.

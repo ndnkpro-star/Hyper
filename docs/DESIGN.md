@@ -111,14 +111,24 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
 - **Choix de l'arme** : chez le **maître d'armes**, bouton « Partir avec : … ». L'arme équipée est
   sauvegardée et utilisée à chaque partie (et tout de suite dans le hub, pour l'essayer).
 
-### Première arme : l'épée (`donnees/armes/epee.tres`)
+### Première arme : l'épée (`donnees/armes/epee.tres`, refaite à l'étape 520, demande du 24/12/2026)
 | Partie | Attaque | Dégâts | Description |
 |---|---|---|---|
-| Combo 1 | Taille | 10 | Coup en arc de gauche à droite |
-| Combo 2 | Coup puissant | 20 | Arc plus large, fort recul, plus lent |
+| Combo 1 | Coup bondissant | 20 | bondit de 2,6 m et abat la lame à la verticale (comme Link) |
+| Combo 2 | X | 2 × 9,5 | deux entailles croisées |
 | Combo 3 | (vide) | | À remplir chez le maître d'armes avec un coup débloqué |
-| Chargée | Tourbillon | 30 | Coup circulaire tout autour du personnage. **Depuis l'étape 161, il ne laisse plus de sol enflammé** (avant : avec le feu, une **zone de feu** de 2,6 m pendant 3 s, seulement s'il touchait, brûlure toutes les 2 s) |
-| Spéciale | Estoc | 49,5 | Bond de 4 m vers l'avant, portée 3 m, recharge 2,5 s (étape 249, demande du 10/12/2026 : +17 dégâts et +1,4 m de portée ; avant : 32,5 et 1,6 m) |
+| Chargée | Tourbillon | 39 | Coup circulaire tout autour du personnage |
+| Spéciale | 🗡 Coup de grâce | 100 | il faut un ennemi **à terre** (projeté ou étourdi) : le héros saute sur lui, **peu importe la distance**, et lui plante l'épée dans le ventre. Personne à terre : la spéciale est rendue. Recharge 6 s (choix de Claude) |
+
+- **Coups à débloquer** (utilisations) : Demi-lune 30 (18 dégâts, l'épée passe au-dessus de la tête, **projette** à 3,5 m), Harpon de lame 80
+  (14, lancée à **4 m** au bout d'une chaîne, **ramène** le 1er ennemi touché), Fente 160, **Fend-terre** 250 (34, saut périlleux avant, entaille de
+  4,6 m dans le sol, **brise les boucliers**), **Assaut aérien** 400 (ruée de 2,5 m, 2 coups de pied de 7 qui soulèvent, puis 20 qui **projettent** à
+  5 m), Onde tranchante 500, Retraite tranchante 700, Traversée 1000, Saut en vrille 1100. « Fend-terre » et « Assaut aérien » : noms de Claude.
+- **Retirés** (demande) : Taille, Coup puissant, Moulinet, Écrasement, Percée, Marque élémentaire, Double entaille, Coup de pommeau, et la spéciale
+  **Estoc**. Un joueur qui les avait dans son combo sauvé retrouve le combo de départ.
+- **Coup fort** (`Coup.est_fort()`) : ce qui brise un bouclier = attaque chargée, spéciale, ou un coup avec `Attaque.brise_boucliers` (Fend-terre).
+- **Ennemi étourdi = à terre** (demande) : il bascule sur le dos et y reste jusqu'à la fin de l'étourdissement. Les gros boss restent debout, mais comptent
+  comme « à terre » pour le Coup de grâce. Un ennemi projeté reste maintenant à terre 0,5 s (0,2 s avant), le temps de l'achever.
 
 **La spéciale part à tout moment (étape 248, demande du 09/12/2026)** : dès qu'elle est prête, elle part
 tout de suite, même au milieu d'un coup du combo, de l'attaque chargée, d'une autre attaque ou pendant le geste
@@ -129,7 +139,7 @@ l'estoc pouvait seulement « couper le combo » (réglage « Spéciale coupe com
 « Attaque spéciale (une au choix) », on choisit la spéciale de l'arme (sauvegardé, par arme) :
 | Spéciale (épée) | Effet | Recharge |
 |---|---|---|
-| Estoc (de base) | bond de 4 m vers l'avant, 49,5 dégâts, portée 3 m (étape 249) | 2,5 s |
+| 🗡 Coup de grâce (de base, étape 520 ; avant : l'Estoc) | saute sur un ennemi à terre et lui plante l'épée : 100 dégâts | 6 s |
 | 🧪 **Potion** | ne frappe pas : le héros boit une potion, **+50 PV** (éclat vert) | **1 min 30** depuis le 07/12/2026 (2 minutes depuis l'étape 225 ; avant : 50 coups qui touchent un ennemi ; 25 avant l'étape 216) |
 - La recharge **en coups** compte les coups de l'arme (combo et attaque chargée, projectiles compris) qui
   touchent un ennemi ; **un coup = un ennemi touché** (un coup qui touche 3 ennemis compte 3). Les sorts,
@@ -254,7 +264,7 @@ comme au foot, qui projette l'ennemi). Chiffres de Claude (à régler au peaufin
 | Crochet-tornade | 150 | attire les ennemis à 5 m pendant la préparation, puis frappe tout autour (13) |
 | Salto fouetté | 250 | salto arrière (le héros recule), les ennemis devant passent En l'air (15) |
 | Retourné acrobatique | 350 | ciseau retourné : projette à 9 m (22) ; choc contre un ennemi = 14 dégâts et Sonné |
-| Pied volant | 450 | bond de 5 m sur le 1er ennemi devant (18), puis rebond en arrière ; ne projette plus depuis l'étape 439 |
+| Pied volant | 450 | bond de 5,5 m (étape 517) sur le 1er ennemi devant (18), puis rebond en arrière ; ne projette plus depuis l'étape 439 |
 | Ricochet | 600 | rebondit d'un ennemi à l'autre (3 rebonds, 5 m), sans toucher terre, invulnérable ; +20 % par rebond (12) |
 
 **Attaque chargée : la Rafale** (idée de la personne) : tant que le bouton est **maintenu**, le héros reste
@@ -271,18 +281,13 @@ l'animation et les coéquipiers) ; la zone est un **rectangle de 2 m de long sur
 ses pieds (la spéciale reste prête) ; 2e appui = il est **téléporté sur la marque** (fumée au départ et à l'arrivée),
 puis la recharge (6 s) part. Une seule marque ; changer de salle l'efface.
 
-**2e spéciale (au choix chez le maître d'armes) : la Prise de lutte** 🤼 (idée D de Claude, choisie par la personne) :
-le héros **saisit** l'ennemi le plus proche devant lui (2,6 m ; sinon tout autour, 2 m), le tire contre lui (0,25 s),
-puis le **lance sur l'ennemi le plus proche** (8 m, devant de préférence ; sinon droit devant, 5 m). À l'arrivée (choc
-contre un mur ou un ennemi, ou fin du vol) : **20 dégâts et Sonné** à tous les ennemis à 2,2 m, le lancé compris.
-Un boss (ou mini-boss) ne se soulève pas : il prend un coup **× 3**. Personne à saisir : la spéciale est rendue.
-Recharge 8 s.
-**Étape 429 (demande du 21/12/2026) : chocs « au billard »** : si le lancé **heurte un ennemi en vol**, c'est un
-**CHOC** : dégâts **× 2** (40) et Sonné autour, et **les deux continuent d'être projetés**. Petite physique
-(`ChocsPhysiques`) : chaque ennemi a une **masse** (sa taille ; × 1,5 pour une élite ; plus lourd s'il résiste au
-recul ; un boss = immobile), et le choc échange l'élan comme deux boules (rebond 0,3) : le heurté part devant, le
-lancé le suit plus lentement (ou rebondit sur un boss). Le heurté peut à son tour en heurter un autre (chaîne).
-Chaque ennemi n'est frappé **qu'une fois par lancer** (pas de dégâts sans fin).
+**2e spéciale (au choix chez le maître d'armes) : le Foo fighter** 🤼 (étape 521, demande du 24/12/2026 ; il remplace la Prise de lutte) :
+le héros attrape l'ennemi le plus proche devant lui (2,6 m ; sinon tout autour, 2 m) et le **couche par terre**, puis lui donne **17 coups de poing**
+très rapides (toutes les 0,07 s), chacun aux dégâts **d'un coup de la Rafale** (4,5, cartes de l'attaque chargée comprises), puis **3 gros coups** :
+**× 4, × 16 et × 42**. Total sans bonus : **355 dégâts**. Le dernier coup crée une **onde de choc** qui **projette** tous les ennemis à **4 m** autour,
+sauf la cible, qui reste **à terre 1 s**. Boss et mini-boss : seulement **étourdis**. Recharge **20 s**. Choix de Claude : le héros est invulnérable
+pendant l'enchaînement (3 s) ; une roulade l'arrête ; personne à saisir = spéciale rendue ; cible vaincue trop tôt = il passe tout de suite au dernier
+coup. Animation commandée à l'atelier (`docs/ANIMATIONS_EPEE.md`).
 
 **3e spéciale (au choix) : la Poursuite lunaire** 🌙 (étape 430, demande du 21/12/2026) : le héros se **téléporte
 derrière le dernier ennemi qu'il a projeté** (depuis moins de 3 s ; s'il y en a plusieurs, **d'abord celui qu'un coup
@@ -305,17 +310,8 @@ jouerait un geste de secours (coup de poing, coup de pied, lancer...).
 - Les utilisations **débloquent de nouveaux coups de combo**. Pour l'épée :
   | Coup | Débloqué à | Description |
   |---|---|---|
-  | Taille, Coup puissant | dès le départ | le combo d'origine (2 coups ; le 3e se choisit) |
-  | Fente | 30 utilisations | estoc rapide, porte loin (2,6 m), arc étroit |
-  | Moulinet | 80 | petit coup circulaire (360°), on peut bouger un peu |
-  | Écrasement | 250 | lent mais 30 dégâts, gros recul |
-  | Percée | 320 | estoc en ligne droite (4 m × 0,8 m) : touche **tous les ennemis alignés**, 11 dégâts, assez lent |
-  | Marque élémentaire | 400 | coup faible (5 dégâts) qui pose **2 cumuls de plus** de chaque élément du combo (sans élément, il est mauvais : c'est un choix) |
-  | Onde tranchante | 500 | la lame lance une **onde** qui traverse les ennemis sur 6 m (7 dégâts) ; elle porte les éléments du combo |
-  | Double entaille | 600 | **2 frappes** rapides dans le même coup (2 × 6 dégâts) : 2 cumuls d'élément, et les objets « à chaque coup » agissent deux fois |
-  | Retraite tranchante | 700 | frappe en arc (140°, 9 dégâts) en **reculant de 2,5 m** : frapper puis se mettre hors de portée |
-  | Coup de pommeau | 850 | tout petit coup (4 dégâts, 1,5 m) qui **étourdit 1,5 s** (0,6 s avant l'étape 225) ; depuis l'étape 178, il étourdit aussi les boss, mini-boss et M le Maudit ; seul le golem de glace y reste insensible. Réveille l'Éclat de rage, doublé par le Marteau sonnant |
-  | Traversée | 1000 | une **roulade invincible** à travers l'ennemi le plus proche devant soi (5 m, cône de 120°) : on passe à travers les ennemis et on atterrit **dans son dos**, puis on se retourne et on frappe (15 dégâts, arc de 140°). Sans ennemi devant : roulade de 3 m, puis la frappe vers l'arrière |
+  | Coup bondissant, X | dès le départ | le combo d'origine (2 coups ; le 3e se choisit) |
+  | Les autres | 30 à 1100 utilisations | la liste est plus haut, « Première arme : l'épée » (étape 520) |
   Seuils volontairement rapides pour tester ; à ralentir au peaufinage.
 - Le **niveau** d'une arme = 1 + le nombre de coups débloqués par l'utilisation.
 - Un **combo contient au plus 3 coups, tous différents**.
@@ -353,7 +349,7 @@ Torrents et ses Boules de feu sont doublés aussi. L'éclair des sorts (Ruée d'
 | 🌩 **Surcharge** | Sort d'amélioration (foudre) : **+30 % de vitesse de déplacement et d'attaque pendant 5 s** (le personnage prend une teinte violette). Depuis l'étape 102, pendant la Surcharge, **chaque coup pose 1 charge de foudre en plus** (ou la foudre, si le coup n'en avait pas). Depuis l'étape 127 (demande du 02/12/2026), **tous les coups gagnent 10 % de la vitesse de déplacement en dégâts** : dégâts × (1 + 0,1 × vitesse par rapport à la normale) ; ex. +30 % de vitesse → +13 % de dégâts (niveau 3 : +14 % ; plus avec l'Agilité ou la Fureur). **Étape 209** (demande du 05/12/2026), à tous les niveaux : la **zone touchée par les coups de l'arme est 2 fois plus grande** (portée et largeur ×2, même angle ; projectiles et pièges de l'arme 2 fois plus gros) ; quand un coup frappe, la zone au sol **s'illumine** (couleur de la Surcharge, clignote) et **crépite de petits éclairs**, et la lame (ou sa traînée) s'allonge pendant l'attaque. Pas les sorts | 16 s (12 avant l'étape 56) |
 | 🌟 **Fouet de l'Osa** (étape 219, demande du 06/12/2026) | **Sort neutre** (sans élément, sous-onglet « ⭐ Neutre » du maître d'armes) d'amélioration : à chaque lancer, **soigne de 10 % de la vie maximum**, puis pendant **7 s** : **+10 % de vitesse d'attaque**, **+10 % de vitesse de déplacement**, **+10 % de dégâts** (statut « Fouet de l'Osa » : `facteur_vitesse_attaque`, `facteur_vitesse`, `facteur_degats_infliges` ; soin par `Sort.part_soin_lanceur`). Choix du 06/12/2026 : 7 s, 30 s de recharge. Pas encore de niveaux 2 et 3. **Étape 234 (demande du 07/12/2026, choix « Bonus et soin »)** : le bonus ET le soin vont aussi à **tous les alliés présents** (Buddy, pas s'il est K.O.), chacun soigné de 10 % de **sa** vie maximum (`Sort.aux_allies`) | **30 s** |
 | 🔥 **Embrasement** (étape 282, demande du 16/12/2026) | Les **Brûlures** des ennemis à moins de **7 m** s'embrasent d'un coup : chaque ennemi subit **40 dégâts + 12 par cumul de Brûlure** qu'il porte ; ses Brûlures sont **consumées**, puis l'explosion lui en pose **2** neuves. **Niv. 2** : 9 m, 60 dégâts + 18 par Brûlure, 3 Brûlures posées. **Niv. 3** (refait à l'étape 413, demande du 20/12/2026) : le héros **s'envole** (2,5 m), les **bras levés** au-dessus de la tête (animation « bras levés » de l'atelier 3D, en boucle, depuis l'étape 423 ; avant : une image figée de « Cheer »), et un **soleil de feu** se forme au-dessus de lui pendant **3 s** : il **avale les Brûlures de toute la salle** (les cumuls quittent les ennemis et volent vers lui en petites flammes ; une zone de feu du héros au sol compte pour 2 Brûlures et s'éteint), **50 au plus**. Plus il en avale, plus il grossit : ses **dégâts** vont de **60** (aucune Brûlure) à **600** (50 Brûlures), son **rayon** de **1,5 m** à **5 m**, et le soleil a **la taille de la zone qu'il va frapper**. Pendant ce temps, les commandes de déplacement dirigent un **cercle au sol** (choix de la personne : « cercle à diriger ») ; le bouton du sort le lance plus tôt (après 0,6 s). Au bout des 3 s, il tombe sur le cercle et explose (Brûlure posée). Le héros est intouchable pendant le sort. Exploit : 1 500 dégâts de brûlure ; 40 Essence | 10 s |
-| 💧 **Résurgence** (étape 283, demande du 16/12/2026) | Une **source** jaillit du sol, là où est le joueur, pour **8 s** : une flaque de **3 m** ; les ennemis dans l'eau prennent **1 Mouillé par seconde**, et la source **crache une orbe d'eau toutes les 2 s** (elle retombe dans la flaque : soin si on la ramasse, et elle blesse l'ennemi qui la touche ; Kirin et Typhon s'en servent comme des autres). **Niv. 2** : 10 s, 4 m, une orbe toutes les 1,5 s. **Niv. 3** : à la fin, la source **jaillit** : **80 dégâts et 3 Mouillé** à tous les ennemis dans l'eau. Pas de dégâts directs avant (le Mouillé à 5 cumuls fait jaillir ses gouttes). Exploit : ramasser 80 orbes d'eau ; 40 Essence | 14 s |
+| 💧 **Résurgence** (étape 283, demande du 16/12/2026) | Une **source** jaillit du sol, là où est le joueur, pour **8 s** : une flaque de **3 m** ; les ennemis dans l'eau prennent **1 Mouillé par seconde**, et la source **crache une orbe d'eau toutes les 2 s** (elle retombe dans la flaque : soin si on la ramasse, et elle blesse l'ennemi qui la touche ; Kirin et Typhon s'en servent comme des autres). **Niv. 2** : 10 s, 4 m, une orbe toutes les 1,5 s. **Niv. 3** : à la fin, la source **jaillit** : **80 dégâts et 3 Mouillé** à tous les ennemis dans l'eau. Pas de dégâts directs avant (le Mouillé à 5 cumuls fait jaillir ses gouttes). Exploit : ramasser 80 orbes d'eau ; 40 Essence. **La flaque (étape 522, demande du 24/12/2026)** : dans l'eau, tant qu'il **garde le bouton du sort appuyé**, le héros est une **flaque d'eau** qui glisse dans l'eau de la source (× 1,35 sa vitesse, jamais dehors) ; rien ne le touche ; les ennemis sous lesquels il passe perdent **10 PV/s**. **Niv. 2** : 20 PV/s, + 1 PV/s, une orbe par seconde. **Niv. 3** : 40 PV/s, + 2 PV/s, une orbe par seconde. S'il reste des utilisations du sort, l'appui lance d'abord une autre source | 14 s |
 | ⚡ **Paratonnerre** (étape 284, demande du 16/12/2026) | Une tige de métal plantée là où est le joueur, pour **8 s** : **chaque seconde**, la foudre tombe dessus et **saute sur les 3 ennemis les plus proches** (7 m) : **20 dégâts + 1 charge de foudre** chacun (5 charges = étourdi). **Frapper le paratonnerre avec l'arme** fait tomber **un éclair de plus** tout de suite (0,3 s au moins entre deux). Un cercle au sol montre sa portée. **Niv. 2** : 10 s, 4 ennemis, 28 dégâts. **Niv. 3** : un éclair toutes les **0,75 s**, sur 5 ennemis. Exploit : étourdir 30 ennemis avec la foudre ; 40 Essence | 14 s |
 | 💨 **Envol** (étape 285, demande du 16/12/2026) | Un **bond de 8 m** (0,55 s) dans la direction du sort, **par-dessus les ennemis et les obstacles** : on retombe sur le sol où l'on peut marcher le plus proche du point visé. **Intouchable** pendant le saut (ni coups, ni projectiles, ni dégâts des malus). À l'atterrissage, une **onde de vent de 4 m** : **40 dégâts** et un grand recul (élément Vent : chaque ennemi repoussé compte pour Vent arrière, Collision...). **Niv. 2** : 10 m, onde de 5 m, 60 dégâts. **Niv. 3** : **deux bonds** d'affilée (2 utilisations). Exploit : faire 400 roulades ; 40 Essence | 8 s |
 | ⚡ **Ruée d'orage** (étape 286, demande du 16/12/2026) | Une **ruée de 7 m** (10 m à l'étape 286, 5 m à l'étape 290 : portée ÷ 2, puis + 2 m à l'étape 291, demandes du 16 et du 17/12/2026) tout droit (0,25 s) dans la direction du sort, arrêtée avant un mur. **Intouchable** pendant la ruée ; le héros **traverse les ennemis** : chacun reçoit **180 dégâts** (une fois). À l'arrivée, une **explosion de foudre de 3 m** : encore **180 dégâts** (choix de la personne : « 90 + 90 », doublés à l'étape 501 : un ennemi traversé puis pris dans l'explosion prend 360). Chaque coup pose 1 charge de foudre. **Niv. 2** : 8 m (12 à l'étape 286, 6 à l'étape 290), 240 + 240, explosion de 4 m. **Niv. 3** : les ennemis traversés sont aussi **étourdis**. Exploit : infliger 6000 dégâts avec les sorts ; 40 Essence | 12 s |
@@ -440,7 +436,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 | 🔨 Marteau sonnant (étape 96) | Neutre | Les **étourdissements** que le joueur pose sur les ennemis durent **2 fois plus longtemps** (foudre : 3 s au lieu de 1,5 depuis l'étape 225 ; le Sablier ne les allonge plus depuis l'étape 174) | 90 |
 | 🕯 Chandelle infernale (étape 96) | Feu | La **brûlure** que pose le joueur peut monter jusqu'à **15 cumuls** au lieu de 10 (**+5**, depuis l'étape 164 ; avant : 20 cumuls) | 90 |
 | 💥 Éclat de rage (étape 104) | Effet déclenché | Chaque fois que le joueur **étourdit** un ennemi, il gagne **1 cumul de Fureur** (+15 % de vitesse de déplacement et d'attaque par cumul, 10 au plus, -1 cumul toutes les 3 s ; **3 au plus pour le héros** depuis l'étape 249, demande du 10/12/2026 : `Statut.cumuls_max_joueur`) | 90 |
-| 🧲 Aimant brutal (étape 104) | Effet déclenché | Chaque ennemi **déplacé** par le joueur (repoussé ou attiré par le vent : combo, Bourrasque ; poussé par la Roulade tempête ; ou un coup de recul 14 ou plus) subit **20 dégâts** | 90 |
+| 🧲 Aimant brutal (étape 104) | Effet déclenché | Chaque ennemi **déplacé** par le joueur (repoussé ou attiré par le vent : combo, Bourrasque ; poussé par la Roulade tempête ; ou un coup de recul 14 ou plus ; depuis l'étape 517, aussi chaque ennemi **projeté**) subit **40 dégâts** (20 avant) | 90 |
 | 💍 Anneau des marées (étape 113) | Effet déclenché | Quand le **dernier coup du combo** touche un ennemi, **3 gouttes d'eau** jaillissent de lui (pour chaque ennemi touché) et filent vers les ennemis les plus proches | 90 |
 | 💙 Source vive (étape 85) | Effet déclenché | À **chaque soin reçu** (orbe, Sangsue, Coupe, Vigueur...), une **goutte d'eau** jaillit du joueur et file vers l'ennemi le plus proche (12 dégâts depuis l'étape 225 ; 15 m au plus ; une goutte toutes les 0,3 s au plus) | 90 |
 | 💧 Larme d'ondine (étape 199, demande du 05/12/2026) | Eau | **+50 PV maximum** (et 50 PV soignés tout de suite) | 90 |
@@ -685,6 +681,8 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 - **+5 PV maximum à chaque niveau** (étape 242, demande du 08/12/2026) : le maximum monte de 5 et le héros
   récupère ces 5 PV (`Experience.vie_par_niveau`).
 - Chaque ennemi vaincu rapporte **10 points d'expérience** à celui qui l'a terminé (dégâts de brûlure compris).
+- **L'expérience est donnée à la fin de la salle** (étape 517, demande du 24/12/2026) : pendant le combat, elle se met en réserve (arc pâle autour du
+  niveau) ; les cartes de niveau arrivent donc quand la salle est finie, jamais au milieu du combat.
 - Niveau 2 à 20 points, puis 40, 60… de plus à chaque niveau (environ 6 niveaux par partie au début du projet).
 - **Courbe longue (étape 232, demande du 07/12/2026)** : pareille jusqu'au niveau 13 (20 × niveau), puis chaque
   niveau coûte **10 % de plus, cumulés** (× 1,1 au niveau 14, × 1,21 au 15... : `Experience.croissance_par_niveau`
@@ -1272,6 +1270,8 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
 - Le lot est annoncé en grand (« Loterie : ❤ Vigueur × 2 ! »), le forain lève les bras, puis la roue
   **disparaît** (elle rétrécit dans un éclat doré). Les portes sont ouvertes dès l'arrivée.
 - Pour le tester : bac à sable, pupitre → « Poser : Loterie ».
+- **Un vrai spectacle (étape 519, demande du 24/12/2026)** : une scène avec des rideaux rouges qui s'ouvrent quand on approche, une roue dorée refaite. Au
+  tirage, la salle s'assombrit, deux projecteurs éclairent la roue, la caméra s'approche quand elle ralentit ; puis le lot éclate en grand.
 
 ### La salle du Frère de sang (étape 154, demande du 03/12/2026)
 - **Salle spéciale rare**, comme le Parieur : **1 chance sur 40** (1 sur 20 avant l'étape 193) de remplacer une porte (jamais celle du
@@ -2018,17 +2018,27 @@ héros :
   - **Réglages (étape 439)** : la **Sangsue** soigne au maximum **1 PV par seconde** (le reste ne change pas) ; le **Pied
     volant** du Taijutsu ne projette plus (dégâts et rebond gardés).
   - **Boss projetés (étape 440)** : un **boss** (ou mini-boss) **étourdi** peut être projeté et attrapé comme un ennemi
-    normal (Boule de feu, Ruée d'orage, coups du Taijutsu, Prise de lutte). Jamais les morceaux de boss (anneaux du
+    normal (Boule de feu, Ruée d'orage, coups du Taijutsu, Foo fighter). Jamais les morceaux de boss (anneaux du
     Serpent...). Pour le Marché noir : pendant son BREAK aussi. Un boss étourdi résiste ensuite 10 s à l'étourdissement :
     on ne peut pas l'enchaîner sans fin.
   - **3 objets (étape 441)**, 35 Essence chacun chez la Collectionneuse (noms proposés par Claude) :
     - 🎳 **Quilles de Borée** (Vent, 90 or) : un ennemi projeté qui en touche un autre lui fait **50 dégâts** et le
       projette un peu (**2 m**) ; les ennemis touchés en touchent d'autres, chacun une fois par lancer.
     - 🌙 **Essence de poursuite** (Foudre, 90 or) : la **1re projection** que subit un ennemi ou un boss **étourdi**
-      déclenche tout seul la **Poursuite lunaire** (gratuite, avec n'importe quelle arme ; une fois par étourdissement).
+      donne une **spéciale gratuite**, à lancer dans les **3 s** (elles s'additionnent ; avec n'importe quelle arme ; une fois par étourdissement ;
+      étape 518, demande du 24/12/2026 ; avant : elle lançait la Poursuite lunaire).
     - 🏅 **Médaille du maître d'armes** (Neutre, 80 or) : tous les **3 « 3e coup du combo »** qui touchent, la prochaine
       **spéciale** fait **+30 %** de dégâts (une seule utilisation ; statut « Spéciale renforcée » ; une Potion, qui ne
       frappe pas, ne l'use pas).
+  - **Lot du 24/12/2026 (étapes 517 à 522, demandes de la personne)** :
+    - **Dernier coup d'une salle** : le ralenti dure **1 s entière**, même si on appuie.
+    - **Chiffres de dégâts** à la couleur de l'élément du coup (blanc sans élément). **Compteur de combo** plus petit.
+    - **3 objets**, 35 Essence chacun (noms de Claude, sauf La buveuse) : 🧨 **Dernière étincelle** (Feu, 90 or) : un ennemi vaincu explose sur 3 m et
+      inflige aux autres **30 % de ses PV max** ; 💀 **La buveuse** (Neutre) : chaque ennemi tué **par le sort** donne **+1 %** de dégâts pour
+      toute la partie (**+5 %** pour un boss ou un mini-boss, 0 pour une invocation ; la Rouquine et l'Âme sœur comptent) ; 🌊 **Sillage
+      d'écume** (Vent) : un ennemi déplacé laisse une **orbe d'eau** là où il était.
+    - **Parchemin explosif** (son explosion) et **Kunai explosif** : **projettent** à 4 m.
+    - **Ruée d'orage** : 1 m plus loin (8 m, 9 m au niveau 3), 20 % plus rapide, projection de fin 5 → **7,5 m**.
   - **Colère des boss (étape 442)** : quand un des 8 **boss de monde** s'énerve (moitié de ses PV), une **cinématique** de
     3,6 s : **tout le jeu est en pause** (rien ne bouge, personne ne peut être blessé). La caméra plonge sur lui, la
     salle s'assombrit, il tremble, des braises montent et le bord de l'écran bat comme un cœur ; puis il **rugit** :
