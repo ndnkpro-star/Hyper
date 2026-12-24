@@ -2118,7 +2118,7 @@ héros :
     humanoïde par défaut ; toujours une planche de croquis avant de choisir.** Quatre idées proposées
     (`docs/croquis/boss_horlogerie_idees.jpg`). **Choix de la personne : la n° 1, la Veuve de minuit.** Les trois autres restent en réserve
     pour d'autres boss : le Cerveau de l'usine, le Dragon à ressort, l'Œil du carillon.
-  - **Le boss de l'Horlogerie : La Veuve de minuit (étapes 506 à 508 ; elle remplace le Banquier du temps).** Une montre à gousset géante devenue
+  - **Le boss de l'Horlogerie : La Veuve de minuit (étapes 506 à 508, modèle de l'atelier 3D à l'étape 516 ; elle remplace le Banquier du temps).** Une montre à gousset géante devenue
     araignée, 12 pattes, une par heure. Demande de la personne : « intégrer le fait qu'elle possède un cadran sur son dos dans son gameplay ».
     Gardés de l'ancien combat : la banque, le quart rouge, le contre parfait, la Grande aiguille. 10 000 PV, aucun ennemi appelé. Chiffres réglables.
     - **LE CADRAN DE SON DOS commande tout.** Son aiguille **pointe toujours vers le héros** : la patte de cette heure va frapper là. Fermé, il
@@ -2143,7 +2143,7 @@ héros :
   - PV et expérience des ennemis **× 1,5** en visite ; dans une partie, au moins comme le monde d'avant (Crypte × 2, Volcan × 2,5).
   - **Pas en coop** pour l'instant.
   - **Modèles** : la personne voit avec l'atelier 3D. Tout est livré et en place : les ennemis (étapes 480 à 483), les
-    décors (étape 496, 45 pièces) et les projectiles (étape 497). Restent la Veuve de minuit (commandée le 23/12/2026 ; corps provisoire en attendant) et les boss et mini-boss à inventer.
+    décors (étape 496, 45 pièces) et les projectiles (étape 497), la Veuve de minuit (étape 516). Restent les boss et mini-boss à inventer.
   - **Pas de faux projectile par terre** (étape 498) : un objet du décor qui ressemble à un tir d'ennemi (petit rouage, balle de
     jonglage) se pose le long des murs, jamais au milieu du sol. Les petites cartes blanches y restent : celles de l'Illusionniste sont violettes.
   - **Mécaniques retenues** par la personne, sur 27 proposées : 1, 2, 3 (Horlogerie), 13, 15, 18, 19, 25 (Cirque). Les autres

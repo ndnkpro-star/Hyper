@@ -80,7 +80,9 @@ disparitions, les ombres, la couleur du miroir, les chutes et les projections.
 
 > Elle remplace « Le Banquier du temps » (**annulé** : ne plus le modéliser, ses 23 animations ne servent plus). Forme choisie par la personne
 > sur `docs/croquis/boss_horlogerie_idees.jpg` (la n° 1). Le combat est **déjà programmé** (étapes 506 à 508), avec un corps provisoire fait
-> de formes simples (`acteurs/ennemis/formes_veuve.gd`, qui donne les places exactes) : il attend ce modèle.
+> de formes simples : il attend ce modèle.
+>
+> ✅ **Livrée et dans le jeu le 24/12/2026** (étape 516) : `modeles/creatures/veuve_minuit.glb`, 10 morceaux. **Commande terminée.**
 
 ## La fiche en bref (à lire en premier ; le détail est dessous)
 | | |

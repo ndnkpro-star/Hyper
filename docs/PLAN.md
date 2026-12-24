@@ -391,7 +391,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 506 : son corps (montre-araignée, 12 pattes qui marchent toutes seules) et le cadran de son dos, au cœur du combat.
   - [x] Étape 507 : ses attaques (patte de l'heure, ronde des heures, rouages, minuit, Grande aiguille) et sa colère (le plafond).
   - [x] Étape 508 : son entrée (l'horloge du mur), un essai automatique de chaque règle, la commande pour l'atelier 3D.
-  - [ ] Son vrai modèle, quand l'atelier 3D l'aura livré (`docs/MODELES_ENNEMIS.md`, commande n° 2).
+  - [x] Étape 516 : son vrai modèle, fait par l'atelier 3D (10 morceaux ; il remplace le corps provisoire).
   - [ ] D'autres boss pour le Cirque, et les mini-boss des deux mondes (à inventer avec la personne).
   - [x] Étape 509 : un nouveau monde en construction, **l'Échiquier** (arène en ruine, sol en échiquier cassé, 8 salles), à visiter depuis la salle d'essai.
   - [x] Étape 515 : son décor définitif, 39 pièces faites par l'atelier 3D (elles remplacent celles du jeu).

@@ -14,7 +14,6 @@ class_name GrandeAiguille
 extends Node3D
 
 const LONGUEUR: float = 20.0
-const LARGEUR: float = 1.6
 ## Elle tourne à cette hauteur (m) : juste au-dessus d'elle (accroupie) et de son cadran levé.
 const HAUTEUR: float = 4.1
 ## Où commence son rideau de lumière (m du centre) : au bord de son corps. (L'aiguille, elle, part
@@ -27,6 +26,8 @@ const MARGE: float = 0.2
 ## Temps (s) pendant lequel celui qui roulait peut encore être touché.
 const RATTRAPAGE: float = 0.7
 const DUREE_DEPLIAGE: float = 0.7
+## Elle commence à la taille de l'aiguille de son dos (part de sa longueur).
+const PART_AU_DEBUT: float = 0.1
 const DUREE_FONDU: float = 0.3
 const COULEUR_DANGER := Color(1.0, 0.2, 0.12)
 const COULEUR_ABRI := Color(0.25, 0.72, 1.0)
@@ -34,8 +35,8 @@ const COULEUR_AIGUILLE := Color(1.0, 0.78, 0.32)
 ## La traînée de lumière derrière elle : son angle (radians).
 const ANGLE_TRAINEE: float = 0.75
 
-# La forme de l'aiguille, faite une seule fois.
-static var _forme_aiguille: ArrayMesh = null
+# La matière de l'aiguille (la palette de la Veuve), faite une seule fois.
+static var _matiere_aiguille: StandardMaterial3D = null
 
 # Réglés par le boss avant d'ajouter ce nœud à la salle.
 var attaque: Attaque = null
@@ -57,6 +58,7 @@ var deja_jugees: Array[Node3D] = []
 var a_rattraper: Array[Array] = []
 
 var pivot := Node3D.new()
+var forme: MeshInstance3D = null
 var axe: MeshInstance3D = null
 var rideau_pres: MeshInstance3D = null
 var matiere_danger: StandardMaterial3D = null
@@ -80,7 +82,7 @@ func _physics_process(delta: float) -> void:
 	var alerte := clampf(temps / 1.7, 0.0, 1.0)
 	matiere_danger.albedo_color.a = 0.1 + 0.16 * alerte + 0.05 * sin(temps * (8.0 + 10.0 * alerte))
 	matiere_abri.albedo_color.a = 0.6 + 0.2 * sin(temps * 9.0)
-	pivot.scale.z = clampf(temps / DUREE_DEPLIAGE, 0.02, 1.0)
+	_deplier()
 	_rattraper(delta)
 	if not en_marche:
 		return
@@ -222,12 +224,17 @@ func _dessiner_l_abri() -> void:
 func _dessiner_l_aiguille() -> void:
 	add_child(pivot)
 	pivot.rotation.y = PI
-	pivot.scale.z = 0.02
-	if _forme_aiguille == null:
-		_forme_aiguille = _fabriquer_l_aiguille()
-	var forme := _ajouter(pivot, _forme_aiguille, FormesDecor.materiau_toon())
+	_deplier()
+	if _matiere_aiguille == null:
+		_matiere_aiguille = StandardMaterial3D.new()
+		_matiere_aiguille.albedo_texture = load(CorpsVeuve.TEXTURE) as Texture2D
+		StyleToon.habiller(_matiere_aiguille)
+	forme = _ajouter(pivot, FormeAtelier.lire(CorpsVeuve.FICHIER, "grande_aiguille"),
+		_matiere_aiguille)
+	# (Le modèle pointe vers +Z, ce nœud vers -Z : un demi-tour.)
+	forme.rotation.y = PI
 	forme.position.y = HAUTEUR
-	# L'axe ne s'allonge pas avec elle : il est posé à côté du pivot.
+	# L'axe ne grandit pas avec elle : il est posé à côté du pivot.
 	axe = _ajouter(self, _fabriquer_l_axe(), FormesDecor.materiau_toon())
 	axe.position.y = HAUTEUR
 	# Le rideau de lumière, de l'aiguille jusqu'au sol : une part près du boss (que le cadran levé
@@ -241,26 +248,19 @@ func _dessiner_l_aiguille() -> void:
 	trainee.position.y = 0.1
 
 
-# La même forme que dans la commande : 20 m, droite, une pointe de flèche au bout (vers -Z).
-static func _fabriquer_l_aiguille() -> ArrayMesh:
-	var f := FormesDecor.new()
-	var laiton := COULEUR_AIGUILLE
-	var pointe := LONGUEUR - 2.6
-	f.boite(Transform3D(Basis.IDENTITY, Vector3(0.0, 0.0, (1.1 - pointe) / 2.0)),
-		Vector3(LARGEUR * 0.42, 0.34, pointe + 1.1), laiton, 0.7)
-	var fleche := PackedVector2Array([Vector2(-LARGEUR * 0.8, 0.0), Vector2(0.0, 2.6),
-		Vector2(LARGEUR * 0.8, 0.0), Vector2(0.0, 0.5)])
-	f.profil(fleche, 0.4, Transform3D(Basis(Vector3.RIGHT, -PI / 2.0),
-		Vector3(0.0, 0.2, -pointe + 0.4)), laiton)
-	return f.fermer(null)
+# Le rideau et la traînée s'allongent ; l'aiguille, elle, grandit dans tous les sens à la fois (son
+# moyeu rond ne doit pas s'aplatir).
+func _deplier() -> void:
+	var part := clampf(temps / DUREE_DEPLIAGE, PART_AU_DEBUT, 1.0)
+	pivot.scale.z = part
+	if forme != null:
+		forme.scale = Vector3(part, part, 1.0)
 
 
-# Son axe : une tige de laiton plantée dans le mécanisme, et un moyeu rond à tête de rubis.
+# Son axe : une tige de cuivre plantée dans le mécanisme (le moyeu fait partie de l'aiguille).
 static func _fabriquer_l_axe() -> ArrayMesh:
 	var f := FormesDecor.new()
 	f.cone(Vector3(0.0, -1.5, 0.0), 0.24, 0.24, 1.5, 10, Color(0.62, 0.36, 0.2))
-	f.cone(Vector3(0.0, -0.24, 0.0), 0.74, 0.74, 0.48, 18, Color(0.78, 0.5, 0.24))
-	f.cone(Vector3(0.0, 0.24, 0.0), 0.36, 0.24, 0.14, 12, FormesVeuve.RUBIS)
 	return f.fermer(null)
 
 

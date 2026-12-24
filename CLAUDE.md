@@ -1266,7 +1266,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   La Veuve de minuit (étapes 506 à 508, règles dans DESIGN.md) : `VeuveMinuit extends Boss` (`acteurs/ennemis/veuve_minuit.gd` = les RÈGLES :
   `couvercle` FERME / OUVERT / DEPLOYE / REFERME, `plafond`, `heures`, `est_protege()`, `dans_le_rouge()`, `patte_de_l_heure()`,
   `_commencer(attaque)` ; SON AVANT (-Z) = LA DIRECTION DE L'AIGUILLE, pas sa tête : `cap`) ; l'IMAGE à part : `CorpsVeuve` (`corps_veuve.gd` :
-  corps, cadran du dos, poses, entrée, mort ; charge `FICHIER` de l'atelier s'il existe, sinon `FormesVeuve`), `PattesVeuve` (`pattes_veuve.gd` : 12
+  corps, cadran du dos, poses, entrée, mort ; ses 10 morceaux = `modeles/creatures/veuve_minuit.glb`, étape 516, avec `grande_aiguille`), `PattesVeuve` (`pattes_veuve.gd` : 12
   pattes en 2 MultiMesh, pas et genoux calculés, aucune animation), `CadranVeuve` (cadran de lumière au sol, `cadran_sol.gdshader`), `GrandeAiguille`
   (`est_a_l_abri(point)`), `PatteAuSol extends FrappeAuSol`. `Attaque.META_RAYON` (meta d'un très gros ennemi) + `Attaque.rayon_de(cible)` : la portée
   des coups et sorts du héros compte son épaisseur (toute nouvelle façon de frapper une zone doit l'ajouter). `Boss.recul_camera` (1,85 pour elle) et

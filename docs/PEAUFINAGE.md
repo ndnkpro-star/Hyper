@@ -599,8 +599,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   - **La Veuve de minuit (étapes 506 à 508)**, à régler en jouant : 100 dégâts bloqués = 1 heure, est-ce trop rapide avec un héros très
     fort (2 heures au plus par coup) ? 10 000 PV avec les dégâts × 2 des sorts ? Le contre parfait (0,8 s) est-il faisable au doigt ? Dévier une
     patte en frappant : assez clair ? Son ombre au plafond, assez rapide, trop ? Ses dégâts montent à chaque salle, comme ceux de tous les
-    ennemis : la Grande aiguille (45 sur sa fiche) fait environ 180 après deux mondes et 285 après trois ; trop fort ? Corps **provisoire** en
-    attendant l'atelier 3D. Les réglages : `acteurs/ennemis/veuve_minuit.tscn`. Pas de coop.
+    ennemis : la Grande aiguille (45 sur sa fiche) fait environ 180 après deux mondes et 285 après trois ; trop fort ? Les réglages : `acteurs/ennemis/veuve_minuit.tscn`. Pas de coop.
   - **La Vedette (étape 476)** : + 30 % pendant 30 s, c'est assez fort ? Avec beaucoup d'ennemis, le héros est rarement choisi
     (1 chance sur 7 contre 6 ennemis). Une Vedette vaincue laisse tout le monde sans bonus jusqu'au tirage suivant : garder,
     ou refaire un tirage tout de suite ? Le temps et le nombre de projecteurs : `donnees/mondes/regle_projecteurs.tres`.

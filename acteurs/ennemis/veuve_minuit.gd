@@ -168,9 +168,6 @@ var annonce_en_cours: ChiffreDegats = null
 
 
 func _ready() -> void:
-	# Ses pièces ont chacune leur couleur (peinte sur la forme) : ce matériau les laisse voir.
-	materiau.vertex_color_use_as_albedo = true
-	materiau.vertex_color_is_srgb = true
 	set_meta(Attaque.META_RAYON, RAYON_TOUCHABLE)
 	super()
 	limites_salle = Salle.limites_du_sol(self, MARGE_DU_MUR)

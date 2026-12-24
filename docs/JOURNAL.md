@@ -8007,6 +8007,22 @@ commande tout le combat : son aiguille te vise, tes coups avancent l'heure, et d
 7. À la moitié de sa vie, elle saute au plafond : sors de son **ombre** avant que l'aiguille arrive à minuit.
 8. Pour voir son entrée à sa vraie place : pupitre → « Visiter un monde à part » → l'Horlogerie (8 salles, puis elle).
 
+## Étape 516 : le vrai modèle de la Veuve de minuit (24/12/2026)
+
+**Ce qu'on a fait** : l'atelier 3D a livré la Veuve de minuit. Ses 10 morceaux (boîtier, cadran, aiguille, mécanisme, sablier, tête, yeux, cuisse,
+patte et Grande aiguille) remplacent les formes simples faites en code. Son combat n'a pas changé d'un chiffre.
+
+**Notions apprises**
+- **Séparer les règles et l'image** : le combat est dans un script, le corps dans un autre. On a donc pu changer tout le corps sans toucher au combat.
+- **Pas besoin d'animation** : le fichier ne contient que des morceaux immobiles. Le jeu les fait marcher, s'ouvrir et tourner, comme avant.
+- **Tout ce qui grandit ne grandit pas pareil** : en s'étirant seulement en longueur, le moyeu rond de la Grande aiguille devenait un ovale plat. Elle grandit
+  maintenant dans tous les sens à la fois.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot (attends la fin de l'importation du modèle).
+2. F5 → hub → **salle d'essai** → pupitre → ennemis → **La Veuve de minuit**. Même combat qu'avant, avec son vrai corps.
+3. Fais sauter son cadran : dessous, on voit les rouages et le sablier rouge.
+
 ## Étapes 509 et 515 : l'Échiquier, un nouveau monde en construction (24/12/2026)
 
 **Ce qu'on a fait** : un nouveau monde, tout en noir et blanc : une arène de gladiateurs en ruine où deux armées d'échecs se sont battues. Le sol est

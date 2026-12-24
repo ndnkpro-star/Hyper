@@ -7,9 +7,8 @@
 # - Elle bouge toute seule : elle respire, se penche vers son coup, s'affale, saute au plafond.
 # - Son ENTRÉE : une simple horloge au mur ; elle sonne minuit, ses pattes sortent, elle bondit.
 # - Elle devient transparente quand elle cache le héros (elle fait 10 m de large).
-# Les formes viennent du fichier de l'atelier 3D s'il existe (FICHIER, commande n° 2 de
-# docs/MODELES_ENNEMIS.md) ; sinon, d'une version provisoire faite en code (FormesVeuve).
-# Dans toutes ces formes, l'avant (sa tête, midi) est vers +Z.
+# Ses dix morceaux viennent d'un seul fichier de l'atelier 3D (FICHIER, étape 516 ; commande n° 2
+# de docs/MODELES_ENNEMIS.md). Dans toutes ces formes, l'avant (sa tête, midi) est vers +Z.
 class_name CorpsVeuve
 extends Node3D
 
@@ -101,14 +100,10 @@ func _ready() -> void:
 	# le tremblement, qu'on recopie) et aux étincelles (le milieu de sa boîte).
 	veuve.corps.mesh = FormesVeuve.repere(HAUTEUR_MILIEU)
 	veuve.corps.visible = false
+	# Toutes ses couleurs sont dans une petite image (sa palette).
+	veuve.materiau.albedo_texture = load(TEXTURE) as Texture2D
+	materiau_rubis.albedo_texture = veuve.materiau.albedo_texture
 	materiau_rubis.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	materiau_rubis.vertex_color_use_as_albedo = true
-	materiau_rubis.vertex_color_is_srgb = true
-	# (Les couleurs du modèle de l'atelier sont dans une image ; celles des formes provisoires, sur
-	# les formes elles-mêmes.)
-	if ResourceLoader.exists(TEXTURE):
-		veuve.materiau.albedo_texture = load(TEXTURE) as Texture2D
-		materiau_rubis.albedo_texture = veuve.materiau.albedo_texture
 	materiau_transparent = _copie_transparente(veuve.materiau)
 	add_child(dessin)
 	boitier.transform = Transform3D(Basis(Vector3.RIGHT, PENTE_BOITIER), PLACE_BOITIER)
@@ -463,8 +458,7 @@ func _copie_transparente(origine: StandardMaterial3D) -> StandardMaterial3D:
 # --- Les formes ---------------------------------------------------------------------------
 
 func _forme(nom: StringName) -> Mesh:
-	var forme := FormeAtelier.lire(FICHIER, String(nom))
-	return forme if forme != null else FormesVeuve.lire(nom)
+	return FormeAtelier.lire(FICHIER, String(nom))
 
 
 func _ajouter(parent: Node3D, nom: StringName, matiere: Material) -> MeshInstance3D:

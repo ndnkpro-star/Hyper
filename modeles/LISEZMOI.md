@@ -103,6 +103,8 @@
     Cirque (`illusionniste`, `echassier`, `imitateur`, `lanceur_couteaux`, `acrobate` avec deux textures, `diable_en_boite`), échelle 1,
     chacun avec son squelette et ses animations. Objets à part que le jeu fait bouger ou colore : `cle` (automates), `aiguille`
     (Coucou), `verre` (miroir de l'Imitateur). Plus `bouclier_magique.glb` et `etoile_filante.glb` (Planétaire).
+  - `creatures/veuve_minuit.glb` (étape 516) : le boss de l'Horlogerie. Ni squelette ni animation : 10 morceaux à la racine du fichier
+    (`corps`, `mecanisme`, `sablier`, `couvercle`, `aiguille`, `tete`, `yeux`, `cuisse`, `patte`, `grande_aiguille`), que le jeu bouge.
 
 Les modèles KayKit sont provisoires : ils seront remplacés par ceux faits dans Blender.
 
