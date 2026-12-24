@@ -414,6 +414,12 @@ func attente_affichee() -> Vector2:
 	return Vector2(1.0 - progression_recharge(), recharge_restante)
 
 
+# Le texte sous le bouton tactile du sort : son nom, ou celui que donne l'effet en cours.
+func texte_du_bouton() -> String:
+	var texte := effet_en_cours.texte_du_bouton() if is_instance_valid(effet_en_cours) else ""
+	return texte if not texte.is_empty() else sort.nom
+
+
 # Vrai si un appui sur le bouton du sort agit tout de suite (l'icône s'allume).
 func bouton_pret() -> bool:
 	if sort == null or attente_affichee() != Vector2.ZERO:

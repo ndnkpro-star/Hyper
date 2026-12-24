@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dgk04tj4c2dn6"]
+
+[ext_resource type="Script" uid="uid://c7fgqvgdo062k" path="res://acteurs/joueur/taijutsu/technique_foo_fighter.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://bhrm1kysi4n0j" path="res://acteurs/effets/sorts/impact_chute.tscn" id="2_impact"]
+[ext_resource type="PackedScene" uid="uid://cnythw63g8nfn" path="res://acteurs/effets/sorts/impact_etoile.tscn" id="3_etoile"]
+
+[node name="FooFighter" type="Node3D"]
+script = ExtResource("1_script")
+scene_impact = ExtResource("2_impact")
+scene_etoile = ExtResource("3_etoile")

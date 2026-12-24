@@ -19,7 +19,7 @@ couleur = Color(0.3, 0.6, 1, 1)
 [resource]
 script = ExtResource("1_sort")
 nom = "Résurgence"
-description = "Une source jaillit pour 10 s : les ennemis dans son eau (4,5 m) prennent 1 Mouillé par seconde ; une orbe d'eau toutes les 1,5 s."
+description = "Source de 10 s (4,5 m), une orbe toutes les 1,5 s. En flaque (tiens le bouton) : 20 dégâts/s, 1 PV et une orbe par seconde."
 couleur = Color(0.3, 0.6, 1, 1)
 icone = "💧"
 attaque = SubResource("Resource_attaque")
@@ -28,4 +28,4 @@ scene_effet = ExtResource("5_effet")
 scene_orbe = ExtResource("7_orbe")
 niveau = 2
 niveau_suivant = ExtResource("6_suivant")
-description_amelioration = "La source dure 10 s, sa flaque est plus grande (4,5 m), et elle crache une orbe toutes les 1,5 s."
+description_amelioration = "10 s, 4,5 m, une orbe toutes les 1,5 s. En flaque : 20 dégâts/s, 1 PV et 1 orbe par seconde."

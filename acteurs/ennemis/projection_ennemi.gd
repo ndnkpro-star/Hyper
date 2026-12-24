@@ -131,7 +131,7 @@ static func etourdi_restant(cible: Ennemi) -> float:
 
 # Projette « cible » dans le sens « sens » (au sol), sur « distance » m. « par_combo » : c'est un
 # coup du combo du héros qui l'a projeté (ReactionCoup le dit). « tenu » : le héros le tenait déjà
-# (Prise de lutte, Ruée d'orage) : il part même si son étourdissement vient de finir. « heurtes » :
+# (Ruée d'orage) : il part même si son étourdissement vient de finir. « heurtes » :
 # les ennemis déjà pris dans la même réaction en chaîne (Quilles de Borée).
 static func projeter(cible: Ennemi, sens: Vector3, distance: float, source: Node3D = null,
 		par_combo: bool = false, tenu: bool = false, heurtes: Array = []) -> void:

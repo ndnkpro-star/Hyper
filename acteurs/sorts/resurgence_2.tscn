@@ -7,3 +7,6 @@ script = ExtResource("1_script")
 duree = 10.0
 rayon = 4.5
 intervalle_orbes = 1.5
+degats_flaque = 20.0
+soin_flaque = 1.0
+orbes_flaque = true

@@ -8,6 +8,7 @@ extends RefCounted
 const LOTERIE: String = "res://donnees/salles/loterie.tres"
 const DEBOUT := Vector2i(405, 720)
 const COUCHE := Vector2i(960, 443)
+const LARGE := Vector2i(720, 480)
 
 
 static func tout(photographe: Node) -> void:
@@ -15,6 +16,11 @@ static func tout(photographe: Node) -> void:
 	Options.definir_qualite(Options.Qualite.ECONOME)
 	Ecran.tactile = true
 	PhotosRessenti.photos.clear()
+	photographe.get_window().size = LARGE
+	await photographe._images(20)
+	await EssaiNouveautes.tout(photographe)
+	photographe.get_window().size = DEBOUT
+	await photographe._images(20)
 	await _la_loterie(photographe, "debout", 8)
 	photographe.get_window().size = COUCHE
 	await photographe._images(20)

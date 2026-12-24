@@ -19,7 +19,7 @@ couleur = Color(0.3, 0.6, 1, 1)
 [resource]
 script = ExtResource("1_sort")
 nom = "Résurgence"
-description = "Une source jaillit pour 8 s : les ennemis dans son eau (3 m) prennent 1 Mouillé par seconde, et elle crache une orbe d'eau toutes les 2 s."
+description = "Source de 8 s (3 m) : 1 Mouillé par seconde, une orbe toutes les 2 s. Dedans, tiens le bouton du sort : tu deviens une flaque (10 dégâts/s)."
 couleur = Color(0.3, 0.6, 1, 1)
 icone = "💧"
 attaque = SubResource("Resource_attaque")

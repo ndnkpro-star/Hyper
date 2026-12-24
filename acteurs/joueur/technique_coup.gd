@@ -20,6 +20,8 @@ var attaque: Attaque = null
 # La partie du set (Arme.Partie) et la place du coup dans le combo (1, 2, 3 ; 0 hors combo).
 var partie: int = 0
 var numero: int = 0
+# Pendant tour_du_heros() : roulé en boule (un salto), ou droit (seulement penché en avant).
+var tour_en_boule: bool = true
 
 
 # Range la technique du coup d'avant (s'il y en a une), puis crée celle de « l_attaque » (si elle en

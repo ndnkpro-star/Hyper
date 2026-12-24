@@ -705,7 +705,8 @@ func _animer_modele(delta: float, teinte: Color) -> void:
 		modele_anime.pivoter_en_avant(-TAU * saut, HAUTEUR_PIVOT_ROULADE, levee)
 	elif levee_pilote > 0.0 or tour > 0.0:
 		var pivot := HAUTEUR_PIVOT_ROULADE if tour > 0.0 else 0.0
-		modele_anime.pivoter_en_avant(tour, pivot, levee_pilote)
+		modele_anime.pivoter_en_avant(tour, pivot, levee_pilote,
+			tour <= 0.0 or combat.technique.tour_en_boule)
 	# Avec Souplesse : une vraie roulade, un tour complet vers l'avant autour de la taille.
 	elif roulade.roulade_complete:
 		modele_anime.pivoter_en_avant(TAU * roulade.avancee(), HAUTEUR_PIVOT_ROULADE)

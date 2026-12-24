@@ -2,29 +2,29 @@
 
 [ext_resource type="Script" uid="uid://d2nslux2r5fay" path="res://systemes/combat/speciale_arme.gd" id="1_speciale"]
 [ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
-[ext_resource type="PackedScene" uid="uid://bqts3ynqf6p35" path="res://acteurs/joueur/taijutsu/prise.tscn" id="3_technique"]
+[ext_resource type="PackedScene" uid="uid://dgk04tj4c2dn6" path="res://acteurs/joueur/taijutsu/foo_fighter.tscn" id="3_technique"]
 
-[sub_resource type="Resource" id="Attaque_prise"]
+[sub_resource type="Resource" id="Attaque_foo_fighter"]
 script = ExtResource("2_attaque")
-nom = "Prise de lutte"
-description = "Saisit un ennemi et le lance sur un autre."
-degats = 20.0
+nom = "Foo fighter"
+description = "17 coups de poing, puis 3 énormes."
+degats = 4.5
 recul = 0.0
 portee = 0.0
 angle = 0.0
 duree_preparation = 0.1
-duree_active = 0.6
+duree_active = 3.0
 duree_recuperation = 0.3
 avancee = 0.0
-facteur_deplacement = 0.3
+facteur_deplacement = 0.0
 geste = 7
-animation = "Taijutsu_Prise"
+animation = "Taijutsu_Foo_Fighter"
 scene_technique = ExtResource("3_technique")
-couleur = Color(1, 0.75, 0.4, 1)
+couleur = Color(1, 0.7, 0.3, 1)
 
 [resource]
 script = ExtResource("1_speciale")
 icone = "🤼"
-description = "Saisit l'ennemi le plus proche et le lance : 20 dégâts et Sonné à l'arrivée (2 m). S'il heurte un ennemi : × 2, et les deux volent. Boss : × 3."
-attaque = SubResource("Attaque_prise")
-recharge = 8.0
+description = "Couche un ennemi au sol : 17 coups de poing, puis 3 énormes (× 4, × 16, × 42). Le dernier projette tous les autres (4 m). Boss : seulement étourdi."
+attaque = SubResource("Attaque_foo_fighter")
+recharge = 20.0

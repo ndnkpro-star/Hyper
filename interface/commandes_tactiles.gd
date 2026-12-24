@@ -414,7 +414,7 @@ func _draw() -> void:
 			var rayon := bouton_sort.rayon + (1.0 - eclat_sort) * 26.0
 			draw_arc(bouton_sort.centre, rayon, 0.0, TAU, 48, Color(bouton_sort.couleur, eclat_sort),
 				4.0, true)
-		_ecrire_dessous(bouton_sort, lanceur.sort.nom)
+		_ecrire_dessous(bouton_sort, lanceur.texte_du_bouton())
 	if joueur.combat.arme != null and joueur.combat.arme.attaque_speciale != null:
 		_ecrire_dessous(bouton_speciale, joueur.combat.arme.attaque_speciale.nom)
 

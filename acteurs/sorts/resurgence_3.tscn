@@ -8,3 +8,6 @@ duree = 10.0
 rayon = 5.0
 intervalle_orbes = 1.5
 jaillit_a_la_fin = true
+degats_flaque = 40.0
+soin_flaque = 2.0
+orbes_flaque = true

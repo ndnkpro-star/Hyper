@@ -46,6 +46,11 @@ func attente_du_bouton() -> Vector2:
 	return Vector2.ZERO
 
 
+# Crochet (étape 522) : ce qu'on écrit sous le bouton tactile du sort (vide = le nom du sort).
+func texte_du_bouton() -> String:
+	return ""
+
+
 # Crochet : vrai tant que la recharge du sort doit attendre (elle démarre quand l'effet finit).
 func retient_la_recharge() -> bool:
 	return false
