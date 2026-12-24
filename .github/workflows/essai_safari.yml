@@ -1,0 +1,83 @@
+# Le jeu dans un VRAI Safari (étape 550) : GitHub exporte la version web, puis l'ouvre sur un Mac,
+# dans Safari et dans un iPhone simulé, avec un combat sans fin (systemes/verification/essai_combat.gd
+# et outils/essais/essai_safari.js), pour retrouver l'image coupée des iPhone. Rien n'est publié.
+# Lancé seulement à la main, avec les arguments du jeu qu'on veut, et la version à essayer.
+name: Essai dans Safari
+
+on:
+  workflow_dispatch:
+    inputs:
+      quoi:
+        description: "Arguments du jeu"
+        default: "--essai-combat"
+      minutes:
+        description: "Durée (minutes)"
+        default: "20"
+      lieux:
+        description: "Où : [\"mac\", \"iphone\"]"
+        default: "[\"mac\", \"iphone\"]"
+      nom:
+        description: "Nom de l'essai"
+        default: "essai"
+
+run-name: Safari, ${{ inputs.nom }}
+
+permissions:
+  contents: read
+
+jobs:
+  exporter:
+    name: Exporter le jeu
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.7.2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ranger les modèles d'export là où Godot les cherche
+        run: |
+          if [ "$HOME" != "/root" ]; then
+            mkdir -p "$HOME/.local/share/godot/export_templates/"
+            mv /root/.local/share/godot/export_templates/4.7.2.stable "$HOME/.local/share/godot/export_templates/"
+          fi
+      - name: Exporter
+        run: |
+          godot --headless --import > /dev/null 2>&1 || godot --headless --editor --quit
+          mkdir -p build/web
+          godot --headless --export-release "Web" build/web/index.html > export.txt 2>&1 || tail -40 export.txt
+          grep -n "SCRIPT ERROR\|Parse Error" export.txt | head -20 || true
+          ls -la build/web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web
+          path: build/web
+          retention-days: 1
+
+  safari:
+    name: Safari (${{ matrix.ou }})
+    needs: exporter
+    runs-on: macos-26
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        ou: ${{ fromJSON(inputs.lieux) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: web
+          path: build/web
+      - name: Préparer la page
+        run: python3 outils/web/preparer_page.py build/web "$GITHUB_SHA"
+      - name: Jouer dans Safari
+        env:
+          QUOI: ${{ inputs.quoi }}
+          MINUTES: ${{ inputs.minutes }}
+          OU: ${{ matrix.ou }}
+        run: |
+          sw_vers
+          defaults read /Applications/Safari.app/Contents/Info CFBundleShortVersionString
+          sudo safaridriver --enable || true
+          mkdir -p "$RUNNER_TEMP/essai" && cd "$RUNNER_TEMP/essai"
+          node "$GITHUB_WORKSPACE/outils/essais/essai_safari.js" "$GITHUB_WORKSPACE/build/web" \
+            --ou "$OU" --minutes "$MINUTES" -- $QUOI

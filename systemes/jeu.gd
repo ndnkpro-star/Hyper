@@ -20,6 +20,8 @@ const ESSAI_IMAGES: String = "res://systemes/verification/essai_images.gd"
 const PHOTOGRAPHE: String = "res://systemes/verification/photographe.gd"
 ## La mémoire graphique, mesurée dans un vrai navigateur (étape 542).
 const ESSAI_MEMOIRE: String = "res://systemes/verification/essai_memoire.gd"
+## Un combat sans fin, joué dans un vrai Safari (étape 550 : l'image coupée des iPhone).
+const ESSAI_COMBAT: String = "res://systemes/verification/essai_combat.gd"
 ## Les mondes à part (étapes 460 et 464), dans l'ordre où on les traverse. Étape 471 : avec 14
 ## salles parfaites, ils viennent après le boss du monde en cours, et le dernier finit la partie
 ## (_ajouter_les_mondes_a_part dans partie.gd). On peut aussi les visiter (pupitre du bac à sable).
@@ -56,7 +58,7 @@ func _ready() -> void:
 	var essais: Array[Array] = [
 		["--verifier-decor", VERIFICATION], ["--partie-auto", PARTIE_AUTO],
 		["--essai-images", ESSAI_IMAGES], ["--photos", PHOTOGRAPHE],
-		["--essai-memoire", ESSAI_MEMOIRE],
+		["--essai-memoire", ESSAI_MEMOIRE], ["--essai-combat", ESSAI_COMBAT],
 	]
 	for essai in essais:
 		if OS.get_cmdline_user_args().has(str(essai[0])) and ResourceLoader.exists(str(essai[1])):
