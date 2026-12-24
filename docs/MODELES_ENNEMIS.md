@@ -1,7 +1,7 @@
 # Commande de modèles pour l'atelier 3D : les ennemis de l'Horlogerie et du Cirque (22/12/2026)
 
-> 🕸 **À FAIRE : la commande n° 2, le boss de l'Horlogerie, « La Veuve de minuit »** (tout en bas de cette page, réécrite le 23/12/2026). Elle
-> remplace le Banquier du temps, annulé. La commande n° 1 (les ennemis) est terminée.
+> ♟ **À FAIRE : la commande n° 3, les ennemis et les deux boss de l'Échiquier** (tout en bas de cette page, 24/12/2026).
+> La commande n° 1 (l'Horlogerie et le Cirque) et la n° 2 (la Veuve de minuit) sont livrées.
 
 > ✅ **Livrés et dans le jeu le 23/12/2026** (étapes 480 à 483) : les 10 ennemis, plus un onzième demandé par la personne, le
 > **Diable en boîte** (Cirque). Le **Planétaire** (un magicien) remplace l'Arbalétrier, mis de côté ; le Lanceur de couteaux est
@@ -156,3 +156,73 @@ sa mort (les pattes se recroquevillent), la transparence quand elle cache le hé
 **Ordre conseillé** : 1. deux ou trois idées d'allure à choisir par la personne ; 2. `corps`, `couvercle`, `aiguille`, `tete`, `yeux` ; 3. `cuisse` et `patte` ;
 4. `mecanisme`, `sablier`, `grande_aiguille`. Pour juger une image : poser 12 pattes autour (hanches à 1,95 m du milieu et 2 m de haut, genoux à
 3,5 m du milieu et 3,7 m de haut, pieds à 5,15 m), le boîtier à 2,75 m de haut penché de 28° vers la tête, la tête 2,15 m devant à 1,75 m de haut.
+
+---
+
+# Commande n° 3 : les ennemis et les deux boss de l'Échiquier (24/12/2026)
+
+> Tout est **validé par la personne** (« Les ennemis pour le monde des échecs sont somptueux. Tout est top »). **Les croquis sont la référence** :
+> `docs/croquis/echiquier_arene.jpg`, et leur script `docs/croquis/echiquier_arene.py`, écrit avec la `Piece` de l'atelier : chaque ennemi y est une
+> fonction (`pion_gladiateur`, `tour_en_char`, `fou_augure`, `destrier`, `reine_imperatrice`, `roi_cesar`), les boss sont dans
+> `docs/croquis/mondes_nouveaux.py` (`mains`, `gambit`). **Garder cette allure**, l'embellir et l'animer. Le jeu les montrera d'abord avec ces
+> croquis, animés comme des marionnettes, en attendant les vrais modèles. **L'ordre des livraisons est libre.**
+
+**Les règles communes** sont celles du haut de la page (un `.glb` par ennemi + sa texture, mètres, origine au sol, avant vers +Z, ≤ 6 000 triangles,
+animations `Repos`, `Marche`, `Touche`, `Mort`, dire à quel moment le coup porte).
+
+**Une armée blanche, une armée noire.** Deux ennemis et César existent **dans les deux couleurs** : un seul modèle, **deux textures**
+(`<nom>_blanc_texture.png` et `<nom>_noir_texture.png`). Le blanc : ivoire chaud `#E6E1D4`, détails noirs, yeux blancs dans une fente noire. Le noir :
+bleuté et **pas trop sombre** (`#333340` au moins, sinon il disparaît), détails clairs, **yeux dorés qui brillent**. On doit savoir en une seconde de
+quel camp est un ennemi : c'est la règle du monde (« chacun son tour »).
+
+## Les six ennemis
+| Fichier | Taille (L × H × P) | Qui est-ce ? | Parties à part | Animations en plus |
+|---|---|---|---|---|
+| `pion_gladiateur.glb` **(2 couleurs)** | 1,6 × 2,1 × 1,3 m | Un **gladiateur** à tête de pion : casque rond à large bord, grille et crête, collerette de pion, torse nu, manche de plaques, pagne, jambières, **grand bouclier courbe** (scutum, un pion peint dessus) et glaive. | `bouclier` et `glaive` (le jeu cache le bouclier quand il est brisé) | `Glaive` (≈ 0,9 s, estoc), `Garde` (boucle : bien caché derrière le bouclier, il avance), `Saute_devant` (≈ 0,5 s : il **plonge devant un allié**, bouclier tendu), `Bloque` (≈ 0,3 s), `Brise` (≈ 0,8 s puis boucle : bouclier perdu, sonné), `Porte` (boucle : il marche, une litière sur l'épaule), `Releve` (≈ 1 s : il se relève d'entre les morts) |
+| `tour_char.glb` **(2 couleurs)** | 2,9 × 3,7 × 4,8 m | Une **Tour d'échecs debout dans un char romain**, tirée par **deux Cavaliers d'échecs** posés sur leur socle, qui bondissent. Faux aux roues, bouclier à l'avant, étendard du camp. | `roue_gauche`, `roue_droite` (tournent), `cheval_gauche`, `cheval_droit` | `Marche` (les chevaux trottent), `Vise` (boucle ≈ 1 s : les chevaux grattent le sol, le char recule un peu), `Charge` (boucle rapide), `Choc` (≈ 0,5 s puis boucle : les chevaux sonnés, la tour penche) |
+| `augure.glb` (blanc) | 1,6 × 2,9 × 1,1 m | Le **Fou, devin de l'arène** : un prêtre qui **flotte**, longue robe plissée, mitre fendue qui luit, bâton recourbé (lituus). | `Lueur` (la fente de la mitre, la boule, le bâton) | `Repos` et `Marche` (il flotte, la robe ondule), `Croix` (≈ 1,2 s : il lève le bâton et l'abat), `Oiseaux` (≈ 1 s : il ouvre les bras), `Releve_un_pion` (≈ 2 s, boucle : bâton tendu) |
+| `destrier.glb` (noir) | 1 × 4,6 × 3,4 m (corps : 2,7 m de haut) | Le **Cavalier** : un **cheval de guerre entier** à tête de pièce d'échecs, housse en damier, chanfrein de fer, qui porte **l'étendard** de son camp. Personne dessus. | `etendard` (origine au pied de la hampe : il tombe et se plante au sol) | `Marche` (trot), `Galop` (boucle), `Ruade` (≈ 0,9 s : les deux pattes arrière), `Cabre` (≈ 0,8 s : il hennit, l'étendard brille), `Saut` (≈ 0,9 s : le saut du cavalier, en L), `Tombe` (≈ 0,6 s puis boucle : l'étendard perdu, sonné) |
+| `imperatrice.glb` (noire) | 2,4 × 3,5 × 1,6 m | La **Reine** à la tribune de l'arène : elle flotte, robe en cloche, haute couronne à pointes et liseré d'or, sceptre-soleil. Elle fait le geste du **pouce**. Mini-boss. | `Lueur` (yeux, or de la couronne, sceptre) ; `lance` (1 m, une seule : le jeu en fait tourner huit derrière elle, tout seul) | `Lances` (≈ 1 s : le sceptre en avant), `Pouce_bas` (≈ 1,2 s : bras tendu, pouce levé puis **baissé**), `Pouce_haut` (≈ 1,5 s : sa grâce), `Epuisee` (≈ 0,5 s puis boucle : sans lances, tête basse) |
+| `cesar.glb` **(2 couleurs)** | 1,4 × 3,8 × 1,7 m (litière comprise, 4,3 m de brancards) | Le **Roi**, laurier et croix, écharpe d'or, assis sur sa **litière**. Peureux et vexé. **Les deux porteurs ne sont pas dans le modèle** : ce sont deux `pion_gladiateur` (animation `Porte`, brancards à 1,3 m de haut, porteurs 1,45 m devant et derrière). | `litiere` (à part : elle tombe) | `Repos` et `Marche` (assis, il gigote, il montre du doigt), `Ordre` (≈ 1 s : il désigne le héros), `Chute` (≈ 0,8 s : la litière tombe), `Course` (boucle : à pied, robe relevée), `Mort` (≈ 1,5 s : il **se couche comme un Roi qu'on renverse**) |
+
+## Le 1er boss : les Deux Mains (`deux_mains.glb`)
+**Les mains des deux joueurs invisibles**, une blanche et une noire, énormes, gantées, qui jouent la partie… contre le héros. Elles flottent, sans bras.
+
+- **Un seul modèle de main**, la **droite** (le jeu retourne l'autre), avec un squelette de main (poignet, 5 doigts à 3 os). **3,1 m de large, 6 m
+  du poignet au bout des doigts**, ≤ 5 000 triangles. Gant de tissu, trois coutures sur le dos, poignet évasé à bord d'or.
+- Deux textures : `deux_mains_blanc_texture.png`, `deux_mains_noir_texture.png`. Origine **au milieu de la paume**, les doigts vers +Z, le dos vers le haut.
+- **Animations** : `Repos` (boucle : elle flotte, les doigts pianotent), `Saisit` (≈ 0,8 s : elle referme les doigts sur une pièce), `Tient` (boucle, la
+  pièce au bout des doigts, sous la paume), `Abat` (≈ 0,4 s : elle plaque la pièce au sol), `Pichenette` (≈ 0,9 s : l'index se détend), `Pointe`
+  (boucle : l'index tendu vers le héros), `Pouce_bas` (≈ 1,2 s puis boucle : poing fermé, pouce vers le sol), `Pouce_haut` (≈ 1 s), `Poing` (boucle), `Souleve`
+  (boucle : les doigts sous le bord du plateau, elle force), `Touche`, `Sonnee` (boucle : à plat sur le dos, doigts mous), `Mort` (≈ 2 s : elle se
+  recroqueville).
+- Les **pièces géantes** qu'elles abattent (Tour, Fou, Dame, Pion, 4 à 5 m) sont celles du décor : rien à livrer.
+
+## Le 2e boss : Gambit, la boîte affamée (`gambit.glb`)
+**Une boîte d'échecs vivante** : un échiquier de voyage qui s'ouvre comme une gueule. Velours rouge dedans (**la seule couleur vive du monde**), des pions
+blancs et noirs pour **dents**, deux yeux au fond de la gueule, une langue de velours, quatre pattes de lion en or. Au milieu, **le Roi blanc qu'elle a
+avalé** : son point faible.
+
+| Objet à part (nom exact) | Taille | Origine | Ce que c'est |
+|---|---|---|---|
+| `bas` | 7,6 × 1,1 × 3,9 m | au milieu de la charnière | La moitié du bas, ses dents, le velours. |
+| `haut` | 7,6 × 1,1 × 3,9 m | au milieu de la charnière | La moitié du haut (l'échiquier est dessus quand elle est fermée), ses dents, les yeux. Le jeu l'ouvre en tournant autour de X. |
+| `patte` | 1,4 × 1,3 × 1,5 m | à la hanche | Une patte de lion en or (le jeu en pose quatre). |
+| `langue` | 1,2 m de large, 8 m de long | à la base | **Un os tous les 80 cm** : le jeu la fait claquer, attraper, avaler. |
+| `roi_avale` | 1,3 × 2,3 × 1,3 m | au pied | Le Roi blanc, un cercle d'or autour de lui. |
+| `yeux` | 2 × 1,7 m | comme `haut` | Les deux yeux, à part pour qu'ils brillent. |
+
+**Aucune animation à faire** pour Gambit (comme la Veuve de minuit) : le jeu ouvre, ferme, fait bondir la boîte et bouge la langue. ≤ 9 000 triangles en tout.
+
+## Les petites choses (`petites_echiquier.glb`, un objet à la racine par chose, origine au milieu)
+| Objet | Taille | Ce que c'est |
+|---|---|---|
+| `oiseau` | 0,9 × 0,3 × 0,6 m | L'oiseau de papier blanc de l'Augure (ailes en deux objets enfants `aile_gauche`, `aile_droite` : le jeu les fait battre). |
+| `lance_de_lumiere` | 0,2 × 0,2 × 1,7 m | Une lance de l'Impératrice, or pâle. |
+
+## Ce que le jeu fait en code (rien à livrer)
+Les cercles et bandes au sol, la croix de lumière, la colonne sous le pouce, les huit lances qui tournent, l'aura de l'étendard, la poussière des sabots,
+les ombres des mains, le grand sablier qui dit à quel camp est le tour, les chutes et les projections.
+
+**Ordre conseillé** : `pion_gladiateur` (on en voit partout, et il porte César), `tour_char`, `augure`, `destrier`, `imperatrice`, `cesar`, puis `deux_mains`,
+puis `gambit`.

@@ -1,5 +1,7 @@
 # Commande de modèles pour l'atelier 3D : les décors des 4 mondes (22/12/2026)
 
+> ♟ **À FAIRE : la 4e commande, l'Échiquier** (tout en bas de cette page, 24/12/2026). Les trois premières sont livrées.
+
 > ✅ **Tout est livré et dans le jeu** (étape 453, 22/12/2026) : les 4 kits, 34 pièces et 3 images de vitraux, rangés dans
 > `modeles/decors/`. Pour changer une pièce : relivrer le même fichier `decor_<monde>.glb` (mêmes noms de pièces).
 
@@ -257,3 +259,69 @@ les confettis, les silhouettes à l'horizon.
 
 **Ordre conseillé** : les portes et les murs (on les voit tout le temps), puis les piliers, puis les grands repères, puis les
 objets. **Les ennemis** de ces deux mondes sont dans un autre fichier : `docs/MODELES_ENNEMIS.md`.
+
+---
+
+# 4e commande : l'Échiquier (`decor_echiquier.glb`, 24/12/2026)
+
+> Un nouveau monde, **validé par la personne** (« Le rendu du monde des échecs est impeccable, c'est ce que je veux »). **Les croquis sont la
+> référence** : `docs/croquis/echiquier_arene.jpg`, et surtout leurs scripts, faits avec la `Piece` de l'atelier (`outils/decor.py`) :
+> `docs/croquis/echiquier_ruines.py` et `echiquier_arene.py`. Une **première version de tout le kit** en est déjà sortie et sert dans le jeu :
+> `outils/decor/construire_echiquier.py` → `modeles/decors/decor_echiquier.glb` (39 pièces). Le plus simple est de **partir d'elle** et de
+> l'embellir pièce par pièce. Relivrer le même fichier, avec **les mêmes noms** : le jeu prend la place tout seul.
+
+**L'ambiance** : une arène de gladiateurs en ruine, en plein air, où deux armées de pièces d'échecs se sont battues pendant des siècles. Tout est
+**noir et blanc** (blanc ivoire chaud, noir bleuté, gris de pierre) ; la seule couleur est un **vert-gris passé** : mousse, lierre, herbe.
+Les pièces ont **vieilli** : fentes, coulures de pluie, éclats, touffes d'herbe dans les joints. Rien de neuf, rien de lisse.
+Mêmes règles que plus haut (mètres, origine au sol au milieu, devant vers +Z, une seule palette 256 × 256, un seul matériau).
+
+### Murs, piliers, porte (on les voit tout le temps : à faire en premier)
+Un pan de mur doit faire **exactement 4 × 4 m** (rien ne dépasse à gauche, à droite, ni au-dessus de 4 m) et **se raccorder** au suivant.
+
+| Pièce | Taille (L × H × P) | Ce qu'on voit | Triangles |
+|---|---|---|---|
+| `rempart_damier` | 4 × 4 × 1,2 m | Le pan courant : cinq rangs de blocs **noirs et blancs en damier**, un couronnement de pierre grise. | ≤ 1 300 |
+| `rempart_creneaux` | 4 × 4 × 1,2 m | Le même, avec trois créneaux. | ≤ 1 300 |
+| `rempart_meurtriere` | 4 × 4 × 1,2 m | Avec des créneaux et une meurtrière en ogive, son rebord. | ≤ 1 300 |
+| `rempart_niche` | 4 × 4 × 1,7 m | Une niche en ogive : un **pion gardien** dedans, sur sa tablette. | ≤ 1 500 |
+| `muret_damier` | 4 × 1 × 1,2 m | Le mur bas du côté de la caméra : deux rangs et un couronnement. | ≤ 800 |
+| `pilier_tour`, `pilier_tour_noire` | 1,8 × 2,3 × 1,8 m | Les piliers de la salle : une **Tour** d'échecs, blanche ; la même en noir, un créneau cassé. | ≤ 1 200 |
+| `pilier_pion` | 1,7 × 2,8 × 1,7 m | Un pilier : un gros **Pion** noir. | ≤ 1 200 |
+| `porte_echiquier` | 3,8 × 3,7 × 1,2 m | Une tour blanche et une tour noire, un linteau en damier, une petite couronne de Dame. Ouverture libre : 1,8 × 2,6 m. Objet à part : **`Grille`** (la herse ; le jeu la fait monter de 2,3 m). | ≤ 2 500 |
+
+### Les objets (contre les murs, et dehors)
+| Pièce | Taille (L × H × P) | Ce qu'on voit |
+|---|---|---|
+| `pion_enterre`, `fou_enterre`, `dame_enterree` | ≈ 2 × 1,2 à 2 × 1,8 m | Une pièce **à moitié enterrée**, de travers, dans un petit tas de terre. |
+| `pion_couche`, `roi_couche` | 2,3 et 2,9 × 1,3 × 1,4 m | Une pièce tombée sur le flanc. |
+| `tour_cassee` | 2,4 × 1,4 × 2 m | Le bas d'une tour noire, cassée net, deux morceaux au pied. |
+| `etendard_blanc`, `etendard_noir` | 1,7 × 4,3 × 0,3 m | L'étendard **déchiré** d'un camp : la silhouette d'un Roi, une pointe de lance en haut. |
+| `trophee` | 2,7 × 3,3 × 1,1 m | Un trophée de guerre : cuirasse, casque de pion, deux boucliers ronds, deux lances, sur un poteau. |
+| `armes_a`, `armes_b` | 2,2 × 2,6 × 1,4 m | Ce qui reste d'un combat : lances plantées, bouclier, casque, glaive dans le sol (un camp, puis l'autre). |
+| `roue_de_char` | 1,4 × 1,3 × 0,6 m | Une roue de char romain, appuyée. |
+| `pile_de_dalles` | 2 × 0,9 × 1,7 m | Des dalles noires et blanches enlevées du sol, empilées. |
+| `buisson_gris_a`, `_b`, `touffe_grise_a`, `_b` | 1,3 et 1,1 m ; 0,4 m | Buissons et touffes d'herbe, gris. |
+| `sapin_noir_grand`, `sapin_noir_moyen`, `arbre_noir` | 6,5 ; 4,7 ; 5,7 m de haut | Les arbres autour de la salle, presque noirs. **Très peu de triangles** (≤ 300 : il y en a beaucoup). |
+
+### Les dix grands décors, derrière le mur du fond (un par salle, ≤ 4 000 triangles)
+Le devant regarde la caméra ; la moitié du bas est souvent cachée par le mur (4 m) : **ce qui compte est au-dessus**.
+
+| Pièce | Taille (L × H × P) | Ce qu'on voit |
+|---|---|---|
+| `cavalier_geant` | 8,7 × 10,2 × 7 m | **La vedette du monde, toujours dans la 1re salle** : une statue géante de Cavalier sur son socle à marches, de trois quarts, une oreille cassée, la crinière sculptée, du lierre. |
+| `pieces_enterrees` | 13 × 4,1 × 8,4 m | Une Dame, un Roi, une Tour et un Pion géants, à moitié avalés par la terre. |
+| `arene_effondree` | 12,7 × 6 × 4,9 m | Des arches de l'arène en damier, sur deux étages, la moitié tombée, deux étendards, un trophée. |
+| `fou_casse` | 11 × 4,1 × 7 m | Un Fou noir cassé en deux ; sa tête a roulé à côté. |
+| `main_de_pierre` | 7 × 8 × 5,7 m | Une main de pierre sort de terre et tient encore le pion qu'elle allait jouer. |
+| `pendule_arretee` | 12,9 × 6,2 × 5 m | Une pendule d'échecs géante, penchée, à moitié enterrée, ses deux cadrans arrêtés. |
+| `pieces_prises` | 14,3 × 5 × 4 m | Les pièces prises, alignées sur une longue marche de pierre ; une est tombée. |
+| `echiquier_brise` | 12,7 × 6,4 × 9,8 m | Un échiquier de 10 m planté de travers dans le sol, fendu en deux. |
+| `roi_renverse` | 11,8 × 4,3 × 4,8 m | Un Roi blanc géant couché : la partie est finie. |
+| `tour_en_ruine` | 7,4 × 7,1 × 7,5 m | Une Tour d'échecs grande comme une vraie tour, ouverte devant, une petite porte. |
+
+### Ce que le jeu fait en code (rien à livrer)
+Le sol en échiquier cassé, ses fissures, les trous d'obus, les chemins de terre, l'horizon (silhouettes de pièces géantes et de sapins), la lumière,
+la poussière dans l'air.
+
+**Ordre conseillé** : la porte et les murs, les piliers, le `cavalier_geant`, puis les autres grands décors, puis les objets.
+**Les ennemis et les deux boss** sont dans `docs/MODELES_ENNEMIS.md`, commande n° 3.
