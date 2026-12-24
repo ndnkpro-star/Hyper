@@ -159,4 +159,7 @@ Des `.obj` SANS matériau (le jeu met les siens) : boule de feu, explosion de fe
 goutte d'eau (Torrent), tourbillon de l'orbe d'eau, élémentaire (corps, poing, queue, chevelures de flammes et
 d'éclairs), spectre (corps à capuche, chaîne) et arbre de compétence (tronc, feuillage, pierres).
 Leurs `.obj.import` ont `generate_tangents=false` (pas de coordonnées de texture).
+`effets/typhon_eau.glb` (étape 535) : le ruban et le dragon d'eau du Typhon mystique, écrits par
+`outils/modeles/construire_typhon.py` (Python + numpy, sans Blender) ; tout droits, ce sont les shaders du jeu qui les
+enroulent autour du héros. Son `.import` est sans LOD ni compression : les shaders lisent des nombres dans ses UV.
 

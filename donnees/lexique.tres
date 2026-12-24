@@ -378,14 +378,14 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Typhon mystique"
 icone = "🌀"
-texte = "Carte des 💧💨 Njord. Quand tu lances ton sort (n'importe lequel) et qu'il y a au moins une orbe d'eau sur le terrain, les orbes d'eau volent vers toi et tourbillonnent autour de toi (un tour par seconde) : 9 au plus (les plus proches de toi), 18 avec Typhon mystique 2, toutes avec Typhon mystique 3. Chaque orbe inflige 5 dégâts à chaque ennemi qu'elle touche, une fois par tour (10 avec Typhon mystique 3). Pendant le typhon, les orbes sont indestructibles : elles ne soignent pas, ne s'évaporent pas et n'explosent pas. Durée : 3 s, +1 s par Vent arrière que tu portes au lancer, puis +1 s à chaque nouveau Vent arrière reçu pendant le typhon. À la fin, les orbes restent là où elles sont et reprennent leur vie normale."
+texte = "Carte des 💧💨 Njord. Quand tu lances ton sort (n'importe lequel) et qu'il y a au moins une orbe d'eau sur le terrain, les orbes d'eau volent vers toi et tourbillonnent autour de toi (un tour par seconde) : 9 au plus (les plus proches de toi), 18 avec Typhon mystique 2, toutes avec Typhon mystique 3. Chaque orbe inflige 5 dégâts à chaque ennemi qu'elle touche, une fois par tour (10 avec Typhon mystique 3). Pendant le typhon, les orbes sont indestructibles : elles ne soignent pas, ne s'évaporent pas et n'explosent pas. Durée : 3 s, +1 s par Vent arrière que tu portes au lancer, puis +1 s à chaque nouveau Vent arrière reçu pendant le typhon. À la fin, les orbes restent là où elles sont et reprennent leur vie normale. Un ruban d'eau relie les orbes ; avec beaucoup d'orbes, il se referme en anneau."
 
 [sub_resource type="Resource" id="Entree_66"]
 script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Typhon mystique 2 et 3"
 icone = "🌀"
-texte = "Cartes des 💧💨 Njord, après Typhon mystique. Typhon mystique 2 (Njord niveau 3) : jusqu'à 18 orbes, et pendant le typhon, tes orbes d'eau tournent 15 % plus vite pour chaque Vent arrière que tu portes (+45 % avec 3). Typhon mystique 3 (après le 2, Njord niveau 5) : plus de limite d'orbes, tes orbes d'eau sont 50 % plus grosses, tout le temps, et pendant le typhon chacune inflige 10 dégâts par tour au lieu de 5."
+texte = "Cartes des 💧💨 Njord, après Typhon mystique. Typhon mystique 2 (Njord niveau 3) : jusqu'à 18 orbes, et pendant le typhon, tes orbes d'eau tournent 15 % plus vite pour chaque Vent arrière que tu portes (+45 % avec 3). Typhon mystique 3 (après le 2, Njord niveau 5) : plus de limite d'orbes, tes orbes d'eau sont 50 % plus grosses, tout le temps, et pendant le typhon chacune inflige 10 dégâts par tour au lieu de 5. Tes orbes deviennent alors un DRAGON d'eau enroulé autour de toi, de plus en plus long et gros avec leur nombre."
 
 [sub_resource type="Resource" id="Entree_67"]
 script = ExtResource("2_entree")

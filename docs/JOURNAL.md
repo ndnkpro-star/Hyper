@@ -8163,3 +8163,25 @@ le maître d'armes montre les niveaux 2 et 3 d'un sort quand on reste appuyé de
 4. Pupitre → sort **Résurgence** : lance-le au milieu d'un combo. Dans l'eau, garde le bouton appuyé ; change son niveau avec le pupitre (5 m, 7 m).
 5. Arme de jet : la **Toupie céleste** se débloque après 200 utilisations (3 m, 1 s sur place, puis elle revient).
 6. En partie : finis une salle en gagnant deux niveaux ; les choix s'enchaînent vite, et aux niveaux 10 et 20 ton sort s'améliore toujours.
+
+## Étapes 535 et 536 : un ruban d'eau et un dragon pour le Typhon mystique (24/12/2026)
+
+**Ce qu'on a fait** : pendant le typhon, les orbes laissent une traînée d'eau qui se referme en anneau (Typhon 1 et 2). Avec Typhon mystique 3, elles
+deviennent un dragon d'eau enroulé autour du héros. Seulement du dessin : aucune règle ne change.
+
+**Notions apprises**
+- **Déformer une forme avec la carte graphique** : le fichier du dragon le contient tout droit, comme un crayon. À chaque image, le shader
+  (`dragon_typhon.gdshader`) demande pour chaque point « à combien de mètres derrière le cou es-tu ? » et le pose à cet endroit du cercle. Ni squelette,
+  ni animation : une formule. C'est la fonction `vertex()` qui déplace les points, et `fragment()` qui les colore (écailles, éclats de lumière).
+- **Des nombres cachés dans la forme** : chaque point d'un modèle a des coordonnées en plus (UV, UV2). On y a écrit « où ta pièce est accrochée » et
+  « es-tu souple ? » : les cornes restent rigides, la crinière et les moustaches flottent.
+- **Un modèle fabriqué par un programme** : `outils/modeles/construire_typhon.py` écrit le fichier `.glb` lui-même. Pour un dragon plus gros ou d'autres
+  cornes, on change un nombre et on relance.
+- **Séparer la règle du dessin** : `TyphonMystique` décide (qui est touché, combien de temps), `EauTyphon` dessine. On a pu tout changer à l'écran sans
+  toucher une ligne des dégâts.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot (attends la fin de l'importation).
+2. F5 → hub → **salle d'essai** → pupitre : prends **Typhon mystique** et une carte qui crée des orbes d'eau (**Source de Njord** : la spéciale en pose 3).
+3. Pose quelques orbes, puis lance ton sort : le ruban apparaît. Avec beaucoup d'orbes, il devient un anneau.
+4. Prends **Typhon mystique 2**, puis **3**, et recommence : cette fois, c'est le dragon. Avec 1 ou 2 orbes il est petit ; avec 9, il fait tout le tour.

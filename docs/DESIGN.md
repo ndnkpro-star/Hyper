@@ -127,7 +127,7 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
 - **Étape 529 (demande du 24/12/2026)** : le **Harpon de lame** a une priorité invisible : il vise d'abord le **dernier ennemi projeté** par l'arme du
   héros (dans les 2,5 s, à 6 m au plus) ; le héros se tourne vers lui et la lame traverse les autres. **Coup de grâce** plus rapide (0,6 s en tout au
   lieu de 1 s) : décollage, salto, plongeon, silhouettes dorées. **Assaut aérien** : + 1 m de projection (le nom du coup manquait
-  dans la demande : choix de Claude, à confirmer). **Fente** et **Retraite tranchante** retirées.
+  dans la demande ; confirmé par la personne le 24/12/2026). **Fente** et **Retraite tranchante** retirées.
 - **Retirés** (demande) : Taille, Coup puissant, Moulinet, Écrasement, Percée, Marque élémentaire, Double entaille, Coup de pommeau, et la spéciale
   **Estoc**. Un joueur qui les avait dans son combo sauvé retrouve le combo de départ.
 - **Coup fort** (`Coup.est_fort()`) : ce qui brise un bouclier = attaque chargée, spéciale, ou un coup avec `Attaque.brise_boucliers` (Fend-terre).
@@ -953,6 +953,11 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 💧 Source de Njord (étape 229, après Typhon mystique) | chaque fois que la **spéciale part** (Estoc, Potion...), **3 orbes d'eau** apparaissent en cercle autour du joueur (1,6 m, sur le sol où l'on marche) |
   - **Étape 229** (demande du 07/12/2026) : Njord a des **« cartes seules »** (comme Aquafulgur) et **Typhon mystique est sa 1re carte, proposée seule** : Combo, Tourbillon et Estoc de Njord, Source de Njord et Typhon mystique 2 demandent Typhon mystique. Typhon 2 et 3 sont des `AmeliorationTyphon` aux réglages plus forts (la dernière carte prise règle le typhon, comme Kirin 2).
   - **Étape 278** (demande du 14/12/2026) : **nombre d'orbes limité** (`AmeliorationTyphon.orbes_max`) : **9** avec Typhon mystique (6 avant l'étape 532), **18** avec Typhon mystique 2 (12 avant), **sans limite** avec Typhon mystique 3 (choix de la personne). Au lancer, les orbes libres **les plus proches du joueur** sont capturées d'abord, jusqu'à la limite ; les autres restent au sol. Un sort relancé quand le typhon est plein le prolonge quand même.
+  - **Étapes 535 et 536** (demande du 24/12/2026, parmi 5 idées de Claude) : le **dessin** du typhon. **Typhon 1 et 2 : un ruban d'eau**, chaque orbe
+    laisse une traînée qui se tord ; à partir de 7 orbes environ, elles se rejoignent en un anneau fermé. **Typhon 3 : un dragon d'eau**, les orbes
+    deviennent son corps enroulé autour du héros et la 1re reste devant lui, c'est la **perle** qu'il poursuit ; 1 orbe = petit dragon de 4,5 m,
+    9 orbes et plus = adulte, tout le cercle. **Rien d'autre ne change** (dégâts, durée, nombre d'orbes, zone qui touche). Idées non retenues : la
+    spirale, l'œil du typhon, la pluie finale.
   | 💧⚡ Aquafulgur (Eau niveau 7 + Foudre niveau 7 ; étape 171, demande du 03/12/2026) | Effet |
   |---|---|
   | ~~Combo / Tourbillon / Estoc d'Aquafulgur~~ | **retirés à l'étape 204** (demande du 05/12/2026) : Aquafulgur n'a plus que Kirin et Kirin 2, **proposées seules** (pas de cartes sans élément pour compléter, `Element.cartes_seules`) : Kirin est donc le **premier et unique choix** la 1re fois qu'on choisit Aquafulgur |

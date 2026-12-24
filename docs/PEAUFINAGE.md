@@ -629,5 +629,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   - **Résurgence de 7 m** : presque toute une petite salle ; à surveiller avec plusieurs utilisations (sources côte à côte).
   - **Saut en vrille** : 48 dégâts et une projection, autant qu'une attaque chargée ; ses 1 100 utilisations le justifient-elles ?
   - **Toupie céleste** (étape 534) : 3 passages, 1 s d'ennemis en l'air : trop forte en boucle dans un combo ? Un modèle de l'atelier 3D serait plus beau.
+  - **Typhon mystique** (étapes 535 et 536) : le dragon cache-t-il trop les ennemis près du héros ? (grosseur : `GROSSEUR_ADULTE` dans
+    `eau_typhon.gd`.) Il est fait par le programme : un modèle de l'atelier 3D serait plus fin, il faudrait lui commander un dragon tout droit.
   - **Fouet de l'Osa niv. 2 et 3** : chiffres de Claude (15 % puis 20 %).
   - **Coop** : la flaque, le Foo fighter et la chute des étourdis sont dessinés chez le joueur ; à essayer à plusieurs.

@@ -520,6 +520,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   0 = sans limite ; les plus proches d'abord)), branché sur les signaux `LanceurSort.sort_lance`
   (tout sort lancé) et `Statuts.statut_applique` (Vent arrière reçu = +1 s). Orbe capturée :
   `OrbeEau.capturer()` / `liberer()` / `capturee` (ni usure, ni soin, ni coup, ni `exploser`).
+  Dessin (étapes 535 et 536) : `EauTyphon` (`acteurs/effets/eau_typhon.gd`, `TyphonMystique.eau`, un seul dessin, aucune règle) = ruban
+  (`ruban_typhon.gdshader`) ou dragon si `AmeliorationTyphon.dragon` (`dragon_typhon.gdshader` : la forme droite est enroulée par le shader ;
+  `recouvre(i)` = l'orbe est dans son corps, sa `forme` est cachée, rendue par `OrbeEau.liberer()`). Formes `modeles/effets/typhon_eau.glb`, écrites
+  par `outils/modeles/construire_typhon.py` (UV2 = ancre et souplesse : importer sans LOD ni compression). Coop : recréé par `RefletsReseau`
+  (`etat()` / `suivre_a_distance()`). Essai en vrai : `-- --photos --reglages --typhon` (`EssaiTyphon`).
 - Éclair (30 dégâts + 1 charge de foudre, `donnees/attaques/eclair.tres` ; celui des SORTS, étape 501 : `eclair_sort.tres`, 60) : `Eclair.frapper(joueur, cible,
   attaque, depart)`, `Eclair.depuis_le_ciel()` (`acteurs/effets/eclair.gd`). `Element.cartes_seules` (Aquafulgur, Njord) :
   à la montée de niveau, pas de cartes sans élément pour compléter (`Hud._bonus_de_l_element`).
