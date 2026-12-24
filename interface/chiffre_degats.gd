@@ -7,6 +7,8 @@
 # - un gros coup sans élément devient doré, et un TRÈS gros coup a sa propre forme : une étoile
 #   effilée s'ouvre derrière lui ;
 # - un TEXTE (« Immunisé », « Bloqué »...) monte tout droit, sans sauter.
+# Étape 517 (demande du 24/12/2026) : un coup donné a la couleur de son ÉLÉMENT (feu : orange,
+# eau : bleu...). Deux éléments : le chiffre a la couleur du premier, son contour celle du second.
 class_name ChiffreDegats
 extends Label3D
 
@@ -40,6 +42,11 @@ const COULEUR_GROS_COUP: Color = Color(1.0, 0.85, 0.54)
 const DEGATS_ETOILE: float = 100.0
 const TAILLE_ETOILE: float = 2.3
 const ECART_ETOILES: int = 180
+## La couleur d'un élément est un peu éclaircie, pour rester lisible sur un sol sombre ; le
+## contour (noir d'habitude) prend la couleur du 2e élément, assombrie.
+const PART_DE_BLANC: float = 0.18
+const CONTOUR_ASSOMBRI: float = 0.5
+const COULEUR_CONTOUR: Color = Color.BLACK
 const COULEUR_ETOILE: Color = Color(1.0, 0.55, 0.12)
 ## Taille de police VRAIMENT utilisée (une seule) : la taille voulue se fait en agrandissant le
 ## dessin (pixel_size). Godot garde en mémoire les lettres de chaque taille de police utilisée,
@@ -59,6 +66,8 @@ static var en_vol: Array[Node] = []
 # Un chiffre saute à droite, le suivant à gauche : ils ne se cachent pas l'un l'autre.
 static var prochain_cote: float = 1.0
 static var derniere_etoile: int = -100000
+# Le contour du prochain chiffre (noir, sauf pour un coup à deux éléments).
+static var couleur_du_contour: Color = COULEUR_CONTOUR
 # La forme de l'étoile (une seule pour tout le jeu).
 static var forme_etoile: ArrayMesh = null
 
@@ -95,6 +104,18 @@ static func afficher(cible: Node3D, montant: float, couleur: Color, coup: bool =
 		chiffre.ouvrir_l_etoile()
 
 
+# Un coup donné par le héros ou un allié : le chiffre prend la couleur de l'élément du coup.
+static func afficher_coup(cible: Node3D, coup: Coup) -> void:
+	var couleur := Color.WHITE
+	if not coup.elements.is_empty():
+		couleur = coup.elements[0].couleur.lerp(Color.WHITE, PART_DE_BLANC)
+	couleur_du_contour = COULEUR_CONTOUR
+	if coup.elements.size() > 1:
+		couleur_du_contour = coup.elements[1].couleur.darkened(CONTOUR_ASSOMBRI)
+	afficher(cible, coup.degats, couleur, true)
+	couleur_du_contour = COULEUR_CONTOUR
+
+
 # Même chose avec un texte quelconque (par exemple « Immunisé »). Elle rend le texte affiché, pour
 # qui voudrait le retirer avant la fin.
 static func afficher_texte(
@@ -116,6 +137,7 @@ static func _nouveau(cible: Node3D, texte: String) -> ChiffreDegats:
 	var chiffre := ChiffreDegats.new()
 	en_vol.append(chiffre)
 	chiffre.text = texte
+	chiffre.outline_modulate = couleur_du_contour
 	# top_level : le chiffre ne suit pas les mouvements de son parent.
 	chiffre.top_level = true
 	chiffre.depart = cible.global_position + Vector3(randf_range(-0.3, 0.3), 2.2, 0.0)

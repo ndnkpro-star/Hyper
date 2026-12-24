@@ -34,7 +34,7 @@ func _process(delta: float) -> void:
 
 
 func recevoir_coup(coup: Coup) -> void:
-	ChiffreDegats.afficher(self, coup.degats, Color.WHITE, true)
+	ChiffreDegats.afficher_coup(self, coup)
 	temps_flash = 0.12
 	# Comme sur un ennemi : micro-pause (et tremblement pour un gros coup).
 	Ressenti.quand_coup_porte(coup)

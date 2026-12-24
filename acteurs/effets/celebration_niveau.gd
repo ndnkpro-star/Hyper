@@ -57,6 +57,8 @@ static func jouer(joueur: Joueur) -> void:
 	joueur.get_parent().add_child(fete)
 	repousser(joueur)
 	await arbre.create_timer(AVANT_LES_CARTES, true, false, true).timeout
+	# Le ralenti du coup final va jusqu'au bout avant les cartes (étape 517).
+	await Ressenti.attendre_la_fin_du_ralenti()
 	# Le jeu s'est mis en pause entre-temps (menu Pause, colère d'un boss) : on attend la suite.
 	while arbre.paused:
 		await arbre.process_frame

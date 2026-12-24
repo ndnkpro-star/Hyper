@@ -225,7 +225,8 @@ func _commencer(direction: Vector3, distance: float, source: Node3D) -> void:
 		var elan := vitesse
 		if ennemi is Boss:
 			elan /= maxf(1.0 - ennemi.resistance_recul, 0.05)
-		ennemi.repousser(direction * elan, source)
+		# (Projeté par un allié : c'est le héros qui l'a déplacé, pour ses objets.)
+		ennemi.repousser(direction * elan, heros if heros != null else source)
 		# Sonné pendant le vol et tant qu'il est au sol (il n'attaque pas, ne marche pas).
 		var sonne := chute.duree_vol + ChuteProjetee.SONNE_APRES_VOL
 		ennemi.statuts.appliquer(STATUT_PROJETE, null, null, 1, sonne - STATUT_PROJETE.duree)

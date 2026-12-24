@@ -641,7 +641,7 @@ func _ennemi_vaincu(endroit: String, id: int, tueur: int, experience: float, mon
 	else:
 		Statistiques.noter_ennemi_vaincu()
 	# L'expérience est commune : on la reçoit même à terre (les niveaux restent les mêmes pour tous).
-	joueur.experience.gagner(experience)
+	joueur.experience.gagner_au_combat(experience)
 	if joueur.est_mort:
 		return
 	joueur.gagner_or(roundi(montant_or * joueur.facteur_or))

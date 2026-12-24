@@ -593,7 +593,7 @@ func recevoir_coup(coup: Coup) -> void:
 		Statistiques.noter_coup_porte(coup)
 	# (Un coup sans dégâts, ex. la poussée de la Potion de vent : pas de « 0 » affiché.)
 	if coup.degats > 0.0:
-		ChiffreDegats.afficher(self, coup.degats, Color.WHITE, true)
+		ChiffreDegats.afficher_coup(self, coup)
 	# Flash blanc, étincelles de l'élément, recul du corps et tremblement (étape 401).
 	ReactionCoup.reagir(self, coup)
 	# Un coup du joueur : micro-pause (et tremblement pour un gros coup), voir Ressenti.
@@ -837,7 +837,7 @@ func _mourir() -> void:
 	# (Un miroir de la coop : les récompenses viennent du serveur, voir Reseau.)
 	var joueur: Joueur = null if miroir else _joueur_vainqueur()
 	if joueur != null:
-		joueur.experience.gagner(experience_donnee)
+		joueur.experience.gagner_au_combat(experience_donnee)
 		PieceOr.lancer(self, joueur, or_donne)
 		# Pas d'Essence dans la salle d'essai : elle ne compte que pendant une partie.
 		if Jeu.en_partie:

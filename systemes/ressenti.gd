@@ -3,6 +3,8 @@
 # - la MICRO-PAUSE : le jeu se fige une fraction de seconde quand un coup touche ;
 # - le COUP FINAL (étape 487) : le dernier ennemi d'une salle tombe (ou un boss) : l'image se fige
 #   en NOIR ET BLANC une fraction de seconde, puis la couleur revient et le jeu repart au RALENTI ;
+#   Étape 517 : ce ralenti dure 1 s, et rien ne le coupe : les cartes d'une montée de niveau et
+#   d'un boss l'attendent, et le menu Pause arrête son compte (il reprend après) ;
 # - le TREMBLEMENT de l'écran (s'il est coché dans le menu Pause : Options.tremblement_ecran).
 # (Le flash blanc des ennemis touchés est dans ennemi.gd.)
 # Le temps du jeu est ralenti avec Engine.time_scale (1 = normal, 0,3 = trois fois plus lent).
@@ -32,9 +34,9 @@ const TREMBLEMENT_RECU_MAX: float = 0.85
 # Pas deux micro-pauses à moins de 0,12 s d'écart (coups multiples, projectiles...).
 const INTERVALLE_MICRO_PAUSES: int = 120
 const TREMBLEMENT_EXPLOSION: float = 0.2
-# Le ralenti de fin de salle : le jeu à 30 % de sa vitesse pendant 0,9 s.
+# Le ralenti de fin de salle : le jeu à 30 % de sa vitesse pendant 1 s.
 const FACTEUR_RALENTI_FINAL: float = 0.3
-const DUREE_RALENTI_FINAL: float = 0.9
+const DUREE_RALENTI_FINAL: float = 1.0
 # Avant ce ralenti : l'image figée en noir et blanc, puis le temps que met la couleur à revenir.
 const DUREE_COUP_FINAL: float = 0.24
 const DUREE_RETOUR_COULEUR: float = 0.4
@@ -47,6 +49,9 @@ var fin_ralenti: int = 0
 var facteur_ralenti: float = 1.0
 # Le moment où l'image figée du coup final reprend vie (sa couleur revient ensuite).
 var fin_coup_final: int = -100000
+# Le moment où le ralenti du coup final s'arrête, et celui de l'image d'avant.
+var fin_ralenti_final: int = -100000
+var instant_d_avant: int = 0
 var dernier_coup_recu: int = -100000
 var derniere_micro_pause: int = -100000
 
@@ -57,6 +62,14 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	var maintenant := Time.get_ticks_msec()
+	if get_tree().paused and instant_d_avant < fin_ralenti_final:
+		# Le jeu est en pause pendant le coup final : il attend, tout entier.
+		var ecoule := maintenant - instant_d_avant
+		fin_coup_final += ecoule
+		fin_ralenti_final += ecoule
+		fin_micro_pause += ecoule
+	instant_d_avant = maintenant
 	_appliquer()
 
 
@@ -112,7 +125,8 @@ func quand_explosion() -> void:
 func ralenti_final() -> void:
 	fin_coup_final = Time.get_ticks_msec() + int(DUREE_COUP_FINAL * 1000.0)
 	micro_pause(DUREE_COUP_FINAL)
-	ralenti(FACTEUR_RALENTI_FINAL, DUREE_COUP_FINAL + DUREE_RALENTI_FINAL)
+	fin_ralenti_final = fin_coup_final + int(DUREE_RALENTI_FINAL * 1000.0)
+	_appliquer()
 
 
 # Combien l'image est en noir et blanc : 1 pendant qu'elle est figée, puis de moins en moins
@@ -125,6 +139,13 @@ func noir_et_blanc() -> float:
 # Le temps (s) qu'il reste avant que l'image figée du coup final reprenne vie.
 func attente_du_coup_final() -> float:
 	return maxf((fin_coup_final - Time.get_ticks_msec()) / 1000.0, 0.0)
+
+
+# Rend la main quand le ralenti du coup final est fini (tout de suite s'il n'y en a pas) : à
+# attendre (await) avant d'ouvrir un écran de choix à la fin d'une salle.
+func attendre_la_fin_du_ralenti() -> void:
+	while Time.get_ticks_msec() < fin_ralenti_final:
+		await get_tree().process_frame
 
 
 func micro_pause(duree: float) -> void:
@@ -153,6 +174,8 @@ func _appliquer() -> void:
 	var echelle := 1.0
 	if maintenant < fin_ralenti:
 		echelle = facteur_ralenti
+	if maintenant < fin_ralenti_final:
+		echelle = minf(echelle, FACTEUR_RALENTI_FINAL)
 	if maintenant < fin_micro_pause:
 		echelle = minf(echelle, ECHELLE_MICRO_PAUSE)
 	Engine.time_scale = echelle

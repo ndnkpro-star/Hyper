@@ -58,6 +58,8 @@ var _lueur_soin: float = 0.0
 var _niveau: int = 1
 var _avancement: float = 0.0
 var _avancement_dessine: float = 0.0
+# L'expérience mise de côté pendant le combat (part du niveau en cours), telle qu'on la dessine.
+var _reserve_dessinee: float = 0.0
 var _eclat_niveau: float = 0.0
 var _or: int = 0
 var _essence: int = 0
@@ -121,6 +123,7 @@ func _process(_delta: float) -> void:
 		_part_trainee = move_toward(_part_trainee, _part_vie, dt * VITESSE_TRAINEE)
 	_part_trainee = maxf(_part_trainee, _part_vie)
 	_avancement_dessine = lerpf(_avancement_dessine, _avancement, minf(dt * 8.0, 1.0))
+	_suivre_la_reserve(dt)
 	_lueur_soin = maxf(_lueur_soin - dt * 1.8, 0.0)
 	_eclat_niveau = maxf(_eclat_niveau - dt * 1.2, 0.0)
 	_saut_or = maxf(_saut_or - dt * 4.0, 0.0)
@@ -140,6 +143,16 @@ func _montrer_ou_cacher_les_ressources(dt: float) -> void:
 	_reste_essence = maxf(_reste_essence - dt, 0.0)
 	_vue_or = _suivre_la_vue(_vue_or, _toujours_montrer or _reste_or > 0.0, dt)
 	_vue_essence = _suivre_la_vue(_vue_essence, _toujours_montrer or _reste_essence > 0.0, dt)
+
+
+# L'expérience du combat en cours, donnée à la fin de la salle (étape 517) : un arc pâle, au bout de
+# l'arc doré, montre déjà où elle mènera.
+func _suivre_la_reserve(dt: float) -> void:
+	var part := 0.0
+	if is_instance_valid(joueur):
+		var experience := joueur.experience
+		part = experience.reserve / maxf(experience.necessaire(), 1.0)
+	_reserve_dessinee = lerpf(_reserve_dessinee, part, minf(dt * 8.0, 1.0))
 
 
 func _suivre_la_vue(vue: float, montrer: bool, dt: float) -> float:
@@ -268,6 +281,11 @@ func _dessiner_medaillon() -> void:
 		var nombre_points := maxi(4, roundi(48 * _avancement_dessine))
 		draw_arc(centre, RAYON_MEDAILLON - EPAISSEUR_ANNEAU / 2.0, debut, fin, nombre_points,
 			StyleVerre.DORE.lerp(Color.WHITE, _eclat_niveau * 0.6), EPAISSEUR_ANNEAU, true)
+	var arc := minf(_reserve_dessinee, 1.0 - _avancement_dessine)
+	if arc > 0.005:
+		var depart := -PI / 2.0 + TAU * _avancement_dessine
+		draw_arc(centre, RAYON_MEDAILLON - EPAISSEUR_ANNEAU / 2.0, depart, depart + TAU * arc,
+			maxi(4, roundi(48 * arc)), Color(Experience.COULEUR, 0.55), EPAISSEUR_ANNEAU, true)
 	var police := get_theme_font("font", &"Titre")
 	var taille := 26 if _niveau < 100 else 20
 	var grossi := 1.0 + _eclat_niveau * 0.35

@@ -10,11 +10,17 @@
 # Étape 404 (demande du 19/12/2026) : les PREMIERS niveaux coûtent plus (+60 XP au niveau 1,
 # un peu moins à chaque niveau, plus rien au niveau 13) : environ 2 niveaux de moins à la fin
 # du monde 1 (≈ 7,5 au lieu de 9,5), et la fin de partie ne bouge presque pas (≈ 23,6).
+# Étape 517 (demande du 24/12/2026) : l'expérience des ennemis vaincus est mise de côté
+# (« reserve ») pendant le combat, et donnée d'un coup à la fin de la salle : plus de carte à
+# choisir au milieu d'un combat.
 class_name Experience
 extends Node
 
 signal experience_changee(actuelle: float, necessaire: float, niveau: int)
 signal niveau_gagne(niveau: int)
+
+## La couleur du « +120 XP » écrit au-dessus du héros à la fin d'une salle.
+const COULEUR: Color = Color(0.72, 0.9, 1.0)
 
 ## Expérience nécessaire pour passer du niveau 1 au niveau 2.
 @export var experience_base: float = 20.0
@@ -32,6 +38,8 @@ signal niveau_gagne(niveau: int)
 
 var niveau: int = 1
 var actuelle: float = 0.0
+## L'expérience gagnée dans le combat en cours, pas encore donnée.
+var reserve: float = 0.0
 
 
 # L'expérience à atteindre pour passer au niveau suivant.
@@ -51,6 +59,37 @@ func necessaire_au_niveau(un_niveau: int) -> float:
 	# pow(a, b) = a multiplié b fois par lui-même (pow(1.1, 2) = 1,21).
 	var niveaux_en_plus := maxi(un_niveau - niveau_debut_croissance, 0)
 	return de_base * pow(1.0 + croissance_par_niveau, niveaux_en_plus)
+
+
+# L'expérience d'un ennemi vaincu : gardée jusqu'à la fin du combat (tout de suite dans la salle
+# d'essai, où une salle ne se termine jamais).
+func gagner_au_combat(montant: float) -> void:
+	reserve += montant
+	if not _combat_en_cours():
+		_donner_la_reserve()
+
+
+func _physics_process(_delta: float) -> void:
+	if reserve > 0.0 and not _combat_en_cours():
+		_donner_la_reserve()
+
+
+# Un combat est en cours tant que la salle n'est pas finie ; et, une fois finie, tant qu'il reste
+# un ennemi (M le Maudit, les mini-boss du Parieur).
+func _combat_en_cours() -> bool:
+	var salle := get_tree().get_first_node_in_group(Salle.GROUPE) as Salle
+	if salle == null or salle.type == null:
+		return false
+	return not salle.est_terminee or not get_tree().get_nodes_in_group(&"ennemis").is_empty()
+
+
+func _donner_la_reserve() -> void:
+	var montant := reserve
+	reserve = 0.0
+	var joueur := get_parent() as Joueur
+	if joueur != null and joueur.is_inside_tree() and Jeu.en_partie:
+		ChiffreDegats.afficher_texte(joueur, "+%d XP" % maxi(roundi(montant), 1), COULEUR)
+	gagner(montant)
 
 
 func gagner(montant: float) -> void:

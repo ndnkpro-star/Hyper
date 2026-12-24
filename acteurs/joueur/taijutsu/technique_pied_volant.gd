@@ -1,7 +1,8 @@
 # technique_pied_volant.gd
-# Pied volant (étape 420, Taijutsu) : le héros BONDIT en avant (5 m au plus) vers l'ennemi devant
+# Pied volant (étape 420, Taijutsu) : le héros BONDIT en avant (5,5 m au plus) vers l'ennemi devant
 # lui. Le 1er ennemi atteint prend le coup de pied, et le héros rebondit en arrière. Personne sur
 # le chemin : il atterrit au bout du bond.
+# Étape 517 : 50 cm de portée en plus (5 m avant), à la même vitesse.
 # Étape 439 (demande du 22/12/2026) : il ne PROJETTE plus l'ennemi.
 class_name TechniquePiedVolant
 extends TechniqueCoup
@@ -9,8 +10,8 @@ extends TechniqueCoup
 enum Phase { ATTENTE, BOND, REBOND, FINI }
 
 ## Le bond : longueur (m), durée (s) et hauteur (m) du saut.
-@export var distance_bond: float = 5.0
-@export var duree_bond: float = 0.3
+@export var distance_bond: float = 5.5
+@export var duree_bond: float = 0.33
 @export var hauteur_bond: float = 0.7
 ## Le rebond en arrière après le coup.
 @export var distance_rebond: float = 1.8

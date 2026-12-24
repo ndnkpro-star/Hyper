@@ -13,6 +13,8 @@
 # Étape 435 (effets de l'atelier 3D, idées 10a et 10b) : le héros laisse des silhouettes violettes
 # sur son chemin (SilhouetteRemanente) et, à l'arrivée, un SILLON de terre brûlée qui grésille
 # (sillon_orage.glb, étiré du départ à l'arrivée ; sans le fichier, l'ancien trait de foudre).
+# Étape 517 (demande du 24/12/2026) : 1 m de plus, 20 % plus vite, et l'ennemi attrapé est projeté
+# 50 % plus loin (7,5 m).
 class_name RueeOrage
 extends EffetSort
 
@@ -38,9 +40,9 @@ const DISTANCE_PRISE: float = 0.9
 const MARGE_PRISE: float = 0.5
 
 ## Distance (m) de la ruée.
-@export var distance: float = 7.0
+@export var distance: float = 8.0
 ## Durée (s) de la ruée.
-@export var duree_ruee: float = 0.25
+@export var duree_ruee: float = 0.238
 ## Taille (m) de l'explosion de foudre à l'arrivée.
 @export var rayon_explosion: float = 3.0
 ## Statut posé sur chaque ennemi traversé (vide = rien). Les ennemis qui ne sont pas étourdis
@@ -51,7 +53,7 @@ const MARGE_PRISE: float = 0.5
 ## Distance (m) au héros sous laquelle un ennemi reçoit l'éclair (une fois par ruée).
 @export var rayon_eclairs: float = 1.0
 ## Distance (m) dont l'ennemi attrapé est projeté à la fin de la ruée (0 = personne n'est attrapé).
-@export var projection_fin: float = 5.0
+@export var projection_fin: float = 7.5
 
 var depart: Vector3 = Vector3.ZERO
 var arrivee: Vector3 = Vector3.ZERO

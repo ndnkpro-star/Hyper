@@ -57,12 +57,13 @@ func terminer(joueur: Joueur, hud: Hud) -> bool:
 	return true
 
 
-# Toute l'expérience gagnée depuis le niveau 1 : celle des niveaux passés, plus la jauge en cours.
+# Toute l'expérience gagnée depuis le niveau 1 : celle des niveaux passés, la jauge en cours, et
+# celle du combat qui n'est pas encore donnée.
 static func experience_totale(joueur: Joueur) -> float:
 	if not is_instance_valid(joueur) or joueur.experience == null:
 		return 0.0
 	var experience := joueur.experience
-	var total := experience.actuelle
+	var total := experience.actuelle + experience.reserve
 	for niveau_passe in range(1, experience.niveau):
 		total += experience.necessaire_au_niveau(niveau_passe)
 	return total

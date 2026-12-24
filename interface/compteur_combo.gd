@@ -17,23 +17,26 @@ const DELAI: float = 5.0
 ## Il se montre à partir de ce nombre de coups.
 const MONTRE_DES: int = 2
 ## Sa place : contre le bord droit, sous la barre des boss et les « nouveautés ».
-const LARGEUR: float = 190.0
-const HAUTEUR: float = 120.0
+## (Étape 517 : un tiers plus petit.)
+const LARGEUR: float = 130.0
+const HAUTEUR: float = 80.0
 const HAUT: float = 204.0
 ## Téléphone couché : entre le bouton Pause et celui du sort.
 const HAUT_COUCHE: float = 78.0
 const MARGE_DROITE: float = 18.0
-const TAILLE_NOMBRE: int = 64
-const TAILLE_MOT: int = 20
+const TAILLE_NOMBRE: int = 42
+const TAILLE_MOT: int = 15
 ## Le bas des lettres du mot « coups ».
-const BAS_DU_MOT: float = 86.0
-const LONGUEUR_BARRE: float = 84.0
+const BAS_DU_MOT: float = 58.0
+## Le bas du nombre.
+const BAS_DU_NOMBRE: float = 41.0
+const LONGUEUR_BARRE: float = 56.0
 ## Le battement à chaque coup : le nombre grossit d'un coup, puis reprend sa taille.
 const BATTEMENT: float = 0.45
 const DUREE_BATTEMENT: float = 0.22
 ## Combo perdu : le nombre tombe et s'efface.
 const DUREE_CHUTE: float = 0.6
-const HAUTEUR_CHUTE: float = 46.0
+const HAUTEUR_CHUTE: float = 30.0
 ## La couleur monte avec le combo : à partir de tant de coups, cette couleur.
 const PALIERS: Array[int] = [2, 10, 25, 50, 100]
 const COULEURS: Array[Color] = [
@@ -164,17 +167,17 @@ func _draw() -> void:
 		LARGEUR, TAILLE_MOT, teinte, HORIZONTAL_ALIGNMENT_RIGHT)
 	# Le temps qui reste pour porter un autre coup : une barre qui se vide vers la droite.
 	var reste := clampf(temps_restant / DELAI, 0.0, 1.0)
-	var cadre := Rect2(LARGEUR - LONGUEUR_BARRE, BAS_DU_MOT + 9.0, LONGUEUR_BARRE, 5.0)
+	var cadre := Rect2(LARGEUR - LONGUEUR_BARRE, BAS_DU_MOT + 7.0, LONGUEUR_BARRE, 4.0)
 	StyleVerre.dessiner_creux(self, cadre, Color(StyleVerre.CREUX, 0.4))
 	var plein := LONGUEUR_BARRE * reste
-	StyleVerre.remplir_barre(self, Rect2(LARGEUR - plein, cadre.position.y, plein, 5.0), 1.0, teinte)
+	StyleVerre.remplir_barre(self, Rect2(LARGEUR - plein, cadre.position.y, plein, 4.0), 1.0, teinte)
 
 
 # Le nombre, aligné à droite ; « echelle » le grossit depuis son coin en bas à droite.
 func _dessiner_nombre(valeur: int, couleur: Color, echelle: float, decalage: Vector2,
 		angle: float) -> void:
 	var police := get_theme_font(&"font", &"Titre")
-	draw_set_transform(Vector2(LARGEUR, 62.0) + decalage, angle, Vector2.ONE * echelle)
+	draw_set_transform(Vector2(LARGEUR, BAS_DU_NOMBRE) + decalage, angle, Vector2.ONE * echelle)
 	var base := Vector2(-LARGEUR, 0.0)
 	StyleVerre.ecrire(self, police, base, str(valeur), LARGEUR, TAILLE_NOMBRE, couleur,
 		HORIZONTAL_ALIGNMENT_RIGHT)

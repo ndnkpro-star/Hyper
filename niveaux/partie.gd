@@ -430,9 +430,19 @@ func _quand_mini_boss_apparu(mini_boss: Ennemi) -> void:
 
 
 # Le mini-boss est vaincu : 3 bonus généraux au choix, comme à une montée de niveau.
-# (call_deferred : pas au milieu du coup qui vient de le vaincre.)
 func _quand_mini_boss_vaincu() -> void:
-	hud.offrir_bonus_general.call_deferred()
+	_offrir_un_bonus_general()
+
+
+# La récompense d'un boss : 3 bonus généraux au choix, une fois le ralenti du coup final fini et
+# les niveaux gagnés choisis (étape 517). (2 pas : pas au milieu du coup qui vient de le vaincre.)
+func _offrir_un_bonus_general() -> void:
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	await Ressenti.attendre_la_fin_du_ralenti()
+	while hud.fete_en_cours:
+		await get_tree().process_frame
+	hud.offrir_bonus_general()
 
 
 func _quand_vague_lancee(numero: int, total: int) -> void:
@@ -459,7 +469,7 @@ func _quand_salle_terminee() -> void:
 			_ouvrir_la_sortie()
 		elif index_monde < mondes.size() - 1:
 			# La récompense du boss : 3 bonus généraux au choix (en plus de son coffre).
-			hud.offrir_bonus_general()
+			_offrir_un_bonus_general()
 			_ouvrir_portail_monde_suivant(true)
 		else:
 			_gagner_la_partie()
@@ -866,7 +876,7 @@ func recompenser_maudit(lieu: Vector3) -> void:
 	ouvrir_portes()
 	_afficher("M le Maudit est vaincu ! Ouvre ses coffres.")
 	# Comme après un boss : 3 bonus généraux au choix.
-	hud.offrir_bonus_general()
+	_offrir_un_bonus_general()
 
 
 # Le butin de M le Maudit (étape 198) : un coffre au trésor, un trésor de
