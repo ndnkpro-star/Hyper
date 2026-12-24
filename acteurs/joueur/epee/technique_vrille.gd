@@ -4,11 +4,12 @@
 # - à chaque frappe, la lame dessine un grand cercle de lumière autour du héros ;
 # - la DERNIÈRE frappe PROJETTE les ennemis (demande du 24/12/2026). La 1re, non : elle les
 #   enverrait trop loin pour la 2e.
+# Étape 547 : projection de 6 m (4 avant), et tout le coup va 1,5 fois plus vite.
 class_name TechniqueVrille
 extends TechniqueEpee
 
 ## Distance (m) où la dernière frappe envoie les ennemis.
-@export var distance_projection: float = 4.0
+@export var distance_projection: float = 6.0
 
 var tours: int = 0
 

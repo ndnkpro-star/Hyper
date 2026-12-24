@@ -37,10 +37,8 @@ const COULEUR_RAPPEL: Color = Color(0.8, 0.8, 0.85)
 # Hauteur (m) d'où partent les projectiles, et distance devant le joueur.
 const HAUTEUR_TIR: float = 1.1
 const DISTANCE_TIR: float = 0.7
-# La Traversée : l'ennemi traversé est cherché dans ce cône devant soi (en degrés), et on
-# atterrit à cette distance (m) au-delà de son bord.
+# La ruée (Danse des ombres) : l'ennemi visé est cherché dans ce cône devant soi (en degrés).
 const ANGLE_TRAVERSEE: float = 120.0
-const DISTANCE_DERRIERE: float = 0.9
 # La Danse des ombres : un ennemi est marqué quand la ruée passe à moins de cette distance (m) de
 # son bord ; la marque est plantée à cette hauteur (m) sur lui.
 const DISTANCE_MARQUE: float = 0.9
@@ -100,17 +98,16 @@ var frappe_en_cours: int = 0
 var attaque_a_touche: bool = false
 # Les dégâts de l'attaque en cours sont multipliés par ce nombre (objets : la Force...).
 var multiplicateur_degats: float = 1.0
-# La Traversée (un coup qui roule à travers un ennemi) : en cours ?, direction et longueur de
-# la roulade, et les corps qu'on traverse (exceptions de collision, à retirer à la fin).
+# La ruée qui traverse tout (Danse des ombres, réglage « Traverse Tout ») : en cours ?, direction
+# et longueur, et les corps qu'on traverse (exceptions de collision, à retirer à la fin).
 var traversee_en_cours: bool = false
 var direction_traversee: Vector3 = Vector3.ZERO
 var distance_traversee: float = 0.0
 var corps_traverses: Array[PhysicsBody3D] = []
-# L'ennemi visé par la Traversée en cours (la Danse des ombres se retourne vers lui à la fin).
+# L'ennemi visé par la ruée en cours (le héros se retourne vers lui à la fin).
 var cible_traversee: Node3D = null
-# La Danse des ombres (une ruée qui traverse tout, réglage « Traverse Tout ») : les ennemis déjà
-# marqués pendant la ruée, le « lancer » partagé par leurs marques (une seule utilisation de
-# l'arme comptée), et la fumée laissée derrière soi.
+# Les ennemis déjà marqués pendant la ruée, le « lancer » partagé par leurs marques (une seule
+# utilisation de l'arme comptée), et la fumée laissée derrière soi.
 var ennemis_marques: Array[Node3D] = []
 var lancer_marques: Dictionary = {}
 var trainee_traversee: CPUParticles3D = null
@@ -287,7 +284,7 @@ func _lancer_speciale() -> void:
 	en_charge = false
 	demande_suivante = false
 	index_combo = 0
-	# Une Traversée en cours (Danse des ombres du combo) est rangée : invulnérabilité et
+	# Une ruée en cours (Danse des ombres du combo) est rangée : invulnérabilité et
 	# collisions redeviennent normales avant que la spéciale parte.
 	_finir_traversee()
 	# Une utilisation gratuite (l'Essence de poursuite) ne touche pas à la recharge. Sinon :
@@ -354,14 +351,14 @@ func _lancer(attaque: Attaque, enchainable: bool, partie: Arme.Partie) -> void:
 	_changer_etat(Etat.PREPARATION)
 	attaque_lancee.emit(attaque)
 	technique = TechniqueCoup.remplacer(technique, self, attaque)
-	if attaque.traverse_la_cible:
+	if attaque.traverse_tout:
 		_commencer_traversee(attaque)
 
 
-# La vitesse de marche permise pendant ce coup (voir DEPLACEMENT_EN_ATTAQUE). Une Traversée garde
+# La vitesse de marche permise pendant ce coup (voir DEPLACEMENT_EN_ATTAQUE). Une ruée garde
 # son réglage : c'est le coup lui-même qui fait foncer le héros.
 func _facteur_deplacement(attaque: Attaque) -> float:
-	if attaque.traverse_la_cible or attaque.repetee_tant_que_tenue:
+	if attaque.traverse_tout or attaque.repetee_tant_que_tenue:
 		return attaque.facteur_deplacement
 	return maxf(attaque.facteur_deplacement, DEPLACEMENT_EN_ATTAQUE)
 
@@ -828,10 +825,10 @@ func _progression(duree: float) -> float:
 	return clampf(temps_dans_etat / maxf(duree, 0.001), 0.0, 1.0)
 
 
-# --- La Traversée (réglage « Traverse La Cible » d'une attaque) ---
+# --- La ruée à travers tous les ennemis (« Traverse Tout » : la Danse des ombres) ---
 
-# Début du coup : on choisit l'ennemi à traverser (le plus proche devant soi), on se tourne
-# vers lui, on devient invulnérable et on ne se cogne plus aux ennemis.
+# Début du coup : on choisit l'ennemi visé (le plus proche devant soi, sinon le plus proche tout
+# court), on se tourne vers lui, on devient invulnérable et on ne se cogne plus aux ennemis.
 func _commencer_traversee(attaque: Attaque) -> void:
 	# Par sécurité : une traversée précédente mal terminée est d'abord rangée.
 	_finir_traversee()
@@ -840,26 +837,21 @@ func _commencer_traversee(attaque: Attaque) -> void:
 	direction_traversee = devant.normalized()
 	distance_traversee = attaque.roulade_sans_cible
 	var cible := _ennemi_a_traverser(attaque.portee_traversee)
-	# Danse des ombres (étape 248) : personne devant ? L'ennemi le plus proche, où qu'il soit.
-	if cible == null and attaque.traverse_tout:
+	# Personne devant (étape 248) ? L'ennemi le plus proche, où qu'il soit.
+	if cible == null:
 		cible = _ennemi_a_traverser(attaque.portee_traversee, 360.0)
 	cible_traversee = cible
 	if cible != null:
 		var vers_cible := cible.global_position - joueur.global_position
 		vers_cible.y = 0.0
 		direction_traversee = vers_cible.normalized()
-		# On atterrit au-delà de l'ennemi : son centre, puis son rayon, puis un peu plus.
-		distance_traversee = vers_cible.length() + ChocsPhysiques.rayon(cible) + DISTANCE_DERRIERE
-	# Danse des ombres : toujours la même longueur, à travers tous les ennemis du chemin.
-	if attaque.traverse_tout:
-		distance_traversee = attaque.roulade_sans_cible
 	joueur.rotation.y = atan2(-direction_traversee.x, -direction_traversee.z)
 	joueur.peut_tourner = false
 	joueur.invulnerable = true
 	traversee_en_cours = true
 	ennemis_marques.clear()
 	lancer_marques = {"compte": false}
-	en_ombre = attaque.traverse_tout
+	en_ombre = true
 	_allumer_la_trainee_de_traversee(attaque)
 	# Les « exceptions de collision » : le joueur et les ennemis se traversent (dans les deux
 	# sens). Les murs, eux, arrêtent toujours la roulade.
@@ -871,33 +863,23 @@ func _commencer_traversee(attaque: Attaque) -> void:
 			corps_traverses.append(corps)
 
 
-# Pendant la préparation du coup : la roulade (le corps fait un tour vers l'avant).
+# Pendant la préparation du coup : la ruée, qui marque les ennemis qu'elle frôle.
 # Vitesse = distance / temps (× vitesse d'attaque : plus rapide, même distance).
 func _rouler_pendant_traversee(attaque: Attaque, vitesse_attaque: float) -> void:
 	var duree := maxf(attaque.duree_preparation, 0.01)
 	joueur.elan = direction_traversee * (distance_traversee / duree * vitesse_attaque)
-	# La Danse des ombres ne culbute pas (une ruée) : elle marque les ennemis qu'elle frôle.
-	if attaque.traverse_tout:
-		if attaque.scene_marque != null:
-			_planter_les_marques(attaque, vitesse_attaque)
-		return
-	joueur.corps.rotation.x = -TAU * _progression(duree)
+	if attaque.scene_marque != null:
+		_planter_les_marques(attaque, vitesse_attaque)
 
 
-# Fin de la roulade : on s'arrête et on se retourne vers l'ennemi traversé, pour frapper.
+# Fin de la ruée (étape 248) : le héros s'arrête et se tourne vers sa cible, là où elle est
+# maintenant (sans cible, il garde la direction de sa ruée).
 func _retourner_apres_traversee() -> void:
 	joueur.elan = Vector3.ZERO
-	joueur.corps.rotation.x = 0.0
-	# Danse des ombres (étape 248) : après la ruée, le héros se tourne vers sa cible (là où elle
-	# est maintenant ; sans cible, il garde la direction de sa ruée).
-	if attaque_en_cours != null and attaque_en_cours.traverse_tout:
-		if is_instance_valid(cible_traversee):
-			var vers_cible := cible_traversee.global_position - joueur.global_position
-			if Vector2(vers_cible.x, vers_cible.z).length() > 0.1:
-				joueur.rotation.y = atan2(-vers_cible.x, -vers_cible.z)
-		return
-	# Regarder vers « -direction » : l'inverse de l'angle de la roulade.
-	joueur.rotation.y = atan2(direction_traversee.x, direction_traversee.z)
+	if is_instance_valid(cible_traversee):
+		var vers_cible := cible_traversee.global_position - joueur.global_position
+		if Vector2(vers_cible.x, vers_cible.z).length() > 0.1:
+			joueur.rotation.y = atan2(-vers_cible.x, -vers_cible.z)
 
 
 # Fin du coup (ou coup interrompu) : on redevient vulnérable et solide.
@@ -908,7 +890,6 @@ func _finir_traversee() -> void:
 	en_ombre = false
 	_eteindre_la_trainee_de_traversee()
 	joueur.invulnerable = false
-	joueur.corps.rotation.x = 0.0
 	for corps in corps_traverses:
 		# is_instance_valid() : l'ennemi a peut-être été vaincu (et supprimé) entre-temps.
 		if is_instance_valid(corps):

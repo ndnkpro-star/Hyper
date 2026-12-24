@@ -40,6 +40,8 @@ const TAG_ETOURDI: StringName = &"etourdi"
 const TAGS_SONNE: Array[StringName] = [&"sonne", &"groggy"]
 ## Hauteur (m) du rayon qui cherche les murs devant un corps vaincu.
 const HAUTEUR_RAYON: float = 0.6
+## Relevé depuis moins de ce temps (s), le Coup de grâce le recouche encore (étape 547).
+const TEMPS_JUSTE_DEBOUT: float = 0.35
 ## Quilles de Borée : il touche un voisin quand leurs corps sont à moins de cette distance (m).
 const MARGE_CONTACT: float = 0.35
 
@@ -60,6 +62,8 @@ var contre_un_mur: bool = false
 var lanceur: Node3D = null
 var moment: int = 0
 var par_un_combo: bool = false
+# Quand il s'est relevé pour la dernière fois (Time.get_ticks_msec ; 0 = jamais tombé).
+var releve_a: int = 0
 # Quilles de Borée : l'objet du héros (null : il ne l'a pas), le héros, le sens du vol, et les
 # ennemis déjà touchés par cette réaction en chaîne.
 var quilles: ObjetProjectionEnChaine = null
@@ -244,6 +248,34 @@ static func dans_les_airs(cible: Ennemi) -> bool:
 		ChuteProjetee.Phase.VOL, ChuteProjetee.Phase.MUR, ChuteProjetee.Phase.BASCULE]
 
 
+## Vient-il tout juste de se relever ? (Le joueur a appuyé un rien trop tard : étape 547.)
+static func juste_debout(cible: Ennemi) -> bool:
+	if not is_instance_valid(cible) or cible.etat == Ennemi.Etat.MORT:
+		return false
+	var noeud := cible.get_node_or_null(NOM_NOEUD) as ProjectionEnnemi
+	if noeud == null or noeud.releve_a == 0 or not cible.peut_etre_touche():
+		return false
+	return Time.get_ticks_msec() - noeud.releve_a <= TEMPS_JUSTE_DEBOUT * 1000.0
+
+
+## Il se relève, ou vient de le faire : il retombe à la renverse (étape 547).
+static func recoucher(cible: Ennemi) -> void:
+	var noeud := cible.get_node_or_null(NOM_NOEUD) as ProjectionEnnemi
+	if noeud == null or noeud.chute == null or noeud.vaincu:
+		return
+	if noeud.chute.phase == ChuteProjetee.Phase.RELEVE or juste_debout(cible):
+		noeud.chute.recoucher()
+		noeud.set_physics_process(true)
+
+
+## Le temps (s) avant que cet ennemi, en l'air ou qui bascule, touche le sol (0 = il y est).
+static func temps_avant_le_sol(cible: Ennemi) -> float:
+	if not is_instance_valid(cible):
+		return 0.0
+	var noeud := cible.get_node_or_null(NOM_NOEUD) as ProjectionEnnemi
+	return noeud.chute.temps_avant_le_sol() if noeud != null and noeud.chute != null else 0.0
+
+
 ## Le héros garde cet ennemi à terre pendant « secondes » (il n'agit pas).
 static func tenir_a_terre(cible: Ennemi, secondes: float) -> void:
 	if not is_instance_valid(cible) or cible.etat == Ennemi.Etat.MORT:
@@ -398,6 +430,7 @@ func _s_ecrase_contre_un_mur() -> bool:
 # La chute est finie. Vaincu : son corps peut maintenant disparaître.
 func _finir() -> void:
 	set_physics_process(false)
+	releve_a = Time.get_ticks_msec()
 	if vaincu and ennemi.disparition != null and ennemi.disparition.is_valid():
 		ennemi.disparition.play()
 

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dcbt7a1c8ukkv" path="res://acteurs/joueur/epee/technique_grace.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://dcohm38wbilao" path="res://acteurs/effets/sorts/trace_grace.tscn" id="2_scene_trace"]
 [ext_resource type="PackedScene" uid="uid://bhrm1kysi4n0j" path="res://acteurs/effets/sorts/impact_chute.tscn" id="3_scene_impact"]
+[ext_resource type="PackedScene" uid="uid://d3ub4d7301asf" path="res://acteurs/effets/sorts/trace_plongeon.tscn" id="4_plongeon"]
 
 [node name="CoupDeGrace" type="Node3D"]
 script = ExtResource("1_script")
@@ -10,3 +11,5 @@ scene_trace = ExtResource("2_scene_trace")
 scene_impact = ExtResource("3_scene_impact")
 taille_trace = 3.2
 taille_impact = 2.0
+scene_plongeon = ExtResource("4_plongeon")
+taille_plongeon = 2.7

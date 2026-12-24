@@ -17,7 +17,6 @@ duree_active = 0.1
 duree_recuperation = 0.3
 avancee = 0.0
 facteur_deplacement = 0.0
-traverse_la_cible = true
 portee_traversee = 6.0
 roulade_sans_cible = 6.0
 traverse_tout = true

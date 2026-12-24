@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://clis1m1bbpsmy"]
+
+[ext_resource type="Script" uid="uid://lcqv85vxbtex" path="res://acteurs/joueur/epee/technique_traversee.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://d0j6heolbgre" path="res://acteurs/effets/sorts/trace_revers.tscn" id="2_scene_trace"]
+
+[node name="Traversee" type="Node3D"]
+script = ExtResource("1_script")
+scene_trace = ExtResource("2_scene_trace")
+taille_trace = 2.3
+hauteur_trace = 0.95
+inclinaison = 78.0

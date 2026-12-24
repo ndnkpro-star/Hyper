@@ -6,6 +6,8 @@
 [ext_resource type="Resource" uid="uid://cxsjri45xxabx" path="res://donnees/bonus/kirin.tres" id="4_ref"]
 [ext_resource type="Resource" uid="uid://kh3b138mlytv" path="res://donnees/attaques/eclair.tres" id="5_ref"]
 [ext_resource type="Resource" uid="uid://boyo858m4ogce" path="res://donnees/statuts/sol_charge.tres" id="6_ref"]
+[ext_resource type="Resource" uid="uid://bak0drucnkglq" path="res://donnees/elements/eau.tres" id="7_eau"]
+[ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="8_foudre"]
 
 [resource]
 script = ExtResource("1_script")
@@ -26,6 +28,9 @@ duree_zone = 5.0
 statut_zone = ExtResource("6_ref")
 element_requis = ExtResource("3_ref")
 bonus_requis = ExtResource("4_ref")
+element_des_bonus_requis = ExtResource("7_eau")
+nombre_bonus_element_requis = 9
+element_aussi_requis = ExtResource("8_foudre")
 nom = "Kirin 2"
 description = "Nuage de 50 orbes, pluie de 50 s : soin 10 PV / 2 s, foudroiements de 150. Tous les 2, un sol chargé : foudre +20 %."
 couleur = Color(0.3, 0.6, 1, 1)

@@ -20,6 +20,7 @@
 [ext_resource type="Resource" uid="uid://cirbqdjrieut5" path="res://donnees/salles/coffre_midas.tres" id="17_midas"]
 [ext_resource type="Resource" uid="uid://dcqauhlxhstvy" path="res://donnees/salles/parieur.tres" id="18_parieur"]
 [ext_resource type="Resource" uid="uid://brkoaljya84yg" path="res://donnees/salles/frere_de_sang.tres" id="20_frere_de_sang"]
+[ext_resource type="Resource" uid="uid://dvykhovnpt75" path="res://donnees/salles/repos_danaides.tres" id="94_danaides"]
 [ext_resource type="PackedScene" uid="uid://b51oj87dma53p" path="res://niveaux/commun/coffre_statistique.tscn" id="19_coffre_boss"]
 [ext_resource type="PackedScene" uid="uid://dfej6m4qv3uo6" path="res://interface/vignette.tscn" id="21_vignette"]
 [ext_resource type="PackedScene" uid="uid://bns7mhhwufyup" path="res://acteurs/pnj/marche_noir.tscn" id="22_marche_noir"]
@@ -54,7 +55,7 @@ scene_shopper = ExtResource("12_shopper")
 evenements = Array[ExtResource("13_evenement")]([ExtResource("14_maison")])
 scene_maudit = ExtResource("15_maudit")
 scene_coffre_midas = ExtResource("91_coffre_midas")
-types_speciaux = Array[ExtResource("16_type_salle")]([ExtResource("17_midas"), ExtResource("18_parieur"), ExtResource("20_frere_de_sang")])
+types_speciaux = Array[ExtResource("16_type_salle")]([ExtResource("17_midas"), ExtResource("18_parieur"), ExtResource("20_frere_de_sang"), ExtResource("94_danaides")])
 type_loterie = ExtResource("92_loterie")
 type_antichambre = ExtResource("93_antichambre")
 chance_boutique = 0.3

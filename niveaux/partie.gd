@@ -594,8 +594,8 @@ func _donner_l_or_de_fin_de_salle() -> void:
 	hud.annoncer("+%d 🪙" % type_actuel.or_fin_de_salle, COULEUR_OR_FIN_DE_SALLE)
 
 
-# Les salles spéciales (coffre-fort de Midas, Parieur) remplacent parfois une porte, chacune
-# avec sa chance (« Chance Speciale »). Ce n'est jamais la porte du boss (pas appelée alors).
+# Les salles spéciales (coffre-fort de Midas, Parieur, Danaïdes...) remplacent parfois une porte,
+# chacune avec sa chance (« Chance Speciale »). Jamais la porte du boss (pas appelée alors).
 func _ajouter_salles_speciales(types: Array[TypeSalle]) -> void:
 	var place := types.size() - 1
 	for special in types_speciaux:
@@ -714,7 +714,7 @@ func _placer_tresor_et_boutique(positions_portes: Array[Vector3]) -> void:
 	if index_monde == 0 and numero_salle == 1:
 		return
 	var shopper_venu := false
-	if hasard.randf() < chance_boutique:
+	if hasard.randf() < chance_boutique or type_actuel.avec_shopper:
 		shopper_venu = _placer_marchand(scene_shopper, milieu + Vector3(0.0, 0.0, 1.6))
 		if shopper_venu:
 			_afficher("Le Shopper est là !")

@@ -26,6 +26,11 @@ static func tout(photographe: Node) -> void:
 		await EssaiCombinaisons.tout(photographe)
 		PhotosRessenti.ecrire_tout()
 		return
+	# « --reglages --danaides » : le 3e lot du 24/12/2026 (étapes 546 à 549).
+	if OS.get_cmdline_user_args().has("--danaides"):
+		await EssaiDanaides.tout(photographe)
+		PhotosRessenti.ecrire_tout()
+		return
 	photographe.get_window().size = LARGE
 	await photographe._images(20)
 	await _les_bonds(photographe)

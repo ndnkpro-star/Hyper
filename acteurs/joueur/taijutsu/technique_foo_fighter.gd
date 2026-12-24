@@ -16,8 +16,9 @@ extends TechniqueCoup
 
 enum Etape { SAISIE, RAFALE, GROS_COUPS, FINI }
 
-## L'animation complète, commandée à l'atelier 3D : tant qu'elle manque, on enchaîne celles du
-## Taijutsu (la prise, la rafale, le poing-canon), le héros penché sur l'ennemi.
+## L'animation complète (Taijutsu_Foo_Fighter, de l'atelier 3D, étape 546) montre tout. Un modèle
+## qui ne l'a pas enchaîne celles du Taijutsu (la prise, la rafale, le poing-canon), le héros penché
+## sur l'ennemi.
 const PENCHE_RAFALE: float = 0.62
 const PENCHE_GROS_COUP: float = 0.8
 const VITESSE_MAX: float = 20.0
@@ -131,6 +132,7 @@ func _physics_process(delta: float) -> void:
 			etape = Etape.GROS_COUPS
 			combat.temps_dans_etat = dernier - 0.42
 			temps = combat.temps_dans_etat
+			_avancer_l_animation(temps)
 	match etape:
 		Etape.SAISIE:
 			_saisir(temps, delta)
@@ -138,6 +140,17 @@ func _physics_process(delta: float) -> void:
 			_marteler(temps)
 		Etape.GROS_COUPS:
 			_cogner(temps)
+
+
+# L'animation complète saute elle aussi à ce moment du coup (sinon elle finirait sa rafale).
+func _avancer_l_animation(temps: float) -> void:
+	var modele := joueur.modele_anime
+	if modele == null or modele.lecteur == null or modele.action != attaque.animation:
+		return
+	var longueur := modele.lecteur.get_animation(attaque.animation).length
+	modele.lecteur.seek(longueur * temps / attaque.duree_active, true)
+	modele.temps_action = (attaque.duree_active - temps) / combat.vitesse_du_coup()
+	Reseau.partager_geste("Taijutsu_Poing_Canon", 0.0, modele.temps_action)
 
 
 func _cible_vivante() -> bool:

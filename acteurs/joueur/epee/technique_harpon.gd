@@ -1,6 +1,6 @@
 # technique_harpon.gd
 # Harpon de lame (étape 520, épée) : le héros LANCE son épée, retenue par une chaîne, droit devant
-# lui jusqu'à 6 m. Le premier ennemi touché prend le coup et il est RAMENÉ jusqu'au héros ; puis
+# lui jusqu'à 7 m. Le premier ennemi touché prend le coup et il est RAMENÉ jusqu'au héros ; puis
 # l'épée revient dans sa main. Un boss debout est touché, mais ne bouge pas (étourdi, il vient).
 # Les murs arrêtent l'épée.
 # Étape 529 : le dernier ennemi que le héros vient de PROJETER avec son arme passe avant tous les
@@ -20,7 +20,7 @@ const MARGE_ARRIVEE: float = 0.35
 const DISTANCE_RETOUR_EN_MAIN: float = 1.4
 
 ## Portée (m) et largeur (m, de chaque côté) de la lame.
-@export var portee_lance: float = 6.0
+@export var portee_lance: float = 7.0
 @export var rayon_lame: float = 0.45
 ## La part du coup (phase active) passée à l'aller ; le reste, au retour.
 @export var part_aller: float = 0.42
@@ -33,7 +33,7 @@ var phase: Phase = Phase.ATTENTE
 var harpon: LameHarpon = null
 var direction: Vector3 = Vector3.FORWARD
 var parcouru: float = 0.0
-var limite: float = 6.0
+var limite: float = 7.0
 # L'ennemi que le héros vient de projeter (null : personne, le 1er touché est pris).
 var proie: Ennemi = null
 # Où en était la lame quand elle repart vers la main.

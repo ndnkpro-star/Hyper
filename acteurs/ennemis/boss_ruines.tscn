@@ -32,4 +32,4 @@ rotation_tourbillon = 2.5
 facteur_degats_tournis = 1.5
 
 [node name="PointsDeVie" parent="."]
-maximum = 1866.0
+maximum = 1680.0

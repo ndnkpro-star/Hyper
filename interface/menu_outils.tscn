@@ -28,6 +28,7 @@
 [ext_resource type="PackedScene" uid="uid://ck623gy32kg73" path="res://acteurs/pnj/frere_de_sang.tscn" id="27_frere_de_sang"]
 [ext_resource type="PackedScene" uid="uid://bns7mhhwufyup" path="res://acteurs/pnj/marche_noir.tscn" id="28_marche_noir"]
 [ext_resource type="PackedScene" uid="uid://b1j3qwvr8mwh" path="res://acteurs/pnj/loterie.tscn" id="29_loterie"]
+[ext_resource type="PackedScene" uid="uid://bgxmqtai3tfeg" path="res://acteurs/pnj/danaides/repos_danaides.tscn" id="29_danaides"]
 [ext_resource type="PackedScene" uid="uid://b3y72hnsdy5ov" path="res://acteurs/ennemis/maudit.tscn" id="23_ennemi"]
 [ext_resource type="PackedScene" uid="uid://cm5q1hq2vh3nj" path="res://acteurs/ennemis/molosse_lave.tscn" id="30_ennemi"]
 [ext_resource type="PackedScene" uid="uid://6vwby6lvcflm" path="res://acteurs/ennemis/pyromancien.tscn" id="31_ennemi"]
@@ -72,7 +73,7 @@ ennemis = Array[PackedScene]([ExtResource("4_ennemi"), ExtResource("5_ennemi"), 
 catalogue_elements = ExtResource("2_elements")
 catalogue_tresors = ExtResource("3_tresors")
 catalogue_sorts = ExtResource("24_sorts")
-coffres = Array[PackedScene]([ExtResource("21_coffre"), ExtResource("22_coffre"), ExtResource("25_coffre"), ExtResource("26_parieur"), ExtResource("27_frere_de_sang"), ExtResource("28_marche_noir"), ExtResource("29_loterie")])
+coffres = Array[PackedScene]([ExtResource("21_coffre"), ExtResource("22_coffre"), ExtResource("25_coffre"), ExtResource("26_parieur"), ExtResource("27_frere_de_sang"), ExtResource("28_marche_noir"), ExtResource("29_loterie"), ExtResource("29_danaides")])
 
 [node name="Fond" type="Control" parent="."]
 anchors_preset = 15

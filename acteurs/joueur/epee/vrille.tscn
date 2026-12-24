@@ -9,4 +9,4 @@ scene_trace = ExtResource("2_scene_trace")
 taille_trace = 2.1
 hauteur_trace = 1.0
 inclinaison = 82.0
-distance_projection = 4.0
+distance_projection = 6.0

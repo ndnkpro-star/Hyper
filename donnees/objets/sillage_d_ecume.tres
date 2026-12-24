@@ -12,5 +12,4 @@ prix = 80
 nom = "Sillage d'écume"
 description = "Un ennemi que tu déplaces (repoussé, attiré ou projeté) laisse une orbe d'eau là où il se tenait."
 couleur = Color(0.7, 1, 0.85, 1)
-couleur = Color(0.7, 1, 0.85, 1)
 icone = "🌊"

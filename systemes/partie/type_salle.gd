@@ -35,6 +35,8 @@ extends Resource
 @export var coffre_en_plus: PackedScene
 ## Un personnage posé au milieu de la salle dès l'arrivée (ex. le Parieur).
 @export var scene_pnj: PackedScene
+## Le Shopper est toujours là (s'il lui reste quelque chose à vendre). Ex. le Repos des Danaïdes.
+@export var avec_shopper: bool = false
 
 @export_group("Tirage")
 ## Chance relative d'être proposé derrière une porte (0 = jamais tiré au hasard).

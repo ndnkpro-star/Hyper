@@ -127,26 +127,23 @@ const META_RAYON: StringName = &"rayon_cible"
 ## Distance parcourue en avant pendant le coup (0 = sur place ; négative = en reculant).
 @export var avancee: float = 0.0
 ## Vitesse de déplacement autorisée pendant l'attaque (0 = immobile, 1 = normale). Pour le héros,
-## jamais moins de 0,5 depuis l'étape 290 (CombatJoueur.DEPLACEMENT_EN_ATTAQUE), sauf Traversée.
+## jamais moins de 0,5 depuis l'étape 290 (CombatJoueur.DEPLACEMENT_EN_ATTAQUE), sauf une ruée.
 @export_range(0.0, 1.0) var facteur_deplacement: float = 0.2
 ## Si coché (joueur) : pendant le coup (phase active), le héros fait un SAUT PÉRILLEUX vers
 ## l'arrière (un tour complet en l'air). Avec une « Avancee » négative, il recule en même temps
 ## (ex. le Parchemin explosif de l'arme de jet).
 @export var saut_perilleux: bool = false
 
-@export_group("Traversée")
-## Si coché : pendant la préparation, le joueur ROULE à travers l'ennemi le plus proche devant lui
-## (invulnérable, il passe à travers les ennemis) et atterrit dans son dos ; puis il se retourne
-## et le coup part vers l'arrière, sur cet ennemi (ex. la Traversée). Pour le joueur.
-## La durée de la roulade = « Duree Preparation ».
-@export var traverse_la_cible: bool = false
-## Distance (m) jusqu'à laquelle un ennemi devant soi peut être traversé.
+@export_group("Traversée et ruée")
+## Distance (m) jusqu'à laquelle un ennemi est visé (Traversée de l'épée, Danse des ombres).
 @export var portee_traversee: float = 5.0
-## Longueur de la roulade (m) quand aucun ennemi n'est devant.
+## Longueur (m) de la roulade quand aucun ennemi n'est devant (Traversée), ou de la ruée (Danse
+## des ombres).
 @export var roulade_sans_cible: float = 3.0
-## Si coché (avec « Traverse La Cible ») : une RUÉE en ligne droite, toujours longue de
-## « Roulade Sans Cible » m, à travers TOUS les ennemis du chemin, sans culbute et sans se
-## retourner à la fin (ex. la Danse des ombres de l'arme de jet).
+## Si coché : pendant la préparation (« Duree Preparation »), une RUÉE en ligne droite, longue de
+## « Roulade Sans Cible » m, à travers TOUS les ennemis du chemin, invulnérable (ex. la Danse des
+## ombres de l'arme de jet). La Traversée de l'épée, elle, est une technique (étape 547 :
+## acteurs/joueur/epee/technique_traversee.gd).
 @export var traverse_tout: bool = false
 ## Un objet planté dans chaque ennemi frôlé par la ruée (une scène ParcheminExplosif : ex. un
 ## kunai d'ombre qui explose). Ses dégâts et son rayon d'explosion sont ceux de cette attaque.

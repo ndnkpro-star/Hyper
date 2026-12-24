@@ -4,7 +4,8 @@
 # soit dans la salle, et lui plante l'épée dans le ventre (100 dégâts).
 # - Le saut se fait pendant la préparation du coup : le héros est placé par la technique (il passe
 #   au-dessus des murs et des ennemis) et rien ne peut le toucher.
-# - Un ennemi encore en plein vol compte aussi : le héros reste en l'air jusqu'à ce qu'il retombe.
+# - Un ennemi encore en plein vol compte aussi : le héros reste en l'air juste assez pour que sa
+#   lame arrive en même temps que lui au sol.
 # - Pendant le saut, l'ennemi visé ne se relève pas.
 # - Personne à terre : rien ne se passe, la spéciale est rendue.
 # Étape 529 (« plus rapide et dynamique ») : il décolle d'un coup dans la poussière, fait un salto
@@ -12,6 +13,10 @@
 # restent derrière lui, et l'impact ouvre un anneau de lumière.
 # Étape 540 : son animation (atelier 3D) attend avec lui, l'épée retournée, si l'ennemi est encore
 # en l'air (sinon il la planterait dans le vide).
+# Étape 547 : une fois lancé, il aboutit TOUJOURS. L'ennemi se relevait (ou vient de se relever) :
+# il retombe à la renverse sous le héros (avant, il finissait de se relever et le héros restait figé
+# en l'air plus d'une seconde). L'ennemi disparaît pendant le saut : un autre à terre prend sa
+# place ; personne d'autre : la spéciale est rendue. Et un LISERÉ doré suit la lame qui plonge.
 class_name TechniqueGrace
 extends TechniqueEpee
 
@@ -28,15 +33,23 @@ extends TechniqueEpee
 @export var arrivee_au_dessus: float = 0.78
 ## Une silhouette dorée derrière lui tous les tant de secondes.
 @export var intervalle_silhouettes: float = 0.045
+## Le liseré du plongeon (une scène TraceLame), sa taille (m), et la part du saut où il part.
+@export var scene_plongeon: PackedScene
+@export var taille_plongeon: float = 2.7
+@export var part_plongeon: float = 0.6
 ## L'effet au sol sous l'ennemi (une scène EffetPonctuel) et sa taille (m).
 @export var scene_impact: PackedScene
 @export var taille_impact: float = 2.2
 
 var cible: Ennemi = null
 var depart: Vector3 = Vector3.ZERO
+# La part du saut où ce trajet a commencé (0, ou plus s'il a changé de cible en route).
+var part_depart: float = 0.0
+var plongeon_trace: bool = false
 var hauteur: float = 0.0
 var sommet: float = 1.7
 var attente: float = 0.0
+var suspendu: bool = false
 var tour: float = 0.0
 var avant_silhouette: float = 0.0
 var frappe: bool = false
@@ -57,14 +70,10 @@ func commencer() -> void:
 	depart = joueur.global_position
 	var chemin := _au_sol(cible.global_position - depart).length()
 	sommet = minf(hauteur_saut + chemin * hauteur_par_metre, hauteur_max)
-	ProjectionEnnemi.tenir_a_terre(cible, attaque.duree_preparation + duree_cloue)
 	joueur.peut_tourner = false
 	joueur.invulnerable = true
 	protege = true
-	joueur.add_collision_exception_with(cible)
-	cible.add_collision_exception_with(joueur)
-	sans_collision = cible
-	tourner_vers(cible.global_position)
+	_viser(cible)
 	EffetPonctuel.creer(scene_impact, lieu_des_effets(), depart, 0.9,
 		ImpactChute.couleur_du_sol(joueur))
 
@@ -74,15 +83,49 @@ func retient_la_recharge() -> bool:
 	return cible == null
 
 
-# L'ennemi à terre le plus proche ; sinon, le plus proche de ceux qui vont y tomber.
+# L'ennemi à terre le plus proche ; sinon, le plus proche de ceux qui vont y tomber ; sinon, de ceux
+# qui viennent tout juste de se relever.
 func _ennemi_a_achever() -> Ennemi:
 	var en_vol: Ennemi = null
+	var debout: Ennemi = null
 	for ennemi in ennemis_autour(joueur.global_position, 1000.0):
 		if ProjectionEnnemi.est_a_terre(ennemi):
 			return ennemi
 		if en_vol == null and ProjectionEnnemi.dans_les_airs(ennemi):
 			en_vol = ennemi
-	return en_vol
+		elif debout == null and ProjectionEnnemi.juste_debout(ennemi):
+			debout = ennemi
+	return en_vol if en_vol != null else debout
+
+
+# C'est lui, sa cible : il reste (ou retombe) à terre jusqu'au coup, et ne le gêne plus.
+func _viser(ennemi: Ennemi) -> void:
+	_rendre_la_collision()
+	cible = ennemi
+	ProjectionEnnemi.recoucher(cible)
+	_tenir_la_cible()
+	joueur.add_collision_exception_with(cible)
+	cible.add_collision_exception_with(joueur)
+	sans_collision = cible
+	tourner_vers(cible.global_position)
+
+
+# Il ne se relèvera pas avant d'être frappé.
+func _tenir_la_cible() -> void:
+	var reste := attaque.duree_preparation - combat.temps_dans_etat
+	ProjectionEnnemi.tenir_a_terre(
+		cible, ProjectionEnnemi.temps_avant_le_sol(cible) + maxf(reste, 0.0) + duree_cloue)
+
+
+# Vaincu (ou parti) avant le coup : un autre ennemi à terre prend sa place.
+func _changer_de_cible(part: float) -> void:
+	var autre := _ennemi_a_achever()
+	if autre == null:
+		cible = null
+		return
+	depart = joueur.global_position
+	part_depart = part
+	_viser(autre)
 
 
 func _physics_process(delta: float) -> void:
@@ -90,17 +133,21 @@ func _physics_process(delta: float) -> void:
 		return
 	if combat.etat != CombatJoueur.Etat.PREPARATION:
 		return
-	if not is_instance_valid(cible) or cible.etat == Ennemi.Etat.MORT:
-		cible = null
 	var duree := attaque.duree_preparation
-	# En haut du saut, il attend que l'ennemi touche le sol.
-	if cible != null and not ProjectionEnnemi.est_a_terre(cible) and attente < attente_max \
-			and combat.temps_dans_etat > duree * 0.5:
+	if not is_instance_valid(cible) or cible.etat == Ennemi.Etat.MORT:
+		_changer_de_cible(combat._progression(duree))
+	# En haut du saut, il attend que l'ennemi soit assez près du sol : ils y arrivent ensemble.
+	var plongeon := duree * 0.5 / combat.vitesse_du_coup()
+	if cible != null and attente < attente_max and combat.temps_dans_etat > duree * 0.5 \
+			and not plongeon_trace and ProjectionEnnemi.temps_avant_le_sol(cible) > plongeon:
 		attente += delta
+		suspendu = true
 		combat.temps_dans_etat = duree * 0.5
 		_figer_le_geste(delta)
-	else:
+	elif suspendu:
+		suspendu = false
 		_reprendre_le_geste()
+		_tenir_la_cible()
 	var part := combat._progression(duree)
 	hauteur = sommet * _courbe_du_saut(part)
 	tour = TAU * smoothstep(0.0, fin_du_salto, part)
@@ -108,12 +155,27 @@ func _physics_process(delta: float) -> void:
 	if cible == null:
 		return
 	var arrivee := _place_sur(cible)
-	var place := depart.lerp(arrivee, smoothstep(0.0, arrivee_au_dessus, part))
+	var au_dessus := maxf(arrivee_au_dessus, minf(part_depart + 0.2, 1.0))
+	var place := depart.lerp(arrivee, smoothstep(part_depart, au_dessus, part))
 	joueur.invulnerable = true
 	joueur.elan = Vector3.ZERO
 	joueur.velocity = Vector3.ZERO
 	joueur.global_position = Vector3(place.x, depart.y, place.z)
 	tourner_vers(cible.global_position)
+	if not plongeon_trace and part >= part_plongeon:
+		plongeon_trace = true
+		_tracer_le_plongeon(arrivee)
+
+
+# Le liseré : un grand croissant doré qui suit la lame, de derrière sa tête jusqu'au sol, là où il
+# va retomber.
+func _tracer_le_plongeon(arrivee: Vector3) -> void:
+	if scene_plongeon == null:
+		return
+	var devant := _au_sol(joueur.direction_regard()).normalized()
+	var haut := _haut_de_la_trace(devant)
+	TraceLame.poser(scene_plongeon, lieu_des_effets(), arrivee + Vector3.UP * hauteur_trace,
+		Basis(devant, haut, devant.cross(haut)), taille_plongeon * combat._echelle_zone(), couleur())
 
 
 # Son animation s'arrête sur l'image du moment (« delta » : ce temps d'attente ne compte pas dans
@@ -169,6 +231,8 @@ func frapper() -> void:
 	hauteur = 0.0
 	tour = 0.0
 	if not is_instance_valid(cible) or cible.etat == Ennemi.Etat.MORT:
+		# Plus personne à achever : la spéciale n'est pas perdue.
+		combat._rendre_la_speciale()
 		return
 	joueur.reset_physics_interpolation()
 	ProjectionEnnemi.plaquer(cible)
@@ -204,6 +268,11 @@ func terminer() -> void:
 		rendre_vulnerable()
 		protege = false
 		joueur.reset_physics_interpolation()
+	_rendre_la_collision()
+
+
+# Le héros et sa cible se cognent de nouveau.
+func _rendre_la_collision() -> void:
 	if is_instance_valid(sans_collision):
 		joueur.remove_collision_exception_with(sans_collision)
 		sans_collision.remove_collision_exception_with(joueur)

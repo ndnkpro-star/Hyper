@@ -41,6 +41,9 @@ const COULEUR_NEUTRE: Color = Color(0.95, 0.88, 0.65)
 ## « OU cet élément » (vide = aucun) : le plus haut des deux niveaux compte (étape 428).
 ## Ex. The Loved 2 : Feu OU Eau niveau 10.
 @export var autre_element_des_bonus_requis: Element
+## « ET cet élément » (vide = aucun) : lui aussi doit avoir atteint ce niveau (étape 548).
+## Ex. Kirin 2 : Eau ET Foudre niveau 9.
+@export var element_aussi_requis: Element
 ## Ce bonus n'est proposé qu'à partir de ce niveau de l'élément NEUTRE (0 = aucun).
 ## Le niveau neutre = le nombre de cartes neutres prises (voir niveau_neutre). Ex. Buddy : 7.
 @export var niveau_neutre_requis: int = 0
@@ -109,6 +112,9 @@ func prerequis_remplis(joueur: Joueur) -> bool:
 			niveau = maxi(niveau, niveau_element(joueur, autre_element_des_bonus_requis))
 		if niveau < nombre_bonus_element_requis:
 			return false
+	if element_aussi_requis != null \
+			and niveau_element(joueur, element_aussi_requis) < nombre_bonus_element_requis:
+		return false
 	if niveau_neutre(joueur) < niveau_neutre_requis:
 		return false
 	# Incompatible avec un bonus déjà pris (dans un sens ou dans l'autre) : il faut choisir.
@@ -188,10 +194,12 @@ func texte_prerequis() -> String:
 			texte += " × %d" % prises_requises
 		morceaux.append(texte)
 	if element_des_bonus_requis != null and nombre_bonus_element_requis > 0:
-		# Ex. « 💧 Eau niveau 5 », « 🔥 Feu ou 💧 Eau niveau 10 ».
+		# Ex. « 💧 Eau niveau 5 », « 🔥 Feu ou 💧 Eau niveau 10 », « 💧 Eau et ⚡ Foudre niveau 9 ».
 		var element := element_des_bonus_requis.nom_avec_icone()
 		if autre_element_des_bonus_requis != null:
 			element += " ou " + autre_element_des_bonus_requis.nom_avec_icone()
+		if element_aussi_requis != null:
+			element += " et " + element_aussi_requis.nom_avec_icone()
 		morceaux.append("%s niveau %d" % [element, nombre_bonus_element_requis])
 	if niveau_neutre_requis > 0:
 		# Ex. « ⭐ Neutre niveau 7 ».

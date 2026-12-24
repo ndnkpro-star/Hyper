@@ -12,6 +12,8 @@
 # Étape 520 (demande du 24/12/2026) : un ennemi ÉTOURDI tombe à terre lui aussi : il BASCULE sur
 # place (tomber()), et reste couché tant que dure son étourdissement. Projeté puis étourdi, pareil.
 # « tenu » : le héros le garde au sol (Coup de grâce de l'épée, Foo fighter du Taijutsu).
+# Étape 547 : tant qu'il n'est pas debout, il est encore « à terre » ; visé par le Coup de grâce
+# pendant qu'il se relève (ou juste après), il retombe à la renverse (recoucher()).
 # Le dessin de l'ennemi (son modèle 3D, sinon sa forme simple) est rangé dans un nœud « pivot » :
 # c'est lui qu'on penche et qu'on soulève. Les autres animations de l'ennemi (recul des coups,
 # flottement d'un fantôme...) continuent à l'intérieur, sans se gêner.
@@ -123,21 +125,37 @@ func tomber(nouveau_sens: Vector3) -> void:
 	_pose_tenue = false
 
 
-# Plaqué au sol sur-le-champ, même en plein vol (le Coup de grâce le cloue par terre).
+# Il se relevait, ou venait de se relever : il retombe à la renverse, comme il était tombé.
+func recoucher() -> void:
+	if not vaincu:
+		tomber(sens)
+
+
+# Plaqué au sol sur-le-champ, en plein vol ou en se relevant (le Coup de grâce le cloue par terre).
 func plaquer() -> void:
-	if phase == Phase.VOL or phase == Phase.MUR or phase == Phase.BASCULE:
+	if phase in [Phase.VOL, Phase.MUR, Phase.BASCULE, Phase.RELEVE]:
 		_s_ecraser(FORCE_BASCULE)
 
 
-# Est-il à terre (couché, ou presque) ? C'est là que le Coup de grâce peut le frapper.
+# Le temps (s) avant qu'il touche le sol (0 : il y est déjà, ou il est debout).
+func temps_avant_le_sol() -> float:
+	match phase:
+		Phase.VOL:
+			return maxf(duree_vol - temps, 0.0)
+		Phase.MUR:
+			return maxf(DUREE_MUR - temps, 0.0)
+		Phase.BASCULE:
+			return maxf(DUREE_BASCULE - temps, 0.0)
+	return 0.0
+
+
+# Est-il à terre (couché, ou pas encore debout) ? C'est là que le Coup de grâce peut le frapper.
 func est_a_terre() -> bool:
 	match phase:
-		Phase.REBOND, Phase.AU_SOL:
+		Phase.REBOND, Phase.AU_SOL, Phase.RELEVE:
 			return true
 		Phase.BASCULE:
 			return temps >= DUREE_BASCULE * 0.6
-		Phase.RELEVE:
-			return temps <= DUREE_RELEVE * 0.5
 	return false
 
 

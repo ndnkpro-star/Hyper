@@ -146,7 +146,7 @@ func _duree_invulnerable() -> float:
 
 
 # Après la roulade : le reste de l'invulnérabilité s'écoule, puis on redevient vulnérable
-# (sauf si une Traversée, qui rend aussi invulnérable, a commencé entre-temps).
+# (sauf si une ruée (Danse des ombres), qui rend aussi invulnérable, a commencé entre-temps).
 func _finir_l_invulnerabilite(delta: float) -> void:
 	if invulnerabilite_apres <= 0.0 or en_cours:
 		return

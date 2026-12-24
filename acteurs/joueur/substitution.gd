@@ -17,6 +17,8 @@ extends RefCounted
 const HAUTEUR_FUMEE: float = 0.9
 # Sans ennemi qui l'a frappé (ex. en coop), on cherche l'ennemi le plus proche jusqu'à tant de m.
 const PORTEE_RECHERCHE: float = 12.0
+# Il réapparaît à cette distance (m) derrière le bord de l'ennemi.
+const DISTANCE_DERRIERE: float = 0.9
 const COULEUR_TEXTE: Color = Color(1.0, 0.85, 0.55)
 const COULEUR_SOIN: Color = Color(0.35, 1.0, 0.55)
 
@@ -116,7 +118,7 @@ static func _reapparaitre_derriere(joueur: Joueur, attaquant: Node3D, impact: Ve
 	if sens.length() < 0.05:
 		sens = joueur.direction_regard()
 	sens = sens.normalized()
-	var ecart := ChocsPhysiques.rayon(attaquant) + CombatJoueur.DISTANCE_DERRIERE
+	var ecart := ChocsPhysiques.rayon(attaquant) + DISTANCE_DERRIERE
 	var point := attaquant.global_position + sens * ecart
 	var carte := joueur.get_world_3d().navigation_map
 	if not NavigationServer3D.map_get_regions(carte).is_empty():

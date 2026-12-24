@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ObjetChuteGoutte" format=3 uid="uid://m5xf5d61uomj"]
+
+[ext_resource type="Script" uid="uid://dwduwtu05rtx0" path="res://systemes/objets/objet_chute_goutte.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bak0drucnkglq" path="res://donnees/elements/eau.tres" id="f_famille"]
+
+[resource]
+script = ExtResource("1_script")
+gouttes_pour_une_chute = 20
+recharge = 20.0
+duree_a_terre = 1.2
+duree_boss = 2.0
+famille = ExtResource("f_famille")
+prix = 90
+nom = "Jarre des Danaïdes"
+description = "Après 20 gouttes d'eau lancées, la suivante met l'ennemi à terre. Un boss tombe à la 20e goutte reçue. Recharge : 20 s."
+couleur = Color(0.3, 0.6, 1, 1)
+icone = "🏺"
