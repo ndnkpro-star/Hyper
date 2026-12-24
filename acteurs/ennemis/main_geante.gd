@@ -58,6 +58,12 @@ const BOUT_DU_POUCE := Vector2(1.0, 1.0)
 const DISTANCE_RODE: float = 5.6
 const DISTANCE_PICHENETTE: float = 5.0
 const RAYON_TOUCHABLE: float = 1.7
+## Elle cache le héros s'il est à moins de tant de mètres (de côté ; derrière elle ; devant).
+const CACHE_DE_COTE: float = 3.0
+const CACHE_AU_NORD: float = 4.2
+const CACHE_AU_SUD: float = 0.9
+## Le voile d'alerte, léger : on doit toujours voir si c'est la blanche ou la noire.
+const FORCE_ALERTE: float = 0.2
 
 @export var modele_noir: DescriptionModele
 @export_group("Ses coups")
@@ -110,6 +116,7 @@ var prise: BoneAttachment3D = null
 var zone: FrappePiece = null
 var visee: Vector3 = Vector3.ZERO
 var relevement: Relevement = null
+var transparence: CorpsTransparent = null
 
 
 func _ready() -> void:
@@ -134,6 +141,7 @@ func _ready() -> void:
 		prise = BoneAttachment3D.new()
 		prise.bone_name = "prise"
 		squelettes[0].add_child(prise)
+	transparence = CorpsTransparent.new(modele_anime)
 
 
 # --- Ce qu'elle encaisse ------------------------------------------------------------------
@@ -682,6 +690,22 @@ func _animer_modele(teinte: Color) -> void:
 	super(teinte)
 	if est_tombee():
 		modele_anime.jouer_en_boucle("Sonnee", 2.0, 0.2)
+	if etat == Etat.PREPARATION and temps_flash <= 0.0:
+		var part := temps_dans_etat / maxf(attaque_en_cours.duree_preparation, 0.01)
+		modele_anime.voiler(Color(COULEUR_ALERTE, FORCE_ALERTE * clampf(part, 0.0, 1.0)))
+	if transparence != null:
+		transparence.cacher(etat != Etat.MORT and temps_apparition <= 0.0 and _cache_le_heros())
+
+
+# La caméra regarde depuis le sud (les z positifs) et d'en haut : plus la main est haute, plus elle
+# cache ce qui est au nord d'elle.
+func _cache_le_heros() -> bool:
+	var heros := get_tree().get_first_node_in_group(GROUPE_CIBLES) as Node3D
+	if heros == null:
+		return false
+	var ecart := heros.global_position - global_position
+	return ecart.z > -CACHE_AU_NORD * clampf(hauteur / HAUTEUR_REPOS, 0.6, 1.3) \
+		and ecart.z < CACHE_AU_SUD and absf(ecart.x) < CACHE_DE_COTE
 
 
 ## Le boss est vaincu : les deux mains meurent ensemble. (Elles n'ont pas de vie à elles : rien
@@ -700,6 +724,8 @@ func s_effondrer() -> void:
 	vitesse_hauteur = 3.2
 	disparition = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	disparition.tween_interval(2.4)
+	if transparence != null:
+		transparence.cacher(false)
 	if modele_anime != null:
 		modele_anime.voiler(Color.TRANSPARENT)
 		modele_anime.mourir()

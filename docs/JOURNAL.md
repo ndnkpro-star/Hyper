@@ -8111,3 +8111,29 @@ remplacent mes marionnettes. Leurs animations montrent ce qu'ils perdent : le bo
 2. F5 → hub → **salle d'essai** → pupitre → **visiter un monde** → **l'Échiquier**.
 3. Frappe un Pion avec une attaque **chargée** : son bouclier s'envole et tombe derrière lui.
 4. Avec l'épée, étourdis ou projette un ennemi, puis enchaîne deux **Coups de grâce** : le bouton revient en 2 s.
+
+## Étapes 526 à 528 : les deux boss de l'Échiquier, et sa place dans la partie (24/12/2026)
+
+**Ce qu'on a fait** : l'atelier 3D a livré les deux boss ; les voici avec leur combat. Les **Deux Mains** jouent aux échecs avec des pièces géantes ;
+**Gambit** est une boîte d'échecs vivante qui a mangé le Roi. L'Échiquier est maintenant un vrai monde de la partie : le 3e monde est la Crypte
+ou l'Échiquier, tiré au hasard à chaque partie.
+
+**Notions apprises**
+- **Un chef invisible** : les Deux Mains, c'est trois personnages. Un « chef » qu'on ne voit pas porte la vie et décide ; chaque main lui transmet
+  les coups qu'elle reçoit (`points_de_vie.relais`). On évite ainsi deux barres de vie à tenir d'accord.
+- **Une main gauche faite avec la droite** : le modèle n'existe qu'une fois. L'échelle -1 sur un axe le retourne, comme dans un miroir.
+- **Séparer les règles et l'image** : `gambit.gd` sait qui a mal et quand ; `corps_gambit.gd` ouvre la gueule, tord la langue et plie les pattes. On
+  peut changer l'un sans casser l'autre.
+- **Un monde « jumeau »** : la fiche de la Crypte cite celle de l'Échiquier (`Monde.jumeau`). La partie tire à pile ou face au départ. C'est
+  un **chemin** écrit en texte et non une fiche : le jeu ne charge l'Échiquier que s'il est tiré.
+- **Un très grand ennemi cache le héros** : quand il passe devant la caméra, il devient transparent (`CorpsTransparent`).
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot (attends la fin de l'importation).
+2. F5 → hub → **salle d'essai** → pupitre → liste des ennemis → **Les Deux Mains**, puis **Gambit, la boîte affamée**. (« Invincible : oui » aide.)
+3. Les Deux Mains : attends qu'une main **tienne une pièce**, et donne-lui une attaque **chargée** : elle la lâche et s'ouvre, sonnée 3 s.
+4. Fais descendre leur vie à la moitié : elles se rassemblent, puis soulèvent la salle. Tout glisse ! Une attaque chargée sur une main arrête tout.
+5. Gambit : fermée, tes coups font « Bloqué ». Une **chargée** la force. Ouverte, frappe-la **de face** : les dégâts doublent (« Le Roi ! »).
+6. Mets un pion entre elle et toi quand sa langue part : c'est lui qu'elle avale.
+7. À la moitié de sa vie, elle devient un **livre** : va du côté qui n'est pas rouge, puis change de côté.
+8. En partie : lance plusieurs parties. Après le Glacier, tu arrives tantôt dans la Crypte, tantôt à l'Échiquier.

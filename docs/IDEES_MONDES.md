@@ -185,7 +185,7 @@ Le Banquier (un automate géant dont le bouclier était la porte de son ventre-c
 réserve** pour un autre personnage : le chapeau qui tombe pendant la colère, les pièces géantes qui pleuvent, l'ennemi qui plante sa porte pour s'abriter.
 
 ## Deux nouveaux mondes : l'Échiquier et le Lac noir (demandes du 24/12/2026)
-**L'Échiquier est en construction (étape 509 et suivantes ; son décor est complet, fait par l'atelier 3D, étape 515) ; le Lac noir n'est pas codé.** Les chiffres sont des points de départ. Page à lire et à cocher : « Deux nouveaux mondes ». Croquis dans
+**L'Échiquier est dans le jeu, complet (étapes 509 à 528) ; le Lac noir n'est pas codé.** Les chiffres sont des points de départ. Page à lire et à cocher : « Deux nouveaux mondes ». Croquis dans
 `docs/croquis/` : `echiquier_arene.jpg` (script `echiquier_arene.py`), `lac_noir.jpg` (`lac_noir.py`), `lac_noir_reflet.jpg` (`lac_noir_reflet.py`), `dimensions.jpg` (`dimensions.py`),
 `univers_connus.jpg` (`univers_connus.py`) ; anciennes versions : `echiquier_ruines.jpg`, `mondes_nouveaux_idees.jpg`.
 
@@ -219,8 +219,8 @@ réserve** pour un autre personnage : le chapeau qui tombe pendant la colère, l
 - **Retirés par la personne** : le Lancier (cavalier blanc), la Championne (reine blanche), le Rétiaire (fou noir). L'Hydre des cavaliers
   n'a pas été choisie.
 - **« Pour le monde de l'échiquier tout est bon »** (24/12/2026) : compris comme l'accord sur les deux conseils. Le Destrier **saute aussi en L**,
-  par-dessus murs et pions. Placement **A, au tirage** : le 3e monde de la partie est la Crypte ou l'Échiquier (à brancher quand le monde est
-  complet, boss compris ; en attendant, on le visite depuis la salle d'essai).
+  par-dessus murs et pions. Placement **A, au tirage** : le 3e monde de la partie est la Crypte ou l'Échiquier (fait à
+  l'étape 528 ; règles exactes des boss et du tirage : `docs/DESIGN.md`).
 
 ### Le Lac noir (CHOISI : « le 4e monde que tu proposes est parfait, partons dessus »)
 Demande : un monde « alternatif », comme l'ultime de Mordekaiser, les Chemins de l'Attaque des Titans, la dimension d'Obito et Kakashi.

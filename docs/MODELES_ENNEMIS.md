@@ -1,7 +1,7 @@
 # Commande de modèles pour l'atelier 3D : les ennemis de l'Horlogerie et du Cirque (22/12/2026)
 
-> ♟ **À FAIRE : la commande n° 3, les ennemis et les deux boss de l'Échiquier** (tout en bas de cette page, 24/12/2026).
-> La commande n° 1 (l'Horlogerie et le Cirque) et la n° 2 (la Veuve de minuit) sont livrées.
+> ✅ **Tout est livré** : la commande n° 1 (l'Horlogerie et le Cirque), la n° 2 (la Veuve de minuit), et la n° 3 (les ennemis et les
+> deux boss de l'Échiquier, dans le jeu depuis les étapes 525 à 527, le 24/12/2026).
 
 > ✅ **Livrés et dans le jeu le 23/12/2026** (étapes 480 à 483) : les 10 ennemis, plus un onzième demandé par la personne, le
 > **Diable en boîte** (Cirque). Le **Planétaire** (un magicien) remplace l'Arbalétrier, mis de côté ; le Lanceur de couteaux est
@@ -161,7 +161,7 @@ sa mort (les pattes se recroquevillent), la transparence quand elle cache le hé
 
 ---
 
-# Commande n° 3 : les ennemis et les deux boss de l'Échiquier (24/12/2026)
+# Commande n° 3 : les ennemis et les deux boss de l'Échiquier (24/12/2026) : LIVRÉE
 
 > Tout est **validé par la personne** (« Les ennemis pour le monde des échecs sont somptueux. Tout est top »). **Les croquis sont la référence** :
 > `docs/croquis/echiquier_arene.jpg`, et leur script `docs/croquis/echiquier_arene.py`, écrit avec la `Piece` de l'atelier : chaque ennemi y est une

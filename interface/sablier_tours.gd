@@ -89,9 +89,10 @@ func _se_placer() -> void:
 
 
 func _un_boss_a_sa_barre() -> bool:
-	for noeud in get_tree().get_nodes_in_group(&"ennemis"):
-		if noeud is Boss and BarreBoss.montre_le_boss(noeud as Ennemi):
-			return true
+	for groupe: StringName in [BarreBoss.GROUPE, &"ennemis"]:
+		for noeud in get_tree().get_nodes_in_group(groupe):
+			if noeud is Boss and BarreBoss.montre_le_boss(noeud as Ennemi):
+				return true
 	return false
 
 

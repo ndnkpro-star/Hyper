@@ -173,7 +173,7 @@ func _ready() -> void:
 		type_antichambre = null
 		en_visite = true
 		Jeu.monde_visite = null
-	else:
+	elif not Reseau.en_coop() and OS.get_cmdline_user_args().is_empty():
 		_tirer_les_jumeaux()
 	Statistiques.commencer(mondes[0].nombre_salles)
 	rideau = Rideau.new()
@@ -183,11 +183,9 @@ func _ready() -> void:
 
 
 # Un monde a parfois un JUMEAU (étape 528 : l'Échiquier, celui de la Crypte) : à chaque partie, on
-# tire lequel des deux on va traverser. Jamais en coop (l'Échiquier n'y est pas prêt), ni pendant
-# les essais de GitHub (ils passent toujours par les mêmes mondes).
+# tire lequel des deux on va traverser. Appelé au début d'une partie, sauf en coop (l'Échiquier n'y
+# est pas prêt) et pendant les essais de GitHub (ils passent toujours par les mêmes mondes).
 func _tirer_les_jumeaux() -> void:
-	if Reseau.en_coop() or not OS.get_cmdline_user_args().is_empty():
-		return
 	# (Une nouvelle liste : celle de la scène ne doit pas changer.)
 	var liste: Array[Monde] = []
 	for un_monde in mondes:

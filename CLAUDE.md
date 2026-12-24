@@ -1270,8 +1270,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   règle : `systemes/verification/essai_veuve.gd` (lignes « VERIF Veuve ») ; photos : `-- --photos --veuve` (`photos_veuve.gd`).
   Pas de coop dans ces mondes. Banc d'essai : `essai_ennemis.gd` joue chaque ennemi du monde (lignes « ENNEMI », photos `N-ennemi-*`).
   Commandes à l'atelier : 3e partie de `docs/MODELES_DECORS.md` et `docs/MODELES_ENNEMIS.md`.
-- L'Échiquier (étapes 509 et 515 ; EN CONSTRUCTION : `Jeu.MONDES_EN_ESSAI`, visité depuis le pupitre, pas dans une partie ; décisions dans
-  `docs/IDEES_MONDES.md`) : `ConstructeurEchiquier extends ConstructeurPleinAir` (chemins, trous d'obus, `SolEchiquier` = tout le damier en UNE forme,
+- L'Échiquier (étapes 509 à 528, règles dans DESIGN.md, histoire dans `docs/IDEES_MONDES.md`) = JUMEAU de la Crypte : `Monde.jumeau` (un CHEMIN),
+  tiré par `partie._tirer_les_jumeaux()` (une chance sur deux ; jamais en coop ni pendant les essais de GitHub) ; `Jeu.MONDES_JUMEAUX` = la liste pour Zango,
+  le pupitre et les essais.
+  `ConstructeurEchiquier extends ConstructeurPleinAir` (chemins, trous d'obus, `SolEchiquier` = tout le damier en UNE forme,
   sous les ronds rouges des attaques), `GrandDecorEchiquier` (repère posé d'après sa boîte `boite_de`, étendards, horizon). Ses 39 pièces =
   `modeles/decors/decor_echiquier.glb`, faites par l'atelier 3D (étape 515) : ne pas les refaire ici. `energie_soleil` 0,35 : ses murs sont presque blancs.
   RÈGLE (étape 510) : `RegleTours` → `TourDeJeu` (`niveaux/commun/tour_de_jeu.gd`, `TourDeJeu.de(noeud)`, `rejouer(camp, temps)`) + `SablierTours` ; `Camp`
@@ -1282,6 +1284,14 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Modèles de l'atelier 3D (étape 525, réglages dans leurs `FICHE.md`) : `DescriptionModele.moments_du_coup` = { animation : moment où elle porte } quand
   un ennemi a plusieurs attaques ; leurs animations `Brise` / `Tombe` / `Chute` montrent elles-mêmes l'objet perdu par terre : ne le cacher qu'à la fin
   (`bouclier_a_terre`, `etendard_a_terre`, `Cesar._laisser_la_litiere()`). Pas de coop.
+  BOSS (`donnees/salles/echiquier/boss.tres`) : les Deux Mains (étape 526) = `DeuxMains extends Boss` (le CHEF : invisible, intouchable, pas dans le groupe `ennemis`,
+  porte la vie ; `Boss.compte_comme_boss` ; le plateau = `PlateauIncline` + `PieceGlissante` + `CameraSuiveuse.pencher`) + 2 `MainGeante extends Ennemi` (la noire = la
+  blanche en échelle -1 ; `Geste`, `obeir(ordre...)`, vie relayée au chef ; couche de collision `Projectile.COUCHE_DES_MAINS` : à ajouter au masque de toute
+  nouvelle Area3D qui doit toucher les ennemis). Pièces géantes : `FormesEchecs` (formes faites en code), `FrappePiece` (zone CERCLE / CROIX / COULOIR), `PieceGeante`.
+  Gambit (étape 527) = `Gambit extends Boss` (les RÈGLES : `Geste`, `programme`, `ouverte`, `est_protege()`, × 2 de face) + `CorpsGambit` (l'IMAGE) ;
+  `PionCrache`, `PageEchiquier extends FrappeAuSol`. Faire apparaître un pion : `PieceEchecs.appeler_un_pion(boss, scene, camp, point)` (static).
+  Très grand ennemi qui cache le héros : `CorpsTransparent` (`systemes/visuel/corps_transparent.gd`, `cacher(oui)`). Essais et photos : `-- --photos --echecs`
+  (`photos_echecs.gd`) et `--gambit` (`photos_gambit.gd`).
 - Personnages du hub en 3D (étape 479) : `ModelePnj` (`acteurs/pnj/modele_pnj.gd`) pose la fiche d'une tenue sur un PNJ et le tourne vers le
   héros proche. Photos de toutes les tenues : `-- --photos --tenues` (`systemes/verification/photos_tenues.gd`, workflow `photos.yml`).
 - Héros touché (étape 484) : `EffetTouche` (`interface/effet_touche.gd` + `.gdshader`, 1er nœud du HUD, donc sous le reste), branché sur

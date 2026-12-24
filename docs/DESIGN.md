@@ -2203,6 +2203,30 @@ héros :
   | **Acrobates** (25) | 2 × 54 | Toujours par deux. L'un saute sur l'autre (blessé sous 70 %, ou après 8 s) : porteur × 0,55, « Double culbute » (16) ; celui du haut est intouchable et jette des balles (8). | Chargée, spéciale, projection ou étourdissement : séparés et sonnés 1,2 s. |
   | **Diable en boîte** (étape 483) | 95 | **Fermé, protégé** : il s'approche, rien ne le blesse. À 2 m, « Bouh ! » : il **surgit**, donne 1 ou 2 coups de tête (16), puis se referme (« Il surgit pour frapper », choix de la personne). | Le frapper quand il est **ouvert**, ou briser sa boîte (chargée, spéciale) : dégâts, Groggy, et il reste ouvert 10 s. |
 
+  **L'Échiquier** (étapes 509 à 528, tout validé par la personne le 24/12/2026 ; histoire et décors : `docs/IDEES_MONDES.md`).
+  - **Sa place** (« Placement A ») : le **3e monde** est la Crypte **ou** l'Échiquier, **une chance sur deux** à chaque partie. En coop, toujours la
+    Crypte (l'Échiquier n'y est pas prêt). Mêmes chiffres que la Crypte : 9 salles, première salle = fontaine, expérience × 2 ; PV des ennemis **× 1,8**
+    (au lieu de 2 : la moitié du temps ils attendent leur tour, mais ils sont plus nombreux à se protéger). Choix de Claude, à régler en jouant.
+  - **Sa règle : chacun son tour** (8 s). Le camp qui attend reçoit + 30 % de dégâts.
+  - **Ses deux boss**, un tiré au sort, 6 400 PV chacun (entre la Dame aux Cierges et le Vampire).
+
+  | Les Deux Mains | Ce qui se passe | La réponse du héros |
+  |---|---|---|
+  | Une vie pour deux | Une main blanche, une noire ; chacune joue au tour de son camp. | Frapper celle qui attend (+ 30 %). |
+  | Pièce géante | Tour = croix, Fou = diagonales, Pion = rond (un vrai pion en sort), Dame = rond puis onde de choc. Zone rouge avant. En colère : 20 % plus vite, et deux poings de suite. | Sortir de la zone. La pièce reste plantée quelques secondes : elle peut arrêter une autre attaque. |
+  | Main qui tient une pièce | Protégée (« Bloqué »). | Chargée ou spéciale : elle lâche tout, **sonnée 3 s, dégâts × 1,5**, à terre pour le Coup de grâce. |
+  | Pouce baissé / levé | Le poing s'écrase sur le héros / un pion de son camp se relève (2 au plus par main). | Bouger au dernier moment / la frapper pendant l'appel. |
+  | Pichenette | Un doigt envoie le héros au loin (bande rouge). | Sortir de la bande. |
+  | Le plateau (colère, à 50 %) | Elles soulèvent le bord de la salle : tout glisse vers le bas de l'écran, des pièces dévalent (une sur deux vise le héros). | Un gros coup sur une main le fait retomber. |
+
+  | Gambit, la boîte affamée | Ce qui se passe | La réponse du héros |
+  |---|---|---|
+  | Fermée | Protégée. Elle bondit sur le héros (rond rouge) et écrase aussi les pions. | Chargée ou spéciale : **forcée**, groggy 3 s. |
+  | Ouverte | Vulnérable. De **face**, on touche le Roi qu'elle a avalé : **dégâts × 2**. | Se mettre en face... là où part la langue. |
+  | La langue (10) puis la morsure (24) | Elle attrape le héros, le ramène et le mord. | De côté, ou **un pion entre les deux** : elle l'avale et le recrache. |
+  | Le crachat | Des pions géants en cloche ; un vrai pion sort de chacun (noir, puis blanc). | Garder un pion **blanc** : au tour des blancs, elle l'attend gueule ouverte tout le tour (sinon 2,5 s). |
+  | Le livre (colère, à 50 %) | Au centre, ouverte à plat, une page géante s'abat sur une moitié du sol, puis sur l'autre (34). Point faible offert (× 2). | Changer de côté entre les deux pages. |
+
 ---
 
 ## À décider

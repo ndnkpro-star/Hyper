@@ -578,8 +578,16 @@ func _ouvrir_les_mondes_a_part(partie: Node) -> void:
 
 
 # Le jumeau d'un monde (étape 528 : l'Échiquier, celui de la Crypte), juste après lui : la traversée
-# passe par les deux, alors qu'une vraie partie n'en garde qu'un.
+# passe par les deux, alors qu'une vraie partie n'en garde qu'un. D'abord, 40 tirages comme au début
+# d'une partie : à peu près la moitié avec l'Échiquier.
 func _ajouter_les_jumeaux(partie: Node) -> void:
+	var normaux: Array = partie.get("mondes")
+	var echangees := 0
+	for tirage in 40:
+		partie.call("_tirer_les_jumeaux")
+		echangees += int(partie.get("mondes") != normaux)
+		partie.set("mondes", normaux)
+	printerr("VERIF jumeaux : ", echangees, " parties sur 40 avec l'Échiquier")
 	var liste: Array = (partie.get("mondes") as Array).duplicate()
 	for monde: Resource in partie.get("mondes"):
 		var jumeau := str(monde.get("jumeau"))

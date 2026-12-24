@@ -398,7 +398,9 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 510 : sa règle, « chacun son tour ».
   - [x] Étapes 511 à 514 : ses six ennemis (Pion, Tour, Augure, Destrier, Impératrice, César).
   - [x] Étape 525 : leurs vrais modèles, faits par l'atelier 3D.
-  - [ ] Ses deux boss (les Deux Mains, Gambit), puis sa place dans la partie (3e monde, tiré au sort avec la Crypte).
+  - [x] Étape 526 : son 1er boss, **les Deux Mains** (modèle de l'atelier 3D ; pièces géantes, pouces, plateau qui penche).
+  - [x] Étape 527 : son 2e boss, **Gambit, la boîte affamée** (modèle de l'atelier 3D ; gueule, langue, pions crachés, le livre).
+  - [x] Étape 528 : sa place dans la partie : le 3e monde est la Crypte ou l'Échiquier, au hasard.
   - [ ] Leur difficulté (à régler en jouant) et la coop.
   - [x] Étape 517 : l'expérience à la fin de la salle, ralenti final de 1 s, dégâts à la couleur de l'élément, réglages (Aimant brutal, Pied volant, Ruée d'orage...).
   - [x] Étape 524 : le Coup de grâce se recharge en 2 s.
