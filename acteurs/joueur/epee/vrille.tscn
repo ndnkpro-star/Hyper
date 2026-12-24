@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://co6ttje7lamsx"]
+
+[ext_resource type="Script" uid="uid://bniqt6fu6csd8" path="res://acteurs/joueur/epee/technique_vrille.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://s5ts5b4w47k6" path="res://acteurs/effets/sorts/trace_vrille.tscn" id="2_scene_trace"]
+
+[node name="Vrille" type="Node3D"]
+script = ExtResource("1_script")
+scene_trace = ExtResource("2_scene_trace")
+taille_trace = 2.1
+hauteur_trace = 1.0
+inclinaison = 82.0
+distance_projection = 4.0

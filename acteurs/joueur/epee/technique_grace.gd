@@ -7,6 +7,9 @@
 # - Un ennemi encore en plein vol compte aussi : le héros reste en l'air jusqu'à ce qu'il retombe.
 # - Pendant le saut, l'ennemi visé ne se relève pas.
 # - Personne à terre : rien ne se passe, la spéciale est rendue.
+# Étape 529 (« plus rapide et dynamique ») : il décolle d'un coup dans la poussière, fait un salto
+# en montant, se suspend un court instant, puis PLONGE lame la première ; des silhouettes dorées
+# restent derrière lui, et l'impact ouvre un anneau de lumière.
 class_name TechniqueGrace
 extends TechniqueEpee
 
@@ -18,6 +21,11 @@ extends TechniqueEpee
 @export var attente_max: float = 1.4
 ## L'ennemi reste cloué au sol après le coup (s).
 @export var duree_cloue: float = 0.35
+## Le salto finit à cette part du saut ; au-dessus de sa cible à celle-ci.
+@export var fin_du_salto: float = 0.48
+@export var arrivee_au_dessus: float = 0.78
+## Une silhouette dorée derrière lui tous les tant de secondes.
+@export var intervalle_silhouettes: float = 0.045
 ## L'effet au sol sous l'ennemi (une scène EffetPonctuel) et sa taille (m).
 @export var scene_impact: PackedScene
 @export var taille_impact: float = 2.2
@@ -27,6 +35,8 @@ var depart: Vector3 = Vector3.ZERO
 var hauteur: float = 0.0
 var sommet: float = 1.7
 var attente: float = 0.0
+var tour: float = 0.0
+var avant_silhouette: float = 0.0
 var frappe: bool = false
 # Ce que la technique change, à rendre à la fin.
 var protege: bool = false
@@ -51,6 +61,8 @@ func commencer() -> void:
 	cible.add_collision_exception_with(joueur)
 	sans_collision = cible
 	tourner_vers(cible.global_position)
+	EffetPonctuel.creer(scene_impact, lieu_des_effets(), depart, 0.9,
+		ImpactChute.couleur_du_sol(joueur))
 
 
 # Sans cible, la recharge ne part pas.
@@ -83,16 +95,34 @@ func _physics_process(delta: float) -> void:
 		attente += delta
 		combat.temps_dans_etat = duree * 0.5
 	var part := combat._progression(duree)
-	hauteur = sommet * (1.0 - pow(absf(2.0 * part - 1.0), 1.7))
+	hauteur = sommet * _courbe_du_saut(part)
+	tour = TAU * smoothstep(0.0, fin_du_salto, part)
+	_laisser_une_silhouette(delta)
 	if cible == null:
 		return
 	var arrivee := _place_sur(cible)
-	var place := depart.lerp(arrivee, smoothstep(0.0, 0.95, part))
+	var place := depart.lerp(arrivee, smoothstep(0.0, arrivee_au_dessus, part))
 	joueur.invulnerable = true
 	joueur.elan = Vector3.ZERO
 	joueur.velocity = Vector3.ZERO
 	joueur.global_position = Vector3(place.x, depart.y, place.z)
 	tourner_vers(cible.global_position)
+
+
+# Il monte très vite, ralentit en haut, puis plonge de plus en plus vite (0 = au sol, 1 = en haut).
+func _courbe_du_saut(part: float) -> float:
+	if part < 0.5:
+		return 1.0 - pow(1.0 - part * 2.0, 2.4)
+	return 1.0 - pow(part * 2.0 - 1.0, 2.6)
+
+
+func _laisser_une_silhouette(delta: float) -> void:
+	avant_silhouette -= delta
+	if avant_silhouette > 0.0:
+		return
+	avant_silhouette = intervalle_silhouettes
+	SilhouetteRemanente.laisser(
+		joueur.modele_anime, lieu_des_effets(), Color(couleur(), 0.45), 0.3)
 
 
 # Juste à côté de l'ennemi couché, du côté d'où vient le héros.
@@ -108,6 +138,7 @@ func _place_sur(ennemi: Ennemi) -> Vector3:
 func frapper() -> void:
 	frappe = true
 	hauteur = 0.0
+	tour = 0.0
 	if not is_instance_valid(cible) or cible.etat == Ennemi.Etat.MORT:
 		return
 	joueur.reset_physics_interpolation()
@@ -117,9 +148,12 @@ func frapper() -> void:
 	frapper_ennemi(cible, attaque, joueur.global_position)
 	EffetPonctuel.creer(scene_impact, lieu_des_effets(), lieu, taille_impact,
 		ImpactChute.couleur_du_sol(joueur))
+	# L'anneau de lumière et ses étincelles.
+	EffetPonctuel.creer(LanceurSort.SCENE_ECLAT_LANCER, lieu_des_effets(), lieu, 2.4, couleur())
 	_tracer_la_lame(lieu)
-	Ressenti.secouer(0.45)
-	Ressenti.ralenti(0.25, 0.16)
+	joueur.elastique.rebondir(1.3)
+	Ressenti.secouer(0.55)
+	Ressenti.ralenti(0.25, 0.1)
 
 
 # Un grand trait de lumière vertical, face à l'écran, là où l'épée s'enfonce.
@@ -133,6 +167,7 @@ func _tracer_la_lame(lieu: Vector3) -> void:
 
 func terminer() -> void:
 	hauteur = 0.0
+	tour = 0.0
 	if not is_instance_valid(joueur):
 		return
 	if protege:
@@ -147,3 +182,7 @@ func terminer() -> void:
 
 func hauteur_du_heros() -> float:
 	return hauteur
+
+
+func tour_du_heros() -> float:
+	return tour

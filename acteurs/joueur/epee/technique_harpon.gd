@@ -1,8 +1,11 @@
 # technique_harpon.gd
 # Harpon de lame (étape 520, épée) : le héros LANCE son épée, retenue par une chaîne, droit devant
-# lui jusqu'à 4 m. Le premier ennemi touché prend le coup et il est RAMENÉ jusqu'au héros ; puis
+# lui jusqu'à 6 m. Le premier ennemi touché prend le coup et il est RAMENÉ jusqu'au héros ; puis
 # l'épée revient dans sa main. Un boss debout est touché, mais ne bouge pas (étourdi, il vient).
 # Les murs arrêtent l'épée.
+# Étape 529 : le dernier ennemi que le héros vient de PROJETER avec son arme passe avant tous les
+# autres, s'il est à portée : le héros se tourne vers lui, où qu'il soit, et la lame ne s'arrête pas
+# sur ceux qui sont devant lui.
 class_name TechniqueHarpon
 extends TechniqueEpee
 
@@ -13,33 +16,49 @@ const HAUTEUR_LAME: float = 1.05
 const MARGE_ARRIVEE: float = 0.35
 
 ## Portée (m) et largeur (m, de chaque côté) de la lame.
-@export var portee_lance: float = 4.0
+@export var portee_lance: float = 6.0
 @export var rayon_lame: float = 0.45
 ## La part du coup (phase active) passée à l'aller ; le reste, au retour.
 @export var part_aller: float = 0.42
 ## Aide à la visée : il se tourne vers un ennemi dans ce cône (degrés).
 @export var angle_visee: float = 80.0
+## Combien de temps (s) il se souvient de l'ennemi qu'il a projeté.
+@export var memoire_projection: float = 2.5
 
 var phase: Phase = Phase.ATTENTE
 var harpon: LameHarpon = null
 var direction: Vector3 = Vector3.FORWARD
 var parcouru: float = 0.0
-var limite: float = 4.0
+var limite: float = 6.0
+# L'ennemi que le héros vient de projeter (null : personne, le 1er touché est pris).
+var proie: Ennemi = null
 # Où en était la lame quand elle repart vers la main.
 var depart_retour: float = 0.0
 var part_retour: float = 0.0
 
 
 func commencer() -> void:
-	var cible := ennemi_devant(portee_lance, angle_visee)
+	_viser()
+
+
+# Vers l'ennemi qu'il vient de projeter ; sinon, vers celui qui est devant lui.
+func _viser() -> void:
+	proie = _dernier_projete()
+	var cible := proie if proie != null else ennemi_devant(portee_lance, angle_visee)
 	if cible != null:
 		tourner_vers(cible.global_position)
+
+
+func _dernier_projete() -> Ennemi:
+	var ennemi := ProjectionEnnemi.dernier_projete(joueur, memoire_projection)
+	if ennemi == null:
+		return null
+	var vers := _au_sol(ennemi.global_position - joueur.global_position).length()
+	return ennemi if vers <= portee_lance + Attaque.rayon_de(ennemi) else null
 
 
 func frapper() -> void:
-	var cible := ennemi_devant(portee_lance, angle_visee)
-	if cible != null:
-		tourner_vers(cible.global_position)
+	_viser()
 	direction = _au_sol(joueur.direction_regard()).normalized()
 	limite = _distance_libre()
 	harpon = LameHarpon.new()
@@ -77,6 +96,9 @@ func _ennemi_sur_la_lame(depuis: float, jusque: float) -> Ennemi:
 	var meilleur: Ennemi = null
 	var plus_pres := INF
 	for ennemi in ennemis_autour(joueur.global_position, portee_lance + rayon_lame):
+		# (La proie qu'il vient de projeter : la lame passe à côté des autres.)
+		if is_instance_valid(proie) and proie.peut_etre_touche() and ennemi != proie:
+			continue
 		var vers := _au_sol(ennemi.global_position - joueur.global_position)
 		var devant := vers.dot(direction)
 		var de_cote := (vers - direction * devant).length()

@@ -124,8 +124,7 @@ const META_RAYON: StringName = &"rayon_cible"
 @export var duree_zone_lanceur: float = 0.0
 
 @export_group("Mouvement")
-## Distance parcourue en avant pendant le coup (0 = sur place ; négative = en reculant,
-## ex. la Retraite tranchante).
+## Distance parcourue en avant pendant le coup (0 = sur place ; négative = en reculant).
 @export var avancee: float = 0.0
 ## Vitesse de déplacement autorisée pendant l'attaque (0 = immobile, 1 = normale). Pour le héros,
 ## jamais moins de 0,5 depuis l'étape 290 (CombatJoueur.DEPLACEMENT_EN_ATTAQUE), sauf Traversée.

@@ -6,13 +6,13 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Harpon de lame"
-description = "Lance l'épée (4 m) et ramène l'ennemi."
+description = "Lance l'épée (6 m) et ramène l'ennemi."
 degats = 14.0
 recul = 0.0
 portee = 0.0
 angle = 40.0
 duree_preparation = 0.14
-duree_active = 0.42
+duree_active = 0.48
 duree_recuperation = 0.2
 avancee = 0.0
 facteur_deplacement = 0.0

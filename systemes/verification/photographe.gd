@@ -363,7 +363,7 @@ func _scene_kirin() -> void:
 	nuage.orbes = nuage.reglages.orbes_max
 	nuage._commencer_la_pluie()
 	await _images(40)
-	_frapper("epee/fente")
+	_frapper("epee/demi_lune")
 	await _images(4)
 	nuage._foudroyer()
 	await _images(6)

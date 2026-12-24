@@ -7,7 +7,7 @@
 script = ExtResource("1_script")
 nom = "Fend-terre"
 description = "Salto, 4 m devant. Brise les boucliers."
-degats = 34.0
+degats = 42.0
 recul = 4.0
 portee = 4.6
 angle = 40.0
