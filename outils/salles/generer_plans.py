@@ -470,6 +470,15 @@ PLANS = [
         'portes': [(-3, -4.3), (3, -4.3)],
         'fontaine': True,
     },
+    {   # Le Repos des Danaïdes (étape 549) : un peu plus grand que la salle de la fontaine. Le bassin
+        # est au centre (TypeSalle.scene_pnj), le Shopper derrière lui, entre les deux portes.
+        'nom': 'salle_danaides',
+        'sols': [(-7, -7, 7, 7)],
+        'obstacles': [],
+        'depart': (0, 5.3),
+        'apparitions': [],
+        'portes': [(-3.8, -5.3), (3.8, -5.3)],
+    },
 ]
 
 if __name__ == '__main__':

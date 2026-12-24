@@ -1195,7 +1195,7 @@ resume = "• ⚙ L'IMAGE QUI SE COUPE (« WebGL context lost ») : le jeu prend
 script = ExtResource("2_mise_a_jour")
 numero = 140
 date = "24/12/2026"
-resume = "• 🏺 REPOS DES DANAÏDES : une nouvelle salle spéciale, sans ennemis. The Lover te rend 15 % de tes PV contre de l'or. Premier prix : 20, 30, 40 ou 50 pièces selon le monde, puis × 2,7 à chaque achat. Le Shopper y est toujours.
+resume = "• 🏺 REPOS DES DANAÏDES : une nouvelle petite salle spéciale, sans ennemis. The Lover te rend 15 % de tes PV contre de l'or. Premier prix : 20, 30, 40 ou 50 pièces selon le monde, puis × 2,7 à chaque achat. Le Shopper y est toujours.
 • 🏺 JARRE DES DANAÏDES, un nouvel objet d'eau : après 20 gouttes lancées, la suivante met l'ennemi à terre. Un boss tombe à la 20e goutte qu'il reçoit. Recharge : 20 s.
 • 🗡 COUP DE GRÂCE : une fois lancé, il touche toujours, même si l'ennemi se relevait. Sa lame laisse un grand liseré doré.
 • TRAVERSÉE : tu roules sans pouvoir être touché et tu te relèves DEVANT ta cible. Nouveau liseré, 29,5 dégâts (+ 10).

@@ -1367,7 +1367,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   GOUTTES : toute goutte d'eau est un `ProjectileChercheur`, qui prévient `ObjetChuteGoutte` (Jarre des Danaïdes : `quand_lancee(goutte)`,
   `quand_touche(goutte, corps)` ; comptes en meta sur le héros et sur chaque boss, `_boss_de(corps)`, `_est_protege(boss)`) ; `fait_tomber` = la grosse.
   Prérequis « ET » : `Bonus.element_aussi_requis` (même niveau que `nombre_bonus_element_requis` ; Kirin 2 : Eau 9 et Foudre 9).
-  REPOS DES DANAÏDES : `donnees/salles/repos_danaides.tres` (salle spéciale), PNJ `acteurs/pnj/danaides/repos_danaides.gd` (`prix()`, `soin(joueur)`,
+  REPOS DES DANAÏDES : `donnees/salles/repos_danaides.tres` (salle spéciale, petit plan `salle_danaides`), PNJ `acteurs/pnj/danaides/repos_danaides.gd` (`prix()`, `soin(joueur)`,
   groupe `fontaines` = pas de Maudit), décor en code `BassinDanaides` ; `TypeSalle.avec_shopper` = Shopper toujours là. Essai :
   `-- --photos --reglages --danaides` (`EssaiDanaides`).
 - Livraison de l'atelier du 24/12/2026 (étapes 537 à 543) :

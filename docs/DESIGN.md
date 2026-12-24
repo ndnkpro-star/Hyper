@@ -1313,6 +1313,8 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
 - Pour le tester : bac à sable, pupitre → « Poser : Frere De Sang ».
 
 ### Le Repos des Danaïdes (étape 549, demande du 24/12/2026)
+- **Une petite salle** (demande du 24/12/2026) : 18 × 18 m, un peu plus grande que celle de la fontaine (16 × 16 m). Plan `salle_danaides`,
+  fait par `outils/salles/generer_plans.py`. Le bassin est au centre, le Shopper derrière lui, entre les deux portes.
 - **Salle spéciale** sans ennemis : **1 chance sur 20** de remplacer une porte (chiffre de Claude ; le Parieur et le Frère de sang : 1 sur 40).
 - Au milieu, un **bassin** : une grande **jarre percée** perd son eau par cinq trous, et deux jarres penchées la remplissent sans fin (la légende des
   Danaïdes). **The Lover** (l'ange de l'Ébullition) flotte au-dessus de l'eau. Le bassin est dessiné par le programme (`BassinDanaides`).
