@@ -190,8 +190,18 @@ existant », intéressant à dessiner et par ses ennemis. **Propositions : rien 
 `docs/croquis/mondes_nouveaux_idees.jpg` (script `mondes_nouveaux.py`). Les chiffres sont des points de départ.
 
 ### L'Échiquier
-**Ambiance** : un damier suspendu dans le noir, des pièces géantes autour. Tout est noir ou blanc ; les seules couleurs sont le
-héros, ses sorts et le rouge du danger. Les cases visées par une attaque deviennent rouges et suivent les vrais déplacements des échecs.
+**Ambiance (refaite le 24/12/2026 d'après la personne : « quelque chose de plus classique », « la structure du monde 1 (les ruines) », « une
+statue géante du cavalier », « des pièces renversées », « un échiquier géant », « un fou noir géant cassé en 2 »)** : des ruines en plein
+air où une partie géante s'est jouée il y a très longtemps. Croquis : `docs/croquis/echiquier_ruines.jpg` (script `echiquier_ruines.py`).
+La première version (damier suspendu dans le noir) est abandonnée. Même construction que les Ruines (`ConstructeurPleinAir`) :
+- le pavé du milieu = un grand échiquier usé, des trous où l'herbe pousse ; remparts en blocs noirs et blancs, plus ou moins tombés ;
+- obstacles = pièces renversées ou cassées (pion couché, tour et dame brisées) ;
+- repères du fond, un par salle : **le Cavalier géant** (statue de l'arrivée), **le Fou noir cassé en deux**, **l'échiquier brisé** (12 m, planté
+  de travers), **le Roi renversé**, **la Tour en ruine**. En idées, sans croquis : les pièces prises (rangée au bord), la pendule
+  arrêtée, la main de pierre qui tient un pion (elle annonce les Deux Mains) ;
+- horizon : des silhouettes de pièces à la place des montagnes.
+**Couleurs, à choisir** : tout en noir et blanc, herbe et arbres compris (conseil), ou avec de la verdure (plus proche du monde 1).
+Les cases visées par une attaque deviennent rouges et suivent les vrais déplacements des échecs.
 **La règle du monde : chacun son tour.** Toutes les 8 s, on change de camp. Les pièces du camp qui joue bougent et frappent ;
 les autres dorment (figées, yeux éteints, 30 % de dégâts reçus en plus).
 
