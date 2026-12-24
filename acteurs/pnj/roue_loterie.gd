@@ -1,217 +1,258 @@
 # roue_loterie.gd
-# La grande roue de la Loterie (étape 200) : une roue de foire colorée, posée sur une estrade,
-# avec une aiguille en haut, des ampoules qui clignotent et un panneau « LA LOTERIE ».
-# Elle est construite ici, en code (formes simples : cylindres, boîtes, tore), à partir de la
-# liste des lots (« remplir »). « tourner(index) » la fait tourner plusieurs tours, puis ralentir
-# jusqu'à s'arrêter sur ce lot ; le signal « arretee » prévient à la fin.
-# La roue est un peu penchée vers l'arrière pour bien se voir avec la caméra du jeu (vue de haut).
+# La grande roue de la Loterie (étape 200 ; refaite à l'étape 519, demande du 24/12/2026 : « plus
+# belle et plus théâtrale ») : une roue de laque et d'or, dans son petit théâtre penché vers la
+# caméra (TheatreLoterie : cadre, rideaux, ampoules, projecteurs).
+# Tout est construit en code, à partir de la liste des lots (« remplir »).
+# - « tourner(index) » : la roue prend son élan à l'envers, fait plusieurs tours, ralentit... et,
+#   une fois sur deux, hésite au bord de la part voisine avant de tomber sur ce lot. Les
+#   chevilles d'or repoussent l'aiguille au passage. Le signal « arretee » prévient à la fin.
+#   (Un appui sur Attaque accélère.)
+# - « celebrer(index) » : la part gagnée clignote, tout s'allume, pluie d'or.
+# - « disparaitre() » : les rideaux se ferment et le théâtre descend sous la scène.
 class_name RoueLoterie
 extends StaticBody3D
 
 signal arretee(index: int)
 
-const RAYON: float = 1.5
+const RAYON: float = 1.7
 ## La hauteur du centre de la roue (son axe).
 const HAUTEUR_CENTRE: float = 2.15
-## L'inclinaison de la roue vers l'arrière (en degrés), pour la caméra vue de haut.
-const INCLINAISON: float = 28.0
-const NOMBRE_AMPOULES: int = 14
-## Couleurs des parties de la roue.
-const COULEUR_OR: Color = Color(0.98, 0.76, 0.26)
-const COULEUR_BOIS: Color = Color(0.36, 0.2, 0.1)
-const COULEUR_ESTRADE: Color = Color(0.62, 0.1, 0.13)
-const COULEUR_AIGUILLE: Color = Color(0.92, 0.12, 0.12)
-const COULEUR_AMPOULE: Color = Color(1.0, 0.92, 0.55)
-const COULEUR_AMPOULE_ETEINTE: Color = Color(1.0, 0.55, 0.25)
+## L'inclinaison du théâtre vers l'arrière (en degrés), pour la caméra vue de haut.
+const INCLINAISON: float = 36.0
+const COULEUR_OR: Color = Color(0.93, 0.7, 0.29)
+const COULEUR_ANNONCE_OR: Color = Color(1.0, 0.86, 0.5)
+## Les ampoules courent à cette allure : au repos, et au plus vite pendant le tirage.
+const ALLURE_REPOS: float = 2.5
+const ALLURE_TIRAGE: float = 16.0
+## L'aiguille : une cheville la pousse quand elle est à moins de cette part d'une part de roue.
+const PART_CONTACT: float = 0.16
+const ANGLE_AIGUILLE: float = 0.55
+const RETOUR_AIGUILLE: float = 9.0
+## Une fois sur deux, la roue hésite au bord de la part d'avant.
+const CHANCE_SUSPENSE: float = 0.5
+const PROFONDEUR_TRAPPE: float = 7.0
 
 ## Durée d'un tirage (en secondes) et nombre de tours au moins.
-@export var duree_tirage: float = 4.5
+@export var duree_tirage: float = 4.4
 @export var tours: int = 5
 
 var nombre_lots: int = 0
 var en_rotation: bool = false
-# Le pivot penché (toute la tête de la roue) et le disque qui tourne.
+# Le pivot penché (tout le théâtre), le disque qui tourne et l'aiguille accrochée en haut.
 var pivot: Node3D = null
+var theatre: TheatreLoterie = null
 var disque: Node3D = null
-# Les deux matériaux des ampoules : on échange leurs couleurs pour les faire clignoter.
-var ampoules_a: StandardMaterial3D = null
-var ampoules_b: StandardMaterial3D = null
-var temps_clignotement: float = 0.0
-var clignote_vite: bool = false
+var aiguille: Node3D = null
+var animation: Tween = null
+var _angle_avant: float = 0.0
 
 
 func _process(delta: float) -> void:
-	# Les ampoules clignotent doucement, et très vite pendant un tirage.
-	temps_clignotement += delta
-	var periode := 0.12 if clignote_vite else 0.6
-	if temps_clignotement >= periode and ampoules_a != null:
-		temps_clignotement = 0.0
-		var couleur := ampoules_a.albedo_color
-		ampoules_a.albedo_color = ampoules_b.albedo_color
-		ampoules_b.albedo_color = couleur
+	if disque == null or nombre_lots == 0:
+		return
+	_bouger_l_aiguille(delta)
+	var vitesse := absf(disque.rotation.z - _angle_avant) / maxf(delta, 0.001)
+	_angle_avant = disque.rotation.z
+	if en_rotation:
+		theatre.allure = clampf(vitesse * 2.2, ALLURE_REPOS, ALLURE_TIRAGE)
+		if animation != null and Input.is_action_just_pressed("attaque"):
+			animation.set_speed_scale(3.0)
 
 
 # Construit la roue : une part par lot, avec sa couleur, son emoji et un petit texte.
 # « lots » : une liste de dictionnaires { "icone", "texte", "couleur" }.
 func remplir(lots: Array[Dictionary]) -> void:
 	nombre_lots = lots.size()
-	_construire_support()
+	_construire_le_socle()
 	pivot = Node3D.new()
 	pivot.position = Vector3(0.0, HAUTEUR_CENTRE, 0.0)
 	pivot.rotation.x = deg_to_rad(-INCLINAISON)
 	add_child(pivot)
+	theatre = TheatreLoterie.new()
+	pivot.add_child(theatre)
 	disque = Node3D.new()
+	# Au départ, l'aiguille est au milieu d'une part.
+	disque.rotation.z = PI / nombre_lots
 	pivot.add_child(disque)
-	# Le corps de la roue (bois), son cercle doré, ses parts colorées et leurs séparations.
-	var corps := CylinderMesh.new()
-	corps.top_radius = RAYON
-	corps.bottom_radius = RAYON
-	corps.height = 0.16
-	_forme(disque, corps, COULEUR_BOIS, Vector3.ZERO, Vector3(PI / 2.0, 0.0, 0.0))
-	var cercle := TorusMesh.new()
-	cercle.inner_radius = RAYON - 0.06
-	cercle.outer_radius = RAYON + 0.1
-	_forme(disque, cercle, COULEUR_OR, Vector3(0.0, 0.0, 0.04), Vector3(PI / 2.0, 0.0, 0.0))
-	_construire_parts(lots)
-	var moyeu := CylinderMesh.new()
-	moyeu.top_radius = 0.24
-	moyeu.bottom_radius = 0.24
-	moyeu.height = 0.12
-	_forme(disque, moyeu, COULEUR_OR, Vector3(0.0, 0.0, 0.14), Vector3(PI / 2.0, 0.0, 0.0))
-	_construire_ampoules()
-	# L'aiguille (fixe) en haut, pointe vers le bas, et le panneau au-dessus.
-	var aiguille := PrismMesh.new()
-	aiguille.size = Vector3(0.42, 0.5, 0.14)
-	_forme(pivot, aiguille, COULEUR_AIGUILLE, Vector3(0.0, RAYON + 0.12, 0.2), Vector3(0.0, 0.0, PI))
-	var panneau := Label3D.new()
-	panneau.text = "LA LOTERIE"
-	panneau.font_size = 72
-	panneau.pixel_size = 0.007
-	panneau.outline_size = 14
-	panneau.modulate = COULEUR_OR
-	panneau.outline_modulate = Color(0.35, 0.05, 0.08)
-	panneau.position = Vector3(0.0, RAYON + 0.75, 0.0)
-	pivot.add_child(panneau)
+	_construire_le_disque(lots)
+	_construire_l_aiguille()
+
+
+# Les rideaux s'ouvrent sur la roue (le héros approche).
+func lever_les_rideaux() -> void:
+	if not theatre.ouvert:
+		theatre.ouvrir()
 
 
 # Fait tourner la roue jusqu'au lot « index » (plusieurs tours, puis elle ralentit).
 func tourner(index: int) -> void:
 	if en_rotation or disque == null or nombre_lots == 0:
 		return
+	lever_les_rideaux()
 	en_rotation = true
-	clignote_vite = true
 	var part := TAU / nombre_lots
 	# L'aiguille est en haut. Le milieu de la part « index » est à l'angle (index + 0,5) × part,
 	# compté dans le sens des aiguilles d'une montre depuis le haut ; on s'arrête un peu au
 	# hasard dans la part (sans toucher ses bords).
-	var cible := (index + 0.5) * part + randf_range(-0.3, 0.3) * part
+	var cible := (index + 0.5) * part + randf_range(-0.22, 0.22) * part
 	# On tourne dans le sens des aiguilles d'une montre : l'angle de rotation (z) diminue.
-	var depart := disque.rotation.z - TAU * tours
-	var arrivee := depart - fposmod(depart - cible, TAU)
-	var tween := create_tween()
+	var depart := disque.rotation.z
+	var base := depart - TAU * tours
+	var arrivee := base - fposmod(base - cible, TAU)
+	animation = create_tween()
+	# L'élan : un quart de part à l'envers.
+	animation.tween_property(disque, "rotation:z", depart + 0.32, 0.55) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	# EASE_OUT + TRANS_QUART : rapide au début, puis un long ralentissement.
-	tween.tween_property(disque, "rotation:z", arrivee, duree_tirage) \
-		.set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
-	await tween.finished
+	if randf() < CHANCE_SUSPENSE:
+		# Elle s'arrête presque, une cheville contre l'aiguille... puis tombe du bon côté.
+		var bord := arrivee - cible + (index + 1) * part + 0.05 * part
+		animation.tween_property(disque, "rotation:z", bord, duree_tirage) \
+			.set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+		animation.tween_interval(0.25)
+		animation.tween_property(disque, "rotation:z", arrivee, 0.6) \
+			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	else:
+		animation.tween_property(disque, "rotation:z", arrivee, duree_tirage) \
+			.set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+	await animation.finished
+	animation = null
 	en_rotation = false
-	clignote_vite = false
+	theatre.allure = ALLURE_REPOS
 	arretee.emit(index)
 
 
-# La roue disparaît (elle rétrécit en tournant sur elle-même), puis elle est retirée.
+# Le lot gagné : sa part clignote, toutes les ampoules s'allument, pluie d'or.
+func celebrer(index: int) -> void:
+	theatre.feter()
+	var part := TAU / nombre_lots
+	var etabli := FormesDecor.new()
+	for k in 10:
+		var a := (index + k / 10.0) * part
+		var b := (index + (k + 1) / 10.0) * part
+		var u := Vector3(sin(a), cos(a), 0.0)
+		var v := Vector3(sin(b), cos(b), 0.0)
+		etabli.carre(u * 0.4, v * 0.4, v * RAYON, u * RAYON, Vector3.BACK, Color.WHITE)
+	var matiere := StandardMaterial3D.new()
+	matiere.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	matiere.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	matiere.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	matiere.albedo_color = Color(1.0, 0.85, 0.5, 0.0)
+	var eclat := FormesDecor.montrer(disque, etabli.fermer(matiere))
+	eclat.position.z = 0.13
+	var clignotement := create_tween().set_loops(8)
+	clignotement.tween_property(matiere, "albedo_color:a", 0.62, 0.12)
+	clignotement.tween_property(matiere, "albedo_color:a", 0.12, 0.26)
+
+
+# Les rideaux se ferment, puis tout le théâtre descend sous la scène ; il est ensuite retiré.
 func disparaitre() -> void:
-	var tween := create_tween()
-	tween.tween_property(self, "scale", Vector3.ONE * 0.01, 0.6) \
-		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
-	tween.parallel().tween_property(self, "rotation:y", rotation.y + TAU, 0.6)
-	await tween.finished
+	theatre.fermer(0.6)
+	await get_tree().create_timer(0.75, false).timeout
+	var descente := create_tween()
+	descente.tween_property(self, "position:y", position.y - PROFONDEUR_TRAPPE, 0.9) \
+		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	await descente.finished
 	queue_free()
 
 
-# L'estrade rouge (bordée d'or) et les deux montants de bois qui tiennent la roue.
-func _construire_support() -> void:
-	var estrade := BoxMesh.new()
-	estrade.size = Vector3(2.8, 0.3, 1.5)
-	_forme(self, estrade, COULEUR_ESTRADE, Vector3(0.0, 0.15, 0.0), Vector3.ZERO)
-	var bord := BoxMesh.new()
-	bord.size = Vector3(2.9, 0.08, 1.6)
-	_forme(self, bord, COULEUR_OR, Vector3(0.0, 0.31, 0.0), Vector3.ZERO)
-	# Les montants partent des coins arrière et se rejoignent sous l'axe (un « A »).
-	var bas := Vector3(0.75, 0.3, -0.45)
-	var haut := Vector3(0.1, HAUTEUR_CENTRE, -0.2)
-	var montant := BoxMesh.new()
-	montant.size = Vector3(0.16, bas.distance_to(haut), 0.16)
-	for cote: float in [-1.0, 1.0]:
-		var miroir := Vector3(cote, 1.0, 1.0)
-		var forme := _forme(self, montant, COULEUR_BOIS, (bas + haut) / 2.0 * miroir, Vector3.ZERO)
-		# Le montant va de « bas » à « haut » (son axe y suit cette direction).
-		forme.basis = Basis(Quaternion(Vector3.UP, ((haut - bas) * miroir).normalized()))
-	var axe := CylinderMesh.new()
-	axe.top_radius = 0.07
-	axe.bottom_radius = 0.07
-	axe.height = 0.5
-	_forme(self, axe, COULEUR_OR, Vector3(0.0, HAUTEUR_CENTRE, -0.1), Vector3(PI / 2.0, 0.0, 0.0))
+# --- L'aiguille -------------------------------------------------------------------------------
+
+# Une cheville est plantée au bord de chaque part. Quand elle arrive sous l'aiguille, elle la
+# pousse vers la droite ; une fois passée, l'aiguille revient d'un coup.
+func _bouger_l_aiguille(delta: float) -> void:
+	var part := TAU / nombre_lots
+	var reste := fposmod(disque.rotation.z, part) / part
+	var voulu := 0.0
+	if reste < PART_CONTACT:
+		voulu = ANGLE_AIGUILLE * (1.0 - reste / PART_CONTACT)
+	if voulu >= aiguille.rotation.z:
+		aiguille.rotation.z = voulu
+	else:
+		aiguille.rotation.z = maxf(voulu, aiguille.rotation.z - RETOUR_AIGUILLE * delta)
 
 
-# Les parts colorées, leurs séparations dorées, et pour chaque part son emoji (au bord) et son
-# texte (plus près du centre) : dessinés une seule fois dans une image (étape 273, voir FaceRoue).
-func _construire_parts(lots: Array[Dictionary]) -> void:
+func _construire_l_aiguille() -> void:
+	var etabli := FormesDecor.new()
+	# Une goutte d'or, la pointe en bas, et son rubis.
+	var goutte := PackedVector2Array([
+		Vector2(0.0, -0.62), Vector2(0.1, -0.3), Vector2(0.17, -0.08), Vector2(0.13, 0.1),
+		Vector2(0.0, 0.17), Vector2(-0.13, 0.1), Vector2(-0.17, -0.08), Vector2(-0.1, -0.3),
+	])
+	etabli.profil(goutte, 0.1, Transform3D.IDENTITY, COULEUR_OR)
+	etabli.boule(Vector3(0.0, -0.02, 0.06), Vector3(0.095, 0.095, 0.07), TheatreLoterie.RUBIS,
+		0.0, true)
+	aiguille = Node3D.new()
+	aiguille.position = Vector3(0.0, RAYON + 0.44, 0.36)
+	pivot.add_child(aiguille)
+	FormesDecor.montrer(aiguille, etabli.fermer(FormesDecor.materiau_toon()), true)
+
+
+# --- La roue ----------------------------------------------------------------------------------
+
+func _construire_le_disque(lots: Array[Dictionary]) -> void:
+	# Le corps (bois sombre) et la jante d'or, puis la face peinte (une seule image).
+	var corps := CylinderMesh.new()
+	corps.top_radius = RAYON
+	corps.bottom_radius = RAYON
+	corps.height = 0.16
+	var matiere := StandardMaterial3D.new()
+	matiere.albedo_color = TheatreLoterie.OR_SOMBRE
+	StyleToon.rendre_toon(matiere)
+	var forme := FormesDecor.montrer(disque, corps, true)
+	forme.material_override = matiere
+	forme.rotation.x = PI / 2.0
 	FaceRoue.creer(disque, lots, RAYON)
+	# Les chevilles d'or, une au bord de chaque part, et le moyeu : une étoile autour d'un rubis.
+	var etabli := FormesDecor.new()
+	for i in nombre_lots:
+		var angle := TAU * i / nombre_lots
+		var place := Vector3(sin(angle), cos(angle), 0.0) * (RAYON - 0.07)
+		etabli.boule(place + Vector3.BACK * 0.15, Vector3.ONE * 0.062, COULEUR_OR)
+	var moyeu := Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3(0.0, 0.0, 0.09))
+	etabli.cone(Vector3.ZERO, 0.4, 0.36, 0.07, 20, TheatreLoterie.OR_SOMBRE, moyeu)
+	etabli.cone(Vector3.UP * 0.07, 0.3, 0.24, 0.07, 20, COULEUR_OR, moyeu)
+	etabli.cone(Vector3.UP * 0.14, 0.2, 0.18, 0.03, 20, TheatreLoterie.NOIR, moyeu)
+	etabli.boule(Vector3(0.0, 0.0, 0.26), Vector3(0.14, 0.14, 0.09), TheatreLoterie.RUBIS, 0.0, true)
+	FormesDecor.montrer(disque, etabli.fermer(FormesDecor.materiau_toon(false)))
 
 
-# Les ampoules tout autour de la roue, une sur deux de chaque couleur. Étape 273 : chaque
-# couleur est UN seul dessin (MultiMesh : la même boule répétée), au lieu d'un par ampoule.
-func _construire_ampoules() -> void:
-	ampoules_a = _materiau_ampoule(COULEUR_AMPOULE)
-	ampoules_b = _materiau_ampoule(COULEUR_AMPOULE_ETEINTE)
-	var boule := SphereMesh.new()
-	boule.radius = 0.07
-	boule.height = 0.14
-	boule.radial_segments = 12
-	boule.rings = 6
-	for groupe in 2:
-		var multi := MultiMesh.new()
-		multi.transform_format = MultiMesh.TRANSFORM_3D
-		multi.mesh = boule
-		multi.instance_count = roundi(NOMBRE_AMPOULES / 2.0)
-		for k in multi.instance_count:
-			# Les ampoules paires (groupe 0) et impaires (groupe 1), en alternance.
-			var angle := TAU * (2 * k + groupe) / NOMBRE_AMPOULES
-			var lieu := Vector3(sin(angle), cos(angle), 0.0) * (RAYON + 0.02) \
-				+ Vector3(0.0, 0.0, 0.14)
-			multi.set_instance_transform(k, Transform3D(Basis.IDENTITY, lieu))
-		var ampoules := MultiMeshInstance3D.new()
-		ampoules.multimesh = multi
-		ampoules.material_override = ampoules_a if groupe == 0 else ampoules_b
-		ampoules.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		disque.add_child(ampoules)
+# Le meuble : un grand coin de laque noire qui porte le théâtre penché, sa marche bordée d'or et
+# un tapis de velours déroulé vers le public.
+func _construire_le_socle() -> void:
+	var penche := deg_to_rad(INCLINAISON)
+	var demi := TheatreLoterie.DEMI_LARGEUR + 0.1
+	var bas := _point_penche(TheatreLoterie.BAS - 0.2, -0.5, penche)
+	var haut := _point_penche(TheatreLoterie.HAUT + 0.1, -0.5, penche)
+	var etabli := FormesDecor.new()
+	var noir := TheatreLoterie.NOIR
+	for cote: float in [-1.0, 1.0]:
+		var x := Vector3(cote * demi, 0.0, 0.0)
+		var pied_avant := Vector3(0.0, 0.0, bas.z)
+		var pied_arriere := Vector3(0.0, 0.0, haut.z)
+		etabli.triangle(x + bas, x + haut, x + pied_arriere, Vector3(cote, 0.0, 0.0), noir)
+		etabli.triangle(x + bas, x + pied_arriere, x + pied_avant, Vector3(cote, 0.0, 0.0), noir)
+	etabli.boite(Transform3D(Basis.IDENTITY, Vector3(0.0, 0.0, bas.z + 0.2)),
+		Vector3(demi * 2.0 + 0.9, 0.16, 1.5), TheatreLoterie.NOIR_CLAIR)
+	etabli.boite(Transform3D(Basis.IDENTITY, Vector3(0.0, 0.1, bas.z + 0.2)),
+		Vector3(demi * 2.0 + 0.98, 0.045, 1.58), COULEUR_OR)
+	# Le tapis : la marche, puis le sol.
+	var devant := bas.z + 1.02
+	for bande: Array in [[1.0, 0.0, COULEUR_OR], [0.86, 0.004, TheatreLoterie.VELOURS]]:
+		var large := float(bande[0])
+		var dessus := Vector3.UP * (0.02 + float(bande[1]))
+		var fin := devant + 2.1 - (1.0 - large)
+		etabli.carre(
+			Vector3(-large, 0.0, devant) + dessus, Vector3(large, 0.0, devant) + dessus,
+			Vector3(large, 0.0, fin) + dessus, Vector3(-large, 0.0, fin) + dessus,
+			Vector3.UP, bande[2] as Color
+		)
+	FormesDecor.montrer(self, etabli.fermer(FormesDecor.materiau_toon(false)), true)
 
 
-# Une ampoule brille toute seule (« unshaded » : ni ombre ni lumière).
-func _materiau_ampoule(couleur: Color) -> StandardMaterial3D:
-	var materiau := StandardMaterial3D.new()
-	materiau.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	materiau.albedo_color = couleur
-	return materiau
-
-
-# Ajoute une forme (en style toon, avec un contour) à « parent ».
-func _forme(
-	parent: Node3D, mesh: Mesh, couleur: Color, lieu: Vector3, angles: Vector3,
-	avec_contour: bool = true
-) -> MeshInstance3D:
-	var materiau := StandardMaterial3D.new()
-	materiau.albedo_color = couleur
-	StyleToon.rendre_toon(materiau)
-	var forme := MeshInstance3D.new()
-	forme.mesh = mesh
-	forme.material_override = materiau
-	forme.position = lieu
-	forme.rotation = angles
-	if avec_contour:
-		if mesh is BoxMesh:
-			forme.material_overlay = StyleToon.contour_boite()
-		else:
-			forme.material_overlay = StyleToon.contour()
-	parent.add_child(forme)
-	return forme
+# Un point du plan penché (sa hauteur dans ce plan, son avancée), dans le repère du meuble.
+func _point_penche(y: float, z: float, penche: float) -> Vector3:
+	return Vector3(
+		0.0, HAUTEUR_CENTRE + y * cos(penche) + z * sin(penche),
+		-y * sin(penche) + z * cos(penche)
+	)
