@@ -185,8 +185,8 @@ Le Banquier (un automate géant dont le bouclier était la porte de son ventre-c
 réserve** pour un autre personnage : le chapeau qui tombe pendant la colère, les pièces géantes qui pleuvent, l'ennemi qui plante sa porte pour s'abriter.
 
 ## Deux nouveaux mondes : l'Échiquier et le Lac noir (demandes du 24/12/2026)
-**Rien n'est encore codé.** Les chiffres sont des points de départ. Page à lire et à cocher : « Deux nouveaux mondes ». Croquis dans
-`docs/croquis/` : `echiquier_arene.jpg` (script `echiquier_arene.py`), `lac_noir.jpg` (`lac_noir.py`), `dimensions.jpg` (`dimensions.py`),
+**L'Échiquier est en construction (étape 509 et suivantes) ; le Lac noir n'est pas codé.** Les chiffres sont des points de départ. Page à lire et à cocher : « Deux nouveaux mondes ». Croquis dans
+`docs/croquis/` : `echiquier_arene.jpg` (script `echiquier_arene.py`), `lac_noir.jpg` (`lac_noir.py`), `lac_noir_reflet.jpg` (`lac_noir_reflet.py`), `dimensions.jpg` (`dimensions.py`),
 `univers_connus.jpg` (`univers_connus.py`) ; anciennes versions : `echiquier_ruines.jpg`, `mondes_nouveaux_idees.jpg`.
 
 ### L'Échiquier : une arène de gladiateurs en ruine (DÉCIDÉ)
@@ -218,8 +218,9 @@ réserve** pour un autre personnage : le chapeau qui tombe pendant la colère, l
   avalé ; colère : la moitié de la salle se referme comme un livre).
 - **Retirés par la personne** : le Lancier (cavalier blanc), la Championne (reine blanche), le Rétiaire (fou noir). L'Hydre des cavaliers
   n'a pas été choisie.
-- **À CHOISIR** : le Destrier saute-t-il aussi en L, par-dessus murs et pions (idée du Lancier) ? Où placer ce monde : A (conseil) au
-  tirage, 3e monde = Crypte ou Échiquier ; B à la suite (5e monde) ; C caché.
+- **« Pour le monde de l'échiquier tout est bon »** (24/12/2026) : compris comme l'accord sur les deux conseils. Le Destrier **saute aussi en L**,
+  par-dessus murs et pions. Placement **A, au tirage** : le 3e monde de la partie est la Crypte ou l'Échiquier (à brancher quand le monde est
+  complet, boss compris ; en attendant, on le visite depuis la salle d'essai).
 
 ### Le Lac noir (CHOISI : « le 4e monde que tu proposes est parfait, partons dessus »)
 Demande : un monde « alternatif », comme l'ultime de Mordekaiser, les Chemins de l'Attaque des Titans, la dimension d'Obito et Kakashi.
@@ -230,12 +231,29 @@ Une eau noire sans fin, lisse comme un miroir, sous une éclipse rouge. On march
 - **Vu du téléphone, tout se passe dans l'eau** : ciel rouge et éclipse reflétés, ronds sous les pas, la Baleine qui passe dessous.
 - Pour le code : pas de vrai miroir (interdit en Compatibility, trop cher). Le « reflet » = une copie retournée sous une eau
   à moitié transparente, donc un modèle différent ne coûte rien de plus. À mesurer au banc d'essai.
-- **Règle : le reflet dit la vérité.** Les ennemis plongent ; seul leur reflet reste visible et montre où ils ressortent. L'eau conduit la
+- **Règle : le reflet dit la vérité** (gardée). **Certains** ennemis plongent ; seul leur reflet reste visible et montre où ils ressortent.
+  **D'autres frappent par l'eau** : ils restent en surface, leurs attaques surgissent sous les pieds, leur reflet prévient (demande du 24/12). L'eau conduit la
   foudre (un éclair touche aussi les ennemis à moins de 4 m). Le feu fait remonter tout de suite un ennemi qui a plongé.
-- **Ennemis** : **le Reflet** (double du héros, refait ses coups 2 s après lui ; ses coups blessent ses alliés ; lance son sort une fois),
-  **le Héron de craie** (immobile, coup de bec en ligne ; touché, il plonge et ressort derrière), **le Lotus** (ne bouge pas, se referme
-  2 s sur celui qui passe, ennemis compris ; une roulade libère), **la Stèle** (son œil pétrifie 1,5 s ceux qui le regardent ; œil fermé,
-  la pierre arrête tout).
+- **Ennemis gardés** : **le Héron de craie** (immobile, coup de bec en ligne ; touché, il plonge et ressort derrière), **le Lotus** (ne bouge pas,
+  se referme 2 s sur celui qui passe, ennemis compris ; une roulade libère), **la Stèle** (son œil pétrifie 1,5 s ceux qui le regardent ; œil
+  fermé, la pierre arrête tout).
+- **Ennemis proposés** (à cocher sur la page). Deux plongent : **les Carpes d'encre** (en banc sous l'eau, bonds en arc, onde qui repousse à la
+  chute ; frappées en plein saut, elles retombent sonnées), **la Lanterne** (une petite lumière qui suit le héros ; dans l'eau, une gueule immense qui se
+  referme autour ; après avoir mordu dans le vide, 2 s hors de l'eau). Deux frappent par l'eau : **la Barque vide** (le rameur n'existe que dans l'eau,
+  sa rame surgit trois fois de suite là où était le héros), **l'Arpenteuse** (araignée d'eau géante : une ligne d'aiguilles court jusqu'au héros ;
+  une chargée casse une patte, elle tombe).
+- **LE REFLET, mini-boss seul à la dernière vague de CHAQUE salle** (demande du 24/12 ; le premier, qui répétait les coups 2 s après, était « trop
+  simple »). Tenue et arme du héros, en violet. Idées proposées (page, croquis `lac_noir_reflet.jpg`) :
+  1. *Il vole le reflet du héros* : l'eau se calme, le reflet cesse de suivre, puis sort. Le héros n'a plus de reflet pendant tout le combat.
+  2. *Son reflet a un temps d'avance* : dans l'eau, son image fait chaque geste 1 s avant lui.
+  3. *Deux éléments* : le corps attaque avec le premier, l'image avec le second, par en dessous ; réunis = la grande attaque de la combinaison.
+  4. *L'esquive parfaite rend le reflet* du héros 5 s, en doré : il répète ses coups depuis l'eau. Ses attaques venues de l'eau le blessent aussi.
+  Ses six formes : **Vents ardents** (tornade de feu qu'on se renvoie, de plus en plus vite), **Njord** (typhon, seul l'œil est calme : corps à corps),
+  **Aquafulgur** (le nuage n'existe que dans l'eau, la foudre tombe où passe son reflet : l'emmener au-dessus de lui), **Supersub** (quatre reflets
+  courent sous l'eau, un seul porte la foudre), **Plasma** (deux rayons opposés, l'un en surface, l'un dans l'eau, qui tournent ; puis surchauffe 3 s),
+  **Ébullition** (un compagnon relié par un fil : dégâts partagés et soin ; passer entre les deux casse le fil).
+  De salle en salle il apprend : + l'attaque chargée du héros en salle 2, + son sort en salle 3 ; avant le boss, il a les deux éléments les plus forts, l'arme et
+  le sort du héros. Récompense : 3 cartes au choix de ses deux éléments. Les portes montrent ses éléments dans l'eau : on choisit le prochain.
 - **Boss** (un tiré au sort, aucun n'est humanoïde) : **la Baleine d'en dessous** (squelette géant, éclipse à la place de l'œil : bondit et
   retombe, aspire la salle, côtes en cage ; point faible : son cœur rouge quand elle retombe ; colère : l'eau bascule vers sa gueule) et
   **l'Éclipse** (elle n'est plus dans le ciel : lames de sa couronne, attire tout même les tirs, plonge ; le disque avale les coups, seul son
