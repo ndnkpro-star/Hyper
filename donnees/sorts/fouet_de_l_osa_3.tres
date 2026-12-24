@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Sort" format=3 uid="uid://6cwdobb7h6at"]
+
+[ext_resource type="Script" uid="uid://cgerpykqxlw5p" path="res://systemes/sorts/sort.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://cynxdywnyqoev" path="res://donnees/statuts/fouet_de_l_osa_3.tres" id="2_statut"]
+[ext_resource type="PackedScene" uid="uid://ck6e0eieqwm7w" path="res://acteurs/effets/sorts/fouet_osa.tscn" id="3_fouet"]
+[ext_resource type="PackedScene" uid="uid://bhp7rk1a7as0p" path="res://acteurs/effets/sorts/fil_osa.tscn" id="4_fil"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Fouet de l'Osa"
+description = "Te soigne de 20 % de ta vie max, puis pendant 10 s : +20 % de vitesse, de vitesse d'attaque et de dégâts. Tes alliés en profitent aussi."
+couleur = Color(1, 0.85, 0.45, 1)
+icone = "🌟"
+statut_lanceur = ExtResource("2_statut")
+part_soin_lanceur = 0.2
+aux_allies = true
+recharge = 25.0
+scene_au_lancer = ExtResource("3_fouet")
+scene_fil_allies = ExtResource("4_fil")
+niveau = 3
+description_amelioration = "Soin de 20 %, et +20 % de vitesse, de vitesse d'attaque et de dégâts pendant 10 s ; recharge 5 s plus courte."

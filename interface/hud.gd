@@ -26,15 +26,16 @@ const DELAI_ECRAN_MORT: float = 1.2
 const NOMBRE_DE_CHOIX: int = 3
 # Montée de niveau : nombre d'éléments proposés à la 1re étape.
 const NOMBRE_D_ELEMENTS: int = 2
-# La carte « Élément neutre » (ancienne carte « Élément neutre » : bonus simples et cumulables, vie,
-# dégâts...), à côté des éléments. Son nom, son emoji et sa couleur : Bonus.NOM_NEUTRE...
+# (La carte « Élément neutre », à côté des éléments : voir Bonus.NOM_NEUTRE.)
 # Tous les combien de niveaux le sort peut s'améliorer (10 : aux niveaux 10 et 20).
 const NIVEAUX_PAR_AMELIORATION_SORT: int = 10
 # Relances (nouveau tirage des cartes, niveaux et trésors) permises pendant une partie.
 const RELANCES_PAR_PARTIE: int = 3
 # Temps (s) pendant lequel on ne peut pas encore choisir, à l'ouverture de l'écran de choix :
 # un coup d'attaque donné juste avant (en tapant vite) ne prend pas une carte par erreur.
-const DELAI_AVANT_CHOIX: float = 0.7
+# (Étape 532 : 0,45 s au lieu de 0,7 ; encore moins quand un choix en suit un autre.)
+const DELAI_AVANT_CHOIX: float = 0.45
+const DELAI_ENTRE_DEUX_CHOIX: float = 0.25
 # Pendant ce temps, les cartes apparaissent en fondu, à partir de cette opacité.
 const OPACITE_CARTES_DEPART: float = 0.25
 const COULEUR_MORT: Color = Color(1.0, 0.48, 0.42)
@@ -71,21 +72,18 @@ var animation_annonce: Tween = null
 var niveaux_en_attente: int = 0
 # Récompenses de boss (3 bonus généraux au choix) pas encore choisies.
 var generaux_en_attente: int = 0
-# Améliorations offertes (comme une montée de niveau, ex. le Frère de sang) pas encore choisies,
-# et le titre de leur écran de choix.
+# Améliorations offertes (ex. le Frère de sang) pas encore choisies, et le titre de leur écran.
 var cadeaux_en_attente: int = 0
 var titre_cadeaux: String = ""
 # Le titre de l'écran des bonus généraux en attente (boss vaincu, Super bingo de la Loterie).
 var titre_generaux: String = ""
-# Des cartes précises à proposer (l'évolution de Buddy, étape 224) : chaque case = [titre,
-# sous-titre, cartes]. Pendant ce choix (« cartes_imposees »), ni or ni relance.
+# Des cartes précises (évolution de Buddy) : [titre, sous-titre, cartes], sans or ni relance.
 var cartes_en_attente: Array = []
 var cartes_imposees: bool = false
 var choix_en_cours: bool = false
 # Vrai pendant la colonne de lumière d'un nouveau niveau (CelebrationNiveau), avant les cartes.
 var fete_en_cours: bool = false
-# Vrai si le menu Pause a été ouvert depuis l'écran de choix (étape 193) : en le fermant, on
-# revient au choix (le jeu reste arrêté).
+# Le menu Pause a été ouvert depuis l'écran de choix : en le fermant, on y revient.
 var pause_sur_choix: bool = false
 var mode_choix: ModeChoix = ModeChoix.NIVEAU
 # Les offres affichées (la boutique les réaffiche après chaque achat).
@@ -107,8 +105,9 @@ var catalogue_tresor_actuel: CatalogueBonus = null
 var catalogue_boutique: CatalogueBonus = null
 # Relances qu'il reste (le HUD est recréé à chaque partie : on repart à 3).
 var relances_restantes: int = RELANCES_PAR_PARTIE
-# Temps restant avant de pouvoir choisir (0 = on peut choisir).
+# Temps restant avant de pouvoir choisir (0 = on peut choisir), et l'attente de ce choix-ci.
 var temps_avant_choix: float = 0.0
+var attente_du_choix: float = DELAI_AVANT_CHOIX
 
 # En haut à gauche : niveau, vie, or et Essence (voir PlaqueJoueur).
 @onready var plaque: PlaqueJoueur = $Plaque
@@ -283,10 +282,12 @@ func _proposer_niveau() -> void:
 	niveaux_en_attente -= 1
 	if catalogue == null:
 		return
-	var titre := "Niveau %d !" % joueur.experience.niveau
-	# Niveaux 10, 20 : l'amélioration du sort (s'il en a encore une), à la place du reste.
-	var niveau_du_sort := joueur.experience.niveau % NIVEAUX_PAR_AMELIORATION_SORT == 0
-	if niveau_du_sort and joueur.lanceur_sort.peut_ameliorer():
+	# (Plusieurs niveaux gagnés d'un coup : chacun à son tour, du plus petit au plus grand.)
+	var niveau := joueur.experience.niveau - niveaux_en_attente
+	var titre := "Niveau %d !" % niveau
+	# Niveaux 10, 20 : l'amélioration du sort, à la place du reste (au niveau suivant si besoin).
+	var niveau_requis := NIVEAUX_PAR_AMELIORATION_SORT * joueur.lanceur_sort.niveau_sort
+	if niveau >= niveau_requis and joueur.lanceur_sort.peut_ameliorer():
 		var aucun_bonus: Array[Bonus] = []
 		_afficher_choix(ModeChoix.SORT, titre, "Amélioration de ton sort", aucun_bonus)
 		return
@@ -562,7 +563,8 @@ func _afficher_choix(
 		bouton_relancer.text = "Plus de relance"
 	# On ne peut pas choisir tout de suite (voir DELAI_AVANT_CHOIX). Aucun bouton n'a
 	# le focus pendant ce temps : Espace ou A ne choisissent rien non plus.
-	temps_avant_choix = DELAI_AVANT_CHOIX
+	attente_du_choix = DELAI_ENTRE_DEUX_CHOIX if ecran_niveau.visible else DELAI_AVANT_CHOIX
+	temps_avant_choix = attente_du_choix
 	get_viewport().gui_release_focus()
 	_montrer_attente_choix()
 	ecran_niveau.visible = true
@@ -575,7 +577,7 @@ func _choix_possible() -> bool:
 
 # Les cartes et les boutons passent du transparent à l'opaque pendant l'attente.
 func _montrer_attente_choix() -> void:
-	var avancement := 1.0 - temps_avant_choix / DELAI_AVANT_CHOIX
+	var avancement := 1.0 - temps_avant_choix / attente_du_choix
 	var opacite := lerpf(OPACITE_CARTES_DEPART, 1.0, avancement)
 	for controle: Control in [cartes, bouton_vendre, bouton_partir, bouton_relancer]:
 		controle.modulate.a = opacite
@@ -613,7 +615,7 @@ func _remplir_cartes(animer := false) -> void:
 		carte.pressed.connect(_choisir_bonus.bind(bonus))
 	if animer:
 		for rang in cartes.get_child_count():
-			(cartes.get_child(rang) as CarteChoix).animer_apparition(rang)
+			(cartes.get_child(rang) as CarteChoix).animer_apparition(rang, attente_du_choix * 0.2)
 	if _choix_possible():
 		_donner_focus()
 
@@ -833,7 +835,6 @@ func _choix_en_attente() -> bool:
 
 
 func _fermer_choix() -> void:
-	ecran_niveau.visible = false
 	choix_en_cours = false
 	cartes_imposees = false
 	# D'autres niveaux (ou améliorations offertes, récompenses de boss) en attente ?
@@ -848,6 +849,7 @@ func _fermer_choix() -> void:
 			_proposer_general()
 		else:
 			_proposer_cartes()
+	ecran_niveau.visible = choix_en_cours
 	if not choix_en_cours:
 		# set_deferred : la pause s'arrête à la fin de l'image en cours. Ainsi, le
 		# bouton utilisé pour choisir (Espace, A...) ne déclenche pas aussi une roulade.

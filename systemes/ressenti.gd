@@ -34,12 +34,13 @@ const TREMBLEMENT_RECU_MAX: float = 0.85
 # Pas deux micro-pauses à moins de 0,12 s d'écart (coups multiples, projectiles...).
 const INTERVALLE_MICRO_PAUSES: int = 120
 const TREMBLEMENT_EXPLOSION: float = 0.2
-# Le ralenti de fin de salle : le jeu à 30 % de sa vitesse pendant 1 s.
+# Le ralenti de fin de salle : le jeu à 30 % de sa vitesse pendant 1,7 s (étape 532 : tout l'effet
+# du dernier coup est plus long, demande du 24/12/2026).
 const FACTEUR_RALENTI_FINAL: float = 0.3
-const DUREE_RALENTI_FINAL: float = 1.0
+const DUREE_RALENTI_FINAL: float = 1.7
 # Avant ce ralenti : l'image figée en noir et blanc, puis le temps que met la couleur à revenir.
-const DUREE_COUP_FINAL: float = 0.24
-const DUREE_RETOUR_COULEUR: float = 0.4
+const DUREE_COUP_FINAL: float = 0.4
+const DUREE_RETOUR_COULEUR: float = 0.8
 # Touché très souvent (un rayon qui frappe 4 fois par seconde) : au plus un effet tous les 0,4 s.
 const INTERVALLE_JOUEUR_TOUCHE: int = 400
 
