@@ -1,8 +1,8 @@
 # essai_danaides.gd
 # Le 3e lot du 24/12/2026 (étapes 546 à 549), joué pour de vrai pendant la séance
-# « -- --photos --reglages --danaides » : la Traversée, le Saut en vrille, le Harpon, le Coup de
-# grâce lancé à tous les moments d'un relèvement, le Foo fighter, la Jarre des Danaïdes et la salle
-# « Repos des Danaïdes ». Photos et lignes « ESSAI ».
+# « -- --photos --reglages --danaides [--salle] » : la Traversée, le Saut en vrille, le Harpon,
+# le Coup de grâce lancé à tous les moments d'un relèvement, le Foo fighter, la Jarre des
+# Danaïdes et la salle « Repos des Danaïdes ». Photos et lignes « ESSAI ».
 class_name EssaiDanaides
 extends RefCounted
 
@@ -19,6 +19,10 @@ const DEPART := Vector3(-2.6, 0.0, 1.0)
 static func tout(photographe: Node) -> void:
 	photographe.get_window().size = LARGE
 	await photographe._images(20)
+	# « --salle » : seulement le Repos des Danaïdes (bien plus court).
+	if "--salle" in OS.get_cmdline_user_args():
+		await _la_salle(photographe)
+		return
 	await _la_traversee(photographe)
 	await _la_vrille(photographe)
 	await _le_harpon(photographe)
