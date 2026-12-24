@@ -50,6 +50,8 @@ const AVANT_PREMIER_LIVRE: float = 2.0
 ## La 2e page tombe ce temps (s) après le début du livre ; l'annonce de chacune (s).
 const DEUXIEME_PAGE: float = 3.4
 const ANNONCES_PAGES: Array[float] = [3.0, 2.3]
+# Elle « chauffe » un peu quand elle prépare un coup : pas trop, on doit voir ses cases.
+const FORCE_ALERTE: float = 0.3
 
 @export_group("Ses coups")
 @export var attaque_bond: Attaque
@@ -707,5 +709,8 @@ func _mettre_a_jour_visuel() -> void:
 	if habit == null:
 		return
 	habit.voiler(corps.material_overlay)
+	if etat == Etat.PREPARATION and temps_flash <= 0.0:
+		var part := temps_dans_etat / maxf(attaque_en_cours.duree_preparation, 0.01)
+		materiau.albedo_color = couleur.lerp(COULEUR_ALERTE, FORCE_ALERTE * clampf(part, 0.0, 1.0))
 	if geste != Geste.LANGUE and geste != Geste.MORSURE:
 		visuel_arc.cacher()
