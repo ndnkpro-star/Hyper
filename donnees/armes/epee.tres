@@ -3,85 +3,74 @@
 [ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_attaque"]
 [ext_resource type="Script" uid="uid://blbvxkkqidc52" path="res://systemes/combat/arme.gd" id="2_arme"]
 [ext_resource type="Script" uid="uid://dfvf64ti6u17x" path="res://systemes/combat/coup_deblocable.gd" id="3_coup_deblocable"]
-[ext_resource type="Resource" uid="uid://ch4nnd4fhdro7" path="res://donnees/armes/epee/taille.tres" id="4_taille"]
-[ext_resource type="Resource" uid="uid://cp5i8c3q55okd" path="res://donnees/armes/epee/coup_puissant.tres" id="6_coup_puissant"]
-[ext_resource type="Resource" uid="uid://d2mmip043mosn" path="res://donnees/armes/epee/fente.tres" id="7_fente"]
-[ext_resource type="Resource" uid="uid://c40lngfcy8y6d" path="res://donnees/armes/epee/moulinet.tres" id="8_moulinet"]
-[ext_resource type="Resource" uid="uid://cobb0k36om2s3" path="res://donnees/armes/epee/ecrasement.tres" id="10_ecrasement"]
-[ext_resource type="Resource" uid="uid://ck0fcegprr3ls" path="res://donnees/armes/epee/percee.tres" id="11_percee"]
-[ext_resource type="Resource" uid="uid://j5pnf4djny40" path="res://donnees/armes/epee/marque_elementaire.tres" id="12_marque_elementaire"]
-[ext_resource type="Resource" uid="uid://batqqjmgd2xex" path="res://donnees/armes/epee/onde_tranchante.tres" id="13_onde_tranchante"]
-[ext_resource type="Resource" uid="uid://dssp0ad302oew" path="res://donnees/armes/epee/double_entaille.tres" id="14_double_entaille"]
-[ext_resource type="Resource" uid="uid://d14ahshlxumnp" path="res://donnees/armes/epee/retraite_tranchante.tres" id="15_retraite_tranchante"]
-[ext_resource type="Resource" uid="uid://b3sa6bjglu18g" path="res://donnees/armes/epee/coup_de_pommeau.tres" id="16_coup_de_pommeau"]
-[ext_resource type="Resource" uid="uid://cqfy7v8btudqp" path="res://donnees/armes/epee/traversee.tres" id="17_traversee"]
-[ext_resource type="Resource" uid="uid://ckc38y26oexap" path="res://donnees/armes/epee/saut_en_vrille.tres" id="18_saut_en_vrille"]
+[ext_resource type="Resource" uid="uid://sc0f6b64acwb" path="res://donnees/armes/epee/coup_bondissant.tres" id="4_coup_bondissant"]
+[ext_resource type="Resource" uid="uid://cbp1todle2nb5" path="res://donnees/armes/epee/croix.tres" id="5_croix"]
+[ext_resource type="Resource" uid="uid://bxy0x14gaxnqx" path="res://donnees/armes/epee/demi_lune.tres" id="6_demi_lune"]
+[ext_resource type="Resource" uid="uid://duyldl7f63xol" path="res://donnees/armes/epee/harpon_de_lame.tres" id="7_harpon_de_lame"]
+[ext_resource type="Resource" uid="uid://d2mmip043mosn" path="res://donnees/armes/epee/fente.tres" id="8_fente"]
+[ext_resource type="Resource" uid="uid://dyybx2qclh8oe" path="res://donnees/armes/epee/fend_terre.tres" id="9_fend_terre"]
+[ext_resource type="Resource" uid="uid://cdgdk80nbf1ch" path="res://donnees/armes/epee/assaut_aerien.tres" id="10_assaut_aerien"]
+[ext_resource type="Resource" uid="uid://batqqjmgd2xex" path="res://donnees/armes/epee/onde_tranchante.tres" id="11_onde_tranchante"]
+[ext_resource type="Resource" uid="uid://d14ahshlxumnp" path="res://donnees/armes/epee/retraite_tranchante.tres" id="12_retraite_tranchante"]
+[ext_resource type="Resource" uid="uid://cqfy7v8btudqp" path="res://donnees/armes/epee/traversee.tres" id="13_traversee"]
+[ext_resource type="Resource" uid="uid://ckc38y26oexap" path="res://donnees/armes/epee/saut_en_vrille.tres" id="14_saut_en_vrille"]
+[ext_resource type="Resource" uid="uid://cnam5ctj24rfr" path="res://donnees/armes/epee/coup_de_grace.tres" id="28_coup_de_grace"]
 [ext_resource type="Script" uid="uid://d2nslux2r5fay" path="res://systemes/combat/speciale_arme.gd" id="29_speciale"]
 [ext_resource type="Resource" uid="uid://54g2hxjb8jbp" path="res://donnees/armes/epee/potion.tres" id="30_potion"]
 
-[sub_resource type="Resource" id="Coup_taille"]
+[sub_resource type="Resource" id="Coup_coup_bondissant"]
 script = ExtResource("3_coup_deblocable")
-attaque = ExtResource("4_taille")
+attaque = ExtResource("4_coup_bondissant")
 utilisations_requises = 0
 
-[sub_resource type="Resource" id="Coup_coup_puissant"]
+[sub_resource type="Resource" id="Coup_croix"]
 script = ExtResource("3_coup_deblocable")
-attaque = ExtResource("6_coup_puissant")
+attaque = ExtResource("5_croix")
 utilisations_requises = 0
+
+[sub_resource type="Resource" id="Coup_demi_lune"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("6_demi_lune")
+utilisations_requises = 30
+
+[sub_resource type="Resource" id="Coup_harpon_de_lame"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("7_harpon_de_lame")
+utilisations_requises = 80
 
 [sub_resource type="Resource" id="Coup_fente"]
 script = ExtResource("3_coup_deblocable")
-attaque = ExtResource("7_fente")
-utilisations_requises = 30
+attaque = ExtResource("8_fente")
+utilisations_requises = 160
 
-[sub_resource type="Resource" id="Coup_moulinet"]
+[sub_resource type="Resource" id="Coup_fend_terre"]
 script = ExtResource("3_coup_deblocable")
-attaque = ExtResource("8_moulinet")
-utilisations_requises = 80
-
-[sub_resource type="Resource" id="Coup_ecrasement"]
-script = ExtResource("3_coup_deblocable")
-attaque = ExtResource("10_ecrasement")
+attaque = ExtResource("9_fend_terre")
 utilisations_requises = 250
 
-[sub_resource type="Resource" id="Coup_percee"]
+[sub_resource type="Resource" id="Coup_assaut_aerien"]
 script = ExtResource("3_coup_deblocable")
-attaque = ExtResource("11_percee")
-utilisations_requises = 320
-
-[sub_resource type="Resource" id="Coup_marque_elementaire"]
-script = ExtResource("3_coup_deblocable")
-attaque = ExtResource("12_marque_elementaire")
+attaque = ExtResource("10_assaut_aerien")
 utilisations_requises = 400
 
 [sub_resource type="Resource" id="Coup_onde_tranchante"]
 script = ExtResource("3_coup_deblocable")
-attaque = ExtResource("13_onde_tranchante")
+attaque = ExtResource("11_onde_tranchante")
 utilisations_requises = 500
-
-[sub_resource type="Resource" id="Coup_double_entaille"]
-script = ExtResource("3_coup_deblocable")
-attaque = ExtResource("14_double_entaille")
-utilisations_requises = 600
 
 [sub_resource type="Resource" id="Coup_retraite_tranchante"]
 script = ExtResource("3_coup_deblocable")
-attaque = ExtResource("15_retraite_tranchante")
+attaque = ExtResource("12_retraite_tranchante")
 utilisations_requises = 700
-
-[sub_resource type="Resource" id="Coup_coup_de_pommeau"]
-script = ExtResource("3_coup_deblocable")
-attaque = ExtResource("16_coup_de_pommeau")
-utilisations_requises = 850
 
 [sub_resource type="Resource" id="Coup_traversee"]
 script = ExtResource("3_coup_deblocable")
-attaque = ExtResource("17_traversee")
+attaque = ExtResource("13_traversee")
 utilisations_requises = 1000
 
 [sub_resource type="Resource" id="Coup_saut_en_vrille"]
 script = ExtResource("3_coup_deblocable")
-attaque = ExtResource("18_saut_en_vrille")
+attaque = ExtResource("14_saut_en_vrille")
 utilisations_requises = 1100
 
 [sub_resource type="Resource" id="Resource_tourbillon"]
@@ -102,32 +91,18 @@ animation = "Epee_Tourbillon"
 animation_charge = "Epee_Tourbillon_Charge"
 animation_charge_tenue = "Epee_Tourbillon_Charge_Tenue"
 
-[sub_resource type="Resource" id="Resource_estoc"]
-script = ExtResource("1_attaque")
-nom = "Estoc"
-degats = 49.5
-recul = 7.0
-portee = 3.0
-angle = 50.0
-duree_preparation = 0.12
-duree_active = 0.25
-duree_recuperation = 0.4
-avancee = 4.0
-facteur_deplacement = 0.0
-couleur = Color(0.3, 0.85, 1, 1)
-balayage_inverse = false
-
 [resource]
 script = ExtResource("2_arme")
 nom = "Épée"
-description = "Corps à corps : coups en arc, tourbillon tout autour de soi, estoc en avant."
+description = "Corps à corps : bonds et coups croisés, tourbillon, et le Coup de grâce sur un ennemi à terre."
 identifiant = "epee"
-combo = Array[ExtResource("1_attaque")]([ExtResource("4_taille"), ExtResource("6_coup_puissant")])
-coups = Array[ExtResource("3_coup_deblocable")]([SubResource("Coup_taille"), SubResource("Coup_coup_puissant"), SubResource("Coup_fente"), SubResource("Coup_moulinet"), SubResource("Coup_ecrasement"), SubResource("Coup_percee"), SubResource("Coup_marque_elementaire"), SubResource("Coup_onde_tranchante"), SubResource("Coup_double_entaille"), SubResource("Coup_retraite_tranchante"), SubResource("Coup_coup_de_pommeau"), SubResource("Coup_traversee"), SubResource("Coup_saut_en_vrille")])
+combo = Array[ExtResource("1_attaque")]([ExtResource("4_coup_bondissant"), ExtResource("5_croix")])
+coups = Array[ExtResource("3_coup_deblocable")]([SubResource("Coup_coup_bondissant"), SubResource("Coup_croix"), SubResource("Coup_demi_lune"), SubResource("Coup_harpon_de_lame"), SubResource("Coup_fente"), SubResource("Coup_fend_terre"), SubResource("Coup_assaut_aerien"), SubResource("Coup_onde_tranchante"), SubResource("Coup_retraite_tranchante"), SubResource("Coup_traversee"), SubResource("Coup_saut_en_vrille")])
 delai_enchainement = 0.6
 attaque_chargee = SubResource("Resource_tourbillon")
 duree_charge = 0.45
-attaque_speciale = SubResource("Resource_estoc")
-recharge_speciale = 2.5
+attaque_speciale = ExtResource("28_coup_de_grace")
+recharge_speciale = 6.0
 icone_speciale = "🗡"
+description_speciale = "Le héros saute sur un ennemi à terre (projeté ou étourdi), où qu'il soit, et y plante son épée : 100 dégâts."
 speciales = Array[ExtResource("29_speciale")]([ExtResource("30_potion")])

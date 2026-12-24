@@ -111,7 +111,7 @@ func _physics_process(delta: float) -> void:
 func recevoir_coup(coup: Coup) -> void:
 	var protege := dalle == Dalle.EN_MAIN and etat != Etat.MORT and temps_apparition <= 0.0
 	if protege:
-		if coup.partie == Arme.Partie.CHARGEE or coup.partie == Arme.Partie.SPECIALE:
+		if coup.est_fort():
 			_casser_la_dalle()
 		else:
 			_bloquer(coup)

@@ -9,7 +9,7 @@ extends Node3D
 
 ## Le temps que la salle s'éteigne, avant que la roue parte (en secondes).
 const DUREE_ENTREE: float = 0.9
-const PART_LUMIERE: float = 0.3
+const PART_LUMIERE: float = 0.13
 ## La caméra : deux distances (téléphone debout, puis couché) et le point qu'elle regarde.
 const ZOOM_DEBOUT: float = 0.8
 const ZOOM_COUCHE: float = 0.72

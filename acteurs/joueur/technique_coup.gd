@@ -79,6 +79,11 @@ func hauteur_du_heros() -> float:
 	return 0.0
 
 
+# Le modèle du héros tourne sur lui-même vers l'avant (radians ; TAU = un salto complet). 0 = droit.
+func tour_du_heros() -> float:
+	return 0.0
+
+
 func _quand_frappe_lancee(_attaque: Attaque, _partie: int, _numero: int) -> void:
 	# (Seulement la technique du coup EN COURS : l'ancienne peut attendre d'être libérée.)
 	if combat != null and combat.technique == self:
@@ -160,6 +165,13 @@ func tourner_vers(point: Vector3) -> void:
 	var vers := _au_sol(point - joueur.global_position)
 	if vers.length() > 0.01:
 		joueur.rotation.y = atan2(-vers.x, -vers.z)
+
+
+# À la fin d'une technique qui rend le héros invulnérable : il le reste seulement si une roulade (ou
+# ce qui la suit : le Voile du zéphyr) le protège encore.
+func rendre_vulnerable() -> void:
+	var roulade := joueur.roulade
+	joueur.invulnerable = roulade.en_cours or roulade.invulnerabilite_apres > 0.0
 
 
 # Le point du sol où l'on peut marcher le plus proche de ce point (carte de navigation de la

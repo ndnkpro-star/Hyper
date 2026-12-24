@@ -9,13 +9,16 @@
 #    la poussière jaillit en couronne et le sol se FISSURE (ImpactChute).
 # 3. REBOND : il rebondit une fois, puis reste AU_SOL un court instant.
 # 4. RELEVE : il se relève. (Vaincu : il ne se relève pas ; son corps disparaît ensuite.)
+# Étape 520 (demande du 24/12/2026) : un ennemi ÉTOURDI tombe à terre lui aussi : il BASCULE sur
+# place (tomber()), et reste couché tant que dure son étourdissement. Projeté puis étourdi, pareil.
+# « tenu » : le héros le garde au sol (Coup de grâce de l'épée, Foo fighter du Taijutsu).
 # Le dessin de l'ennemi (son modèle 3D, sinon sa forme simple) est rangé dans un nœud « pivot » :
 # c'est lui qu'on penche et qu'on soulève. Les autres animations de l'ennemi (recul des coups,
 # flottement d'un fantôme...) continuent à l'intérieur, sans se gêner.
 class_name ChuteProjetee
 extends RefCounted
 
-enum Phase { VOL, MUR, REBOND, AU_SOL, RELEVE, FINIE }
+enum Phase { VOL, MUR, REBOND, AU_SOL, RELEVE, FINIE, BASCULE }
 
 const NOM_PIVOT: String = "PivotChute"
 const SCENE_IMPACT: PackedScene = preload("res://acteurs/effets/sorts/impact_chute.tscn")
@@ -23,7 +26,11 @@ const SCENE_IMPACT: PackedScene = preload("res://acteurs/effets/sorts/impact_chu
 const PART_EN_L_AIR: float = 0.88
 const DUREE_MUR: float = 0.26
 const DUREE_REBOND: float = 0.26
-const DUREE_AU_SOL: float = 0.2
+## (0,2 s avant l'étape 520 : le héros a le temps de le frapper à terre, voir le Coup de grâce.)
+const DUREE_AU_SOL: float = 0.5
+## Étourdi : le temps (s) de sa chute sur place, et la force de l'impact.
+const DUREE_BASCULE: float = 0.3
+const FORCE_BASCULE: float = 0.35
 const DUREE_RELEVE: float = 0.34
 ## Le temps (s) où il reste sonné après l'impact : il ne peut pas frapper couché.
 const SONNE_APRES_VOL: float = DUREE_REBOND + DUREE_AU_SOL + DUREE_RELEVE * 0.5
@@ -57,6 +64,8 @@ var hauteur: float = 1.0
 var distance: float = 4.0
 var sens: Vector3 = Vector3.FORWARD
 var vaincu: bool = false
+# Le temps (s) où le héros le garde encore à terre.
+var tenu: float = 0.0
 
 var _pivot: Node3D = null
 # La hauteur (m) du milieu de son corps debout, et celle de son milieu une fois couché.
@@ -99,6 +108,39 @@ func commencer(nouveau_sens: Vector3, nouvelle_distance: float, duree: float, sa
 		_poser_l_effet(ennemi.global_position, 0.75)
 
 
+# Étourdi : il bascule en arrière, sur place (il ne vole pas). Déjà par terre : il y reste.
+func tomber(nouveau_sens: Vector3) -> void:
+	if phase != Phase.FINIE and phase != Phase.RELEVE:
+		return
+	sens = nouveau_sens
+	distance = 0.0
+	hauteur = 0.5
+	vaincu = false
+	_preparer_le_pivot()
+	_angle = fposmod(_angle, TAU)
+	_choisir_l_arrivee()
+	_entrer(Phase.BASCULE)
+	_pose_tenue = false
+
+
+# Plaqué au sol sur-le-champ, même en plein vol (le Coup de grâce le cloue par terre).
+func plaquer() -> void:
+	if phase == Phase.VOL or phase == Phase.MUR or phase == Phase.BASCULE:
+		_s_ecraser(FORCE_BASCULE)
+
+
+# Est-il à terre (couché, ou presque) ? C'est là que le Coup de grâce peut le frapper.
+func est_a_terre() -> bool:
+	match phase:
+		Phase.REBOND, Phase.AU_SOL:
+			return true
+		Phase.BASCULE:
+			return temps >= DUREE_BASCULE * 0.6
+		Phase.RELEVE:
+			return temps <= DUREE_RELEVE * 0.5
+	return false
+
+
 # Un pas de temps. Renvoie vrai quand la chute est finie.
 func avancer(delta: float) -> bool:
 	if phase == Phase.FINIE:
@@ -106,7 +148,12 @@ func avancer(delta: float) -> bool:
 	if not vaincu and ennemi.etat == Ennemi.Etat.MORT:
 		_mourir_en_route()
 	temps += delta
+	tenu = maxf(tenu - delta, 0.0)
 	match phase:
+		Phase.BASCULE:
+			_basculer(clampf(temps / DUREE_BASCULE, 0.0, 1.0))
+			if temps >= DUREE_BASCULE:
+				_s_ecraser(FORCE_BASCULE)
 		Phase.VOL:
 			_voler(clampf(temps / duree_vol, 0.0, 1.0))
 			if temps >= duree_vol:
@@ -120,9 +167,13 @@ func avancer(delta: float) -> bool:
 			if temps >= DUREE_REBOND:
 				_entrer(Phase.AU_SOL)
 		Phase.AU_SOL:
-			if temps >= DUREE_AU_SOL:
+			if vaincu and temps >= DUREE_AU_SOL:
 				# Vaincu : il reste couché (son corps rétrécit ensuite).
-				_entrer(Phase.FINIE if vaincu else Phase.RELEVE)
+				_entrer(Phase.FINIE)
+			elif temps >= DUREE_AU_SOL and not _reste_couche():
+				_entrer(Phase.RELEVE)
+			else:
+				_tenir_la_pose()
 		Phase.RELEVE:
 			_se_relever(clampf(temps / DUREE_RELEVE, 0.0, 1.0))
 			if temps >= DUREE_RELEVE:
@@ -192,6 +243,22 @@ func _voler(t: float) -> void:
 	_levee = 4.0 * hauteur * t * (1.0 - t) + _depart[2] * (1.0 - t)
 	_couche = lerpf(_depart[3], 1.0 if _finit_couche() else 0.0, smoothstep(0.7, 1.0, t))
 	_tenir_la_pose()
+
+
+# Étourdi : il part en arrière d'un bloc, de plus en plus vite.
+func _basculer(t: float) -> void:
+	var chute := t * t
+	var fin := _depart[0] + wrapf(_angle_vise - _depart[0], -PI, PI)
+	_angle = lerpf(_depart[0], fin, chute)
+	_flanc = lerpf(_depart[1], _flanc_vise, chute)
+	_levee = _depart[2] * (1.0 - chute)
+	_couche = lerpf(_depart[3], 1.0 if _finit_couche() else 0.0, chute)
+	_tenir_la_pose()
+
+
+# Il reste couché : le héros le tient, ou il est encore étourdi (il se relève juste à temps).
+func _reste_couche() -> bool:
+	return tenu > 0.0 or ProjectionEnnemi.etourdi_restant(ennemi) > DUREE_RELEVE * 0.7
 
 
 # Plaqué contre le mur, il glisse de plus en plus vite, et finit au sol.

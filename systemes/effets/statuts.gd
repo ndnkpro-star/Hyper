@@ -117,6 +117,7 @@ func appliquer(
 		_retirer(statut.tag)
 	_mettre_a_jour_textes()
 	statut_applique.emit(statut)
+	_tomber_si_etourdi(statut)
 	# Coop : tout statut posé sur un ennemi miroir est aussi posé sur le vrai, au serveur (avec la
 	# durée et la force des dégâts calculées ici, bonus du joueur compris) : les statuts des
 	# ennemis sont COMMUNS à tous les joueurs (le serveur les additionne et les renvoie à tous).
@@ -128,6 +129,13 @@ func appliquer(
 		var duree_totale := (statut.duree + duree_en_plus) * _facteur_duree(source, statut)
 		Reseau.envoyer_statut(porteur as Ennemi, statut, element, nombre_cumuls,
 			duree_totale - statut.duree, facteur)
+
+
+# Un ennemi étourdi tombe à terre et y reste (étape 520, voir ProjectionEnnemi.faire_tomber).
+func _tomber_si_etourdi(statut: Statut) -> void:
+	if statut.tag == ProjectionEnnemi.TAG_ETOURDI and actifs.has(statut.tag) \
+			and get_parent() is Ennemi:
+		ProjectionEnnemi.faire_tomber(get_parent() as Ennemi)
 
 
 # Les malus posés par le joueur sur un ennemi peuvent durer plus longtemps :
@@ -483,6 +491,8 @@ static func synchroniser(statuts: Statuts, etat_serveur: Array) -> void:
 			if statuts._a_une_etiquette(statut):
 				actif.etiquette = statuts._creer_etiquette(statut.couleur)
 			statuts.actifs[statut.tag] = actif
+			actif.temps_restant = float(donnees[2])
+			statuts._tomber_si_etourdi(statut)
 		actif.cumuls = int(donnees[1])
 		actif.temps_restant = float(donnees[2])
 	for tag in statuts.actifs.keys():

@@ -121,7 +121,7 @@ func elements_de_la_partie(partie: Partie) -> Array[Element]:
 
 # --- Attaque spéciale au choix (étape 214) ----------------------------------------------
 
-# La spéciale de base (réglée dans l'arme : l'Estoc de l'épée), sous forme de SpecialeArme.
+# La spéciale de base (réglée dans l'arme : le Coup de grâce de l'épée), sous forme de SpecialeArme.
 # Elle n'a pas de fichier : son chemin est vide. (À appeler sur l'arme d'origine, pas sur la
 # copie du joueur, dont la spéciale a peut-être été remplacée.)
 func speciale_de_base() -> SpecialeArme:

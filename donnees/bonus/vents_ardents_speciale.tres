@@ -11,5 +11,5 @@ element = ExtResource("2_ref")
 partie = 2
 cumuls_en_plus_dernier_coup = 1
 nom = "Spéciale ardente"
-description = "La spéciale porte le feu ET le vent : elle enflamme les ennemis transpercés (2 Brûlures) et les projette."
+description = "La spéciale porte le feu ET le vent : elle enflamme les ennemis touchés (2 Brûlures) et les projette."
 couleur = Color(1, 0.42, 0.12, 1)

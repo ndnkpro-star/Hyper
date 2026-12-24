@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://sc0f6b64acwb"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://ca47f6lq8rplj" path="res://acteurs/joueur/epee/coup_bondissant.tscn" id="2_technique"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Coup bondissant"
+description = "Bondit et abat son épée."
+degats = 20.0
+recul = 3.0
+portee = 2.4
+angle = 80.0
+duree_preparation = 0.3
+duree_active = 0.1
+duree_recuperation = 0.26
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(0.85, 0.95, 1, 1)
+geste = 6
+animation = "Epee_Coup_Bondissant"
+scene_technique = ExtResource("2_technique")

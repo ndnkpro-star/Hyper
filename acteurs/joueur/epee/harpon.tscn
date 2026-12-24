@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://big6syryjccsi"]
+
+[ext_resource type="Script" uid="uid://c0cewntpwhds6" path="res://acteurs/joueur/epee/technique_harpon.gd" id="1_script"]
+
+[node name="Harpon" type="Node3D"]
+script = ExtResource("1_script")

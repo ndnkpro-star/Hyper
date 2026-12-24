@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://krsxoyvxhiq6"]
+
+[ext_resource type="Script" uid="uid://clcw7u0nolhsy" path="res://acteurs/joueur/epee/technique_bond.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://degvg7wrwjlrx" path="res://acteurs/effets/sorts/trace_bond.tscn" id="2_scene_trace"]
+[ext_resource type="PackedScene" uid="uid://ddcc8610vk2x3" path="res://acteurs/effets/sorts/entaille_sol.tscn" id="3_scene_sol"]
+
+[node name="FendTerre" type="Node3D"]
+script = ExtResource("1_script")
+scene_trace = ExtResource("2_scene_trace")
+scene_sol = ExtResource("3_scene_sol")
+taille_trace = 2.5
+hauteur_trace = 0.8
+distance_bond = 2.8
+hauteur_bond = 1.9
+distance_frappe = 1.5
+tour_avant = true
+taille_sol = 4.0
+secousse = 0.4

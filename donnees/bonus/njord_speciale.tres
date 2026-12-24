@@ -11,5 +11,5 @@ element = ExtResource("2_ref")
 partie = 2
 cumuls_en_plus_dernier_coup = 1
 nom = "Spéciale de Njord"
-description = "La spéciale porte l'eau ET le vent : elle mouille les ennemis transpercés (2 Mouillé) et les projette."
+description = "La spéciale porte l'eau ET le vent : elle mouille les ennemis touchés (2 Mouillé) et les projette."
 couleur = Color(0.3, 0.6, 1, 1)

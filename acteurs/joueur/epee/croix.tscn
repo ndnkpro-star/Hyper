@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c8r7i13h6rtp2"]
+
+[ext_resource type="Script" uid="uid://c2tdph0uieuqt" path="res://acteurs/joueur/epee/technique_croix.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://borud6aydq3m6" path="res://acteurs/effets/sorts/trace_croix.tscn" id="2_scene_trace"]
+
+[node name="Croix" type="Node3D"]
+script = ExtResource("1_script")
+scene_trace = ExtResource("2_scene_trace")
+taille_trace = 1.5
+hauteur_trace = 1.0
+avance_trace = 1.3

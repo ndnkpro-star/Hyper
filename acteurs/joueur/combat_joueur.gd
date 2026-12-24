@@ -94,7 +94,7 @@ var speciale_gratuite: bool = false
 var speciale_rendue: bool = false
 # Les cibles déjà touchées par la frappe en cours (une seule fois chacune).
 var cibles_touchees: Array[Node3D] = []
-# La frappe en cours (0, puis 1... pour un coup à plusieurs frappes, ex. la Double entaille).
+# La frappe en cours (0, puis 1... pour un coup à plusieurs frappes, ex. X).
 var frappe_en_cours: int = 0
 # Vrai dès que l'attaque en cours a touché quelque chose (même lors d'une frappe précédente).
 var attaque_a_touche: bool = false
@@ -170,7 +170,7 @@ func charger_arme() -> void:
 	if arme_originale == null:
 		return
 	arme = arme_originale.copier()
-	# La spéciale choisie chez le maître d'armes (sinon celle de base : l'Estoc pour l'épée).
+	# La spéciale choisie chez le maître d'armes (sinon celle de base : le Coup de grâce pour l'épée).
 	arme.equiper_speciale(arme_originale.speciale_choisie())
 	coups_avant_speciale = 0
 	var combo: Array[Attaque] = []
@@ -469,7 +469,7 @@ func _terminer_attaque() -> void:
 		_lancer_coup_du_combo()
 
 
-# Un coup à plusieurs frappes (la Double entaille) : le moment où il touche est coupé en
+# Un coup à plusieurs frappes (X, de l'épée) : le moment où il touche est coupé en
 # parts égales. À chaque nouvelle frappe, les cibles peuvent être touchées à nouveau.
 func _passer_a_la_frappe_suivante(attaque: Attaque) -> void:
 	var frappes := maxi(attaque.nombre_frappes, 1)
@@ -598,7 +598,7 @@ func _quand_projectile_touche(cible: Node3D, lancer: Dictionary) -> void:
 
 
 # Un de nos coups vient de toucher un ennemi (appelé par le joueur, même si le coup l'a vaincu).
-# Une spéciale réglée ainsi (« Recharge Rendue Si Victoire », ex. l'Estoc de foudre) qui
+# Une spéciale réglée ainsi (« Recharge Rendue Si Victoire », ex. la Spéciale de foudre) qui
 # achève l'ennemi est prête aussitôt.
 func quand_coup_porte(ennemi: Ennemi, coup: Coup) -> void:
 	compter_coup_pour_la_speciale(coup)

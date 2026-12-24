@@ -48,6 +48,9 @@ const META_RAYON: StringName = &"rayon_cible"
 ## Coup IMPARABLE (étape 407, le Marché noir) : ni la Substitution, ni le Bouclier d'Âme sœur ne
 ## l'arrêtent (la roulade, elle, l'évite toujours).
 @export var imparable: bool = false
+## Coup du héros qui BRISE LES BOUCLIERS (étape 520, le Fend-terre de l'épée) : il passe les
+## protections des ennemis comme une attaque chargée ou une spéciale (voir Coup.est_fort).
+@export var brise_boucliers: bool = false
 
 @export_group("Zone touchée")
 ## Distance maximale du coup, en mètres.
@@ -65,7 +68,7 @@ const META_RAYON: StringName = &"rayon_cible"
 @export var duree_active: float = 0.12
 ## Le temps de se remettre en garde après le coup.
 @export var duree_recuperation: float = 0.25
-## Nombre de frappes pendant le moment où le coup peut toucher (ex. Double entaille : 2).
+## Nombre de frappes pendant le moment où le coup peut toucher (ex. X, de l'épée : 2).
 ## Ce moment est coupé en parts égales ; chaque frappe touche chaque cible une fois. Pour le joueur.
 @export var nombre_frappes: int = 1
 
@@ -87,7 +90,7 @@ const META_RAYON: StringName = &"rayon_cible"
 
 @export_group("Effets des bonus de foudre")
 ## Attaque spéciale : si elle achève un ennemi, elle est prête aussitôt (sa recharge est rendue).
-## Allumé par le bonus « Estoc de foudre ».
+## Allumé par le bonus « Spéciale de foudre ».
 @export var recharge_rendue_si_victoire: bool = false
 ## Quand le coup part, un éclair frappe TOUS les ennemis qui portent déjà cet élément, à
 ## n'importe quelle distance, et leur en pose 1 cumul de plus. Posé par le « Tourbillon de foudre ».
@@ -105,7 +108,7 @@ const META_RAYON: StringName = &"rayon_cible"
 
 @export_group("Statut posé")
 ## Un statut posé par le coup lui-même sur chaque ennemi touché, en plus des éléments
-## (ex. le Coup de pommeau : Étourdi). Pas sur ceux qui résistent aux interruptions (boss...).
+## (ex. un coup qui étourdit). Pas sur ceux qui résistent aux interruptions (boss...).
 @export var statut_pose: Statut
 ## Durée de ce statut, en secondes (0 = sa durée normale).
 @export var duree_statut_pose: float = 0.0

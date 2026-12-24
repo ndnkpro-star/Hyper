@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://q078kussrtw1"]
+
+[ext_resource type="Script" uid="uid://cn5w5m7fwst8j" path="res://acteurs/joueur/epee/technique_epee.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://bv3vv3gqynu5v" path="res://acteurs/effets/sorts/trace_lune.tscn" id="2_scene_trace"]
+
+[node name="DemiLune" type="Node3D"]
+script = ExtResource("1_script")
+scene_trace = ExtResource("2_scene_trace")
+taille_trace = 2.3
+hauteur_trace = 0.9
+inclinaison = 34.0

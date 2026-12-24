@@ -98,7 +98,7 @@ func _porter_l_etendard(delta: float) -> void:
 
 
 func recevoir_coup(coup: Coup) -> void:
-	var gros := coup.partie == Arme.Partie.CHARGEE or coup.partie == Arme.Partie.SPECIALE
+	var gros := coup.est_fort()
 	if gros and a_son_etendard and temps_apparition <= 0.0 and etat != Etat.MORT and not en_vol:
 		_perdre_l_etendard()
 	super(coup)

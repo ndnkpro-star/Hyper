@@ -285,7 +285,7 @@ func _rafraichir(message: String) -> void:
 	for coup in arme.coups:
 		boite_coups.add_child(_creer_carte_coup(coup, largeur_coup))
 
-	# Les attaques spéciales : celle de base (l'Estoc) et les autres (la Potion...).
+	# Les attaques spéciales : celle de base (le Coup de grâce) et les autres (la Potion...).
 	_vider(boite_speciales)
 	var chemin_choisi := arme.speciale_choisie().resource_path
 	for speciale in arme.speciales_possibles():
@@ -528,9 +528,12 @@ func _decrire(attaque: Attaque) -> String:
 		if attaque.rayon_explosion > 0.0:
 			ruee += " · explosion %s m" % _nombre(attaque.rayon_explosion)
 		return ruee
+	# Un coup qui ne frappe que par sa technique (Pied volant, Harpon de lame...).
+	if attaque.portee <= 0.0 and attaque.scene_technique != null:
+		return "%d dégâts" % roundi(attaque.degats)
 	var portee := ("%.1f" % attaque.portee).replace(".", ",")
 	var degats := "%d dégâts" % roundi(attaque.degats)
-	# Plusieurs frappes (Double entaille) : « 2 × 6 dégâts ».
+	# Plusieurs frappes (X, de l'épée) : « 2 × 6 dégâts ».
 	if attaque.nombre_frappes > 1:
 		degats = "%d × %d dégâts" % [attaque.nombre_frappes, roundi(attaque.degats)]
 	if attaque.largeur_rectangle > 0.0:

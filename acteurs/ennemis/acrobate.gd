@@ -221,8 +221,7 @@ func recevoir_coup(coup: Coup) -> void:
 	# Là-haut, il est hors d'atteinte : c'est son porteur qui prend les coups.
 	if en_haut:
 		return
-	var gros_coup := coup.projection > 0.0 or coup.partie == Arme.Partie.CHARGEE \
-		or coup.partie == Arme.Partie.SPECIALE
+	var gros_coup := coup.projection > 0.0 or coup.est_fort()
 	super(coup)
 	if porte and gros_coup and etat != Etat.MORT:
 		_se_separer()

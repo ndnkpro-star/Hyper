@@ -16,7 +16,7 @@ extends Bonus
 @export var partie: Arme.Partie = Arme.Partie.COMBO
 
 @export_group("Effets en plus")
-## Si coché : la spéciale qui achève un ennemi est prête aussitôt (ex. l'Estoc de foudre).
+## Si coché : la spéciale qui achève un ennemi est prête aussitôt (ex. la Spéciale de foudre).
 @export var recharge_rendue_si_victoire: bool = false
 ## Si coché : quand l'attaque part, un éclair pose 1 cumul de l'élément sur tous les ennemis
 ## qui en portent déjà, à n'importe quelle distance (ex. le Tourbillon de foudre).
@@ -52,7 +52,7 @@ func categorie() -> String:
 
 # Les cartes d'un élément combiné (Vents ardents) ne sont proposées qu'une fois la combinaison
 # débloquée : niveau 10 dans chacun de ses éléments (voir Bonus.combinaison_debloquee).
-# Les cartes de la spéciale dépendent de la spéciale choisie (étape 215) : celles de l'Estoc
+# Les cartes de la spéciale dépendent de la spéciale choisie (étape 215) : celles d'une attaque
 # pour une attaque, celles de la Potion (BonusPotion) pour la Potion.
 func est_disponible(joueur: Joueur) -> bool:
 	if partie == Arme.Partie.SPECIALE and joueur != null and joueur.combat.arme != null:
@@ -61,13 +61,13 @@ func est_disponible(joueur: Joueur) -> bool:
 	return element == null or combinaison_debloquee(joueur, element)
 
 
-# La sorte de spéciale pour laquelle cette carte est faite : vide = une attaque (l'Estoc...).
+# La sorte de spéciale pour laquelle cette carte est faite : vide = une attaque.
 # BonusPotion renvoie « potion ».
 func sorte_de_speciale() -> StringName:
 	return &""
 
 
-# Dans la ligne « Débloqué par » (ex. Coupe-vent) : la carte de l'Estoc, ou celle de la Potion.
+# Dans la ligne « Débloqué par » (ex. Coupe-vent) : la carte de l'attaque, ou celle de la Potion.
 func nom_dans_prerequis() -> String:
 	if partie == Arme.Partie.SPECIALE:
 		return "%s ou sa Potion" % nom_avec_icone()

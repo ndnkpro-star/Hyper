@@ -140,7 +140,7 @@ func _debut_attaque_active() -> void:
 
 func recevoir_coup(coup: Coup) -> void:
 	if est_protege():
-		if coup.partie != Arme.Partie.CHARGEE and coup.partie != Arme.Partie.SPECIALE:
+		if not coup.est_fort():
 			_bloquer(coup)
 			return
 		_briser_la_boite()

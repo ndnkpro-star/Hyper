@@ -117,7 +117,7 @@ func frapper(attaque_recue: Attaque, partie: int = -1) -> void:
 		return
 	if attaque_recue != null and attaque_recue.elements.has(ELEMENT_VENT):
 		renverser()
-	elif partie == Arme.Partie.CHARGEE or partie == Arme.Partie.SPECIALE:
+	elif Coup.partie_forte(partie, attaque_recue):
 		casser()
 	else:
 		ChiffreDegats.afficher_texte(self, "Bloqué", COULEUR_PIERRE)

@@ -60,7 +60,7 @@ const PV_MIN_STATUTS: float = 1.0
 var facteur_vitesse: float = 1.0
 # Faux pendant qu'un coup frappe ou pendant une roulade : on garde la même direction.
 var peut_tourner: bool = true
-# Vitesse imposée (l'estoc fait bondir en avant, la roulade fait rouler...).
+# Vitesse imposée (un coup fait bondir en avant, la roulade fait rouler...).
 var elan: Vector3 = Vector3.ZERO
 # Vrai pendant la roulade : les coups ennemis ne nous font rien.
 var invulnerable: bool = false
@@ -471,7 +471,7 @@ func _appliquer_attraction(coup: Coup, partie: int, numero: int) -> void:
 # et le dernier coup du combo. Les autres coups (premiers coups du combo, sorts, orbes...)
 # font leurs dégâts sans l'interrompre : on ne peut plus le « bloquer » en frappant sans arrêt.
 func _est_un_gros_coup(partie: int, numero: int) -> bool:
-	if partie == Arme.Partie.CHARGEE or partie == Arme.Partie.SPECIALE:
+	if Coup.partie_forte(partie, combat.attaque_en_cours):
 		return true
 	return partie == Arme.Partie.COMBO and numero >= combat.arme.combo.size()
 
@@ -484,7 +484,7 @@ func notifier_ennemi_vaincu(ennemi: Node3D) -> void:
 
 
 func notifier_coup_porte(ennemi: Ennemi, coup: Coup) -> void:
-	# La spéciale qui achève un ennemi peut être prête aussitôt (Estoc de foudre).
+	# La spéciale qui achève un ennemi peut être prête aussitôt (Spéciale de foudre).
 	combat.quand_coup_porte(ennemi, coup)
 	for objet in objets:
 		objet.quand_coup_porte(self, ennemi, coup)
@@ -691,22 +691,27 @@ func _animer_modele(delta: float, teinte: Color) -> void:
 	# Un sort qui pilote le héros le soulève (le saut de l'Envol, le vol...), ou la technique d'un coup
 	# (un bond du Taijutsu, étape 417).
 	var levee_pilote := pilote.hauteur_du_heros() if is_instance_valid(pilote) else 0.0
+	var tour := 0.0
 	if is_instance_valid(combat.technique):
 		levee_pilote = maxf(levee_pilote, combat.technique.hauteur_du_heros())
+		# (Un salto : sauf si l'animation de l'atelier 3D le fait déjà.)
+		if not modele_anime.a_l_animation(combat.technique.attaque.animation):
+			tour = combat.technique.tour_du_heros()
 	# Projeté par une poussée (étape 295) : penché en arrière en vol, puis la chute à plat ventre.
 	if projection != null:
 		projection.poser(modele_anime)
 	elif saut >= 0.0:
 		var levee := sin(PI * saut) * HAUTEUR_SAUT_PERILLEUX
 		modele_anime.pivoter_en_avant(-TAU * saut, HAUTEUR_PIVOT_ROULADE, levee)
-	elif levee_pilote > 0.0:
-		modele_anime.pivoter_en_avant(0.0, 0.0, levee_pilote)
+	elif levee_pilote > 0.0 or tour > 0.0:
+		var pivot := HAUTEUR_PIVOT_ROULADE if tour > 0.0 else 0.0
+		modele_anime.pivoter_en_avant(tour, pivot, levee_pilote)
 	# Avec Souplesse : une vraie roulade, un tour complet vers l'avant autour de la taille.
 	elif roulade.roulade_complete:
 		modele_anime.pivoter_en_avant(TAU * roulade.avancee(), HAUTEUR_PIVOT_ROULADE)
 	elif sautait:
 		modele_anime.pivoter_en_avant(0.0, 0.0)
-	sautait = saut >= 0.0 or levee_pilote > 0.0 or projection != null
+	sautait = saut >= 0.0 or levee_pilote > 0.0 or tour > 0.0 or projection != null
 	if temps_flash > 0.0:
 		modele_anime.voiler(Color(COULEUR_BLESSE, 0.55))
 	elif combat.en_ombre:

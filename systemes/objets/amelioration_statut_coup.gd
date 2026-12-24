@@ -11,7 +11,7 @@ extends Amelioration
 ## Le coup doit porter cet élément (vide = n'importe quel coup de cette partie).
 @export var element_du_coup: Element
 ## Le statut posé sur l'ennemi touché (vide = aucun). Ex. Sonné. Pas sur ceux qui résistent
-## aux interruptions (boss, mini-boss...), comme le Coup de pommeau.
+## aux interruptions (boss, mini-boss...).
 @export var statut_ennemi: Statut
 ## Un 2e statut posé sur l'ennemi touché (vide = aucun). Ex. Aspiration (étape 165).
 @export var statut_ennemi_en_plus: Statut

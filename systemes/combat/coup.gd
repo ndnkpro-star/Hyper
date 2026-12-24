@@ -50,3 +50,16 @@ var elements: Array[Element] = []
 var cumuls_bonus: Dictionary = {}
 ## Durée ajoutée au statut, par élément (objets élémentaires) : { Element -> secondes }.
 var duree_bonus: Dictionary = {}
+
+
+# Un coup FORT brise les boucliers : l'attaque chargée, la spéciale, et les coups du combo réglés
+# pour ça (Attaque.brise_boucliers : le Fend-terre, étape 520). Tout nouvel ennemi protégé, mur ou
+# rempart doit passer par ici (ou par partie_forte, quand on n'a pas de Coup).
+func est_fort() -> bool:
+	return partie_forte(partie, attaque)
+
+
+static func partie_forte(la_partie: int, l_attaque: Attaque) -> bool:
+	if la_partie == Arme.Partie.CHARGEE or la_partie == Arme.Partie.SPECIALE:
+		return true
+	return la_partie == Arme.Partie.COMBO and l_attaque != null and l_attaque.brise_boucliers

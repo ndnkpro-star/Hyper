@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://cbp1todle2nb5"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://c8r7i13h6rtp2" path="res://acteurs/joueur/epee/croix.tscn" id="2_technique"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "X"
+description = "Deux coups croisés."
+degats = 9.5
+recul = 2.0
+portee = 2.5
+angle = 100.0
+duree_preparation = 0.08
+duree_active = 0.28
+duree_recuperation = 0.24
+nombre_frappes = 2
+avancee = 0.6
+facteur_deplacement = 0.2
+couleur = Color(0.62, 0.82, 1, 1)
+geste = 1
+animation = "Epee_Croix"
+scene_technique = ExtResource("2_technique")

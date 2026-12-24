@@ -119,7 +119,7 @@ func prerequis_remplis(joueur: Joueur) -> bool:
 
 
 # Combien de fois le joueur a pris ce bonus. Une carte qui en remplace une autre compte comme
-# elle (étape 215 : la Potion de vent compte comme l'Estoc de vent, voir BonusPotion.remplace).
+# elle (étape 215 : la Potion de vent compte comme la Spéciale de vent, voir BonusPotion.remplace).
 static func _prises_de(joueur: Joueur, requis: Bonus) -> int:
 	var prises := 0
 	for pris in joueur.bonus_obtenus:
@@ -128,13 +128,13 @@ static func _prises_de(joueur: Joueur, requis: Bonus) -> int:
 	return prises
 
 
-# La carte que celle-ci remplace (null le plus souvent ; une Potion élémentaire : l'Estoc du
+# La carte que celle-ci remplace (null le plus souvent ; une Potion élémentaire : la Spéciale du
 # même élément). Les classes filles peuvent remplacer cette fonction.
 func bonus_remplace() -> Bonus:
 	return null
 
 
-# Le nom de ce bonus dans la ligne « Débloqué par » d'une autre carte (ex. « 💨 Estoc de vent
+# Le nom de ce bonus dans la ligne « Débloqué par » d'une autre carte (ex. « 💨 Spéciale de vent
 # ou sa Potion »). Les classes filles peuvent remplacer cette fonction.
 func nom_dans_prerequis() -> String:
 	return nom_avec_icone()

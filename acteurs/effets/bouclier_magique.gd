@@ -57,7 +57,7 @@ static func donner(ennemi: Ennemi, duree_en_plus: float = 0.0) -> bool:
 static func bloque(ennemi: Ennemi, coup: Coup) -> bool:
 	if not protege(ennemi):
 		return false
-	if coup.partie == Arme.Partie.CHARGEE or coup.partie == Arme.Partie.SPECIALE:
+	if coup.est_fort():
 		ChiffreDegats.afficher_texte(ennemi, "Bouclier brisé !", COULEUR)
 		Ressenti.quand_explosion()
 		enlever(ennemi)

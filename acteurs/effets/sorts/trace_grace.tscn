@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dcohm38wbilao"]
+
+[ext_resource type="Script" uid="uid://mooe1088q5tp" path="res://acteurs/effets/trace_lame.gd" id="1_trace"]
+
+[node name="TraceGrace" type="Node3D"]
+script = ExtResource("1_trace")
+avec_onde = false
+duree = 0.55
+angle_debut = 112.0
+angle_fin = 88.0
+rayon = 1.0
+epaisseur = 0.9
+duree_coup = 0.05
+duree_effacement = 0.38

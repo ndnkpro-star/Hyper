@@ -73,7 +73,7 @@ const COULEUR_VOL_DE_VIE: Color = Color(0.9, 0.15, 0.25)
 ## spéciale, dernier coup du combo) l'étourdissent un instant même hors attaque.
 ## Faux pour les boss, les mini-boss, M le Maudit et le golem de glace.
 @export var interrompu_par_les_coups: bool = true
-## Si vrai, les coups qui étourdissent (Coup de pommeau) l'étourdissent, même s'il résiste
+## Si vrai, les coups qui étourdissent l'étourdissent, même s'il résiste
 ## aux interruptions (boss, mini-boss, M le Maudit). Faux pour le golem de glace.
 @export var etourdi_par_les_coups: bool = true
 ## Durée (s) pendant laquelle il est sonné après avoir reçu un coup.
@@ -665,7 +665,7 @@ func _declencher_reactions(coup: Coup) -> void:
 			carte.reaction.essayer(self, coup)
 
 
-# Le statut posé par le coup lui-même (ex. le Coup de pommeau étourdit). Les boss aussi
+# Le statut posé par le coup lui-même (ex. un coup qui étourdit). Les boss aussi
 # peuvent être étourdis ; seuls ceux qui y sont insensibles (golem de glace) y échappent.
 func _poser_statut_du_coup(coup: Coup) -> void:
 	var son_attaque := coup.attaque

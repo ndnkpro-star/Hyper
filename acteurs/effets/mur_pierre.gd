@@ -96,10 +96,10 @@ func _physics_process(delta: float) -> void:
 
 # Un coup de l'arme du héros (CombatJoueur) : un coup de moins avant qu'il ne se brise. Une
 # attaque chargée ou la spéciale le retourne contre le Marché noir.
-func frapper(_attaque_recue: Attaque, partie: int = -1) -> void:
+func frapper(attaque_recue: Attaque, partie: int = -1) -> void:
 	if tombe:
 		return
-	if _peut_retourner(partie):
+	if _peut_retourner(partie, attaque_recue):
 		retourner()
 		return
 	coups_restants -= 1
@@ -115,14 +115,14 @@ func frapper(_attaque_recue: Attaque, partie: int = -1) -> void:
 
 # Un projectile du héros s'écrase sur ce corps : si c'est un mur de pierre, et que le tir vient
 # d'une attaque chargée ou de la spéciale, le mur se retourne contre le Marché noir.
-static func ebrecher(corps: Node3D, _attaque_recue: Attaque, partie: int) -> void:
+static func ebrecher(corps: Node3D, attaque_recue: Attaque, partie: int) -> void:
 	var mur := corps as MurPierre
-	if mur != null and not mur.tombe and mur._peut_retourner(partie):
+	if mur != null and not mur.tombe and mur._peut_retourner(partie, attaque_recue):
 		mur.retourner()
 
 
-func _peut_retourner(partie: int) -> bool:
-	if partie != Arme.Partie.CHARGEE and partie != Arme.Partie.SPECIALE:
+func _peut_retourner(partie: int, attaque_recue: Attaque) -> bool:
+	if not Coup.partie_forte(partie, attaque_recue):
 		return false
 	return attaque_retour != null and scene_pierre_retour != null and is_instance_valid(source) \
 		and source.etat != Ennemi.Etat.MORT

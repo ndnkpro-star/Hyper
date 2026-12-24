@@ -9,5 +9,5 @@ element = ExtResource("2_ref")
 partie = 2
 cumuls_en_plus_dernier_coup = 1
 nom = "Spéciale Supersub"
-description = "La spéciale porte le vent ET la foudre : elle pose 2 charges de foudre aux ennemis transpercés et les projette."
+description = "La spéciale porte le vent ET la foudre : elle pose 2 charges de foudre aux ennemis touchés et les projette."
 couleur = Color(0.7, 1, 0.85, 1)

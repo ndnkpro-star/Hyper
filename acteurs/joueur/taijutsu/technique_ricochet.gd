@@ -29,7 +29,6 @@ var duree: float = 0.2
 var en_vol: bool = false
 var hauteur_actuelle: float = 0.0
 var corps_traverses: Array[Node] = []
-var invulnerable_avant: bool = false
 # Vrai tant que le héros est rendu invulnérable par les rebonds (à lui rendre ensuite).
 var protege: bool = false
 
@@ -41,7 +40,6 @@ func frapper() -> void:
 	if premiere == null:
 		finir_la_frappe()
 		return
-	invulnerable_avant = joueur.invulnerable
 	joueur.invulnerable = true
 	protege = true
 	_traverser_les_ennemis()
@@ -57,6 +55,7 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(joueur) or joueur.projection != null or joueur.est_mort:
 		_arreter()
 		return
+	joueur.invulnerable = true
 	if not is_instance_valid(cible) or cible.etat == Ennemi.Etat.MORT:
 		_suivante()
 		return
@@ -126,7 +125,7 @@ func _rendre_le_heros() -> void:
 		return
 	joueur.elan = Vector3.ZERO
 	if protege:
-		joueur.invulnerable = invulnerable_avant
+		rendre_vulnerable()
 		protege = false
 	for corps in corps_traverses:
 		if is_instance_valid(corps):

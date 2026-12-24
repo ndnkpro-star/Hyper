@@ -127,6 +127,8 @@ func _commencer() -> void:
 	if not ObscuriteSalle.est_assombrie(self):
 		assombrie = true
 		ObscuriteSalle.assombrir(self, LUMIERE, 0.5)
+	# (Étourdi, il était couché : il se relève d'un coup.)
+	ProjectionEnnemi.arreter(boss)
 	dessin = boss.modele_anime if boss.modele_anime != null else boss.corps
 	_creer_l_ecran()
 	_allumer_les_braises()

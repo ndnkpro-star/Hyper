@@ -335,7 +335,7 @@ func peut_etre_touche() -> bool:
 func recevoir_coup(coup: Coup) -> void:
 	if etat == Etat.MORT or temps_apparition > 0.0 or est_au_plafond():
 		return
-	var fort := coup.partie == Arme.Partie.CHARGEE or coup.partie == Arme.Partie.SPECIALE
+	var fort := coup.est_fort()
 	if est_protege():
 		if not fort:
 			_mettre_en_banque(coup)

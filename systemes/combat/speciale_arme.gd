@@ -1,12 +1,12 @@
 # speciale_arme.gd
 # Une AUTRE attaque spéciale qu'on peut choisir pour une arme chez le maître d'armes
 # (étape 214, demande du 05/12/2026), ex. la Potion de l'épée.
-# La spéciale « de base » de l'arme (l'Estoc de l'épée) reste réglée dans l'arme elle-même
+# La spéciale « de base » de l'arme (le Coup de grâce de l'épée) reste réglée dans l'arme elle-même
 # (Arme.attaque_speciale...) : voir Arme.speciale_de_base().
 class_name SpecialeArme
 extends Resource
 
-## La sorte de spéciale : vide = une attaque (comme l'Estoc) ; « potion » = une potion.
+## La sorte de spéciale : vide = une attaque (comme le Coup de grâce) ; « potion » = une potion.
 ## Les cartes d'élément de la spéciale (montée de niveau) dépendent de cette sorte.
 @export var sorte: StringName = &""
 ## Emoji affiché chez le maître d'armes (ex. 🧪 pour la Potion).

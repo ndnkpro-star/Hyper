@@ -11,6 +11,8 @@
 # (voir etourdi_restant) ; ils volent alors aussi loin que les autres. Debout, ils ne bougent pas.
 # Les morceaux de boss (anneaux du Serpent, statues, miroirs) ne sont jamais projetés.
 # Un nœud « ProjectionEnnemi » est ajouté à l'ennemi la 1re fois (puis réutilisé).
+# Étape 520 : un ennemi ÉTOURDI tombe à terre sans être projeté (faire_tomber(), appelé par
+# Statuts). est_a_terre() / dans_les_airs() : pour le Coup de grâce de l'épée, qui frappe à terre.
 # Étape 430 : il retient QUI l'a projeté, QUAND, et si c'était un coup du combo du héros : la
 # Poursuite lunaire (spéciale du Taijutsu) cherche ainsi le dernier ennemi projeté par le héros
 # (dernier_projete()), et l'arrête net (arreter()).
@@ -140,12 +142,7 @@ static func projeter(cible: Ennemi, sens: Vector3, distance: float, source: Node
 	var direction := Vector3(sens.x, 0.0, sens.z)
 	if direction.length() < 0.01:
 		direction = -cible.direction_regard()
-	var noeud := cible.get_node_or_null(NOM_NOEUD) as ProjectionEnnemi
-	if noeud == null:
-		noeud = ProjectionEnnemi.new()
-		noeud.name = NOM_NOEUD
-		noeud.ennemi = cible
-		cible.add_child(noeud)
+	var noeud := _noeud_de(cible)
 	noeud.lanceur = source
 	noeud.moment = Time.get_ticks_msec()
 	noeud.par_un_combo = par_combo
@@ -154,6 +151,17 @@ static func projeter(cible: Ennemi, sens: Vector3, distance: float, source: Node
 	noeud.deja_heurtes = heurtes if not heurtes.is_empty() else [cible]
 	ObjetEssencePoursuite.quand_projete(noeud.heros, cible)
 	noeud._commencer(direction.normalized(), distance, source)
+
+
+# Le nœud de cet ennemi (ajouté la 1re fois).
+static func _noeud_de(cible: Ennemi) -> ProjectionEnnemi:
+	var noeud := cible.get_node_or_null(NOM_NOEUD) as ProjectionEnnemi
+	if noeud == null:
+		noeud = ProjectionEnnemi.new()
+		noeud.name = NOM_NOEUD
+		noeud.ennemi = cible
+		cible.add_child(noeud)
+	return noeud
 
 
 # Le héros à qui on doit cette projection : lui-même, ou celui d'un allié (Âme sœur, Buddy...).
@@ -182,6 +190,75 @@ static func dernier_projete(joueur: Node3D, memoire: float) -> Ennemi:
 		if meilleur == null or noeud._passe_avant(meilleur):
 			meilleur = noeud
 	return meilleur.ennemi if meilleur != null else null
+
+
+## Un ennemi étourdi tombe à terre, et y reste tant qu'il est étourdi (étape 520). Ceux qu'on ne
+## peut pas projeter restent debout, comme la Veuve de minuit (12 pattes !), le Serpent et le Marché
+## noir (son BREAK a sa propre pose). « sens » : vers où il bascule (en arrière si on ne dit rien).
+static func faire_tomber(cible: Ennemi, sens: Vector3 = Vector3.ZERO) -> void:
+	if not peut_tomber(cible):
+		return
+	var noeud := _noeud_de(cible)
+	var vers := Vector3(sens.x, 0.0, sens.z)
+	if vers.length() < 0.01:
+		vers = -cible.direction_regard()
+		vers.y = 0.0
+	if noeud.chute == null:
+		noeud.chute = ChuteProjetee.new(cible)
+	noeud.chute.tomber(vers.normalized())
+	noeud.set_physics_process(true)
+
+
+static func peut_tomber(cible: Ennemi) -> bool:
+	if not is_instance_valid(cible) or cible.etat == Ennemi.Etat.MORT:
+		return false
+	if cible is VeuveMinuit or cible is SerpentBraises or cible is MarcheNoirBoss:
+		return false
+	return peut_projeter(cible)
+
+
+# Est-il à terre ? (Un boss étourdi qui ne se couche pas compte aussi : il est à sa merci.)
+static func est_a_terre(cible: Ennemi) -> bool:
+	if not is_instance_valid(cible) or cible.etat == Ennemi.Etat.MORT:
+		return false
+	if not cible.peut_etre_touche():
+		return false
+	var noeud := cible.get_node_or_null(NOM_NOEUD) as ProjectionEnnemi
+	if noeud != null and noeud.chute != null and noeud.chute.est_a_terre():
+		return true
+	return cible is Boss and not peut_tomber(cible) and (cible as Boss).temps_etourdi() > 0.0
+
+
+## Vole-t-il en ce moment (il va retomber à terre) ?
+static func dans_les_airs(cible: Ennemi) -> bool:
+	if not is_instance_valid(cible) or cible.etat == Ennemi.Etat.MORT:
+		return false
+	var noeud := cible.get_node_or_null(NOM_NOEUD) as ProjectionEnnemi
+	if noeud == null or noeud.chute == null:
+		return false
+	return noeud.chute.phase in [
+		ChuteProjetee.Phase.VOL, ChuteProjetee.Phase.MUR, ChuteProjetee.Phase.BASCULE]
+
+
+## Le héros garde cet ennemi à terre pendant « secondes » (il n'agit pas).
+static func tenir_a_terre(cible: Ennemi, secondes: float) -> void:
+	if not is_instance_valid(cible) or cible.etat == Ennemi.Etat.MORT:
+		return
+	var noeud := cible.get_node_or_null(NOM_NOEUD) as ProjectionEnnemi
+	if noeud != null and noeud.chute != null:
+		noeud.chute.tenu = maxf(noeud.chute.tenu, secondes)
+	var en_plus := secondes + ChuteProjetee.DUREE_RELEVE * 0.5 - STATUT_PROJETE.duree
+	cible.statuts.appliquer(STATUT_PROJETE, null, null, 1, en_plus)
+
+
+## Plaqué au sol, même en plein vol.
+static func plaquer(cible: Ennemi) -> void:
+	if not is_instance_valid(cible):
+		return
+	var noeud := cible.get_node_or_null(NOM_NOEUD) as ProjectionEnnemi
+	if noeud != null and noeud.chute != null and not noeud.vaincu:
+		cible.recul = Vector3.ZERO
+		noeud.chute.plaquer()
 
 
 ## Arrête net le vol de « cible » (s'il vole) : plus d'élan, il retombe sur place.

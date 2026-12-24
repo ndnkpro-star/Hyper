@@ -1,6 +1,6 @@
 # amelioration_orbes_speciale.gd
-# Amélioration : chaque fois que la spéciale du joueur part (l'Estoc, la Potion...), des orbes
-# apparaissent en cercle autour de lui.
+# Amélioration : chaque fois que la spéciale du joueur part (le Coup de grâce, la Potion...),
+# des orbes apparaissent en cercle autour de lui.
 # Exemple : « Source de Njord » (étape 229, demande du 07/12/2026) : 3 orbes d'eau. Elles sont
 # comme toutes les orbes d'eau : le joueur les ramasse (soin), un ennemi qui les touche est
 # blessé, et le Typhon mystique les fait tourner.

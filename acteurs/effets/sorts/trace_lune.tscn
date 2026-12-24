@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bv3vv3gqynu5v"]
+
+[ext_resource type="Script" uid="uid://mooe1088q5tp" path="res://acteurs/effets/trace_lame.gd" id="1_trace"]
+
+[node name="TraceLune" type="Node3D"]
+script = ExtResource("1_trace")
+avec_onde = false
+duree = 0.5
+angle_debut = -32.0
+angle_fin = 205.0
+epaisseur = 0.42
+duree_coup = 0.13
+duree_effacement = 0.26

@@ -332,7 +332,7 @@ func _scene_blaster() -> void:
 	var plasma := EtatPlasma.de(joueur)
 	plasma.gagner_charge(5)
 	await _images(25)
-	_frapper("epee/ecrasement")
+	_frapper("epee/coup_bondissant")
 	var tours := 0
 	while joueur.combat.etat != CombatJoueur.Etat.ACTIVE and tours < 120:
 		await _images(1)
@@ -357,7 +357,7 @@ func _scene_kirin() -> void:
 	nuage.orbes = nuage.reglages.orbes_max
 	nuage._commencer_la_pluie()
 	await _images(40)
-	_frapper("epee/taille")
+	_frapper("epee/fente")
 	await _images(4)
 	nuage._foudroyer()
 	await _images(6)

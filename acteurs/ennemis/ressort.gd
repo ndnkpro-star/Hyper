@@ -131,7 +131,7 @@ func remonter() -> void:
 func bloque(coup: Coup) -> bool:
 	if not bloque_les_coups or est_vide() or ennemi.temps_apparition > 0.0:
 		return false
-	var gros := coup.partie == Arme.Partie.CHARGEE or coup.partie == Arme.Partie.SPECIALE
+	var gros := coup.est_fort()
 	user(usure_gros_coup if gros else usure_coup_bloque)
 	var sens := Vector3(coup.direction.x, 0.0, coup.direction.z).normalized()
 	ennemi.recul = sens * coup.recul * PART_RECUL_BLOQUE * (1.0 - ennemi.resistance_recul)

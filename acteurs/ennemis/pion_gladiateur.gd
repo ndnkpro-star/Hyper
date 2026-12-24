@@ -90,7 +90,7 @@ func est_protege() -> bool:
 
 func recevoir_coup(coup: Coup) -> void:
 	if est_protege():
-		if coup.partie == Arme.Partie.CHARGEE or coup.partie == Arme.Partie.SPECIALE:
+		if coup.est_fort():
 			_briser_le_bouclier()
 		else:
 			_bloquer(coup)

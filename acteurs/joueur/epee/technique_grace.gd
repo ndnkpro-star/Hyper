@@ -1,0 +1,149 @@
+# technique_grace.gd
+# COUP DE GRÂCE (étape 520, la spéciale de l'épée, demande du 24/12/2026) : quand un ennemi est À
+# TERRE (projeté, ou étourdi : voir ProjectionEnnemi.est_a_terre), le héros saute sur lui, où qu'il
+# soit dans la salle, et lui plante l'épée dans le ventre (100 dégâts).
+# - Le saut se fait pendant la préparation du coup : le héros est placé par la technique (il passe
+#   au-dessus des murs et des ennemis) et rien ne peut le toucher.
+# - Un ennemi encore en plein vol compte aussi : le héros reste en l'air jusqu'à ce qu'il retombe.
+# - Pendant le saut, l'ennemi visé ne se relève pas.
+# - Personne à terre : rien ne se passe, la spéciale est rendue.
+class_name TechniqueGrace
+extends TechniqueEpee
+
+## Hauteur (m) du saut : tant, plus un peu par mètre à parcourir, jusqu'au maximum.
+@export var hauteur_saut: float = 1.7
+@export var hauteur_par_metre: float = 0.14
+@export var hauteur_max: float = 3.4
+## Il attend en haut du saut, au plus ce temps (s), que l'ennemi retombe.
+@export var attente_max: float = 1.4
+## L'ennemi reste cloué au sol après le coup (s).
+@export var duree_cloue: float = 0.35
+## L'effet au sol sous l'ennemi (une scène EffetPonctuel) et sa taille (m).
+@export var scene_impact: PackedScene
+@export var taille_impact: float = 2.2
+
+var cible: Ennemi = null
+var depart: Vector3 = Vector3.ZERO
+var hauteur: float = 0.0
+var sommet: float = 1.7
+var attente: float = 0.0
+var frappe: bool = false
+# Ce que la technique change, à rendre à la fin.
+var protege: bool = false
+var sans_collision: Ennemi = null
+
+
+func commencer() -> void:
+	cible = _ennemi_a_achever()
+	if cible == null:
+		ChiffreDegats.afficher_texte(joueur, "Personne à terre", couleur())
+		# Coupé avant de frapper : CombatJoueur.interrompre() rend la spéciale.
+		combat.interrompre.call_deferred()
+		return
+	depart = joueur.global_position
+	var chemin := _au_sol(cible.global_position - depart).length()
+	sommet = minf(hauteur_saut + chemin * hauteur_par_metre, hauteur_max)
+	ProjectionEnnemi.tenir_a_terre(cible, attaque.duree_preparation + duree_cloue)
+	joueur.peut_tourner = false
+	joueur.invulnerable = true
+	protege = true
+	joueur.add_collision_exception_with(cible)
+	cible.add_collision_exception_with(joueur)
+	sans_collision = cible
+	tourner_vers(cible.global_position)
+
+
+# Sans cible, la recharge ne part pas.
+func retient_la_recharge() -> bool:
+	return cible == null
+
+
+# L'ennemi à terre le plus proche ; sinon, le plus proche de ceux qui vont y tomber.
+func _ennemi_a_achever() -> Ennemi:
+	var en_vol: Ennemi = null
+	for ennemi in ennemis_autour(joueur.global_position, 1000.0):
+		if ProjectionEnnemi.est_a_terre(ennemi):
+			return ennemi
+		if en_vol == null and ProjectionEnnemi.dans_les_airs(ennemi):
+			en_vol = ennemi
+	return en_vol
+
+
+func _physics_process(delta: float) -> void:
+	if not protege or combat.technique != self:
+		return
+	if combat.etat != CombatJoueur.Etat.PREPARATION:
+		return
+	if not is_instance_valid(cible) or cible.etat == Ennemi.Etat.MORT:
+		cible = null
+	var duree := attaque.duree_preparation
+	# En haut du saut, il attend que l'ennemi touche le sol.
+	if cible != null and not ProjectionEnnemi.est_a_terre(cible) and attente < attente_max \
+			and combat.temps_dans_etat > duree * 0.5:
+		attente += delta
+		combat.temps_dans_etat = duree * 0.5
+	var part := combat._progression(duree)
+	hauteur = sommet * (1.0 - pow(absf(2.0 * part - 1.0), 1.7))
+	if cible == null:
+		return
+	var arrivee := _place_sur(cible)
+	var place := depart.lerp(arrivee, smoothstep(0.0, 0.95, part))
+	joueur.invulnerable = true
+	joueur.elan = Vector3.ZERO
+	joueur.velocity = Vector3.ZERO
+	joueur.global_position = Vector3(place.x, depart.y, place.z)
+	tourner_vers(cible.global_position)
+
+
+# Juste à côté de l'ennemi couché, du côté d'où vient le héros.
+func _place_sur(ennemi: Ennemi) -> Vector3:
+	var vers := _au_sol(depart - ennemi.global_position)
+	if vers.length() < 0.1:
+		vers = _au_sol(ennemi.direction_regard())
+	var ecart := ChocsPhysiques.rayon(ennemi) + 0.3
+	return au_sol(ennemi.global_position + vers.normalized() * ecart)
+
+
+# L'épée se plante.
+func frapper() -> void:
+	frappe = true
+	hauteur = 0.0
+	if not is_instance_valid(cible) or cible.etat == Ennemi.Etat.MORT:
+		return
+	joueur.reset_physics_interpolation()
+	ProjectionEnnemi.plaquer(cible)
+	ProjectionEnnemi.tenir_a_terre(cible, duree_cloue)
+	var lieu := cible.global_position
+	frapper_ennemi(cible, attaque, joueur.global_position)
+	EffetPonctuel.creer(scene_impact, lieu_des_effets(), lieu, taille_impact,
+		ImpactChute.couleur_du_sol(joueur))
+	_tracer_la_lame(lieu)
+	Ressenti.secouer(0.45)
+	Ressenti.ralenti(0.25, 0.16)
+
+
+# Un grand trait de lumière vertical, face à l'écran, là où l'épée s'enfonce.
+func _tracer_la_lame(lieu: Vector3) -> void:
+	var camera := get_viewport().get_camera_3d()
+	if scene_trace == null or camera == null:
+		return
+	var base := camera.global_basis.orthonormalized()
+	TraceLame.poser(scene_trace, lieu_des_effets(), lieu + base.z * 0.4, base, taille_trace, couleur())
+
+
+func terminer() -> void:
+	hauteur = 0.0
+	if not is_instance_valid(joueur):
+		return
+	if protege:
+		rendre_vulnerable()
+		protege = false
+		joueur.reset_physics_interpolation()
+	if is_instance_valid(sans_collision):
+		joueur.remove_collision_exception_with(sans_collision)
+		sans_collision.remove_collision_exception_with(joueur)
+	sans_collision = null
+
+
+func hauteur_du_heros() -> float:
+	return hauteur

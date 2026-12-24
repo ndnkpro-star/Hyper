@@ -1,7 +1,7 @@
 # bonus_potion.gd
 # Une carte d'élément de la spéciale quand la spéciale choisie est la POTION (étape 215,
-# demande du 05/12/2026). Elle remplace la carte de l'Estoc du même élément (« remplace ») :
-# elle n'est proposée qu'avec la Potion, et l'Estoc de cet élément ne l'est plus.
+# demande du 05/12/2026). Elle remplace la carte « Spéciale de... » du même élément (« remplace ») :
+# elle n'est proposée qu'avec la Potion, et celle-là ne l'est plus.
 # Comme toute carte d'élément, elle pose son élément sur la spéciale (ses cumuls en plus
 # aussi), puis elle ajoute ses effets quand le joueur boit :
 # - Feu : une zone de feu sous ses pieds, pendant 10 s (« duree_zone ») ;
@@ -12,8 +12,8 @@
 class_name BonusPotion
 extends BonusElement
 
-## La carte de l'Estoc qu'elle remplace (ex. Estoc de vent pour la Potion de vent) : elle
-## compte comme elle pour les prérequis (Coupe-vent demande l'Estoc de vent ou sa Potion).
+## La carte de spéciale qu'elle remplace (ex. Spéciale de vent pour la Potion de vent) : elle
+## compte comme elle pour les prérequis (Coupe-vent demande la Spéciale de vent ou sa Potion).
 @export var remplace: Bonus
 
 @export_group("Effets de la potion")
