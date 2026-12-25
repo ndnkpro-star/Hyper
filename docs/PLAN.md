@@ -414,6 +414,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 547 : épée (Saut en vrille, Harpon, Traversée refaite, Coup de grâce qui aboutit toujours) et PV des boss du 1er monde.
   - [x] Étape 548 : la Jarre des Danaïdes (objet d'eau) et le nouveau prérequis de Kirin 2.
   - [x] Étape 549 : la salle « Repos des Danaïdes ».
+  - [x] Étape 550 : l'image coupée sur iPhone : les silhouettes ne relisent plus la puce graphique, rapport à copier après une coupure.
   - [x] Étape 517 : l'expérience à la fin de la salle, ralenti final de 1 s, dégâts à la couleur de l'élément, réglages (Aimant brutal, Pied volant, Ruée d'orage...).
   - [x] Étape 524 : le Coup de grâce se recharge en 2 s.
   - [x] Étape 518 : trois objets (Dernière étincelle, La buveuse, Sillage d'écume) et l'Essence de poursuite refaite.

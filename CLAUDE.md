@@ -1149,8 +1149,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `EffetAtelier` (ou un `ModeleEffet` DANS un `EffetSort`, jamais un `EffetAtelier` enfant d'un `EffetSort`). Coop : un
   `EffetPonctuel` est envoyé avec sa taille, sa teinte et sa `global_basis` (`_effet_allie`) : étirer/tourner juste après `poser()`.
   Boule de feu du JOUEUR = `acteurs/projectiles/boule_de_feu_sort.tscn` (impact de l'atelier ; `boule_de_feu.tscn` reste
-  pour le Pyromancien, le Marché noir et la Rouquine). `SilhouetteRemanente.laisser(modele_anime, parent, couleur, duree)`
-  (`acteurs/effets/silhouette_remanente.gd`, pose cuite par `bake_mesh_from_current_skeleton_pose()`, 10 au plus) : Surcharge
+  pour le Pyromancien, le Marché noir et la Rouquine). `SilhouetteRemanente.laisser(modele_anime, couleur, duree)`
+  (`acteurs/effets/silhouette_remanente.gd`, réserve de 10 par modèle qui resservent, `PoseFigee`, étape 550) : Surcharge
   (`AuraElectrique` : exports `scene_eclair`, `scene_pas`, `couleur_silhouettes` (alpha 0 = aucune), aussi sur un
   `Coequipier`) et `RueeOrage`. `Sort.scene_au_lancer` / `scene_fil_allies` (Fouet de l'Osa, posés par
   `LanceurSort._poser_les_effets_au_lancer()`). Embrasement : colonne par ennemi touché (`_faire_jaillir_la_colonne`) et
@@ -1386,6 +1386,18 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `PageWeb.limiter_la_nettete()`, un nombre ENTIER) ; après avoir refait `emoji.ttf`, lancer `outils/polices/alleger_emojis.py` ; pas de nouvelle taille
   d'écriture sans besoin (chaque taille garde ses propres images de lettres). `project.godot` (étape 545) : `gl_compatibility/item_buffer_size` 2048
   (dessin des menus : 21 réserves de 2 Mo avec la valeur de Godot) et limites de Jolt réduites (réserve de calcul de la physique).
+- Coupures de l'image sur iPhone (étape 550, 25/12/2026) :
+  RÈGLE : ne JAMAIS relire la mémoire de la puce graphique pendant le jeu (sur le web, tout le jeu attend, et Safari finit par couper l'image) :
+  pas de `bake_mesh_from_current_skeleton_pose()`, `Mesh.surface_get_arrays()`, `get_image()`, `ArrayMesh.create_from` ou `SurfaceTool.create_from` sur
+  un modèle chargé, sauf pendant un chargement. Copie figée d'un modèle animé = `PoseFigee.prendre(forme)` (`systemes/visuel/pose_figee.gd` : même
+  forme, copie des os). Un effet laissé plusieurs fois par seconde RESSERT (réserve), il n'est pas refabriqué.
+  BOÎTE NOIRE : `BoiteNoire` (`systemes/boite_noire.gd`, web seulement, créée par `Jeu`) dit à la page ce qui se passe (`PageWeb.noter_evenement()`) ;
+  `gardien.html` garde les 60 derniers événements, le rythme des 12 dernières secondes et les comptes de la puce ; bouton « Copier le rapport » du
+  panneau de coupure et de Pause > Options > Image (`PageWeb.dernier_rapport()`). `WEBGL_provoking_vertex` y est réglé sur le premier coin (moins de
+  travail pour Safari).
+  ESSAIS : `-- --essai-combat [--monde N] [--arme X] [--coups a,b] [--sans sorts,cartes] [--grace]` (`essai_combat.gd`, combat sans fin joué tout seul) ;
+  workflow `essai_safari.yml` (à la main, vrai Safari sur Mac, iPhone simulé, ou Chrome : `outils/essais/essai_safari.js`, lignes « RYTHME », « LECTURES »,
+  « IMAGE COUPÉE ») ; les machines Mac peuvent se faire attendre longtemps, Chrome part tout de suite.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
   « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`

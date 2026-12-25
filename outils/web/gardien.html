@@ -114,6 +114,13 @@
 		if (!gl || !/webgl/.test(sorte) || gl.hyper_suivi) { return gl; }
 		gl.hyper_suivi = true;
 		puce.toile = this;
+		// Une couleur « plate » (la même sur tout un triangle) est lue sur le DERNIER coin du triangle,
+		// alors que la puce d'Apple la lit sur le PREMIER : Safari refait donc la liste des triangles
+		// de chaque dessin de l'interface, à chaque image. Dans le jeu, les coins ont tous la même
+		// valeur : on demande le premier, l'image ne change pas et ce travail disparaît (étape 550).
+		var coin = gl.getExtension("WEBGL_provoking_vertex");
+		if (coin) { coin.provokingVertexWEBGL(coin.FIRST_VERTEX_CONVENTION_WEBGL); }
+		puce.premier_coin = !!coin;
 		function compter(nom, cle, pas) {
 			var vraie = gl[nom];
 			gl[nom] = function (a) { puce[cle] += pas; return vraie.call(gl, a); };
@@ -136,7 +143,7 @@
 			+ (images + 1) + " images depuis " + Math.round(maintenant - debut_seconde) + " ms",
 			"rythme (images/s, pire en ms) : " + rythmes.map(function (r) { return r.join("/"); }).join(" "),
 			"puce : " + puce.programmes + " programmes, " + puce.images + " images, " + puce.formes
-			+ " formes ; écran " + toile.width + "x" + toile.height + ", finesse "
+			+ " formes, premier coin " + (puce.premier_coin ? "oui" : "non") + " ; écran " + toile.width + "x" + toile.height + ", finesse "
 			+ window.devicePixelRatio + ", qualité " + (window.hyper_qualite || "?"),
 			navigator.userAgent];
 		evenements.forEach(function (e) {

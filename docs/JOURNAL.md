@@ -8261,3 +8261,27 @@ devant sa cible ; le Coup de grâce touche toujours ; un objet d'eau fait tomber
 3. Pupitre : prends la **Jarre des Danaïdes** et des cartes d'eau (Combo d'eau, Fiole d'averse). Frappe : après 20 gouttes, la grosse fait tomber.
 4. Épée : fais tomber un ennemi (Demi-lune), attends qu'il **commence à se relever**, puis lance le Coup de grâce : il touche.
 5. Maître d'armes : mets la **Traversée** dans ton combo : tu dois te relever devant l'ennemi, sans avoir été touché.
+
+## Étape 550 : l'image coupée sur iPhone, la suite (25/12/2026)
+
+**Le bug** : une partie sur trois environ, l'image se fige une seconde et demie, puis le panneau « L'image du jeu s'est coupée » apparaît.
+
+**L'enquête**
+- La mémoire n'était plus en cause : 145 Mo au moment de la coupure, c'est peu. Et une coupure est arrivée au bout d'une minute.
+- On a comparé les heures : les coupures commencent juste après la version où le **Coup de grâce** laisse des silhouettes dorées derrière le héros.
+- Pour figer une silhouette, Godot allait **relire** la forme du héros dans la mémoire de la puce graphique : une trentaine de lectures par silhouette,
+  22 silhouettes par seconde.
+
+**Notions apprises**
+- **La puce graphique est une autre pièce de la maison** : le jeu lui passe ses commandes par la porte, sans attendre. Lui demander « rends-moi cette
+  forme » oblige tout le monde à s'arrêter jusqu'à sa réponse. Une fois, ça ne se voit pas ; des centaines de fois par seconde, le téléphone craque.
+- **Copier la pose plutôt que la forme** : la silhouette montre le même modèle que le héros, avec une copie de la position de ses os. Les os sont dans
+  la mémoire du jeu : personne n'attend.
+- **Resservir plutôt que refabriquer** : dix silhouettes suffisent. Quand l'une s'éteint, elle sert à la suivante.
+- **Une boîte noire** : comme dans un avion, la page garde les dernières secondes. Si l'image se coupe encore, le bouton « Copier le rapport » dit ce qui
+  se passait juste avant : on n'a plus à deviner.
+
+**Comment tester**
+1. Sur ton iPhone, recharge la page une fois. Au hub, le panneau devant la statue doit dire « Mise à jour n° 141 ».
+2. Joue à l'épée avec le **Coup de grâce** : les silhouettes dorées doivent être toujours là, pareilles.
+3. Si l'image se coupe encore : appuie sur **Copier le rapport** et colle-le dans la conversation (il reste aussi dans Pause > Options > Image).
