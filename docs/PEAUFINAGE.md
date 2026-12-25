@@ -637,7 +637,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
     `eau_typhon.gd`.) Il est fait par le programme : un modèle de l'atelier 3D serait plus fin, il faudrait lui commander un dragon tout droit.
   - **Scène des combinaisons** (étape 541) : The Lover joue sa scène à **chaque flèche** : trop souvent ? (la personne le testera ; case « A Chaque
     Fois » de `donnees/combinaisons/the_lover.tres`). La passer d'un toucher de l'écran : possible, pas fait.
-  - **Image coupée sur iPhone** (étapes 542 à 545) : si ça arrive encore, regarder où (Pause > Options > Image). Idée non faite : reprendre la partie
+  - **Image coupée sur iPhone** (étapes 542 à 545, 550 et 556) : si ça arrive encore, regarder où (Pause > Options > Image). Idée non faite : reprendre la partie
     en cours après une coupure (il faudrait enregistrer le héros, ses cartes et sa salle : gros chantier).
   - **Finesse de l'écran** : limitée à 2 en qualité Normale ; les textes sont-ils assez nets ? (sinon qualité Belle, ou `Options.NETTETE`.)
   - **Fouet de l'Osa niv. 2 et 3** : chiffres de Claude (15 % puis 20 %).

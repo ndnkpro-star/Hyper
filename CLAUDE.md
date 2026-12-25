@@ -612,9 +612,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Fluidité (étape 210) : autoload `GardeMateriaux` (`systemes/visuel/garde_materiaux.gd`) garde une copie de
   chaque sorte de matériau 3D (signal `node_added`) pour que Godot ne jette pas son shader (sinon il le
   recompile, à-coup sur WebGL). Un matériau posé PLUS TARD sur un objet (overlay de flash, voile...) :
-  appeler `GardeMateriaux.garder(materiau)` à sa création. Étape 211 : recettes notées dans
-  `user://materiaux_vus.json` ; `GardeMateriaux.prechauffer(camera, modeles, sources)` (await) dessine
-  chaque sorte pas encore dessinée devant la caméra (groupe avec/sans lampe, simple + MultiMesh),
+  appeler `GardeMateriaux.garder(materiau)` à sa création. Étape 211 : recettes notées dans un fichier
+  (étape 556 : `user://materiaux_par_lieu.json`, PAR MONDE, vidé à chaque mise à jour du jeu ; `changer_de_lieu(nom)`
+  lâche les matériaux de l'ancien lieu, appelé par la partie et par `Jeu`) ;
+  `GardeMateriaux.prechauffer(camera, modeles, sources)` (await) dessine
+  chaque sorte pas encore dessinée devant la caméra (groupe avec/sans lampe, forme simple et/ou MultiMesh selon `Usage`),
   `garder_depuis(sources)` lit les ressources et scènes citées (SceneState, sans instancier).
   `partie._entrer_dans_monde()` (écran « Chargement… ») et `_changer_de_salle()` (fondu) passent par le
   `Rideau` (`interface/rideau.gd`, CanvasLayer 90 fait en code) et `_finir_le_changement()` ;
@@ -1398,6 +1400,14 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   ESSAIS : `-- --essai-combat [--monde N] [--arme X] [--coups a,b] [--sans sorts,cartes] [--grace]` (`essai_combat.gd`, combat sans fin joué tout seul) ;
   workflow `essai_safari.yml` (à la main, vrai Safari sur Mac, iPhone simulé, ou Chrome : `outils/essais/essai_safari.js`, lignes « RYTHME », « LECTURES »,
   « IMAGE COUPÉE ») ; les machines Mac peuvent se faire attendre longtemps, Chrome part tout de suite.
+- Coupures de l'image, la vraie cause (étape 556) :
+  RÈGLE : rien de ce qu'on garde sur l'appareil (`user://`) pour aller plus vite ne doit GROSSIR sans fin : toujours une limite, et un tri par lieu
+  ou par version. Un essai sur un appareil neuf ne voit pas ce genre de défaut : `essai_safari.js --avant "<arguments>"` joue d'abord une première
+  séance (entrée `avant` du workflow), puis `--essai-combat --rencontres` (la Loterie et le Frère de sang entre deux combats).
+  Un matériau 3D de plus = environ 4 à 8 programmes sur la puce. `gardien.html` : les 4 programmes « par défaut » de Godot 4.7 deviennent vides (reconnus
+  à leurs premières lignes, `PAR_DEFAUT` ; à vérifier à chaque changement de version de Godot : « dessins avec eux » doit rester à 0 dans l'essai), et
+  les textes des shaders sont rendus dès que le programme est fait. `project.godot` : `driver/depth_prepass/enable.web=false` (Safari cache le nom de
+  la puce, donc Godot dessinait tout deux fois).
 - Lot du 25/12/2026 (étapes 551 à 555, règles dans DESIGN.md) :
   `Attaque.rayon_autour` (un rectangle qui touche AUSSI tout autour du lanceur, Fend-terre ; dessiné par `VisuelArc`). `ObjetCendre.part_gagnee(joueur)`
   (Cendre de grâce ; un boss = `Boss.compte_comme_boss()` / mini-boss, jamais une créature du groupe `invocations`). Éclairs de Kirin :

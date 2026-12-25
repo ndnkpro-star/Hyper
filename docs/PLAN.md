@@ -420,6 +420,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 553 : le Repos des Danaïdes juste avant chaque boss de monde.
   - [x] Étape 554 : Taijutsu, 3 coups (Poing éclair, Dragon levant, Bicyclette).
   - [x] Étape 555 : Taijutsu, spéciale « Lotus » ; commande des animations et des effets (`docs/ANIMATIONS_TAIJUTSU_2.md`).
+  - [x] Étape 556 : l'image coupée sur iPhone : la liste des matières préparées ne grossit plus, moitié moins de programmes, plus de double dessin.
   - [x] Étape 517 : l'expérience à la fin de la salle, ralenti final de 1 s, dégâts à la couleur de l'élément, réglages (Aimant brutal, Pied volant, Ruée d'orage...).
   - [x] Étape 524 : le Coup de grâce se recharge en 2 s.
   - [x] Étape 518 : trois objets (Dernière étincelle, La buveuse, Sillage d'écume) et l'Essence de poursuite refaite.

@@ -8310,3 +8310,29 @@ grandir la spéciale à chaque victoire ; la salle de soins attend toujours avan
    tête la première et l'onde repousse les autres. Sans ennemi en l'air : « Personne en l'air », et la spéciale reste prête.
 4. Épée, **Fend-terre** : laisse un ennemi venir derrière toi, il est touché aussi.
 5. Une vraie partie : après la dernière salle d'un monde, une seule porte : le **Repos des Danaïdes**, puis le boss.
+
+## Étape 556 : l'image coupée sur iPhone, la vraie cause (25/12/2026)
+
+**Le bug** : cinq parties sur six coupées, souvent après une minute. Les trois rapports copiés après les coupures ont donné la piste.
+
+**L'enquête**
+- Les rapports disaient tous « environ 570 programmes » sur la puce graphique. Nos essais, eux, en comptaient 340 au même endroit.
+- La différence : nos essais partent d'un appareil **neuf**. Le téléphone de la personne, lui, joue depuis des semaines.
+- Pour éviter les à-coups, le jeu notait dans un fichier chaque sorte de matière déjà vue, et les préparait toutes au chargement. Ce fichier
+  ne perdait jamais rien : tous les mondes, toutes les versions du jeu. Chaque jour, un peu plus lourd.
+- En lisant le code de Godot, on a trouvé deux autres gaspillages : quatre programmes par matière qui ne dessinent jamais, et tout le décor dessiné
+  deux fois (Godot évite ce double dessin sur les puces de téléphone, mais Safari lui cache le nom de la puce).
+
+**Notions apprises**
+- **Un programme (shader)** est une recette que la puce graphique suit pour colorier une matière. Elle doit la traduire et la garder : cela prend
+  du temps et de la place.
+- **Une liste qui ne fait que grandir est une bombe lente**. Tout ce qu'on garde « pour aller plus vite » doit avoir une limite et une date de fin.
+- **Tester comme un vrai joueur** : un appareil neuf ne montre pas les défauts de l'usure. L'essai automatique joue maintenant une première
+  séance dans tous les mondes avant de commencer.
+- **Un bon rapport vaut mieux que dix suppositions** : c'est le nombre écrit dans le rapport qui a trahi le coupable.
+
+**Comment tester**
+1. Sur ton iPhone, recharge la page une fois. Au hub, le panneau devant la statue doit dire « Mise à jour n° 143 ».
+2. Joue plusieurs parties, comme d'habitude, avec la Loterie et le Frère de sang si tu les croises.
+3. Le premier passage dans chaque monde peut avoir de tout petits à-coups : la liste repart de zéro.
+4. Si l'image se coupe encore : **Copier le rapport**, et colle-le dans la conversation.
