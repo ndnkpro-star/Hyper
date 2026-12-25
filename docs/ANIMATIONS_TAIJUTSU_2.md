@@ -1,5 +1,7 @@
 # Commande pour l'atelier 3D : 3 coups et la spéciale « Lotus » du Taijutsu (25/12/2026)
 
+**LIVRÉE le 25/12/2026 et branchée dans le jeu (étapes 557 et 558). Rien à refaire.**
+
 Le jeu marche déjà sans cette commande : les coups jouent des animations de secours et des effets faits en code.
 - **Partie 1, les 5 animations du héros** : dès qu'elles sont livrées sous ces noms, le jeu les prend tout seul.
 - **Partie 2, les 4 effets** : facultatifs ; je les branche à la livraison.

@@ -1337,7 +1337,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   COUP FORT : `Coup.est_fort()` / `Coup.partie_forte(partie, attaque)` (static) = chargée, spéciale ou `Attaque.brise_boucliers` (Fend-terre) : TOUT nouveau
   test « ce coup brise-t-il ? » passe par là, plus jamais par la partie seule.
   À TERRE : `ProjectionEnnemi.faire_tomber(cible, sens)`, `est_a_terre(cible)`, `dans_les_airs()`, `tenir_a_terre(cible, secondes)`, `plaquer(cible)` ;
-  un ennemi étourdi tombe tout seul (`Statuts._tomber_si_etourdi`) ; `ChuteProjetee` phase BASCULE, `DUREE_AU_SOL` 0,5.
+  un ennemi étourdi tombe tout seul (`Statuts._tomber_ou_monter`) ; `ChuteProjetee` phase BASCULE, `DUREE_AU_SOL` 0,5.
   ÉPÉE : techniques dans `acteurs/joueur/epee/` (`TechniqueEpee` = trace de lame, `TechniqueBond`, `TechniqueCroix`, `TechniqueHarpon`, `TechniqueAssaut`,
   `TechniqueGrace`), effets `TraceLame.poser(...)`, `EntailleSol`, `LameHarpon`. Crochets de `TechniqueCoup` : `tour_du_heros()` (angle du modèle vers l'avant, ignoré si
   le modèle a l'animation du coup ; `tour_en_boule` faux = seulement penché), `rendre_vulnerable()` (à appeler dans `terminer()` : ne jamais « rendre »
@@ -1412,7 +1412,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Attaque.rayon_autour` (un rectangle qui touche AUSSI tout autour du lanceur, Fend-terre ; dessiné par `VisuelArc`). `ObjetCendre.part_gagnee(joueur)`
   (Cendre de grâce ; un boss = `Boss.compte_comme_boss()` / mini-boss, jamais une créature du groupe `invocations`). Éclairs de Kirin :
   `donnees/attaques/eclair_kirin.tres`. Avant le boss : `partie.gd`, `type_avant_boss` (lignes « VERIF repos avant le boss »).
-  EN L'AIR : `TechniqueEnLAir.soulever(ennemi, statut, en_plus)` (static) = LA façon de mettre en l'air (passe par `ProjectionEnnemi.peut_projeter()`).
+  EN L'AIR : `TechniqueEnLAir.soulever(ennemi, statut, en_plus, de_combien = 1 m)` (static) = LA façon de mettre en l'air (passe par
+  `ProjectionEnnemi.peut_projeter()`). Étape 559 : le corps monte pour de vrai (`ProjectionEnnemi.soulever()` → `ChuteProjetee` phase SOULEVE, puis
+  REBOND / AU_SOL : il finit à terre) ; `ProjectionEnnemi.hauteur_de(cible)` = sa hauteur (0 au sol) : tout effet posé SUR un ennemi doit l'ajouter.
+  Un coup à plusieurs frappes ne monte qu'une fois (liste `souleves`, `de_combien` 0 ensuite). Tout statut « En l'air » posé autrement le soulève
+  aussi (`EnLAir.soulever_si_besoin`, appelé par `Statuts`) ; `EnLAir` ne dessine que l'ombre au sol. `EffetAtelier.hauteur_trace`.
+  Essai : `-- --photos --reglages --en-l-air` (`EssaiEnLAir`). Éclairs du Plasma : `ArcsPlasma` (`acteurs/effets/arcs_plasma.gd`, dans l'aura).
   Techniques du Taijutsu : `TechniquePoingEclair`, `TechniqueDragon`, `TechniqueBicyclette` (elles héritent de `TechniqueEpee` pour ses outils),
   `TechniqueLotus`. Crochet `TechniqueCoup.vrille_du_heros()` (tour sur son axe vertical, 5e argument de `ModeleAnime.pivoter_en_avant`) ; avec
   `TechniqueEpee.animer_le_coup_sans_l_atelier(nom, geste)`, la vrille et le geste de secours s'arrêtent dès que l'animation de l'atelier existe.

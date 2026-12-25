@@ -8346,3 +8346,27 @@ Aucun Mac n'était libre chez GitHub : pas de mesure dans un vrai Safari. C'est 
 2. Joue plusieurs parties, comme d'habitude, avec la Loterie et le Frère de sang si tu les croises.
 3. Le premier passage dans chaque monde peut avoir de tout petits à-coups : la liste repart de zéro.
 4. Si l'image se coupe encore : **Copier le rapport**, et colle-le dans la conversation.
+
+## Étapes 557 à 561 : la livraison du Taijutsu et la vraie mise en l'air (25/12/2026)
+
+**Ce qu'on a fait** : les 5 animations et les 4 effets de l'atelier 3D sont dans le jeu. Un ennemi mis en l'air monte d'un mètre par coup, retombe et
+finit à terre. Les armes sont réglées comme demandé, et l'état Plasma a ses grands éclairs.
+
+**Notions apprises**
+- **Montrer n'est pas déplacer** : quand l'ennemi monte, seul son **modèle** monte. Son corps invisible (celui qui sert aux coups) reste au sol. C'est
+  pour cela qu'une épée le touche encore à 3 m de haut, et qu'il ne peut pas passer par-dessus un mur.
+- **L'ombre dit la hauteur** : sans ombre au sol, l'œil croit que l'ennemi s'est éloigné. Une ombre plus petite et plus pâle quand il monte suffit à
+  comprendre.
+- **Une seule porte d'entrée** : tous les coups qui mettent en l'air passent par la même fonction. La règle « 1 m par coup » est écrite une fois ; les
+  coups anciens et futurs la suivent sans rien faire.
+- **Le combo se construit tout seul** : en l'air → à terre → Coup de grâce. Chaque règle est simple, et c'est leur enchaînement qui fait le jeu.
+- **Un éclair n'a pas besoin de transparence** : ceux du Plasma ont un cœur blanc et un bord bleu dont on ne voit que l'arrière. Ils se voient sur
+  un sol clair comme sur un sol sombre, et la puce graphique travaille moins.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot (attends la fin de l'importation).
+2. F5 → hub → **salle d'essai** → pupitre : arme **Taijutsu**. Le combo : balayage, retourné, puis le poing-canon qui explose.
+3. Maître d'armes : mets **Uppercut céleste**, **Poing éclair** et **Dragon levant** dans le combo (s'ils sont débloqués). L'ennemi monte de plus en
+   plus haut, puis s'écrase et reste un instant à terre.
+4. Arme **épée** : Fend-terre, puis tout de suite la spéciale **Coup de grâce** sur un ennemi tombé.
+5. Pupitre : carte **Blaster**, étourdis 5 ennemis : les éclairs apparaissent autour de toi pendant 7 s.

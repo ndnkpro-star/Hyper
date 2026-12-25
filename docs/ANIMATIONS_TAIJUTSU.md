@@ -22,11 +22,11 @@ Règles du jeu pour une animation de coup :
 |---|---|---|---|
 | `Taijutsu_Double_Jab` | Double jab éclair | 2 jabs très rapides (gauche puis droit), le 2e en avançant | 0,4 s |
 | `Taijutsu_Balayage` | Balayage lunaire | accroupi, jambe tendue qui balaie le sol sur un tour complet | 0,6 s |
-| `Taijutsu_Paume` | Paume du dragon | paume ouverte poussée droit devant, jambes fléchies, puissante | 0,6 s |
+| `Taijutsu_Paume` | Paume du dragon (coup retiré à l'étape 560) | paume ouverte poussée droit devant, jambes fléchies, puissante | 0,6 s |
 | `Taijutsu_Uppercut` | Uppercut céleste | uppercut de bas en haut, le corps qui se déplie vers le ciel | 0,55 s |
 | `Taijutsu_Poing_Canon` | Poing-canon | recule le poing, puis direct en avant, bras tendu longtemps | 0,55 s |
-| `Taijutsu_Crochet_Tornade` | Crochet-tornade | pivote sur lui-même, bras tendu en crochet (un tour) | 0,7 s |
-| `Taijutsu_Salto` | Salto fouetté | salto ARRIÈRE, une jambe qui fouette vers le haut en passant | 0,65 s |
+| `Taijutsu_Crochet_Tornade` | Crochet-tornade (coup retiré à l'étape 560) | pivote sur lui-même, bras tendu en crochet (un tour) | 0,7 s |
+| `Taijutsu_Salto` | Salto fouetté (coup retiré à l'étape 560) | salto ARRIÈRE, une jambe qui fouette vers le haut en passant | 0,65 s |
 | `Taijutsu_Retourne` | Retourné acrobatique | « la retournette » : ciseau retourné comme au foot (bascule en arrière, frappe du pied au-dessus de la tête), puis retombe | 0,8 s |
 | `Taijutsu_Pied_Volant` | Pied volant | coup de pied sauté, jambe tendue devant (en l'air pendant tout le coup) | 0,9 s |
 | `Taijutsu_Ricochet` | Ricochet | en l'air, pieds joints qui frappent vers le bas puis repoussent (peut se répéter) | 1,1 s |

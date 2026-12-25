@@ -421,6 +421,11 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 554 : Taijutsu, 3 coups (Poing éclair, Dragon levant, Bicyclette).
   - [x] Étape 555 : Taijutsu, spéciale « Lotus » ; commande des animations et des effets (`docs/ANIMATIONS_TAIJUTSU_2.md`).
   - [x] Étape 556 : l'image coupée sur iPhone : la liste des matières préparées ne grossit plus, moitié moins de programmes, plus de double dessin.
+  - [x] Étape 557 : Taijutsu, les 5 animations livrées par l'atelier 3D.
+  - [x] Étape 558 : Taijutsu, les 4 effets de l'atelier (éclat du poing, dragon, tourbillon et fleur du Lotus).
+  - [x] Étape 559 : un ennemi mis en l'air monte pour de vrai (1 m par coup) et finit à terre ; Fend-terre fait tomber.
+  - [x] Étape 560 : réglages des armes (traces bleues, Lotus 115, Coup de grâce 160, 3 coups retirés, nouvel ordre, Poing-canon qui explose).
+  - [x] Étape 561 : grands éclairs bleus autour du héros pendant l'état Plasma.
   - [x] Étape 517 : l'expérience à la fin de la salle, ralenti final de 1 s, dégâts à la couleur de l'élément, réglages (Aimant brutal, Pied volant, Ruée d'orage...).
   - [x] Étape 524 : le Coup de grâce se recharge en 2 s.
   - [x] Étape 518 : trois objets (Dernière étincelle, La buveuse, Sillage d'écume) et l'Essence de poursuite refaite.

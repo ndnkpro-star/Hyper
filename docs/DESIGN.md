@@ -118,11 +118,11 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
 | Combo 2 | X | 2 × 9,5 | deux entailles croisées |
 | Combo 3 | (vide) | | À remplir chez le maître d'armes avec un coup débloqué |
 | Chargée | Tourbillon | 39 | Coup circulaire tout autour du personnage |
-| Spéciale | 🗡 Coup de grâce | 100 | il faut un ennemi **à terre** (projeté ou étourdi) : le héros saute sur lui, **peu importe la distance**, et lui plante l'épée dans le ventre. Personne à terre : la spéciale est rendue. Recharge **6 s** (2 s un court moment ; demande du 24/12/2026, étape 529) |
+| Spéciale | 🗡 Coup de grâce | 160 (100 avant l'étape 560) | il faut un ennemi **à terre** (projeté ou étourdi) : le héros saute sur lui, **peu importe la distance**, et lui plante l'épée dans le ventre. Personne à terre : la spéciale est rendue. Recharge **6 s** (2 s un court moment ; demande du 24/12/2026, étape 529) |
 
 - **Coups à débloquer** (utilisations) : Demi-lune 30 (18 dégâts, l'épée passe au-dessus de la tête, **projette** à 3,5 m), Harpon de lame 80
   (14, lancée à **6 m** au bout d'une chaîne, **ramène** l'ennemi touché, voir plus bas), **Fend-terre** 250 (62, saut périlleux avant, entaille de
-  4,6 m dans le sol et 2,2 m tout autour du héros, **brise les boucliers**), **Assaut aérien** 400 (ruée de 2,5 m, 2 coups de pied de 7 qui soulèvent, puis 20 qui **projettent** à
+  4,6 m dans le sol et 2,2 m tout autour du héros, **fait tomber à terre** depuis l'étape 559, **brise les boucliers**), **Assaut aérien** 400 (ruée de 2,5 m, 2 coups de pied de 7 qui soulèvent, puis 20 qui **projettent** à
   6 m), Onde tranchante 500, Traversée 1000 (19,5, refaite à l'étape 547), Saut en vrille 1100 (2 × 24, bond de 5 m, la 2e frappe **projette** à 6 m). « Fend-terre » et « Assaut aérien » : noms de Claude.
 - **Étape 529 (demande du 24/12/2026)** : le **Harpon de lame** a une priorité invisible : il vise d'abord le **dernier ennemi projeté** par l'arme du
   héros (dans les 2,5 s, à 6 m au plus) ; le héros se tourne vers lui et la lame traverse les autres. **Coup de grâce** plus rapide (0,6 s en tout au
@@ -132,7 +132,7 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
   portée 7 m, 20 % plus rapide. **Traversée** : une roulade INVINCIBLE qui amène le héros **devant** l'ennemi (avant : derrière), puis une grande entaille
   avec son liseré ; dégâts 19,5 (la demande « + 10 » sans nom de coup était pour le Fend-terre, voir l'étape 551). **Coup de grâce** : une fois
   lancé, il aboutit **toujours** : un ennemi qui se relève, ou debout depuis moins de 0,35 s, retombe sous le héros ; si l'ennemi disparaît, un autre à
-  terre prend sa place, sinon la spéciale est rendue. Son plongeon a un **liseré doré**.
+  terre prend sa place, sinon la spéciale est rendue. Son plongeon a un **liseré doré** (bleu depuis l'étape 560, comme la Demi-lune et l'Assaut aérien : demande du 25/12/2026).
 - **Étape 551 (demande du 25/12/2026)** : **Fend-terre** + 20 dégâts (**62**), et il touche aussi **tout près du héros, derrière et sur les côtés**
   (cercle de 2,2 m là où il retombe, `Attaque.rayon_autour`, dessiné au sol avec le rectangle).
 - **Retirés** (demande) : Taille, Coup puissant, Moulinet, Écrasement, Percée, Marque élémentaire, Double entaille, Coup de pommeau, et la spéciale
@@ -273,14 +273,11 @@ rien en main (bouclier et épée cachés, `DescriptionModele.objets_caches_par_a
 comme au foot, qui projette l'ennemi). Chiffres de Claude (à régler au peaufinage) :
 | Coup | Débloqué à | Effet |
 |---|---|---|
-| 👊 Double jab éclair | dès le départ (combo 1) | 2 jabs éclair (7 dégâts chacun), le 2e fonce de **2 m** (1 m avant l'étape 429) |
-| 🦶 Balayage lunaire | dès le départ (combo 2) | balayage bas tout autour (12) ; **sans la chute** (choix de la personne) |
-| 🐉 Paume du dragon | dès le départ (combo 3) | projette l'ennemi à 6 m (16) ; s'il en heurte un autre : 10 dégâts et Sonné aux deux |
-| Uppercut céleste | 30 utilisations | l'ennemi est **En l'air** 1 s (immobile, +25 % de dégâts reçus) (14) |
-| Poing-canon | 80 | un poing d'énergie qui traverse tout sur 6 m (15) |
-| Crochet-tornade | 150 | attire les ennemis à 5 m pendant la préparation, puis frappe tout autour (13) |
-| Salto fouetté | 250 | salto arrière (le héros recule), les ennemis devant passent En l'air (15) |
-| Retourné acrobatique | 350 | ciseau retourné : projette à 9 m (22) ; choc contre un ennemi = 14 dégâts et Sonné |
+| 👊 Double jab éclair | dès le départ (hors du combo de départ depuis l'étape 560) | 2 jabs éclair (7 dégâts chacun), le 2e fonce de **2 m** (1 m avant l'étape 429) |
+| 🦶 Balayage lunaire | dès le départ (**combo 1**) | balayage bas tout autour (12) ; **sans la chute** (choix de la personne) |
+| Retourné acrobatique | dès le départ (**combo 2** ; 350 avant l'étape 560) | ciseau retourné : projette à 9 m (22) ; choc contre un ennemi = 14 dégâts et Sonné |
+| Poing-canon | dès le départ (**combo 3** ; 80 avant l'étape 560) | un poing d'énergie (6 m) qui **explose au premier ennemi touché** : **70 dégâts** à 4 m autour, et projette (4,5 m) ; avant : 15 dégâts, traversait tout |
+| Uppercut céleste | 30 utilisations | l'ennemi est **En l'air** (immobile, +25 % de dégâts reçus) (14) |
 | Pied volant | 450 | bond de 5,5 m (étape 517) sur le 1er ennemi devant (18), puis rebond en arrière ; ne projette plus depuis l'étape 439 |
 | Ricochet | 600 | rebondit d'un ennemi à l'autre (3 rebonds, 5 m), sans toucher terre, invulnérable ; +20 % par rebond (12) |
 | ⚡ Poing éclair | 750 | un pas en avant et un poing droit qui remonte, crépitant : **En l'air** (18) |
@@ -290,6 +287,17 @@ comme au foot, qui projette l'ennemi). Chiffres de Claude (à régler au peaufin
 **Ces trois derniers coups (étape 554, demande du 25/12/2026)** s'inspirent du poing électrique de Kazuya (Tekken), de l'uppercut de Ryu (Street
 Fighter ; la demande disait « un shuriken comme celui de Ryu », puis « uppercuts comme Ryu ») et des coups de pied de Liu Kang (Mortal Kombat). Les
 noms sont de Claude. L'électricité du Poing éclair est un dessin : il ne pose pas de Foudre (sauf avec les cartes de l'élément).
+
+**Étape 560 (demande du 25/12/2026)** : **Paume du dragon**, **Crochet-tornade** et **Salto fouetté** sont **retirés** ; le combo de départ devient
+Balayage lunaire, Retourné acrobatique, Poing-canon. Un joueur qui avait un coup retiré dans son combo sauvé retrouve ce combo de départ ; les autres
+gardent le leur. Choix de Claude : le Double jab reste disponible dès le départ ; « une explosion de 4 m » = 4 m **autour** du point touché, comme
+l'explosion de 1,5 m du Planétaire ; elle projette à 4,5 m ; sans ennemi touché, le poing s'éteint au bout de ses 6 m.
+
+**La mise en l'air (étape 559, demande du 25/12/2026)** : un ennemi mis en l'air **monte pour de vrai**. Règle : **1 m par coup** qui met en l'air, et
+un nouveau coup le fait **remonter de 1 m** à partir de là où il est. Il flotte un instant, retombe de plus en plus vite, et finit **À TERRE** (rebond,
+0,5 s au sol : le Coup de grâce peut l'achever). Choix de Claude : un coup qui frappe plusieurs fois (Bicyclette, coups de pied de l'Assaut aérien)
+compte pour **un seul** ; **5 m** au plus haut ; les coups touchent un ennemi en l'air comme s'il était au sol ; une ombre reste au sol sous lui ; le
+Lotus part de sa hauteur (jusqu'à 6 m). Boss et mini-boss : seulement étourdis, comme avant.
 
 **Attaque chargée : la Rafale** (idée de la personne) : tant que le bouton est **maintenu**, le héros reste
 **planté sur place** (il ne marche plus), le joystick sert seulement à **l'orienter**, et il enchaîne des coups de
@@ -321,9 +329,9 @@ projeté » et la spéciale reste prête. Qui a projeté, quand et par quel coup
 
 **4e spéciale (au choix) : le Lotus** 🪷 (étape 555, demande du 25/12/2026, d'après la « fleur du lotus » de Rock Lee, dans Naruto) : le héros se
 **téléporte sur un ennemi en l'air** (le plus proche, dans toute la salle), s'agrippe à lui, ils montent à 4 m, puis redescendent **la tête la première
-en tournoyant**. **185 dégâts** pour lui ; l'**onde de choc** (4,5 m) inflige **60 dégâts** aux autres et les **projette** (5 m). Choix de Claude :
+en tournoyant**. **115 dégâts** pour lui (185 avant l'étape 560) ; l'**onde de choc** (4,5 m) inflige **60 dégâts** aux autres et les **projette** (5 m). Choix de Claude :
 recharge **8 s** ; un ennemi **projeté** qui vole encore compte aussi ; intouchable pendant le vol (0,9 s), une roulade l'arrête ; personne en l'air =
-spéciale rendue ; boss : seulement étourdi, puis mis en l'air. Animations et effets commandés à l'atelier (`docs/ANIMATIONS_TAIJUTSU_2.md`).
+spéciale rendue ; boss : seulement étourdi, puis mis en l'air. Animations et effets de l'atelier 3D : livrés et branchés aux étapes 557 et 558.
 
 **Animations** : chaque coup a son nom d'animation (`Attaque.animation`, ex. « Taijutsu_Uppercut »), faites dans
 **l'atelier 3D** sur le squelette du chevalier, toutes dans `res://modeles/animations/taijutsu.glb`

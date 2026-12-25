@@ -547,14 +547,14 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   pas forcément vu par les coéquipiers.
 - **Taijutsu (étapes 417 à 421)** : tous les chiffres sont de Claude (dégâts 7 à 22, seuils 30 à 600 utilisations,
   80 Essence, exploit « 150 ennemis », recharges 6 s et 8 s) : à régler en jouant. Combo de départ choisi par Claude
-  (Double jab, Balayage lunaire, Paume du dragon). **Rafale** sans limite de durée tant qu'on tient (trop forte ?
+  (depuis l'étape 560, choisi par la personne : Balayage lunaire, Retourné acrobatique, Poing-canon). **Rafale** sans limite de durée tant qu'on tient (trop forte ?
   une jauge ?). « La retournette » comprise comme un **ciseau retourné** (Retourné acrobatique, projette à 9 m) : à
-  changer si ce n'était pas ça. La **Marque de rappel** s'efface au changement de salle. Les coups « en l'air » (Uppercut,
-  Salto) n'arrêtent pas les boss (ils ne sont pas soulevés, comme pour les projections).
+  changer si ce n'était pas ça. La **Marque de rappel** s'efface au changement de salle. Les coups « en l'air » (Uppercut...)
+  n'arrêtent pas les boss (ils ne sont pas soulevés, comme pour les projections).
   **Animations** (livrées par l'atelier, étape 422) : à regarder en jouant (vitesse de la Rafale : un tour de
   l'animation par frappe ; impact à 40 % de chaque coup) ; à redemander à l'atelier si un geste ne va pas.
   **Coop** : l'ennemi soulevé (En l'air) ne monte que chez le joueur qui l'a frappé ; le choc d'un ennemi projeté contre
-  un autre (Paume, Retourné) ne compte qu'en solo ; pendant la Prise de lutte, l'ennemi tiré contre le héros n'est pas
+  un autre (Retourné) ne compte qu'en solo ; pendant la Prise de lutte, l'ennemi tiré contre le héros n'est pas
   déplacé chez le serveur (seul le lancer l'est).
 - **Modèles de l'atelier (étapes 424 à 426)** : The Loved fait 2,5 m (collision de 0,7 m de rayon) : il peut se coincer
   dans les passages étroits. En coop, les coéquipiers voient les vrais modèles par les « reflets » (animation recalée si
