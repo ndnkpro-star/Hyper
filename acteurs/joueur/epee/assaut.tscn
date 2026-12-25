@@ -1,17 +1,19 @@
 [gd_scene format=3 uid="uid://dt5mqsewpd6eb"]
 
 [ext_resource type="Script" uid="uid://by78hdducq0fp" path="res://acteurs/joueur/epee/technique_assaut.gd" id="1_script"]
-[ext_resource type="PackedScene" uid="uid://d0j6heolbgre" path="res://acteurs/effets/sorts/trace_revers.tscn" id="2_scene_trace"]
+[ext_resource type="PackedScene" uid="uid://efpfrybaodew" path="res://acteurs/effets/sorts/trace_assaut.tscn" id="2_scene_trace"]
 [ext_resource type="PackedScene" uid="uid://cnythw63g8nfn" path="res://acteurs/effets/sorts/impact_etoile.tscn" id="3_scene_impact"]
 [ext_resource type="Resource" uid="uid://dk6veo47auy6u" path="res://donnees/armes/epee/assaut_pied.tres" id="4_attaque_pied"]
 [ext_resource type="Resource" uid="uid://d0wbo8wvte246" path="res://donnees/statuts/en_l_air.tres" id="5_statut_souleve"]
+[ext_resource type="PackedScene" uid="uid://bgyj3t1bgyb0h" path="res://acteurs/effets/sorts/trace_pied.tscn" id="6_trace_pied"]
 
 [node name="Assaut" type="Node3D"]
 script = ExtResource("1_script")
 scene_trace = ExtResource("2_scene_trace")
 scene_impact = ExtResource("3_scene_impact")
+scene_trace_pied = ExtResource("6_trace_pied")
 attaque_pied = ExtResource("4_attaque_pied")
 statut_souleve = ExtResource("5_statut_souleve")
-taille_trace = 2.2
-hauteur_trace = 1.0
-inclinaison = 80.0
+taille_trace = 2.7
+hauteur_trace = 1.3
+inclinaison = 62.0

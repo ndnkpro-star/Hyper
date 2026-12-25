@@ -19,12 +19,12 @@ static var _formes: Array[ArrayMesh] = []
 static var _materiau: StandardMaterial3D = null
 
 ## Combien d'éclairs à la fois, au plus.
-@export var nombre: int = 5
+@export var nombre: int = 6
 ## Un éclair se montre, puis se cache, tant de secondes (au hasard entre les deux).
-@export var montre_min: float = 0.05
-@export var montre_max: float = 0.12
-@export var cache_min: float = 0.04
-@export var cache_max: float = 0.2
+@export var montre_min: float = 0.07
+@export var montre_max: float = 0.15
+@export var cache_min: float = 0.03
+@export var cache_max: float = 0.14
 
 var arcs: Array[MeshInstance3D] = []
 # Le temps (s) avant que chaque éclair change (se montre ou se cache).
@@ -87,20 +87,20 @@ static func _fabriquer_les_formes() -> void:
 static func _fabriquer_un_arc(hasard: RandomNumberGenerator, rang: int) -> ArrayMesh:
 	var petit := rang % 3 == 2
 	var bas := hasard.randf_range(0.15, 1.3) if petit else hasard.randf_range(0.05, 0.5)
-	var haut := bas + hasard.randf_range(0.4, 0.8) if petit else hasard.randf_range(1.7, 2.4)
+	var haut := bas + hasard.randf_range(0.5, 0.9) if petit else hasard.randf_range(2.0, 2.8)
 	var tour := hasard.randf_range(0.8, 1.7) * (1.0 if rang % 2 == 0 else -1.0)
-	var rayon := hasard.randf_range(0.55, 0.8)
+	var rayon := hasard.randf_range(0.7, 1.0)
 	var points: PackedVector3Array = []
 	for i in COUDES + 1:
 		var part := float(i) / COUDES
 		var angle := tour * part + hasard.randf_range(-0.16, 0.16)
 		# Il s'écarte du corps au milieu, un coude sur deux partant vers l'extérieur.
-		var loin := rayon + 0.18 * sin(PI * part) + (0.13 if i % 2 == 0 else -0.07)
+		var loin := rayon + 0.2 * sin(PI * part) + (0.16 if i % 2 == 0 else -0.08)
 		var hauteur := lerpf(bas, haut, part) + hasard.randf_range(-0.09, 0.09)
 		points.append(Vector3(cos(angle) * loin, hauteur, sin(angle) * loin))
 	var sommets: PackedVector3Array = []
 	var couleurs: PackedColorArray = []
-	_ajouter_un_trait(sommets, couleurs, points, 0.6 if petit else 1.0)
+	_ajouter_un_trait(sommets, couleurs, points, 0.7 if petit else 1.0)
 	for i in (1 if petit else 2):
 		var depart := points[hasard.randi_range(2, COUDES - 2)]
 		_ajouter_un_trait(sommets, couleurs, _une_branche(hasard, depart), 0.6)
@@ -122,7 +122,7 @@ static func _une_branche(hasard: RandomNumberGenerator, depart: Vector3) -> Pack
 	var points: PackedVector3Array = [depart]
 	for i in 3:
 		var cote := sens.cross(Vector3.UP if i % 2 == 0 else dehors) * hasard.randf_range(-0.6, 0.6)
-		points.append(points[i] + (sens + cote).normalized() * hasard.randf_range(0.11, 0.18))
+		points.append(points[i] + (sens + cote).normalized() * hasard.randf_range(0.16, 0.26))
 	return points
 
 
@@ -130,8 +130,8 @@ static func _une_branche(hasard: RandomNumberGenerator, depart: Vector3) -> Pack
 # borde le cœur sans le cacher : pas besoin de transparence, donc bien visible sur un sol clair).
 static func _ajouter_un_trait(sommets: PackedVector3Array, couleurs: PackedColorArray,
 		points: PackedVector3Array, grosseur: float) -> void:
-	_ajouter_un_tube(sommets, couleurs, points, 0.024 * grosseur, Color(0.95, 0.99, 1.0), false)
-	_ajouter_un_tube(sommets, couleurs, points, 0.062 * grosseur, Color(0.2, 0.58, 1.0), true)
+	_ajouter_un_tube(sommets, couleurs, points, 0.036 * grosseur, Color(0.95, 0.99, 1.0), false)
+	_ajouter_un_tube(sommets, couleurs, points, 0.09 * grosseur, Color(0.12, 0.46, 1.0), true)
 
 
 # Un tube à 3 côtés le long des points, plus fin aux deux bouts. « a_l_envers » : ses faces

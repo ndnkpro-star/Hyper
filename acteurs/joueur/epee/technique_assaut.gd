@@ -22,6 +22,10 @@ extends TechniqueEpee
 @export var statut_souleve: Statut
 @export var hauteur_saut: float = 0.55
 @export var scene_impact: PackedScene
+## La trace bleue de chaque coup de pied (étape 560), sa taille (m), et la grosseur de son éclat.
+@export var scene_trace_pied: PackedScene
+@export var taille_trace_pied: float = 1.5
+@export var taille_impact: float = 0.5
 
 var direction: Vector3 = Vector3.FORWARD
 var distance: float = 0.0
@@ -68,6 +72,7 @@ func _donner_un_coup(rang: int) -> void:
 	else:
 		var nom := "Taijutsu_Pied" if rang == 0 else "Taijutsu_Uppercut"
 		animer_sans_l_atelier(nom, Attaque.Geste.COUP_DE_PIED, 0.22)
+		_tracer_le_pied()
 	var cosinus := cos(deg_to_rad(angle_coups / 2.0))
 	for ennemi in ennemis_autour(joueur.global_position, portee_coups * combat._echelle_zone()):
 		var vers := _au_sol(ennemi.global_position - joueur.global_position)
@@ -76,11 +81,20 @@ func _donner_un_coup(rang: int) -> void:
 		_frapper(ennemi, epee)
 
 
+# Un croissant de bas en haut, devant lui : le chemin du pied.
+func _tracer_le_pied() -> void:
+	var haut := _haut_de_la_trace(direction)
+	var base := Basis(direction, haut, direction.cross(haut))
+	var centre := joueur.global_position + Vector3.UP * (0.7 + hauteur)
+	TraceLame.poser(scene_trace_pied, lieu_des_effets(), centre, base,
+		taille_trace_pied * combat._echelle_zone(), couleur())
+
+
 func _frapper(ennemi: Ennemi, epee: bool) -> void:
 	var lieu := ennemi.global_position + Vector3.UP * (0.9 + ProjectionEnnemi.hauteur_de(ennemi))
 	frapper_ennemi(ennemi, attaque if epee else attaque_pied, joueur.global_position)
 	if scene_impact != null and not epee:
-		EffetPonctuel.creer(scene_impact, lieu_des_effets(), lieu, 0.9, couleur())
+		EffetPonctuel.creer(scene_impact, lieu_des_effets(), lieu, taille_impact, couleur())
 	if not is_instance_valid(ennemi) or ennemi.etat == Ennemi.Etat.MORT:
 		return
 	# (Le coup d'épée le projette : il s'envole de la hauteur où il est.)

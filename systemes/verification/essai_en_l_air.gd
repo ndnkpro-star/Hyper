@@ -110,15 +110,19 @@ static func _la_toupie(photographe: Node) -> void:
 
 # Debout, un boss ne décolle pas ; étourdi, si (et il finit à terre).
 static func _un_boss(photographe: Node) -> void:
-	var boss := await EssaiLotus._en_place(photographe, "boss_ruines", 1.9, 1.0)
+	var boss := await EssaiLotus._en_place(photographe, "boss_ruines", 1.2, 1.0)
+	var vie := boss.points_de_vie.actuels
 	photographe._frapper("taijutsu/uppercut_celeste")
 	await photographe._images(25)
-	print("ESSAI en l'air, boss debout : ", _a(ProjectionEnnemi.hauteur_de(boss)), " m (attendu 0)")
+	print("ESSAI en l'air, boss debout : ", _a(ProjectionEnnemi.hauteur_de(boss)),
+		" m (attendu 0), dégâts ", _a(vie - boss.points_de_vie.actuels))
 	await EssaiLotus._finir(photographe)
 	boss.statuts.appliquer(EssaiNouveautes.ETOURDI, photographe.joueur, null, 1, 0.5)
+	vie = boss.points_de_vie.actuels
 	await photographe._images(10)
 	photographe._frapper("taijutsu/uppercut_celeste")
-	print("ESSAI en l'air, boss étourdi : ", await _suivre_la_chute(photographe, boss, "boss"))
+	print("ESSAI en l'air, boss étourdi : ", await _suivre_la_chute(photographe, boss, "boss"),
+		", dégâts ", _a(vie - boss.points_de_vie.actuels))
 
 
 static func _mort_en_l_air(photographe: Node) -> void:

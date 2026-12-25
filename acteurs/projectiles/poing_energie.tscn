@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c8ewx8orvq0ft"]
 
 [ext_resource type="Script" uid="uid://trsvdtkqvko8" path="res://acteurs/projectiles/projectile.gd" id="1_script"]
-[ext_resource type="PackedScene" uid="uid://1uciqjagnxgm" path="res://acteurs/effets/sorts/impact_lumiere.tscn" id="2_impact"]
+[ext_resource type="PackedScene" uid="uid://d1f3o8q55xypb" path="res://acteurs/effets/sorts/impact_poing_canon.tscn" id="2_impact"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_zone"]
 radius = 0.55

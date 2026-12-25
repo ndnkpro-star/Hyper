@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://d1f3o8q55xypb"]
+
+[ext_resource type="PackedScene" uid="uid://1uciqjagnxgm" path="res://acteurs/effets/sorts/impact_lumiere.tscn" id="1_base"]
+
+[sub_resource type="Gradient" id="Gradient_rond"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.85, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rond"]
+gradient = SubResource("Gradient_rond")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_boule"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_rond")
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_boule"]
+material = SubResource("StandardMaterial3D_boule")
+
+[sub_resource type="Gradient" id="Gradient_boules"]
+offsets = PackedFloat32Array(0, 0.2, 0.5, 0.8, 1)
+colors = PackedColorArray(1, 0.98, 0.8, 1, 1, 0.84, 0.3, 1, 0.98, 0.56, 0.1, 0.95, 0.75, 0.28, 0.05, 0.6, 0.4, 0.15, 0.05, 0)
+
+[node name="ImpactPoingCanon" instance=ExtResource("1_base")]
+taille_reference = 3.0
+part_flash = 0.3
+couleur_flash = Color(1, 0.9, 0.6, 0.8)
+duree_flash = 0.14
+couleur_onde = Color(1, 0.6, 0.12, 1)
+duree_onde = 0.36
+part_lueur = 0.55
+couleur_lueur = Color(0.95, 0.5, 0.12, 0.35)
+duree_lueur = 0.4
+
+[node name="Flammes" parent="." index="1"]
+mesh = SubResource("QuadMesh_boule")
+color_ramp = SubResource("Gradient_boules")
