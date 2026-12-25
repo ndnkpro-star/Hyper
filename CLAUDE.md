@@ -1406,6 +1406,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Techniques du Taijutsu : `TechniquePoingEclair`, `TechniqueDragon`, `TechniqueBicyclette` (elles héritent de `TechniqueEpee` pour ses outils),
   `TechniqueLotus`. Crochet `TechniqueCoup.vrille_du_heros()` (tour sur son axe vertical, 5e argument de `ModeleAnime.pivoter_en_avant`) ; avec
   `TechniqueEpee.animer_le_coup_sans_l_atelier(nom, geste)`, la vrille et le geste de secours s'arrêtent dès que l'animation de l'atelier existe.
+  `TraitLumineux.arc_electrique()` : éclairs qui se voient sur un sol clair (couleur franche, sans boule au bout).
   PORTER un ennemi : `ProjectionEnnemi.porter(cible, vers, levee, angle, vrille)` à CHAQUE image (0,15 s sans ordre = il retombe tout seul), puis
   `lacher()` ou `plaquer()`. Essai de tout ce lot : `-- --photos --reglages --lotus` (`EssaiLotus`). Commande : `docs/ANIMATIONS_TAIJUTSU_2.md`.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur

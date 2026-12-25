@@ -13,7 +13,7 @@ extends TechniqueEpee
 @export var nombre_eclairs: int = 4
 @export var taille_eclairs: float = 0.85
 ## La couleur franche des éclairs (la trace du poing garde celle du coup).
-@export var couleur_eclairs: Color = Color(0.16, 0.42, 1.0)
+@export var couleur_eclairs: Color = Color(0.24, 0.55, 1.0)
 ## Les éclairs qui montent avec l'ennemi touché : combien, et jusqu'à quelle hauteur (m).
 @export var eclairs_montants: int = 3
 @export var hauteur_montants: float = 2.9

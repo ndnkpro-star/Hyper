@@ -7,7 +7,7 @@
 # et un petit clignotement.
 # TraitLumineux.petit_eclair(parent, depart, arrivee, couleur) : un éclair plus fin et plus bref,
 # sans éclat (la zone des coups qui grésille pendant la Surcharge, étape 209).
-# TraitLumineux.arc_electrique(parent, depart, arrivee, couleur) : un zigzag épais, à la couleur
+# TraitLumineux.arc_electrique(parent, depart, arrivee, couleur) : un zigzag nerveux, à la couleur
 # franche, qui saute deux fois ; il se voit même sur un sol clair (Poing éclair, étape 554).
 class_name TraitLumineux
 extends MeshInstance3D
@@ -26,8 +26,9 @@ const MORCEAUX_PETIT_ECLAIR: int = 4
 const DUREE_PETIT_ECLAIR: float = 0.22
 const EPAISSEUR_HALO_PETIT: float = 0.1
 const EPAISSEUR_COEUR_PETIT: float = 0.035
-# Les arcs électriques : épais (halo, cœur), et redessinés ailleurs une fois.
-const EPAISSEURS_ARC: Vector2 = Vector2(0.17, 0.065)
+# Les arcs électriques : leurs épaisseurs (halo, cœur), leurs morceaux ; redessinés une fois.
+const EPAISSEURS_ARC: Vector2 = Vector2(0.09, 0.045)
+const MORCEAUX_ARC: int = 6
 const DUREE_ARC: float = 0.13
 
 # Les formes partagées par TOUS les traits (étape 249) : une boîte de 1 m, étirée à la taille
@@ -104,10 +105,10 @@ static func petit_eclair(parent: Node, depart: Vector3, arrivee: Vector3, couleu
 static func arc_electrique(parent: Node, depart: Vector3, arrivee: Vector3, couleur: Color) -> void:
 	# Coop : les autres joueurs voient aussi ce trait (voir RefletsReseau).
 	Reseau.reflets.partager_trait("arc_electrique", depart, arrivee, couleur)
-	var ecart := depart.distance_to(arrivee) * 0.2
+	var ecart := minf(depart.distance_to(arrivee) * 0.18, 0.28)
 	# Deux zigzags l'un après l'autre, au même endroit : il grésille.
 	for i in 2:
-		var racine := _zigzag(parent, depart, arrivee, couleur, 5, ecart, EPAISSEURS_ARC)
+		var racine := _zigzag(parent, depart, arrivee, couleur, MORCEAUX_ARC, ecart, EPAISSEURS_ARC)
 		if racine == null:
 			return
 		# Le halo garde sa couleur franche, au lieu de blanchir ce qu'il y a derrière.
