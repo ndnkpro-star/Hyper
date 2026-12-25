@@ -46,6 +46,15 @@ static func tout(photographe: Node) -> void:
 		await EssaiRush.tout(photographe)
 		PhotosRessenti.ecrire_tout()
 		return
+	# « --reglages --tigre » et « --reglages --break » : la 4e partie de ce lot (étapes 569 à 573).
+	for option: String in ["--tigre", "--break"]:
+		if OS.get_cmdline_user_args().has(option):
+			if option == "--tigre":
+				await EssaiTigre.tout(photographe)
+			else:
+				await EssaiBreak.tout(photographe)
+			PhotosRessenti.ecrire_tout()
+			return
 	# « --reglages --lotus » : le lot du 25/12/2026 (étapes 551 à 555).
 	if OS.get_cmdline_user_args().has("--lotus"):
 		await EssaiLotus.tout(photographe)

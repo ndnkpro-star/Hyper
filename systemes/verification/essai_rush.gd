@@ -4,7 +4,7 @@
 # - le Shuriken explosif : l'écart entre les deux explosions (0,3 s), et la distance de l'ennemi au
 #   héros au départ, au plus loin, puis une fois ramené ; contre un mur, un gros ennemi, un boss,
 #   un groupe, personne ;
-# - Rush : la priorité à l'ennemi qui vient d'être projeté, les 70 dégâts, la chute à terre ;
+# - Rush : la priorité à l'ennemi qui vient d'être projeté, les 40 dégâts, la chute à terre ;
 # - les animations de l'atelier 3D (étape 567) : où sont ses mains quand chaque projectile part.
 class_name EssaiRush
 extends RefCounted
