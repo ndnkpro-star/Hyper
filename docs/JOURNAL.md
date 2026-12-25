@@ -8416,3 +8416,20 @@ plante derrière lui et son explosion, 0,3 s plus tard, le ramène vers le héro
    250 et 600 utilisations).
 3. Lance le Shuriken explosif sur un ennemi seul : il part en arrière, puis revient juste devant toi.
 4. Taijutsu : Retourné acrobatique (l'ennemi part au loin), puis Rush : le héros court derrière lui et le couche d'un coup de pied.
+
+## Étapes 567 et 568 : les animations du double lancer, de Rush et du Poing-canon (25/12/2026)
+
+**Ce qu'on a fait** : les quatre animations livrées par l'atelier 3D sont dans le jeu. Le second shuriken part maintenant de la main gauche du héros.
+Les idées de nouveaux combos sont abandonnées : elles sont retirées des documents, on ne garde que les mesures.
+
+**Notions apprises**
+- **Un nom peut servir à deux endroits** : l'atelier a remplacé l'animation « Poing-canon », mais le dernier coup de poing de la Rafale jouait la même.
+  Sans rien faire, il aurait changé lui aussi. L'ancien geste a donc été gardé sous un nouveau nom, et la Rafale utilise ce nom-là.
+- **Mesurer au lieu de deviner** : l'essai automatique écrit où sont les deux mains du héros à l'instant où chaque projectile part. On voit tout de
+  suite si le shuriken sort bien de la main, sans regarder les images une par une.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot (attends la fin de l'importation des nouvelles animations).
+2. F5 → hub → **salle d'essai** → arme de jet, avec **Shuriken explosif** dans le combo : un lancer à droite, un tour, un lancer à gauche.
+3. Arme **Taijutsu** : avec **Rush** dans le combo, il court les bras en arrière puis fauche ; au **Poing-canon**, il saute en frappant.
+4. Garde le bouton d'attaque appuyé (la Rafale) puis lâche : le dernier coup de poing garde son geste d'avant.

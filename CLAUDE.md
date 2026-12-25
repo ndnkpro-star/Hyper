@@ -1433,8 +1433,12 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   EXPLOSE ; le second suit `premier`, qui reste caché après son explosion : c'est lui l'horloge des 0,3 s ; groupe `pieges`). RUSH =
   `TechniqueRush extends TechniqueEpee` (`acteurs/joueur/taijutsu/technique_rush.gd`, ATTENTE / COURSE / ELAN / FINI). Un nouvel instant d'animation de
   l'atelier = `DescriptionModele.moments_du_coup` dans les 13 fiches du héros (celles qui citent `taijutsu.glb`). Essai : `-- --photos --reglages --rush`
-  (`EssaiRush`, lignes « ESSAI » + trois combos). Commande : `docs/ANIMATIONS_JET_RUSH.md` (`Jet_Double_Shuriken` → un nouveau `modeles/animations/jet.glb`,
-  à ajouter alors à `animations_en_plus` des 13 fiches).
+  (`EssaiRush`, lignes « ESSAI » + trois combos). Étape 567 : animations de l'atelier (`modeles/animations/jet.glb`, dans
+  `animations_en_plus` des 13 fiches ; prochaines animations de cette arme : dans CE fichier) ; le second shuriken part de la main gauche
+  (`TechniqueDoubleShuriken.main_gauche`) ; `Taijutsu_Poing_Canon` = le poing SAUTÉ (ne pas soulever le héros en plus), l'ancien geste =
+  `Taijutsu_Poing_Final` (Poing final de la Rafale, secours du Foo fighter).
+- **ABANDONNÉ (la personne, 25/12/2026) : les idées de nouveaux combos** (spéciale au milieu du combo, « le combo se souvient »...) : ne plus les
+  proposer. `docs/IDEES_COUPS.md` ne garde que les mesures.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
   « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`

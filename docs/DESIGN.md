@@ -224,6 +224,8 @@ d'intervalle**, et leurs deux explosions sont aussi à **0,3 s** l'une de l'autr
 - Les règles des projections valent ici aussi : un boss debout ne bouge pas (il prend les dégâts), un ennemi très lourd bouge moins. Contre un mur,
   l'ennemi s'y écrase puis revient quand même. Sans ennemi, les deux explosent au bout de leur course (12 m).
 - Choix de Claude : les dégâts (10,4 chacun, comme avant : 20,8 en tout), les effets des éléments posés une seule fois pour les deux.
+- **Geste (étape 567, atelier 3D, choix de la personne : « la pirouette »)** : le premier part de la main droite, à plat ; le héros fait un tour
+  complet ; le second part de sa main gauche, vers le ciel. L'arme de sa main disparaît pendant le coup.
 
 **Toupie céleste (étape 534, demande du 24/12/2026, coup du combo, 200 utilisations)** : un **grand shuriken** part à **9 m** (3 m avant l'étape 551), s'y **arrête et tourne
 sur place 1 s**, puis revient vers le héros (par-dessus les murs). Sur place, il met **en l'air** pendant 1 s chaque ennemi qu'il
@@ -302,6 +304,8 @@ d'être projetés), et enchaîne avec un coup de pied circulaire puissant (spinn
 Ricochet (600 utilisations) ; « vient d'être projeté » = depuis moins de 2,5 s, jusqu'à 13 m, même derrière le héros ; sinon l'ennemi le plus proche
 devant lui (10 m) ; il contourne les piliers et passe à travers les autres ennemis ; sa jambe touche aussi tous ceux qui sont devant lui (2 m) ; un
 ennemi rattrapé en plein vol est rabattu au sol ; à terre 1,2 s ; il n'est **pas invulnérable** ; un boss debout prend les dégâts sans tomber.
+**Gestes (étape 567, atelier 3D, choix de la personne)** : la course « la flèche », le coup de pied « la faux », et pour le Poing-canon « le poing
+sauté » (l'ancien geste reste celui du Poing final de la Rafale).
 
 **La mise en l'air (étape 559, demande du 25/12/2026)** : un ennemi mis en l'air **monte pour de vrai**. Règle : **1 m par coup** qui met en l'air, et
 un nouveau coup le fait **remonter de 1 m** à partir de là où il est. Il flotte un instant, retombe de plus en plus vite, et finit **À TERRE** (rebond,

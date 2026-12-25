@@ -1,5 +1,8 @@
 # Commande pour l'atelier 3D : le double lancer de shurikens et le coup « Rush » (25/12/2026)
 
+**LIVRÉE le 25/12/2026 et branchée dans le jeu (étape 567). Rien à refaire.** En plus, demandé par la personne à l'atelier : un nouveau
+`Taijutsu_Poing_Canon` (le poing sauté) ; l'ancien geste s'appelle maintenant `Taijutsu_Poing_Final` (Poing final de la Rafale, Foo fighter).
+
 Le jeu marche déjà sans cette commande : les deux coups jouent des animations de secours. Dès que ces 3 animations sont livrées sous ces noms, le
 jeu les prend tout seul.
 
