@@ -278,7 +278,7 @@ comme au foot, qui projette l'ennemi). Chiffres de Claude (à régler au peaufin
 | Retourné acrobatique | dès le départ (**combo 2** ; 350 avant l'étape 560) | ciseau retourné : projette à **6 m** (9 m avant l'étape 562) (22) ; choc contre un ennemi = 14 dégâts et Sonné |
 | Poing-canon | dès le départ (**combo 3** ; 80 avant l'étape 560) | un poing d'énergie (**7 m** ; 6 m avant l'étape 562) qui **explose au premier ennemi touché** : **70 dégâts** à 4 m autour, et projette (4,5 m) ; avant : 15 dégâts, traversait tout |
 | Uppercut céleste | 30 utilisations | l'ennemi est **En l'air** (immobile, +25 % de dégâts reçus) (14) |
-| Pied volant | 450 | bond de 5,5 m (étape 517) sur le 1er ennemi devant (18), puis rebond en arrière ; ne projette plus depuis l'étape 439 |
+| Pied volant | 450 | bond de 5,5 m (étape 517) sur le 1er ennemi devant (18), puis rebond en arrière ; ne projette plus depuis l'étape 439 ; **suit sa cible en vol** depuis l'étape 562 (il manquait un ennemi projeté) |
 | Ricochet | 600 | rebondit d'un ennemi à l'autre (3 rebonds, 5 m), sans toucher terre, invulnérable ; +20 % par rebond (12) |
 | ⚡ Poing éclair | 750 | un pas en avant et un poing droit qui remonte, crépitant : **En l'air** (18) |
 | 🐲 Dragon levant | 900 | uppercut sauté en tournant (2 m tout autour) : **En l'air** (24) ; intouchable pendant qu'il monte |

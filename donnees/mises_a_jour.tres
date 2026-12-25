@@ -1261,7 +1261,8 @@ date = "25/12/2026"
 resume = "• Loterie : le grand titre « Super bingo » ne reste plus affiché par-dessus le choix des améliorations.
 • Un grand titre se cache aussi quand tu mets le jeu en pause, et revient ensuite.
 • Blaster : le rayon fait 60 dégâts (+ 50 %).
-• Taijutsu : Retourné acrobatique projette à 6 m (− 3 m), Poing-canon porte à 7 m (+ 1 m)."
+• Taijutsu : Retourné acrobatique projette à 6 m (− 3 m), Poing-canon porte à 7 m (+ 1 m).
+• Pied volant : il suit sa cible pendant le bond. Avant, il manquait un ennemi projeté."
 
 [resource]
 script = ExtResource("1_notes")

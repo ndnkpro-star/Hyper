@@ -8383,6 +8383,8 @@ et note ce qui arrive à l'ennemi.
 - **Attendre un évènement, pas une durée** : avant, la Loterie comptait « 2 secondes ». Maintenant, elle attend que le titre soit vraiment parti. Si on
   change la durée du titre un jour, rien ne se casse.
 - **Une règle générale en plus** : tout grand titre se cache pendant une pause et revient après. Le même défaut ne peut donc plus arriver ailleurs.
+- **Viser où l'ennemi est, pas où il était** : le Pied volant calculait son saut une seule fois, au départ. Un ennemi projeté continuait de voler, et le
+  héros s'arrêtait trop tôt. Maintenant, il refait le calcul à chaque image. C'est l'essai automatique qui a montré ce défaut (0 dégât).
 - **Mesurer un combo** : l'essai compte la part du temps où l'ennemi ne peut rien faire (en l'air, projeté ou à terre). C'est ce qui donne la sensation
   de le « malmener ».
 
