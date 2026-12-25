@@ -8323,6 +8323,16 @@ grandir la spéciale à chaque victoire ; la salle de soins attend toujours avan
 - En lisant le code de Godot, on a trouvé deux autres gaspillages : quatre programmes par matière qui ne dessinent jamais, et tout le décor dessiné
   deux fois (Godot évite ce double dessin sur les puces de téléphone, mais Safari lui cache le nom de la puce).
 
+**Les mesures** (Chrome, monde 1, après une première séance dans tous les mondes)
+
+| | Programmes sur la puce | Textes gardés en mémoire |
+|---|---|---|
+| Avant | 498 à 512, et ça montait encore | 57 Mo |
+| Liste rangée par monde | 335 à 368 | 0 |
+| Et programmes inutiles vidés | 302 à 325, dont environ la moitié sont vides | 0 |
+
+Aucun Mac n'était libre chez GitHub : pas de mesure dans un vrai Safari. C'est le téléphone de la personne qui dira si les coupures ont disparu.
+
 **Notions apprises**
 - **Un programme (shader)** est une recette que la puce graphique suit pour colorier une matière. Elle doit la traduire et la garder : cela prend
   du temps et de la place.

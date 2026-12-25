@@ -1230,9 +1230,9 @@ resume = "• Taijutsu, 3 nouveaux coups qui mettent l'ennemi en l'air : le Poin
 script = ExtResource("2_mise_a_jour")
 numero = 143
 date = "25/12/2026"
-resume = "• L'image coupée sur iPhone, la vraie cause : le jeu notait sur le téléphone chaque sorte de matière vue depuis des semaines, et les préparait TOUTES à chaque partie. La liste grossissait sans fin et remplissait la puce graphique. Maintenant, elle est rangée par monde et recommence à chaque mise à jour.
+resume = "• L'image coupée sur iPhone, cause trouvée : le jeu notait sur le téléphone chaque sorte de matière vue depuis des semaines, et les préparait TOUTES à chaque partie. La liste grossissait sans fin et remplissait la puce graphique. Maintenant, elle est rangée par monde et recommence à chaque mise à jour.
 • Quatre fabrications sur huit ne servaient à rien pour chaque matière : elles sont supprimées.
-• Sur téléphone, chaque objet du décor était dessiné deux fois : une seule fois maintenant.
+• Sur le web, le décor n'est plus jamais dessiné deux fois.
 • Le rapport d'une coupure est plus précis (salle, dialogues, choix)."
 
 [resource]
