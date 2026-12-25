@@ -94,6 +94,10 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - Le coffre et le Shopper sont placés entre les portes : vérifier qu'ils ne gênent pas dans chaque salle.
 
 ## Version web et mobile
+- **« Reprendre la partie »** (idée gardée par la personne le 25/12/2026, ne pas la faire avant qu'elle en parle) : enregistrer la partie à
+  chaque salle, puis proposer un bouton « Reprendre la partie » après une coupure de l'image ou une page fermée. À enregistrer : monde, salle, PV,
+  or, niveau et expérience, arme, sort et son niveau, cartes et objets pris, tirages déjà faits. Gros chantier : il touche au déroulement de
+  toute la partie. À décider alors : la sauvegarde s'efface-t-elle dès qu'on reprend (pour ne pas rejouer une salle ratée) ? et en coop ?
 - Icône du jeu, écran de chargement et mode « application » (PWA) pour l'écran d'accueil de l'iPhone.
 - Performances de la version web sur iPhone à surveiller.
 - **Fluidité (étapes 210-211)** : shaders gardés et préchauffés derrière « Chargement… », fondu au noir
@@ -637,8 +641,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
     `eau_typhon.gd`.) Il est fait par le programme : un modèle de l'atelier 3D serait plus fin, il faudrait lui commander un dragon tout droit.
   - **Scène des combinaisons** (étape 541) : The Lover joue sa scène à **chaque flèche** : trop souvent ? (la personne le testera ; case « A Chaque
     Fois » de `donnees/combinaisons/the_lover.tres`). La passer d'un toucher de l'écran : possible, pas fait.
-  - **Image coupée sur iPhone** (étapes 542 à 545, 550 et 556) : si ça arrive encore, regarder où (Pause > Options > Image). Idée non faite : reprendre la partie
-    en cours après une coupure (il faudrait enregistrer le héros, ses cartes et sa salle : gros chantier).
+  - **Image coupée sur iPhone** (étapes 542 à 545, 550 et 556) : si ça arrive encore, regarder où (Pause > Options > Image). Le 25/12/2026, avec la
+    mise à jour 143 : « beaucoup plus stable », un quart d'heure jusqu'à l'Échiquier sans coupure ; essais en cours.
   - **Finesse de l'écran** : limitée à 2 en qualité Normale ; les textes sont-ils assez nets ? (sinon qualité Belle, ou `Options.NETTETE`.)
   - **Fouet de l'Osa niv. 2 et 3** : chiffres de Claude (15 % puis 20 %).
   - **Coop** : la flaque, le Foo fighter et la chute des étourdis sont dessinés chez le joueur ; à essayer à plusieurs.
