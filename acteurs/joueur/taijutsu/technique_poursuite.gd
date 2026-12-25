@@ -3,7 +3,7 @@
 # TÉLÉPORTE derrière le dernier ennemi qu'il a projeté (s'il y en a plusieurs : d'abord celui
 # qu'un coup du COMBO a projeté ; voir ProjectionEnnemi.dernier_projete), l'ARRÊTE net dans son
 # vol, puis enchaîne aussitôt le Balayage lunaire : c'est l'attaque de la spéciale elle-même
-# (Balayage lunaire × 3 : 36 dégâts, tout autour, sans recul).
+# (Balayage lunaire × 4 : 48 dégâts, tout autour, sans recul ; × 3 avant l'étape 569).
 # Aucun ennemi projeté depuis « memoire » secondes : rien ne se passe, la spéciale est rendue.
 class_name TechniquePoursuite
 extends TechniqueCoup

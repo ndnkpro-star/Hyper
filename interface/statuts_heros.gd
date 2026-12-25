@@ -12,6 +12,8 @@ extends Control
 ## Étape 405 : après les malus, les INVOCATIONS mortes qui vont revenir (Buddy, The Lover, The
 ## Loved, Âme sœur ; voir RetoursInvocations) : un carré de leur couleur, bordé de clair, avec
 ## les secondes avant leur retour ; il se remplit par le bas jusqu'à leur retour.
+## Étape 571 : au DÉBUT de la ligne des bonus, les invocations qui ne restent qu'un moment (la
+## Rouquine ; voir PresencesInvocations) : un carré avec les secondes qu'il leur reste.
 ## Nœud du HUD : il trouve lui-même le héros (groupe « joueur »). Tout est dessiné dans _draw().
 
 const COTE: float = 16.0
@@ -95,27 +97,36 @@ func _draw() -> void:
 		else:
 			bonus.append(actif)
 	var par_ligne := _carres_par_ligne()
+	# D'abord les invocations de passage (la Rouquine), puis les bonus.
+	var presentes := PresencesInvocations.du_heros(joueur)
+	for rang in presentes.size():
+		_dessiner_presence(_place_du_carre(rang, 0, par_ligne), presentes[rang], police)
 	# Les malus commencent sur la ligne qui suit la dernière ligne des bonus (la 2e en général).
-	var lignes_bonus := maxi(ceili(bonus.size() / float(par_ligne)), 1)
-	_dessiner_les_carres(bonus, 0, par_ligne, police)
-	_dessiner_les_carres(malus, lignes_bonus, par_ligne, police)
+	var lignes_bonus := maxi(ceili((presentes.size() + bonus.size()) / float(par_ligne)), 1)
+	_dessiner_les_carres(bonus, presentes.size(), 0, par_ligne, police)
+	_dessiner_les_carres(malus, 0, lignes_bonus, par_ligne, police)
 	# Les invocations qui attendent leur retour : sur la ligne qui suit les malus.
 	var lignes_malus := ceili(malus.size() / float(par_ligne))
 	var retours := RetoursInvocations.du_heros(joueur)
 	for rang in retours.size():
-		var ligne := lignes_bonus + lignes_malus + floori(rang / float(par_ligne))
-		var coin := Vector2((rang % par_ligne) * (COTE + ECART), ligne * (COTE + ECART))
-		_dessiner_retour(Rect2(coin, Vector2.ONE * COTE), retours[rang], police)
+		var place := _place_du_carre(rang, lignes_bonus + lignes_malus, par_ligne)
+		_dessiner_retour(place, retours[rang], police)
 
 
-# Une suite de carrés, à partir de la ligne « premiere_ligne », « par_ligne » par ligne.
+# La place du carré numéro « rang » (de gauche à droite, « par_ligne » par ligne).
+func _place_du_carre(rang: int, premiere_ligne: int, par_ligne: int) -> Rect2:
+	var ligne := premiere_ligne + floori(rang / float(par_ligne))
+	var coin := Vector2((rang % par_ligne) * (COTE + ECART), ligne * (COTE + ECART))
+	return Rect2(coin, Vector2.ONE * COTE)
+
+
+# Une suite de carrés, à partir de la ligne « premiere_ligne » et de la place « premier ».
 func _dessiner_les_carres(
-	liste: Array[Statuts.StatutActif], premiere_ligne: int, par_ligne: int, police: Font
+	liste: Array[Statuts.StatutActif], premier: int, premiere_ligne: int, par_ligne: int,
+	police: Font
 ) -> void:
 	for rang in liste.size():
-		var ligne := premiere_ligne + floori(rang / float(par_ligne))
-		var coin := Vector2((rang % par_ligne) * (COTE + ECART), ligne * (COTE + ECART))
-		_dessiner_carre(Rect2(coin, Vector2.ONE * COTE), liste[rang], police)
+		_dessiner_carre(_place_du_carre(premier + rang, premiere_ligne, par_ligne), liste[rang], police)
 
 
 # Un carré plein aux coins ronds.
@@ -145,6 +156,20 @@ func _dessiner_carre(carre: Rect2, actif: Statuts.StatutActif, police: Font) -> 
 		draw_string(police, base, texte, HORIZONTAL_ALIGNMENT_CENTER, carre.size.x, 12, Color.WHITE)
 
 
+# Une invocation de passage (la Rouquine) : comme un bonus, mais avec les secondes qu'il lui reste ;
+# le carré se vide par le haut, et clignote juste avant son départ.
+func _dessiner_presence(carre: Rect2, presence: Dictionary, police: Font) -> void:
+	var couleur: Color = presence["couleur"]
+	var restant: float = presence["restant"]
+	if restant < FIN_PROCHE and sin(_temps * 18.0) < 0.0:
+		couleur.a = 0.35
+	_carre(carre.grow(1.5), COULEUR_CADRE, ARRONDI + 1)
+	_carre(carre, Color(couleur.darkened(0.6), couleur.a), ARRONDI)
+	var hauteur := carre.size.y * clampf(restant / maxf(float(presence["duree"]), 0.01), 0.0, 1.0)
+	_carre(Rect2(carre.position.x, carre.end.y - hauteur, carre.size.x, hauteur), couleur, ARRONDI)
+	_ecrire_les_secondes(carre, restant, police)
+
+
 # Une invocation qui revient bientôt : un carré de sa couleur, qui se remplit par le bas, avec
 # les secondes qui restent (bordure claire : ce n'est pas un statut).
 func _dessiner_retour(carre: Rect2, retour: Dictionary, police: Font) -> void:
@@ -158,6 +183,10 @@ func _dessiner_retour(carre: Rect2, retour: Dictionary, police: Font) -> void:
 	var hauteur := carre.size.y * part
 	_carre(Rect2(carre.position.x, carre.end.y - hauteur, carre.size.x, hauteur),
 		Color(couleur, 0.75), ARRONDI)
+	_ecrire_les_secondes(carre, restant, police)
+
+
+func _ecrire_les_secondes(carre: Rect2, restant: float, police: Font) -> void:
 	var base := Vector2(carre.position.x, carre.end.y - 3.0)
 	var texte := str(ceili(restant))
 	draw_string_outline(police, base, texte, HORIZONTAL_ALIGNMENT_CENTER, carre.size.x, 11, 4,

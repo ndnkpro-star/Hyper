@@ -13,6 +13,8 @@
 # soigne le héros de 10 % de ses PV max, donne 8 s de plus à la fée, 15 % de vitesse d'attaque
 # en plus, et un NIVEAU DE FÉE (4 au plus) : ses pouvoirs sont dans PouvoirsRouquine (éclairs,
 # gouttes, Métamorphose).
+# Dès le niveau de fée 2, de petites SPHÈRES ROUGES tournent autour d'elle (étape 571), et le temps
+# qu'il lui reste s'affiche dans un carré, avec les bonus du héros (PresencesInvocations).
 class_name Rouquine
 extends EffetSort
 
@@ -65,6 +67,14 @@ const VITESSE_EN_PLUS: float = 0.15
 const NIVEAU_MAX: int = 4
 ## La fée grandit un peu à chaque niveau (× 1 + ce nombre par niveau au-dessus du 1er).
 const GRANDIR_PAR_NIVEAU: float = 0.12
+## Les petites sphères rouges (dès le niveau de fée 2) : nombre, couleur, rayon (m), distance (m) à
+## la fée, tours par seconde, et de combien (m) elles montent et descendent en tournant.
+const SPHERES: int = 5
+const COULEUR_SPHERES: Color = Color(1.0, 0.1, 0.08)
+const RAYON_SPHERES: float = 0.075
+const DISTANCE_SPHERES: float = 0.52
+const TOURS_SPHERES: float = 0.55
+const VAGUE_SPHERES: float = 0.12
 ## Marge (s) pour qu'un champ prévu pile à la fin parte quand même (calculs arrondis).
 const TOLERANCE: float = 0.02
 
@@ -108,10 +118,14 @@ var halo: MeshInstance3D = null
 # Les dessins qui durent un peu (anneaux des champs, colonnes) : [dessin, âge, durée, sorte].
 var dessins: Array = []
 var couronne: ModeleEffet = null
+var spheres: Array[MeshInstance3D] = []
+# Le temps (s) qu'il lui restait à son arrivée, puis à sa dernière relance (le carré « plein »).
+var temps_plein: float = 0.0
 
 
 func commencer() -> void:
 	renfort = ObjetRenfortInvocations.facteur(joueur)
+	temps_plein = duree
 	avant_champ = intervalle_champ
 	avant_colonnes = intervalle_colonnes
 	pouvoirs = PouvoirsRouquine.new()
@@ -140,9 +154,15 @@ func bouton_sort() -> void:
 	_relancer()
 
 
+# Le temps (s) pendant lequel la fée va encore rester (0 : partie). Affiché par StatutsHeros.
+func temps_restant() -> float:
+	return 0.0 if fee_partie else maxf(duree - temps, 0.0)
+
+
 # RELANCE : soin, temps en plus, vitesse en plus et un niveau de fée.
 func _relancer() -> void:
 	duree += DUREE_EN_PLUS
+	temps_plein = temps_restant()
 	vitesse += VITESSE_EN_PLUS
 	var rendu := joueur.soigner(joueur.points_de_vie.maximum * PART_SOIN)
 	if rendu > 0.0:
@@ -153,6 +173,8 @@ func _relancer() -> void:
 		texte = "Rouquine niv. %d !" % niveau_fee
 	ChiffreDegats.afficher_texte(self, texte, COULEUR)
 	EffetPonctuel.creer(SCENE_ECLAT, lieu_des_effets(), global_position, 1.0, COULEUR)
+	for sphere in spheres:
+		sphere.visible = niveau_fee >= 2
 	if is_instance_valid(fee):
 		fee.scale = Vector3.ONE * (1.0 + GRANDIR_PAR_NIVEAU * (niveau_fee - 1))
 		# La couronne de flammes fait deux tours autour d'elle.
@@ -342,6 +364,25 @@ func _dessiner() -> void:
 		aile_basse.position = Vector3(0.1 * cote, -0.1, 0.0)
 		pivot.set_meta(&"cote", cote)
 		ailes.append(pivot)
+	# Les sphères rouges sont là dès le début, cachées : les coéquipiers en ligne les ont aussi.
+	var forme_sphere := _boule(RAYON_SPHERES)
+	for i in SPHERES:
+		var sphere := ajouter_forme(forme_sphere, COULEUR_SPHERES, fee)
+		sphere.visible = false
+		spheres.append(sphere)
+
+
+# Elles tournent autour de la fée en ondulant (chacune à son tour).
+func _faire_tourner_les_spheres() -> void:
+	if niveau_fee < 2:
+		return
+	for i in spheres.size():
+		var angle := TAU * (temps * TOURS_SPHERES + i / float(spheres.size()))
+		spheres[i].position = Vector3(
+			cos(angle) * DISTANCE_SPHERES,
+			sin(angle * 2.0 + temps * 2.0) * VAGUE_SPHERES,
+			sin(angle) * DISTANCE_SPHERES
+		)
 
 
 func _boule(rayon: float) -> SphereMesh:
@@ -402,6 +443,7 @@ func _animer_les_dessins(delta: float) -> void:
 		if is_instance_valid(halo):
 			var pouls := 1.0 + 0.12 * sin(temps * 7.0)
 			halo.scale = Vector3.ONE * pouls
+		_faire_tourner_les_spheres()
 	var restants: Array = []
 	for dessin in dessins:
 		var noeud := dessin[0] as Node3D

@@ -7,7 +7,8 @@
 #    coup de l'attaque chargée). Ce dernier coup fait une ONDE DE CHOC qui projette tous les
 #    ennemis à moins de 4 m, sauf celui qu'il frappe : lui reste à terre 1 seconde de plus.
 # - Un boss (ou mini-boss) : seulement s'il est ÉTOURDI. Personne à saisir : la spéciale est rendue.
-# - Rien ne peut toucher le héros pendant toute la prise ; une roulade l'interrompt.
+# - Pendant toute la prise, le héros est CLOUÉ sur place (Joueur.cloue, étape 569) : rien ne peut
+#   le déplacer ni le blesser (malus compris), et on ne peut pas non plus rouler.
 # - Si l'ennemi est vaincu avant la fin, le héros passe tout de suite au dernier coup.
 # Les moments sont comptés dans le temps de la phase active du coup : tout suit la vitesse
 # d'attaque du héros.
@@ -85,6 +86,7 @@ func frapper() -> void:
 	direction = _au_sol(joueur.direction_regard()).normalized()
 	joueur.peut_tourner = false
 	joueur.invulnerable = true
+	joueur.cloue = true
 	tient_le_heros = true
 	joueur.add_collision_exception_with(cible)
 	cible.add_collision_exception_with(joueur)
@@ -307,6 +309,7 @@ func terminer() -> void:
 	if not tient_le_heros or not is_instance_valid(joueur):
 		return
 	_rendre_le_zoom()
+	joueur.cloue = false
 	rendre_vulnerable()
 	tient_le_heros = false
 

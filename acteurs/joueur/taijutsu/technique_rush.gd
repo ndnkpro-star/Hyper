@@ -1,7 +1,8 @@
 # technique_rush.gd
 # RUSH (étape 565, demande du 25/12/2026, Taijutsu) : le héros COURT à toute vitesse sur un ennemi,
 # puis enchaîne un grand coup de pied circulaire retourné (« spinning hook kick ») qui le fait
-# TOMBER À TERRE (70 dégâts). Tout ce qui est devant lui, à portée de jambe, est touché aussi.
+# TOMBER À TERRE (40 dégâts ; 70 avant l'étape 569). Tout ce qui est devant lui, à portée de
+# jambe, est touché aussi.
 # - Sa cible : d'abord un ennemi qu'il vient de PROJETER (« Memoire » s), même s'il vole encore ou
 #   s'il est passé derrière lui ; sinon le plus proche devant lui ; sinon le plus proche.
 # - Il le suit pendant la course, contourne les piliers et passe à travers les autres ennemis.
@@ -10,13 +11,13 @@
 # Il n'est pas invulnérable. Animations de l'atelier 3D (étape 567) : « Taijutsu_Rush_Course » (la
 # flèche) et « Taijutsu_Rush_Coup » (la faux, qui fait elle-même le tour) ; un modèle qui ne les a
 # pas court normalement, puis donne un coup de pied en tournant sur lui-même.
+# La Charge du tigre (TechniqueTigre, étape 572) court pareil, mais finit en glissant.
 class_name TechniqueRush
 extends TechniqueEpee
 
 enum Phase { ATTENTE, COURSE, ELAN, FINI }
 
 const ANIMATION_COURSE: String = "Taijutsu_Rush_Course"
-const COUP_DE_SECOURS: String = "Taijutsu_Pied"
 # Le chemin vers la cible est recalculé tous les tant de secondes.
 const PAS_DU_CHEMIN: float = 0.1
 
@@ -39,6 +40,12 @@ const PAS_DU_CHEMIN: float = 0.1
 @export_group("Coup de pied")
 ## Il lance sa jambe ce temps (s) avant de toucher, encore sur sa lancée.
 @export var duree_elan: float = 0.16
+## Il commence à cette distance (m) de sa cible (0 : la distance qu'il court pendant ce temps).
+@export var longueur_elan: float = 0.0
+## 1 = il garde la même vitesse jusqu'au coup ; 2 = il arrive vite et freine.
+@export var freinage: float = 1.0
+## L'animation du coup pour un modèle qui n'a pas celle de l'atelier 3D.
+@export var coup_de_secours: String = "Taijutsu_Pied"
 ## Il s'arrête à cette distance (m) du bord de sa cible.
 @export var distance_devant: float = 0.75
 ## Ce que sa jambe balaie devant lui : rayon (m) et ouverture (degrés).
@@ -130,7 +137,8 @@ func _courir(delta: float) -> void:
 	joueur.elan = direction * vitesse
 	parcouru += vitesse * delta
 	_laisser_une_silhouette(delta)
-	if reste <= vitesse_course * duree_elan or parcouru >= distance_max:
+	var elan := longueur_elan if longueur_elan > 0.0 else vitesse_course * duree_elan
+	if reste <= elan or parcouru >= distance_max:
 		_changer_phase(Phase.ELAN)
 		_animer_le_coup()
 
@@ -150,7 +158,7 @@ func _lancer_la_jambe(delta: float) -> void:
 	else:
 		hauteur_visee = hauteur_saut
 	hauteur = minf(hauteur_visee, hauteur_max) * sin(PI / 2.0 * part)
-	var vitesse := reste / maxf(duree - temps, delta)
+	var vitesse := minf(reste * freinage / maxf(duree - temps, delta), reste / delta)
 	vitesse = minf(vitesse, vitesse_course * combat.vitesse_du_coup() * 1.3)
 	joueur.elan = direction * vitesse
 	parcouru += vitesse * delta
@@ -280,7 +288,7 @@ func _animer_le_coup() -> void:
 		return
 	var nom := attaque.animation
 	if not modele.a_l_animation(nom):
-		nom = COUP_DE_SECOURS
+		nom = coup_de_secours
 	var fiche := modele.description
 	var part := float(fiche.moments_du_coup.get(nom, fiche.moment_du_coup))
 	var duree := duree_elan / combat.vitesse_du_coup() / part

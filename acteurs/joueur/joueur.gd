@@ -75,6 +75,9 @@ var projection: ProjectionJoueur = null
 # Secondes de protection restantes (aucun dégât, ni coup ni statut), réglées par le HUD après
 # le choix d'une montée de niveau (voir PROTECTION_APRES_NIVEAU).
 var protection_restante: float = 0.0
+# CLOUÉ sur place (étape 569, le Foo fighter) : plus rien ne le déplace (ni le joystick, ni la
+# roulade, ni un coup, ni un tapis roulant, ni un ennemi) et rien ne le blesse, malus compris.
+var cloue: bool = false
 
 var est_mort: bool = false
 # Salle d'essai : si vrai, le joueur ne perd plus de points de vie.
@@ -208,6 +211,10 @@ func _physics_process(delta: float) -> void:
 		var vol := projection.vitesse(delta)
 		velocity.x = vol.x
 		velocity.z = vol.z
+	if cloue:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		recul = Vector3.ZERO
 	# move_toward() rapproche le recul de zéro : il s'éteint en douceur.
 	recul = recul.move_toward(Vector3.ZERO, FREINAGE_RECUL * delta)
 	protection_restante = maxf(protection_restante - delta, 0.0)
@@ -236,7 +243,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		var mouvement_voulu := Vector3(velocity.x, 0.0, velocity.z)
 		move_and_slide()
-		SolMouvant.transporter(self, delta)
+		if not cloue:
+			SolMouvant.transporter(self, delta)
 		# 5 bis. Les ennemis heurtés sont poussés doucement : encerclé, on n'est jamais bloqué.
 		_pousser_les_ennemis(mouvement_voulu)
 		# 5 ter. Projeté : a-t-il heurté un mur ? (vrai quand il reprend la main)
@@ -322,7 +330,7 @@ func peut_agir() -> bool:
 
 # Le joueur peut-il être touché ? (les flèches traversent un joueur qui roule)
 func peut_etre_touche() -> bool:
-	return not est_mort and not invulnerable and protection_restante <= 0.0 \
+	return not est_mort and not invulnerable and not cloue and protection_restante <= 0.0 \
 		and not is_instance_valid(pilote) and projection == null
 
 
@@ -522,7 +530,7 @@ func soigner(montant: float, depuis_fontaine: bool = false) -> float:
 
 # Appelée par une attaque ennemie qui nous touche.
 func recevoir_coup(coup: Coup) -> void:
-	if est_mort or invulnerable or invincible or protection_restante > 0.0:
+	if est_mort or invulnerable or cloue or invincible or protection_restante > 0.0:
 		return
 	# Héros piloté par un sort, projeté par une poussée (étape 295), ou dans un Sanctuaire
 	# d'Âme sœur (étape 293) : rien.
@@ -580,7 +588,7 @@ func _renvoyer_degats(attaquant: Ennemi, degats: float) -> void:
 func subir_degats_statut(montant: float, statut: Statut, source: Node3D) -> void:
 	if est_mort or invincible or protection_restante > 0.0 or is_instance_valid(pilote):
 		return
-	if projection != null or SanctuaireAme.protege(self):
+	if projection != null or cloue or SanctuaireAme.protege(self):
 		return
 	montant *= Joueur._multiplicateur_de(source) * facteur_degats_subis
 	# Étape 299 (demande du 18/12/2026) : un malus qui dure (brûlure, poison...) ne tue jamais

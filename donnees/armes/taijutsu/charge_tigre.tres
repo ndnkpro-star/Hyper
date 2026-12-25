@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://cec0inywfjgbt"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://dtxldtpngbdd3" path="res://acteurs/joueur/taijutsu/charge_tigre.tscn" id="2_technique"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Charge du tigre"
+description = "Fonce, glisse et projette à deux poings."
+degats = 40.0
+recul = 6.0
+projection = 5.0
+portee = 0.0
+angle = 130.0
+duree_preparation = 0.08
+duree_active = 1.2
+duree_recuperation = 0.3
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.62, 0.25, 1)
+geste = 8
+animation = "Taijutsu_Charge_Tigre"
+scene_technique = ExtResource("2_technique")

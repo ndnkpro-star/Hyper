@@ -17,6 +17,7 @@
 [ext_resource type="Resource" uid="uid://da28sxeaivo5o" path="res://donnees/armes/taijutsu/dragon_levant.tres" id="19_dragon"]
 [ext_resource type="Resource" uid="uid://c51myfhkqfx1j" path="res://donnees/armes/taijutsu/bicyclette.tres" id="20_bicyclette"]
 [ext_resource type="Resource" uid="uid://d30coaybuhv4w" path="res://donnees/armes/taijutsu/lotus.tres" id="21_lotus"]
+[ext_resource type="Resource" uid="uid://cec0inywfjgbt" path="res://donnees/armes/taijutsu/charge_tigre.tres" id="22_charge_tigre"]
 
 [sub_resource type="Resource" id="Coup_balayage"]
 script = ExtResource("3_coup_deblocable")
@@ -47,6 +48,11 @@ utilisations_requises = 450
 script = ExtResource("3_coup_deblocable")
 attaque = ExtResource("14_rush")
 utilisations_requises = 600
+
+[sub_resource type="Resource" id="Coup_charge_tigre"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("22_charge_tigre")
+utilisations_requises = 700
 
 [sub_resource type="Resource" id="Coup_poing_eclair"]
 script = ExtResource("3_coup_deblocable")
@@ -127,7 +133,7 @@ nom = "Taijutsu"
 description = "À mains nues : poings et pieds rapides, rafale de coups (appui long), marque de rappel."
 identifiant = "taijutsu"
 combo = Array[ExtResource("1_attaque")]([ExtResource("5_balayage"), ExtResource("12_retourne"), ExtResource("6_poing_canon")])
-coups = Array[ExtResource("3_coup_deblocable")]([SubResource("Coup_balayage"), SubResource("Coup_retourne"), SubResource("Coup_poing_canon"), SubResource("Coup_uppercut"), SubResource("Coup_pied_volant"), SubResource("Coup_rush"), SubResource("Coup_poing_eclair"), SubResource("Coup_dragon"), SubResource("Coup_bicyclette")])
+coups = Array[ExtResource("3_coup_deblocable")]([SubResource("Coup_balayage"), SubResource("Coup_retourne"), SubResource("Coup_poing_canon"), SubResource("Coup_uppercut"), SubResource("Coup_pied_volant"), SubResource("Coup_rush"), SubResource("Coup_charge_tigre"), SubResource("Coup_poing_eclair"), SubResource("Coup_dragon"), SubResource("Coup_bicyclette")])
 delai_enchainement = 0.6
 attaque_chargee = SubResource("Resource_rafale")
 duree_charge = 0.35

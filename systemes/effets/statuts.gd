@@ -65,6 +65,9 @@ func appliquer(
 ) -> void:
 	if statut == null:
 		return
+	# Le héros cloué sur place (Foo fighter, étape 569) ne prend aucun malus.
+	if get_parent() is Joueur and (get_parent() as Joueur).cloue and statut.est_un_malus():
+		return
 	# Un ennemi étourdi il y a peu « résiste » : pas de nouvel étourdissement
 	# (voir Statut.resistance_apres).
 	if _resiste(statut):

@@ -8,7 +8,8 @@ animations_en_plus = PackedStringArray("res://modeles/animations/taijutsu.glb", 
 moments_du_coup = {
 "Epee_Onde_Tranchante": 0.3125,
 "Jet_Double_Shuriken": 0.427,
-"Taijutsu_Rush_Coup": 0.3
+"Taijutsu_Rush_Coup": 0.3,
+"Taijutsu_Charge_Tigre": 0.45
 }
 anim_coup_de_poing = "Taijutsu_Poing"
 anim_coup_de_pied = "Taijutsu_Pied"

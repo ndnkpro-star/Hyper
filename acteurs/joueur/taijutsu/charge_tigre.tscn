@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dtxldtpngbdd3"]
+
+[ext_resource type="Script" uid="uid://dufq72ydr23is" path="res://acteurs/joueur/taijutsu/technique_tigre.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://cnythw63g8nfn" path="res://acteurs/effets/sorts/impact_etoile.tscn" id="3_scene_impact"]
+
+[node name="ChargeTigre" type="Node3D"]
+script = ExtResource("1_script")
+duree_elan = 0.3
+longueur_elan = 2.0
+freinage = 2.0
+coup_de_secours = "Taijutsu_Prise"
+distance_devant = 0.7
+rayon_coup = 1.9
+angle_coup = 130.0
+hauteur_saut = 0.0
+hauteur_max = 0.0
+scene_impact = ExtResource("3_scene_impact")
+taille_impact = 2.0
+secousse = 0.32

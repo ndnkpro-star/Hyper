@@ -7,7 +7,7 @@
 script = ExtResource("1_script")
 nom = "Rush"
 description = "Fonce sur l'ennemi projeté : à terre !"
-degats = 70.0
+degats = 40.0
 recul = 3.0
 portee = 0.0
 angle = 200.0

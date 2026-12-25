@@ -8,7 +8,7 @@
 script = ExtResource("2_attaque")
 nom = "Poursuite lunaire"
 description = "Téléporté derrière l'ennemi projeté."
-degats = 36.0
+degats = 48.0
 recul = 0.0
 portee = 2.0
 angle = 360.0
@@ -25,6 +25,6 @@ scene_technique = ExtResource("3_technique")
 [resource]
 script = ExtResource("1_speciale")
 icone = "🌙"
-description = "Te téléporte derrière le dernier ennemi que tu as projeté (d'abord ceux du combo), l'arrête net et enchaîne un Balayage lunaire × 3 (36)."
+description = "Te téléporte derrière le dernier ennemi que tu as projeté (d'abord ceux du combo), l'arrête net et enchaîne un Balayage lunaire × 4 (48)."
 attaque = SubResource("Attaque_poursuite")
-recharge = 4.0
+recharge = 3.0

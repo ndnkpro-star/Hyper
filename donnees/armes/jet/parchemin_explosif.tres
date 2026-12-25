@@ -7,7 +7,7 @@
 script = ExtResource("1_script")
 nom = "Parchemin explosif"
 description = "Collé, explose 2 s après et projette. Saut arrière."
-degats = 13.0
+degats = 40.0
 recul = 8.0
 projection = 4.0
 portee = 1.0

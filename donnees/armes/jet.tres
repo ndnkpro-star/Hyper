@@ -59,7 +59,7 @@ utilisations_requises = 200
 [sub_resource type="Resource" id="Resource_kunai_explosif"]
 script = ExtResource("1_attaque")
 nom = "Kunai explosif"
-degats = 36.4
+degats = 40.0
 recul = 9.0
 projection = 4.0
 portee = 1.0

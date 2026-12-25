@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ObjetRechargeCombo" format=3 uid="uid://xtrqdd23fk5j"]
+
+[ext_resource type="Script" uid="uid://byi0dc2ak664p" path="res://systemes/objets/objet_recharge_combo.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="3_foudre"]
+
+[resource]
+script = ExtResource("1_script")
+numero_du_coup = 3
+secondes = 1.0
+coups = 1
+famille = ExtResource("3_foudre")
+prix = 90
+nom = "Tambour de Raijin"
+description = "Chaque 3e coup de ton combo raccourcit de 1 s la recharge de ta spéciale, même s'il ne touche personne (Potion : 1 coup de moins)."
+couleur = Color(0.7, 0.6, 1, 1)
+icone = "🔄"

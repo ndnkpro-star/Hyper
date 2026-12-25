@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ctqh2fcfts3rx"]
+
+[ext_resource type="Script" uid="uid://diexkcuhju1o6" path="res://acteurs/effets/trace_glissade.gd" id="1_effet"]
+
+[node name="TraceGlissade" type="Node3D"]
+script = ExtResource("1_effet")
+duree = 1.5
+avec_onde = false
