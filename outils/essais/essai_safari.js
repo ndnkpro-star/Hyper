@@ -2,8 +2,12 @@
 // par GitHub, pour y retrouver la coupure de l'image des iPhone : le moteur de Safari (WebKit), sa
 // traduction vers la puce graphique d'Apple (Metal) et le processus à part qui dessine sont les mêmes.
 //
-//   node essai_safari.js <dossier du jeu exporté> --ou mac|iphone|chrome [--minutes 20] -- arguments du jeu
+//   node essai_safari.js <dossier du jeu exporté> --ou mac|iphone|chrome [--minutes 20]
+//        [--avant "arguments"] -- arguments du jeu
 //
+// « --avant » (étape 556) : une première séance, dans le même navigateur, qui finit à « MEMOIRE fin »
+// (ex. « --essai-memoire --tours 1 » : tous les mondes). Le jeu a alors ses fichiers à lui, comme sur
+// le téléphone de quelqu'un qui joue depuis des semaines, et non comme sur un appareil neuf.
 // La page envoie son journal à ce petit serveur (rien ne sort de la machine). À chaque coupure, on
 // note ce qui se passait, puis la page se relance : on compte combien de fois, et au bout de combien
 // de temps. À la fin, on lit les rapports de plantage d'Apple (WebKit.GPU, gpuEvent, Jetsam).
@@ -22,6 +26,10 @@ const dossier = path.resolve(reglages[0]);
 const lire = (nom, defaut) => reglages.includes(nom) ? reglages[reglages.indexOf(nom) + 1] : defaut;
 const minutes = Number(lire("--minutes", "20"));
 const ou = lire("--ou", "mac");
+const avant = lire("--avant", "").trim();
+const AVANT_MAX = 25; // Minutes laissées à la première séance.
+let premiere = avant !== "";
+let recharger = false;
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".wasm": "application/wasm",
 	".png": "image/png", ".txt": "text/plain" };
 const debut = Date.now();
@@ -40,7 +48,11 @@ function espion() {
 		if (!attente.length) return;
 		const corps = attente.join("\n");
 		attente = [];
-		fetch("/journal", { method: "POST", body: corps }).catch(() => {});
+		// (Réponse 205 : la première séance est finie, on recharge la page dans 5 s, le temps que le
+		// navigateur range les fichiers du jeu.)
+		fetch("/journal", { method: "POST", body: corps }).then(r => {
+			if (r.status === 205) setTimeout(() => window.location.reload(), 5000);
+		}).catch(() => {});
 	};
 	setInterval(vider, 500);
 	for (const nom of ["log", "warn", "error"]) {
@@ -58,6 +70,7 @@ function espion() {
 	// Les objets gardés par la carte graphique : un nombre qui monte sans arrêt = une fuite.
 	const comptes = {};
 	let dessins = 0, sommets = 0, gl = null, lectures = 0, lectures_ms = 0, toutes = 0;
+	let textes = 0;
 	const obtenir = HTMLCanvasElement.prototype.getContext;
 	HTMLCanvasElement.prototype.getContext = function (sorte, options) {
 		const c = obtenir.call(this, sorte, options);
@@ -73,11 +86,23 @@ function espion() {
 			for (const [verbe, pas] of [["create", 1], ["delete", -1]]) {
 				const vraie = c[verbe + quoi];
 				if (vraie) c[verbe + quoi] = function (...a) {
-					if (verbe === "create" || a[0]) comptes[quoi] += pas;
+					const fini = verbe === "delete" && (!a[0] || a[0].__parti);
+					if (!fini) comptes[quoi] += pas;
+					if (verbe === "delete" && a[0]) {
+						a[0].__parti = true;
+						if (quoi === "Shader") textes -= a[0].__taille || 0;
+					}
 					return vraie.apply(c, a);
 				};
 			}
 		}
+		// Les textes des shaders : Safari les garde (deux fois) tant que le shader n'est pas effacé.
+		const ecrire = c.shaderSource;
+		c.shaderSource = function (shader, texte) {
+			shader.__taille = texte.length;
+			textes += texte.length;
+			return ecrire.call(c, shader, texte);
+		};
 		for (const [nom, place] of [["drawArrays", 2], ["drawElements", 1], ["drawArraysInstanced", 2],
 			["drawElementsInstanced", 1]]) {
 			const vraie = c[nom];
@@ -121,7 +146,8 @@ function espion() {
 		envoyer("RYTHME " + (images / 10).toFixed(0) + " images/s, pire " + pire + " ms, "
 			+ (images ? (dessins / images).toFixed(0) : 0) + " dessins et "
 			+ (images ? (sommets / images / 1000).toFixed(0) : 0) + " k sommets par image, " + toutes + " lectures, "
-			+ JSON.stringify(comptes) + (gl && gl.isContextLost() ? " CONTEXTE PERDU" : ""));
+			+ JSON.stringify(comptes) + ", textes des shaders " + (textes / 1048576).toFixed(1) + " Mo"
+			+ (gl && gl.isContextLost() ? " CONTEXTE PERDU" : ""));
 		images = 0; pire = 0; dessins = 0; sommets = 0;
 	}, 10000);
 }
@@ -134,6 +160,14 @@ const serveur = http.createServer((demande, reponse) => {
 		demande.on("data", d => { corps += d; });
 		demande.on("end", () => {
 			for (const ligne of corps.split("\n")) console.log("[" + secondes() + " s] " + ligne);
+			if (premiere && /MEMOIRE fin/.test(corps)) recharger = true;
+			if (recharger) {
+				recharger = false;
+				premiere = false;
+				console.log("DEUXIÈME SÉANCE dans 5 s");
+				reponse.writeHead(205); reponse.end();
+				return;
+			}
 			reponse.writeHead(204); reponse.end();
 		});
 		return;
@@ -146,7 +180,7 @@ const serveur = http.createServer((demande, reponse) => {
 	if (nom === "index.html") {
 		let page = contenu.toString();
 		if (!/"args": ?\[\]/.test(page)) console.log("ATTENTION : « args » introuvable dans la page");
-		page = page.replace(/"args": ?\[\]/, '"args":' + JSON.stringify(argumentsDuJeu));
+		page = page.replace(/"args": ?\[\]/, '"args":' + JSON.stringify(premiere ? ["--"].concat(avant.split(/\s+/)) : argumentsDuJeu));
 		page = page.replace(/<meta charset="utf-8">/i,
 			m => m + "<script>(" + espion.toString() + ")();</script>");
 		contenu = page;
@@ -162,6 +196,21 @@ const essayer = (commande, args, delai = 180000) => {
 	} catch (e) { return "(" + commande + " : " + String(e.message).slice(0, 400) + ")"; }
 };
 const pause = ms => new Promise(ok => setTimeout(ok, ms));
+
+// La mémoire de chaque processus de Safari ; celui qui dessine est « WebKit.GPU ». (« footprint »,
+// l'outil d'Apple, compte comme le téléphone : aussi ce qui est rangé dans la puce graphique.)
+function memoire() {
+	if (ou === "chrome") return;
+	const lignes = essayer("ps", ["-axo", "pid,rss,%cpu,etime,comm"]).split("\n").filter(l => /WebKit/.test(l));
+	for (const l of lignes) {
+		console.log("PROCESSUS " + l.trim().replace(/\/.*\//, ""));
+		if (!/GPU|WebContent/.test(l)) continue;
+		const detail = essayer("sudo", ["-n", "footprint", l.trim().split(/\s+/)[0]], 60000).split("\n");
+		const total = detail.find(d => /Footprint:/.test(d));
+		if (total) console.log("  EMPREINTE " + total.trim());
+		if (/GPU/.test(l)) for (const d of detail.filter(x => /^\s+\d+(\.\d+)? MB/.test(x)).slice(0, 8)) console.log("    " + d.trim());
+	}
+}
 
 // Safari sur Mac, commandé par « safaridriver » (l'outil d'Apple).
 async function safariDuMac(adresse) {
@@ -247,12 +296,15 @@ function resumer(texte) {
 	const adresse = "http://localhost:8123/";
 	const fermer = ou === "iphone" ? await safariDeLIphone(adresse)
 		: ou === "chrome" ? await chrome(adresse) : await safariDuMac(adresse);
-	// Toutes les 2 minutes : la mémoire des processus de Safari.
+	for (let passe = 0; premiere && passe < AVANT_MAX; passe++) {
+		await pause(60000);
+		if (passe % 3 === 2) memoire();
+	}
+	if (premiere) recharger = true;
+	// Chaque minute au début, puis toutes les 3 minutes : la mémoire des processus de Safari.
 	for (let passe = 0; passe < minutes; passe++) {
 		await pause(60000);
-		if (passe % 2) continue;
-		const lignes = essayer("ps", ["-axo", "pid,rss,%cpu,etime,comm"]).split("\n").filter(l => /WebKit/.test(l));
-		for (const l of lignes) console.log("PROCESSUS " + l.trim().replace(/\/.*\//, ""));
+		if (passe < 3 || passe % 3 === 0) memoire();
 	}
 	if (ou === "mac") essayer("screencapture", ["-x", "-t", "jpg", "ecran.jpg"]);
 	await fermer();

@@ -10,6 +10,9 @@ on:
       quoi:
         description: "Arguments du jeu"
         default: "--essai-combat"
+      avant:
+        description: "Première séance (ex. --essai-memoire --tours 1) : un téléphone qui a déjà joué"
+        default: ""
       minutes:
         description: "Durée (minutes)"
         default: "20"
@@ -76,6 +79,7 @@ jobs:
         env:
           QUOI: ${{ inputs.quoi }}
           MINUTES: ${{ inputs.minutes }}
+          AVANT: ${{ inputs.avant }}
           OU: ${{ matrix.ou }}
         run: |
           mkdir -p "$RUNNER_TEMP/essai" && cd "$RUNNER_TEMP/essai"
@@ -88,4 +92,4 @@ jobs:
           fi
           cp "$GITHUB_WORKSPACE/outils/essais/essai_safari.js" .
           node essai_safari.js "$GITHUB_WORKSPACE/build/web" \
-            --ou "$OU" --minutes "$MINUTES" -- $QUOI
+            --ou "$OU" --minutes "$MINUTES" --avant "$AVANT" -- $QUOI

@@ -52,6 +52,7 @@ func _jouer() -> void:
 		await get_tree().process_frame
 		partie = get_tree().get_first_node_in_group(&"partie") as ScriptPartie
 	await _attendre_la_salle()
+	_noter_les_sortes()
 	_choisir_l_arme()
 	if not "cartes" in sans:
 		_prendre_des_cartes(CARTES_AU_DEBUT)
@@ -62,6 +63,7 @@ func _jouer() -> void:
 		if index != partie.index_monde:
 			partie._entrer_dans_monde(index)
 			await _attendre_la_salle()
+			_noter_les_sortes()
 		var types := partie.mondes[index].types_au_choix
 		var type: TypeSalle = types[hasard.randi() % types.size()]
 		if numero % 5 == 4:
@@ -70,6 +72,33 @@ func _jouer() -> void:
 		await _attendre_la_salle()
 		numero += 1
 		await _combattre("monde %d, salle %d (%s)" % [index + 1, numero, type.nom])
+
+
+# Les sortes de matériaux gardées (étape 556) : chacune coûte environ 8 programmes à la puce.
+func _noter_les_sortes() -> void:
+	print("SORTES %d" % GardeMateriaux.gardes.size())
+	for materiau: Material in GardeMateriaux.gardes.values():
+		if materiau is ShaderMaterial:
+			print("SORTE ", (materiau as ShaderMaterial).shader.resource_path)
+		elif materiau is BaseMaterial3D:
+			print("SORTE ", _decrire(materiau as BaseMaterial3D))
+
+
+# Ce qui change par rapport à un matériau tout neuf.
+func _decrire(materiau: BaseMaterial3D) -> String:
+	var neuf := StandardMaterial3D.new()
+	var mots := PackedStringArray()
+	for reglage: String in GardeMateriaux.REGLAGES_DU_SHADER:
+		if materiau.get(reglage) != neuf.get(reglage):
+			mots.append("%s=%s" % [reglage, materiau.get(reglage)])
+	for index in BaseMaterial3D.FEATURE_MAX:
+		if materiau.get_feature(index as BaseMaterial3D.Feature):
+			mots.append("feature%d" % index)
+	for index in BaseMaterial3D.FLAG_MAX:
+		var drapeau := index as BaseMaterial3D.Flags
+		if materiau.get_flag(drapeau) != neuf.get_flag(drapeau):
+			mots.append("flag%d=%s" % [index, materiau.get_flag(drapeau)])
+	return " ".join(mots)
 
 
 func _choisir_l_arme() -> void:
