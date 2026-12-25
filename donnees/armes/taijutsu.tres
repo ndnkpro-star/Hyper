@@ -80,7 +80,7 @@ avancee = 0.5
 facteur_deplacement = 0.0
 couleur = Color(1, 0.55, 0.2, 1)
 geste = 8
-animation = "Taijutsu_Poing_Canon"
+animation = "Taijutsu_Poing_Final"
 
 [sub_resource type="Resource" id="Resource_rafale"]
 script = ExtResource("1_attaque")

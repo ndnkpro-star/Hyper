@@ -4,7 +4,8 @@
 # - le Shuriken explosif : l'écart entre les deux explosions (0,3 s), et la distance de l'ennemi au
 #   héros au départ, au plus loin, puis une fois ramené ; contre un mur, un gros ennemi, un boss,
 #   un groupe, personne ;
-# - Rush : la priorité à l'ennemi qui vient d'être projeté, les 70 dégâts, la chute à terre.
+# - Rush : la priorité à l'ennemi qui vient d'être projeté, les 70 dégâts, la chute à terre ;
+# - les animations de l'atelier 3D (étape 567) : où sont ses mains quand chaque projectile part.
 class_name EssaiRush
 extends RefCounted
 
@@ -14,11 +15,15 @@ const COTE := EssaiLotus.COTE
 const DEPART := Vector3(-5.4, 0.0, 1.7)
 const SHURIKEN: String = "jet/shuriken_explosif"
 const RUSH: String = "taijutsu/rush"
+const CANON: String = "taijutsu/poing_canon"
 
 
 static func tout(photographe: Node) -> void:
 	photographe.get_window().size = EssaiLotus.LARGE
 	await photographe._images(20)
+	await _le_geste(photographe, "jet", SHURIKEN)
+	await _le_geste(photographe, "taijutsu", CANON)
+	await _le_poing_final(photographe)
 	for distance: float in [1.4, 3.0, 5.0, 8.0]:
 		await _les_deux_explosions(photographe, "squelette", distance, distance == 5.0)
 	await _les_deux_explosions(photographe, "golem_glace", 4.0, false)
@@ -57,6 +62,82 @@ static func _a(nombre: float) -> float:
 static func _distance(photographe: Node, ennemi: Ennemi) -> float:
 	var ecart: Vector3 = ennemi.global_position - photographe.joueur.global_position
 	return Vector2(ecart.x, ecart.z).length()
+
+
+# --- Les gestes (étape 567) -----------------------------------------------------------------------
+
+# Joue ce coup sans ennemi : à chaque projectile qui part, l'animation jouée, où elle en est, et la
+# place de ses deux mains (devant lui, sur sa gauche, en hauteur) à côté de celle du projectile.
+static func _le_geste(photographe: Node, arme: String, coup: String) -> void:
+	await _en_place(photographe, arme, "", 0.0)
+	var joueur: Joueur = photographe.joueur
+	var nom := coup.get_file()
+	var connus: Array[Node] = []
+	var horloge := Horloge.new()
+	photographe.add_child(horloge)
+	photographe._frapper(coup)
+	for i in 56:
+		await photographe._images(1)
+		for noeud in photographe.get_tree().get_nodes_in_group(Projectile.GROUPE):
+			if noeud in connus:
+				continue
+			connus.append(noeud)
+			print("ESSAI geste ", nom, " : un projectile part à ", _a(horloge.temps), " s, ",
+				_l_animation(joueur), " ; lui ", _vu_du_heros(joueur, noeud.global_position),
+				", main droite ", _la_main(joueur, joueur.modele.os_main_droite),
+				", main gauche ", _la_main(joueur, joueur.modele.os_main_gauche),
+				", arme en main ", _tient_son_arme(joueur))
+		if i % 3 == 0:
+			await PhotosRessenti._photo(photographe, "geste-%s-%03d" % [nom, i])
+	horloge.queue_free()
+	await photographe._images(20)
+	print("ESSAI geste ", nom, " fini : arme en main ", _tient_son_arme(joueur), ", ",
+		EssaiNouveautes._heros(joueur))
+
+
+# Le Poing final de la Rafale garde l'ancien geste du Poing-canon.
+static func _le_poing_final(photographe: Node) -> void:
+	await _en_place(photographe, "taijutsu", "squelette", 1.6)
+	var joueur: Joueur = photographe.joueur
+	joueur.combat._lancer(
+		joueur.combat.arme.attaque_chargee.attaque_finale, false, Arme.Partie.CHARGEE)
+	for i in 30:
+		await photographe._images(1)
+		if i == 10:
+			print("ESSAI geste poing final : ", _l_animation(joueur))
+		if i % 5 == 0:
+			await PhotosRessenti._photo(photographe, "geste-final-%03d" % i)
+
+
+static func _l_animation(joueur: Joueur) -> String:
+	var lecteur := joueur.modele_anime.lecteur
+	var longueur := maxf(lecteur.current_animation_length, 0.01)
+	return "%s à %.0f %%" % [
+		lecteur.current_animation, 100.0 * lecteur.current_animation_position / longueur]
+
+
+static func _vu_du_heros(joueur: Joueur, point: Vector3) -> String:
+	var ecart := point - joueur.global_position
+	var devant := joueur.direction_regard()
+	return "(devant %.2f, à gauche %.2f, haut %.2f)" % [
+		ecart.dot(devant), ecart.dot(Vector3.UP.cross(devant)), ecart.y]
+
+
+static func _la_main(joueur: Joueur, nom_os: String) -> String:
+	for trouve in joueur.modele_anime.find_children("*", "Skeleton3D", true, false):
+		var squelette := trouve as Skeleton3D
+		var os := squelette.find_bone(nom_os)
+		if os >= 0:
+			return _vu_du_heros(joueur,
+				squelette.global_transform * squelette.get_bone_global_pose(os).origin)
+	return "?"
+
+
+static func _tient_son_arme(joueur: Joueur) -> bool:
+	for objet: Node3D in joueur.modele_anime.objets_en_main.values():
+		if objet.visible:
+			return true
+	return false
 
 
 # Suit un lancer image par image, et écrit ce qui s'est passé.

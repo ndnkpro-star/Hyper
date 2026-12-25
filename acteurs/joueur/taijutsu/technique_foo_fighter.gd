@@ -150,7 +150,7 @@ func _avancer_l_animation(temps: float) -> void:
 	var longueur := modele.lecteur.get_animation(attaque.animation).length
 	modele.lecteur.seek(longueur * temps / attaque.duree_active, true)
 	modele.temps_action = (attaque.duree_active - temps) / combat.vitesse_du_coup()
-	Reseau.partager_geste("Taijutsu_Poing_Canon", 0.0, modele.temps_action)
+	Reseau.partager_geste("Taijutsu_Poing_Final", 0.0, modele.temps_action)
 
 
 func _cible_vivante() -> bool:
@@ -266,8 +266,8 @@ func _armer_le_poing() -> void:
 	var moment := moments_gros_coups[gros_coups_donnes]
 	var avant := maxf(moment - combat.temps_dans_etat, 0.1) / combat.vitesse_du_coup()
 	var duree := avant / joueur.modele_anime.description.moment_du_coup
-	jouer_animation("Taijutsu_Poing_Canon", Attaque.Geste.COUP_DE_POING, duree)
-	Reseau.partager_geste("Taijutsu_Poing_Canon", 0.0, duree)
+	jouer_animation("Taijutsu_Poing_Final", Attaque.Geste.COUP_DE_POING, duree)
+	Reseau.partager_geste("Taijutsu_Poing_Final", 0.0, duree)
 
 
 func _point_du_corps() -> Vector3:

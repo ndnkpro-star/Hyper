@@ -7,8 +7,9 @@
 # - Il le suit pendant la course, contourne les piliers et passe à travers les autres ennemis.
 # - Un ennemi rattrapé en plein vol est rabattu au sol. Un boss debout prend seulement les dégâts.
 # - Personne : une courte course, et le coup de pied part dans le vide.
-# Il n'est pas invulnérable. Animations commandées à l'atelier (docs/ANIMATIONS_JET_RUSH.md) ;
-# en attendant : sa course normale accélérée, et un coup de pied en tournant sur lui-même.
+# Il n'est pas invulnérable. Animations de l'atelier 3D (étape 567) : « Taijutsu_Rush_Course » (la
+# flèche) et « Taijutsu_Rush_Coup » (la faux, qui fait elle-même le tour) ; un modèle qui ne les a
+# pas court normalement, puis donne un coup de pied en tournant sur lui-même.
 class_name TechniqueRush
 extends TechniqueEpee
 

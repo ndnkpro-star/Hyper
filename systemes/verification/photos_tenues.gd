@@ -20,6 +20,10 @@ const POSES: Array[Array] = [
 	["epee_dos", "epee", "Idle", 0.2, 150.0],
 	["jet", "jet", "Throw", 0.35, 35.0],
 	["pied", "taijutsu", "Taijutsu_Pied", 0.4, 60.0],
+	["shuriken", "jet", "Jet_Double_Shuriken", 0.59, 50.0],
+	["rush", "taijutsu", "Taijutsu_Rush_Course", 0.1, 70.0],
+	["faux", "taijutsu", "Taijutsu_Rush_Coup", 0.3, 70.0],
+	["canon", "taijutsu", "Taijutsu_Poing_Canon", 0.3, 70.0],
 	["a_terre", "taijutsu", "Death_A", 1.0, 50.0],
 ]
 ## Les personnages du hub, par le nom de leur nœud.

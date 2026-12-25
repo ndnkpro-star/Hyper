@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_script")
-animations_en_plus = PackedStringArray("res://modeles/animations/taijutsu.glb", "res://modeles/animations/bras_leves.glb", "res://modeles/animations/epee.glb", "res://modeles/animations/combinaisons.glb")
+animations_en_plus = PackedStringArray("res://modeles/animations/taijutsu.glb", "res://modeles/animations/bras_leves.glb", "res://modeles/animations/epee.glb", "res://modeles/animations/jet.glb", "res://modeles/animations/combinaisons.glb")
 moments_du_coup = {
 "Epee_Onde_Tranchante": 0.3125,
 "Jet_Double_Shuriken": 0.427,
