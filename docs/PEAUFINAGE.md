@@ -363,8 +363,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   décider en jouant (et les 91 dégâts sont à régler).
 - **Ninja (étape 242)** : l'écharpe est simulée en code ; vérifier qu'elle ne traverse pas trop le corps dans
   certaines animations (roulade, attaques).
-- **Nouveaux coups de l'arme de jet (étape 243)** : réglages à décider en jouant. Lune revenante (14 dégâts à
-  l'aller et au retour, Lune rattrapée +50 % de vitesse d'attaque 2,5 s : facile ou dur à rattraper ?), Grues de
+- **Nouveaux coups de l'arme de jet (étape 243)** : réglages à décider en jouant. Grues de
   papier (3 × 9 dégâts, virage 320°/s : trop sûres ? pas assez ?), Danse des ombres (39 dégâts par kunai, rayon
   1,2 m : des ennemis serrés prennent plusieurs explosions ; 6 m, recharge 12 s). En coop, les coéquipiers ne
   voient pas le héros devenir une ombre (seulement la ruée, la fumée n'est pas recopiée).
@@ -386,7 +385,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   40 salles) : l'équilibre global (arme de jet trop faible ? fin de partie trop dure ?) est à revoir après essai.
 - **Grues de papier (étape 247)** : grues × 2,4 ; pendant la Surcharge (projectiles × 2), elles deviennent très
   grandes (environ 3 m d'envergure) : à réduire si c'est gênant.
-- **Un seul effet par ennemi pour les coups à plusieurs projectiles (étape 247)** : la Lune revenante pose de
+- **Un seul effet par ennemi pour les coups à plusieurs projectiles (étape 247)** : la Toupie céleste pose de
   nouveau ses effets au retour (c'est le même projectile) ; les sorts à plusieurs projectiles (éclats de la
   Boule de feu 3...) ne sont pas concernés. À décider si on l'étend.
 - **Prudence de Buddy (étape 247)** : il évite les attaques des ennemis, mais pas les zones au sol (lave, zone

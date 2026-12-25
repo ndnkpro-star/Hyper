@@ -260,9 +260,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   au 1er ennemi ou tombe au sol en fin de portée, explose après `delai_explosion`) ; saut périlleux arrière =
   `Attaque.saut_perilleux` → `CombatJoueur.avancee_saut_perilleux()` (-1 si aucun) → `Joueur._animer_modele()` →
   `ModeleAnime.pivoter_en_avant(-TAU * avancee, hauteur, levee)` (pas montré aux coéquipiers en coop).
-  Étape 243 (Éventail et Salve RETIRÉS ; `Progression.combo_choisi()` reprend `Arme.combo` si un coup sauvé ne se
-  charge plus) : Lune revenante = `ShurikenRevenant extends Projectile` (`acteurs/projectiles/shuriken_revenant.gd`,
-  aller puis `revient`, statut `donnees/statuts/lune_rattrapee.tres` si rattrapé) ; Grues de papier = `GruePapier
+  Étape 243 (Éventail et Salve RETIRÉS, puis Lune revenante et Kunai perforant à l'étape 564 ; `Progression.combo_choisi()` reprend
+  `Arme.combo` si un coup sauvé ne se charge plus) : `ShurikenRevenant extends Projectile` (`acteurs/projectiles/shuriken_revenant.gd`,
+  aller puis `revient`) = la base de la Toupie céleste ; Grues de papier = `GruePapier
   extends Projectile` (`grue_papier.gd` : talisman puis grue qui vire vers `cible`, nœud `Forme/Grue` caché DANS la
   scène pour la copie coop) ; Danse des ombres (COUP du combo depuis l'étape 245, 450 utilisations, `danse_des_ombres.tres` = une `Attaque`) = Traversée avec
   `Attaque.traverse_tout` (ruée de `roulade_sans_cible` m, ni culbute ni demi-tour), `scene_marque` (un
@@ -1109,7 +1109,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   crochets `commencer()`, `frapper()` (signal `frappe_lancee`), `quand_coup_porte()`, `terminer()` (TOUT ce qu'elle change y
   est rendu), `retient_la_recharge()` (spéciale), `hauteur_du_heros()` ; outils `ennemis_autour()`, `ennemi_devant()`,
   `ennemi_le_plus_proche()`, `frapper_ennemi()`, `finir_la_frappe()`, `tourner_vers()`, `jouer_animation(nom, geste, duree)`.
-  Une attaque de portée 0 avec technique ne frappe que par sa technique (Pied volant, Ricochet, Foo fighter, Harpon de lame, Coup de grâce...).
+  Une attaque de portée 0 avec technique ne frappe que par sa technique (Pied volant, Rush, Foo fighter, Harpon de lame, Coup de grâce...).
   `Attaque.repetee_tant_que_tenue` (Rafale : part dès la charge pleine, phase active relancée tant que le bouton est tenu,
   `frappe_lancee` émis une seule fois ; héros planté, `peut_tourner`). Statut `en_l_air.tres` (scène `EnLAir`, tag
   `EnLAir.TAG`, `TechniqueEnLAir`) ; projections qui se cognent = `TechniqueProjection` + `ChocTaijutsu` (solo seulement) ;
@@ -1428,6 +1428,13 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Avant d'ouvrir une fenêtre de choix, attendre la fin d'un titre (`SpectacleLoterie.attendre_la_fin_du_titre()`), jamais une durée. Essai des
   enchaînements : `-- --photos --reglages --combos` (`EssaiCombos`, lignes « COMBO » : dégâts, hauteur, part du temps où l'ennemi est malmené ;
   ajouter un combo = une ligne de `COMBOS` ; `--seulement-combos` pour eux seuls).
+- Étapes 563 à 566 (25/12/2026, règles dans DESIGN.md) : Shuriken explosif = `TechniqueDoubleShuriken` (`acteurs/joueur/jet/`, lance elle-même :
+  crochet `TechniqueCoup.lance_les_tirs()` = vrai → `CombatJoueur` ne lance rien) + `ShurikenExplosif extends Projectile` (phases VOL / PLANTE /
+  EXPLOSE ; le second suit `premier`, qui reste caché après son explosion : c'est lui l'horloge des 0,3 s ; groupe `pieges`). RUSH =
+  `TechniqueRush extends TechniqueEpee` (`acteurs/joueur/taijutsu/technique_rush.gd`, ATTENTE / COURSE / ELAN / FINI). Un nouvel instant d'animation de
+  l'atelier = `DescriptionModele.moments_du_coup` dans les 13 fiches du héros (celles qui citent `taijutsu.glb`). Essai : `-- --photos --reglages --rush`
+  (`EssaiRush`, lignes « ESSAI » + trois combos). Commande : `docs/ANIMATIONS_JET_RUSH.md` (`Jet_Double_Shuriken` → un nouveau `modeles/animations/jet.glb`,
+  à ajouter alors à `animations_en_plus` des 13 fiches).
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
   « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`

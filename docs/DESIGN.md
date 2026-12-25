@@ -176,6 +176,7 @@ Une arme à distance : shurikens et kunai lancés dans la direction où l'on reg
 | Spéciale | Piège à kunai | 45,5 | Posé au sol ; explose (2,6 m) quand un ennemi entre dans son cercle ; recharge 5 s |
 | Spéciale (au choix) | Substitution | 50 | Voir plus bas ; recharge 15 s (10 s avant l'étape 246) |
 | Coup (200 utilisations) | Toupie céleste | 7,8 par passage | Voir plus bas (étape 534) |
+| Coup (250 utilisations) | Shuriken explosif | 2 × 10,4 | Voir plus bas (refait à l'étape 563) |
 | Coup (350 utilisations) | Parchemin explosif | 13 | Voir plus bas (spéciale à 91 avant l'étape 245) |
 | Coup (450 utilisations) | Danse des ombres | 7,8 par kunai | Voir plus bas (spéciale à 39 avant l'étape 245) |
 
@@ -190,18 +191,18 @@ plusieurs projectiles du même lancer (Deux shurikens, Trois kunai, Grues, explo
 des ombres...) reçoit **tous les dégâts**, mais **une seule fois les effets** : statuts et cumuls des éléments,
 réactions élémentaires, statut posé par le coup, effets des objets (`quand_coup_porte`, ennemi déplacé),
 compteurs (orbes, Soif de sang, recharge en coups de la Potion...). Trois ennemis différents en reçoivent un
-chacun, comme pour un coup d'épée. Le MÊME projectile qui retouche un ennemi (Lune revenante au retour) pose
+chacun, comme pour un coup d'épée. Le MÊME projectile qui retouche un ennemi (Toupie céleste au retour) pose
 de nouveau ses effets. Les sorts ne sont pas concernés.
 **Surcharge et projectiles** (bug corrigé à l'étape 247) : le Shuriken géant agrandi × 2 touchait le **sol**
 dès son lancer et disparaissait ; le sol (nœud `Sol`) ne compte plus comme un obstacle pour les projectiles.
 
-Coups à débloquer : **Lune revenante** (30 utilisations, étape 243), **Kunai perforant**
-(80 : très rapide, longue portée, traverse), **Grues de papier** (150, étape 243),
-**Shuriken explosif** (250 : explose à l'impact), **Parchemin explosif** (350, étape 245) et **Danse des
+Coups à débloquer : **Grues de papier** (150, étape 243), **Toupie céleste** (200, étape 534),
+**Shuriken explosif** (250, refait à l'étape 563), **Parchemin explosif** (350, étape 245) et **Danse des
 ombres** (450, étape 245). Éventail (5 shurikens en large éventail) et Salve
 (5 kunai serrés) ont été **retirés à l'étape 243** (demande du 08/12/2026) : un combo sauvegardé qui en
 contenait un revient au combo de départ de l'arme. Une utilisation = un lancer dont au moins un
-projectile touche un ennemi. Les pièges disparaissent au bout de 20 s, ou quand on change de salle.
+projectile touche un ennemi. **Lune revenante** et **Kunai perforant** ont été **retirés à l'étape 564** (demande
+du 25/12/2026), avec le statut « Lune rattrapée » que seule la Lune revenante donnait. Les pièges disparaissent au bout de 20 s, ou quand on change de salle.
 Au tactile, l'aide à la visée cherche un ennemi jusqu'à presque toute la portée de tir.
 
 **Parchemin explosif (étape 242, demande du 08/12/2026 ; coup du combo depuis l'étape 245, 350 utilisations)** :
@@ -214,15 +215,18 @@ l'explosion. Si l'ennemi meurt avant, le parchemin tombe au sol et explose quand
 peuvent être collés au même ennemi.
 Les parchemins disparaissent au changement de salle (groupe des pièges).
 
-**Lune revenante (étape 243, coup du combo, 30 utilisations)** : un grand shuriken en croissant de lune
-(14 dégâts) lancé à 9 m. Il **traverse** les ennemis à l'aller (chacun touché une fois) en ralentissant au
-bout de sa course, fait demi-tour (tout de suite s'il heurte un mur) et **revient vers le héros** (il le suit
-s'il bouge, passe au-dessus des murs, chaque ennemi peut être touché une 2e fois). Si le héros le
-**rattrape** (le shuriken arrive à 1 m de lui), il gagne le statut **Lune rattrapée** : attaques **50 % plus
-rapides pendant 2,5 s** (« Rattrapée ! » s'affiche). Au bout de 3 s de retour, il disparaît.
+**Shuriken explosif (refait à l'étape 563, demande du 25/12/2026, coup du combo, 250 utilisations)** : le héros lance **deux shurikens à 0,3 s
+d'intervalle**, et leurs deux explosions sont aussi à **0,3 s** l'une de l'autre.
+- Le **premier** va droit sur l'ennemi, s'y plante un instant, explose (10,4 dégâts, 2,2 m autour) et le **projette en arrière** (4 m, à l'opposé
+  du héros).
+- Le **second** part en cloche, **se plante dans le sol derrière l'ennemi** (il prévoit où il sera), explose (10,4 dégâts) et le **projette vers le
+  héros** : il retombe juste devant lui, quelle que soit la distance (9 m au plus).
+- Les règles des projections valent ici aussi : un boss debout ne bouge pas (il prend les dégâts), un ennemi très lourd bouge moins. Contre un mur,
+  l'ennemi s'y écrase puis revient quand même. Sans ennemi, les deux explosent au bout de leur course (12 m).
+- Choix de Claude : les dégâts (10,4 chacun, comme avant : 20,8 en tout), les effets des éléments posés une seule fois pour les deux.
 
 **Toupie céleste (étape 534, demande du 24/12/2026, coup du combo, 200 utilisations)** : un **grand shuriken** part à **9 m** (3 m avant l'étape 551), s'y **arrête et tourne
-sur place 1 s**, puis revient vers le héros (par-dessus les murs, comme la Lune revenante). Sur place, il met **en l'air** pendant 1 s chaque ennemi qu'il
+sur place 1 s**, puis revient vers le héros (par-dessus les murs). Sur place, il met **en l'air** pendant 1 s chaque ennemi qu'il
 touche (statut du Taijutsu : il n'agit plus et prend 25 % de dégâts en plus ; pas les boss debout). Un ennemi peut être touché trois fois : à l'aller,
 sur place, au retour (7,8 dégâts à chaque fois). Contre un mur, il s'arrête là. Nom, dégâts et nombre d'utilisations : choix de Claude.
 
@@ -273,13 +277,12 @@ rien en main (bouclier et épée cachés, `DescriptionModele.objets_caches_par_a
 comme au foot, qui projette l'ennemi). Chiffres de Claude (à régler au peaufinage) :
 | Coup | Débloqué à | Effet |
 |---|---|---|
-| 👊 Double jab éclair | dès le départ (hors du combo de départ depuis l'étape 560) | 2 jabs éclair (7 dégâts chacun), le 2e fonce de **2 m** (1 m avant l'étape 429) |
 | 🦶 Balayage lunaire | dès le départ (**combo 1**) | balayage bas tout autour (12) ; **sans la chute** (choix de la personne) |
 | Retourné acrobatique | dès le départ (**combo 2** ; 350 avant l'étape 560) | ciseau retourné : projette à **6 m** (9 m avant l'étape 562) (22) ; choc contre un ennemi = 14 dégâts et Sonné |
 | Poing-canon | dès le départ (**combo 3** ; 80 avant l'étape 560) | un poing d'énergie (**7 m** ; 6 m avant l'étape 562) qui **explose au premier ennemi touché** : **70 dégâts** à 4 m autour, et projette (4,5 m) ; avant : 15 dégâts, traversait tout |
 | Uppercut céleste | 30 utilisations | l'ennemi est **En l'air** (immobile, +25 % de dégâts reçus) (14) |
 | Pied volant | 450 | bond de 5,5 m (étape 517) sur le 1er ennemi devant (18), puis rebond en arrière ; ne projette plus depuis l'étape 439 ; **suit sa cible en vol** depuis l'étape 562 (il manquait un ennemi projeté) |
-| Ricochet | 600 | rebondit d'un ennemi à l'autre (3 rebonds, 5 m), sans toucher terre, invulnérable ; +20 % par rebond (12) |
+| **Rush** (étape 565) | 600 | **court à 17 m/s** sur un ennemi (d'abord celui qui vient d'être **projeté**), puis coup de pied circulaire retourné : **70 dégâts, À TERRE** |
 | ⚡ Poing éclair | 750 | un pas en avant et un poing droit qui remonte, crépitant : **En l'air** (18) |
 | 🐲 Dragon levant | 900 | uppercut sauté en tournant (2 m tout autour) : **En l'air** (24) ; intouchable pendant qu'il monte |
 | 🚲 Bicyclette | 1100 | saute sur un ennemi (5 m, d'abord un ennemi déjà en l'air), 6 coups de pied « en vélo » (5 chacun) en l'emportant, **En l'air** |
@@ -292,6 +295,13 @@ noms sont de Claude. L'électricité du Poing éclair est un dessin : il ne pose
 Balayage lunaire, Retourné acrobatique, Poing-canon. Un joueur qui avait un coup retiré dans son combo sauvé retrouve ce combo de départ ; les autres
 gardent le leur. Choix de Claude : le Double jab reste disponible dès le départ ; « une explosion de 4 m » = 4 m **autour** du point touché, comme
 l'explosion de 1,5 m du Planétaire ; elle projette à 4,5 m ; sans ennemi touché, le poing s'éteint au bout de sa course (7 m depuis l'étape 562).
+
+**Rush et les coups retirés (étapes 564 et 565, demande du 25/12/2026)** : **Double jab éclair** et **Ricochet** sont **retirés** ; un joueur qui en
+avait un dans son combo sauvé retrouve le combo de départ. **Rush** : « le joueur court très rapidement sur l'ennemi (priorité à ceux qui viennent
+d'être projetés), et enchaîne avec un coup de pied circulaire puissant (spinning hook kick) qui fait tomber » (70 dégâts). Choix de Claude : il prend la place du
+Ricochet (600 utilisations) ; « vient d'être projeté » = depuis moins de 2,5 s, jusqu'à 13 m, même derrière le héros ; sinon l'ennemi le plus proche
+devant lui (10 m) ; il contourne les piliers et passe à travers les autres ennemis ; sa jambe touche aussi tous ceux qui sont devant lui (2 m) ; un
+ennemi rattrapé en plein vol est rabattu au sol ; à terre 1,2 s ; il n'est **pas invulnérable** ; un boss debout prend les dégâts sans tomber.
 
 **La mise en l'air (étape 559, demande du 25/12/2026)** : un ennemi mis en l'air **monte pour de vrai**. Règle : **1 m par coup** qui met en l'air, et
 un nouveau coup le fait **remonter de 1 m** à partir de là où il est. Il flotte un instant, retombe de plus en plus vite, et finit **À TERRE** (rebond,
@@ -339,7 +349,7 @@ spéciale rendue ; boss : seulement étourdi, puis mis en l'air. Animations et e
 animations (les 15 de la commande + Taijutsu_Pied et Taijutsu_Poing, gestes de secours coup de pied / coup de poing).
 La **Rafale** tourne **en boucle** (un tour par frappe, sans repartir du début à chaque relance, chez les coéquipiers
 aussi). Le **Salto** et le **Retourné** font leur figure dans l'animation (le jeu ne fait plus tourner ni monter le
-héros) ; le **Pied volant** et le **Ricochet** sont toujours soulevés par le jeu. Si le fichier manquait, le héros
+héros) ; le **Pied volant** est toujours soulevé par le jeu. Si le fichier manquait, le héros
 jouerait un geste de secours (coup de poing, coup de pied, lancer...).
 
 ### Maîtrise des armes (progression permanente)

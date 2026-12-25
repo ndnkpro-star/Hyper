@@ -426,6 +426,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 559 : un ennemi mis en l'air monte pour de vrai (1 m par coup) et finit à terre ; Fend-terre fait tomber.
   - [x] Étape 560 : réglages des armes (traces bleues, Lotus 115, Coup de grâce 160, 3 coups retirés, nouvel ordre, Poing-canon qui explose).
   - [x] Étape 561 : grands éclairs bleus autour du héros pendant l'état Plasma.
+- [x] **Étapes 563 à 566 (25/12/2026)** : Shuriken explosif en deux temps (repousse, puis ramène) ; Lune revenante, Kunai perforant, Double jab éclair
+  et Ricochet retirés ; nouveau coup du Taijutsu, **Rush** ; commande d'animations `docs/ANIMATIONS_JET_RUSH.md`.
 - [x] **Étape 562 : réglages du 25/12/2026** (titre du Super bingo qui ne reste plus figé, Blaster +50 %, Retourné acrobatique à 6 m, Poing-canon à
   7 m), et banc d'essai des enchaînements de coups.
 - [ ] **Nouveaux coups de l'arme de jet et du Taijutsu** (combos dynamiques, sur le modèle Assaut aérien, Harpon de lame, Saut en vrille) : idées

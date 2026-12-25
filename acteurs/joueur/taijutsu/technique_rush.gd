@@ -138,9 +138,11 @@ func _courir(delta: float) -> void:
 func _lancer_la_jambe(delta: float) -> void:
 	var duree := duree_elan / combat.vitesse_du_coup()
 	var part := clampf(temps / duree, 0.0, 1.0)
-	vrille = TAU * smoothstep(0.0, 1.0, part)
-	var reste := 0.0 if cible == null else _reste_a_courir()
+	# (Dans le sens des aiguilles d'une montre, vu de dessus : c'est sa jambe droite qui frappe.)
+	vrille = -TAU * smoothstep(0.0, 1.0, part)
+	var reste := maxf(course_sans_cible - parcouru, 0.0)
 	if cible != null:
+		reste = _reste_a_courir()
 		direction = _direction_de_la_course(delta)
 		tourner_vers(cible.global_position)
 		hauteur_visee = maxf(ProjectionEnnemi.hauteur_de(cible) * 0.75, hauteur_saut)
@@ -148,7 +150,9 @@ func _lancer_la_jambe(delta: float) -> void:
 		hauteur_visee = hauteur_saut
 	hauteur = minf(hauteur_visee, hauteur_max) * sin(PI / 2.0 * part)
 	var vitesse := reste / maxf(duree - temps, delta)
-	joueur.elan = (direction * vitesse).limit_length(vitesse_course * combat.vitesse_du_coup() * 1.3)
+	vitesse = minf(vitesse, vitesse_course * combat.vitesse_du_coup() * 1.3)
+	joueur.elan = direction * vitesse
+	parcouru += vitesse * delta
 	if part >= 1.0:
 		_donner_le_coup()
 
@@ -198,6 +202,11 @@ func _mettre_a_terre(ennemi: Ennemi, sens: Vector3) -> void:
 	else:
 		ProjectionEnnemi.faire_tomber(ennemi, sens)
 	ProjectionEnnemi.tenir_a_terre(ennemi, duree_a_terre)
+
+
+# La trace de sa jambe : à plat, de sa gauche vers sa droite.
+func _haut_de_la_trace(devant: Vector3) -> Vector3:
+	return devant.cross(Vector3.UP)
 
 
 # --- La course ----------------------------------------------------------------------------------

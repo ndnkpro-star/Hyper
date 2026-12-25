@@ -19,7 +19,7 @@ const VOL_MINIMUM: float = 0.12
 const TEMPS_AU_SOL: float = 0.08
 # Il vise le sol à cette distance (m) d'un mur, et il se plante à cette hauteur (m).
 const MARGE_MUR: float = 0.3
-const HAUTEUR_PLANTE: float = 0.16
+const HAUTEUR_PLANTE: float = 0.24
 # Hauteur (m) du rayon qui cherche les murs derrière la cible.
 const HAUTEUR_RAYON: float = 0.6
 # Le premier, une fois explosé, n'est plus qu'un chronomètre pour le second : au bout de ce temps
@@ -42,6 +42,8 @@ const MARGE_CIBLE: float = 1.2
 ## projeter de plus de « Projection Max » m.
 @export var distance_du_heros: float = 0.35
 @export var projection_max: float = 9.0
+## La taille du shuriken (1 = un shuriken normal) : gros, pour bien voir le second se planter.
+@export var taille: float = 1.8
 
 var phase: Phase = Phase.VOL
 # L'ennemi visé, puis celui où il s'est planté (Variant : il peut disparaître à tout moment).
@@ -64,6 +66,8 @@ func _ready() -> void:
 	super()
 	# Retiré quand on change de salle, comme les pièges (voir partie.gd).
 	add_to_group(&"pieges")
+	if forme != null:
+		forme.scale = Vector3.ONE * taille
 
 
 # Remplace celle du Projectile.
@@ -313,7 +317,8 @@ func _changer_phase(nouvelle: Phase) -> void:
 func _palpiter(part: float) -> void:
 	if forme != null:
 		var force := clampf(part, 0.0, 1.0)
-		forme.scale = Vector3.ONE * (1.0 + 0.35 * force + 0.15 * sin(temps * 70.0) * force)
+		var gonfle := 1.0 + 0.35 * force + 0.15 * sin(temps * 70.0) * force
+		forme.scale = Vector3.ONE * taille * gonfle
 
 
 func _ennemi_vise() -> Ennemi:

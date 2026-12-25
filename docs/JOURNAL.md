@@ -8392,3 +8392,27 @@ et note ce qui arrive à l'ennemi.
 1. **Ferme Godot**, fais le Pull, rouvre Godot.
 2. F5 → hub → **salle d'essai** → pupitre : arme **Taijutsu**. 2e coup du combo : l'ennemi part à 6 m. 3e coup : le poing va 1 m plus loin.
 3. Le Super bingo est au hasard dans la roue de la Loterie : le grand titre passe, disparaît, puis le choix s'ouvre sans rien par-dessus.
+
+## Étapes 563 à 566 : le Shuriken explosif en deux temps, le coup Rush, quatre coups retirés (25/12/2026)
+
+**Ce qu'on a fait** : le Shuriken explosif lance maintenant deux shurikens. Le premier explose sur l'ennemi et l'envoie en arrière ; le second se
+plante derrière lui et son explosion, 0,3 s plus tard, le ramène vers le héros. Le Taijutsu gagne **Rush** : une course très rapide sur un ennemi
+(d'abord celui qu'on vient de projeter), puis un coup de pied retourné qui le met à terre (70 dégâts). Lune revenante, Kunai perforant, Double jab
+éclair et Ricochet sont retirés.
+
+**Notions apprises**
+- **Viser l'avenir** : quand le second shuriken part, l'ennemi est encore en train de voler. Le jeu connaît sa vitesse, donc il calcule où il sera dans
+  0,3 s et plante le shuriken derrière ce point-là. Sans ce calcul, il se planterait trop près et l'explosion pousserait l'ennemi du mauvais côté.
+- **Une seule horloge** : les deux explosions doivent être séparées de 0,3 s, même si le premier shuriken touche plus tôt ou plus tard. C'est donc le
+  moment de la **première explosion** qui déclenche le compte à rebours de la seconde, pas le moment du lancer.
+- **Régler l'arrivée plutôt que la force** : au lieu de dire « pousse de 4 m vers le héros », on dit « arrive devant le héros », et le jeu en déduit la
+  distance. L'ennemi finit au bon endroit de près comme de loin.
+- **Retirer un coup proprement** : on enlève ses fichiers, mais aussi tout ce qui ne servait qu'à lui (son statut, sa fiche du Lexique). Un joueur qui
+  l'avait dans son combo retrouve le combo de départ, sans plantage.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot (attends la fin de l'importation).
+2. F5 → hub → maître d'armes : mets **Shuriken explosif** dans le combo de l'arme de jet, et **Rush** dans celui du Taijutsu (s'ils sont débloqués :
+   250 et 600 utilisations).
+3. Lance le Shuriken explosif sur un ennemi seul : il part en arrière, puis revient juste devant toi.
+4. Taijutsu : Retourné acrobatique (l'ennemi part au loin), puis Rush : le héros court derrière lui et le couche d'un coup de pied.

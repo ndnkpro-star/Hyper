@@ -6,7 +6,9 @@
 script = ExtResource("1_script")
 animations_en_plus = PackedStringArray("res://modeles/animations/taijutsu.glb", "res://modeles/animations/bras_leves.glb", "res://modeles/animations/epee.glb", "res://modeles/animations/combinaisons.glb")
 moments_du_coup = {
-"Epee_Onde_Tranchante": 0.3125
+"Epee_Onde_Tranchante": 0.3125,
+"Jet_Double_Shuriken": 0.427,
+"Taijutsu_Rush_Coup": 0.3
 }
 anim_coup_de_poing = "Taijutsu_Poing"
 anim_coup_de_pied = "Taijutsu_Pied"

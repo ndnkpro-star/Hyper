@@ -4,6 +4,7 @@
 > ci-dessous + `Taijutsu_Pied` et `Taijutsu_Poing`, gestes de secours). Ce fichier reste comme trace de la commande.
 > Suite (24/12/2026) : `docs/ANIMATIONS_EPEE.md` (l'épée et le Foo fighter, qui remplace la Prise de lutte).
 > Suite (25/12/2026) : `docs/ANIMATIONS_TAIJUTSU_2.md` (Poing éclair, Dragon levant, Bicyclette, Lotus).
+> Suite (25/12/2026) : `docs/ANIMATIONS_JET_RUSH.md` (double lancer de shurikens, Rush).
 
 Le jeu attend **un seul fichier** : `res://modeles/animations/taijutsu.glb` (dans le jeu : `modeles/animations/taijutsu.glb`).
 Il ne contient **que des animations** (pas besoin de maillage), faites sur le **squelette du chevalier KayKit**
@@ -20,7 +21,7 @@ Règles du jeu pour une animation de coup :
 
 | Nom de l'animation | Coup | Ce que fait le héros | Durée environ |
 |---|---|---|---|
-| `Taijutsu_Double_Jab` | Double jab éclair | 2 jabs très rapides (gauche puis droit), le 2e en avançant | 0,4 s |
+| `Taijutsu_Double_Jab` | Double jab éclair (coup retiré à l'étape 564) | 2 jabs très rapides (gauche puis droit), le 2e en avançant | 0,4 s |
 | `Taijutsu_Balayage` | Balayage lunaire | accroupi, jambe tendue qui balaie le sol sur un tour complet | 0,6 s |
 | `Taijutsu_Paume` | Paume du dragon (coup retiré à l'étape 560) | paume ouverte poussée droit devant, jambes fléchies, puissante | 0,6 s |
 | `Taijutsu_Uppercut` | Uppercut céleste | uppercut de bas en haut, le corps qui se déplie vers le ciel | 0,55 s |
@@ -29,7 +30,7 @@ Règles du jeu pour une animation de coup :
 | `Taijutsu_Salto` | Salto fouetté (coup retiré à l'étape 560) | salto ARRIÈRE, une jambe qui fouette vers le haut en passant | 0,65 s |
 | `Taijutsu_Retourne` | Retourné acrobatique | « la retournette » : ciseau retourné comme au foot (bascule en arrière, frappe du pied au-dessus de la tête), puis retombe | 0,8 s |
 | `Taijutsu_Pied_Volant` | Pied volant | coup de pied sauté, jambe tendue devant (en l'air pendant tout le coup) | 0,9 s |
-| `Taijutsu_Ricochet` | Ricochet | en l'air, pieds joints qui frappent vers le bas puis repoussent (peut se répéter) | 1,1 s |
+| `Taijutsu_Ricochet` | Ricochet (coup retiré à l'étape 564) | en l'air, pieds joints qui frappent vers le bas puis repoussent (peut se répéter) | 1,1 s |
 | `Taijutsu_Rafale` | Rafale (attaque chargée) | rafale de coups de poing alternés, sur place ; JOUÉE EN BOUCLE (doit boucler proprement) | 0,25 s par boucle |
 | `Taijutsu_Marque` | Marque de rappel (1er appui) | pose deux doigts / la paume au sol, comme pour poser un sceau | 0,3 s |
 | `Taijutsu_Rappel` | Marque de rappel (2e appui) | geste rapide (signe de main), le héros « disparaît » | 0,3 s |

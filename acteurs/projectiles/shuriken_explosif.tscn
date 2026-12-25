@@ -62,7 +62,6 @@ fill_to = Vector2(1, 0.5)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trainee"]
 transparency = 1
-blend_mode = 1
 shading_mode = 0
 vertex_color_use_as_albedo = true
 albedo_texture = SubResource("GradientTexture2D_rond")
@@ -70,7 +69,7 @@ billboard_mode = 3
 
 [sub_resource type="QuadMesh" id="QuadMesh_trainee"]
 material = SubResource("StandardMaterial3D_trainee")
-size = Vector2(0.16, 0.16)
+size = Vector2(0.3, 0.3)
 
 [sub_resource type="Curve" id="Curve_trainee"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.15), 0.0, 0.0, 0, 0]
@@ -121,8 +120,8 @@ mesh = SubResource("CylinderMesh_trou")
 [node name="Trainee" type="CPUParticles3D" parent="."]
 cast_shadow = 0
 emitting = false
-amount = 22
-lifetime = 0.32
+amount = 26
+lifetime = 0.34
 lifetime_randomness = 0.3
 mesh = SubResource("QuadMesh_trainee")
 emission_shape = 1
