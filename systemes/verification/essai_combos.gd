@@ -7,6 +7,9 @@
 #   Le combo préféré de la personne (Assaut aérien, Harpon de lame, Saut en vrille) sert de repère ;
 # - les corrections du lot : le Super bingo, le Blaster, le Retourné et le Poing-canon.
 # Avec « --combos --seulement-combos » : les enchaînements seuls.
+# Avec « --combos --recettes » : des enchaînements où la spéciale vient AU MILIEU (« S »), idée de
+# la personne (25/12/2026). Deux règles sont simulées ICI SEULEMENT, pas dans le jeu : le combo
+# reprend où il en était après une spéciale, et la spéciale est toujours prête.
 class_name EssaiCombos
 extends RefCounted
 
@@ -35,8 +38,29 @@ const COMBOS: Array = [
 	["jet", 3.0, ["parchemin_explosif", "toupie_celeste", "danse_des_ombres"], "chargee"],
 ]
 
+## [arme, distance au départ, la spéciale (vide : celle de base), l'enchaînement (« S » = elle)]
+const RECETTES: Array = [
+	["taijutsu", 1.8, "poursuite_lunaire",
+		["retourne_acrobatique", "S", "dragon_levant", "poing_canon", "S"]],
+	["taijutsu", 1.8, "poursuite_lunaire",
+		["retourne_acrobatique", "S", "uppercut_celeste", "poing_canon", "S"]],
+	["taijutsu", 1.8, "lotus",
+		["uppercut_celeste", "S", "retourne_acrobatique", "bicyclette", "S"]],
+	["taijutsu", 1.8, "lotus",
+		["poing_eclair", "S", "balayage_lunaire", "dragon_levant", "S"]],
+	["epee", 2.0, "", ["fend_terre", "S", "assaut_aerien", "harpon_de_lame", "S"]],
+	["epee", 2.0, "", ["fend_terre", "S", "assaut_aerien", "saut_en_vrille", "S"]],
+	["epee", 2.0, "", ["assaut_aerien", "S", "harpon_de_lame", "saut_en_vrille", "S"]],
+]
+
 
 static func tout(photographe: Node) -> void:
+	if OS.get_cmdline_user_args().has("--recettes"):
+		photographe.get_window().size = EssaiLotus.LARGE
+		await photographe._images(20)
+		for rang in RECETTES.size():
+			await _une_recette(photographe, rang)
+		return
 	photographe.get_window().size = EssaiLotus.LARGE
 	await photographe._images(20)
 	for rang in COMBOS.size():
@@ -117,6 +141,72 @@ static func _jouer(photographe: Node, carnet: Carnet, fin: String) -> void:
 		else:
 			joueur.viser_ennemi_proche(12.0)
 			combat.demande_suivante = combat.peut_enchainer
+
+
+# La spéciale au milieu du combo : l'enchaînement est joué deux fois de suite.
+static func _une_recette(photographe: Node, rang: int) -> void:
+	var reglages: Array = RECETTES[rang]
+	var arme: String = reglages[0]
+	var suite: Array = reglages[3]
+	await EssaiNouveautes._place(photographe, arme)
+	photographe._placer_le_heros(DEPART, DEPART + PROFIL)
+	var joueur: Joueur = photographe.joueur
+	var combat := joueur.combat
+	combat.arme.combo.clear()
+	for coup: String in suite:
+		if coup != "S":
+			combat.arme.combo.append(load("res://donnees/armes/%s/%s.tres" % [arme, coup]) as Attaque)
+	if not String(reglages[2]).is_empty():
+		combat.arme.equiper_speciale(
+			load("res://donnees/armes/%s/%s.tres" % [arme, reglages[2]]) as SpecialeArme)
+	var cible: Ennemi = photographe._poser(
+		"squelette", DEPART + PROFIL * float(reglages[1]), 90.0)
+	await photographe._images(40)
+	var carnet := Carnet.new()
+	carnet.commencer(joueur, cible)
+	combat.attaque_lancee.connect(carnet.noter_un_coup)
+	await _jouer_la_recette(photographe, carnet, suite)
+	combat.attaque_lancee.disconnect(carnet.noter_un_coup)
+	carnet.ecrire("R%d %s" % [rang, arme])
+
+
+static func _jouer_la_recette(photographe: Node, carnet: Carnet, suite: Array) -> void:
+	var combat: CombatJoueur = photographe.joueur.combat
+	var place := 0
+	var attente := 0
+	for i in IMAGES_MAX:
+		await photographe._images(1)
+		if not is_instance_valid(carnet.cible) or carnet.cible.etat == Ennemi.Etat.MORT:
+			return
+		carnet.suivre()
+		var pret := combat.etat == CombatJoueur.Etat.LIBRE
+		var au_bout := combat.etat == CombatJoueur.Etat.RECUPERATION
+		if not pret and not au_bout:
+			attente = 0
+			continue
+		if place >= suite.size() * 2:
+			if pret:
+				await photographe._images(50)
+				return
+			continue
+		attente += 1
+		var coup: String = suite[place % suite.size()]
+		if coup == "S":
+			if attente < REACTION:
+				continue
+			combat.recharge_speciale = 0.0
+			photographe.joueur.viser_ennemi_proche(12.0)
+			combat._lancer_speciale()
+		elif pret or combat.peut_enchainer:
+			photographe.joueur.viser_ennemi_proche(12.0)
+			combat.index_combo = suite.slice(0, place % suite.size()).filter(
+				func(nom: String) -> bool: return nom != "S").size()
+			combat._terminer_attaque()
+			combat._lancer_coup_du_combo()
+		else:
+			continue
+		place += 1
+		attente = 0
 
 
 static func _prolonger(combat: CombatJoueur, fin: String) -> void:
