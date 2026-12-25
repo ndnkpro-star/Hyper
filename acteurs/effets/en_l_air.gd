@@ -1,57 +1,60 @@
 # en_l_air.gd
-# L'effet du statut « En l'air » (étape 419, Taijutsu : Uppercut céleste, Salto fouetté) : posé sur
-# l'ennemi tant que le statut dure (Statut.scene_pendant). Son dessin (modèle 3D, sinon son corps)
-# monte vite, flotte un peu, puis retombe juste avant la fin du statut. Le statut, lui, l'empêche
-# d'agir et lui fait prendre plus de dégâts : ce nœud ne fait que le dessin.
+# Le statut « En l'air » (étape 419, Taijutsu : l'Uppercut céleste, puis le Poing éclair, le Dragon
+# levant, la Bicyclette..., et la Toupie céleste) : l'ennemi n'agit plus et prend plus de dégâts.
+# Étape 559 (demande du 25/12/2026) : il MONTE vraiment, de 1 m par coup, puis retombe et finit à
+# terre. C'est ChuteProjetee qui fait ce mouvement (TechniqueEnLAir.soulever).
+# Ce nœud est posé sur l'ennemi tant que le statut dure (Statut.scene_pendant) : il dessine
+# l'OMBRE au sol, juste sous lui. Vu d'en haut, c'est elle qui montre à quelle hauteur il est : plus
+# il monte, plus elle est petite et pâle.
 class_name EnLAir
-extends Node
+extends Node3D
 
 const TAG: StringName = &"en_l_air"
-## Hauteur (m) où monte l'ennemi, et en combien de secondes il monte / retombe.
-const HAUTEUR: float = 1.4
-const MONTEE: float = 0.15
-const DESCENTE: float = 0.2
-## Petit flottement une fois en haut (m, et battements par seconde).
-const FLOTTEMENT: float = 0.08
-const BATTEMENT: float = 3.0
+## L'ombre : son diamètre (m) et son opacité au ras du sol, et la hauteur (m) où elle est la plus
+## petite.
+const DIAMETRE: float = 1.5
+const OPACITE: float = 0.5
+const HAUTEUR_LOIN: float = 5.0
+## Hauteur (m) du dessin au-dessus du sol (les dalles des Ruines dépassent de 5 cm).
+const HAUTEUR_SOL: float = 0.07
+
+static var _plaque: PlaneMesh = null
 
 var porteur: Ennemi = null
-var temps: float = 0.0
-# La hauteur posée à l'image d'avant (retirée ensuite : d'autres effets bougent aussi le dessin).
-var hauteur_posee: float = 0.0
+var ombre: MeshInstance3D = null
+var matiere: StandardMaterial3D = null
+
+
+# Ce statut vient d'être posé sur cet ennemi, mais il est encore au sol (posé par un coéquipier, ou
+# pendant un essai) : il monte. Appelé par Statuts. « reste » : le temps (s) que dure le statut
+# (presque rien : il vient de retomber, et le serveur de la coop ne l'a pas encore su).
+static func soulever_si_besoin(ennemi: Ennemi, reste: float) -> void:
+	if ennemi == null or ennemi.etat == Ennemi.Etat.MORT or reste < 0.5:
+		return
+	if ProjectionEnnemi.hauteur_de(ennemi) > 0.0 or ProjectionEnnemi.dans_les_airs(ennemi):
+		return
+	ProjectionEnnemi.soulever(ennemi, TechniqueEnLAir.HAUTEUR_PAR_COUP, reste)
 
 
 func _ready() -> void:
 	porteur = get_parent() as Ennemi
+	if _plaque == null:
+		_plaque = PlaneMesh.new()
+		_plaque.size = Vector2.ONE
+	ombre = MeshInstance3D.new()
+	ombre.mesh = _plaque
+	ombre.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	matiere = MateriauxEffets.materiau_lumineux(
+		MateriauxEffets.image_ronde(), Color(0.0, 0.0, 0.05, 0.0), false, false)
+	ombre.material_override = matiere
+	ombre.position.y = HAUTEUR_SOL
+	add_child(ombre)
 
 
-func _process(delta: float) -> void:
-	if not is_instance_valid(porteur):
-		return
-	temps += delta
-	var montee := clampf(temps / MONTEE, 0.0, 1.0)
-	# La fin du statut (il peut être relancé par un 2e coup : on suit le temps qui lui reste).
-	var reste := DESCENTE
-	var actif := porteur.statuts.actifs.get(TAG) as Statuts.StatutActif
-	if actif != null:
-		reste = actif.temps_restant
-	var descente := clampf(reste / DESCENTE, 0.0, 1.0)
-	var flotte := sin(temps * TAU * BATTEMENT) * FLOTTEMENT
-	# (1 - (1 - x)²) : il part vite et ralentit en haut.
-	var haut := 1.0 - (1.0 - montee) * (1.0 - montee)
-	_poser_hauteur((HAUTEUR + flotte) * haut * descente)
-
-
-func _poser_hauteur(valeur: float) -> void:
-	var dessin: Node3D = porteur.modele_anime
-	if dessin == null:
-		dessin = porteur.corps
-	if dessin == null:
-		return
-	dessin.position.y += valeur - hauteur_posee
-	hauteur_posee = valeur
-
-
-func _exit_tree() -> void:
-	if is_instance_valid(porteur):
-		_poser_hauteur(0.0)
+func _process(_delta: float) -> void:
+	var haut := ProjectionEnnemi.hauteur_de(porteur)
+	var loin := clampf(haut / HAUTEUR_LOIN, 0.0, 1.0)
+	var taille := DIAMETRE * lerpf(1.0, 0.6, loin)
+	ombre.scale = Vector3(taille, 1.0, taille)
+	# (Invisible tant qu'il n'a pas décollé.)
+	matiere.albedo_color.a = OPACITE * lerpf(1.0, 0.65, loin) * clampf(haut / 0.3, 0.0, 1.0)

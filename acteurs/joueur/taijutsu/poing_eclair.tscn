@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cyfys7gcwabcr" path="res://acteurs/joueur/taijutsu/technique_poing_eclair.gd" id="1_script"]
 [ext_resource type="Resource" uid="uid://d0wbo8wvte246" path="res://donnees/statuts/en_l_air.tres" id="2_statut"]
 [ext_resource type="PackedScene" uid="uid://dec7d64i5yl0f" path="res://acteurs/effets/sorts/trace_poing.tscn" id="3_trace"]
+[ext_resource type="PackedScene" uid="uid://b78oj32kqbpvk" path="res://acteurs/effets/sorts/eclat_poing.tscn" id="4_eclat"]
 
 [node name="PoingEclair" type="Node3D"]
 script = ExtResource("1_script")
@@ -12,3 +13,4 @@ taille_trace = 1.15
 hauteur_trace = 0.95
 avance_trace = 0.35
 inclinaison = 25.0
+scene_eclat = ExtResource("4_eclat")

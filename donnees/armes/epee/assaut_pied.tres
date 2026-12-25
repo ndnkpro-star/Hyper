@@ -10,4 +10,4 @@ recul = 0.0
 portee = 1.9
 angle = 140.0
 facteur_deplacement = 0.0
-couleur = Color(1, 0.86, 0.45, 1)
+couleur = Color(0.68, 0.87, 1, 1)

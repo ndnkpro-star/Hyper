@@ -31,6 +31,11 @@ static func tout(photographe: Node) -> void:
 		await EssaiDanaides.tout(photographe)
 		PhotosRessenti.ecrire_tout()
 		return
+	# « --reglages --en-l-air » : la 2e partie de ce lot (étapes 557 à 561).
+	if OS.get_cmdline_user_args().has("--en-l-air"):
+		await EssaiEnLAir.tout(photographe)
+		PhotosRessenti.ecrire_tout()
+		return
 	# « --reglages --lotus » : le lot du 25/12/2026 (étapes 551 à 555).
 	if OS.get_cmdline_user_args().has("--lotus"):
 		await EssaiLotus.tout(photographe)

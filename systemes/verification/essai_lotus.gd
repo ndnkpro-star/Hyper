@@ -159,7 +159,7 @@ static func _le_lotus(photographe: Node) -> void:
 	await PhotosRessenti._suivre(photographe, "lotus",
 		[3, 9, 15, 21, 27, 32, 36, 40, 44, 48, 52, 56, 60, 64, 70, 80, 95])
 	print("ESSAI Lotus : dégâts ", snappedf(vies[0] - cible.points_de_vie.actuels, 0.1),
-		" (attendu 185), à terre ", ProjectionEnnemi.est_a_terre(cible), ", recharge ",
+		" (attendu 115), à terre ", ProjectionEnnemi.est_a_terre(cible), ", recharge ",
 		snappedf(joueur.combat.recharge_speciale, 0.1), ", ", EssaiNouveautes._heros(joueur))
 	for i in autres.size():
 		print("ESSAI Lotus, voisin ", i + 1, " : dégâts ",
@@ -261,5 +261,5 @@ static func _la_cendre(photographe: Node) -> void:
 	joueur.combat._lancer_speciale()
 	await _finir(photographe)
 	print("ESSAI Cendre de grâce, Lotus suivant : dégâts ",
-		snappedf(vie - solide.points_de_vie.actuels, 0.1), " (attendu 185 × 1,07 = 198)")
+		snappedf(vie - solide.points_de_vie.actuels, 0.1), " (attendu 115 × 1,07 = 123)")
 	joueur.objets.clear()

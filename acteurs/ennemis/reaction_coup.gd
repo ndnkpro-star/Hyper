@@ -256,7 +256,9 @@ static func _etinceler(cible: Ennemi, direction: Vector3, elements: Array[Elemen
 	if lieu == null or cible.corps == null:
 		return
 	var milieu := cible.corps.global_transform * cible.corps.get_aabb().get_center()
-	var hauteur := clampf(milieu.y - cible.global_position.y, 0.4, 3.0)
+	# (Un ennemi en l'air : là où est son corps.)
+	var plus_haut := 3.0 + ProjectionEnnemi.hauteur_de(cible)
+	var hauteur := clampf(milieu.y - cible.global_position.y, 0.4, plus_haut)
 	etinceler(lieu, cible.global_position + Vector3.UP * hauteur - direction * AVANCE_ETINCELLES,
 		direction, elements)
 

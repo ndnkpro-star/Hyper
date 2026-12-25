@@ -8,7 +8,7 @@
 script = ExtResource("2_attaque")
 nom = "Lotus"
 description = "Tête la première avec un ennemi en l'air."
-degats = 185.0
+degats = 115.0
 recul = 0.0
 portee = 0.0
 angle = 0.0
@@ -24,6 +24,6 @@ couleur = Color(1, 0.5, 0.72, 1)
 [resource]
 script = ExtResource("1_speciale")
 icone = "🪷"
-description = "Te téléporte sur un ennemi en l'air et plonge avec lui, tête la première (185). L'onde de choc blesse (60) et projette les autres."
+description = "Te téléporte sur un ennemi en l'air et plonge avec lui, tête la première (115). L'onde de choc blesse (60) et projette les autres."
 attaque = SubResource("Attaque_lotus")
 recharge = 8.0

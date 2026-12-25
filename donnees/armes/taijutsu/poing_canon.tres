@@ -6,9 +6,10 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Poing-canon"
-description = "Poing d'énergie qui traverse (6 m)."
-degats = 15.0
+description = "Poing d'énergie (6 m) : explose sur 4 m et projette."
+degats = 70.0
 recul = 5.0
+projection = 4.5
 portee = 1.0
 angle = 40.0
 duree_preparation = 0.14
@@ -18,7 +19,8 @@ avancee = 0.0
 facteur_deplacement = 0.25
 vitesse_projectile = 22.0
 portee_projectile = 6.0
-perforant = true
+rayon_explosion = 4.0
+perforant = false
 couleur = Color(1, 0.82, 0.4, 1)
 geste = 8
 animation = "Taijutsu_Poing_Canon"

@@ -1,7 +1,8 @@
 # technique_bond.gd
 # Un BOND pendant la préparation du coup, et l'épée s'abat à l'atterrissage (étape 520) :
 # - Coup bondissant : le héros saute en avant, l'épée levée, et frappe de haut en bas ;
-# - Fend-terre : le même bond en SALTO AVANT (« tour_avant »), et le sol s'ouvre (« scene_sol »).
+# - Fend-terre : le même bond en SALTO AVANT (« tour_avant »), et le sol s'ouvre (« scene_sol ») ;
+#   les ennemis touchés TOMBENT À TERRE (« duree_a_terre », étape 559, pour le Coup de grâce).
 # Il vise l'ennemi devant lui et retombe à portée de lame (sinon, il saute de toute sa
 # longueur). Les murs et les ennemis l'arrêtent (c'est son élan qui le déplace).
 class_name TechniqueBond
@@ -23,6 +24,8 @@ extends TechniqueEpee
 @export var scene_sol: PackedScene
 @export var taille_sol: float = 1.4
 @export var secousse: float = 0.12
+## Les ennemis touchés tombent et restent à terre tant de secondes (0 = ils restent debout).
+@export var duree_a_terre: float = 0.0
 
 var direction: Vector3 = Vector3.FORWARD
 var distance: float = 0.0
@@ -69,6 +72,14 @@ func frapper() -> void:
 		if effet is EntailleSol:
 			effet.global_basis = Basis.looking_at(direction, Vector3.UP)
 	Ressenti.secouer(secousse)
+
+
+# Ils basculent loin du coup. (Un boss, seulement s'il est étourdi : voir peut_tomber.)
+func quand_coup_porte(ennemi: Ennemi, coup: Coup) -> void:
+	if duree_a_terre <= 0.0 or coup.partie != partie or not ProjectionEnnemi.peut_tomber(ennemi):
+		return
+	ProjectionEnnemi.faire_tomber(ennemi, _au_sol(ennemi.global_position - joueur.global_position))
+	ProjectionEnnemi.tenir_a_terre(ennemi, duree_a_terre)
 
 
 # (La poussière a la couleur du monde ; l'entaille, celle du coup.)

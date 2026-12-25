@@ -140,7 +140,9 @@ static func _nouveau(cible: Node3D, texte: String) -> ChiffreDegats:
 	chiffre.outline_modulate = couleur_du_contour
 	# top_level : le chiffre ne suit pas les mouvements de son parent.
 	chiffre.top_level = true
-	chiffre.depart = cible.global_position + Vector3(randf_range(-0.3, 0.3), 2.2, 0.0)
+	# (Un ennemi en l'air : au-dessus de lui, là où il est.)
+	var haut := 2.2 + ProjectionEnnemi.hauteur_de(cible as Ennemi)
+	chiffre.depart = cible.global_position + Vector3(randf_range(-0.3, 0.3), haut, 0.0)
 	return chiffre
 
 

@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Fend-terre"
-description = "Salto, 4 m devant et tout près. Brise les boucliers."
+description = "Salto, 4 m : fait tomber à terre, brise les boucliers."
 degats = 62.0
 recul = 4.0
 portee = 4.6

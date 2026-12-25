@@ -5,6 +5,8 @@
 # EN L'AIR.
 # 1. ELAN : il vole jusqu'à l'ennemi (5 m au plus). 2. PEDALE : les coups de pied, en avançant.
 # 3. CHUTE : il retombe sur ses pieds. Personne devant : il pédale dans le vide, en avançant.
+# Toute la série compte pour UN coup qui met en l'air : l'ennemi monte de 1 m (étape 559), et le
+# héros pédale à sa hauteur (plus haut, si l'ennemi était déjà en l'air).
 # Un boss debout prend les coups, mais il ne bouge pas.
 # Les temps sont comptés à la vitesse d'attaque du héros.
 class_name TechniqueBicyclette
@@ -45,6 +47,8 @@ var direction: Vector3 = Vector3.FORWARD
 var cible: Ennemi = null
 var emporte: bool = false
 var coups_donnes: int = 0
+# Ceux qu'il a déjà soulevés : les coups suivants les gardent à leur hauteur.
+var souleves: Array[Ennemi] = []
 var hauteur: float = 0.0
 var hauteur_depart: float = 0.0
 # Les coups du milieu : l'attaque sans ses éléments (seuls le 1er et le dernier les posent).
@@ -100,7 +104,7 @@ func _physics_process(delta: float) -> void:
 		Phase.PEDALE:
 			_pedaler(rythme)
 		Phase.CHUTE:
-			var part := clampf(temps / duree_chute, 0.0, 1.0)
+			var part := clampf(temps / _duree_de_sa_chute(), 0.0, 1.0)
 			hauteur = hauteur_depart * (1.0 - part * part)
 			joueur.elan = Vector3.ZERO
 			if part >= 1.0:
@@ -125,7 +129,7 @@ func _foncer(rythme: float) -> void:
 
 # 2. Les coups de pied, l'un après l'autre.
 func _pedaler(rythme: float) -> void:
-	hauteur = move_toward(hauteur, hauteur_vol, 0.12)
+	hauteur = move_toward(hauteur, maxf(hauteur_vol, ProjectionEnnemi.hauteur_de(cible)), 0.12)
 	while coups_donnes < nombre_coups and temps >= coups_donnes * intervalle:
 		_donner_un_coup(coups_donnes)
 		coups_donnes += 1
@@ -155,15 +159,23 @@ func _donner_un_coup(rang: int) -> void:
 			joueur.global_position)
 		if not is_instance_valid(ennemi):
 			continue
-		var en_l_air := TechniqueEnLAir.soulever(ennemi, statut, duree_en_plus)
+		var monte := 0.0 if ennemi in souleves else TechniqueEnLAir.HAUTEUR_PAR_COUP
+		var en_l_air := TechniqueEnLAir.soulever(ennemi, statut, duree_en_plus, monte)
+		if en_l_air and monte > 0.0:
+			souleves.append(ennemi)
 		if ennemi == cible:
 			emporte = en_l_air
 		if rang % 2 == 0 or dernier:
-			var haut := 1.6 if en_l_air else 1.0
+			var haut := 1.0 + ProjectionEnnemi.hauteur_de(ennemi)
 			EffetPonctuel.creer(scene_impact, lieu_des_effets(),
 				ennemi.global_position + Vector3.UP * haut, 1.3 if dernier else 0.7, couleur())
 	tracer_devant()
 	Ressenti.secouer(0.2 if dernier else 0.06)
+
+
+# Plus il est haut, plus il met de temps à retomber (s).
+func _duree_de_sa_chute() -> float:
+	return clampf(duree_chute * sqrt(hauteur_depart / maxf(hauteur_vol, 0.1)), 0.05, 0.3)
 
 
 func _changer_phase(nouvelle: Phase) -> void:
@@ -184,6 +196,9 @@ func _animer_les_jambes() -> void:
 	var un_tour := intervalle * 2.0 / rythme
 	var duree := (nombre_coups * intervalle + duree_chute) / rythme
 	modele.jouer_en_boucle(nom, un_tour, duree)
+	if nom == ANIMATION:
+		# Le pied droit est tendu au quart du tour : c'est là que tombe le 1er coup de pied.
+		modele.lecteur.seek(modele.lecteur.current_animation_length * 0.25, true)
 	Reseau.partager_geste(nom, un_tour, duree)
 
 
@@ -218,5 +233,5 @@ func tour_du_heros() -> float:
 		Phase.PEDALE:
 			return -penche_en_arriere * smoothstep(0.0, 0.08, temps)
 		Phase.CHUTE:
-			return -penche_en_arriere * (1.0 - smoothstep(0.0, duree_chute, temps))
+			return -penche_en_arriere * (1.0 - smoothstep(0.0, _duree_de_sa_chute(), temps))
 	return 0.0

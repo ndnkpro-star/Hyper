@@ -1,5 +1,5 @@
 # technique_projection.gd
-# Paume du dragon et Retourné acrobatique (étape 419, Taijutsu) : le coup PROJETTE l'ennemi
+# Retourné acrobatique (étape 419, Taijutsu) : le coup PROJETTE l'ennemi
 # (réglage « Projection » de l'attaque, voir ProjectionEnnemi). S'il heurte un mur ou un autre
 # ennemi pendant son vol, il est sonné et prend un coup en plus ; l'ennemi heurté aussi
 # (ChocTaijutsu).

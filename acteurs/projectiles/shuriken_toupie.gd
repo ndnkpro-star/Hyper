@@ -2,8 +2,8 @@
 # La « Toupie céleste », un coup de l'arme de jet (étape 534, demande du 24/12/2026) : un grand
 # shuriken qui part 9 m plus loin (3 m avant l'étape 551), S'ARRÊTE et tourne sur place pendant
 # 1 s, puis revient vers le joueur. (Son vol est réglé à 8,3 m : il naît à 0,7 m devant lui.)
-# - Pendant qu'il tourne sur place, son souffle met EN L'AIR chaque ennemi qu'il touche (statut
-#   « En l'air », 1 s : l'ennemi n'agit plus et prend 25 % de dégâts en plus). Les boss et
+# - Pendant qu'il tourne sur place, son souffle met EN L'AIR chaque ennemi qu'il touche (1 m plus
+#   haut ; statut « En l'air » : l'ennemi n'agit plus et prend 25 % de dégâts en plus). Les boss et
 #   mini-boss restent au sol (simple coup), sauf s'ils sont étourdis.
 # - Chaque ennemi peut être touché à l'aller, sur place, puis au retour.
 # « extends ShurikenRevenant » : il en reprend l'aller (il ralentit au bout) et le retour vers le
@@ -85,11 +85,8 @@ func _changer_de_taille(facteur: float) -> void:
 func _toucher(cible: Node3D, sens: Vector3) -> void:
 	super(cible, sens)
 	var ennemi := cible as Ennemi
-	if not tourne or statut_en_l_air == null or ennemi == null:
-		return
-	if ennemi.etat == Ennemi.Etat.MORT or not ProjectionEnnemi.peut_projeter(ennemi):
-		return
-	ennemi.statuts.appliquer(statut_en_l_air, null)
+	if tourne and ennemi != null:
+		TechniqueEnLAir.soulever(ennemi, statut_en_l_air, 0.0)
 
 
 # Les anneaux d'air montent du sol l'un après l'autre en s'élargissant, et s'effacent en haut.

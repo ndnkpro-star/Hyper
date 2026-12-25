@@ -1,6 +1,7 @@
 # technique_assaut.gd
 # Assaut aérien (étape 520, épée) : le héros fonce de 2,5 m, donne deux coups de pied qui soulèvent
-# les ennemis devant lui (statut « En l'air »), puis un grand coup d'épée qui les PROJETTE.
+# les ennemis devant lui (statut « En l'air », 1 m pour les deux), puis un grand coup d'épée qui les
+# PROJETTE.
 # Tout se passe pendant la phase active du coup, d'après son temps (il suit donc la vitesse
 # d'attaque) : les moments ci-dessous sont en secondes.
 class_name TechniqueAssaut
@@ -25,6 +26,7 @@ extends TechniqueEpee
 var direction: Vector3 = Vector3.FORWARD
 var distance: float = 0.0
 var coups_donnes: int = 0
+var souleves: Array[Ennemi] = []
 var hauteur: float = 0.0
 
 
@@ -75,17 +77,17 @@ func _donner_un_coup(rang: int) -> void:
 
 
 func _frapper(ennemi: Ennemi, epee: bool) -> void:
-	var lieu := ennemi.global_position + Vector3.UP * 0.9
+	var lieu := ennemi.global_position + Vector3.UP * (0.9 + ProjectionEnnemi.hauteur_de(ennemi))
 	frapper_ennemi(ennemi, attaque if epee else attaque_pied, joueur.global_position)
 	if scene_impact != null and not epee:
 		EffetPonctuel.creer(scene_impact, lieu_des_effets(), lieu, 0.9, couleur())
 	if not is_instance_valid(ennemi) or ennemi.etat == Ennemi.Etat.MORT:
 		return
-	if epee:
-		# Il s'envole : il n'est plus seulement soulevé.
-		ennemi.statuts.retirer(EnLAir.TAG)
-	elif statut_souleve != null and ProjectionEnnemi.peut_projeter(ennemi):
-		ennemi.statuts.appliquer(statut_souleve, null)
+	# (Le coup d'épée le projette : il s'envole de la hauteur où il est.)
+	if not epee:
+		var monte := 0.0 if ennemi in souleves else TechniqueEnLAir.HAUTEUR_PAR_COUP
+		if TechniqueEnLAir.soulever(ennemi, statut_souleve, 0.0, monte) and monte > 0.0:
+			souleves.append(ennemi)
 
 
 func terminer() -> void:

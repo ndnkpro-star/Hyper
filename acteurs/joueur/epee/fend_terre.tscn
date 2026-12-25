@@ -16,3 +16,4 @@ distance_frappe = 1.5
 tour_avant = true
 taille_sol = 4.0
 secousse = 0.4
+duree_a_terre = 1.2

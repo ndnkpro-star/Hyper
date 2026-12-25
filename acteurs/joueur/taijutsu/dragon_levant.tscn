@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dec7d64i5yl0f" path="res://acteurs/effets/sorts/trace_poing.tscn" id="3_trace"]
 [ext_resource type="PackedScene" uid="uid://s5ts5b4w47k6" path="res://acteurs/effets/sorts/trace_vrille.tscn" id="4_spirale"]
 [ext_resource type="PackedScene" uid="uid://bhrm1kysi4n0j" path="res://acteurs/effets/sorts/impact_chute.tscn" id="5_impact"]
+[ext_resource type="PackedScene" uid="uid://bgta7xtlg02ot" path="res://acteurs/effets/sorts/dragon_montant.tscn" id="6_dragon"]
 
 [node name="DragonLevant" type="Node3D"]
 script = ExtResource("1_script")
@@ -14,5 +15,6 @@ taille_trace = 1.7
 hauteur_trace = 1.3
 avance_trace = 0.2
 inclinaison = 25.0
+scene_dragon = ExtResource("6_dragon")
 scene_spirale = ExtResource("4_spirale")
 scene_impact = ExtResource("5_impact")

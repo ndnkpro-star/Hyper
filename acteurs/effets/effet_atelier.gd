@@ -30,6 +30,8 @@ const HAUTEUR_TRACE: float = 0.02
 ## Une trace reste entière ce temps (s, depuis le début), puis fond en « duree_fonte » s.
 @export var attente_fonte: float = 0.6
 @export var duree_fonte: float = 2.4
+## Leur hauteur (m) au-dessus du sol. (Les dalles des Ruines dépassent de 5 cm.)
+@export var hauteur_trace: float = HAUTEUR_TRACE
 
 var modele: ModeleEffet = null
 
@@ -77,8 +79,8 @@ func _ready() -> void:
 func _poser_les_traces_au_sol() -> void:
 	for nom in objets_fixes:
 		var trace := modele.find_child(nom, true, false) as Node3D
-		if trace != null and trace.global_position.y > HAUTEUR_TRACE:
-			trace.global_position.y = HAUTEUR_TRACE
+		if trace != null and trace.global_position.y > hauteur_trace:
+			trace.global_position.y = hauteur_trace
 
 
 # Étire l'effet de « depart » à « arrivee » (son +Z vers l'arrivée, longueur = la distance ;

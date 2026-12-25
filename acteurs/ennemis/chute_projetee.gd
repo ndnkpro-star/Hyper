@@ -16,13 +16,16 @@
 # pendant qu'il se relève (ou juste après), il retombe à la renverse (recoucher()).
 # Étape 555 : le héros le PORTE (porter(), le Lotus du Taijutsu) : il le place lui-même à chaque
 # pas (hauteur, tête en bas, vrille). Lâché en route (lacher()), il retombe.
+# Étape 559 (demande du 25/12/2026) : un coup le met EN L'AIR (soulever(), phase SOULEVE) : il monte
+# pour de bon, 1 m par coup, à partir de la hauteur où il est (deux coups : 2 m), flotte un court
+# instant, puis retombe de plus en plus vite et s'écrase : il finit À TERRE, comme un projeté.
 # Le dessin de l'ennemi (son modèle 3D, sinon sa forme simple) est rangé dans un nœud « pivot » :
 # c'est lui qu'on penche et qu'on soulève. Les autres animations de l'ennemi (recul des coups,
 # flottement d'un fantôme...) continuent à l'intérieur, sans se gêner.
 class_name ChuteProjetee
 extends RefCounted
 
-enum Phase { VOL, MUR, REBOND, AU_SOL, RELEVE, FINIE, BASCULE, PORTE }
+enum Phase { VOL, MUR, REBOND, AU_SOL, RELEVE, FINIE, BASCULE, PORTE, SOULEVE }
 
 const NOM_PIVOT: String = "PivotChute"
 const SCENE_IMPACT: PackedScene = preload("res://acteurs/effets/sorts/impact_chute.tscn")
@@ -53,6 +56,15 @@ const ANGLE_REBOND: float = 0.35
 const SECOUSSE_IMPACT: float = 0.4
 const SECOUSSE_MUR: float = 0.32
 const DISTANCE_FORTE: float = 8.0
+## En l'air : il monte en ce temps (s), puis retombe avec cette pesanteur (m/s²) : plus il est haut,
+## plus il met de temps. Jamais plus haut que HAUTEUR_AIR_MAX (m) : il sortirait de l'image.
+const DUREE_MONTEE: float = 0.2
+const PESANTEUR: float = 15.0
+const HAUTEUR_AIR_MAX: float = 5.0
+## Il bascule en arrière (radians) en montant ; et il flotte un peu tout en haut (m, par seconde).
+const ANGLE_EN_L_AIR: float = 0.85
+const FLOTTEMENT: float = 0.06
+const BATTEMENT: float = 2.4
 ## L'image de l'animation « touché » gardée tant qu'il vole ou qu'il est couché.
 const PART_POSE: float = 0.35
 const DUREE_POSE: float = 0.4
@@ -74,6 +86,8 @@ var vaincu: bool = false
 var tenu: float = 0.0
 
 var _pivot: Node3D = null
+# De combien (m) ses textes et sa barre de vie sont montés avec lui.
+var _textes_montes: float = 0.0
 # La hauteur (m) du milieu de son corps debout, et celle de son milieu une fois couché.
 var _milieu: float = 0.9
 var _milieu_couche: float = 0.4
@@ -88,6 +102,9 @@ var _couche: float = 0.0
 var _depart: Array[float] = [0.0, 0.0, 0.0, 0.0]
 var _angle_vise: float = 0.0
 var _flanc_vise: float = 0.0
+# En l'air : la hauteur où il monte (m), et le temps (s) qu'il y reste avant de retomber.
+var _haut_vise: float = 0.0
+var _suspens: float = 0.4
 # Vrai : l'animation « touché » est figée pour cette chute.
 var _pose_tenue: bool = false
 
@@ -158,6 +175,46 @@ func porter(vers: Vector3, levee: float, angle: float, vrille: float) -> void:
 	_vrille = vrille
 
 
+# Un coup le met en l'air, ou l'y remet : il monte de « de_combien » m de plus (0 = il reste à sa
+# hauteur, ex. les coups de pied d'une série). « duree » : le temps (s) qu'il passe en l'air pour
+# une montée de 1 m ; plus haut, la chute est plus longue. Renvoie son temps en l'air (s).
+func soulever(de_combien: float, duree: float) -> float:
+	if vaincu:
+		return 0.0
+	var base := hauteur_du_corps()
+	# Encore en train de monter, ou suspendu : il repart de là où il allait.
+	if phase == Phase.SOULEVE and temps < DUREE_MONTEE + _suspens:
+		base = maxf(_haut_vise, base)
+	_haut_vise = clampf(base + de_combien, 0.3, maxf(HAUTEUR_AIR_MAX, base))
+	_suspens = maxf(duree - DUREE_MONTEE - _duree_de_la_chute(1.0), 0.12)
+	if phase != Phase.SOULEVE:
+		sens = -ennemi.direction_regard()
+		distance = 0.0
+		hauteur = 0.5
+		_preparer_le_pivot()
+		_pose_tenue = false
+	if phase != Phase.SOULEVE or de_combien > 0.0:
+		_angle = fposmod(_angle, TAU)
+		_choisir_l_arrivee()
+		# Remis en l'air : il fait un tour complet en remontant.
+		if base > 0.4:
+			_angle_vise += TAU
+	_entrer(Phase.SOULEVE)
+	if de_combien > 0.0 and EffetPonctuel.nombre_actifs < EFFETS_MAX_DEPART:
+		_poser_l_effet(ennemi.global_position, 0.75)
+	return DUREE_MONTEE + _suspens + _duree_de_la_chute(_haut_vise)
+
+
+# Le temps (s) pour tomber de cette hauteur (m).
+func _duree_de_la_chute(de_haut: float) -> float:
+	return sqrt(2.0 * maxf(de_haut, 0.0) / PESANTEUR)
+
+
+# À quelle hauteur (m) est-il en ce moment ?
+func hauteur_du_corps() -> float:
+	return _levee if phase != Phase.FINIE else 0.0
+
+
 # Le héros le lâche en plein vol : il retombe.
 func lacher() -> void:
 	if phase == Phase.PORTE:
@@ -167,7 +224,7 @@ func lacher() -> void:
 
 # Plaqué au sol sur-le-champ, en plein vol ou en se relevant (le Coup de grâce le cloue par terre).
 func plaquer() -> void:
-	if phase in [Phase.VOL, Phase.MUR, Phase.BASCULE, Phase.RELEVE, Phase.PORTE]:
+	if phase in [Phase.VOL, Phase.MUR, Phase.BASCULE, Phase.RELEVE, Phase.PORTE, Phase.SOULEVE]:
 		_s_ecraser(FORCE_BASCULE)
 
 
@@ -180,6 +237,8 @@ func temps_avant_le_sol() -> float:
 			return maxf(DUREE_MUR - temps, 0.0)
 		Phase.BASCULE:
 			return maxf(DUREE_BASCULE - temps, 0.0)
+		Phase.SOULEVE:
+			return maxf(DUREE_MONTEE + _suspens + _duree_de_la_chute(_haut_vise) - temps, 0.0)
 	return 0.0
 
 
@@ -206,6 +265,8 @@ func avancer(delta: float) -> bool:
 			_tenir_la_pose()
 			if temps > ATTENTE_PORTE:
 				lacher()
+		Phase.SOULEVE:
+			_rester_en_l_air()
 		Phase.BASCULE:
 			_basculer(clampf(temps / DUREE_BASCULE, 0.0, 1.0))
 			if temps >= DUREE_BASCULE:
@@ -256,6 +317,7 @@ func remettre_debout() -> void:
 	_flanc = 0.0
 	_levee = 0.0
 	_couche = 0.0
+	_monter_les_textes(0.0)
 	if is_instance_valid(_pivot):
 		_pivot.transform = Transform3D.IDENTITY
 
@@ -300,6 +362,27 @@ func _voler(t: float) -> void:
 	_levee = 4.0 * hauteur * t * (1.0 - t) + _depart[2] * (1.0 - t)
 	_couche = lerpf(_depart[3], 1.0 if _finit_couche() else 0.0, smoothstep(0.7, 1.0, t))
 	_tenir_la_pose()
+
+
+# En l'air : il monte vite et ralentit, flotte un instant en haut, puis tombe et s'écrase.
+func _rester_en_l_air() -> void:
+	var montee := clampf(temps / DUREE_MONTEE, 0.0, 1.0)
+	var chute := maxf(temps - DUREE_MONTEE - _suspens, 0.0)
+	_levee = lerpf(_depart[2], _haut_vise, 1.0 - pow(1.0 - montee, 2.4))
+	if chute <= 0.0:
+		_levee += FLOTTEMENT * sin(maxf(temps - DUREE_MONTEE, 0.0) * TAU * BATTEMENT)
+	else:
+		_levee = _haut_vise - 0.5 * PESANTEUR * chute * chute
+	# Il bascule en arrière (un tour de plus s'il est remis en l'air), et finit couché en tombant.
+	var couche := clampf(chute / maxf(_duree_de_la_chute(_haut_vise), 0.05), 0.0, 1.0)
+	var penche := smoothstep(0.0, 1.0, temps / (DUREE_MONTEE + _suspens))
+	var en_haut := _angle_vise - PI / 2.0 + ANGLE_EN_L_AIR if _flanc_vise <= 0.0 else _angle_vise
+	_angle = lerpf(lerpf(_depart[0], en_haut, penche), _angle_vise, couche)
+	_flanc = lerpf(lerpf(_depart[1], _flanc_vise * 0.6, penche), _flanc_vise, couche)
+	_couche = lerpf(_depart[3] * (1.0 - montee), 1.0 if _finit_couche() else 0.0, couche * couche)
+	_tenir_la_pose()
+	if _levee <= 0.0 and chute > 0.0:
+		_s_ecraser(clampf(_haut_vise * 0.3, 0.35, 1.0))
 
 
 # Étourdi : il part en arrière d'un bloc, de plus en plus vite.
@@ -377,6 +460,8 @@ func _mourir_en_route() -> void:
 		_finir_sa_mort_en_vol()
 	elif phase == Phase.PORTE:
 		lacher()
+	elif phase == Phase.SOULEVE:
+		_entrer(Phase.MUR)
 	elif phase != Phase.MUR and not _finit_couche():
 		# Couché : l'animation de sa mort part de la position debout, le pivot l'y ramène.
 		_entrer(Phase.RELEVE)
@@ -434,6 +519,19 @@ func _poser() -> void:
 	var centre := Vector3(0.0, _milieu, 0.0)
 	var haut := _levee + (_milieu_couche - _milieu) * _couche
 	_pivot.transform = Transform3D(base, centre + Vector3.UP * haut - base * centre)
+	_monter_les_textes(maxf(_levee, 0.0))
+
+
+# Les noms de ses statuts et sa barre de vie montent avec lui.
+func _monter_les_textes(de_combien: float) -> void:
+	var ecart := de_combien - _textes_montes
+	if absf(ecart) < 0.001:
+		return
+	_textes_montes = de_combien
+	ennemi.statuts.position.y += ecart
+	var barre := ennemi.get_node_or_null("BarreVie") as Node3D
+	if barre != null:
+		barre.position.y += ecart
 
 
 func _poser_l_effet(lieu: Vector3, taille: float) -> void:

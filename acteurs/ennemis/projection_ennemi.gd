@@ -19,6 +19,8 @@
 # Étape 441 : deux objets du héros réagissent ici : les Quilles de Borée (l'ennemi projeté blesse
 # et projette ceux qu'il touche : _heurter_les_voisins) et l'Essence de poursuite (la 1re
 # projection d'un ennemi étourdi : ObjetEssencePoursuite.quand_projete).
+# Étape 559 : soulever() le met EN L'AIR (1 m de plus par coup) ; en retouchant le sol, il est à
+# terre (_retomber_a_terre). Les coups passent par TechniqueEnLAir.soulever, qui pose le statut.
 class_name ProjectionEnnemi
 extends Node
 
@@ -244,8 +246,8 @@ static func dans_les_airs(cible: Ennemi) -> bool:
 	var noeud := cible.get_node_or_null(NOM_NOEUD) as ProjectionEnnemi
 	if noeud == null or noeud.chute == null:
 		return false
-	return noeud.chute.phase in [
-		ChuteProjetee.Phase.VOL, ChuteProjetee.Phase.MUR, ChuteProjetee.Phase.BASCULE]
+	return noeud.chute.phase in [ChuteProjetee.Phase.VOL, ChuteProjetee.Phase.MUR,
+		ChuteProjetee.Phase.BASCULE, ChuteProjetee.Phase.SOULEVE]
 
 
 ## Vient-il tout juste de se relever ? (Le joueur a appuyé un rien trop tard : étape 547.)
@@ -302,6 +304,31 @@ static func porter(cible: Ennemi, vers: Vector3, levee: float, angle: float,
 	noeud.set_physics_process(true)
 
 
+## Un coup du héros met cet ennemi en l'air, « de_combien » m plus haut que là où il est (voir
+## ChuteProjetee.soulever). L'ennemi reste sur place : seul son dessin monte. Renvoie son temps en
+## l'air (s).
+static func soulever(cible: Ennemi, de_combien: float, duree: float) -> float:
+	var noeud := _noeud_de(cible)
+	if noeud.chute == null:
+		noeud.chute = ChuteProjetee.new(cible)
+	if noeud.chute.phase == ChuteProjetee.Phase.VOL:
+		# Rattrapé en plein vol : il ne file plus.
+		cible.recul = Vector3.ZERO
+		if cible.miroir:
+			Reseau.envoyer_recul(cible, Vector3.ZERO)
+	noeud.temps = noeud.duree
+	noeud.set_physics_process(true)
+	return noeud.chute.soulever(de_combien, duree)
+
+
+## À quelle hauteur (m) est son corps en ce moment (0 = au sol) ?
+static func hauteur_de(cible: Ennemi) -> float:
+	if not is_instance_valid(cible):
+		return 0.0
+	var noeud := cible.get_node_or_null(NOM_NOEUD) as ProjectionEnnemi
+	return noeud.chute.hauteur_du_corps() if noeud != null and noeud.chute != null else 0.0
+
+
 ## Lâché en plein vol, il retombe.
 static func lacher(cible: Variant) -> void:
 	if not is_instance_valid(cible):
@@ -346,6 +373,8 @@ func _passe_avant(autre: ProjectionEnnemi) -> bool:
 func _commencer(direction: Vector3, distance: float, source: Node3D) -> void:
 	temps = 0.0
 	sens_du_vol = direction
+	# Il file : il n'est plus seulement « En l'air ».
+	ennemi.statuts.retirer(EnLAir.TAG)
 	vaincu = ennemi.etat == Ennemi.Etat.MORT
 	# La vitesse qui fait parcourir « distance » m avant que le freinage du recul l'arrête
 	# (distance = vitesse² / (2 × freinage)), et le temps que ça prend.
@@ -421,8 +450,21 @@ func _physics_process(delta: float) -> void:
 		_heurter_les_voisins()
 		if not is_instance_valid(ennemi) or not is_inside_tree():
 			return
+	var en_l_air := chute.phase == ChuteProjetee.Phase.SOULEVE
 	if chute.avancer(delta) and temps >= duree:
 		_finir()
+	elif en_l_air and chute.phase == ChuteProjetee.Phase.REBOND:
+		_retomber_a_terre()
+
+
+# Mis en l'air, il vient de s'écraser au sol : il n'est plus « En l'air » mais à terre, sonné
+# jusqu'à ce qu'il se relève.
+func _retomber_a_terre() -> void:
+	if vaincu or ennemi.etat == Ennemi.Etat.MORT:
+		return
+	ennemi.statuts.retirer(EnLAir.TAG)
+	ennemi.statuts.appliquer(
+		STATUT_PROJETE, null, null, 1, ChuteProjetee.SONNE_APRES_VOL - STATUT_PROJETE.duree)
 
 
 # Il part vite et ralentit (le même freinage que le recul d'un ennemi vivant).

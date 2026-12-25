@@ -16,7 +16,7 @@
 # Étape 547 : une fois lancé, il aboutit TOUJOURS. L'ennemi se relevait (ou vient de se relever) :
 # il retombe à la renverse sous le héros (avant, il finissait de se relever et le héros restait figé
 # en l'air plus d'une seconde). L'ennemi disparaît pendant le saut : un autre à terre prend sa
-# place ; personne d'autre : la spéciale est rendue. Et un LISERÉ doré suit la lame qui plonge.
+# place ; personne d'autre : la spéciale est rendue. Et un LISERÉ bleu suit la lame qui plonge.
 class_name TechniqueGrace
 extends TechniqueEpee
 
@@ -167,7 +167,7 @@ func _physics_process(delta: float) -> void:
 		_tracer_le_plongeon(arrivee)
 
 
-# Le liseré : un grand croissant doré qui suit la lame, de derrière sa tête jusqu'au sol, là où il
+# Le liseré : un grand croissant bleu qui suit la lame, de derrière sa tête jusqu'au sol, là où il
 # va retomber.
 func _tracer_le_plongeon(arrivee: Vector3) -> void:
 	if scene_plongeon == null:

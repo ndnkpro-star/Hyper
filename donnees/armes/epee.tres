@@ -92,5 +92,5 @@ duree_charge = 0.45
 attaque_speciale = ExtResource("28_coup_de_grace")
 recharge_speciale = 6.0
 icone_speciale = "🗡"
-description_speciale = "Le héros saute sur un ennemi à terre (projeté ou étourdi), où qu'il soit, et y plante son épée : 100 dégâts."
+description_speciale = "Le héros saute sur un ennemi à terre (projeté ou étourdi), où qu'il soit, et y plante son épée : 160 dégâts."
 speciales = Array[ExtResource("29_speciale")]([ExtResource("30_potion")])

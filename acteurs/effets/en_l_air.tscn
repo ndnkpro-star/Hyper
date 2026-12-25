@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" uid="uid://c56042q5e852w" path="res://acteurs/effets/en_l_air.gd" id="1_script"]
 
-[node name="EnLAir" type="Node"]
+[node name="EnLAir" type="Node3D"]
 script = ExtResource("1_script")

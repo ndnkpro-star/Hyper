@@ -1,9 +1,0 @@
-[gd_scene format=3 uid="uid://dved7qg7fn6r4"]
-
-[ext_resource type="Script" uid="uid://ksiifnp17dti" path="res://acteurs/joueur/taijutsu/technique_projection.gd" id="1_script"]
-[ext_resource type="Resource" uid="uid://b0lm0x0rx1ubc" path="res://donnees/statuts/sonne.tres" id="2_statut"]
-
-[node name="Paume" type="Node3D"]
-script = ExtResource("1_script")
-degats_choc = 10.0
-statut_choc = ExtResource("2_statut")
