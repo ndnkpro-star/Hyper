@@ -429,7 +429,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - [x] **Étape 562 : réglages du 25/12/2026** (titre du Super bingo qui ne reste plus figé, Blaster +50 %, Retourné acrobatique à 6 m, Poing-canon à
   7 m), et banc d'essai des enchaînements de coups.
 - [ ] **Nouveaux coups de l'arme de jet et du Taijutsu** (combos dynamiques, sur le modèle Assaut aérien, Harpon de lame, Saut en vrille) : idées
-  proposées le 25/12/2026, à choisir ensemble.
+  proposées le 25/12/2026 dans `docs/IDEES_COUPS.md`, à choisir ensemble.
   - [x] Étape 517 : l'expérience à la fin de la salle, ralenti final de 1 s, dégâts à la couleur de l'élément, réglages (Aimant brutal, Pied volant, Ruée d'orage...).
   - [x] Étape 524 : le Coup de grâce se recharge en 2 s.
   - [x] Étape 518 : trois objets (Dernière étincelle, La buveuse, Sillage d'écume) et l'Essence de poursuite refaite.
