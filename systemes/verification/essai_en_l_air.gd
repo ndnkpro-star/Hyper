@@ -15,6 +15,9 @@ const PLASMA: Statut = preload("res://donnees/statuts/plasma.tres")
 static func tout(photographe: Node) -> void:
 	photographe.get_window().size = EssaiLotus.LARGE
 	await photographe._images(20)
+	if OS.get_cmdline_user_args().has("--boss"):
+		await _un_boss(photographe)
+		return
 	await _un_coup(photographe)
 	await _trois_coups(photographe)
 	await _les_series(photographe)
@@ -120,6 +123,10 @@ static func _un_boss(photographe: Node) -> void:
 	boss.statuts.appliquer(EssaiNouveautes.ETOURDI, photographe.joueur, null, 1, 0.5)
 	vie = boss.points_de_vie.actuels
 	await photographe._images(10)
+	# (Le boss vient de frapper le héros, qui a reculé : on le remet tout contre lui.)
+	var place: Vector3 = boss.global_position - photographe.centre
+	photographe._placer_le_heros(place - PROFIL * 1.2, place)
+	await photographe._images(3)
 	photographe._frapper("taijutsu/uppercut_celeste")
 	print("ESSAI en l'air, boss étourdi : ", await _suivre_la_chute(photographe, boss, "boss"),
 		", dégâts ", _a(vie - boss.points_de_vie.actuels))
