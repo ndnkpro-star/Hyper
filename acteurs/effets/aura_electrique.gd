@@ -197,7 +197,7 @@ func _suivre_les_pas(delta: float) -> void:
 			_poser_effet(scene_pas, ici + cote)
 	if couleur_silhouettes.a > 0.0 and _avant_silhouette <= 0.0:
 		_avant_silhouette = intervalle_silhouettes
-		SilhouetteRemanente.laisser(_modele_du_porteur(), _porteur.get_parent(), couleur_silhouettes)
+		SilhouetteRemanente.laisser(_modele_du_porteur(), couleur_silhouettes)
 
 
 func _poser_effet(scene: PackedScene, lieu: Vector3) -> void:

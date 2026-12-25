@@ -117,8 +117,8 @@ func _laisser_une_silhouette(delta: float) -> void:
 	avant_silhouette -= delta
 	if avant_silhouette <= 0.0:
 		avant_silhouette = INTERVALLE_SILHOUETTES
-		SilhouetteRemanente.laisser(joueur.modele_anime, lieu_des_effets(), COULEUR_SILHOUETTES,
-			DUREE_SILHOUETTES)
+		SilhouetteRemanente.laisser(
+			joueur.modele_anime, COULEUR_SILHOUETTES, DUREE_SILHOUETTES)
 
 
 # Là où il s'arrête : « distance » m devant lui, ou un peu avant le premier mur sur le chemin.

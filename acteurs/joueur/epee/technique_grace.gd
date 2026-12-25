@@ -212,8 +212,7 @@ func _laisser_une_silhouette(delta: float) -> void:
 	if avant_silhouette > 0.0:
 		return
 	avant_silhouette = intervalle_silhouettes
-	SilhouetteRemanente.laisser(
-		joueur.modele_anime, lieu_des_effets(), Color(couleur(), 0.45), 0.3)
+	SilhouetteRemanente.laisser(joueur.modele_anime, Color(couleur(), 0.45), 0.3)
 
 
 # Juste à côté de l'ennemi couché, du côté d'où vient le héros.

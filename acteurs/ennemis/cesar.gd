@@ -147,14 +147,12 @@ func _laisser_la_litiere() -> void:
 	var litiere := modele_anime.find_child(LITIERE, true, false) as MeshInstance3D
 	if litiere == null or litiere.mesh == null:
 		return
-	var copie := MeshInstance3D.new()
+	var copie := PoseFigee.new()
 	copie.mesh = litiere.mesh
-	if litiere.skin != null:
-		copie.mesh = litiere.bake_mesh_from_current_skeleton_pose()
 	for i in litiere.get_surface_override_material_count():
 		copie.set_surface_override_material(i, litiere.get_active_material(i))
 	get_parent().add_child(copie)
-	copie.global_transform = litiere.global_transform
+	copie.prendre(litiere)
 	litiere.visible = false
 	var disparition := copie.create_tween()
 	disparition.tween_interval(DUREE_LITIERE_CASSEE)
