@@ -8285,3 +8285,28 @@ devant sa cible ; le Coup de grâce touche toujours ; un objet d'eau fait tomber
 1. Sur ton iPhone, recharge la page une fois. Au hub, le panneau devant la statue doit dire « Mise à jour n° 141 ».
 2. Joue à l'épée avec le **Coup de grâce** : les silhouettes dorées doivent être toujours là, pareilles.
 3. Si l'image se coupe encore : appuie sur **Copier le rapport** et colle-le dans la conversation (il reste aussi dans Pause > Options > Image).
+
+## Étapes 551 à 555 : trois coups, le Lotus et une cendre (25/12/2026)
+
+**Ce qu'on a fait** : le Taijutsu gagne trois coups qui mettent l'ennemi en l'air et une spéciale qui l'écrase au sol la tête la première ; un objet fait
+grandir la spéciale à chaque victoire ; la salle de soins attend toujours avant le boss ; et quatre réglages (Fend-terre, Toupie, mini-boss, Kirin).
+
+**Notions apprises**
+- **Un coup qui ouvre, une spéciale qui ferme** : les trois coups posent le même état, « En l'air », et le Lotus cherche cet état. Il ne connaît pas les
+  coups. Le jour où un autre coup, une arme ou un sort mettra en l'air, le Lotus marchera avec, sans rien changer.
+- **Deux corps, un seul mouvement** : pendant le Lotus, c'est le héros qui commande. À chaque image, il calcule sa hauteur et son tour, et dit à
+  l'ennemi « mets-toi là, dans ce sens ». Si chacun calculait le sien, ils se sépareraient.
+- **Toujours prévoir la sortie** : une action longue peut finir de cinq façons (elle touche, l'ennemi disparaît, il meurt en vol, le joueur fait une
+  roulade, on change de salle). Une seule fonction, `terminer()`, rend tout ce qui a été changé. On l'écrit en premier.
+- **Avant le boss, une porte imposée** : la partie demande « reste-t-il des salles ? Non : a-t-on déjà vu le Repos ? Non : une seule porte, vers lui ».
+  Le Repos est une salle en plus : s'il comptait, les ennemis suivants seraient plus forts et le monde plus court.
+- **S'inspirer sans copier** : les gestes viennent de Tekken, Street Fighter, Mortal Kombat et Naruto, mais les noms, les couleurs et les formes sont à
+  nous.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot (attends la fin de l'importation).
+2. F5 → hub → **salle d'essai** → pupitre : arme **Taijutsu**. Ses trois nouveaux coups se débloquent en jouant (750, 900 et 1 100 utilisations).
+3. Maître d'armes → Taijutsu → spéciale **Lotus**. Frappe avec l'Uppercut céleste (ou un nouveau coup), puis lance la spéciale : l'ennemi s'écrase la
+   tête la première et l'onde repousse les autres. Sans ennemi en l'air : « Personne en l'air », et la spéciale reste prête.
+4. Épée, **Fend-terre** : laisse un ennemi venir derrière toi, il est touché aussi.
+5. Une vraie partie : après la dernière salle d'un monde, une seule porte : le **Repos des Danaïdes**, puis le boss.

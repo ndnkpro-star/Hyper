@@ -415,6 +415,11 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 548 : la Jarre des Danaïdes (objet d'eau) et le nouveau prérequis de Kirin 2.
   - [x] Étape 549 : la salle « Repos des Danaïdes ».
   - [x] Étape 550 : l'image coupée sur iPhone : les silhouettes ne relisent plus la puce graphique, rapport à copier après une coupure.
+  - [x] Étape 551 : réglages (Fend-terre 62 et tout autour du héros, Toupie céleste à 9 m, mini-boss −30 % de PV, Kirin × 2).
+  - [x] Étape 552 : objet neutre « Cendre de grâce ».
+  - [x] Étape 553 : le Repos des Danaïdes juste avant chaque boss de monde.
+  - [x] Étape 554 : Taijutsu, 3 coups (Poing éclair, Dragon levant, Bicyclette).
+  - [x] Étape 555 : Taijutsu, spéciale « Lotus » ; commande des animations et des effets (`docs/ANIMATIONS_TAIJUTSU_2.md`).
   - [x] Étape 517 : l'expérience à la fin de la salle, ralenti final de 1 s, dégâts à la couleur de l'élément, réglages (Aimant brutal, Pied volant, Ruée d'orage...).
   - [x] Étape 524 : le Coup de grâce se recharge en 2 s.
   - [x] Étape 518 : trois objets (Dernière étincelle, La buveuse, Sillage d'écume) et l'Essence de poursuite refaite.

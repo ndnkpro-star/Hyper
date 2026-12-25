@@ -1367,7 +1367,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   GOUTTES : toute goutte d'eau est un `ProjectileChercheur`, qui prévient `ObjetChuteGoutte` (Jarre des Danaïdes : `quand_lancee(goutte)`,
   `quand_touche(goutte, corps)` ; comptes en meta sur le héros et sur chaque boss, `_boss_de(corps)`, `_est_protege(boss)`) ; `fait_tomber` = la grosse.
   Prérequis « ET » : `Bonus.element_aussi_requis` (même niveau que `nombre_bonus_element_requis` ; Kirin 2 : Eau 9 et Foudre 9).
-  REPOS DES DANAÏDES : `donnees/salles/repos_danaides.tres` (salle spéciale, petit plan `salle_danaides`), PNJ `acteurs/pnj/danaides/repos_danaides.gd` (`prix()`, `soin(joueur)`,
+  REPOS DES DANAÏDES : `donnees/salles/repos_danaides.tres` (`Partie.type_avant_boss` depuis l'étape 553 : seule porte avant chaque boss de monde, ne compte pas ; petit plan `salle_danaides`), PNJ `acteurs/pnj/danaides/repos_danaides.gd` (`prix()`, `soin(joueur)`,
   groupe `fontaines` = pas de Maudit), décor en code `BassinDanaides` ; `TypeSalle.avec_shopper` = Shopper toujours là. Essai :
   `-- --photos --reglages --danaides` (`EssaiDanaides`).
 - Livraison de l'atelier du 24/12/2026 (étapes 537 à 543) :
@@ -1398,6 +1398,16 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   ESSAIS : `-- --essai-combat [--monde N] [--arme X] [--coups a,b] [--sans sorts,cartes] [--grace]` (`essai_combat.gd`, combat sans fin joué tout seul) ;
   workflow `essai_safari.yml` (à la main, vrai Safari sur Mac, iPhone simulé, ou Chrome : `outils/essais/essai_safari.js`, lignes « RYTHME », « LECTURES »,
   « IMAGE COUPÉE ») ; les machines Mac peuvent se faire attendre longtemps, Chrome part tout de suite.
+- Lot du 25/12/2026 (étapes 551 à 555, règles dans DESIGN.md) :
+  `Attaque.rayon_autour` (un rectangle qui touche AUSSI tout autour du lanceur, Fend-terre ; dessiné par `VisuelArc`). `ObjetCendre.part_gagnee(joueur)`
+  (Cendre de grâce ; un boss = `Boss.compte_comme_boss()` / mini-boss, jamais une créature du groupe `invocations`). Éclairs de Kirin :
+  `donnees/attaques/eclair_kirin.tres`. Avant le boss : `partie.gd`, `type_avant_boss` (lignes « VERIF repos avant le boss »).
+  EN L'AIR : `TechniqueEnLAir.soulever(ennemi, statut, en_plus)` (static) = LA façon de mettre en l'air (passe par `ProjectionEnnemi.peut_projeter()`).
+  Techniques du Taijutsu : `TechniquePoingEclair`, `TechniqueDragon`, `TechniqueBicyclette` (elles héritent de `TechniqueEpee` pour ses outils),
+  `TechniqueLotus`. Crochet `TechniqueCoup.vrille_du_heros()` (tour sur son axe vertical, 5e argument de `ModeleAnime.pivoter_en_avant`) ; avec
+  `TechniqueEpee.animer_le_coup_sans_l_atelier(nom, geste)`, la vrille et le geste de secours s'arrêtent dès que l'animation de l'atelier existe.
+  PORTER un ennemi : `ProjectionEnnemi.porter(cible, vers, levee, angle, vrille)` à CHAQUE image (0,15 s sans ordre = il retombe tout seul), puis
+  `lacher()` ou `plaquer()`. Essai de tout ce lot : `-- --photos --reglages --lotus` (`EssaiLotus`). Commande : `docs/ANIMATIONS_TAIJUTSU_2.md`.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
   « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`

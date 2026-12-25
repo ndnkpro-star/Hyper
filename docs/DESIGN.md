@@ -121,18 +121,20 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
 | Spéciale | 🗡 Coup de grâce | 100 | il faut un ennemi **à terre** (projeté ou étourdi) : le héros saute sur lui, **peu importe la distance**, et lui plante l'épée dans le ventre. Personne à terre : la spéciale est rendue. Recharge **6 s** (2 s un court moment ; demande du 24/12/2026, étape 529) |
 
 - **Coups à débloquer** (utilisations) : Demi-lune 30 (18 dégâts, l'épée passe au-dessus de la tête, **projette** à 3,5 m), Harpon de lame 80
-  (14, lancée à **6 m** au bout d'une chaîne, **ramène** l'ennemi touché, voir plus bas), **Fend-terre** 250 (42, saut périlleux avant, entaille de
-  4,6 m dans le sol, **brise les boucliers**), **Assaut aérien** 400 (ruée de 2,5 m, 2 coups de pied de 7 qui soulèvent, puis 20 qui **projettent** à
-  6 m), Onde tranchante 500, Traversée 1000 (29,5, refaite à l'étape 547), Saut en vrille 1100 (2 × 24, bond de 5 m, la 2e frappe **projette** à 6 m). « Fend-terre » et « Assaut aérien » : noms de Claude.
+  (14, lancée à **6 m** au bout d'une chaîne, **ramène** l'ennemi touché, voir plus bas), **Fend-terre** 250 (62, saut périlleux avant, entaille de
+  4,6 m dans le sol et 1,7 m tout autour du héros, **brise les boucliers**), **Assaut aérien** 400 (ruée de 2,5 m, 2 coups de pied de 7 qui soulèvent, puis 20 qui **projettent** à
+  6 m), Onde tranchante 500, Traversée 1000 (19,5, refaite à l'étape 547), Saut en vrille 1100 (2 × 24, bond de 5 m, la 2e frappe **projette** à 6 m). « Fend-terre » et « Assaut aérien » : noms de Claude.
 - **Étape 529 (demande du 24/12/2026)** : le **Harpon de lame** a une priorité invisible : il vise d'abord le **dernier ennemi projeté** par l'arme du
   héros (dans les 2,5 s, à 6 m au plus) ; le héros se tourne vers lui et la lame traverse les autres. **Coup de grâce** plus rapide (0,6 s en tout au
   lieu de 1 s) : décollage, salto, plongeon, silhouettes dorées. **Assaut aérien** : + 1 m de projection (le nom du coup manquait
   dans la demande ; confirmé par la personne le 24/12/2026). **Fente** et **Retraite tranchante** retirées.
 - **Étape 547 (demande du 24/12/2026)** : **Saut en vrille** : tout va 50 % plus vite (préparation, bond, frappes), projection + 2 m (6 m). **Harpon** :
   portée 7 m, 20 % plus rapide. **Traversée** : une roulade INVINCIBLE qui amène le héros **devant** l'ennemi (avant : derrière), puis une grande entaille
-  avec son liseré ; dégâts 19,5 → **29,5** (le nom du coup manquait dans la demande « + 10 » : c'est l'hypothèse de Claude). **Coup de grâce** : une fois
+  avec son liseré ; dégâts 19,5 (la demande « + 10 » sans nom de coup était pour le Fend-terre, voir l'étape 551). **Coup de grâce** : une fois
   lancé, il aboutit **toujours** : un ennemi qui se relève, ou debout depuis moins de 0,35 s, retombe sous le héros ; si l'ennemi disparaît, un autre à
   terre prend sa place, sinon la spéciale est rendue. Son plongeon a un **liseré doré**.
+- **Étape 551 (demande du 25/12/2026)** : **Fend-terre** + 20 dégâts (**62**), et il touche aussi **tout près du héros, derrière et sur les côtés**
+  (cercle de 1,7 m, `Attaque.rayon_autour`, dessiné au sol avec le rectangle).
 - **Retirés** (demande) : Taille, Coup puissant, Moulinet, Écrasement, Percée, Marque élémentaire, Double entaille, Coup de pommeau, et la spéciale
   **Estoc**. Un joueur qui les avait dans son combo sauvé retrouve le combo de départ.
 - **Coup fort** (`Coup.est_fort()`) : ce qui brise un bouclier = attaque chargée, spéciale, ou un coup avec `Attaque.brise_boucliers` (Fend-terre).
@@ -219,7 +221,7 @@ s'il bouge, passe au-dessus des murs, chaque ennemi peut être touché une 2e fo
 **rattrape** (le shuriken arrive à 1 m de lui), il gagne le statut **Lune rattrapée** : attaques **50 % plus
 rapides pendant 2,5 s** (« Rattrapée ! » s'affiche). Au bout de 3 s de retour, il disparaît.
 
-**Toupie céleste (étape 534, demande du 24/12/2026, coup du combo, 200 utilisations)** : un **grand shuriken** part à **3 m**, s'y **arrête et tourne
+**Toupie céleste (étape 534, demande du 24/12/2026, coup du combo, 200 utilisations)** : un **grand shuriken** part à **9 m** (3 m avant l'étape 551), s'y **arrête et tourne
 sur place 1 s**, puis revient vers le héros (par-dessus les murs, comme la Lune revenante). Sur place, il met **en l'air** pendant 1 s chaque ennemi qu'il
 touche (statut du Taijutsu : il n'agit plus et prend 25 % de dégâts en plus ; pas les boss debout). Un ennemi peut être touché trois fois : à l'aller,
 sur place, au retour (7,8 dégâts à chaque fois). Contre un mur, il s'arrête là. Nom, dégâts et nombre d'utilisations : choix de Claude.
@@ -281,6 +283,13 @@ comme au foot, qui projette l'ennemi). Chiffres de Claude (à régler au peaufin
 | Retourné acrobatique | 350 | ciseau retourné : projette à 9 m (22) ; choc contre un ennemi = 14 dégâts et Sonné |
 | Pied volant | 450 | bond de 5,5 m (étape 517) sur le 1er ennemi devant (18), puis rebond en arrière ; ne projette plus depuis l'étape 439 |
 | Ricochet | 600 | rebondit d'un ennemi à l'autre (3 rebonds, 5 m), sans toucher terre, invulnérable ; +20 % par rebond (12) |
+| ⚡ Poing éclair | 750 | un pas en avant et un poing droit qui remonte, crépitant : **En l'air** (18) |
+| 🐲 Dragon levant | 900 | uppercut sauté en tournant (2 m tout autour) : **En l'air** (24) ; intouchable pendant qu'il monte |
+| 🚲 Bicyclette | 1100 | saute sur un ennemi (5 m, d'abord un ennemi déjà en l'air), 6 coups de pied « en vélo » (5 chacun) en l'emportant, **En l'air** |
+
+**Ces trois derniers coups (étape 554, demande du 25/12/2026)** s'inspirent du poing électrique de Kazuya (Tekken), de l'uppercut de Ryu (Street
+Fighter ; la demande disait « un shuriken comme celui de Ryu », puis « uppercuts comme Ryu ») et des coups de pied de Liu Kang (Mortal Kombat). Les
+noms sont de Claude. L'électricité du Poing éclair est un dessin : il ne pose pas de Foudre (sauf avec les cartes de l'élément).
 
 **Attaque chargée : la Rafale** (idée de la personne) : tant que le bouton est **maintenu**, le héros reste
 **planté sur place** (il ne marche plus), le joystick sert seulement à **l'orienter**, et il enchaîne des coups de
@@ -309,6 +318,12 @@ derrière le dernier ennemi qu'il a projeté** (depuis moins de 3 s ; s'il y en 
 du combo a projeté**, puis le plus récent), l'**arrête net** dans son vol, puis enchaîne aussitôt le **Balayage
 lunaire × 3** (36 dégâts, tout autour, sans recul). Recharge **4 s**. Aucun ennemi projeté : message « Aucun ennemi
 projeté » et la spéciale reste prête. Qui a projeté, quand et par quel coup : retenu par `ProjectionEnnemi`.
+
+**4e spéciale (au choix) : le Lotus** 🪷 (étape 555, demande du 25/12/2026, d'après la « fleur du lotus » de Rock Lee, dans Naruto) : le héros se
+**téléporte sur un ennemi en l'air** (le plus proche, dans toute la salle), s'agrippe à lui, ils montent à 4 m, puis redescendent **la tête la première
+en tournoyant**. **185 dégâts** pour lui ; l'**onde de choc** (4,5 m) inflige **60 dégâts** aux autres et les **projette** (5 m). Choix de Claude :
+recharge **8 s** ; un ennemi **projeté** qui vole encore compte aussi ; intouchable pendant le vol (0,9 s), une roulade l'arrête ; personne en l'air =
+spéciale rendue ; boss : seulement étourdi, puis mis en l'air. Animations et effets commandés à l'atelier (`docs/ANIMATIONS_TAIJUTSU_2.md`).
 
 **Animations** : chaque coup a son nom d'animation (`Attaque.animation`, ex. « Taijutsu_Uppercut »), faites dans
 **l'atelier 3D** sur le squelette du chevalier, toutes dans `res://modeles/animations/taijutsu.glb`
@@ -967,7 +982,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   |---|---|
   | ~~Combo / Tourbillon / Estoc d'Aquafulgur~~ | **retirés à l'étape 204** (demande du 05/12/2026) : Aquafulgur n'a plus que Kirin et Kirin 2, **proposées seules** (pas de cartes sans élément pour compléter, `Element.cartes_seules`) : Kirin est donc le **premier et unique choix** la 1re fois qu'on choisit Aquafulgur |
   | 🐉 Kirin (refait à l'étape 216, demande du 06/12/2026) | les orbes d'eau du joueur **s'envolent** (après 0,3 s au sol) et forment au-dessus de lui un **énorme nuage noir** qui le suit (même d'une salle à l'autre) et **grossit avec chaque orbe** (**35 au plus** ; le nombre d'orbes est écrit au milieu du nuage). Dès **10 orbes** : **pluie** sur le terrain, **+5 PV toutes les 2 s** au joueur jusqu'à la fin du nuage. À **15 orbes, puis toutes les 5 orbes** (20, 25, 30, 35) : **foudroiement**, un gros éclair bleu qui tombe sur l'ennemi qui a **le plus d'ennemis autour de lui** (à égalité, le plus proche du joueur) : **100 dégâts** + 1 charge de foudre à **chaque ennemi dans 3,5 m** (coup du joueur : ses bonus comptent). **Après le 5e foudroiement** (à 35 orbes), le nuage **se dissipe**. Un nouveau nuage ne peut commencer à se former que **30 s après la fin** du précédent ; pendant ce temps (et quand le nuage est plein), les orbes restent **au sol, normales** (soin ou dégâts au contact). Choix du 06/12/2026 : éclairs à 15, 20, 25, 30, 35 (pas à 10) ; orbes normales pendant l'attente. Choix faits sans demander : un foudroiement sans ennemi à toucher **attend** le prochain ennemi ; 0,6 s au moins entre deux foudroiements ; une orbe en route ne soigne ni ne blesse, et le Typhon mystique ne la capture pas. Avant l'étape 216 : orbes noires à 3 vies qui lançaient un éclair de 30 dégâts au 3e contact. **Étape 236 (demande du 07/12/2026)** : dégâts et soins **divisés par 2** (avant : 200 dégâts, 5 PV par seconde) ; le nuage est **un peu transparent** (alpha 0,55, sans contour noir : on voit le terrain à travers) et **plus haut** (8 m au-dessus du joueur et 2,5 m vers le haut de l'écran sur un téléphone debout, 6 m sur un écran large ; 5,5 m avant) . **Étape 255 (demande du 11/12/2026), refait en DEUX TEMPS** : 1) **il se charge** : plus de pluie ; **toutes les 5 orbes**, un **éclair** classique (`eclair.tres`, 30 dégâts + 1 charge de foudre) sur l'ennemi le plus proche du joueur ; 2) **plein (35 orbes)**, **il pleut pendant 35 s** (le temps restant est écrit au milieu du nuage) : +5 PV toutes les 2 s et **un foudroiement toutes les 5 s** ; puis il se dissipe et le suivant attend 30 s. Un éclair ou un foudroiement sans ennemi à toucher attend le prochain ennemi |
-  | 🐉 Kirin 2 (après Kirin ; refait à l'étape 216, demande du 06/12/2026) | le nuage peut contenir **50 orbes** (au lieu de 35 ; 45 à l'étape 216, 50 depuis l'étape 218), donc **8 foudroiements** (à 15, 20, ..., 50 orbes) avant de se dissiper ; foudroiements à **150 dégâts** (au lieu de 100) ; pluie à **10 PV toutes les 2 s** (au lieu de 5) (étape 236 : divisés par 2, avant 300 dégâts et 10 PV par seconde). (Avant l'étape 216 : chaque éclair du joueur passait par l'orbe d'eau la plus proche et la chargeait.) **Étape 255** : plein à 50 orbes, il pleut pendant **50 s** (au lieu de 35), foudroiements 150, pluie 10 PV. **Étape 548** (demande du 24/12/2026) : il faut l'**Eau niveau 9 ET la Foudre niveau 9**. |
+  | 🐉 Kirin 2 (après Kirin ; refait à l'étape 216, demande du 06/12/2026) | le nuage peut contenir **50 orbes** (au lieu de 35 ; 45 à l'étape 216, 50 depuis l'étape 218), donc **8 foudroiements** (à 15, 20, ..., 50 orbes) avant de se dissiper ; foudroiements à **150 dégâts** (au lieu de 100) ; pluie à **10 PV toutes les 2 s** (au lieu de 5) (étape 236 : divisés par 2, avant 300 dégâts et 10 PV par seconde). (Avant l'étape 216 : chaque éclair du joueur passait par l'orbe d'eau la plus proche et la chargeait.) **Étape 255** : plein à 50 orbes, il pleut pendant **50 s** (au lieu de 35), foudroiements 150, pluie 10 PV. **Étape 548** (demande du 24/12/2026) : il faut l'**Eau niveau 9 ET la Foudre niveau 9**. **Étape 551** (demande du 25/12/2026) : tous les dégâts de Kirin **× 2** : foudroiements 200 (Kirin) et 300 (Kirin 2), éclairs du nuage 60 (`eclair_kirin.tres`) ; le Kirin du Marché noir ne change pas. |
   | 💨⚡ Supersub (Vent niveau 7 + Foudre niveau 7 ; étape 172, demande du 03/12/2026) | Effet |
   |---|---|
   | Combo Supersub | **tous les coups** du combo portent le vent ET la foudre (charges ; les premiers attirent, le dernier repousse) ; le dernier pose **2 charges de foudre** |
@@ -1218,7 +1233,8 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
   choisit 1 (ou de l'or, ou une relance, comme un coffre au trésor). Dans une salle au trésor, pas de coffre de
   statistique : les 2 coffres au trésor restent.
 - Mini-boss des maisons de monstres (scènes héritées de `boss.tscn`, 2 fois plus de cumuls pour
-  l'étourdir, PV réglés à la main) :
+  l'étourdir, PV réglés à la main). **Étape 551 (demande du 25/12/2026) : −30 % de PV** : Champion des Ruines 816, Loup alpha 1035, Colosse d'os 1361,
+  Titan de magma 1190, Impératrice 1050 (les PV du tableau sont ceux du début du projet) :
 
   | Monde | Mini-boss | PV | Attaques |
   |---|---|---|---|
@@ -1315,7 +1331,9 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
 ### Le Repos des Danaïdes (étape 549, demande du 24/12/2026)
 - **Une petite salle** (demande du 24/12/2026) : 18 × 18 m, un peu plus grande que celle de la fontaine (16 × 16 m). Plan `salle_danaides`,
   fait par `outils/salles/generer_plans.py`. Le bassin est au centre, le Shopper derrière lui, entre les deux portes.
-- **Salle spéciale** sans ennemis : **1 chance sur 20** de remplacer une porte (chiffre de Claude ; le Parieur et le Frère de sang : 1 sur 40).
+- **Toujours juste avant le boss de chaque monde** (étape 553, demande du 25/12/2026 ; avant : 1 chance sur 20 par porte) : après la dernière salle du
+  monde, une seule porte y mène, et sa seule porte mène au boss (`Partie.type_avant_boss`). Choix de Claude : elle est **en plus** (elle ne compte pas
+  dans le nombre de salles et ne rend pas les ennemis plus forts) ; elle existe aussi avant les boss de l'Horlogerie, du Cirque et de l'Échiquier.
 - Au milieu, un **bassin** : une grande **jarre percée** perd son eau par cinq trous, et deux jarres penchées la remplissent sans fin (la légende des
   Danaïdes). **The Lover** (l'ange de l'Ébullition) flotte au-dessus de l'eau. Le bassin est dessiné par le programme (`BassinDanaides`).
 - On lui parle : **15 % des PV max** contre de l'or. Premier prix selon le monde : **20, 30, 40, 50** (puis 50) ; **× 2,7** à chaque achat dans cette
@@ -2074,6 +2092,10 @@ héros :
     - 🏅 **Médaille du maître d'armes** (Neutre, 80 or) : tous les **3 « 3e coup du combo »** qui touchent, la prochaine
       **spéciale** fait **+30 %** de dégâts (une seule utilisation ; statut « Spéciale renforcée » ; une Potion, qui ne
       frappe pas, ne l'use pas).
+  - **Lot du 25/12/2026 (étapes 551 à 555, demandes de la personne)** : Fend-terre, Toupie céleste, mini-boss, Kirin, Repos des Danaïdes, 3 coups du
+    Taijutsu et la spéciale Lotus (chacun à sa place plus haut), et un objet :
+    - ⚱ **Cendre de grâce** (Neutre, 35 Essence chez la Collectionneuse, 100 or) : chaque ennemi tué **par la spéciale** donne **+1 %** de dégâts à la
+      spéciale pour toute la partie, un **boss** (mini-boss compris) **+5 %**, une créature **invoquée** rien. Sans limite.
   - **Lot du 24/12/2026 (étapes 517 à 522, demandes de la personne)** :
     - **Dernier coup d'une salle** : le ralenti dure **1 s entière**, même si on appuie. Étape 532 (demande du 24/12/2026) : **1,7 s**, et le noir et
       blanc dure deux fois plus longtemps.

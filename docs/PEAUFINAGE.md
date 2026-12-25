@@ -643,9 +643,15 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   - **Fouet de l'Osa niv. 2 et 3** : chiffres de Claude (15 % puis 20 %).
   - **Coop** : la flaque, le Foo fighter et la chute des étourdis sont dessinés chez le joueur ; à essayer à plusieurs.
 - **3e lot du 24/12/2026 (étapes 546 à 549)**, chiffres de Claude à régler en jouant :
-  - **Repos des Danaïdes** : 1 chance sur 20 par porte. Assez fréquent ? Le prix (× 2,7) limite-t-il assez les achats quand on a beaucoup d'or ?
+  - **Repos des Danaïdes** : avant chaque boss de monde (étape 553). Le prix (× 2,7) limite-t-il assez les achats quand on a beaucoup d'or ?
   - **Jarre des Danaïdes** : 1,2 s à terre pour un ennemi, 2 s pour un boss. Avec le Coup de grâce, c'est une exécution toutes les 20 s.
-  - **Traversée** : + 10 dégâts, c'est l'hypothèse de Claude (le nom du coup manquait dans la demande).
   - **Animation de la Traversée** : le programme fait tourner le héros. Une vraie animation est proposée à l'atelier (`docs/ANIMATIONS_EPEE.md`).
   - **Le bassin des Danaïdes** est dessiné par le programme : l'atelier 3D pourrait en faire un plus beau.
   - **Coop** : la Jarre et le Repos des Danaïdes sont à essayer à plusieurs (chacun paie et se soigne pour lui).
+- **Lot du 25/12/2026 (étapes 551 à 555)**, chiffres de Claude à régler en jouant :
+  - **Lotus** : recharge 8 s et 185 dégâts : avec un coup qui met en l'air dans le combo, il part à chaque fois. Trop fort contre les ennemis simples ?
+  - **Cendre de grâce** : sans limite. Avec la Poursuite lunaire (4 s) ou le Lotus, le bonus monte vite dans une longue partie.
+  - **Bicyclette** : 30 dégâts en 1,3 s, et l'ennemi reste en l'air : l'enchaîner en boucle bloque-t-il trop un ennemi seul ?
+  - **Repos des Danaïdes** avant chaque boss, avec le Shopper : l'or a-t-il encore de la valeur avant ? (Il donne aussi toujours une occasion d'acheter.)
+  - **Kirin × 2** : 300 dégâts par foudroiement au niveau 2, 8 fois : à surveiller contre les boss.
+  - **Coop** : les coéquipiers voient les effets des nouveaux coups, mais pas le héros tourner ni monter (comme le Foo fighter).

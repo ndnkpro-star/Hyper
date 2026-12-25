@@ -3,6 +3,7 @@
 > **Livrée et intégrée le 21/12/2026 (étape 422)** : `modeles/animations/taijutsu.glb` (17 animations : les 15
 > ci-dessous + `Taijutsu_Pied` et `Taijutsu_Poing`, gestes de secours). Ce fichier reste comme trace de la commande.
 > Suite (24/12/2026) : `docs/ANIMATIONS_EPEE.md` (l'épée et le Foo fighter, qui remplace la Prise de lutte).
+> Suite (25/12/2026) : `docs/ANIMATIONS_TAIJUTSU_2.md` (Poing éclair, Dragon levant, Bicyclette, Lotus).
 
 Le jeu attend **un seul fichier** : `res://modeles/animations/taijutsu.glb` (dans le jeu : `modeles/animations/taijutsu.glb`).
 Il ne contient **que des animations** (pas besoin de maillage), faites sur le **squelette du chevalier KayKit**
