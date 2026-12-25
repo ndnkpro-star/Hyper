@@ -16,6 +16,9 @@ on:
       lieux:
         description: "Où : [\"mac\", \"iphone\", \"chrome\"]"
         default: "[\"mac\", \"iphone\"]"
+      machine:
+        description: "Le Mac de GitHub (macos-26, macos-15, macos-14)"
+        default: "macos-26"
       nom:
         description: "Nom de l'essai"
         default: "essai"
@@ -55,7 +58,7 @@ jobs:
   safari:
     name: Safari (${{ matrix.ou }})
     needs: exporter
-    runs-on: ${{ matrix.ou == 'chrome' && 'ubuntu-latest' || 'macos-26' }}
+    runs-on: ${{ matrix.ou == 'chrome' && 'ubuntu-latest' || inputs.machine }}
     timeout-minutes: 75
     strategy:
       fail-fast: false
