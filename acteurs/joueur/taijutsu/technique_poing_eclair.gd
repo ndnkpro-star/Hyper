@@ -9,13 +9,18 @@ extends TechniqueEpee
 ## Le statut posé (donnees/statuts/en_l_air.tres), et ses secondes en plus.
 @export var statut: Statut
 @export var duree_en_plus: float = 0.2
-## Les petits éclairs autour du poing, puis autour de l'ennemi touché.
+## Les petits éclairs autour du poing.
 @export var nombre_eclairs: int = 4
 @export var taille_eclairs: float = 0.85
-@export var taille_impact: float = 0.8
-## Les gros éclairs qui montent avec l'ennemi touché : combien, et jusqu'à quelle hauteur (m).
-@export var gros_eclairs: int = 2
-@export var hauteur_gros_eclairs: float = 2.9
+## La couleur franche des éclairs (la trace du poing garde celle du coup).
+@export var couleur_eclairs: Color = Color(0.16, 0.42, 1.0)
+## Les éclairs qui montent avec l'ennemi touché : combien, et jusqu'à quelle hauteur (m).
+@export var eclairs_montants: int = 3
+@export var hauteur_montants: float = 2.9
+## Autour de tant d'ennemis au plus (chaque éclair a plusieurs morceaux à dessiner).
+@export var ennemis_electrises: int = 3
+
+var electrises: int = 0
 
 
 func commencer() -> void:
@@ -32,22 +37,19 @@ func frapper() -> void:
 func quand_coup_porte(ennemi: Ennemi, coup: Coup) -> void:
 	if coup.partie != partie:
 		return
-	var en_l_air := TechniqueEnLAir.soulever(ennemi, statut, duree_en_plus)
-	var lieu := ennemi.global_position + Vector3.UP * (1.7 if en_l_air else 0.9)
-	_crepiter(lieu)
-	_jaillir(ennemi.global_position)
-	EffetPonctuel.creer(LanceurSort.SCENE_ECLAT_LANCER, lieu_des_effets(),
-		ennemi.global_position, taille_impact, couleur())
+	TechniqueEnLAir.soulever(ennemi, statut, duree_en_plus)
+	if electrises < ennemis_electrises:
+		electrises += 1
+		_jaillir(ennemi.global_position)
 	Ressenti.secouer(0.18)
 
 
-# Les gros éclairs : du sol jusqu'au-dessus de l'ennemi, de chaque côté du poing.
+# Du sol jusqu'au-dessus de l'ennemi, tout autour de lui.
 func _jaillir(pied: Vector3) -> void:
-	var cote := _au_sol(joueur.global_transform.basis.x).normalized()
-	for i in gros_eclairs:
-		var ecart := cote * (0.55 if i % 2 == 0 else -0.55)
-		TraitLumineux.eclair(lieu_des_effets(), pied + ecart + Vector3.UP * 0.2,
-			pied - ecart * 0.7 + Vector3.UP * hauteur_gros_eclairs, couleur())
+	for i in eclairs_montants:
+		var ecart := Vector3.RIGHT.rotated(Vector3.UP, TAU * i / eclairs_montants) * 0.6
+		TraitLumineux.arc_electrique(lieu_des_effets(), pied + ecart + Vector3.UP * 0.15,
+			pied + ecart.rotated(Vector3.UP, 1.4) + Vector3.UP * hauteur_montants, couleur_eclairs)
 
 
 # Quelques petits éclairs, dans tous les sens, autour de ce point.
@@ -55,5 +57,5 @@ func _crepiter(centre: Vector3) -> void:
 	for i in nombre_eclairs:
 		var angle := TAU * (i + randf() * 0.7) / nombre_eclairs
 		var sens := Vector3(cos(angle), randf_range(-0.5, 0.9), sin(angle)).normalized()
-		TraitLumineux.petit_eclair(lieu_des_effets(), centre + sens * 0.12,
-			centre + sens * taille_eclairs, couleur())
+		TraitLumineux.arc_electrique(lieu_des_effets(), centre + sens * 0.12,
+			centre + sens * taille_eclairs, couleur_eclairs)

@@ -294,6 +294,8 @@ func _trait(lieu: String, sorte: String, depart: Vector3, arrivee: Vector3, coul
 			TraitLumineux.tracer(scene, depart, arrivee, couleur)
 		"eclair":
 			TraitLumineux.eclair(scene, depart, arrivee, couleur)
+		"arc_electrique":
+			TraitLumineux.arc_electrique(scene, depart, arrivee, couleur)
 		_:
 			TraitLumineux.petit_eclair(scene, depart, arrivee, couleur)
 	copie_en_cours = false
