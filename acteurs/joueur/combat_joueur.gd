@@ -392,8 +392,10 @@ func _avancer_attaque(delta: float) -> void:
 				# Un éclair sur les ennemis déjà marqués (Tourbillon de foudre).
 				if attaque.element_eclair != null:
 					_frapper_les_ennemis_marques(attaque.element_eclair)
-				# Une attaque à distance part une seule fois, au début du coup.
-				if attaque.scene_projectile != null:
+				# Une attaque à distance part une seule fois, au début du coup (sauf si sa technique
+				# lance ses projectiles elle-même).
+				var lance_seule := is_instance_valid(technique) and technique.lance_les_tirs()
+				if attaque.scene_projectile != null and not lance_seule:
 					_lancer_projectiles(attaque)
 				if attaque.scene_posee != null:
 					_poser_objet(attaque)

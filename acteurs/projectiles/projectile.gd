@@ -283,7 +283,7 @@ func _toucher(cible: Node3D, sens: Vector3) -> void:
 # Plusieurs projectiles d'un même lancer de l'arme (Trois kunai, Grues de papier, marques de la
 # Danse des ombres...) : seul le PREMIER qui touche une cible lui pose ses effets (statuts, cumuls,
 # objets) ; ceux qui la touchent après ne font que leurs dégâts. Le même projectile qui la touche
-# encore (la Lune revenante, au retour) pose de nouveau ses effets. (Étape 247.)
+# encore (la Toupie céleste, au retour) pose de nouveau ses effets. (Étape 247.)
 # get_or_add() : la valeur de la clé, créée (ici un dictionnaire vide) si elle n'existe pas.
 func _noter_la_cible_du_lancer(cible: Node3D, coup: Coup) -> void:
 	if lancer.is_empty():

@@ -36,6 +36,9 @@ const COMBOS: Array = [
 	["jet", 5.0, ["danse_des_ombres", "parchemin_explosif", "toupie_celeste"], "chargee"],
 	["jet", 5.0, ["shuriken_explosif", "danse_des_ombres", "parchemin_explosif"], "chargee"],
 	["jet", 3.0, ["parchemin_explosif", "toupie_celeste", "danse_des_ombres"], "chargee"],
+	["taijutsu", 1.8, ["retourne_acrobatique", "rush", "uppercut_celeste"], "lotus"],
+	["taijutsu", 4.0, ["poing_canon", "rush", "dragon_levant"], "lotus"],
+	["jet", 5.0, ["shuriken_explosif", "toupie_celeste", "danse_des_ombres"], "chargee"],
 ]
 
 ## [arme, distance au départ, la spéciale (vide : celle de base), l'enchaînement (« S » = elle)]

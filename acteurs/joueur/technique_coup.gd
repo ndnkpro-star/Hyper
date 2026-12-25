@@ -76,6 +76,12 @@ func retient_la_recharge() -> bool:
 	return false
 
 
+# Vrai : c'est la technique qui lance les projectiles du coup (Shuriken explosif, étape 563), pas le
+# combat. (L'attaque garde sa scène de projectile : l'aide à la visée en a besoin.)
+func lance_les_tirs() -> bool:
+	return false
+
+
 # Le modèle du héros est soulevé d'autant de mètres (un bond, un coup sauté...). 0 = au sol.
 func hauteur_du_heros() -> float:
 	return 0.0

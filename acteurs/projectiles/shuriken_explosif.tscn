@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://blirqbutk532b"]
 
-[ext_resource type="Script" uid="uid://trsvdtkqvko8" path="res://acteurs/projectiles/projectile.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://bw344nq2vte4j" path="res://acteurs/projectiles/shuriken_explosif.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://x0y13i4jti5o" path="res://acteurs/effets/sorts/impact_feu.tscn" id="2_impact"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_zone"]
 radius = 0.3
@@ -82,6 +83,7 @@ colors = PackedColorArray(1.0, 0.95, 0.6, 1.0, 1.0, 0.5, 0.12, 0.85, 0.6, 0.15, 
 [node name="ShurikenExplosif" type="Area3D"]
 script = ExtResource("1_script")
 rotation_forme = 900.0
+scene_impact = ExtResource("2_impact")
 
 [node name="Zone" type="CollisionShape3D" parent="."]
 shape = SubResource("SphereShape3D_zone")

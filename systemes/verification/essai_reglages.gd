@@ -41,6 +41,11 @@ static func tout(photographe: Node) -> void:
 		await EssaiCombos.tout(photographe)
 		PhotosRessenti.ecrire_tout()
 		return
+	# « --reglages --rush » : le Shuriken explosif refait et le coup Rush (étapes 563 à 565).
+	if OS.get_cmdline_user_args().has("--rush"):
+		await EssaiRush.tout(photographe)
+		PhotosRessenti.ecrire_tout()
+		return
 	# « --reglages --lotus » : le lot du 25/12/2026 (étapes 551 à 555).
 	if OS.get_cmdline_user_args().has("--lotus"):
 		await EssaiLotus.tout(photographe)

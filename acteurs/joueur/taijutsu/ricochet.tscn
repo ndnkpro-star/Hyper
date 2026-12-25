@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://cfqm3bkh88khr"]
-
-[ext_resource type="Script" uid="uid://pfmfn2x7f7ja" path="res://acteurs/joueur/taijutsu/technique_ricochet.gd" id="1_script"]
-[ext_resource type="PackedScene" uid="uid://ctgv2edbxhfll" path="res://acteurs/effets/sorts/lancer_sort.tscn" id="2_impact"]
-
-[node name="Ricochet" type="Node3D"]
-script = ExtResource("1_script")
-scene_impact = ExtResource("2_impact")

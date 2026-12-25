@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://50c08a5mesxs"]
+
+[ext_resource type="Script" uid="uid://dgd4mybx7wfp5" path="res://acteurs/joueur/taijutsu/technique_rush.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://cb0smvufjyir6" path="res://acteurs/effets/sorts/trace_rush.tscn" id="2_scene_trace"]
+[ext_resource type="PackedScene" uid="uid://cnythw63g8nfn" path="res://acteurs/effets/sorts/impact_etoile.tscn" id="3_scene_impact"]
+
+[node name="Rush" type="Node3D"]
+script = ExtResource("1_script")
+scene_impact = ExtResource("3_scene_impact")
+scene_trace = ExtResource("2_scene_trace")
+taille_trace = 1.9
+inclinaison = 80.0

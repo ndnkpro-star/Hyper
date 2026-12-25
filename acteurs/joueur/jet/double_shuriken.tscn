@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ngspihjfufcg"]
+
+[ext_resource type="Script" uid="uid://b2rnrv8dc0bni" path="res://acteurs/joueur/jet/technique_double_shuriken.gd" id="1_script"]
+
+[node name="DoubleShuriken" type="Node3D"]
+script = ExtResource("1_script")

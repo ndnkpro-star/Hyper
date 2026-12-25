@@ -1,12 +1,11 @@
 # shuriken_revenant.gd
-# La « Lune revenante », un coup de l'arme de jet (étape 243, demande du 08/12/2026) : un grand
-# shuriken en croissant de lune qui revient comme un boomerang.
+# Un shuriken qui REVIENT comme un boomerang (étape 243) : la base de la Toupie céleste
+# (ShurikenToupie). Son premier coup, la Lune revenante, a été retiré à l'étape 564.
 # - À l'ALLER, il traverse les ennemis (chacun n'est touché qu'une fois) et ralentit en arrivant
 #   au bout de sa portée. Contre un mur ou un pilier, il fait demi-tour tout de suite.
 # - Au RETOUR, il revient vers le joueur (il le suit s'il bouge) en passant au-dessus des murs,
 #   et chaque ennemi peut être touché une seconde fois.
-# - Si le joueur le RATTRAPE (il arrive sur lui), le joueur reçoit « Statut Rattrape » (la Lune
-#   rattrapée : ses attaques vont plus vite pendant un court moment).
+# - Arrivé sur le joueur, il disparaît.
 # « extends Projectile » : il en reprend les coups (dégâts, objets du joueur) et la traînée.
 class_name ShurikenRevenant
 extends Projectile
@@ -14,8 +13,6 @@ extends Projectile
 # Il reprend de la vitesse en revenant pendant ce temps (s).
 const DUREE_ELAN_RETOUR: float = 0.4
 
-## Le statut donné au joueur qui rattrape le shuriken (la Lune rattrapée).
-@export var statut_rattrape: Statut
 ## Sa vitesse au bout de l'aller, en part de sa vitesse normale : il ralentit avant de revenir.
 @export_range(0.05, 1.0) var vitesse_au_bout: float = 0.3
 ## Sa vitesse au retour, en part de sa vitesse normale.
@@ -72,7 +69,7 @@ func _revenir(delta: float) -> void:
 	var arrivee := joueur.global_position + Vector3(0.0, CombatJoueur.HAUTEUR_TIR, 0.0)
 	var vers := arrivee - global_position
 	if vers.length() <= distance_rattrape:
-		_etre_rattrape(joueur)
+		_disparaitre()
 		return
 	direction = vers.normalized()
 	var reprise := clampf(temps_retour / DUREE_ELAN_RETOUR, 0.0, 1.0)
@@ -90,11 +87,3 @@ func _quand_un_corps_entre(corps: Node3D) -> void:
 	elif Projectile.est_un_obstacle(corps) and not revient:
 		# Un mur, un pilier : demi-tour tout de suite (au retour, il passe au-dessus).
 		_faire_demi_tour()
-
-
-# Le joueur l'a rattrapé : il gagne la Lune rattrapée (attaques plus rapides).
-func _etre_rattrape(joueur: Joueur) -> void:
-	if statut_rattrape != null:
-		joueur.statuts.appliquer(statut_rattrape, joueur)
-		ChiffreDegats.afficher_texte(joueur, "Rattrapée !", attaque.couleur_affichee())
-	_disparaitre()

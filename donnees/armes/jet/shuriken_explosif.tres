@@ -2,25 +2,30 @@
 
 [ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://blirqbutk532b" path="res://acteurs/projectiles/shuriken_explosif.tscn" id="2_projectile"]
+[ext_resource type="PackedScene" uid="uid://ngspihjfufcg" path="res://acteurs/joueur/jet/double_shuriken.tscn" id="3_technique"]
 
 [resource]
 script = ExtResource("1_script")
 nom = "Shuriken explosif"
+description = "Le 1er repousse, le 2e ramène vers toi."
 degats = 10.4
 recul = 6.0
+projection = 4.0
 portee = 1.0
 angle = 90.0
 duree_preparation = 0.14
-duree_active = 0.1
-duree_recuperation = 0.36
+duree_active = 0.36
+duree_recuperation = 0.25
 avancee = 0.0
 facteur_deplacement = 0.2
-vitesse_projectile = 15.0
+vitesse_projectile = 18.0
 portee_projectile = 12.0
 rayon_explosion = 2.2
-nombre_projectiles = 1
+nombre_projectiles = 2
 ecart_projectiles = 0.0
 perforant = false
 couleur = Color(1, 0.55, 0.2, 1)
 balayage_inverse = false
+animation = "Jet_Double_Shuriken"
 scene_projectile = ExtResource("2_projectile")
+scene_technique = ExtResource("3_technique")

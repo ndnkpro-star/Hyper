@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://b5153bt3n3j31"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://50c08a5mesxs" path="res://acteurs/joueur/taijutsu/rush.tscn" id="2_technique"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Rush"
+description = "Fonce sur l'ennemi projeté : à terre !"
+degats = 70.0
+recul = 3.0
+portee = 0.0
+angle = 200.0
+duree_preparation = 0.08
+duree_active = 1.1
+duree_recuperation = 0.32
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.8, 0.45, 1)
+geste = 9
+animation = "Taijutsu_Rush_Coup"
+scene_technique = ExtResource("2_technique")
