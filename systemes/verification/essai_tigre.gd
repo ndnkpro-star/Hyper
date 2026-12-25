@@ -7,6 +7,7 @@
 # - le Foo fighter : rien ne déplace le héros, rien ne le blesse ;
 # - le Tambour de Raijin : 1 s de recharge en moins à chaque 3e coup ;
 # - la Rouquine : le carré du temps qu'il lui reste, et ses sphères rouges.
+# Avec « --tigre --court » : seulement le Tambour et le Foo fighter.
 class_name EssaiTigre
 extends RefCounted
 
@@ -21,6 +22,10 @@ const TAMBOUR: Bonus = preload("res://donnees/objets/tambour_de_raijin.tres")
 static func tout(photographe: Node) -> void:
 	photographe.get_window().size = EssaiLotus.LARGE
 	await photographe._images(20)
+	if OS.get_cmdline_user_args().has("--court"):
+		await _le_tambour(photographe)
+		await _le_foo_fighter(photographe)
+		return
 	for coup: String in ["taijutsu/rush", "jet/shuriken_explosif", "jet/parchemin_explosif",
 			"jet/danse_des_ombres"]:
 		await _des_degats(photographe, coup)
@@ -32,8 +37,8 @@ static func tout(photographe: Node) -> void:
 	await _un_groupe(photographe)
 	await _contre_un_mur(photographe)
 	await _dans_le_vide(photographe)
-	await _le_foo_fighter(photographe)
 	await _le_tambour(photographe)
+	await _le_foo_fighter(photographe)
 	await _la_rouquine(photographe)
 
 
@@ -171,7 +176,10 @@ static func _le_foo_fighter(photographe: Node) -> void:
 	await photographe._images(40)
 	joueur.statuts.appliquer(BRULURE, cible, null, 5)
 	joueur.combat._lancer_speciale()
-	await photographe._images(2)
+	for i in 60:
+		if joueur.cloue:
+			break
+		await photographe._images(1)
 	var place := joueur.global_position
 	var vie := joueur.points_de_vie.actuels
 	var ecart := 0.0
@@ -215,6 +223,10 @@ static func _le_tambour(photographe: Node) -> void:
 	joueur.combat.recharge_speciale = 30.0
 	var avant := 30.0
 	var sauts: Array[String] = []
+	var frappes: Array[int] = []
+	var noter := func(_attaque: Attaque, partie: int, numero: int) -> void:
+		frappes.append(numero if partie == Arme.Partie.COMBO else -1)
+	joueur.combat.frappe_lancee.connect(noter)
 	for i in 300:
 		if i % 10 == 0:
 			Input.action_press(&"attaque")
@@ -228,7 +240,10 @@ static func _le_tambour(photographe: Node) -> void:
 				await PhotosRessenti._photo(photographe, "tambour")
 		avant = joueur.combat.recharge_speciale
 	Input.action_release(&"attaque")
-	print("ESSAI tambour : ", sauts, " ; il reste ", EssaiRush._a(avant), " s sur 30 après 5 s")
+	joueur.combat.frappe_lancee.disconnect(noter)
+	print("ESSAI tambour : ", sauts, " ; il reste ", EssaiRush._a(avant), " s sur 30 après 5 s ; ",
+		"frappes ", frappes, ", peut agir ", joueur.peut_agir(), ", état ", joueur.combat.etat,
+		", objets ", joueur.objets.size())
 	joueur.objets.clear()
 
 

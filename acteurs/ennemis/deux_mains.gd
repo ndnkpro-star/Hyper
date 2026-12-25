@@ -202,7 +202,8 @@ func _suivre_la_colere(delta: float) -> void:
 func montrer_la_colere() -> void:
 	super()
 	for main in mains:
-		main.briller(couleur_de_colere())
+		if is_instance_valid(main):
+			main.briller(couleur_de_colere())
 
 
 # --- Le plateau qui penche ----------------------------------------------------------------

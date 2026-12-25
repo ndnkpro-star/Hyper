@@ -18,6 +18,12 @@ const PLACE_BOSS := Vector3(0.0, 0.0, -1.6)
 static func tout(photographe: Node) -> void:
 	photographe.get_window().size = EssaiReglages.DEBOUT
 	await photographe._images(20)
+	# Avec « --break --court » : trois boss seulement.
+	if OS.get_cmdline_user_args().has("--court"):
+		for nom: String in ["boss_ruines", "vampire", "deux_mains"]:
+			await _un_break(photographe, nom)
+		photographe.joueur.invulnerable = false
+		return
 	await _les_forces(photographe)
 	for nom in BOSS:
 		await _un_break(photographe, nom)
@@ -116,6 +122,12 @@ static func _un_break(photographe: Node, nom: String) -> void:
 		EssaiRush._a(barre.part), ", état ", Ennemi.Etat.keys()[boss.etat], ", jeu figé ",
 		photographe.get_tree().paused, ", caméra rendue ",
 		not is_instance_valid(camera.point_suivi), ", zoom ", EssaiRush._a(camera.zoom_voulu))
+	var etats: Array[String] = []
+	for i in 6:
+		await photographe._images(30)
+		if is_instance_valid(boss):
+			etats.append(Ennemi.Etat.keys()[boss.etat])
+	print("ESSAI break, ", nom, ", les 3 secondes d'après : ", etats)
 
 
 # La Veuve au plafond : la barre vide attend qu'elle soit retombée.
