@@ -1,5 +1,7 @@
 # Commande pour l'atelier 3D : la « Charge du tigre » du Taijutsu (25/12/2026)
 
+> **Livrée et intégrée (étape 574)** : le geste « la gueule du tigre », et en plus un effet, le tigre bleu qui rugit (`tigre_rugit.glb`).
+
 Le jeu marche déjà sans cette commande : le coup joue une animation de secours (`Taijutsu_Prise`, les deux bras tendus, le corps penché par le
 jeu). Dès que l'animation est livrée sous ce nom, le jeu la prend tout seul.
 

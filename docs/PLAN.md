@@ -435,6 +435,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - [x] **Étapes 569 à 573 (25/12/2026)** : réglages (Poursuite lunaire, explosions du jet à 40, Rush à 40, Foo fighter immobile et protégé), objet
   **Tambour de Raijin**, Rouquine (carré du temps restant, sphères rouges), nouveau coup **Charge du tigre** (`docs/ANIMATIONS_TIGRE.md`) et
   **barre de break** des boss.
+- [x] **Étape 574 (25/12/2026)** : le geste de la Charge du tigre et son tigre bleu qui rugit, livrés par l'atelier 3D.
   - [x] Étape 517 : l'expérience à la fin de la salle, ralenti final de 1 s, dégâts à la couleur de l'élément, réglages (Aimant brutal, Pied volant, Ruée d'orage...).
   - [x] Étape 524 : le Coup de grâce se recharge en 2 s.
   - [x] Étape 518 : trois objets (Dernière étincelle, La buveuse, Sillage d'écume) et l'Essence de poursuite refaite.

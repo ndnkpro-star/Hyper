@@ -170,3 +170,7 @@ enroulent autour du héros. Son `.import` est sans LOD ni compression : les shad
 - `animations/epee.glb` relivré : + `Epee_Onde_Tranchante` et les 7 coups commandés dans `docs/ANIMATIONS_EPEE.md`.
 - `animations/combinaisons.glb` : les 6 gestes `Combo_*` de la scène des combinaisons, cités par les fiches du héros (`animations_en_plus`).
 
+## Livraison de l'atelier 3D du 25/12/2026 (étape 574)
+- `animations/taijutsu.glb` relivré (28 animations) : + `Taijutsu_Charge_Tigre` (0,667 s, les deux poings touchent à 45 %).
+- `effets/sorts/tigre_rugit.glb` : la tête du tigre bleu qui rugit (`Rugit`, 0,70 s, 54 petites formes, sans texture), jouée par
+  `acteurs/effets/sorts/tigre_rugit.tscn`. Ne pas toucher au `cull_mode` de ses matériaux `halo_*` (un liseré dont on ne voit que l'arrière).

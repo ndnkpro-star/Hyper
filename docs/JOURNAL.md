@@ -8457,3 +8457,21 @@ tigre** (course, glissade de 2 m, deux poings qui projettent). Les boss ont une 
 3. Arme **Taijutsu**, avec **Charge du tigre** dans le combo (700 utilisations) : le héros court, glisse, et l'ennemi s'envole.
 4. Sort **Rouquine** : un carré orange avec un compte à rebours apparaît près de ta barre de vie. Avec une utilisation en plus, relance-la : le carré
    se remplit et des sphères rouges tournent autour d'elle.
+
+## Étape 574 : le geste et le tigre bleu de la Charge du tigre (25/12/2026)
+
+**Ce qu'on a fait** : l'atelier 3D a livré le vrai geste de la **Charge du tigre** (le héros glisse de profil, puis frappe un poing au-dessus de
+l'autre, comme une mâchoire) et la tête d'un **tigre bleu qui rugit**, qui jaillit de ses poings à l'instant où ils touchent.
+
+**Notions apprises**
+- **Prévoir la place d'une livraison** : le jeu demandait déjà l'animation par son nom, avec un geste de secours. Il a suffi de remplacer le fichier :
+  le geste de secours s'efface tout seul, sans toucher au code du coup.
+- **Vérifier ce qu'on remplace** : le fichier livré contient aussi les 27 anciennes animations. On les a comparées nombre par nombre avec les nôtres
+  avant de l'installer : aucune n'a changé.
+- **Un effet doit dire la vérité** : la gueule du tigre s'arrête là où le coup s'arrête. Si la zone du coup grandit (Surcharge), le tigre grandit
+  aussi : le joueur voit toujours ce qui est touché.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot (attends la fin de l'importation).
+2. F5 → hub → maître d'armes : arme **Taijutsu**, avec **Charge du tigre** dans le combo.
+3. Salle d'essai : lance ce coup sur un ennemi à quelques mètres. Le héros court, glisse de côté, et le tigre bleu rugit quand ses poings touchent.

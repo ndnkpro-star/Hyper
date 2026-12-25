@@ -317,7 +317,11 @@ sauté » (l'ancien geste reste celui du Poing final de la Rafale).
 2 derniers mètres et effectue un coup avec ses deux poings. Le coup projette. » Choix de Claude : le nom, les **40 dégâts** (comme Rush) et les
 **700 utilisations** ; il choisit son ennemi comme Rush (d'abord celui qui vient d'être projeté) ; la glissade dure **0,3 s** en freinant et laisse
 deux traces au sol et de la poussière ; les poings touchent tout ce qui est devant (1,9 m, 130°) et **projettent à 5 m** ; un boss debout prend les
-dégâts sans bouger ; le héros n'est pas invulnérable. Animation commandée à l'atelier (`docs/ANIMATIONS_TIGRE.md`) ; en attendant, il attrape.
+dégâts sans bouger ; le héros n'est pas invulnérable.
+**Étape 574 (atelier 3D, choix de la personne)** : le geste « la gueule du tigre » (il glisse de profil, puis frappe un poing au-dessus de l'autre) et,
+quand les poings touchent, la tête d'un **tigre bleu qui rugit** devant le héros, même si le coup part dans le vide. C'est un dessin : les dégâts et la
+zone ne changent pas (sa gueule s'arrête là où le coup s'arrête ; il grandit avec la zone du coup, ex. la Surcharge). L'étoile d'impact, la trace et les
+silhouettes de la course restent **orange** (à revoir si la personne préfère tout en bleu).
 
 **La mise en l'air (étape 559, demande du 25/12/2026)** : un ennemi mis en l'air **monte pour de vrai**. Règle : **1 m par coup** qui met en l'air, et
 un nouveau coup le fait **remonter de 1 m** à partir de là où il est. Il flotte un instant, retombe de plus en plus vite, et finit **À TERRE** (rebond,
