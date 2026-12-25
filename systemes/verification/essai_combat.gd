@@ -7,7 +7,8 @@
 # passait juste avant.
 # Réglages : --monde N (seulement celui-là), --arme epee|jet|taijutsu, --coups harpon_de_lame,croix
 # (seulement ceux-là), --sans sorts,cartes (pour écarter une piste), --graine N, --grace (un Coup
-# de grâce toutes les 2 s : un ennemi tombe, le héros saute dessus).
+# de grâce toutes les 2 s : un ennemi tombe, le héros saute dessus), --rencontres (entre deux
+# combats, la Loterie puis le Frère de sang : les coupures du 25/12/2026 sont arrivées là).
 extends Node
 
 const ScriptPartie := preload("res://niveaux/partie.gd")
@@ -21,6 +22,9 @@ const DEPLACEMENTS: Array[StringName] = [
 ## Durée (s) d'une salle ; cartes prises au début, puis à chaque salle.
 const DUREE_SALLE: float = 32.0
 const CARTES_AU_DEBUT: int = 12
+## Une rencontre : le temps de lire le dialogue, puis de voir la suite (la roue, les cartes).
+const DUREE_DIALOGUE: float = 2.5
+const DUREE_RENCONTRE: float = 14.0
 
 var partie: ScriptPartie = null
 var hasard := RandomNumberGenerator.new()
@@ -72,6 +76,36 @@ func _jouer() -> void:
 		await _attendre_la_salle()
 		numero += 1
 		await _combattre("monde %d, salle %d (%s)" % [index + 1, numero, type.nom])
+		if OS.get_cmdline_user_args().has("--rencontres"):
+			await _rencontrer(partie.type_loterie if numero % 2 == 1 else _frere_de_sang())
+
+
+func _frere_de_sang() -> TypeSalle:
+	for type in partie.types_speciaux:
+		if type.resource_path.get_file() == "frere_de_sang.tres":
+			return type
+	return partie.type_loterie
+
+
+# Une salle où quelqu'un parle : on l'écoute, on dit oui, et on attend la suite.
+func _rencontrer(type: TypeSalle) -> void:
+	partie._changer_de_salle(type)
+	await _attendre_la_salle()
+	print("COMBAT rencontre : ", type.nom)
+	partie.joueur.points_de_vie.actuels = partie.joueur.points_de_vie.maximum
+	for noeud: Node in partie.salle_actuelle.find_children("*", "Node3D", true, false):
+		if noeud.has_method(&"_quand_choisi") and noeud.has_method(&"_parler"):
+			noeud.call(&"_parler")
+			await get_tree().create_timer(DUREE_DIALOGUE).timeout
+			var boite := noeud.get(&"dialogue") as BoiteDialogue
+			if boite != null:
+				boite._choisir(0)
+			break
+	var reste := DUREE_RENCONTRE
+	while reste > 0.0:
+		await get_tree().process_frame
+		reste -= get_process_delta_time()
+		_fermer_les_menus()
 
 
 # Les sortes de matériaux gardées (étape 556) : chacune coûte environ 8 programmes à la puce.
