@@ -87,7 +87,7 @@
 	// --- 3. La boîte noire ---
 	var evenements = []; // [moment (ms), texte] : les 60 derniers.
 	var rythmes = [];    // Par seconde : [images, la plus longue (ms)] ; les 12 dernières.
-	var puce = { programmes: 0, fabriques: 0, images: 0, formes: 0, nom: "", derniere_fabrication: 0 };
+	var puce = { programmes: 0, fabriques: 0, evites: 0, images: 0, formes: 0, nom: "", derniere_fabrication: 0 };
 	var derniere_image = performance.now(), images = 0, pire = 0, debut_seconde = derniere_image;
 	function evenement(texte) {
 		evenements.push([performance.now(), String(texte).slice(0, 300)]);
@@ -127,6 +127,31 @@
 		}
 		compter("createTexture", "images", 1); compter("deleteTexture", "images", -1);
 		compter("createBuffer", "formes", 1); compter("deleteBuffer", "formes", -1);
+		// Pour chaque matériau 3D, Godot 4.7 commence par fabriquer 4 programmes « par défaut », puis
+		// ceux dont il a vraiment besoin. Ces 4-là ne dessinent jamais rien : ils supposent un éclairage
+		// précalculé (« lightmap ») que tout vrai dessin de ce jeu coupe (DISABLE_LIGHTMAP). On les
+		// reconnaît à leurs premières lignes, et on les remplace par un texte minuscule : la moitié du
+		// travail et de la mémoire en moins (étape 556). Si Godot change, plus rien ne correspond, et
+		// tout est fabriqué comme avant.
+		var PAR_DEFAUT = new RegExp("^#version 300 es\\n(#define USE_HALF2FLOAT\\n)?"
+			+ "#define DISABLE_REFLECTION_PROBE\\n#define USE_RADIANCE_MAP\\n#define BASE_PASS\\n"
+			+ "#define APPLY_TONEMAPPING\\n(?!#define (ADDITIVE|RENDER|SECOND|LIGHTMAP)_)");
+		var creer = gl.createShader, ecrire_le_texte = gl.shaderSource;
+		gl.createShader = function (sorte) {
+			var shader = creer.call(gl, sorte);
+			if (shader) { shader.hyper_sorte = sorte; }
+			return shader;
+		};
+		gl.shaderSource = function (shader, texte) {
+			if (PAR_DEFAUT.test(texte)) {
+				puce.evites += 0.5; // (Deux textes par programme.)
+				shader.hyper_vide = true;
+				texte = "#version 300 es\n" + (shader.hyper_sorte === gl.VERTEX_SHADER
+					? "void main() { gl_Position = vec4(0.0); }"
+					: "precision mediump float;\nout vec4 couleur;\nvoid main() { couleur = vec4(0.0); }");
+			}
+			return ecrire_le_texte.call(gl, shader, texte);
+		};
 		// Un programme se fabrique à partir de deux textes (les « shaders », environ 100 000 lettres à eux
 		// deux). Godot les garde toute la partie, alors qu'ils ne servent plus à rien une fois le programme
 		// fait, et Safari en garde deux copies chacun. On les rend tout de suite (étape 556).
@@ -161,7 +186,8 @@
 			"image figée depuis " + Math.round(maintenant - derniere_image) + " ms ; "
 			+ (images + 1) + " images depuis " + Math.round(maintenant - debut_seconde) + " ms",
 			"rythme (images/s, pire en ms) : " + rythmes.map(function (r) { return r.join("/"); }).join(" "),
-			"puce : " + puce.programmes + " programmes (" + puce.fabriques + " fabriqués), " + puce.images + " images, " + puce.formes
+			"puce : " + puce.programmes + " programmes (" + puce.fabriques + " fabriqués, dont "
+			+ puce.evites + " vides), " + puce.images + " images, " + puce.formes
 			+ " formes, premier coin " + (puce.premier_coin ? "oui" : "non") + " ; écran " + toile.width + "x" + toile.height + ", finesse "
 			+ window.devicePixelRatio + ", qualité " + (window.hyper_qualite || "?"),
 			navigator.userAgent];

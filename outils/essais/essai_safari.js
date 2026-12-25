@@ -70,7 +70,7 @@ function espion() {
 	// Les objets gardés par la carte graphique : un nombre qui monte sans arrêt = une fuite.
 	const comptes = {};
 	let dessins = 0, sommets = 0, gl = null, lectures = 0, lectures_ms = 0, toutes = 0;
-	let textes = 0;
+	let textes = 0, vides = 0, rates = 0, actuel = null;
 	const obtenir = HTMLCanvasElement.prototype.getContext;
 	HTMLCanvasElement.prototype.getContext = function (sorte, options) {
 		const c = obtenir.call(this, sorte, options);
@@ -103,10 +103,18 @@ function espion() {
 			textes += texte.length;
 			return ecrire.call(c, shader, texte);
 		};
+		// Les programmes « vides » de gardien.html (étape 556) ne doivent jamais dessiner.
+		const relier = c.linkProgram, servir = c.useProgram;
+		c.linkProgram = function (p) {
+			p.__vide = c.getAttachedShaders(p).some(s => s.hyper_vide);
+			if (p.__vide) vides++;
+			return relier.call(c, p);
+		};
+		c.useProgram = function (p) { actuel = p; return servir.call(c, p); };
 		for (const [nom, place] of [["drawArrays", 2], ["drawElements", 1], ["drawArraysInstanced", 2],
 			["drawElementsInstanced", 1]]) {
 			const vraie = c[nom];
-			c[nom] = function (...a) { dessins++; sommets += a[place]; return vraie.apply(c, a); };
+			c[nom] = function (...a) { dessins++; if (actuel && actuel.__vide) rates++; sommets += a[place]; return vraie.apply(c, a); };
 		}
 		// RELIRE la mémoire de la puce fait tout attendre : jamais pendant un combat (étape 550).
 		for (const nom of ["getBufferSubData", "readPixels"]) {
@@ -146,8 +154,8 @@ function espion() {
 		envoyer("RYTHME " + (images / 10).toFixed(0) + " images/s, pire " + pire + " ms, "
 			+ (images ? (dessins / images).toFixed(0) : 0) + " dessins et "
 			+ (images ? (sommets / images / 1000).toFixed(0) : 0) + " k sommets par image, " + toutes + " lectures, "
-			+ JSON.stringify(comptes) + ", textes des shaders " + (textes / 1048576).toFixed(1) + " Mo"
-			+ (gl && gl.isContextLost() ? " CONTEXTE PERDU" : ""));
+			+ JSON.stringify(comptes) + ", textes des shaders " + (textes / 1048576).toFixed(1) + " Mo, "
+			+ vides + " programmes vides, " + rates + " dessins avec eux" + (gl && gl.isContextLost() ? " CONTEXTE PERDU" : ""));
 		images = 0; pire = 0; dessins = 0; sommets = 0;
 	}, 10000);
 }
