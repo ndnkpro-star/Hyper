@@ -20,6 +20,7 @@ const LONGUEUR_PETIT_ECLAIR := Vector2(0.4, 1.0)
 var materiau := StandardMaterial3D.new()
 # Les formes déjà fabriquées, pour ne pas les recalculer à chaque fois.
 # Clé : Vector3(portée, angle, longueur du couloir) -> valeur : la forme (ArrayMesh).
+# (Un rectangle : Vector4(largeur, portée, couloir, -1 - rayon touché autour du personnage).)
 var formes_en_memoire: Dictionary = {}
 # La couleur des petits éclairs (transparente : pas d'éclairs).
 var couleur_eclairs := Color.TRANSPARENT
@@ -52,10 +53,12 @@ func montrer(attaque: Attaque, opacite: float, avec_couloir: bool = false, echel
 	# La clé : de quoi reconnaître une forme déjà fabriquée (arc ou rectangle).
 	var cle: Variant = Vector3(attaque.portee, attaque.angle, couloir)
 	if attaque.largeur_rectangle > 0.0:
-		cle = Vector4(attaque.largeur_rectangle, attaque.portee, couloir, -1.0)
+		cle = Vector4(
+			attaque.largeur_rectangle, attaque.portee, couloir, -1.0 - attaque.rayon_autour)
 	if not formes_en_memoire.has(cle):
 		if attaque.largeur_rectangle > 0.0:
-			formes_en_memoire[cle] = _fabriquer_rectangle(attaque.largeur_rectangle, attaque.portee)
+			formes_en_memoire[cle] = _fabriquer_rectangle(
+				attaque.largeur_rectangle, attaque.portee, attaque.rayon_autour)
 		else:
 			formes_en_memoire[cle] = _fabriquer_forme(attaque.portee, attaque.angle, couloir)
 	mesh = formes_en_memoire[cle]
@@ -164,16 +167,37 @@ func _fabriquer_forme(rayon: float, angle_degres: float, longueur_couloir: float
 
 
 # Un rectangle plat devant le personnage (axe -Z) : « largeur » mètres de large,
-# « profondeur » mètres de long.
-func _fabriquer_rectangle(largeur: float, profondeur: float) -> ArrayMesh:
+# « profondeur » mètres de long. « autour » > 0 : avec un disque de ce rayon autour du personnage ;
+# le rectangle part alors du bord du disque (sinon, la zone serait plus foncée là où ils se
+# recouvrent).
+func _fabriquer_rectangle(largeur: float, profondeur: float, autour: float = 0.0) -> ArrayMesh:
 	var demi := largeur / 2.0
-	var sommets := PackedVector3Array([
-		Vector3(-demi, 0.0, 0.0), Vector3(demi, 0.0, 0.0), Vector3(demi, 0.0, -profondeur),
-		Vector3(-demi, 0.0, 0.0), Vector3(demi, 0.0, -profondeur), Vector3(-demi, 0.0, -profondeur),
-	])
+	var debut := 0.0
+	var sommets := PackedVector3Array()
+	if autour > demi:
+		debut = -sqrt(autour * autour - demi * demi)
+		_ajouter_le_disque(sommets, autour, demi, debut)
+	sommets.append_array(PackedVector3Array([
+		Vector3(-demi, 0.0, debut), Vector3(demi, 0.0, debut), Vector3(demi, 0.0, -profondeur),
+		Vector3(-demi, 0.0, debut), Vector3(demi, 0.0, -profondeur), Vector3(-demi, 0.0, -profondeur),
+	]))
 	var tableaux := []
 	tableaux.resize(Mesh.ARRAY_MAX)
 	tableaux[Mesh.ARRAY_VERTEX] = sommets
 	var forme := ArrayMesh.new()
 	forme.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, tableaux)
 	return forme
+
+
+# Le disque autour du personnage, coupé droit devant lui (là où le rectangle commence).
+func _ajouter_le_disque(
+		sommets: PackedVector3Array, rayon: float, demi: float, debut: float) -> void:
+	var ouverture := asin(demi / rayon)
+	var avant := Vector3(-demi, 0.0, debut)
+	for i in NB_SEGMENTS:
+		# Du bord gauche du rectangle, en passant derrière, jusqu'à son bord droit.
+		var angle := lerpf(ouverture, TAU - ouverture, float(i + 1) / NB_SEGMENTS)
+		var point := Vector3(-sin(angle), 0.0, -cos(angle)) * rayon
+		sommets.append_array(PackedVector3Array([Vector3.ZERO, avant, point]))
+		avant = point
+	sommets.append_array(PackedVector3Array([Vector3.ZERO, avant, Vector3(-demi, 0.0, debut)]))

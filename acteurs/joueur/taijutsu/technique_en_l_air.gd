@@ -13,9 +13,16 @@ extends TechniqueCoup
 
 
 func quand_coup_porte(ennemi: Ennemi, _coup: Coup) -> void:
-	if statut == null or ennemi.etat == Ennemi.Etat.MORT:
-		return
+	soulever(ennemi, statut, duree_en_plus)
+
+
+# Lance cet ennemi en l'air, si on peut (les autres coups qui soulèvent s'en servent aussi).
+# Renvoie vrai s'il est bien en l'air.
+static func soulever(ennemi: Ennemi, le_statut: Statut, en_plus: float) -> bool:
+	if le_statut == null or ennemi.etat == Ennemi.Etat.MORT:
+		return false
 	# (Mêmes ennemis que ceux qu'on peut projeter : un boss seulement s'il est étourdi.)
 	if not ProjectionEnnemi.peut_projeter(ennemi):
-		return
-	ennemi.statuts.appliquer(statut, null, null, 1, duree_en_plus)
+		return false
+	ennemi.statuts.appliquer(le_statut, null, null, 1, en_plus)
+	return true

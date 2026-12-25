@@ -55,6 +55,7 @@ func _boire(joueur: Joueur, ennemi: Ennemi) -> void:
 	if ennemi.has_meta(META_BU) or ennemi.is_in_group(&"invocations"):
 		return
 	ennemi.set_meta(META_BU, true)
-	var total := part_gagnee(joueur) + (part_par_boss if ennemi is Boss else part_par_ennemi)
+	var total := part_gagnee(joueur) + (
+		part_par_boss if Boss.compte_comme_boss(ennemi) else part_par_ennemi)
 	joueur.set_meta(META_PART, total)
 	ChiffreDegats.afficher_texte(joueur, "La buveuse : +%d %%" % roundi(total * 100.0), couleur)

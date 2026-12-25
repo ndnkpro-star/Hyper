@@ -14,19 +14,23 @@
 # « tenu » : le héros le garde au sol (Coup de grâce de l'épée, Foo fighter du Taijutsu).
 # Étape 547 : tant qu'il n'est pas debout, il est encore « à terre » ; visé par le Coup de grâce
 # pendant qu'il se relève (ou juste après), il retombe à la renverse (recoucher()).
+# Étape 555 : le héros le PORTE (porter(), le Lotus du Taijutsu) : il le place lui-même à chaque
+# pas (hauteur, tête en bas, vrille). Lâché en route (lacher()), il retombe.
 # Le dessin de l'ennemi (son modèle 3D, sinon sa forme simple) est rangé dans un nœud « pivot » :
 # c'est lui qu'on penche et qu'on soulève. Les autres animations de l'ennemi (recul des coups,
 # flottement d'un fantôme...) continuent à l'intérieur, sans se gêner.
 class_name ChuteProjetee
 extends RefCounted
 
-enum Phase { VOL, MUR, REBOND, AU_SOL, RELEVE, FINIE, BASCULE }
+enum Phase { VOL, MUR, REBOND, AU_SOL, RELEVE, FINIE, BASCULE, PORTE }
 
 const NOM_PIVOT: String = "PivotChute"
 const SCENE_IMPACT: PackedScene = preload("res://acteurs/effets/sorts/impact_chute.tscn")
 ## Part du vol passée en l'air ; il finit en glissant sur le dos.
 const PART_EN_L_AIR: float = 0.88
 const DUREE_MUR: float = 0.26
+## Porté par le héros : sans nouvelles de lui depuis ce temps (s), il retombe.
+const ATTENTE_PORTE: float = 0.15
 const DUREE_REBOND: float = 0.26
 ## (0,2 s avant l'étape 520 : le héros a le temps de le frapper à terre, voir le Coup de grâce.)
 const DUREE_AU_SOL: float = 0.5
@@ -73,7 +77,9 @@ var _pivot: Node3D = null
 # La hauteur (m) du milieu de son corps debout, et celle de son milieu une fois couché.
 var _milieu: float = 0.9
 var _milieu_couche: float = 0.4
-# La pose : tour vers l'arrière et sur le flanc (radians), hauteur (m), part « couché » (0 à 1).
+# La pose : tour vers l'arrière et sur le flanc (radians), hauteur (m), part « couché » (0 à 1),
+# et sa rotation de toupie (radians, seulement quand le héros le porte).
+var _vrille: float = 0.0
 var _angle: float = 0.0
 var _flanc: float = 0.0
 var _levee: float = 0.0
@@ -131,9 +137,37 @@ func recoucher() -> void:
 		tomber(sens)
 
 
+# Le héros le porte : « levee » (m) au-dessus du sol, basculé de « angle » vers « vers » (PI = la
+# tête en bas), et tourné sur lui-même de « vrille ». À rappeler à chaque pas.
+func porter(vers: Vector3, levee: float, angle: float, vrille: float) -> void:
+	if vaincu:
+		return
+	if phase != Phase.PORTE:
+		sens = vers
+		distance = 0.0
+		hauteur = 0.5
+		_preparer_le_pivot()
+		_choisir_l_arrivee()
+		_entrer(Phase.PORTE)
+		_pose_tenue = false
+	temps = 0.0
+	_flanc = 0.0
+	_couche = 0.0
+	_levee = levee
+	_angle = angle
+	_vrille = vrille
+
+
+# Le héros le lâche en plein vol : il retombe.
+func lacher() -> void:
+	if phase == Phase.PORTE:
+		_vrille = 0.0
+		_entrer(Phase.MUR)
+
+
 # Plaqué au sol sur-le-champ, en plein vol ou en se relevant (le Coup de grâce le cloue par terre).
 func plaquer() -> void:
-	if phase in [Phase.VOL, Phase.MUR, Phase.BASCULE, Phase.RELEVE]:
+	if phase in [Phase.VOL, Phase.MUR, Phase.BASCULE, Phase.RELEVE, Phase.PORTE]:
 		_s_ecraser(FORCE_BASCULE)
 
 
@@ -168,6 +202,10 @@ func avancer(delta: float) -> bool:
 	temps += delta
 	tenu = maxf(tenu - delta, 0.0)
 	match phase:
+		Phase.PORTE:
+			_tenir_la_pose()
+			if temps > ATTENTE_PORTE:
+				lacher()
 		Phase.BASCULE:
 			_basculer(clampf(temps / DUREE_BASCULE, 0.0, 1.0))
 			if temps >= DUREE_BASCULE:
@@ -213,6 +251,7 @@ func heurter_un_mur() -> void:
 # Tout de suite debout, à sa place (son vol est arrêté net, ou sa chute est finie).
 func remettre_debout() -> void:
 	phase = Phase.FINIE
+	_vrille = 0.0
 	_angle = 0.0
 	_flanc = 0.0
 	_levee = 0.0
@@ -292,6 +331,7 @@ func _glisser_du_mur(t: float) -> void:
 
 
 func _s_ecraser(force: float) -> void:
+	_vrille = 0.0
 	_angle = _angle_vise
 	_flanc = _flanc_vise
 	_levee = 0.0
@@ -335,6 +375,8 @@ func _mourir_en_route() -> void:
 		duree_vol = reste
 		hauteur *= 0.4
 		_finir_sa_mort_en_vol()
+	elif phase == Phase.PORTE:
+		lacher()
 	elif phase != Phase.MUR and not _finit_couche():
 		# Couché : l'animation de sa mort part de la position debout, le pivot l'y ramène.
 		_entrer(Phase.RELEVE)
@@ -388,7 +430,7 @@ func _poser() -> void:
 	# L'axe de côté : tourner autour fait basculer le haut du corps vers « sens ».
 	var axe_monde := Vector3.UP.cross(sens)
 	var axe := (ennemi.global_transform.basis.inverse() * axe_monde).normalized()
-	var base := Basis(axe, _angle) * Basis(Vector3.BACK, _flanc)
+	var base := Basis(Vector3.UP, _vrille) * Basis(axe, _angle) * Basis(Vector3.BACK, _flanc)
 	var centre := Vector3(0.0, _milieu, 0.0)
 	var haut := _levee + (_milieu_couche - _milieu) * _couche
 	_pivot.transform = Transform3D(base, centre + Vector3.UP * haut - base * centre)

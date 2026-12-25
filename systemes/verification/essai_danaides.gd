@@ -55,7 +55,7 @@ static func _la_traversee(photographe: Node) -> void:
 		await photographe._images(40)
 		var apres := joueur.global_position - cible.global_position
 		print("ESSAI traversée, ", ennemi, " : dégâts ",
-			snappedf(vie - cible.points_de_vie.actuels, 0.1), " (attendu 29,5), à ",
+			snappedf(vie - cible.points_de_vie.actuels, 0.1), " (attendu 19,5), à ",
 			snappedf(apres.length(), 0.01), " m, devant lui ", avant.dot(apres) > 0.0,
 			", touchable pendant ", touchable, ", ", EssaiNouveautes._heros(joueur))
 	await EssaiNouveautes._place(photographe, "epee")

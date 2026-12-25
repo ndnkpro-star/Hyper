@@ -86,6 +86,11 @@ func tour_du_heros() -> float:
 	return 0.0
 
 
+# Le modèle du héros tourne comme une toupie (radians ; TAU = un tour complet). 0 = droit.
+func vrille_du_heros() -> float:
+	return 0.0
+
+
 func _quand_frappe_lancee(_attaque: Attaque, _partie: int, _numero: int) -> void:
 	# (Seulement la technique du coup EN COURS : l'ancienne peut attendre d'être libérée.)
 	if combat != null and combat.technique == self:

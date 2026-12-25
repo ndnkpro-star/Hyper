@@ -31,6 +31,11 @@ static func tout(photographe: Node) -> void:
 		await EssaiDanaides.tout(photographe)
 		PhotosRessenti.ecrire_tout()
 		return
+	# « --reglages --lotus » : le lot du 25/12/2026 (étapes 551 à 555).
+	if OS.get_cmdline_user_args().has("--lotus"):
+		await EssaiLotus.tout(photographe)
+		PhotosRessenti.ecrire_tout()
+		return
 	photographe.get_window().size = LARGE
 	await photographe._images(20)
 	await _les_bonds(photographe)
@@ -112,16 +117,16 @@ static func _la_grace(photographe: Node) -> void:
 		snappedf(joueur.combat.recharge_speciale, 0.1), " s, ", EssaiNouveautes._heros(joueur))
 
 
-# La Toupie céleste : 3 m, 1 s sur place (ennemis en l'air), puis le retour ; et contre un boss.
+# La Toupie céleste : 9 m, 1 s sur place (ennemis en l'air), puis le retour ; et contre un boss.
 static func _la_toupie(photographe: Node) -> void:
 	await EssaiNouveautes._place(photographe, "jet")
 	var joueur: Joueur = photographe.joueur
-	var depart := Vector3(-1.6, 0.0, 0.8)
+	var depart := Vector3(-5.6, 0.0, 1.8)
 	photographe._placer_le_heros(depart, depart + PROFIL)
-	var dedans: Ennemi = photographe._poser("squelette", depart + PROFIL * 3.3, 20.0)
-	var bord: Ennemi = photographe._poser("squelette", depart + PROFIL * 3.0 + Vector3(0.4, 0.0, 1.3),
+	var dedans: Ennemi = photographe._poser("squelette", depart + PROFIL * 9.2, 20.0)
+	var bord: Ennemi = photographe._poser("squelette", depart + PROFIL * 8.9 + Vector3(0.4, 0.0, 1.3),
 		20.0)
-	var loin: Ennemi = photographe._poser("squelette", depart + PROFIL * 5.6, 20.0)
+	var loin: Ennemi = photographe._poser("squelette", depart + PROFIL * 11.5, 20.0)
 	await photographe._images(40)
 	var vies: Array[float] = []
 	for ennemi: Ennemi in [dedans, bord, loin]:

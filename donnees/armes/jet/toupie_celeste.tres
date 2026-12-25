@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Toupie céleste"
-description = "S'arrête à 3 m et tourne 1 s : ennemis en l'air. Puis revient."
+description = "S'arrête à 9 m et tourne 1 s : ennemis en l'air. Puis revient."
 degats = 7.8
 recul = 1.5
 portee = 1.0
@@ -17,7 +17,7 @@ duree_recuperation = 0.34
 avancee = 0.0
 facteur_deplacement = 0.3
 vitesse_projectile = 14.0
-portee_projectile = 2.2
+portee_projectile = 8.3
 rayon_explosion = 0.0
 nombre_projectiles = 1
 ecart_projectiles = 0.0

@@ -17,6 +17,10 @@
 [ext_resource type="Script" uid="uid://d2nslux2r5fay" path="res://systemes/combat/speciale_arme.gd" id="15_speciale"]
 [ext_resource type="Resource" uid="uid://8rioxkjpg0b7" path="res://donnees/armes/taijutsu/prise_de_lutte.tres" id="16_prise"]
 [ext_resource type="Resource" uid="uid://b7qku616f4vb1" path="res://donnees/armes/taijutsu/poursuite_lunaire.tres" id="17_poursuite"]
+[ext_resource type="Resource" uid="uid://wkysryyny2m1" path="res://donnees/armes/taijutsu/poing_eclair.tres" id="18_poing_eclair"]
+[ext_resource type="Resource" uid="uid://da28sxeaivo5o" path="res://donnees/armes/taijutsu/dragon_levant.tres" id="19_dragon"]
+[ext_resource type="Resource" uid="uid://c51myfhkqfx1j" path="res://donnees/armes/taijutsu/bicyclette.tres" id="20_bicyclette"]
+[ext_resource type="Resource" uid="uid://d30coaybuhv4w" path="res://donnees/armes/taijutsu/lotus.tres" id="21_lotus"]
 
 [sub_resource type="Resource" id="Coup_double_jab"]
 script = ExtResource("3_coup_deblocable")
@@ -67,6 +71,21 @@ utilisations_requises = 450
 script = ExtResource("3_coup_deblocable")
 attaque = ExtResource("14_ricochet")
 utilisations_requises = 600
+
+[sub_resource type="Resource" id="Coup_poing_eclair"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("18_poing_eclair")
+utilisations_requises = 750
+
+[sub_resource type="Resource" id="Coup_dragon"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("19_dragon")
+utilisations_requises = 900
+
+[sub_resource type="Resource" id="Coup_bicyclette"]
+script = ExtResource("3_coup_deblocable")
+attaque = ExtResource("20_bicyclette")
+utilisations_requises = 1100
 
 [sub_resource type="Resource" id="Resource_poing_final"]
 script = ExtResource("1_attaque")
@@ -132,7 +151,7 @@ nom = "Taijutsu"
 description = "À mains nues : poings et pieds rapides, rafale de coups (appui long), marque de rappel."
 identifiant = "taijutsu"
 combo = Array[ExtResource("1_attaque")]([ExtResource("4_double_jab"), ExtResource("5_balayage"), ExtResource("9_paume")])
-coups = Array[ExtResource("3_coup_deblocable")]([SubResource("Coup_double_jab"), SubResource("Coup_balayage"), SubResource("Coup_paume"), SubResource("Coup_uppercut"), SubResource("Coup_poing_canon"), SubResource("Coup_crochet"), SubResource("Coup_salto"), SubResource("Coup_retourne"), SubResource("Coup_pied_volant"), SubResource("Coup_ricochet")])
+coups = Array[ExtResource("3_coup_deblocable")]([SubResource("Coup_double_jab"), SubResource("Coup_balayage"), SubResource("Coup_paume"), SubResource("Coup_uppercut"), SubResource("Coup_poing_canon"), SubResource("Coup_crochet"), SubResource("Coup_salto"), SubResource("Coup_retourne"), SubResource("Coup_pied_volant"), SubResource("Coup_ricochet"), SubResource("Coup_poing_eclair"), SubResource("Coup_dragon"), SubResource("Coup_bicyclette")])
 delai_enchainement = 0.6
 attaque_chargee = SubResource("Resource_rafale")
 duree_charge = 0.35
@@ -140,6 +159,6 @@ attaque_speciale = SubResource("Resource_marque")
 recharge_speciale = 6.0
 icone_speciale = "🌀"
 description_speciale = "1er appui : pose une marque au sol. 2e appui : te téléporte dessus (recharge 6 s)."
-speciales = Array[ExtResource("15_speciale")]([ExtResource("16_prise"), ExtResource("17_poursuite")])
+speciales = Array[ExtResource("15_speciale")]([ExtResource("16_prise"), ExtResource("17_poursuite"), ExtResource("21_lotus")])
 taille_lame = Vector3(0.16, 0.16, 0.45)
 couleur_lame = Color(1, 0.85, 0.5, 1)

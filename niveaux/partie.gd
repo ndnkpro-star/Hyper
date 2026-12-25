@@ -86,6 +86,10 @@ const DUREE_OUVERTURE_MONDE: float = 0.4
 ## Doxe (donnees/salles/antichambre.tres). Pas d'ennemis ; elle ne compte pas dans les salles.
 ## Vide = on entre tout de suite dans le donjon.
 @export var type_antichambre: TypeSalle
+## La salle qui vient TOUJOURS juste avant le boss de chaque monde (étape 553, demande du
+## 25/12/2026) : le Repos des Danaïdes. Elle est en plus : elle ne compte pas dans les salles.
+## Vide = on passe directement au boss.
+@export var type_avant_boss: TypeSalle
 ## Les mondes à part (étape 471 ; Jeu.MONDES_A_PART : l'Horlogerie, puis le Cirque) : avec ce nombre
 ## de salles parfaites dans la partie, ils viennent juste après le boss du monde en cours (jamais en
 ## coop). Pour essayer : mets 1 ici, le temps du test.
@@ -232,6 +236,8 @@ func _entrer_dans_monde(index: int) -> void:
 	sources.append_array([scene_coffre_midas, scene_maudit, scene_shopper, scene_marche_noir])
 	sources.append_array(types_speciaux)
 	sources.append_array(evenements)
+	if type_avant_boss != null:
+		sources.append(type_avant_boss)
 	if index == 0 and type_antichambre != null:
 		sources.append(type_antichambre)
 	if hud != null:
@@ -318,8 +324,9 @@ func _modeles_du_monde() -> Array[DescriptionModele]:
 
 
 func _entrer_dans_salle(type: TypeSalle) -> void:
-	# L'antichambre ne compte pas : la 1re salle du donjon reste la « salle 1 ».
-	var compte := type != type_antichambre
+	# L'antichambre ne compte pas : la 1re salle du donjon reste la « salle 1 ». La salle de repos
+	# avant le boss non plus : elle est en plus, et ne rend pas les ennemis plus forts.
+	var compte := type != type_antichambre and type != type_avant_boss
 	if compte:
 		numero_salle += 1
 	type_actuel = type
@@ -405,6 +412,8 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 func _titre_salle() -> String:
 	if type_actuel == type_antichambre:
 		return "%s, avant %s" % [type_actuel.nom, monde.nom]
+	if type_actuel == type_avant_boss:
+		return "%s · %s, avant le boss" % [monde.nom, type_actuel.nom]
 	if type_actuel == monde.type_boss:
 		return "%s : %s !" % [monde.nom, type_actuel.nom]
 	var titre := "%s · Salle %d / %d · %s" % [
@@ -500,12 +509,17 @@ func _quand_salle_terminee() -> void:
 	_ouvrir_les_portes_suivantes()
 
 
-# Quels types derrière les portes ? Le boss à la fin du monde (ou la fin du monde, s'il n'a pas
-# encore de boss), sinon 2 salles au hasard (avec parfois une salle spéciale ou la Loterie).
+# Quels types derrière les portes ? À la fin du monde, le Repos des Danaïdes, puis le boss (ou la
+# fin du monde, s'il n'a pas encore de boss) ; sinon 2 salles au hasard (avec parfois une salle
+# spéciale ou la Loterie).
 func _ouvrir_les_portes_suivantes() -> void:
 	var types: Array[TypeSalle] = []
 	var fin_du_monde := numero_salle >= monde.nombre_salles
-	if fin_du_monde and monde.type_boss != null:
+	if fin_du_monde and monde.type_boss != null and type_avant_boss != null \
+			and type_actuel != type_avant_boss:
+		types.append(type_avant_boss)
+		_afficher("Salle terminée ! Repose-toi avant le boss : %s." % type_avant_boss.nom)
+	elif fin_du_monde and monde.type_boss != null:
 		types.append(monde.type_boss)
 		_afficher("Salle terminée ! %s t'attend." % monde.type_boss.nom)
 	elif not fin_du_monde:
@@ -594,7 +608,7 @@ func _donner_l_or_de_fin_de_salle() -> void:
 	hud.annoncer("+%d 🪙" % type_actuel.or_fin_de_salle, COULEUR_OR_FIN_DE_SALLE)
 
 
-# Les salles spéciales (coffre-fort de Midas, Parieur, Danaïdes...) remplacent parfois une porte,
+# Les salles spéciales (coffre-fort de Midas, Parieur...) remplacent parfois une porte,
 # chacune avec sa chance (« Chance Speciale »). Jamais la porte du boss (pas appelée alors).
 func _ajouter_salles_speciales(types: Array[TypeSalle]) -> void:
 	var place := types.size() - 1

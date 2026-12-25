@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ObjetCendre" format=3 uid="uid://di8h5gfbvrroc"]
+
+[ext_resource type="Script" uid="uid://bkgdghtaygd37" path="res://systemes/objets/objet_cendre.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+part_par_ennemi = 0.01
+part_par_boss = 0.05
+prix = 100
+nom = "Cendre de grâce"
+description = "Chaque ennemi tué par ta spéciale : +1 % de dégâts pour ta spéciale jusqu'à la fin de la partie (+5 % pour un boss, rien pour une invocation)."
+couleur = Color(0.95, 0.88, 0.65, 1)
+icone = "⚱"

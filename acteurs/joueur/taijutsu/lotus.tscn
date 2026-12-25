@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dhffmddq05ieo"]
+
+[ext_resource type="Script" uid="uid://b152vh3jvjaay" path="res://acteurs/joueur/taijutsu/technique_lotus.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://cvpm354m0iabl" path="res://acteurs/effets/sorts/fumee_substitution.tscn" id="2_fumee"]
+[ext_resource type="PackedScene" uid="uid://ctgv2edbxhfll" path="res://acteurs/effets/sorts/lancer_sort.tscn" id="3_eclat"]
+[ext_resource type="PackedScene" uid="uid://s5ts5b4w47k6" path="res://acteurs/effets/sorts/trace_vrille.tscn" id="4_spirale"]
+[ext_resource type="PackedScene" uid="uid://cb5i64ohbjmby" path="res://acteurs/effets/sorts/impact_lotus.tscn" id="5_impact"]
+[ext_resource type="PackedScene" uid="uid://bhrm1kysi4n0j" path="res://acteurs/effets/sorts/impact_chute.tscn" id="6_sol"]
+
+[node name="Lotus" type="Node3D"]
+script = ExtResource("1_script")
+scene_disparition = ExtResource("2_fumee")
+scene_apparition = ExtResource("3_eclat")
+scene_spirale = ExtResource("4_spirale")
+scene_impact = ExtResource("5_impact")
+scene_sol = ExtResource("6_sol")

@@ -442,12 +442,12 @@ func arreter_action() -> void:
 # Un angle NÉGATIF le fait tourner vers l'arrière (le saut périlleux du Parchemin explosif) ;
 # « levee » : il est soulevé d'autant de mètres (un saut).
 # en_boule = faux : il garde sa taille (ex. la chute à plat ventre d'une poussée, étape 295).
-func pivoter_en_avant(
-	angle: float, hauteur: float, levee: float = 0.0, en_boule: bool = true
-) -> void:
+# « vrille » : il tourne aussi comme une toupie, autour de son propre axe (étape 554).
+func pivoter_en_avant(angle: float, hauteur: float, levee: float = 0.0,
+		en_boule: bool = true, vrille: float = 0.0) -> void:
 	if instance_modele == null:
 		return
-	if is_zero_approx(angle) and is_zero_approx(levee):
+	if is_zero_approx(angle) and is_zero_approx(levee) and is_zero_approx(vrille):
 		instance_modele.transform = Transform3D.IDENTITY
 		return
 	# Le modèle regarde vers +Z dans son fichier (demi_tour) : « vers l'avant » = tourner
@@ -455,7 +455,8 @@ func pivoter_en_avant(
 	var sens := 1.0 if description.demi_tour else -1.0
 	# sin(angle / 2) : 0 au début, 1 au milieu du tour, 0 à la fin (absf : dans les deux sens).
 	var taille := lerpf(1.0, TAILLE_EN_BOULE, absf(sin(angle / 2.0))) if en_boule else 1.0
-	var base := Basis(Vector3.RIGHT, angle * sens).scaled(Vector3.ONE * taille)
+	var base := (Basis(Vector3.RIGHT, angle * sens) * Basis(Vector3.UP, vrille)).scaled(
+		Vector3.ONE * taille)
 	# Le point autour duquel il tourne, dans l'espace de ce nœud (qui a déjà l'échelle du modèle).
 	var echelle := maxf(description.echelle, 0.01)
 	var pivot := Vector3(0.0, hauteur / echelle, 0.0)

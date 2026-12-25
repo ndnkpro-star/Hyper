@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://wkysryyny2m1"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://ct3rqyek2lr0j" path="res://acteurs/joueur/taijutsu/poing_eclair.tscn" id="2_technique"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Poing éclair"
+description = "Un pas, un poing : l'ennemi s'envole."
+degats = 18.0
+recul = 1.0
+portee = 1.9
+angle = 70.0
+duree_preparation = 0.13
+duree_active = 0.12
+duree_recuperation = 0.28
+avancee = 0.9
+facteur_deplacement = 0.2
+couleur = Color(0.5, 0.72, 1, 1)
+geste = 8
+animation = "Taijutsu_Poing_Eclair"
+scene_technique = ExtResource("2_technique")

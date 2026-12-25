@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://c51myfhkqfx1j"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://byvjps3r138fu" path="res://acteurs/joueur/taijutsu/bicyclette.tscn" id="2_technique"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Bicyclette"
+description = "Saute (5 m) : 6 coups de pied en vélo."
+degats = 5.0
+recul = 0.0
+portee = 0.0
+angle = 0.0
+duree_preparation = 0.08
+duree_active = 1.3
+duree_recuperation = 0.18
+avancee = 0.0
+facteur_deplacement = 0.0
+couleur = Color(1, 0.8, 0.45, 1)
+geste = 9
+animation = ""
+scene_technique = ExtResource("2_technique")

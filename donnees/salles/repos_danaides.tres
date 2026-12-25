@@ -13,4 +13,3 @@ plans = Array[PackedScene]([ExtResource("2_salle_danaides")])
 scene_pnj = ExtResource("3_repos")
 avec_shopper = true
 poids = 0.0
-chance_speciale = 0.05

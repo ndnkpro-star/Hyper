@@ -60,6 +60,9 @@ const META_RAYON: StringName = &"rayon_cible"
 ## Si plus grand que 0 : la zone est un RECTANGLE de cette largeur (m) devant le personnage,
 ## profond de « portee » mètres (au lieu d'un arc). Ex. la morsure du loup-garou.
 @export var largeur_rectangle: float = 0.0
+## Avec un rectangle : si plus grand que 0, le coup touche AUSSI tout autour du personnage, sur ce
+## rayon (m) : un peu derrière et sur les côtés (étape 551, le Fend-terre de l'épée).
+@export var rayon_autour: float = 0.0
 
 @export_group("Rythme (en secondes)")
 ## L'élan avant le coup : c'est ce qui permet à l'adversaire de le voir venir.
@@ -355,7 +358,9 @@ func trouver_cibles(lanceur: Node3D, direction: Vector3, groupe: StringName,
 			var en_avant := vers_cible.dot(devant)
 			var de_cote := absf(vers_cible.dot(droite))
 			var dedans := en_avant >= -rayon_cible and en_avant <= portee_zone + rayon_cible
-			if dedans and de_cote <= largeur_zone / 2.0 + rayon_cible:
+			var tout_pres := rayon_autour > 0.0 \
+				and vers_cible.length() <= rayon_autour * echelle + rayon_cible
+			if tout_pres or (dedans and de_cote <= largeur_zone / 2.0 + rayon_cible):
 				resultat.append(cible)
 			continue
 		var distance := vers_cible.length()

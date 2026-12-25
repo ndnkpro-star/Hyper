@@ -6,12 +6,13 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Fend-terre"
-description = "Salto, 4 m devant. Brise les boucliers."
-degats = 42.0
+description = "Salto, 4 m devant et tout près. Brise les boucliers."
+degats = 62.0
 recul = 4.0
 portee = 4.6
 angle = 40.0
 largeur_rectangle = 1.8
+rayon_autour = 1.7
 brise_boucliers = true
 duree_preparation = 0.5
 duree_active = 0.12

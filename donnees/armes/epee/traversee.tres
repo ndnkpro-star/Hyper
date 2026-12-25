@@ -7,7 +7,7 @@
 script = ExtResource("1_script")
 nom = "Traversée"
 description = "Roulade invincible jusque devant l'ennemi, puis frappe."
-degats = 29.5
+degats = 19.5
 recul = 6.0
 portee = 2.2
 angle = 140.0

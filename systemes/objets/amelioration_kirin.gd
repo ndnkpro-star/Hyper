@@ -3,7 +3,7 @@
 # puis à l'étape 255). Les orbes d'eau du joueur s'envolent et s'accumulent dans un énorme
 # NUAGE NOIR au-dessus de lui, qui grossit avec chaque orbe. Deux temps :
 # 1. Il SE CHARGE : il ne pleut pas encore ; toutes les « orbes_par_eclair » orbes (5), il lance
-#    un ÉCLAIR classique (30 dégâts + 1 charge de foudre) sur l'ennemi le plus proche du joueur.
+#    un ÉCLAIR classique (60 dégâts + 1 charge de foudre) sur l'ennemi le plus proche du joueur.
 # 2. PLEIN (35 orbes ; Kirin 2 : 50), il PLEUT pendant « duree_pluie » secondes (35 ; Kirin 2 :
 #    50) : le joueur est soigné toutes les 2 s, et toutes les 5 s le nuage FOUDROIE (un gros
 #    éclair bleu dans une large zone). Puis il se dissipe.
@@ -26,7 +26,7 @@ extends Amelioration
 @export_group("Les éclairs (pendant qu'il se charge)")
 ## Un éclair toutes les ... orbes reçues.
 @export var orbes_par_eclair: int = 5
-## L'attaque de l'éclair (donnees/attaques/eclair.tres : 30 dégâts, la foudre).
+## L'attaque de l'éclair (donnees/attaques/eclair_kirin.tres : 60 dégâts, la foudre).
 @export var attaque_eclair: Attaque
 
 @export_group("La pluie (une fois plein)")
@@ -41,7 +41,7 @@ extends Amelioration
 ## L'attaque d'un foudroiement (donnees/attaques/foudroiement.tres : la foudre, sans recul).
 @export var attaque_foudroiement: Attaque
 ## Dégâts de chaque foudroiement (remplacent ceux de l'attaque).
-@export var degats_foudroiement: float = 100.0
+@export var degats_foudroiement: float = 200.0
 ## Rayon (m) de la zone touchée autour du point où tombe l'éclair.
 @export var rayon_foudroiement: float = 3.5
 

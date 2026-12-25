@@ -288,6 +288,29 @@ static func tenir_a_terre(cible: Ennemi, secondes: float) -> void:
 	cible.statuts.appliquer(STATUT_PROJETE, null, null, 1, en_plus)
 
 
+## Le héros porte cet ennemi dans les airs (le Lotus, étape 555) : à rappeler à chaque pas, voir
+## ChuteProjetee.porter. L'ennemi reste sur place : seul son dessin monte.
+static func porter(cible: Ennemi, vers: Vector3, levee: float, angle: float,
+		vrille: float) -> void:
+	if not is_instance_valid(cible) or cible.etat == Ennemi.Etat.MORT:
+		return
+	var noeud := _noeud_de(cible)
+	if noeud.chute == null:
+		noeud.chute = ChuteProjetee.new(cible)
+	cible.recul = Vector3.ZERO
+	noeud.chute.porter(vers, levee, angle, vrille)
+	noeud.set_physics_process(true)
+
+
+## Lâché en plein vol, il retombe.
+static func lacher(cible: Variant) -> void:
+	if not is_instance_valid(cible):
+		return
+	var noeud := (cible as Ennemi).get_node_or_null(NOM_NOEUD) as ProjectionEnnemi
+	if noeud != null and noeud.chute != null:
+		noeud.chute.lacher()
+
+
 ## Plaqué au sol, même en plein vol.
 static func plaquer(cible: Ennemi) -> void:
 	if not is_instance_valid(cible):

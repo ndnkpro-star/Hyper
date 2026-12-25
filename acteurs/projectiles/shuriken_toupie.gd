@@ -1,7 +1,7 @@
 # shuriken_toupie.gd
 # La « Toupie céleste », un coup de l'arme de jet (étape 534, demande du 24/12/2026) : un grand
-# shuriken qui part 3 m plus loin, S'ARRÊTE et tourne sur place pendant 1 s, puis revient vers le
-# joueur. (Son vol est réglé à 2,2 m : il naît déjà à 0,7 m devant le joueur.)
+# shuriken qui part 9 m plus loin (3 m avant l'étape 551), S'ARRÊTE et tourne sur place pendant
+# 1 s, puis revient vers le joueur. (Son vol est réglé à 8,3 m : il naît à 0,7 m devant lui.)
 # - Pendant qu'il tourne sur place, son souffle met EN L'AIR chaque ennemi qu'il touche (statut
 #   « En l'air », 1 s : l'ennemi n'agit plus et prend 25 % de dégâts en plus). Les boss et
 #   mini-boss restent au sol (simple coup), sauf s'ils sont étourdis.

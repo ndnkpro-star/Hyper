@@ -536,6 +536,7 @@ func _traverser_les_mondes() -> void:
 			if a_visiter.size() < SALLES_PAR_MONDE - 1:
 				a_visiter.append(type)
 		if monde.get("type_boss") != null:
+			await _verifier_le_repos(partie, monde)
 			a_visiter.append(monde.get("type_boss"))
 		else:
 			_verifier_la_fin_sans_boss(partie, monde)
@@ -596,6 +597,24 @@ func _ajouter_les_jumeaux(partie: Node) -> void:
 			liste.insert(liste.find(monde) + 1, load(jumeau))
 			printerr("VERIF jumeau de ", monde.get("nom"), " : ", jumeau)
 	partie.set("mondes", liste)
+
+
+# Le Repos des Danaïdes (étape 553), toujours juste avant le boss : la dernière salle d'un monde n'a
+# qu'une porte, vers lui ; lui n'a qu'une porte, vers le boss ; et il ne compte pas dans les salles.
+func _verifier_le_repos(partie: Node, monde: Resource) -> void:
+	var numero: int = partie.get("numero_salle")
+	var traversees: int = partie.get("salles_traversees")
+	partie.set("numero_salle", monde.get("nombre_salles"))
+	partie.call("retirer_portes")
+	partie.call("_ouvrir_les_portes_suivantes")
+	var fin := str(_textes_des_portes(partie))
+	partie.call("_changer_de_salle", partie.get("type_avant_boss"))
+	await _attendre_le_changement(partie)
+	await _attendre(1.0)
+	var salles_en_plus := int(partie.get("salles_traversees")) - traversees
+	printerr("VERIF repos avant le boss de ", monde.get("nom"), " : porte ", fin, ", puis ",
+		_textes_des_portes(partie), ", salles comptées en plus : ", salles_en_plus)
+	partie.set("numero_salle", numero)
 
 
 # La dernière salle d'un monde qui n'a pas encore de boss (aucun en ce moment) : le portail du monde

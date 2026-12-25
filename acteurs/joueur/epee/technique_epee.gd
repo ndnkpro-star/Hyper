@@ -3,7 +3,8 @@
 # qui sait dessiner la TRACE de la lame (TraceLame) devant le héros.
 # Les autres scripts de ce dossier : technique_bond (Coup bondissant, Fend-terre), technique_croix
 # (X), technique_harpon (Harpon de lame), technique_assaut (Assaut aérien), technique_grace (Coup de
-# grâce, la spéciale). La Demi-lune n'a besoin que de cette base.
+# grâce, la spéciale). La Demi-lune n'a besoin que de cette base. Les coups du Taijutsu qui laissent
+# une trace de lumière s'en servent aussi (étape 554 : Poing éclair, Dragon levant, Bicyclette).
 class_name TechniqueEpee
 extends TechniqueCoup
 
@@ -59,3 +60,12 @@ func animer_sans_l_atelier(nom: String, geste: Attaque.Geste, duree: float) -> v
 	var modele := joueur.modele_anime
 	if modele != null and not modele.a_l_animation(attaque.animation):
 		jouer_animation(nom, geste, duree)
+
+
+# Pareil pour tout un coup : l'animation « nom » touche au moment où le coup touche.
+func animer_le_coup_sans_l_atelier(nom: String, geste: Attaque.Geste) -> void:
+	if joueur.modele_anime == null:
+		return
+	var moment := attaque.duree_preparation + attaque.duree_active / 2.0
+	var part := joueur.modele_anime.description.moment_du_coup
+	animer_sans_l_atelier(nom, geste, moment / part / combat.vitesse_du_coup())

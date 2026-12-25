@@ -692,27 +692,30 @@ func _animer_modele(delta: float, teinte: Color) -> void:
 	# (un bond du Taijutsu, étape 417).
 	var levee_pilote := pilote.hauteur_du_heros() if is_instance_valid(pilote) else 0.0
 	var tour := 0.0
+	var vrille := 0.0
 	if is_instance_valid(combat.technique):
 		levee_pilote = maxf(levee_pilote, combat.technique.hauteur_du_heros())
 		# (Un salto : sauf si l'animation de l'atelier 3D le fait déjà.)
 		if not modele_anime.a_l_animation(combat.technique.attaque.animation):
 			tour = combat.technique.tour_du_heros()
+			vrille = combat.technique.vrille_du_heros()
 	# Projeté par une poussée (étape 295) : penché en arrière en vol, puis la chute à plat ventre.
 	if projection != null:
 		projection.poser(modele_anime)
 	elif saut >= 0.0:
 		var levee := sin(PI * saut) * HAUTEUR_SAUT_PERILLEUX
 		modele_anime.pivoter_en_avant(-TAU * saut, HAUTEUR_PIVOT_ROULADE, levee)
-	elif levee_pilote > 0.0 or tour > 0.0:
-		var pivot := HAUTEUR_PIVOT_ROULADE if tour > 0.0 else 0.0
+	elif levee_pilote > 0.0 or tour != 0.0 or vrille != 0.0:
+		var pivot := HAUTEUR_PIVOT_ROULADE if tour != 0.0 else 0.0
 		modele_anime.pivoter_en_avant(tour, pivot, levee_pilote,
-			tour <= 0.0 or combat.technique.tour_en_boule)
+			tour == 0.0 or combat.technique.tour_en_boule, vrille)
 	# Avec Souplesse : une vraie roulade, un tour complet vers l'avant autour de la taille.
 	elif roulade.roulade_complete:
 		modele_anime.pivoter_en_avant(TAU * roulade.avancee(), HAUTEUR_PIVOT_ROULADE)
 	elif sautait:
 		modele_anime.pivoter_en_avant(0.0, 0.0)
-	sautait = saut >= 0.0 or levee_pilote > 0.0 or tour > 0.0 or projection != null
+	sautait = saut >= 0.0 or levee_pilote > 0.0 or tour != 0.0 or vrille != 0.0 \
+		or projection != null
 	if temps_flash > 0.0:
 		modele_anime.voiler(Color(COULEUR_BLESSE, 0.55))
 	elif combat.en_ombre:

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="SpecialeArme" format=3 uid="uid://d30coaybuhv4w"]
+
+[ext_resource type="Script" uid="uid://d2nslux2r5fay" path="res://systemes/combat/speciale_arme.gd" id="1_speciale"]
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="2_attaque"]
+[ext_resource type="PackedScene" uid="uid://dhffmddq05ieo" path="res://acteurs/joueur/taijutsu/lotus.tscn" id="3_technique"]
+
+[sub_resource type="Resource" id="Attaque_lotus"]
+script = ExtResource("2_attaque")
+nom = "Lotus"
+description = "Tête la première avec un ennemi en l'air."
+degats = 185.0
+recul = 0.0
+portee = 0.0
+angle = 0.0
+duree_preparation = 0.12
+duree_active = 1.3
+duree_recuperation = 0.15
+avancee = 0.0
+facteur_deplacement = 0.0
+geste = 7
+scene_technique = ExtResource("3_technique")
+couleur = Color(1, 0.5, 0.72, 1)
+
+[resource]
+script = ExtResource("1_speciale")
+icone = "🪷"
+description = "Te téléporte sur un ennemi en l'air et plonge avec lui, tête la première (185). L'onde de choc blesse (60) et projette les autres."
+attaque = SubResource("Attaque_lotus")
+recharge = 8.0

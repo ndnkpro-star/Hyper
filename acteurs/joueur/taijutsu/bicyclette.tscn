@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://byvjps3r138fu"]
+
+[ext_resource type="Script" uid="uid://cqdvlufropwoa" path="res://acteurs/joueur/taijutsu/technique_bicyclette.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://d0wbo8wvte246" path="res://donnees/statuts/en_l_air.tres" id="2_statut"]
+[ext_resource type="PackedScene" uid="uid://s5ts5b4w47k6" path="res://acteurs/effets/sorts/trace_vrille.tscn" id="3_trace"]
+[ext_resource type="PackedScene" uid="uid://ctgv2edbxhfll" path="res://acteurs/effets/sorts/lancer_sort.tscn" id="4_impact"]
+
+[node name="Bicyclette" type="Node3D"]
+script = ExtResource("1_script")
+statut = ExtResource("2_statut")
+scene_impact = ExtResource("4_impact")
+scene_trace = ExtResource("3_trace")
+taille_trace = 0.62
+hauteur_trace = 1.75
+avance_trace = 0.75
+inclinaison = 15.0
