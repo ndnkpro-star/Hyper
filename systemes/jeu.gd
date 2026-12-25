@@ -114,6 +114,8 @@ func _changer_de_scene(chemin: String) -> void:
 	rideau.fermer_tout_de_suite(true)
 	for _i in IMAGES_AVANT_CHANGEMENT:
 		await get_tree().process_frame
+	# On lâche les programmes de la puce graphique gardés pour l'ancien lieu (étape 556).
+	GardeMateriaux.changer_de_lieu("")
 	# Remplace toute la scène actuelle par une autre.
 	get_tree().change_scene_to_file(chemin)
 	for _i in IMAGES_APRES_CHANGEMENT:

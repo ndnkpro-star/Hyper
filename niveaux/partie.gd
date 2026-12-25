@@ -209,6 +209,8 @@ func _entrer_dans_monde(index: int) -> void:
 	await get_tree().process_frame
 	index_monde = index
 	monde = mondes[index]
+	# Les programmes de la puce graphique : ceux de ce monde, et plus ceux de l'ancien (étape 556).
+	GardeMateriaux.changer_de_lieu(monde.nom)
 	numero_salle = 0
 	# La Loterie sera proposée à la fin d'une salle tirée au hasard (pas la dernière avant le boss).
 	loterie_visitee = false

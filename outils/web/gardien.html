@@ -87,7 +87,7 @@
 	// --- 3. La boîte noire ---
 	var evenements = []; // [moment (ms), texte] : les 60 derniers.
 	var rythmes = [];    // Par seconde : [images, la plus longue (ms)] ; les 12 dernières.
-	var puce = { programmes: 0, images: 0, formes: 0, nom: "", derniere_fabrication: 0 };
+	var puce = { programmes: 0, fabriques: 0, images: 0, formes: 0, nom: "", derniere_fabrication: 0 };
 	var derniere_image = performance.now(), images = 0, pire = 0, debut_seconde = derniere_image;
 	function evenement(texte) {
 		evenements.push([performance.now(), String(texte).slice(0, 300)]);
@@ -127,11 +127,30 @@
 		}
 		compter("createTexture", "images", 1); compter("deleteTexture", "images", -1);
 		compter("createBuffer", "formes", 1); compter("deleteBuffer", "formes", -1);
-		var relier = gl.linkProgram;
+		// Un programme se fabrique à partir de deux textes (les « shaders », environ 100 000 lettres à eux
+		// deux). Godot les garde toute la partie, alors qu'ils ne servent plus à rien une fois le programme
+		// fait, et Safari en garde deux copies chacun. On les rend tout de suite (étape 556).
+		var relier = gl.linkProgram, attacher = gl.attachShader, effacer = gl.deleteProgram;
+		gl.attachShader = function (programme, shader) {
+			(programme.hyper_shaders = programme.hyper_shaders || []).push(shader);
+			return attacher.call(gl, programme, shader);
+		};
 		gl.linkProgram = function (programme) {
 			puce.programmes += 1;
-			evenement("(programme n° " + puce.programmes + " fabriqué)");
-			return relier.call(gl, programme);
+			puce.fabriques += 1;
+			evenement("(programme n° " + puce.fabriques + " fabriqué)");
+			relier.call(gl, programme);
+			// (S'il est raté, on garde tout : Godot veut lire l'erreur.)
+			if (!gl.getProgramParameter(programme, gl.LINK_STATUS)) { return; }
+			(programme.hyper_shaders || []).forEach(function (shader) {
+				gl.detachShader(programme, shader);
+				gl.deleteShader(shader);
+			});
+			programme.hyper_shaders = null;
+		};
+		gl.deleteProgram = function (programme) {
+			if (programme) { puce.programmes -= 1; }
+			return effacer.call(gl, programme);
 		};
 		return gl;
 	};
@@ -142,7 +161,7 @@
 			"image figée depuis " + Math.round(maintenant - derniere_image) + " ms ; "
 			+ (images + 1) + " images depuis " + Math.round(maintenant - debut_seconde) + " ms",
 			"rythme (images/s, pire en ms) : " + rythmes.map(function (r) { return r.join("/"); }).join(" "),
-			"puce : " + puce.programmes + " programmes, " + puce.images + " images, " + puce.formes
+			"puce : " + puce.programmes + " programmes (" + puce.fabriques + " fabriqués), " + puce.images + " images, " + puce.formes
 			+ " formes, premier coin " + (puce.premier_coin ? "oui" : "non") + " ; écran " + toile.width + "x" + toile.height + ", finesse "
 			+ window.devicePixelRatio + ", qualité " + (window.hyper_qualite || "?"),
 			navigator.userAgent];

@@ -15,6 +15,8 @@ var arrives: Dictionary = {}
 var partis: Dictionary = {}
 var coups: PackedStringArray = PackedStringArray()
 var attente: float = 0.0
+# Le jeu était-il arrêté (un dialogue, un écran de choix, le menu Pause) ?
+var en_pause: bool = false
 
 
 func _ready() -> void:
@@ -25,6 +27,9 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	attente -= delta
+	if get_tree().paused != en_pause:
+		en_pause = get_tree().paused
+		PageWeb.noter_evenement("PAUSE" if en_pause else "REPRISE")
 	if attente > 0.0 or (arrives.is_empty() and partis.is_empty() and coups.is_empty()):
 		return
 	attente = INTERVALLE

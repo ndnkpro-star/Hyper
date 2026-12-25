@@ -14,12 +14,24 @@
 # que la copie existe, Godot garde le shader : il n'est fabriqué qu'une seule fois.
 # (Ces copies ne sont jamais dessinées : elles prennent très peu de place.)
 #
-# Étape 211 : le PRÉCHAUFFAGE. Chaque sorte de matériau vue est aussi notée dans un fichier
-# (user://materiaux_vus.json), sous forme de « recette » (ses réglages). Au lancement suivant,
-# on refait un matériau de chaque recette ; puis, à l'entrée d'un monde, derrière l'écran
-# « Chargement », prechauffer() dessine une fois chaque sorte devant la caméra : les shaders
-# sont fabriqués à l'abri des regards, au lieu de figer le jeu en pleine action.
+# Étape 211 : le PRÉCHAUFFAGE. Chaque sorte de matériau vue est aussi notée dans un fichier, sous
+# forme de « recette » (ses réglages). À la visite suivante, on refait un matériau de chaque
+# recette ; puis, derrière l'écran « Chargement », prechauffer() dessine une fois chaque sorte
+# devant la caméra : les shaders sont fabriqués à l'abri des regards, au lieu de figer le jeu en
+# pleine action.
+#
+# Étape 556 (l'image coupée des iPhone) : cette liste ne faisait que GROSSIR. Elle gardait toutes
+# les sortes vues depuis toujours, dans tous les mondes et toutes les versions du jeu, et on les
+# préparait toutes à chaque partie : 570 programmes sur le téléphone de la personne, contre 340 sur
+# un appareil neuf (celui de nos essais). Maintenant :
+# - les recettes sont rangées PAR LIEU, et oubliées à chaque mise à jour du jeu ;
+# - changer_de_lieu() rend les programmes de l'ancien monde ;
+# - une sorte n'est dessinée que comme elle sert : seule, ou en nombre (particules, décor).
 extends Node
+
+## Comment un matériau sert : sur une forme seule, ou sur beaucoup de copies à la fois (MultiMesh,
+## particules). Godot en fait deux programmes différents. (Des « bits » : 3 = les deux.)
+enum Usage { SEUL = 1, EN_NOMBRE = 2 }
 
 # Les réglages d'un BaseMaterial3D qui changent son shader (voir MaterialKey dans le code
 # de Godot, scene/resources/material.h). La couleur, les images, les nombres n'en font pas
@@ -35,8 +47,13 @@ const REGLAGES_DU_SHADER: Array[String] = [
 # Au-delà de ce nombre de matériaux déjà examinés, on oublie la liste (elle se refait).
 const MATERIAUX_VUS_MAX: int = 5000
 # Le fichier des recettes, et le délai (s) avant de l'écrire après une nouvelle sorte de matériau.
-const FICHIER_RECETTES: String = "user://materiaux_vus.json"
+# (L'ancien fichier, qui grossissait sans fin, est effacé.)
+const FICHIER_RECETTES: String = "user://materiaux_par_lieu.json"
+const ANCIEN_FICHIER: String = "user://materiaux_vus.json"
 const DELAI_SAUVEGARDE: float = 3.0
+## Au plus ce nombre de recettes gardées pour un lieu.
+const RECETTES_PAR_LIEU: int = 120
+const NOTES: String = "res://donnees/mises_a_jour.tres"
 # Le préchauffage : la distance (m) devant la caméra, l'écart entre les 2 groupes de formes
 # (l'un sans lampe, l'autre près d'une petite lampe), la taille des formes, la portée de la lampe.
 const DISTANCE_PRECHAUFFAGE: float = 3.0
@@ -53,9 +70,13 @@ var vus: Dictionary = {}
 # Les objets 3D arrivés pendant cette image, examinés à la fin de l'image (après leur _ready,
 # qui leur donne souvent leurs matériaux).
 var a_examiner: Array[Node] = []
-# La recette de chaque sorte (clé -> réglages), écrite dans FICHIER_RECETTES.
+# Comment chaque sorte gardée sert (clé -> Usage).
+var usages: Dictionary = {}
+# Le lieu où on est (le nom d'un monde ; vide = un lieu sans préchauffage, comme le hub).
+var lieu: String = ""
+# Les recettes de chaque lieu (lieu -> { clé -> réglages }), écrites dans FICHIER_RECETTES.
 var recettes: Dictionary = {}
-# Les sortes déjà dessinées par prechauffer() pendant cette séance (clé -> vrai).
+# Les sortes déjà dessinées par prechauffer() dans ce lieu (clé -> Usage).
 var prechauffees: Dictionary = {}
 var sauvegarde_prevue: bool = false
 
@@ -66,6 +87,30 @@ func _ready() -> void:
 	# node_added : le signal de l'arbre de scène émis pour CHAQUE nœud qui arrive dans le jeu.
 	get_tree().node_added.connect(_quand_noeud_ajoute)
 	_charger_recettes()
+
+
+# On arrive ailleurs (étape 556) : on lâche toutes les copies de l'ancien lieu. Godot jette
+# alors les programmes dont plus rien ne se sert : la puce graphique ne garde jamais ceux de tous
+# les mondes à la fois. À appeler AVANT de construire le nouveau lieu.
+# « nom » : le nom du monde (on y retrouve ses recettes), ou rien pour un lieu où on ne prépare
+# rien (le hub).
+func changer_de_lieu(nom: String) -> void:
+	if nom == lieu:
+		return
+	lieu = nom
+	gardes.clear()
+	usages.clear()
+	prechauffees.clear()
+	vus.clear()
+	if lieu.is_empty():
+		return
+	# Les recettes de ce lieu : on refait un matériau de chacune, qui réécrit la sienne.
+	var connues := (recettes.get(lieu, {}) as Dictionary).values()
+	recettes[lieu] = {}
+	for recette: Dictionary in connues:
+		var materiau := _materiau_de_recette(recette)
+		if materiau != null:
+			_garder_un(materiau, int(recette.get("usage", Usage.SEUL)))
 
 
 # Le préchauffage (à faire derrière un écran noir) : fabrique ces modèles 3D (ceux des
@@ -114,15 +159,17 @@ func prechauffer(
 		# À la fin de cette image, le gardien examine les nouveaux objets (voir _examiner).
 		await get_tree().process_frame
 		a_dessiner = _sortes_pas_prechauffees()
-	# 2. Une petite forme par sorte de matériau, dans chaque groupe : une simple, et une
-	# « multiple » (MultiMesh, comme les particules et le décor : encore une autre version).
+	# 2. Une petite forme par sorte de matériau, dans chaque groupe : une simple, ou une « multiple »
+	# (MultiMesh, comme les particules et le décor : encore une autre version), selon la façon dont
+	# elle sert.
 	var carre := QuadMesh.new()
 	carre.size = Vector2.ONE * TAILLE_FORME
 	for cle in a_dessiner:
 		var materiau := gardes[cle] as Material
+		var usage := int(usages[cle]) & ~int(prechauffees.get(cle, 0))
 		for groupe in [groupe_a, groupe_b]:
-			_poser_formes(groupe as Node3D, carre, materiau)
-		prechauffees[cle] = true
+			_poser_formes(groupe as Node3D, carre, materiau, usage)
+		prechauffees[cle] = usages[cle]
 	# 3. On laisse le jeu dessiner 2 images (c'est là que les shaders sont fabriqués), puis
 	# on retire tout.
 	await get_tree().process_frame
@@ -134,13 +181,13 @@ func prechauffer(
 # Garde une copie de ce matériau s'il est d'une sorte encore jamais vue (et de ses
 # « passes suivantes », comme le contour du style toon). À appeler pour un matériau donné
 # plus tard à un objet (ex. le voile blanc du flash d'un ennemi touché).
-func garder(materiau: Material) -> void:
+func garder(materiau: Material, usage: int = Usage.SEUL) -> void:
 	# Une passe suivante dessine le même objet une 2e fois (ex. le contour) : on la suit aussi.
 	# (Au plus 4, au cas où des matériaux se suivraient en boucle.)
 	var tours := 0
 	while materiau != null and tours < 4:
 		tours += 1
-		_garder_un(materiau)
+		_garder_un(materiau, usage)
 		materiau = materiau.next_pass
 
 
@@ -149,53 +196,60 @@ func garder(materiau: Material) -> void:
 # leurs projectiles... On LIT seulement les fichiers (rien n'apparaît dans le jeu) : les
 # matériaux rangés dans les scènes (particules des effets, projectiles...) sont gardés.
 func garder_depuis(sources: Array[Resource]) -> void:
-	# Une pile : on prend la dernière ressource, et on y ajoute celles qu'elle cite.
-	var a_lire: Array[Resource] = []
-	a_lire.append_array(sources)
+	# Une pile de [ressource, Usage] : on prend la dernière, et on y ajoute celles qu'elle cite.
+	var a_lire: Array[Array] = []
+	for source in sources:
+		a_lire.append([source, Usage.SEUL])
 	var vues: Dictionary = {}
 	while not a_lire.is_empty() and vues.size() < RESSOURCES_LUES_MAX:
-		var ressource: Resource = a_lire.pop_back()
-		if ressource == null or vues.has(ressource.get_instance_id()):
+		var place: Array = a_lire.pop_back()
+		var ressource := place[0] as Resource
+		var usage := int(place[1])
+		# (Une matière déjà vue sur une forme seule est relue si elle sert aussi en nombre.)
+		if ressource == null or int(vues.get(ressource.get_instance_id(), 0)) & usage:
 			continue
-		vues[ressource.get_instance_id()] = true
+		vues[ressource.get_instance_id()] = int(vues.get(ressource.get_instance_id(), 0)) | usage
 		if ressource is Material:
-			garder(ressource as Material)
+			garder(ressource as Material, usage)
 		elif ressource is Mesh:
 			var forme := ressource as Mesh
 			for index in forme.get_surface_count():
-				garder(forme.surface_get_material(index))
+				garder(forme.surface_get_material(index), usage)
 		elif ressource is PackedScene:
 			_lire_scene(ressource as PackedScene, a_lire)
 		elif ressource.get_script() != null:
 			# Une de nos ressources (Monde, Attaque, Sort, Bonus...) : on lit ses réglages.
 			for propriete in ressource.get_property_list():
 				if int(propriete["usage"]) & PROPERTY_USAGE_STORAGE:
-					_empiler(ressource.get(str(propriete["name"])), a_lire)
+					_empiler(ressource.get(str(propriete["name"])), a_lire, Usage.SEUL)
 
 
 # Lit une scène SANS la fabriquer : son « état » (SceneState) donne les réglages de chaque
 # nœud tels qu'ils sont écrits dans le fichier.
-func _lire_scene(scene: PackedScene, a_lire: Array[Resource]) -> void:
+func _lire_scene(scene: PackedScene, a_lire: Array[Array]) -> void:
 	var etat := scene.get_state()
 	for noeud in etat.get_node_count():
 		# Un nœud qui est lui-même une scène (une scène dans la scène).
-		_empiler(etat.get_node_instance(noeud), a_lire)
+		_empiler(etat.get_node_instance(noeud), a_lire, Usage.SEUL)
+		var usage := Usage.SEUL
+		if etat.get_node_type(noeud) in [&"CPUParticles3D", &"MultiMeshInstance3D"]:
+			usage = Usage.EN_NOMBRE
 		for index in etat.get_node_property_count(noeud):
-			_empiler(etat.get_node_property_value(noeud, index), a_lire)
+			_empiler(etat.get_node_property_value(noeud, index), a_lire, usage)
 
 
 # Ajoute à la pile les ressources contenues dans cette valeur (seule ou dans une liste).
-func _empiler(valeur: Variant, a_lire: Array[Resource]) -> void:
+func _empiler(valeur: Variant, a_lire: Array[Array], usage: int) -> void:
 	if valeur is Resource:
-		a_lire.append(valeur as Resource)
+		a_lire.append([valeur, usage])
 	elif valeur is Array:
 		for element: Variant in valeur:
 			if element is Resource:
-				a_lire.append(element as Resource)
+				a_lire.append([element, usage])
 	elif valeur is Dictionary:
 		for element: Variant in (valeur as Dictionary).values():
 			if element is Resource:
-				a_lire.append(element as Resource)
+				a_lire.append([element, usage])
 
 
 # Garde une copie des matériaux de tous les objets 3D sous ce nœud (lui compris).
@@ -210,38 +264,42 @@ func garder_tout(noeud: Node) -> void:
 func _sortes_pas_prechauffees() -> Array[String]:
 	var liste: Array[String] = []
 	for cle: String in gardes:
-		if not prechauffees.has(cle):
+		if int(usages[cle]) & ~int(prechauffees.get(cle, 0)):
 			liste.append(cle)
 	return liste
 
 
-func _point(parent: Node3D, lieu: Vector3) -> Node3D:
+func _point(parent: Node3D, place: Vector3) -> Node3D:
 	var point := Node3D.new()
 	parent.add_child(point)
-	point.position = lieu
+	point.position = place
 	return point
 
 
-# Une forme simple et une forme « multiple » (1 exemplaire) avec ce matériau.
-func _poser_formes(groupe: Node3D, carre: QuadMesh, materiau: Material) -> void:
+# Une forme simple et/ou une forme « multiple » (1 exemplaire) avec ce matériau.
+func _poser_formes(groupe: Node3D, carre: QuadMesh, materiau: Material, usage: int) -> void:
 	# Un shader de ShaderMaterial peut être fait pour la 2D : on ne le dessine pas en 3D.
 	if materiau is ShaderMaterial:
 		var shader := (materiau as ShaderMaterial).shader
 		if shader == null or shader.get_mode() != Shader.MODE_SPATIAL:
 			return
-	var simple := MeshInstance3D.new()
-	simple.mesh = carre
-	simple.material_override = materiau
-	groupe.add_child(simple)
-	var multiple := MultiMesh.new()
-	multiple.transform_format = MultiMesh.TRANSFORM_3D
-	multiple.use_colors = true
-	multiple.mesh = carre
-	multiple.instance_count = 1
-	var dessin_multiple := MultiMeshInstance3D.new()
-	dessin_multiple.multimesh = multiple
-	dessin_multiple.material_override = materiau
-	groupe.add_child(dessin_multiple)
+	var formes: Array[GeometryInstance3D] = []
+	if usage & Usage.SEUL:
+		var simple := MeshInstance3D.new()
+		simple.mesh = carre
+		formes.append(simple)
+	if usage & Usage.EN_NOMBRE:
+		var multiple := MultiMesh.new()
+		multiple.transform_format = MultiMesh.TRANSFORM_3D
+		multiple.use_colors = true
+		multiple.mesh = carre
+		multiple.instance_count = 1
+		var dessin_multiple := MultiMeshInstance3D.new()
+		dessin_multiple.multimesh = multiple
+		formes.append(dessin_multiple)
+	for forme in formes:
+		forme.material_override = materiau
+		groupe.add_child(forme)
 
 
 func _quand_noeud_ajoute(noeud: Node) -> void:
@@ -269,14 +327,17 @@ func _examiner() -> void:
 # Tous les matériaux qu'un objet 3D peut dessiner : celui qui remplace tout (override),
 # celui posé par-dessus (overlay), et ceux de sa forme (mesh).
 func _garder_materiaux_de(objet: GeometryInstance3D) -> void:
-	garder(objet.material_override)
-	garder(objet.material_overlay)
+	var usage := Usage.SEUL
+	if objet is CPUParticles3D or objet is MultiMeshInstance3D:
+		usage = Usage.EN_NOMBRE
+	garder(objet.material_override, usage)
+	garder(objet.material_overlay, usage)
 	var forme: Mesh = null
 	if objet is MeshInstance3D:
 		var instance := objet as MeshInstance3D
 		forme = instance.mesh
 		for index in instance.get_surface_override_material_count():
-			garder(instance.get_surface_override_material(index))
+			garder(instance.get_surface_override_material(index), usage)
 	elif objet is CPUParticles3D:
 		forme = (objet as CPUParticles3D).mesh
 	elif objet is MultiMeshInstance3D:
@@ -285,18 +346,22 @@ func _garder_materiaux_de(objet: GeometryInstance3D) -> void:
 			forme = multi.mesh
 	if forme != null:
 		for index in forme.get_surface_count():
-			garder(forme.surface_get_material(index))
+			garder(forme.surface_get_material(index), usage)
 
 
-func _garder_un(materiau: Material) -> void:
+func _garder_un(materiau: Material, usage: int) -> void:
 	var numero := materiau.get_instance_id()
-	if vus.has(numero):
+	if int(vus.get(numero, 0)) & usage:
 		return
 	if vus.size() > MATERIAUX_VUS_MAX:
 		vus.clear()
-	vus[numero] = true
+	vus[numero] = int(vus.get(numero, 0)) | usage
 	var cle := _cle(materiau)
-	if cle.is_empty() or gardes.has(cle):
+	if cle.is_empty() or int(usages.get(cle, 0)) & usage:
+		return
+	usages[cle] = int(usages.get(cle, 0)) | usage
+	_noter_la_recette(cle, materiau)
+	if gardes.has(cle):
 		return
 	var copie: Material = null
 	if materiau is ShaderMaterial:
@@ -312,11 +377,26 @@ func _garder_un(materiau: Material) -> void:
 	# accroche la copie à son shader (sinon Godot le ferait plus tard).
 	copie.get_rid()
 	gardes[cle] = copie
-	# La recette, notée dans le fichier (un peu plus tard, une fois pour plusieurs).
+
+
+# La recette de cette sorte, notée dans le fichier (un peu plus tard, une fois pour plusieurs), dans
+# le tiroir du lieu où on est.
+func _noter_la_recette(cle: String, materiau: Material) -> void:
+	if lieu.is_empty():
+		return
+	if not recettes.has(lieu):
+		recettes[lieu] = {}
+	var tiroir := recettes[lieu] as Dictionary
+	if not tiroir.has(cle) and tiroir.size() >= RECETTES_PAR_LIEU:
+		return
 	var recette := _recette(materiau)
-	if not recette.is_empty():
-		recettes[cle] = recette
-		_prevoir_sauvegarde()
+	if recette.is_empty():
+		return
+	recette["usage"] = usages[cle]
+	if tiroir.has(cle) and int((tiroir[cle] as Dictionary).get("usage", 0)) == int(usages[cle]):
+		return
+	tiroir[cle] = recette
+	_prevoir_sauvegarde()
 
 
 # La « clé » d'un matériau : un texte identique pour deux matériaux qui partagent le
@@ -418,24 +498,35 @@ func _regler(base: BaseMaterial3D, reglage: String, valeur: Variant) -> void:
 		base.set(reglage, valeur)
 
 
+# Le fichier d'une autre version du jeu ne sert plus à rien : on recommence une liste neuve.
 func _charger_recettes() -> void:
+	if FileAccess.file_exists(ANCIEN_FICHIER):
+		DirAccess.remove_absolute(ANCIEN_FICHIER)
 	if not FileAccess.file_exists(FICHIER_RECETTES):
 		return
 	var donnees: Variant = JSON.parse_string(FileAccess.get_file_as_string(FICHIER_RECETTES))
-	if not donnees is Dictionary:
+	if not donnees is Dictionary or int((donnees as Dictionary).get("version", -1)) != _version():
 		return
-	for recette: Variant in (donnees as Dictionary).values():
-		if not recette is Dictionary:
+	var lieux: Variant = (donnees as Dictionary).get("lieux")
+	if not lieux is Dictionary:
+		return
+	for nom: String in lieux:
+		if not (lieux as Dictionary)[nom] is Dictionary:
 			continue
-		var materiau := _materiau_de_recette(recette as Dictionary)
-		if materiau == null:
-			continue
-		var cle := _cle(materiau)
-		if cle.is_empty() or gardes.has(cle):
-			continue
-		materiau.get_rid()
-		gardes[cle] = materiau
-		recettes[cle] = recette
+		# Les clés sont refaites : celle d'un shader change à chaque lancement.
+		var tiroir: Dictionary = {}
+		for recette: Variant in ((lieux as Dictionary)[nom] as Dictionary).values():
+			if recette is Dictionary:
+				tiroir[str(tiroir.size())] = recette
+		recettes[nom] = tiroir
+
+
+# Le numéro de la dernière mise à jour du jeu.
+func _version() -> int:
+	var notes := load(NOTES) as NotesMisesAJour
+	if notes == null or notes.mises_a_jour.is_empty():
+		return 0
+	return notes.mises_a_jour.back().numero
 
 
 func _prevoir_sauvegarde() -> void:
@@ -452,5 +543,5 @@ func _sauvegarder() -> void:
 	if fichier == null:
 		return
 	# JSON.stringify : transforme le dictionnaire en texte (format JSON).
-	fichier.store_string(JSON.stringify(recettes))
+	fichier.store_string(JSON.stringify({"version": _version(), "lieux": recettes}))
 	fichier.close()

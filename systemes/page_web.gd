@@ -32,6 +32,8 @@ static func noter(etat: String) -> void:
 	if OS.has_feature("web"):
 		# JSON.stringify : le texte devient une phrase que JavaScript sait lire (avec ses « " »).
 		JavaScriptBridge.eval("window.hyper_etat = %s;" % JSON.stringify(etat))
+		# (Les sortes de matériaux gardées : chacune coûte environ 8 programmes, étape 556.)
+		noter_evenement("LIEU %s (%d sortes)" % [etat, GardeMateriaux.gardes.size()])
 
 
 # La boîte noire (étape 550) : ce qui vient de se passer. La page garde les dernières secondes.
