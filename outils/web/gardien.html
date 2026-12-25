@@ -3,9 +3,12 @@
      plus tard (onglet rouvert après une coupure). Au démarrage, la page demande donc au site le
      numéro de la dernière version (version.txt, jamais gardé en copie) ; si elle est vieille, elle
      va chercher la nouvelle, à une adresse que le navigateur ne connaît pas encore (« ?v=... »).
-  2. La coupure de l'image : quand le téléphone reprend la mémoire graphique (« WebGL context
+  2. La coupure de l'image : quand la puce graphique du téléphone s'arrête (« WebGL context
      lost »), le jeu ne peut plus rien dessiner. Au lieu du message en anglais, un panneau explique
-     ce qui s'est passé et relance le jeu. Chaque coupure est notée (lue par etat_page.gd). -->
+     ce qui s'est passé et relance le jeu. Chaque coupure est notée (lue par page_web.gd).
+  3. La boîte noire (étape 550) : la page garde les dernières secondes du jeu (ce qui arrive,
+     donné par boite_noire.gd, le rythme des images, les programmes de la puce fabriqués). Après
+     une coupure, « Copier le rapport » donne tout cela en texte. Rien n'est envoyé nulle part. -->
 <style>
 #gardien { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center;
 	justify-content: center; background: #07070bf2; padding: 24px;
@@ -16,6 +19,8 @@
 #gardien p { margin: 0 0 14px; font-size: 17px; line-height: 1.45; }
 #gardien button { font: inherit; font-size: 19px; padding: 13px 26px; color: #1a1408;
 	background: #e8c477; border: 0; border-radius: 10px; }
+#gardien button ~ button { font-size: 16px; padding: 10px 18px; margin-top: 12px; color: #e8c477;
+	background: transparent; border: 1px solid #c9a35a; }
 #gardien small { display: block; margin-top: 16px; font-size: 13px; color: #9c9484; }
 </style>
 <script>
@@ -70,23 +75,86 @@
 			else { window.localStorage.setItem(cle, JSON.stringify(valeur)); }
 		} catch (erreur) { /* mémoire du navigateur fermée (navigation privée) : tant pis */ }
 	}
-	function noter(sorte, etat, version, minutes) {
+	function noter(sorte, etat, version, minutes, rapport) {
 		var liste = lire(CLE_COUPURES);
 		if (!Array.isArray(liste)) { liste = []; }
 		liste.push({ date: new Date().toLocaleString("fr-FR"), sorte: sorte, etat: String(etat || ""),
-			version: version, minutes: minutes });
+			version: version, minutes: minutes, rapport: rapport || "" });
 		ecrire(CLE_COUPURES, liste.slice(-8));
 	}
 	function minutes() { return Math.round((Date.now() - debut) / 60000); }
 
+	// --- 3. La boîte noire ---
+	var evenements = []; // [moment (ms), texte] : les 60 derniers.
+	var rythmes = [];    // Par seconde : [images, la plus longue (ms)] ; les 12 dernières.
+	var puce = { programmes: 0, images: 0, formes: 0, nom: "", derniere_fabrication: 0 };
+	var derniere_image = performance.now(), images = 0, pire = 0, debut_seconde = derniere_image;
+	function evenement(texte) {
+		evenements.push([performance.now(), String(texte).slice(0, 300)]);
+		if (evenements.length > 60) { evenements.shift(); }
+	}
+	window.hyper_noter = evenement;
+	function chaque_image() {
+		var maintenant = performance.now();
+		images += 1;
+		pire = Math.max(pire, maintenant - derniere_image);
+		derniere_image = maintenant;
+		if (maintenant - debut_seconde >= 1000) {
+			rythmes.push([images, Math.round(pire)]);
+			if (rythmes.length > 12) { rythmes.shift(); }
+			images = 0; pire = 0; debut_seconde = maintenant;
+		}
+		if (!coupee) { window.requestAnimationFrame(chaque_image); }
+	}
+	window.requestAnimationFrame(chaque_image);
+	// Ce que le jeu demande à la puce graphique : on compte, sans rien changer.
+	var obtenir = HTMLCanvasElement.prototype.getContext;
+	HTMLCanvasElement.prototype.getContext = function (sorte, reglages) {
+		var gl = obtenir.call(this, sorte, reglages);
+		if (!gl || !/webgl/.test(sorte) || gl.hyper_suivi) { return gl; }
+		gl.hyper_suivi = true;
+		puce.toile = this;
+		function compter(nom, cle, pas) {
+			var vraie = gl[nom];
+			gl[nom] = function (a) { puce[cle] += pas; return vraie.call(gl, a); };
+		}
+		compter("createTexture", "images", 1); compter("deleteTexture", "images", -1);
+		compter("createBuffer", "formes", 1); compter("deleteBuffer", "formes", -1);
+		var relier = gl.linkProgram;
+		gl.linkProgram = function (programme) {
+			puce.programmes += 1;
+			evenement("(programme n° " + puce.programmes + " fabriqué)");
+			return relier.call(gl, programme);
+		};
+		return gl;
+	};
+	function faire_le_rapport(etat) {
+		var maintenant = performance.now();
+		var toile = puce.toile || {};
+		var lignes = ["HYPER " + VERSION + " · " + etat + " · " + minutes() + " min",
+			"image figée depuis " + Math.round(maintenant - derniere_image) + " ms ; "
+			+ (images + 1) + " images depuis " + Math.round(maintenant - debut_seconde) + " ms",
+			"rythme (images/s, pire en ms) : " + rythmes.map(function (r) { return r.join("/"); }).join(" "),
+			"puce : " + puce.programmes + " programmes, " + puce.images + " images, " + puce.formes
+			+ " formes ; écran " + toile.width + "x" + toile.height + ", finesse "
+			+ window.devicePixelRatio + ", qualité " + (window.hyper_qualite || "?"),
+			navigator.userAgent];
+		evenements.forEach(function (e) {
+			lignes.push("-" + ((maintenant - e[0]) / 1000).toFixed(2) + " s " + e[1]);
+		});
+		return lignes.join("\n");
+	}
+
 	// La dernière fois, le jeu a-t-il disparu d'un coup (page tuée par le téléphone, sans message) ?
 	var avant = lire(CLE_EN_COURS);
-	if (avant && avant.visible) { noter("arret", avant.etat, avant.version, avant.minutes); }
+	if (avant && avant.visible) {
+		noter("arret", avant.etat, avant.version, avant.minutes, avant.rapport);
+	}
 	ecrire(CLE_EN_COURS, null);
 	function suivre() {
 		if (window.hyper_etat && !coupee) {
 			ecrire(CLE_EN_COURS, { etat: window.hyper_etat, version: VERSION, minutes: minutes(),
-				visible: document.visibilityState === "visible" });
+				visible: document.visibilityState === "visible", rapport: faire_le_rapport("arrêt") });
 		}
 	}
 	window.setInterval(suivre, 5000);
@@ -96,18 +164,34 @@
 	});
 	window.addEventListener("pagehide", function () { ecrire(CLE_EN_COURS, null); });
 
-	function montrer(etat) {
+	// Le bouton « Copier le rapport » : par le presse-papiers, sinon le texte s'affiche.
+	function copier(bouton, rapport) {
+		function a_la_main() {
+			var zone = document.createElement("textarea");
+			zone.value = rapport;
+			zone.style.cssText = "width:100%;height:120px;margin-top:12px";
+			bouton.parentNode.appendChild(zone);
+			zone.focus(); zone.select();
+		}
+		if (!navigator.clipboard) { a_la_main(); return; }
+		navigator.clipboard.writeText(rapport).then(function () {
+			bouton.textContent = "Copié : colle-le dans ton message";
+		}).catch(a_la_main);
+	}
+	function montrer(etat, rapport) {
 		var fond = document.createElement("div");
 		fond.id = "gardien";
 		fond.innerHTML = "<div role='alertdialog' aria-labelledby='gardien_titre'>"
 			+ "<h1 id='gardien_titre'>L'image du jeu s'est coupée</h1>"
-			+ "<p>Le téléphone a repris la mémoire graphique du jeu. Ça peut arriver quand il est très "
-			+ "chargé, ou en revenant d'une autre application.</p>"
+			+ "<p>La puce graphique du téléphone s'est arrêtée de dessiner le jeu.</p>"
 			+ "<p>Tes armes, ton Essence et tes exploits sont gardés. La partie en cours est perdue.</p>"
-			+ "<p>Si ça recommence : Pause, Options, qualité «&nbsp;Économe&nbsp;».</p>"
-			+ "<button type='button'>Relancer le jeu</button><small></small></div>";
+			+ "<p>Pour nous aider à trouver pourquoi : copie le rapport et envoie-le.</p>"
+			+ "<button type='button'>Relancer le jeu</button><br>"
+			+ "<button type='button'>Copier le rapport</button><small></small></div>";
 		fond.querySelector("small").textContent = etat;
-		fond.querySelector("button").addEventListener("click", function () {
+		var boutons = fond.querySelectorAll("button");
+		boutons[1].addEventListener("click", function () { copier(boutons[1], rapport); });
+		boutons[0].addEventListener("click", function () {
 			// Toujours la dernière version, à une adresse neuve.
 			lire_la_version().then(function (derniere) { ouvrir(derniere || VERSION); });
 		});
@@ -125,9 +209,11 @@
 		var revenue = !cachee && retour > 0 && Date.now() - retour < 20000;
 		var etat = (window.hyper_etat || "démarrage")
 			+ (cachee ? " · en arrière-plan" : revenue ? " · en revenant sur la page" : "");
-		noter("coupure", etat, VERSION, minutes());
+		var rapport = faire_le_rapport(etat);
+		console.log("COUPURE " + rapport);
+		noter("coupure", etat, VERSION, minutes(), rapport);
 		ecrire(CLE_EN_COURS, null);
-		montrer(etat + " · " + minutes() + " min · version " + VERSION);
+		montrer(etat + " · " + minutes() + " min · version " + VERSION, rapport);
 	}, true);
 	window.hyper_version = VERSION;
 	window.hyper_coupures = function () { return JSON.stringify(lire(CLE_COUPURES) || []); };

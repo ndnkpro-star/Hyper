@@ -2,7 +2,7 @@
 // par GitHub, pour y retrouver la coupure de l'image des iPhone : le moteur de Safari (WebKit), sa
 // traduction vers la puce graphique d'Apple (Metal) et le processus à part qui dessine sont les mêmes.
 //
-//   node essai_safari.js <dossier du jeu exporté> --ou mac|iphone [--minutes 20] -- arguments du jeu
+//   node essai_safari.js <dossier du jeu exporté> --ou mac|iphone|chrome [--minutes 20] -- arguments du jeu
 //
 // La page envoie son journal à ce petit serveur (rien ne sort de la machine). À chaque coupure, on
 // note ce qui se passait, puis la page se relance : on compte combien de fois, et au bout de combien
@@ -57,7 +57,7 @@ function espion() {
 	envoyer("PAGE OUVERTE, " + navigator.userAgent + ", finesse " + window.devicePixelRatio);
 	// Les objets gardés par la carte graphique : un nombre qui monte sans arrêt = une fuite.
 	const comptes = {};
-	let dessins = 0, sommets = 0, gl = null;
+	let dessins = 0, sommets = 0, gl = null, lectures = 0, lectures_ms = 0, toutes = 0;
 	const obtenir = HTMLCanvasElement.prototype.getContext;
 	HTMLCanvasElement.prototype.getContext = function (sorte, options) {
 		const c = obtenir.call(this, sorte, options);
@@ -83,6 +83,15 @@ function espion() {
 			const vraie = c[nom];
 			c[nom] = function (...a) { dessins++; sommets += a[place]; return vraie.apply(c, a); };
 		}
+		// RELIRE la mémoire de la puce fait tout attendre : jamais pendant un combat (étape 550).
+		for (const nom of ["getBufferSubData", "readPixels"]) {
+			const vraie = c[nom];
+			c[nom] = function (...a) {
+				const avant = performance.now();
+				vraie.apply(c, a);
+				lectures++; lectures_ms += performance.now() - avant;
+			};
+		}
 		this.addEventListener("webglcontextlost", () => {
 			envoyer("*** IMAGE COUPÉE *** après " + ((Date.now() - seance) / 1000).toFixed(1)
 				+ " s de séance ; dernière image il y a " + (Date.now() - derniere) + " ms\n      "
@@ -99,6 +108,11 @@ function espion() {
 		derniere = Date.now();
 		images++;
 		pire = Math.max(pire, ecart);
+		if (lectures) {
+			toutes += lectures;
+			envoyer("LECTURES de la puce : " + lectures + " en une image, " + lectures_ms.toFixed(1) + " ms");
+			lectures = 0; lectures_ms = 0;
+		}
 		if (ecart > 700) envoyer("IMAGE LONGUE : " + ecart + " ms");
 		window.requestAnimationFrame(suivre);
 	};
@@ -106,7 +120,7 @@ function espion() {
 	setInterval(() => {
 		envoyer("RYTHME " + (images / 10).toFixed(0) + " images/s, pire " + pire + " ms, "
 			+ (images ? (dessins / images).toFixed(0) : 0) + " dessins et "
-			+ (images ? (sommets / images / 1000).toFixed(0) : 0) + " k sommets par image, "
+			+ (images ? (sommets / images / 1000).toFixed(0) : 0) + " k sommets par image, " + toutes + " lectures, "
 			+ JSON.stringify(comptes) + (gl && gl.isContextLost() ? " CONTEXTE PERDU" : ""));
 		images = 0; pire = 0; dessins = 0; sommets = 0;
 	}, 10000);
@@ -162,6 +176,17 @@ async function safariDuMac(adresse) {
 	await demander("POST", "/session/" + id + "/window/rect", { x: 0, y: 0, width: 600, height: 900 });
 	await demander("POST", "/session/" + id + "/url", { url: adresse });
 	return async () => { await demander("DELETE", "/session/" + id).catch(() => {}); pilote.kill(); };
+}
+
+// Chrome, sur une machine sans carte graphique : il ne se coupe pas, mais il compte (les lectures...).
+async function chrome(adresse) {
+	let outil;
+	try { outil = require("playwright"); } catch (e) { outil = require("playwright-core"); }
+	const navigateur = await outil.chromium.launch({ channel: process.env.CI ? "chrome" : undefined,
+		args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+	const page = await navigateur.newPage({ viewport: { width: 428, height: 926 } });
+	await page.goto(adresse);
+	return async () => { await page.screenshot({ path: "ecran.jpg", type: "jpeg", quality: 60 }); await navigateur.close(); };
 }
 
 // Safari dans un iPhone simulé (le plus récent que la machine connaît).
@@ -220,7 +245,8 @@ function resumer(texte) {
 (async () => {
 	await new Promise(pret => serveur.listen(8123, "127.0.0.1", pret));
 	const adresse = "http://localhost:8123/";
-	const fermer = ou === "iphone" ? await safariDeLIphone(adresse) : await safariDuMac(adresse);
+	const fermer = ou === "iphone" ? await safariDeLIphone(adresse)
+		: ou === "chrome" ? await chrome(adresse) : await safariDuMac(adresse);
 	// Toutes les 2 minutes : la mémoire des processus de Safari.
 	for (let passe = 0; passe < minutes; passe++) {
 		await pause(60000);
@@ -230,6 +256,19 @@ function resumer(texte) {
 	}
 	if (ou === "mac") essayer("screencapture", ["-x", "-t", "jpg", "ecran.jpg"]);
 	await fermer();
+	if (ou !== "chrome") await lireApple();
+	serveur.close();
+	if (fs.existsSync("ecran.jpg")) {
+		if (ou !== "chrome") essayer("sips", ["-Z", "1100", "-s", "formatOptions", "60", "ecran.jpg"]);
+		const texte = fs.readFileSync("ecran.jpg").toString("base64");
+		console.log("CAPTURE_DEBUT ecran");
+		for (let i = 0; i < texte.length; i += 3000) console.log("CAPTURE_LIGNE " + texte.slice(i, i + 3000));
+		console.log("CAPTURE_FIN ecran");
+	}
+	process.stdout.write("Fin de l'essai\n", () => process.exit(0));
+})();
+
+async function lireApple() {
 	await pause(8000);
 	rapports();
 	const depuis = Math.ceil((Date.now() - debut) / 60000) + "m";
@@ -240,13 +279,4 @@ function resumer(texte) {
 	const lignes = systeme.split("\n").filter(l => /error|abort|hang|lost|reset|jetsam|fault|exceed/i.test(l));
 	console.log("JOURNAL DU SYSTÈME : " + lignes.length + " lignes");
 	for (const l of lignes.slice(0, 60).concat(lignes.slice(-60))) console.log("  " + l.slice(0, 400));
-	serveur.close();
-	if (fs.existsSync("ecran.jpg")) {
-		essayer("sips", ["-Z", "1100", "-s", "formatOptions", "60", "ecran.jpg"]);
-		const texte = fs.readFileSync("ecran.jpg").toString("base64");
-		console.log("CAPTURE_DEBUT ecran");
-		for (let i = 0; i < texte.length; i += 3000) console.log("CAPTURE_LIGNE " + texte.slice(i, i + 3000));
-		console.log("CAPTURE_FIN ecran");
-	}
-	process.stdout.write("Fin de l'essai\n", () => process.exit(0));
-})();
+}

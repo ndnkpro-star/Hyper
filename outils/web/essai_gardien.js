@@ -95,14 +95,21 @@ function verifier(quoi, juste, detail) {
 
 	page_servie = () => V2;
 	await ouvrir();
+	await page.evaluate(() => { hyper_noter("COUP Croix"); __gl.linkProgram(__gl.createProgram()); });
 	await page.evaluate(() => __gl.getExtension("WEBGL_lose_context").loseContext());
 	await page.waitForTimeout(400);
 	verifier("coupure : le message en anglais n'apparaît plus", alertes.length === 0, alertes.join());
 	const panneau = await page.locator("#gardien").innerText();
 	verifier("coupure : le panneau explique", /coupée/.test(panneau) && /Monde 2, salle 3/.test(panneau));
 	await page.screenshot({ path: path.join(os.tmpdir(), "gardien.png") });
+	await contexte.grantPermissions(["clipboard-read", "clipboard-write"]);
+	await page.click("text=Copier le rapport");
+	await page.waitForTimeout(200);
+	const rapport = await page.evaluate(() => navigator.clipboard.readText());
+	verifier("le rapport de la boîte noire se copie",
+		/image figée/.test(rapport) && /COUP Croix/.test(rapport) && /programme n° 1/.test(rapport), String.fromCharCode(10) + rapport);
 	pages = 0;
-	await page.click("#gardien button");
+	await page.click("#gardien button >> nth=0");
 	await page.waitForTimeout(900);
 	verifier("le bouton relance le jeu", pages === 1 && await page.locator("#gardien").count() === 0);
 	const liste = JSON.parse(await page.evaluate("hyper_coupures()"));

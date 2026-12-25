@@ -6,7 +6,8 @@
 # Chaque coup est écrit dans le journal (« COMBAT ... ») : si l'image se coupe, on sait ce qui se
 # passait juste avant.
 # Réglages : --monde N (seulement celui-là), --arme epee|jet|taijutsu, --coups harpon_de_lame,croix
-# (seulement ceux-là), --sans sorts,cartes,pivot (pour écarter une piste), --graine N.
+# (seulement ceux-là), --sans sorts,cartes (pour écarter une piste), --graine N, --grace (un Coup
+# de grâce toutes les 2 s : un ennemi tombe, le héros saute dessus).
 extends Node
 
 const ScriptPartie := preload("res://niveaux/partie.gd")
@@ -27,6 +28,7 @@ var sans: PackedStringArray = PackedStringArray()
 var coups_voulus: PackedStringArray = PackedStringArray()
 var temps: float = 0.0
 var temps_action: float = 0.0
+var avant_grace: float = 0.0
 
 
 func _ready() -> void:
@@ -183,6 +185,13 @@ func _piloter(delta: float) -> void:
 	for action in DEPLACEMENTS:
 		Input.action_release(action)
 	if cible == null:
+		return
+	avant_grace -= delta
+	if avant_grace <= 0.0 and "--grace" in OS.get_cmdline_user_args():
+		avant_grace = 2.0
+		joueur.combat.recharge_speciale = 0.0
+		ProjectionEnnemi.faire_tomber(cible as Ennemi, Vector3.FORWARD)
+		Input.action_press(&"attaque_speciale")
 		return
 	var vers := cible.global_position - joueur.global_position
 	vers.y = 0.0

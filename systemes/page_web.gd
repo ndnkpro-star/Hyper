@@ -34,11 +34,18 @@ static func noter(etat: String) -> void:
 		JavaScriptBridge.eval("window.hyper_etat = %s;" % JSON.stringify(etat))
 
 
+# La boîte noire (étape 550) : ce qui vient de se passer. La page garde les dernières secondes.
+static func noter_evenement(texte: String) -> void:
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("window.hyper_noter && window.hyper_noter(%s);" % JSON.stringify(texte))
+
+
 # La finesse de l'écran à ne pas dépasser (étape 544) : 2 points par côté, ou 0 = sans limite.
 # Toujours un nombre entier : sinon la taille de l'image ne tomberait pas juste.
 static func limiter_la_nettete(maximum: int) -> void:
 	if OS.has_feature("web"):
 		JavaScriptBridge.eval(LIMITEUR % maximum)
+		JavaScriptBridge.eval("window.hyper_qualite = %d;" % Options.qualite)
 
 
 # Les dernières coupures (la plus récente à la fin) : { date, sorte, etat, version, minutes }.
@@ -50,6 +57,16 @@ static func coupures() -> Array:
 	)
 	var liste: Variant = JSON.parse_string(str(texte))
 	return liste if liste is Array else []
+
+
+# Le rapport de la dernière coupure, à copier et à envoyer (vide s'il n'y en a pas).
+static func dernier_rapport() -> String:
+	var liste := coupures()
+	liste.reverse()
+	for coupure: Variant in liste:
+		if coupure is Dictionary and not str((coupure as Dictionary).get("rapport", "")).is_empty():
+			return str((coupure as Dictionary)["rapport"])
+	return ""
 
 
 # « 2 coupures de l'image. La dernière : 24/12/2026 14:18, Le Glacier, salle 3 (12 min). »

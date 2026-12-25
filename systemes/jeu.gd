@@ -53,6 +53,9 @@ var changement_en_cours: bool = false
 func _ready() -> void:
 	rideau = Rideau.new()
 	add_child(rideau)
+	# La boîte noire (étape 550) : seulement dans un navigateur.
+	if OS.has_feature("web"):
+		add_child(BoiteNoire.new())
 	# Seulement si le jeu est lancé avec « -- --verifier-decor » (par GitHub, sans écran) :
 	# get_cmdline_user_args() = ce qui suit « -- » dans la commande.
 	var essais: Array[Array] = [

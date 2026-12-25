@@ -48,8 +48,23 @@ func _ready() -> void:
 		note.theme_type_variation = &"Explication"
 		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		add_child(note)
+		_bouton_du_rapport()
 	Options.image_changee.connect(_afficher)
 	_afficher()
+
+
+# Le rapport de la boîte noire (étape 550) : ce qui se passait juste avant la dernière coupure.
+func _bouton_du_rapport() -> void:
+	var rapport := PageWeb.dernier_rapport()
+	if rapport.is_empty():
+		return
+	var bouton := Button.new()
+	bouton.text = "Copier le rapport"
+	bouton.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	bouton.pressed.connect(func() -> void:
+		DisplayServer.clipboard_set(rapport)
+		bouton.text = "Copié !")
+	add_child(bouton)
 
 
 # Une ligne « Luminosité ........ 100 % » : renvoie l'étiquette de la valeur.

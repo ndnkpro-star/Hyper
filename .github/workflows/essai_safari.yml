@@ -14,7 +14,7 @@ on:
         description: "Durée (minutes)"
         default: "20"
       lieux:
-        description: "Où : [\"mac\", \"iphone\"]"
+        description: "Où : [\"mac\", \"iphone\", \"chrome\"]"
         default: "[\"mac\", \"iphone\"]"
       nom:
         description: "Nom de l'essai"
@@ -55,7 +55,7 @@ jobs:
   safari:
     name: Safari (${{ matrix.ou }})
     needs: exporter
-    runs-on: macos-26
+    runs-on: ${{ matrix.ou == 'chrome' && 'ubuntu-latest' || 'macos-26' }}
     timeout-minutes: 75
     strategy:
       fail-fast: false
@@ -75,9 +75,14 @@ jobs:
           MINUTES: ${{ inputs.minutes }}
           OU: ${{ matrix.ou }}
         run: |
-          sw_vers
-          defaults read /Applications/Safari.app/Contents/Info CFBundleShortVersionString
-          sudo safaridriver --enable || true
           mkdir -p "$RUNNER_TEMP/essai" && cd "$RUNNER_TEMP/essai"
-          node "$GITHUB_WORKSPACE/outils/essais/essai_safari.js" "$GITHUB_WORKSPACE/build/web" \
+          if [ "$OU" = "chrome" ]; then
+            npm init -y > /dev/null && npm install --no-audit --no-fund playwright-core@1.56 > /dev/null
+          else
+            sw_vers
+            defaults read /Applications/Safari.app/Contents/Info CFBundleShortVersionString
+            sudo safaridriver --enable || true
+          fi
+          cp "$GITHUB_WORKSPACE/outils/essais/essai_safari.js" .
+          node essai_safari.js "$GITHUB_WORKSPACE/build/web" \
             --ou "$OU" --minutes "$MINUTES" -- $QUOI
