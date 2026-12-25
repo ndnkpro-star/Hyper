@@ -122,7 +122,7 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
 
 - **Coups à débloquer** (utilisations) : Demi-lune 30 (18 dégâts, l'épée passe au-dessus de la tête, **projette** à 3,5 m), Harpon de lame 80
   (14, lancée à **6 m** au bout d'une chaîne, **ramène** l'ennemi touché, voir plus bas), **Fend-terre** 250 (62, saut périlleux avant, entaille de
-  4,6 m dans le sol et 1,7 m tout autour du héros, **brise les boucliers**), **Assaut aérien** 400 (ruée de 2,5 m, 2 coups de pied de 7 qui soulèvent, puis 20 qui **projettent** à
+  4,6 m dans le sol et 2,2 m tout autour du héros, **brise les boucliers**), **Assaut aérien** 400 (ruée de 2,5 m, 2 coups de pied de 7 qui soulèvent, puis 20 qui **projettent** à
   6 m), Onde tranchante 500, Traversée 1000 (19,5, refaite à l'étape 547), Saut en vrille 1100 (2 × 24, bond de 5 m, la 2e frappe **projette** à 6 m). « Fend-terre » et « Assaut aérien » : noms de Claude.
 - **Étape 529 (demande du 24/12/2026)** : le **Harpon de lame** a une priorité invisible : il vise d'abord le **dernier ennemi projeté** par l'arme du
   héros (dans les 2,5 s, à 6 m au plus) ; le héros se tourne vers lui et la lame traverse les autres. **Coup de grâce** plus rapide (0,6 s en tout au
@@ -134,7 +134,7 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
   lancé, il aboutit **toujours** : un ennemi qui se relève, ou debout depuis moins de 0,35 s, retombe sous le héros ; si l'ennemi disparaît, un autre à
   terre prend sa place, sinon la spéciale est rendue. Son plongeon a un **liseré doré**.
 - **Étape 551 (demande du 25/12/2026)** : **Fend-terre** + 20 dégâts (**62**), et il touche aussi **tout près du héros, derrière et sur les côtés**
-  (cercle de 1,7 m, `Attaque.rayon_autour`, dessiné au sol avec le rectangle).
+  (cercle de 2,2 m là où il retombe, `Attaque.rayon_autour`, dessiné au sol avec le rectangle).
 - **Retirés** (demande) : Taille, Coup puissant, Moulinet, Écrasement, Percée, Marque élémentaire, Double entaille, Coup de pommeau, et la spéciale
   **Estoc**. Un joueur qui les avait dans son combo sauvé retrouve le combo de départ.
 - **Coup fort** (`Coup.est_fort()`) : ce qui brise un bouclier = attaque chargée, spéciale, ou un coup avec `Attaque.brise_boucliers` (Fend-terre).

@@ -53,15 +53,13 @@ static func _finir(photographe: Node) -> float:
 	return images / 60.0
 
 
-# Un ennemi derrière, un sur le côté, un au bout devant, un trop loin derrière.
+# Il saute et retombe à 1,5 m de l'ennemi de devant : on mesure autour de cet endroit.
 static func _le_fend_terre(photographe: Node) -> void:
 	await EssaiNouveautes._place(photographe, "epee")
 	var lieu := Vector3(-1.0, 0.0, 0.4)
 	photographe._placer_le_heros(lieu, lieu + PROFIL)
-	var noms: Array[String] = ["devant à 3,6 m", "derrière à 1,4 m", "sur le côté à 1,4 m",
-		"derrière à 2,8 m"]
-	var places: Array[Vector3] = [
-		PROFIL * 3.6, PROFIL * -1.4, COTE * 1.4, PROFIL * -2.8]
+	var places: Array[Vector3] = [PROFIL * 3.6, PROFIL * 0.6 + COTE * 1.1,
+		PROFIL * 2.1 + COTE * 1.9, COTE * -1.3, PROFIL * -1.4]
 	var ennemis: Array[Ennemi] = []
 	for place in places:
 		ennemis.append(photographe._poser("squelette", lieu + place, 40.0))
@@ -73,7 +71,9 @@ static func _le_fend_terre(photographe: Node) -> void:
 	await PhotosRessenti._suivre(photographe, "fend-terre", [26, 34, 40, 48])
 	await photographe._images(50)
 	for i in ennemis.size():
-		print("ESSAI Fend-terre, ", noms[i], " : ",
+		var vers: Vector3 = lieu + places[i] - photographe.joueur.global_position
+		print("ESSAI Fend-terre, à ", snappedf(vers.dot(PROFIL), 0.1), " m devant et ",
+			snappedf(vers.dot(COTE), 0.1), " m de côté : ",
 			snappedf(vies[i] - ennemis[i].points_de_vie.actuels, 0.1))
 
 
