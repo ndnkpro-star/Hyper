@@ -20,8 +20,12 @@ Demande du 25/12/2026 : retrouver, avec ces deux armes, ce que donne le combo de
 | **D.** Retourné, Pied volant, Poing-canon | Poursuite lunaire | 92 % | 17 m |
 | Arme de jet de départ : Deux shurikens, Trois kunai, Shuriken géant | Kunai explosif | 49 % | 6 m |
 | Arme de jet, le meilleur trouvé : Parchemin, Toupie, Danse des ombres | Kunai explosif | 60 % | 4 m |
+| **Après les étapes 563 à 565** : arme de jet, Shuriken explosif (nouveau), Toupie, Danse des ombres | Kunai explosif | **86 %** | 17 m |
+| **Après les étapes 563 à 565** : Taijutsu, Retourné, **Rush**, Uppercut céleste | Lotus | **94 %** | 10 m |
+| **Après les étapes 563 à 565** : Taijutsu, Poing-canon, **Rush**, Dragon levant | Lotus | **94 %** | 7 m |
 
-Ce que ça dit : le Taijutsu a déjà ses combos. L'arme de jet, non : aucun coup ne **rattrape**, aucune spéciale ne **prolonge**, et la Toupie céleste
+Ce que ça disait avant l'étape 563 : le Taijutsu a déjà ses combos. L'arme de jet, non : aucun coup ne **rattrape** (le Shuriken explosif le fait
+maintenant : il ramène l'ennemi), aucune spéciale ne **prolonge**, et la Toupie céleste
 ne met en l'air qu'au bout de ses 9 m (elle traverse l'ennemi visé sans l'arrêter).
 
 ## Arme de jet : idées (thème : le héros vole d'une lame à l'autre)
