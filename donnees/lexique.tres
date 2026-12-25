@@ -1266,7 +1266,7 @@ script = ExtResource("2_entree")
 categorie = "Bonus et objets"
 titre = "Tambour de Raijin"
 icone = "🔄"
-texte = "Objet de FOUDRE (Collectionneuse, 35 Essence). Chaque fois que tu donnes le 3e coup de ton combo, la recharge de ta SPÉCIALE avance de 1 seconde, même si le coup ne touche personne. Avec la Potion, qui se recharge en coups, il en manque un de moins. Raijin, le dieu du tonnerre japonais, fait gronder l'orage en frappant ses tambours."
+texte = "Objet de FOUDRE (Collectionneuse, 35 Essence). Chaque fois que tu donnes le 3e coup de ton combo, la recharge de ta SPÉCIALE avance de 1 seconde, même si le coup ne touche personne. Il faut donc trois coups dans ton combo (chez le maître d'armes). Avec la Potion, qui se recharge en coups, il en manque un de moins. Raijin, le dieu du tonnerre japonais, fait gronder l'orage en frappant ses tambours."
 
 [sub_resource type="Resource" id="Entree_180"]
 script = ExtResource("2_entree")

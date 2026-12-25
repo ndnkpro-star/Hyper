@@ -7,7 +7,7 @@
 # - le Foo fighter : rien ne déplace le héros, rien ne le blesse ;
 # - le Tambour de Raijin : 1 s de recharge en moins à chaque 3e coup ;
 # - la Rouquine : le carré du temps qu'il lui reste, et ses sphères rouges.
-# Avec « --tigre --court » : seulement le Tambour et le Foo fighter.
+# Avec « --tigre --court » : seulement le Tambour.
 class_name EssaiTigre
 extends RefCounted
 
@@ -24,7 +24,6 @@ static func tout(photographe: Node) -> void:
 	await photographe._images(20)
 	if OS.get_cmdline_user_args().has("--court"):
 		await _le_tambour(photographe)
-		await _le_foo_fighter(photographe)
 		return
 	for coup: String in ["taijutsu/rush", "jet/shuriken_explosif", "jet/parchemin_explosif",
 			"jet/danse_des_ombres"]:
@@ -214,9 +213,10 @@ static func _le_foo_fighter(photographe: Node) -> void:
 
 # --- Le Tambour de Raijin -----------------------------------------------------------------------
 
-# Le joueur martèle le bouton d'attaque dans le vide : à chaque 3e coup, 1 s de moins.
+# Le joueur martèle le bouton d'attaque dans le vide : à chaque 3e coup, 1 s de moins. (L'arme de
+# jet : le combo de départ de l'épée n'a que deux coups.)
 static func _le_tambour(photographe: Node) -> void:
-	await EssaiNouveautes._place(photographe, "epee")
+	await EssaiNouveautes._place(photographe, "jet")
 	var joueur: Joueur = photographe.joueur
 	joueur.objets.clear()
 	joueur.appliquer_bonus(TAMBOUR)

@@ -2154,7 +2154,8 @@ héros :
       la chute suivante (chaque boss a les siennes) ; les gouttes lancées pendant ce temps comptent. Une grosse goutte perdue n'est pas perdue : la
       jarre reste pleine.
     - **1 objet** (étape 570, demande du 25/12/2026) : 🔄 **Tambour de Raijin** (Foudre, 90 or, 35 Essence, nom de Claude). Chaque **3e coup du combo**
-      donné (même dans le vide) avance la recharge de la **spéciale** de **1 s**. Potion : 1 coup de moins à donner.
+      donné (même dans le vide) avance la recharge de la **spéciale** de **1 s**. Potion : 1 coup de moins à donner. Un combo
+      de deux coups (l'épée au départ) n'a pas de 3e coup, comme pour le Siphon et la Médaille.
     - **Parchemin explosif** (son explosion) et **Kunai explosif** : **projettent** à 4 m.
     - **Ruée d'orage** : 1 m plus loin (8 m, 9 m au niveau 3), 20 % plus rapide, projection de fin 5 → **7,5 m**.
   - **Barre de BREAK des boss (étape 573, demande du 25/12/2026)** : sous la grande barre de vie, une barre **violette** qui vaut **60 % des PV max** du
