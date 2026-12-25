@@ -12,6 +12,9 @@
 # agrandir un texte, on change son « scale ».
 # Les animations suivent le temps RÉEL (set_ignore_time_scale) : le ralenti (Ressenti) ne les
 # ralentit pas. Tout est construit en code.
+# Étape 562 : quand un menu met le jeu en pause (pause, choix d'une carte), le texte se CACHE : il
+# ne reste plus figé par-dessus. Il revient ensuite. (Une scène qui veut l'afficher pendant la
+# pause, comme la colère d'un boss, lui donne le mode PROCESS_MODE_ALWAYS : il n'est pas concerné.)
 class_name TexteEcran
 extends CanvasLayer
 
@@ -89,6 +92,14 @@ func changer(nouveau: String, couleur: Color = Color.TRANSPARENT) -> void:
 		texte.add_theme_color_override("font_color", couleur)
 	texte.scale = Vector2.ONE * 1.18
 	_animation().tween_property(texte, "scale", Vector2.ONE, 0.18)
+
+
+# Le jeu se met en pause, ou reprend (Godot prévient chaque nœud qui s'arrête avec lui).
+func _notification(quoi: int) -> void:
+	if quoi == NOTIFICATION_PAUSED:
+		visible = false
+	elif quoi == NOTIFICATION_UNPAUSED:
+		visible = true
 
 
 # Le compteur s'efface, puis disparaît.

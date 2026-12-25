@@ -36,6 +36,11 @@ static func tout(photographe: Node) -> void:
 		await EssaiEnLAir.tout(photographe)
 		PhotosRessenti.ecrire_tout()
 		return
+	# « --reglages --combos » : les enchaînements, et les corrections de l'étape 562.
+	if OS.get_cmdline_user_args().has("--combos"):
+		await EssaiCombos.tout(photographe)
+		PhotosRessenti.ecrire_tout()
+		return
 	# « --reglages --lotus » : le lot du 25/12/2026 (étapes 551 à 555).
 	if OS.get_cmdline_user_args().has("--lotus"):
 		await EssaiLotus.tout(photographe)

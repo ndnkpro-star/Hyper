@@ -6,10 +6,10 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Retourné acrobatique"
-description = "Ciseau retourné : projette à 9 m."
+description = "Ciseau retourné : projette à 6 m."
 degats = 22.0
 recul = 0.0
-projection = 9.0
+projection = 6.0
 portee = 2.0
 angle = 70.0
 duree_preparation = 0.22

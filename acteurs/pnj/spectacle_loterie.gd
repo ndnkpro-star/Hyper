@@ -14,12 +14,14 @@ const PART_LUMIERE: float = 0.13
 const ZOOM_DEBOUT: float = 0.8
 const ZOOM_COUCHE: float = 0.72
 const POINT_REGARDE := Vector3(0.0, 1.9, 0.3)
-const DUREE_TITRE: float = 1.5
+const DUREE_TITRE: float = 1.3
 
 var roue: RoueLoterie = null
 var joueur_fige: Joueur = null
 var assombrie: bool = false
 var camera_prise: bool = false
+# Le nom du lot, tant qu'il traverse l'écran.
+var titre: TexteEcran = null
 
 
 # Pose le spectacle à côté de la roue, et le commence.
@@ -51,7 +53,14 @@ func _ready() -> void:
 # Le lot est tombé.
 func annoncer(nom: String, detail: String) -> void:
 	Ressenti.secouer(0.55)
-	TexteEcran.titre(self, nom, detail, StyleVerre.DORE, DUREE_TITRE)
+	titre = TexteEcran.titre(self, nom, detail, StyleVerre.DORE, DUREE_TITRE)
+
+
+# Étape 562 : attend que le nom du lot ait quitté l'écran. (Avant, la fenêtre de choix du Super
+# bingo s'ouvrait 0,3 s trop tôt : elle met le jeu en pause, et le titre restait figé dessus.)
+func attendre_la_fin_du_titre() -> void:
+	while is_instance_valid(titre) and is_inside_tree():
+		await get_tree().process_frame
 
 
 # La salle se rallume, la caméra revient sur le héros, qui peut bouger.

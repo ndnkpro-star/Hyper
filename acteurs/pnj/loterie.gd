@@ -161,13 +161,16 @@ func _quand_choisi(choix: int) -> void:
 	roue.tourner(index)
 	await roue.arretee
 	roue.celebrer(index)
-	spectacle.annoncer(_annonce(lot), str(lot.get("detail", "La Loterie")))
+	# (En coop, le lot est donné tout de suite : pas de grand titre par-dessus la fenêtre de choix.)
+	if not (Reseau.en_coop() and _ouvre_un_choix(lot)):
+		spectacle.annoncer(_annonce(lot), str(lot.get("detail", "La Loterie")))
 	if anime != null:
 		anime.jouer_action("Cheer")
 	# En coop, personne n'est figé : on donne le lot tout de suite (la salle peut changer).
 	if Reseau.en_coop():
 		_donner_lot(lot)
 	await get_tree().create_timer(DUREE_FETE, false).timeout
+	await spectacle.attendre_la_fin_du_titre()
 	spectacle.finir()
 	if not Reseau.en_coop():
 		_donner_lot(lot)
@@ -189,6 +192,11 @@ func _annonce(lot: Dictionary) -> String:
 	if lot["genre"] == Lot.BONUS:
 		return "%s × %d" % [lot["nom"], lot["nombre"]]
 	return str(lot["nom"])
+
+
+# Ce lot ouvre-t-il une fenêtre où l'on choisit des cartes ?
+func _ouvre_un_choix(lot: Dictionary) -> bool:
+	return lot["genre"] == Lot.SUPER_BINGO or lot["genre"] == Lot.NIVEAUX
 
 
 # Le lot tiré : on le donne au joueur.

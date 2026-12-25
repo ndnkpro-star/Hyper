@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Poing-canon"
-description = "Poing d'énergie (6 m) : explose sur 4 m et projette."
+description = "Poing d'énergie (7 m) : explose sur 4 m et projette."
 degats = 70.0
 recul = 5.0
 projection = 4.5
@@ -18,7 +18,7 @@ duree_recuperation = 0.3
 avancee = 0.0
 facteur_deplacement = 0.25
 vitesse_projectile = 22.0
-portee_projectile = 6.0
+portee_projectile = 7.0
 rayon_explosion = 4.0
 perforant = false
 couleur = Color(1, 0.82, 0.4, 1)
