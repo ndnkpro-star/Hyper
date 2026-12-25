@@ -13,10 +13,12 @@ extends Control
 ## - un Boss dans la salle du boss du monde (pas ses invocations), même en coop (miroirs).
 ## Tout est dessiné dans _draw() (étape 494, comme la plaque du héros : une barre fine dans un creux
 ## de verre, le nom en or au-dessus, la part de vie qui reste à droite du nom).
+## Dessous (étape 573), sa BARRE DE BREAK, fine et violette (BarreBreak) : elle se vide avec les
+## dégâts ; à zéro il tombe par terre, et elle se remplit en battant jusqu'à ce qu'il se relève.
 
 const GROUPE: StringName = &"barre_boss"
 const INTERVALLE_RECHERCHE: float = 0.3
-const HAUTEUR: float = 54.0
+const HAUTEUR: float = 66.0
 const LARGEUR_LARGE: float = 460.0
 const HAUT_LARGE: float = 14.0
 ## Grand écran : elle commence au moins ici, pour laisser la place aux carrés des statuts
@@ -32,6 +34,11 @@ const MARGE_ETROIT: float = 16.0
 const MARGE_DROITE_TACTILE: float = 84.0
 const HAUTEUR_NOM: float = 24.0
 const HAUTEUR_BARRE: float = 14.0
+## La barre de break : sous la barre de vie, après son nom.
+const ECART_BREAK: float = 7.0
+const HAUTEUR_BREAK: float = 7.0
+const LARGEUR_MOT_BREAK: float = 50.0
+const TAILLE_BREAK: int = 14
 const TAILLE_NOM: int = 22
 const TAILLE_PART: int = 15
 const ATTENTE_TRAINEE: float = 0.35
@@ -48,6 +55,10 @@ var _part_vie: float = 0.0
 var _part_trainee: float = 0.0
 var _attente_trainee: float = 0.0
 var _en_colere: bool = false
+# La barre de break : ce qu'il en reste, s'il est à terre, et l'éclat quand elle prend un gros coup.
+var _part_break: float = 1.0
+var _brise: bool = false
+var _eclat_break: float = 0.0
 ## 0 = cachée, 1 = toute visible (elle apparaît et s'efface en douceur).
 var _apparition: float = 0.0
 var _avant_recherche: float = 0.0
@@ -101,6 +112,7 @@ func _process(_delta: float) -> void:
 		var maximum := maxf(boss.points_de_vie.maximum, 1.0)
 		_part_vie = clampf(boss.points_de_vie.actuels / maximum, 0.0, 1.0)
 		_en_colere = boss is Boss and (boss as Boss).en_colere
+		_suivre_le_break(pas)
 	elif _apparition > 0.0:
 		_part_vie = 0.0
 	# La traînée claire attend un peu, puis rattrape la vie.
@@ -119,6 +131,17 @@ func _process(_delta: float) -> void:
 	modulate.a = _apparition
 	if visible:
 		queue_redraw()
+
+
+func _suivre_le_break(pas: float) -> void:
+	_eclat_break = maxf(_eclat_break - pas * 3.0, 0.0)
+	var barre := BarreBreak.de(boss)
+	if barre == null:
+		return
+	if _part_break - barre.part > 0.03:
+		_eclat_break = 1.0
+	_part_break = barre.part
+	_brise = barre.temps_a_terre > 0.0
 
 
 # Le boss à montrer : on garde celui qu'on a tant qu'il vit ; sinon on en cherche un nouveau.
@@ -172,3 +195,17 @@ func _draw() -> void:
 		var couleur := COULEUR_COLERE.lerp(Color.WHITE, battement * 0.15) if _en_colere \
 			else StyleVerre.VIE
 		StyleVerre.remplir_barre(self, cadre, _part_vie, couleur)
+	_dessiner_le_break(cadre)
+
+
+# « Break », puis la barre violette. À terre, ou vide (il va tomber) : elle bat.
+func _dessiner_le_break(vie: Rect2) -> void:
+	var bat := 0.5 + 0.5 * sin(_temps * 9.0) if _brise or _part_break <= 0.0 else 0.0
+	var couleur := BarreBreak.COULEUR.lerp(Color.WHITE, maxf(bat * 0.45, _eclat_break * 0.6))
+	var cadre := Rect2(vie.position.x + LARGEUR_MOT_BREAK, vie.end.y + ECART_BREAK,
+		vie.size.x - LARGEUR_MOT_BREAK, HAUTEUR_BREAK)
+	StyleVerre.ecrire(self, get_theme_font("font", &"Titre"), Vector2(3.0, cadre.end.y + 2.0),
+		"Break", LARGEUR_MOT_BREAK, TAILLE_BREAK, couleur.lightened(0.35))
+	StyleVerre.dessiner_creux(self, cadre, StyleVerre.LISERE.lerp(BarreBreak.COULEUR, 0.6))
+	if _part_break > 0.001:
+		StyleVerre.remplir_barre(self, cadre, _part_break, couleur)

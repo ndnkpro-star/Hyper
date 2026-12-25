@@ -608,13 +608,13 @@ func recevoir_coup(coup: Coup) -> void:
 	# Un autre projectile du même lancer l'a déjà touché (Trois kunai...) : ce coup ne fait que
 	# ses dégâts, sans statut, ni réaction, ni effet d'objet (étape 247).
 	if coup.effets_deja_poses:
-		points_de_vie.subir_degats(coup.degats)
+		points_de_vie.subir_degats(coup.degats, BarreBreak.force_du_coup(coup))
 		return
 	# Une réaction élémentaire (ex. du vent sur 10 Brûlures : Tempête de fuego), avant les
 	# dégâts : elle a lieu même si ce coup le termine.
 	_declencher_reactions(coup)
 	# Si ses points de vie tombent à 0, le signal « mort » appelle _mourir().
-	points_de_vie.subir_degats(coup.degats)
+	points_de_vie.subir_degats(coup.degats, BarreBreak.force_du_coup(coup))
 	# Toujours vivant : chaque élément du coup pose son statut (sauf immunité).
 	if etat != Etat.MORT:
 		var immunise := false
@@ -817,7 +817,7 @@ func subir_degats_statut(montant: float, statut: Statut, source: Node3D) -> void
 	if source is Joueur:
 		Statistiques.noter_degats_infliges(montant)
 	ChiffreDegats.afficher(self, montant, statut.couleur)
-	points_de_vie.subir_degats(montant)
+	points_de_vie.subir_degats(montant, BarreBreak.force_du_statut(statut))
 
 
 func _mourir() -> void:

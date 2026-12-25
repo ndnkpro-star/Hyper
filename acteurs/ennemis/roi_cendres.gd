@@ -501,6 +501,13 @@ func briser_bouclier() -> void:
 	_s_assommer("Bouclier brisé !")
 
 
+# BREAK (étape 573) : son bouclier de basalte se brise avec lui.
+func tomber_brise(duree: float) -> void:
+	if bouclier_actif:
+		_retirer_bouclier()
+	super(duree)
+
+
 func _retirer_bouclier() -> void:
 	bouclier_actif = false
 	bouclier_visuel.visible = false

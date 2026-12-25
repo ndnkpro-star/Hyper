@@ -189,7 +189,8 @@ func _serveur_envoyer_ennemis() -> void:
 		var special: int = int(ennemi.call("etat_special")) if ennemi.has_method("etat_special") else 0
 		liste.append([ennemi.get_meta(&"id_reseau"), ennemi.scene_file_path, ennemi.global_position,
 			ennemi.rotation.y, ennemi.velocity, vie.actuels, vie.maximum, int(ennemi.etat), chemin_attaque,
-			statuts_vrai, bouclier, Elite.est_elite(ennemi), special])
+			statuts_vrai, bouclier, Elite.est_elite(ennemi), special,
+			BarreBreak.etat_a_envoyer(ennemi)])
 	# Les tirs ennemis (vers les joueurs), pour qu'on les voie arriver.
 	var projectiles: Array = []
 	for noeud in get_tree().get_nodes_in_group(Projectile.GROUPE):
@@ -208,9 +209,9 @@ func _serveur_envoyer_ennemis() -> void:
 
 
 # Les dégâts d'un miroir (déjà calculés ici, avec tous les bonus du joueur) : retirés au vrai.
-func envoyer_degats(montant: float, id_ennemi: int) -> void:
+func envoyer_degats(montant: float, force_break: float, id_ennemi: int) -> void:
 	if est_connecte():
-		_serveur_degats.rpc_id(1, id_ennemi, montant)
+		_serveur_degats.rpc_id(1, id_ennemi, montant, force_break)
 
 
 func envoyer_statut(ennemi: Ennemi, statut: Statut, element: Element, cumuls: int,
@@ -290,10 +291,10 @@ func _vrai_ennemi(id_ennemi: int) -> Ennemi:
 
 
 @rpc("any_peer", "call_remote", "reliable")
-func _serveur_degats(id_ennemi: int, montant: float) -> void:
+func _serveur_degats(id_ennemi: int, montant: float, force_break: float) -> void:
 	var vrai := _vrai_ennemi(id_ennemi)
 	if vrai != null:
-		vrai.points_de_vie.subir_degats(montant)
+		vrai.points_de_vie.subir_degats(montant, force_break)
 
 
 @rpc("any_peer", "call_remote", "reliable")
@@ -478,6 +479,8 @@ func _mettre_a_jour_miroir(miroir: Ennemi, d: Array) -> void:
 			visuel.visible = bool(d[10])
 	if d.size() > 12 and miroir.has_method("recevoir_etat_special"):
 		miroir.call("recevoir_etat_special", int(d[12]))
+	if d.size() > 13:
+		BarreBreak.recevoir(miroir, float(d[13]))
 
 
 func _retirer_absents(images: Dictionary, vus: Dictionary) -> void:

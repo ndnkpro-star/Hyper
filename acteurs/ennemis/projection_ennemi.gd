@@ -201,8 +201,9 @@ static func dernier_projete(joueur: Node3D, memoire: float) -> Ennemi:
 
 
 ## Un ennemi étourdi tombe à terre, et y reste tant qu'il est étourdi (étape 520). Ceux qu'on ne
-## peut pas projeter restent debout, comme la Veuve de minuit (12 pattes !), le Serpent et le Marché
-## noir (son BREAK a sa propre pose). « sens » : vers où il bascule (en arrière si on ne dit rien).
+## peut pas projeter restent debout, comme la Veuve de minuit (12 pattes !), le Serpent, et le
+## Marché noir en dehors d'un BREAK (étape 573). « sens » : vers où il bascule (en arrière si on
+## ne dit rien).
 static func faire_tomber(cible: Ennemi, sens: Vector3 = Vector3.ZERO) -> void:
 	if not peut_tomber(cible):
 		return
@@ -220,7 +221,9 @@ static func faire_tomber(cible: Ennemi, sens: Vector3 = Vector3.ZERO) -> void:
 static func peut_tomber(cible: Ennemi) -> bool:
 	if not is_instance_valid(cible) or cible.etat == Ennemi.Etat.MORT:
 		return false
-	if cible is VeuveMinuit or cible is SerpentBraises or cible is MarcheNoirBoss:
+	if cible is VeuveMinuit or cible is SerpentBraises:
+		return false
+	if cible is MarcheNoirBoss and (cible as MarcheNoirBoss).etourdi_force <= 0.0:
 		return false
 	return peut_projeter(cible)
 

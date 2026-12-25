@@ -398,7 +398,10 @@ func _basculer(t: float) -> void:
 
 # Il reste couché : le héros le tient, ou il est encore étourdi (il se relève juste à temps).
 func _reste_couche() -> bool:
-	return tenu > 0.0 or ProjectionEnnemi.etourdi_restant(ennemi) > DUREE_RELEVE * 0.7
+	# (Un boss peut avoir son propre étourdissement : le BREAK du Marché noir.)
+	var reste := (ennemi as Boss).temps_etourdi() if ennemi is Boss \
+		else ProjectionEnnemi.etourdi_restant(ennemi)
+	return tenu > 0.0 or reste > DUREE_RELEVE * 0.7
 
 
 # Plaqué contre le mur, il glisse de plus en plus vite, et finit au sol.

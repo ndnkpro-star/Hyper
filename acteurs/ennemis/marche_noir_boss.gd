@@ -583,6 +583,23 @@ func _quand_kirin_brise() -> void:
 	_changer_etat(Etat.ETOURDI)
 	ChiffreDegats.afficher_texte(self, "Étourdi !", COULEUR_TEXTE, 36)
 	mise_en_scene.montrer_le_break()
+	ProjectionEnnemi.faire_tomber(self)
+
+
+# Sa barre de break, comme les autres boss (étape 573) ; sauf pendant Kirin : là, les dégâts
+# comptent pour l'arrêter (KirinMarcheNoir a la sienne).
+func barre_de_break_active() -> bool:
+	return not _canalise()
+
+
+func peut_etre_brise() -> bool:
+	return super() and not _canalise() and not en_presentation
+
+
+func tomber_brise(duree: float) -> void:
+	etourdi_force = duree
+	_changer_etat(Etat.ETOURDI)
+	ProjectionEnnemi.faire_tomber(self)
 
 
 # Étourdi par le BREAK, il peut être projeté ; pendant qu'il canalise Kirin, jamais (rien ne
@@ -593,8 +610,8 @@ func temps_etourdi() -> float:
 	return maxf(super(), etourdi_force)
 
 
-# L'étourdissement du break dure exactement 3 s : ni moins (son compte est tenu à 0), ni plus
-# (à la fin, les statuts qui l'immobilisent encore sont retirés).
+# L'étourdissement du break dure exactement le temps voulu : ni moins (son compte est tenu à 0), ni
+# plus (à la fin, les statuts qui l'immobilisent encore sont retirés).
 func _tenir_l_etourdissement(delta: float) -> void:
 	if etourdi_force <= 0.0:
 		return

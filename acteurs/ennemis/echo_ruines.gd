@@ -441,6 +441,10 @@ func _quand_points_changent(actuels: float, maximum: float) -> void:
 	vie_precedente = actuels
 	if miroir or not en_colere or actuels <= 0.0 or temps_avant_cachette > 0.0:
 		return
+	# (À terre après un BREAK, il ne peut pas se sauver : étape 573.)
+	if BarreBreak.est_brise(self):
+		degats_recents = 0.0
+		return
 	if degats_recents >= maximum * part_vie_cachette:
 		_se_cacher_dans_une_statue()
 

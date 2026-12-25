@@ -211,7 +211,7 @@ static func _la_fin(photographe: Node, boss: DeuxMains) -> void:
 	_poser(joueur, boss.global_position + Vector3(0.0, 0.0, 4.5))
 	await photographe._images(40)
 	boss.mains[0].dernier_attaquant = joueur
-	boss.encaisser(20000.0, boss.mains[0])
+	boss.encaisser(20000.0, 1.0, boss.mains[0])
 	await _suivre(photographe, "mains-vaincues", [6, 30, 70, 120])
 	await photographe._images(120)
 	print("ESSAI mains, vaincues : ennemis restants = ",

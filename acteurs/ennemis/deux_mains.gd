@@ -136,12 +136,12 @@ func recevoir_coup(_coup: Coup) -> void:
 # --- Ce que les mains lui demandent -------------------------------------------------------
 
 ## Un coup reçu par une main : c'est la vie du boss qui baisse.
-func encaisser(montant: float, main: MainGeante) -> void:
+func encaisser(montant: float, force_break: float, main: MainGeante) -> void:
 	if etat == Etat.MORT or temps_apparition > 0.0:
 		return
 	if is_instance_valid(main.dernier_attaquant):
 		dernier_attaquant = main.dernier_attaquant
-	points_de_vie.subir_degats(montant)
+	points_de_vie.subir_degats(montant, force_break)
 
 
 ## Est-ce à elle de jouer ?
@@ -155,6 +155,21 @@ func peut_jouer(main: MainGeante) -> bool:
 ## Là où elle attend son tour.
 func place_de_repos(main: MainGeante) -> Vector3:
 	return global_position + Vector3(main.cote() * ECART_REPOS, 0.0, -1.0)
+
+
+# --- Le BREAK (étape 573) -----------------------------------------------------------------
+
+# Pas pendant leur entrée, ni pendant qu'elles se rassemblent pour s'énerver.
+func peut_etre_brise() -> bool:
+	return etat != Etat.MORT and entree_finie and not mains.is_empty() \
+		and temps_avant_rugir <= 0.0 and temps_avant_reprise <= 0.0
+
+
+# Les deux mains tombent sur le dos en même temps (et lâchent le plateau, si elles le tenaient).
+func tomber_brise(duree: float) -> void:
+	for main in mains:
+		if is_instance_valid(main):
+			main.tomber_brisee(duree)
 
 
 # --- La colère ----------------------------------------------------------------------------

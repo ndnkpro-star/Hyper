@@ -191,6 +191,17 @@ func _bloquer(coup: Coup) -> void:
 		COULEUR_BLOQUE)
 
 
+# BREAK (étape 573) : elle retombe grande ouverte. (En plein bond, elle atterrit d'abord.)
+func peut_etre_brise() -> bool:
+	return super() and hauteur < 0.2
+
+
+func tomber_brise(duree: float) -> void:
+	ouvrir()
+	statuts.appliquer(STATUT_GROGGY, null, null, 1, duree - STATUT_GROGGY.duree)
+	_changer_etat(Etat.ETOURDI)
+
+
 # Le fermoir saute : elle s'ouvre en grand, sonnée.
 func _se_faire_forcer() -> void:
 	ChiffreDegats.afficher_texte(self, "Forcée !", COULEUR_BLOQUE, 72)

@@ -8,6 +8,9 @@ extends Node
 # sans avoir besoin de savoir qui écoute (une barre de vie, un son...).
 signal points_changes(actuels: float, maximum: float)
 signal mort
+# Des dégâts viennent d'être retirés. « force_break » : combien de fois ils comptent pour la barre
+# de break d'un boss (BarreBreak, étape 573).
+signal degats_subis(montant: float, force_break: float)
 
 @export var maximum: float = 100.0
 
@@ -21,14 +24,16 @@ func _ready() -> void:
 	actuels = maximum
 
 
-func subir_degats(montant: float) -> void:
+# « force_break » : 2 pour une attaque chargée ou une Brûlure (voir BarreBreak).
+func subir_degats(montant: float, force_break: float = 1.0) -> void:
 	if est_mort():
 		return
 	if relais.is_valid():
-		relais.call(montant)
+		relais.call(montant, force_break)
 		return
 	actuels = maxf(actuels - montant, 0.0)
 	points_changes.emit(actuels, maximum)
+	degats_subis.emit(montant, force_break)
 	if est_mort():
 		mort.emit()
 

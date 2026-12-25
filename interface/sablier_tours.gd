@@ -13,7 +13,7 @@ const HAUT_LARGE: float = 14.0
 const HAUT_ETROIT: float = 110.0
 const HAUT_SOUS_COMPTEUR: float = 136.0
 ## Un boss a sa grande barre au même endroit : le sablier descend dessous.
-const SOUS_LA_BARRE: float = 62.0
+const SOUS_LA_BARRE: float = 72.0
 const DUREE_RETOURNEMENT: float = 0.45
 ## « Aux Blancs ! » reste écrit ce temps (s) après un changement de tour.
 const DUREE_TEXTE: float = 1.8

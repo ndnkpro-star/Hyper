@@ -452,6 +452,14 @@ func _assommer(duree: float) -> void:
 		statuts.appliquer(STATUT_GROGGY, null, null, 1, duree - STATUT_GROGGY.duree)
 
 
+# BREAK (étape 573) : ses 12 pattes la lâchent, et son cadran reste ouvert tant qu'elle est à terre.
+func tomber_brise(duree: float) -> void:
+	temps_a_terre = duree
+	_assommer(duree)
+	_changer_etat(Etat.ETOURDI)
+	_ouvrir_le_cadran(duree + 0.5)
+
+
 func _ouvrir_le_cadran(duree: float) -> void:
 	couvercle = Couvercle.OUVERT
 	temps_ouvert = duree

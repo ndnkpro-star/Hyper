@@ -202,6 +202,12 @@ func _encaisser_un_gros_coup() -> void:
 	_changer_etat(Etat.ETOURDI)
 
 
+## Le BREAK des Deux Mains (étape 573) : elle tombe sur le dos.
+func tomber_brisee(duree: float) -> void:
+	statuts.appliquer(STATUT_GROGGY, null, null, 1, duree - STATUT_GROGGY.duree)
+	_changer_etat(Etat.ETOURDI)
+
+
 func _multiplicateur_degats_recus(coup: Coup) -> float:
 	return super(coup) * (FACTEUR_SONNEE if statuts.a_le_statut(STATUT_GROGGY.tag) else 1.0)
 

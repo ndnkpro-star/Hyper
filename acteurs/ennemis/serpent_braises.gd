@@ -28,6 +28,12 @@ const COULEUR_LAVE := Color(1.0, 0.45, 0.08)
 # de la plongée par seconde).
 const PROFONDEUR: float = 2.2
 const VITESSE_ENFONCEMENT: float = 4.0
+# Le BREAK : sa tête tombe (vite), se couche sur le côté (radians), un peu plus bas (m), puis se
+# redresse (doucement). Vitesses en parts par seconde.
+const VITESSE_CHUTE_TETE: float = 5.0
+const VITESSE_RELEVE_TETE: float = 2.0
+const ANGLE_TETE: float = 1.25
+const BAISSE_TETE: float = 0.3
 # Le plongeon, en part de sa « durée active » : il est sous le sol à PART_ENFONCEMENT, et il
 # jaillit à PART_SORTIE.
 const PART_ENFONCEMENT: float = 0.15
@@ -126,6 +132,8 @@ var heros_traversent: bool = false
 var coup_par_le_corps: bool = false
 var derniers_coups: Dictionary = {}
 var divise: bool = false
+# Sa tête couchée par terre pendant son BREAK (0 = dressée, 1 = couchée).
+var tete_couchee: float = 0.0
 
 
 func _ready() -> void:
@@ -227,7 +235,11 @@ func _mettre_a_jour_visuel() -> void:
 	super()
 	var delta := get_physics_process_delta_time()
 	enfoncement = move_toward(enfoncement, 1.0 if plonge else 0.0, VITESSE_ENFONCEMENT * delta)
-	corps.position.y = hauteur_corps - PROFONDEUR * enfoncement
+	var a_terre := BarreBreak.est_brise(self) and etat != Etat.MORT
+	tete_couchee = move_toward(tete_couchee, 1.0 if a_terre else 0.0,
+		(VITESSE_CHUTE_TETE if a_terre else VITESSE_RELEVE_TETE) * delta)
+	corps.position.y = hauteur_corps - PROFONDEUR * enfoncement - BAISSE_TETE * tete_couchee
+	corps.rotation.z = ANGLE_TETE * tete_couchee
 	visible = enfoncement < 0.95
 	var levee := 0.0
 	if etat == Etat.PREPARATION and attaque_en_cours != null:
@@ -245,6 +257,11 @@ func _mettre_a_jour_visuel() -> void:
 # Sous la lave, on ne peut pas le toucher.
 func peut_etre_touche() -> bool:
 	return super() and enfoncement < 0.5
+
+
+# BREAK (étape 573) : sa tête s'écrase au sol, couchée sur le côté (voir _mettre_a_jour_visuel).
+func peut_etre_brise() -> bool:
+	return super() and not plonge
 
 
 func recevoir_coup(coup: Coup) -> void:

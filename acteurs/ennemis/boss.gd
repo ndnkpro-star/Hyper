@@ -20,6 +20,8 @@
 class_name Boss
 extends Ennemi
 
+# Ce qui le tient à terre pendant son BREAK (posé sans auteur : voir ProjectionEnnemi).
+const STATUT_BREAK: Statut = preload("res://donnees/statuts/groggy.tres")
 # La course du loup : il bondit dès que le joueur est à moins de 1 m du bord de sa ligne.
 const MARGE_LIGNE_RUEE: float = 1.0
 # Un tour de son animation de course en cercle (s), à sa vitesse normale (Vitesse Course).
@@ -162,6 +164,8 @@ func _ready() -> void:
 	super()
 	points_de_vie.points_changes.connect(_quand_points_changent)
 	hauteur_corps = corps.position.y
+	# Sa barre de break, sous sa barre de vie (étape 573).
+	BarreBreak.preparer(self)
 	# Boss de monde ou M le Maudit : son entrée en scène (étape 415).
 	EntreeBoss.preparer(self)
 	# Il laisse quelques secondes avant sa première invocation.
@@ -335,8 +339,35 @@ func _quand_invocation_meurt() -> void:
 	ChiffreDegats.afficher_texte(self, "%s !" % statut_fureur.nom, statut_fureur.couleur)
 
 
-# Ses points de vie changent : passe-t-il sous la moitié ?
+# --- Le BREAK (étape 573, voir BarreBreak) ------------------------------------------------
+
+## Les dégâts qu'il reçoit vident-ils sa barre de break en ce moment ?
+func barre_de_break_active() -> bool:
+	return true
+
+
+## Barre vide : peut-il tomber maintenant ? (Sinon, il tombera dès que ce sera possible.)
+func peut_etre_brise() -> bool:
+	return peut_etre_touche()
+
+
+## BREAK : ce qu'il faisait s'arrête net, et il s'effondre pour « duree » secondes.
+func tomber_brise(duree: float) -> void:
+	statuts.appliquer(STATUT_BREAK, null, null, 1, duree - STATUT_BREAK.duree)
+	_changer_etat(Etat.ETOURDI)
+	ProjectionEnnemi.faire_tomber(self)
+
+
+## Le break est fini : s'il est passé sous la moitié de sa vie à terre, c'est maintenant qu'il
+## s'énerve.
+func quand_il_se_releve() -> void:
+	_quand_points_changent(points_de_vie.actuels, points_de_vie.maximum)
+
+
+# Ses points de vie changent : passe-t-il sous la moitié ? (À terre, il attend de se relever.)
 func _quand_points_changent(actuels: float, maximum: float) -> void:
+	if BarreBreak.est_brise(self):
+		return
 	if not en_colere and actuels > 0.0 and actuels <= maximum * seuil_colere:
 		_s_enerver()
 
