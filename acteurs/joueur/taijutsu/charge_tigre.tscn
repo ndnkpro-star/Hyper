@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dufq72ydr23is" path="res://acteurs/joueur/taijutsu/technique_tigre.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://cnythw63g8nfn" path="res://acteurs/effets/sorts/impact_etoile.tscn" id="3_scene_impact"]
+[ext_resource type="PackedScene" uid="uid://b14utevu1vj5m" path="res://acteurs/effets/sorts/tigre_rugit.tscn" id="4_tigre"]
 
 [node name="ChargeTigre" type="Node3D"]
 script = ExtResource("1_script")
@@ -17,3 +18,4 @@ hauteur_max = 0.0
 scene_impact = ExtResource("3_scene_impact")
 taille_impact = 2.0
 secousse = 0.32
+scene_tigre = ExtResource("4_tigre")

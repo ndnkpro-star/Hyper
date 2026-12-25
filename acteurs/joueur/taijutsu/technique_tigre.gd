@@ -4,8 +4,10 @@
 # poings ramenés à la hanche, puis frappe des DEUX POINGS : tous ceux qui sont devant lui sont
 # PROJETÉS (Attaque.projection ; un boss, seulement s'il est étourdi).
 # Sa cible, comme pour le Rush : d'abord un ennemi qu'il vient de projeter, même encore en l'air.
-# Animation demandée à l'atelier 3D : « Taijutsu_Charge_Tigre » (docs/ANIMATIONS_TIGRE.md). Sans
-# elle, il se penche en arrière en glissant, puis tend les deux bras (Taijutsu_Prise).
+# Livrés par l'atelier 3D (étape 574) : son geste « Taijutsu_Charge_Tigre » (il glisse de profil,
+# puis frappe un poing au-dessus de l'autre : la gueule du tigre), et la tête d'un tigre bleu qui
+# rugit quand les poings touchent (« Scene Tigre »). Un modèle sans ce geste se penche en arrière
+# en glissant, puis tend les deux bras (Taijutsu_Prise).
 class_name TechniqueTigre
 extends TechniqueRush
 
@@ -19,6 +21,8 @@ const PENCHE_COUP: float = 0.3
 @export var intervalle_poussiere: float = 0.08
 ## La taille (m) de l'onde au sol quand les deux poings touchent.
 @export var taille_onde: float = 1.3
+## La tête du tigre qui rugit devant lui, même dans le vide (une scène EffetAtelier).
+@export var scene_tigre: PackedScene
 
 var avant_poussiere: float = 0.0
 var trace_posee: bool = false
@@ -60,6 +64,20 @@ func _donner_le_coup() -> void:
 	EffetPonctuel.creer(ChuteProjetee.SCENE_IMPACT, lieu_des_effets(),
 		_au_ras_du_sol(joueur.global_position + direction * 0.9), taille_onde,
 		ImpactChute.couleur_du_sol(joueur))
+	_faire_rugir_le_tigre()
+
+
+# Il jaillit des poings, tourné vers le coup, et reste sur place. Sa gueule s'arrête là où le coup
+# s'arrête : il grandit donc avec la zone du coup (la Surcharge la double).
+func _faire_rugir_le_tigre() -> void:
+	var effet := EffetAtelier.poser(scene_tigre, lieu_des_effets(),
+		_au_ras_du_sol(joueur.global_position), combat._echelle_zone())
+	if effet == null:
+		return
+	if effet.modele == null:
+		effet.queue_free()
+		return
+	effet.rotation.y = atan2(direction.x, direction.z)
 
 
 # C'est l'attaque elle-même qui projette (Attaque.projection, voir ReactionCoup).

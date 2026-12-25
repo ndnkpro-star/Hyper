@@ -55,6 +55,11 @@ static func tout(photographe: Node) -> void:
 				await EssaiBreak.tout(photographe)
 			PhotosRessenti.ecrire_tout()
 			return
+	# « --reglages --rugit » : le geste et le tigre bleu de la Charge du tigre (étape 574).
+	if OS.get_cmdline_user_args().has("--rugit"):
+		await EssaiRugit.tout(photographe)
+		PhotosRessenti.ecrire_tout()
+		return
 	# « --reglages --lotus » : le lot du 25/12/2026 (étapes 551 à 555).
 	if OS.get_cmdline_user_args().has("--lotus"):
 		await EssaiLotus.tout(photographe)

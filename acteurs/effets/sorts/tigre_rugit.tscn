@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b14utevu1vj5m"]
+
+[ext_resource type="Script" uid="uid://bxk1yeep7g6ve" path="res://acteurs/effets/effet_atelier.gd" id="1_effet"]
+
+[node name="TigreRugit" type="Node3D"]
+script = ExtResource("1_effet")
+fichier = "res://modeles/effets/sorts/tigre_rugit.glb"
+animation = "Rugit"
+duree = 0.75
+avec_onde = false
