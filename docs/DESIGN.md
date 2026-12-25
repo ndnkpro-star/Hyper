@@ -172,13 +172,18 @@ Une arme à distance : shurikens et kunai lancés dans la direction où l'on reg
 | Combo 1 | Deux shurikens | 2 × 3,9 | Deux shurikens en petit éventail |
 | Combo 2 | Trois kunai | 3 × 3,25 | Trois kunai en éventail |
 | Combo 3 | Shuriken géant | 11,7 | Plus lent, **traverse** les ennemis (touche chacun une fois) |
-| Chargée | Kunai explosif | 36,4 | Un kunai qui **explose** à l'impact (rayon 2,5 m). Étape 248 : profite de l'**aide à la visée** (tactile), vers l'ennemi le plus proche à portée de tir |
+| Chargée | Kunai explosif | 40 | Un kunai qui **explose** à l'impact (rayon 2,5 m). Étape 248 : profite de l'**aide à la visée** (tactile), vers l'ennemi le plus proche à portée de tir |
 | Spéciale | Piège à kunai | 45,5 | Posé au sol ; explose (2,6 m) quand un ennemi entre dans son cercle ; recharge 5 s |
 | Spéciale (au choix) | Substitution | 50 | Voir plus bas ; recharge 15 s (10 s avant l'étape 246) |
 | Coup (200 utilisations) | Toupie céleste | 7,8 par passage | Voir plus bas (étape 534) |
-| Coup (250 utilisations) | Shuriken explosif | 2 × 10,4 | Voir plus bas (refait à l'étape 563) |
-| Coup (350 utilisations) | Parchemin explosif | 13 | Voir plus bas (spéciale à 91 avant l'étape 245) |
-| Coup (450 utilisations) | Danse des ombres | 7,8 par kunai | Voir plus bas (spéciale à 39 avant l'étape 245) |
+| Coup (250 utilisations) | Shuriken explosif | 2 × 40 | Voir plus bas (refait à l'étape 563) |
+| Coup (350 utilisations) | Parchemin explosif | 40 | Voir plus bas (spéciale à 91 avant l'étape 245) |
+| Coup (450 utilisations) | Danse des ombres | 40 par kunai | Voir plus bas (spéciale à 39 avant l'étape 245) |
+
+**Étape 569 (demande du 25/12/2026)** : « chaque explosion (shuriken, parchemin, etc.) fait **40 de dégâts** », des dégâts d'arme normaux (bonus et
+éléments compris). Shuriken explosif 10,4 → 40 **par explosion** (80 si les deux touchent), Parchemin 13 → 40, Danse des ombres 7,8 → 40 **par
+kunai**, Kunai explosif (l'attaque chargée) 36,4 → 40. Choix de Claude : le Piège à kunai (45,5) et la bûche de la Substitution (50) faisaient déjà
+plus, ils ne baissent pas.
 
 **Étape 247 (demande du 08/12/2026)** : les dégâts de **tous les coups du combo** sont **divisés par 2** (choix
 « coups du combo seulement » : l'attaque chargée et les spéciales ne changent pas) : Lune revenante 7,15,
@@ -217,13 +222,13 @@ Les parchemins disparaissent au changement de salle (groupe des pièges).
 
 **Shuriken explosif (refait à l'étape 563, demande du 25/12/2026, coup du combo, 250 utilisations)** : le héros lance **deux shurikens à 0,3 s
 d'intervalle**, et leurs deux explosions sont aussi à **0,3 s** l'une de l'autre.
-- Le **premier** va droit sur l'ennemi, s'y plante un instant, explose (10,4 dégâts, 2,2 m autour) et le **projette en arrière** (4 m, à l'opposé
+- Le **premier** va droit sur l'ennemi, s'y plante un instant, explose (40 dégâts depuis l'étape 569, 2,2 m autour) et le **projette en arrière** (4 m, à l'opposé
   du héros).
-- Le **second** part en cloche, **se plante dans le sol derrière l'ennemi** (il prévoit où il sera), explose (10,4 dégâts) et le **projette vers le
+- Le **second** part en cloche, **se plante dans le sol derrière l'ennemi** (il prévoit où il sera), explose (40 dégâts) et le **projette vers le
   héros** : il retombe juste devant lui, quelle que soit la distance (9 m au plus).
 - Les règles des projections valent ici aussi : un boss debout ne bouge pas (il prend les dégâts), un ennemi très lourd bouge moins. Contre un mur,
   l'ennemi s'y écrase puis revient quand même. Sans ennemi, les deux explosent au bout de leur course (12 m).
-- Choix de Claude : les dégâts (10,4 chacun, comme avant : 20,8 en tout), les effets des éléments posés une seule fois pour les deux.
+- Choix de Claude : les effets des éléments posés une seule fois pour les deux.
 - **Geste (étape 567, atelier 3D, choix de la personne : « la pirouette »)** : le premier part de la main droite, à plat ; le héros fait un tour
   complet ; le second part de sa main gauche, vers le ciel. L'arme de sa main disparaît pendant le coup.
 
@@ -284,7 +289,8 @@ comme au foot, qui projette l'ennemi). Chiffres de Claude (à régler au peaufin
 | Poing-canon | dès le départ (**combo 3** ; 80 avant l'étape 560) | un poing d'énergie (**7 m** ; 6 m avant l'étape 562) qui **explose au premier ennemi touché** : **70 dégâts** à 4 m autour, et projette (4,5 m) ; avant : 15 dégâts, traversait tout |
 | Uppercut céleste | 30 utilisations | l'ennemi est **En l'air** (immobile, +25 % de dégâts reçus) (14) |
 | Pied volant | 450 | bond de 5,5 m (étape 517) sur le 1er ennemi devant (18), puis rebond en arrière ; ne projette plus depuis l'étape 439 ; **suit sa cible en vol** depuis l'étape 562 (il manquait un ennemi projeté) |
-| **Rush** (étape 565) | 600 | **court à 17 m/s** sur un ennemi (d'abord celui qui vient d'être **projeté**), puis coup de pied circulaire retourné : **70 dégâts, À TERRE** |
+| **Rush** (étape 565) | 600 | **court à 17 m/s** sur un ennemi (d'abord celui qui vient d'être **projeté**), puis coup de pied circulaire retourné : **40 dégâts** (70 avant l'étape 569), **À TERRE** |
+| 🐯 **Charge du tigre** (étape 572) | 700 | la même course, puis une **glissade de 2 m** et un coup des **deux poings** : **40 dégâts**, **projette à 5 m** tous ceux qui sont devant |
 | ⚡ Poing éclair | 750 | un pas en avant et un poing droit qui remonte, crépitant : **En l'air** (18) |
 | 🐲 Dragon levant | 900 | uppercut sauté en tournant (2 m tout autour) : **En l'air** (24) ; intouchable pendant qu'il monte |
 | 🚲 Bicyclette | 1100 | saute sur un ennemi (5 m, d'abord un ennemi déjà en l'air), 6 coups de pied « en vélo » (5 chacun) en l'emportant, **En l'air** |
@@ -306,6 +312,12 @@ devant lui (10 m) ; il contourne les piliers et passe à travers les autres enne
 ennemi rattrapé en plein vol est rabattu au sol ; à terre 1,2 s ; il n'est **pas invulnérable** ; un boss debout prend les dégâts sans tomber.
 **Gestes (étape 567, atelier 3D, choix de la personne)** : la course « la flèche », le coup de pied « la faux », et pour le Poing-canon « le poing
 sauté » (l'ancien geste reste celui du Poing final de la Rafale).
+
+**Charge du tigre (étape 572, demande du 25/12/2026)** : « le joueur court très rapidement vers un ennemi (comme le coup Rush), il glisse sur les
+2 derniers mètres et effectue un coup avec ses deux poings. Le coup projette. » Choix de Claude : le nom, les **40 dégâts** (comme Rush) et les
+**700 utilisations** ; il choisit son ennemi comme Rush (d'abord celui qui vient d'être projeté) ; la glissade dure **0,3 s** en freinant et laisse
+deux traces au sol et de la poussière ; les poings touchent tout ce qui est devant (1,9 m, 130°) et **projettent à 5 m** ; un boss debout prend les
+dégâts sans bouger ; le héros n'est pas invulnérable. Animation commandée à l'atelier (`docs/ANIMATIONS_TIGRE.md`) ; en attendant, il attrape.
 
 **La mise en l'air (étape 559, demande du 25/12/2026)** : un ennemi mis en l'air **monte pour de vrai**. Règle : **1 m par coup** qui met en l'air, et
 un nouveau coup le fait **remonter de 1 m** à partir de là où il est. Il flotte un instant, retombe de plus en plus vite, et finit **À TERRE** (rebond,
@@ -332,13 +344,15 @@ le héros attrape l'ennemi le plus proche devant lui (2,6 m ; sinon tout autour,
 très rapides (toutes les 0,07 s), chacun aux dégâts **d'un coup de la Rafale** (4,5, cartes de l'attaque chargée comprises), puis **3 gros coups** :
 **× 4, × 16 et × 42**. Total sans bonus : **355 dégâts**. Le dernier coup crée une **onde de choc** qui **projette** tous les ennemis à **4 m** autour,
 sauf la cible, qui reste **à terre 1 s**. Boss et mini-boss : seulement **étourdis**. Recharge **20 s**. Choix de Claude : le héros est invulnérable
-pendant l'enchaînement (3 s) ; une roulade l'arrête ; personne à saisir = spéciale rendue ; cible vaincue trop tôt = il passe tout de suite au dernier
+pendant l'enchaînement (3 s) ; personne à saisir = spéciale rendue ; cible vaincue trop tôt = il passe tout de suite au dernier
 coup. Animation commandée à l'atelier (`docs/ANIMATIONS_EPEE.md`).
+**Étape 569 (demande du 25/12/2026)** : pendant l'enchaînement, le héros est **cloué au sol** : rien ne le déplace (ni le joystick, ni un ennemi, ni
+un sol qui bouge), rien ne le blesse, **même pas une brûlure**, et il ne peut plus rouler. Un **sort** reste possible : il arrête la prise.
 
 **3e spéciale (au choix) : la Poursuite lunaire** 🌙 (étape 430, demande du 21/12/2026) : le héros se **téléporte
 derrière le dernier ennemi qu'il a projeté** (depuis moins de 3 s ; s'il y en a plusieurs, **d'abord celui qu'un coup
 du combo a projeté**, puis le plus récent), l'**arrête net** dans son vol, puis enchaîne aussitôt le **Balayage
-lunaire × 3** (36 dégâts, tout autour, sans recul). Recharge **4 s**. Aucun ennemi projeté : message « Aucun ennemi
+lunaire × 4** (48 dégâts, tout autour, sans recul ; × 3 avant l'étape 569). Recharge **3 s** (4 s avant). Aucun ennemi projeté : message « Aucun ennemi
 projeté » et la spéciale reste prête. Qui a projeté, quand et par quel coup : retenu par `ProjectionEnnemi`.
 
 **4e spéciale (au choix) : le Lotus** 🪷 (étape 555, demande du 25/12/2026, d'après la « fleur du lotus » de Rock Lee, dans Naruto) : le héros se
@@ -407,6 +421,9 @@ Torrents et ses Boules de feu sont doublés aussi. L'éclair des sorts (Ruée d'
 | ⚡ **Ruée d'orage** (étape 286, demande du 16/12/2026) | Une **ruée de 7 m** (10 m à l'étape 286, 5 m à l'étape 290 : portée ÷ 2, puis + 2 m à l'étape 291, demandes du 16 et du 17/12/2026) tout droit (0,25 s) dans la direction du sort, arrêtée avant un mur. **Intouchable** pendant la ruée ; le héros **traverse les ennemis** : chacun reçoit **180 dégâts** (une fois). À l'arrivée, une **explosion de foudre de 3 m** : encore **180 dégâts** (choix de la personne : « 90 + 90 », doublés à l'étape 501 : un ennemi traversé puis pris dans l'explosion prend 360). Chaque coup pose 1 charge de foudre. **Niv. 2** : 8 m (12 à l'étape 286, 6 à l'étape 290), 240 + 240, explosion de 4 m. **Niv. 3** : les ennemis traversés sont aussi **étourdis**. Exploit : infliger 6000 dégâts avec les sorts ; 40 Essence | 12 s |
 | ✨ **Rouquine** (étape 288, demande du 16/12/2026) | Une **fée de feu** (une **invocation** : l'Os du compagnon la renforce) vole près de l'épaule du héros **8 s** et tire **chaque seconde** une petite boule de feu sur l'ennemi le plus proche (11 m) : **24 dégâts** (12 avant l'étape 501, 8 avant l'étape 291, demande du 17/12/2026) + Brûlure ; depuis l'étape 291, ses tirs sont **plus fins** (boule, traînée et éclat d'impact plus petits). **Si le héros est touché, la fée disparaît** ; la **recharge (20 s) démarre quand elle disparaît**. **Niv. 2** : elle reste **12 s** ; **toutes les 4 s**, un **champ électrique** autour d'elle (4 m) : **120 dégâts** (60 avant l'étape 501, 30 avant l'étape 291), **sonne** (1 s) et pose **3 charges de foudre**. **Niv. 3** : **16 s**, un tir **toutes les 0,5 s**, champ de **120 dégâts** et **5 charges** ; **toutes les 8 s** (choix de la personne : à 8 s et à 16 s), une **colonne de feu** jaillit sous chaque ennemi à moins de 6 m du héros : **600 dégâts**. **Étape 294 (demande du 17/12/2026) : RELANCE** : avec une utilisation en plus (objets, cartes), relancer le sort pendant que la fée est là **soigne le héros de 10 % de ses PV max**, donne **8 s de plus** à la fée, **+15 % de vitesse d'attaque** (tirs, champs, colonnes et pouvoirs) et **+1 niveau de fée** (4 au plus ; au-delà, seulement le soin, le temps et la vitesse). **Fée niv. 2** : **toutes les 2 s**, des **éclairs** tombent sur les ennemis à moins de 7 m du héros (4 au plus, 60 dégâts + 1 charge de foudre). **Niv. 3** : **toutes les 5 s**, **10 gouttes** d'eau qui filent vers les ennemis (24 dégâts chacune, élément eau). **Niv. 4** : **toutes les 8 s**, 🐸 **Métamorphose** : l'ennemi le plus solide à moins de 9 m (jamais un boss ni un mini-boss) devient une **grenouille 4 s** : il n'attaque plus, ne bouge plus (la grenouille sautille sur place) et prend **deux fois plus de dégâts**. Exploit : vaincre 300 ennemis en feu ; 40 Essence | 20 s |
 | 💜 **Âme sœur** (étape 289, demande du 16/12/2026) | Sort **neutre**. Invoque **Âme sœur**, une **magicienne alliée** (une **invocation** : l'Os du compagnon la renforce) qui **reste jusqu'à sa mort** et **suit le héros de salle en salle** (choix de la personne). Elle a **50 % des PV max du héros** et profite de sa **vitesse d'attaque**. **Étape 292 (demande du 17/12/2026)** : elle **tire de loin** (un ennemi à moins de 4 m : elle **recule** d'abord, 1,5 s au plus, puis tire) et **esquive** : un ennemi tout près prépare un coup qui peut l'atteindre, un tireur la vise, un tir ennemi fonce sur elle, ou un cercle de boss va tomber sous ses pieds → elle se **téléporte à 5 m** (son sort de déplacement, **toutes les 6 s**, durée choisie par Claude ; aussi quand un ennemi se colle à elle), sinon elle **court de côté** (0,35 s). Une esquive annule le coup qu'elle préparait. Elle tire à distance un **combo neutre de 4 coups** (trait 56, trait 56, éventail 3 × 40, orbe qui explose 160 : dégâts × 2 à l'étape 501, et déjà **× 2** à l'étape 291, demande du 17/12/2026) ; **niv. 1 : 2 coups seulement**. **Tant qu'elle est là, le sort sert à ÉCHANGER les places** du héros et d'Âme sœur (une fois **toutes les 10 s** ; depuis l'étape 291, cette attente est **montrée sur le bouton du sort** comme une recharge) : **explosion de 100** là où était le héros. **À sa mort, la recharge (30 s) démarre.** **Niv. 2** : 3e coup ; explosion **2 fois plus grande** ; sort **Bouclier** (bloque le 1er coup reçu, posé sur elle ET le héros quand l'un des deux est à 50 % de PV ou moins ; **toutes les 20 s au plus**, choix de la personne). **Niv. 3** : 4e coup ; explosion **2 fois plus forte (200)** ; sort **Météorite** toutes les **15 s** ; **étape 293 (demande du 17/12/2026 : « niveau 20 », c'est-à-dire le niveau 3 du sort, proposé au niveau 20 du héros)** : sort **Sanctuaires** : **2 zones de 5 m de diamètre**, une sous le héros, une sous Âme sœur (à 4,5 m au moins l'une de l'autre), qui durent **8 s** : le **héros et les invocations** (Buddy, Âme sœur) qui s'y tiennent **ne perdent pas de vie** (coups et dégâts des malus ; les malus sont quand même posés) ; lancé quand un combat a lieu, **toutes les 20 s au plus** (Météorite : 1 000 dégâts, 500 avant l'étape 501, 250 avant l'étape 291 ; sur le groupe d'ennemis le plus serré près du héros). Exploit : vaincre 5 boss ou mini-boss ; 40 Essence | 30 s (après sa mort) |
+- **Rouquine, ce qu'on voit d'elle** (étape 571, demande du 25/12/2026) : tant qu'elle est là, un **carré orange** au début de la ligne des bonus
+  montre le **temps qu'il lui reste** (il se vide, les secondes sont écrites, il clignote à la fin) ; dès le **niveau de fée 2**, **5 petites sphères
+  rouges** tournent autour d'elle (gardées aux niveaux 3 et 4 : choix de Claude).
 - **Sorts « à effet »** (étape 282) : un sort peut poser une scène qui fait tout le travail (`Sort.scene_effet`,
   classe `EffetSort`) au lieu d'une simple zone ou d'un projectile. Base des sorts de la demande du 16/12/2026
   (Embrasement, Résurgence, Paratonnerre, Envol, Ruée d'orage, vol de la Boule de feu niv. 3, Rouquine, Âme sœur).
@@ -458,7 +475,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 - 💨 **Vent** : Œil du cyclone, Roulade tempête, Plume du vent, Aimant brutal, Siphon, Voile du zéphyr,
   Quilles de Borée ;
 - ⚡ **Foudre** : Arc électrique, Conducteur, Boucle d'Enel, Mjölnir, Transformateur,
-  Essence de poursuite ;
+  Essence de poursuite, Tambour de Raijin ;
 - **Neutre** : Baguette vorace, Baume du guérisseur, Coupe du vainqueur, Éclat de rage, Gantelets de force,
   Lentille du mage, Marteau sonnant, Parchemin d'écho, Sablier ensorcelé, Sangsue, Coup de grâce, Talisman étoilé,
   Sablier complice, Os du compagnon, Médaille du maître d'armes.
@@ -2136,8 +2153,21 @@ héros :
       terre, étourdi 2 s (la Veuve, le Serpent, le Marché noir et Gambit restent debout) ; protégé, il attend que son bouclier s'ouvre. **20 s** avant
       la chute suivante (chaque boss a les siennes) ; les gouttes lancées pendant ce temps comptent. Une grosse goutte perdue n'est pas perdue : la
       jarre reste pleine.
+    - **1 objet** (étape 570, demande du 25/12/2026) : 🔄 **Tambour de Raijin** (Foudre, 90 or, 35 Essence, nom de Claude). Chaque **3e coup du combo**
+      donné (même dans le vide) avance la recharge de la **spéciale** de **1 s**. Potion : 1 coup de moins à donner.
     - **Parchemin explosif** (son explosion) et **Kunai explosif** : **projettent** à 4 m.
     - **Ruée d'orage** : 1 m plus loin (8 m, 9 m au niveau 3), 20 % plus rapide, projection de fin 5 → **7,5 m**.
+  - **Barre de BREAK des boss (étape 573, demande du 25/12/2026)** : sous la grande barre de vie, une barre **violette** qui vaut **60 % des PV max** du
+    boss. Tout ce qui le blesse la vide aussi ; les dégâts de **Brûlure** et les attaques **chargées** la vident **2 fois plus** (sa vie, elle, perd
+    les dégâts normaux). Vide : « **BREAK !** », le temps ralentit et le boss **tombe par terre**. Choix de Claude :
+    - il reste **5 s** à terre (il ne fait plus rien ; on peut le projeter, l'achever ou l'attraper comme un ennemi étourdi) ; pendant ces 5 s, la
+      barre **se remplit** de nouveau, puis elle est pleine à son réveil ;
+    - tous les boss qui ont la grande barre l'ont : les boss de monde, **M le Maudit**, ceux de la salle d'essai. Pas les mini-boss ;
+    - s'il ne peut pas tomber (la Veuve au plafond, le Serpent sous la lave, Gambit en plein bond, le Marché noir en vol, une cinématique), il tombe
+      **dès qu'il le peut** ; à la moitié de ses PV pendant qu'il est à terre, il s'énerve **en se relevant** ;
+    - la Veuve, le Serpent, Gambit et les Deux Mains tombent chacun à leur façon (cadran ouvert, tête couchée, couvercle ouvert, mains à plat) ; le
+      bouclier du **Roi des cendres** se brise avec lui ; pendant le **Kirin 2 du Marché noir**, les dégâts comptent pour la barre de Kirin, pas pour
+      celle-ci. En coop, la barre est la même pour tous.
   - **Colère des boss (étape 442)** : quand un des 8 **boss de monde** s'énerve (moitié de ses PV), une **cinématique** de
     3,6 s : **tout le jeu est en pause** (rien ne bouge, personne ne peut être blessé). La caméra plonge sur lui, la
     salle s'assombrit, il tremble, des braises montent et le bord de l'écran bat comme un cœur ; puis il **rugit** :

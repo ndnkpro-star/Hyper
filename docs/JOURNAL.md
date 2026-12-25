@@ -8433,3 +8433,27 @@ Les idées de nouveaux combos sont abandonnées : elles sont retirées des docum
 2. F5 → hub → **salle d'essai** → arme de jet, avec **Shuriken explosif** dans le combo : un lancer à droite, un tour, un lancer à gauche.
 3. Arme **Taijutsu** : avec **Rush** dans le combo, il court les bras en arrière puis fauche ; au **Poing-canon**, il saute en frappant.
 4. Garde le bouton d'attaque appuyé (la Rafale) puis lâche : le dernier coup de poing garde son geste d'avant.
+
+## Étapes 569 à 573 : réglages, Tambour de Raijin, Charge du tigre et barre de break des boss (25/12/2026)
+
+**Ce qu'on a fait** : la Poursuite lunaire revient en 3 s et frappe × 4 ; toutes les explosions de l'arme de jet font 40 dégâts ; Rush passe à 40 ;
+pendant le Foo fighter, rien ne déplace ni ne blesse le héros. Un nouvel objet de foudre, le **Tambour de Raijin**, avance la spéciale de 1 s à chaque
+3e coup du combo. La **Rouquine** a un carré qui montre son temps restant, et des sphères rouges dès le niveau 2. Le Taijutsu gagne la **Charge du
+tigre** (course, glissade de 2 m, deux poings qui projettent). Les boss ont une **barre de break** : vide, ils tombent par terre 5 s.
+
+**Notions apprises**
+- **Un même coup, deux compteurs** : la vie et la barre de break reçoivent le même coup, mais pas avec la même force. Au lieu de compter deux fois,
+  la vie annonce « j'ai perdu 40, et ce coup compte double pour le break » ; la barre écoute cette annonce (un **signal**) et fait son calcul à elle.
+- **Demander avant d'agir** : la barre ne dit pas « tombe ! » à n'importe quel moment. Elle demande d'abord au boss « peux-tu tomber ? ». La Veuve au
+  plafond répond non, et la barre attend. Chaque boss a sa réponse, sans que la barre connaisse les règles de chacun.
+- **Deux grands moments ne se jouent pas ensemble** : si le même coup vide la barre et fait passer le boss sous la moitié de ses PV, sa colère attend
+  qu'il se relève. Sinon les deux scènes se battraient pour la caméra.
+- **Glisser, c'est freiner** : la Charge du tigre ne s'arrête pas net. Sa vitesse baisse jusqu'à zéro, calculée pour parcourir exactement 2 m en 0,3 s.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot.
+2. F5 → hub → **salle d'essai** → pupitre : fais apparaître un boss. Sous sa barre de vie, la barre violette « Break » : une attaque **chargée** la
+   vide deux fois plus qu'un coup normal. Vide : il tombe, et elle se remplit pendant qu'il est à terre.
+3. Arme **Taijutsu**, avec **Charge du tigre** dans le combo (700 utilisations) : le héros court, glisse, et l'ennemi s'envole.
+4. Sort **Rouquine** : un carré orange avec un compte à rebours apparaît près de ta barre de vie. Avec une utilisation en plus, relance-la : le carré
+   se remplit et des sphères rouges tournent autour d'elle.

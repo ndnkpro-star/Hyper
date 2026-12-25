@@ -5,6 +5,7 @@
 > Suite (24/12/2026) : `docs/ANIMATIONS_EPEE.md` (l'épée et le Foo fighter, qui remplace la Prise de lutte).
 > Suite (25/12/2026) : `docs/ANIMATIONS_TAIJUTSU_2.md` (Poing éclair, Dragon levant, Bicyclette, Lotus).
 > Suite (25/12/2026) : `docs/ANIMATIONS_JET_RUSH.md` (double lancer de shurikens, Rush).
+> Suite (25/12/2026) : `docs/ANIMATIONS_TIGRE.md` (Charge du tigre).
 
 Le jeu attend **un seul fichier** : `res://modeles/animations/taijutsu.glb` (dans le jeu : `modeles/animations/taijutsu.glb`).
 Il ne contient **que des animations** (pas besoin de maillage), faites sur le **squelette du chevalier KayKit**

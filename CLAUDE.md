@@ -1437,6 +1437,17 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `animations_en_plus` des 13 fiches ; prochaines animations de cette arme : dans CE fichier) ; le second shuriken part de la main gauche
   (`TechniqueDoubleShuriken.main_gauche`) ; `Taijutsu_Poing_Canon` = le poing SAUTÉ (ne pas soulever le héros en plus), l'ancien geste =
   `Taijutsu_Poing_Final` (Poing final de la Rafale, secours du Foo fighter).
+- Lot du 25/12/2026 (4) (étapes 569 à 573, règles dans DESIGN.md) :
+  `Joueur.cloue` (Foo fighter) : le héros ne bouge pas, ne roule pas, ne prend ni coup, ni dégât de malus, ni nouveau malus : tout nouveau « peut-il
+  être déplacé / blessé ? » le teste. `ObjetRechargeCombo` (Tambour de Raijin, écoute `frappe_lancee`). Invocation qui part au bout d'un moment :
+  l'ajouter à `PresencesInvocations.du_heros()` (carré du temps restant, `StatutsHeros`). `TechniqueTigre extends TechniqueRush`
+  (`technique_tigre.gd`, glissade + `TraceGlissade`).
+  BARRE DE BREAK : `BarreBreak` (`acteurs/ennemis/barre_break.gd`, nœud posé par `Boss._ready()`, `de(ennemi)`, `est_brise(ennemi)`) écoute
+  `PointsDeVie.degats_subis(montant, force_break)` : TOUTE nouvelle façon de blesser un ennemi passe la force en 2e argument de `subir_degats()`
+  (`BarreBreak.force_du_coup(coup)` / `force_du_statut(statut)` : 2 pour une chargée ou la Brûlure, sinon 1). Tout nouveau boss qui ne peut pas
+  toujours tomber, ou qui tombe à sa façon : `peut_etre_brise()` (faux = la barre vide attend), `tomber_brise(duree)`, `barre_de_break_active()` ;
+  `quand_il_se_releve()` lance la colère retenue. Dessin : `BarreBoss` (sous la vie). Essais : `-- --photos --reglages --break` (`EssaiBreak`, un
+  break par boss : y ajouter tout nouveau boss) et `--tigre` (`EssaiTigre`).
 - **ABANDONNÉ (la personne, 25/12/2026) : les idées de nouveaux combos** (spéciale au milieu du combo, « le combo se souvient »...) : ne plus les
   proposer. `docs/IDEES_COUPS.md` ne garde que les mesures.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur

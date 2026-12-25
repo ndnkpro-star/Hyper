@@ -432,6 +432,9 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   7 m), et banc d'essai des enchaînements de coups.
 - [x] **Étapes 567 et 568 (25/12/2026)** : les 4 animations livrées par l'atelier 3D (double lancer, course et coup de pied de Rush, nouveau
   Poing-canon) ; les idées de nouveaux combos sont **abandonnées** (décision de la personne, `docs/IDEES_COUPS.md` ne garde que les mesures).
+- [x] **Étapes 569 à 573 (25/12/2026)** : réglages (Poursuite lunaire, explosions du jet à 40, Rush à 40, Foo fighter immobile et protégé), objet
+  **Tambour de Raijin**, Rouquine (carré du temps restant, sphères rouges), nouveau coup **Charge du tigre** (`docs/ANIMATIONS_TIGRE.md`) et
+  **barre de break** des boss.
   - [x] Étape 517 : l'expérience à la fin de la salle, ralenti final de 1 s, dégâts à la couleur de l'élément, réglages (Aimant brutal, Pied volant, Ruée d'orage...).
   - [x] Étape 524 : le Coup de grâce se recharge en 2 s.
   - [x] Étape 518 : trois objets (Dernière étincelle, La buveuse, Sillage d'écume) et l'Essence de poursuite refaite.
