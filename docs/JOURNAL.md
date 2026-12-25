@@ -8370,3 +8370,23 @@ finit à terre. Les armes sont réglées comme demandé, et l'état Plasma a ses
    plus haut, puis s'écrase et reste un instant à terre.
 4. Arme **épée** : Fend-terre, puis tout de suite la spéciale **Coup de grâce** sur un ennemi tombé.
 5. Pupitre : carte **Blaster**, étourdis 5 ennemis : les éclairs apparaissent autour de toi pendant 7 s.
+
+## Étape 562 : le titre figé du Super bingo, et trois réglages (25/12/2026)
+
+**Ce qu'on a fait** : le grand titre « SUPER BINGO » ne reste plus affiché par-dessus le choix des améliorations. Le Blaster fait 60 dégâts (+50 %),
+le Retourné acrobatique projette à 6 m (−3 m), le Poing-canon porte à 7 m (+1 m). Un nouvel essai automatique joue des enchaînements de trois coups
+et note ce qui arrive à l'ennemi.
+
+**Notions apprises**
+- **La pause fige tout** : quand une fenêtre de choix s'ouvre, le jeu entier s'arrête, même les animations de l'interface. Le titre mettait 2,3 s à
+  traverser l'écran et la fenêtre s'ouvrait après 2 s : il lui manquait 0,3 s pour finir, il restait donc là.
+- **Attendre un évènement, pas une durée** : avant, la Loterie comptait « 2 secondes ». Maintenant, elle attend que le titre soit vraiment parti. Si on
+  change la durée du titre un jour, rien ne se casse.
+- **Une règle générale en plus** : tout grand titre se cache pendant une pause et revient après. Le même défaut ne peut donc plus arriver ailleurs.
+- **Mesurer un combo** : l'essai compte la part du temps où l'ennemi ne peut rien faire (en l'air, projeté ou à terre). C'est ce qui donne la sensation
+  de le « malmener ».
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot.
+2. F5 → hub → **salle d'essai** → pupitre : arme **Taijutsu**. 2e coup du combo : l'ennemi part à 6 m. 3e coup : le poing va 1 m plus loin.
+3. Le Super bingo est au hasard dans la roue de la Loterie : le grand titre passe, disparaît, puis le choix s'ouvre sans rien par-dessus.

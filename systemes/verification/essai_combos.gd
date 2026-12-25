@@ -16,25 +16,23 @@ const LOTERIE: String = "res://donnees/salles/loterie.tres"
 ## Le joueur appuie sur la spéciale ce nombre d'images après le dernier coup (0,1 s).
 const REACTION: int = 6
 const IMAGES_MAX: int = 720
+## Une photo toutes les tant d'images (avec « --en-photos »), pendant les 3 premières secondes.
+const PAS_PHOTOS: int = 7
 
 ## [arme, distance de l'ennemi au départ, les trois coups, ce qui prolonge]
 const COMBOS: Array = [
 	["epee", 3.0, ["assaut_aerien", "harpon_de_lame", "saut_en_vrille"], ""],
-	["taijutsu", 1.8, ["balayage_lunaire", "retourne_acrobatique", "poing_canon"],
-		"poursuite_lunaire"],
-	["taijutsu", 1.8, ["dragon_levant", "bicyclette", "retourne_acrobatique"], "poursuite_lunaire"],
-	["taijutsu", 4.0, ["bicyclette", "dragon_levant", "retourne_acrobatique"], "poursuite_lunaire"],
-	["taijutsu", 4.0, ["bicyclette", "poing_eclair", "retourne_acrobatique"], "poursuite_lunaire"],
 	["taijutsu", 1.8, ["retourne_acrobatique", "bicyclette", "dragon_levant"], "lotus"],
-	["taijutsu", 1.8, ["retourne_acrobatique", "pied_volant", "dragon_levant"], "lotus"],
-	["taijutsu", 1.8, ["poing_eclair", "dragon_levant", "bicyclette"], "lotus"],
-	["taijutsu", 1.8, ["poing_eclair", "dragon_levant", "poing_canon"], "poursuite_lunaire"],
+	["taijutsu", 1.8, ["retourne_acrobatique", "pied_volant", "poing_canon"], "poursuite_lunaire"],
+	["taijutsu", 1.8, ["uppercut_celeste", "retourne_acrobatique", "poing_canon"],
+		"poursuite_lunaire"],
+	["taijutsu", 4.0, ["poing_canon", "bicyclette", "retourne_acrobatique"], "poursuite_lunaire"],
+	["taijutsu", 4.0, ["bicyclette", "poing_eclair", "retourne_acrobatique"], "poursuite_lunaire"],
 	["jet", 5.0, ["deux_shurikens", "trois_kunai", "shuriken_geant"], "chargee"],
-	["jet", 5.0, ["toupie_celeste", "danse_des_ombres", "shuriken_explosif"], "chargee"],
-	["jet", 5.0, ["danse_des_ombres", "toupie_celeste", "parchemin_explosif"], "chargee"],
-	["jet", 5.0, ["toupie_celeste", "grues_de_papier", "danse_des_ombres"], "chargee"],
+	["jet", 5.0, ["danse_des_ombres", "parchemin_explosif", "shuriken_explosif"], "chargee"],
+	["jet", 5.0, ["danse_des_ombres", "parchemin_explosif", "toupie_celeste"], "chargee"],
+	["jet", 5.0, ["shuriken_explosif", "danse_des_ombres", "parchemin_explosif"], "chargee"],
 	["jet", 3.0, ["parchemin_explosif", "toupie_celeste", "danse_des_ombres"], "chargee"],
-	["jet", 5.0, ["shuriken_explosif", "danse_des_ombres", "toupie_celeste"], "chargee"],
 ]
 
 
@@ -79,6 +77,7 @@ static func _un_combo(photographe: Node, rang: int) -> void:
 	var carnet := Carnet.new()
 	carnet.commencer(joueur, cible)
 	combat.attaque_lancee.connect(carnet.noter_un_coup)
+	carnet.nom_photos = "combo-%02d" % rang if OS.get_cmdline_user_args().has("--en-photos") else ""
 	await _jouer(photographe, carnet, fin)
 	combat.attaque_lancee.disconnect(carnet.noter_un_coup)
 	carnet.ecrire("%d %s" % [rang, arme])
@@ -95,6 +94,8 @@ static func _jouer(photographe: Node, carnet: Carnet, fin: String) -> void:
 		if not is_instance_valid(carnet.cible) or carnet.cible.etat == Ennemi.Etat.MORT:
 			return
 		carnet.suivre()
+		if not carnet.nom_photos.is_empty() and i % PAS_PHOTOS == 0 and i <= 260:
+			await PhotosRessenti._photo(photographe, "%s-%03d" % [carnet.nom_photos, i])
 		var pret := combat.etat == CombatJoueur.Etat.LIBRE
 		var au_bout := combat.etat == CombatJoueur.Etat.RECUPERATION
 		if not pret and not au_bout:
@@ -135,6 +136,7 @@ class Carnet:
 	var malmene: int = 0
 	var chemin: float = 0.0
 	var avant: Vector3 = Vector3.ZERO
+	var nom_photos: String = ""
 
 	func commencer(heros: Joueur, ennemi: Ennemi) -> void:
 		joueur = heros

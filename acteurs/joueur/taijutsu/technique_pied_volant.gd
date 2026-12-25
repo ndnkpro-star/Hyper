@@ -4,6 +4,8 @@
 # le chemin : il atterrit au bout du bond.
 # Étape 517 : 50 cm de portée en plus (5 m avant), à la même vitesse.
 # Étape 439 (demande du 22/12/2026) : il ne PROJETTE plus l'ennemi.
+# Étape 562 : il SUIT l'ennemi visé pendant le bond (un ennemi projeté vole encore : avant, le
+# héros s'arrêtait là où l'ennemi se trouvait au départ, et le manquait).
 class_name TechniquePiedVolant
 extends TechniqueCoup
 
@@ -26,6 +28,7 @@ var duree: float = 0.3
 var direction: Vector3 = Vector3.FORWARD
 var distance: float = 0.0
 var depart: Vector3 = Vector3.ZERO
+var visee: Ennemi = null
 var hauteur: float = 0.0
 
 
@@ -33,13 +36,9 @@ func frapper() -> void:
 	direction = _au_sol(joueur.direction_regard()).normalized()
 	distance = distance_bond
 	# L'ennemi visé : le plus proche dans le cône de l'attaque (aide à la visée).
-	var cible := ennemi_devant(distance_bond + distance_frappe, attaque.angle)
-	if cible != null:
-		tourner_vers(cible.global_position)
-		direction = _au_sol(joueur.direction_regard()).normalized()
-		var vers := _au_sol(cible.global_position - joueur.global_position)
-		distance = clampf(vers.length() - distance_frappe * 0.6, 0.0, distance_bond)
+	visee = ennemi_devant(distance_bond + distance_frappe, attaque.angle)
 	depart = joueur.global_position
+	_suivre_la_cible(0.0)
 	# (Plus le héros attaque vite, plus le bond est rapide : il tient dans la phase du coup.)
 	duree = duree_bond / maxf(joueur.facteur_vitesse_attaque, 0.1)
 	_changer_phase(Phase.BOND)
@@ -54,6 +53,7 @@ func _physics_process(delta: float) -> void:
 	temps += delta
 	if phase == Phase.BOND:
 		var parcouru := _au_sol(joueur.global_position - depart).length()
+		_suivre_la_cible(parcouru)
 		hauteur = hauteur_bond * sin(PI * clampf(parcouru / maxf(distance, 0.5), 0.0, 1.0))
 		var touche := ennemi_devant(distance_frappe, 120.0)
 		if touche != null:
@@ -69,6 +69,19 @@ func _physics_process(delta: float) -> void:
 		joueur.elan = -direction * (distance_rebond / duree)
 		if part >= 1.0:
 			_finir()
+
+
+# Le bond se dirige vers l'ennemi visé, là où il est maintenant, et s'allonge s'il s'éloigne
+# (jamais plus de « Distance Bond »).
+func _suivre_la_cible(parcouru: float) -> void:
+	if not is_instance_valid(visee) or not visee.peut_etre_touche():
+		return
+	var vers := _au_sol(visee.global_position - joueur.global_position)
+	if vers.length() < 0.1:
+		return
+	tourner_vers(visee.global_position)
+	direction = vers.normalized()
+	distance = clampf(parcouru + vers.length() - distance_frappe * 0.6, 0.0, distance_bond)
 
 
 func _toucher(ennemi: Ennemi) -> void:

@@ -1424,6 +1424,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `TraitLumineux.arc_electrique()` : éclairs qui se voient sur un sol clair (couleur franche, sans boule au bout).
   PORTER un ennemi : `ProjectionEnnemi.porter(cible, vers, levee, angle, vrille)` à CHAQUE image (0,15 s sans ordre = il retombe tout seul), puis
   `lacher()` ou `plaquer()`. Essai de tout ce lot : `-- --photos --reglages --lotus` (`EssaiLotus`). Commande : `docs/ANIMATIONS_TAIJUTSU_2.md`.
+- Étape 562 : un `TexteEcran` se cache tout seul pendant une pause (`NOTIFICATION_PAUSED`), sauf en `PROCESS_MODE_ALWAYS` (scènes jouées jeu figé).
+  Avant d'ouvrir une fenêtre de choix, attendre la fin d'un titre (`SpectacleLoterie.attendre_la_fin_du_titre()`), jamais une durée. Essai des
+  enchaînements : `-- --photos --reglages --combos` (`EssaiCombos`, lignes « COMBO » : dégâts, hauteur, part du temps où l'ennemi est malmené ;
+  ajouter un combo = une ligne de `COMBOS` ; `--seulement-combos` pour eux seuls).
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
   « Expected loop variable name » / « Could not parse global class » à l'ouverture, étapes 261 et 263).
 - Jamais de liste de son PROPRE type dans un script (`Array[Element]` dans `element.gd`, `Array[Bonus]`

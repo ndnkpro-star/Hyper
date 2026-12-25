@@ -426,6 +426,10 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   - [x] Étape 559 : un ennemi mis en l'air monte pour de vrai (1 m par coup) et finit à terre ; Fend-terre fait tomber.
   - [x] Étape 560 : réglages des armes (traces bleues, Lotus 115, Coup de grâce 160, 3 coups retirés, nouvel ordre, Poing-canon qui explose).
   - [x] Étape 561 : grands éclairs bleus autour du héros pendant l'état Plasma.
+- [x] **Étape 562 : réglages du 25/12/2026** (titre du Super bingo qui ne reste plus figé, Blaster +50 %, Retourné acrobatique à 6 m, Poing-canon à
+  7 m), et banc d'essai des enchaînements de coups.
+- [ ] **Nouveaux coups de l'arme de jet et du Taijutsu** (combos dynamiques, sur le modèle Assaut aérien, Harpon de lame, Saut en vrille) : idées
+  proposées le 25/12/2026, à choisir ensemble.
   - [x] Étape 517 : l'expérience à la fin de la salle, ralenti final de 1 s, dégâts à la couleur de l'élément, réglages (Aimant brutal, Pied volant, Ruée d'orage...).
   - [x] Étape 524 : le Coup de grâce se recharge en 2 s.
   - [x] Étape 518 : trois objets (Dernière étincelle, La buveuse, Sillage d'écume) et l'Essence de poursuite refaite.
