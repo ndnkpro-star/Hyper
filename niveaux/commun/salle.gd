@@ -151,6 +151,41 @@ static func limites_du_sol(noeud: Node, marge: float) -> Rect2:
 	return Rect2()
 
 
+# Tous les rectangles du sol de la salle, vus de dessus (x, z) : le principal, puis les autres.
+static func rectangles_du_sol(noeud: Node) -> Array[Rect2]:
+	var rectangles: Array[Rect2] = []
+	var lieu := noeud.get_parent()
+	while lieu != null and rectangles.is_empty():
+		var sol := lieu.get_node_or_null(^"Sol")
+		if sol != null:
+			for enfant in sol.get_children():
+				var collision := enfant as CollisionShape3D
+				if collision == null or not collision.shape is BoxShape3D:
+					continue
+				var taille := (collision.shape as BoxShape3D).size
+				var centre := collision.global_position
+				rectangles.append(Rect2(centre.x - taille.x / 2.0, centre.z - taille.z / 2.0,
+					taille.x, taille.z))
+		lieu = lieu.get_parent()
+	return rectangles
+
+
+# Ce point s'il est sur le sol de la salle (même sous un mur du milieu) ; sinon, le bord du sol le
+# plus proche.
+static func garder_sur_le_sol(noeud: Node, point: Vector3) -> Vector3:
+	var a_plat := Vector2(point.x, point.z)
+	var meilleur := a_plat
+	var plus_pres := INF
+	for rectangle in rectangles_du_sol(noeud):
+		var bord := a_plat.clamp(rectangle.position, rectangle.end)
+		if bord.is_equal_approx(a_plat):
+			return point
+		if bord.distance_to(a_plat) < plus_pres:
+			plus_pres = bord.distance_to(a_plat)
+			meilleur = bord
+	return Vector3(meilleur.x, point.y, meilleur.y)
+
+
 # Les positions des portes (dans l'ordre des repères).
 func positions_portes() -> Array[Vector3]:
 	var positions: Array[Vector3] = []

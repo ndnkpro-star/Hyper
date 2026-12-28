@@ -19,7 +19,7 @@ couleur = Color(0.3, 0.6, 1, 1)
 [resource]
 script = ExtResource("1_sort")
 nom = "Résurgence"
-description = "Source de 10 s (5 m), une orbe toutes les 1,5 s. En flaque (tiens le bouton) : 20 dégâts/s, 1 PV et une orbe par seconde."
+description = "Source de 10 s (5 m), une orbe toutes les 1,5 s. En flaque (tiens le bouton) : 20 dégâts/s, morsure à 40, 1 PV et une orbe par seconde."
 couleur = Color(0.3, 0.6, 1, 1)
 icone = "💧"
 attaque = SubResource("Resource_attaque")
@@ -29,4 +29,4 @@ scene_effet = ExtResource("5_effet")
 scene_orbe = ExtResource("7_orbe")
 niveau = 2
 niveau_suivant = ExtResource("6_suivant")
-description_amelioration = "10 s, 5 m, une orbe toutes les 1,5 s. En flaque : 20 dégâts/s, 1 PV et 1 orbe par seconde."
+description_amelioration = "10 s, 5 m, une orbe toutes les 1,5 s. En flaque : 20 dégâts/s, tu mords les ennemis au-dessus de toi (40), 1 PV et 1 orbe par seconde."

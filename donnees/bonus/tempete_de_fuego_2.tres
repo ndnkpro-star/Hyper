@@ -4,17 +4,21 @@
 [ext_resource type="Resource" uid="uid://r0cco7x17ahs" path="res://donnees/elements/vents_ardents.tres" id="2_ref"]
 [ext_resource type="Resource" uid="uid://b6oglbjmvi4hy" path="res://donnees/bonus/tempete_de_fuego.tres" id="3_ref"]
 [ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="4_ref"]
-[ext_resource type="PackedScene" uid="uid://eotbpgjf6w8n" path="res://acteurs/effets/zone_element.tscn" id="5_ref"]
+[ext_resource type="PackedScene" uid="uid://c65dek1xqre1" path="res://acteurs/effets/zone_feu_tornade.tscn" id="5_ref"]
+[ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="6_ref"]
 
 [resource]
 script = ExtResource("1_script")
 element_requis = ExtResource("2_ref")
 bonus_requis = ExtResource("3_ref")
+element_des_bonus_requis = ExtResource("4_ref")
+nombre_bonus_element_requis = 9
+element_aussi_requis = ExtResource("6_ref")
 element_trainee = ExtResource("4_ref")
 scene_zone = ExtResource("5_ref")
-espacement = 0.8
+espacement = 1.6
 duree_apres = 2.0
 nom = "Tempête de fuego 2"
-description = "La tornade de feu laisse derrière elle une traînée de sol enflammé."
+description = "La tornade de feu laisse derrière elle une large traînée de sol enflammé (3 m)."
 couleur = Color(1, 0.42, 0.12, 1)
 icone = "🌋"

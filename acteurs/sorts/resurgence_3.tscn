@@ -10,5 +10,6 @@ petits_jets = 7
 intervalle_orbes = 1.5
 jaillit_a_la_fin = true
 degats_flaque = 40.0
+degats_morsure = 80.0
 soin_flaque = 2.0
 orbes_flaque = true

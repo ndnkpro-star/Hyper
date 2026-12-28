@@ -333,7 +333,8 @@ func peut_agir() -> bool:
 # Le joueur peut-il être touché ? (les flèches traversent un joueur qui roule)
 func peut_etre_touche() -> bool:
 	return not est_mort and not invulnerable and not cloue and protection_restante <= 0.0 \
-		and not is_instance_valid(pilote) and projection == null
+		and not is_instance_valid(pilote) and projection == null \
+		and not Intangible.est_intangible(self)
 
 
 # Applique un bonus (carte de niveau, trésor, achat), et s'en souvient.
@@ -489,8 +490,6 @@ func _est_un_gros_coup(partie: int, numero: int) -> bool:
 func notifier_ennemi_vaincu(ennemi: Node3D) -> void:
 	for objet in objets:
 		objet.quand_ennemi_vaincu(self, ennemi)
-	# Le sort aussi peut réagir (ex. la Surcharge niv. 2 se prolonge).
-	lanceur_sort.quand_ennemi_vaincu()
 
 
 func notifier_coup_porte(ennemi: Ennemi, coup: Coup) -> void:
@@ -537,6 +536,9 @@ func recevoir_coup(coup: Coup) -> void:
 	# Héros piloté par un sort, projeté par une poussée (étape 295), ou dans un Sanctuaire
 	# d'Âme sœur (étape 293) : rien.
 	if is_instance_valid(pilote) or projection != null or SanctuaireAme.protege(self):
+		return
+	# Surcharge niveau 3 (étape 579) : intangible pendant ses combos d'arme.
+	if Intangible.est_intangible(self):
 		return
 	# La Substitution (spéciale de l'arme de jet) : le coup est évité, une bûche explose à sa place.
 	# Le Bouclier d'Âme sœur (sort Âme sœur niv. 2, étape 289) bloque le premier coup reçu.
@@ -730,6 +732,8 @@ func _animer_modele(delta: float, teinte: Color) -> void:
 		modele_anime.voiler(Color(COULEUR_BLESSE, 0.55))
 	elif combat.en_ombre:
 		modele_anime.voiler(COULEUR_OMBRE)
+	elif Intangible.est_intangible(self):
+		modele_anime.voiler(Intangible.COULEUR)
 	elif Substitution.est_cache(self):
 		var palpitation := 0.12 * sin(Time.get_ticks_msec() * 0.008)
 		modele_anime.voiler(Color(COULEUR_CACHE, COULEUR_CACHE.a + palpitation))

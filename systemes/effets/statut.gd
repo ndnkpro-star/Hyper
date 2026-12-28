@@ -70,6 +70,9 @@ extends Resource
 ## Si coché : le porteur est CACHÉ, les ennemis ne le visent plus (ils l'oublient et ne le
 ## choisissent plus comme cible). Ex. « Invisible », après la Substitution de l'arme de jet.
 @export var invisible: bool = false
+## Aucune attaque ne touche le héros pendant ses combos d'arme (Surcharge niveau 3, étape 579 ; voir
+## Intangible).
+@export var intangible_en_combo: bool = false
 
 ## Si faux : le corps du porteur ne prend pas la couleur du statut (ex. le Bouclier magique : ses
 ## anneaux se voient assez).

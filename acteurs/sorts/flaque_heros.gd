@@ -5,6 +5,8 @@
 # - Les ennemis SOUS LESQUELS il passe perdent « degats_par_seconde » PV par seconde.
 # - Niveau 2 : il régénère, et une orbe d'eau naît chaque seconde derrière lui. Niveau 3 : plus
 #   de dégâts et de soin.
+# - Étape 579 : elle file 30 % plus vite, passe SOUS les murs et les obstacles, et au niveau 2 elle
+#   MORD : quand elle passe sous un ennemi, l'eau jaillit et une gueule se referme sur lui.
 # - Une flaque ne se touche pas : rien ne le blesse (le héros est « piloté », Joueur.pilote).
 # Posée par Resurgence (son enfant) ; elle ne fait que le mouvement, les coups et le dessin.
 class_name FlaqueHeros
@@ -16,7 +18,9 @@ const COULEUR_REFLET := Color(0.86, 0.96, 1.0, 0.95)
 ## Rayon (m) de la flaque : elle touche les ennemis au-dessus d'elle.
 const RAYON: float = 0.75
 ## Vitesse : × la marche du héros. Et le temps (s) pour prendre cette vitesse.
-const FACTEUR_VITESSE: float = 1.35
+const FACTEUR_VITESSE: float = 1.755
+## Temps (s) avant de pouvoir remordre le même ennemi.
+const REPOS_MORSURE: float = 1.3
 const ELAN: float = 9.0
 ## Temps (s) entre deux coups sur le même ennemi.
 const INTERVALLE_COUPS: float = 0.5
@@ -38,6 +42,8 @@ var attaque: Attaque = null
 var corps: Node3D = null
 var gouttes: Array[MeshInstance3D] = []
 var ondes: Array[MeshInstance3D] = []
+# Les ennemis mordus il y a peu : n° de l'ennemi -> moment (temps) où on peut le remordre.
+var mordus: Dictionary = {}
 
 
 # Le héros fond : son modèle disparaît, les ennemis passent au-dessus de lui.
@@ -70,6 +76,8 @@ func _physics_process(delta: float) -> void:
 	if avant_coups <= 0.0:
 		avant_coups += INTERVALLE_COUPS
 		_blesser_au_dessus()
+	if source.degats_morsure > 0.0:
+		_mordre_au_dessus()
 	if source.soin_flaque > 0.0:
 		avant_soin -= delta
 		if avant_soin <= 0.0:
@@ -82,14 +90,14 @@ func _physics_process(delta: float) -> void:
 			source.poser_une_orbe(global_position - _sens() * 1.1)
 
 
-# Elle glisse dans l'eau : jamais hors d'une source, ni dans un mur.
+# Elle glisse dans l'eau : jamais hors d'une source, ni hors du sol de la salle. Les murs et les
+# obstacles du milieu ne l'arrêtent pas : l'eau passe dessous (étape 579).
 func _glisser(delta: float) -> void:
 	var voulue := joueur.direction_commandes() * joueur.vitesse * FACTEUR_VITESSE \
 		* joueur._facteur_vitesse_deplacement()
 	vitesse = vitesse.lerp(voulue, clampf(ELAN * delta, 0.0, 1.0))
 	var place := source.garder_dans_l_eau(joueur.global_position + vitesse * delta)
-	var sol := source.au_sol(place)
-	joueur.global_position = Vector3(sol.x, joueur.global_position.y, sol.z)
+	joueur.global_position = Salle.garder_sur_le_sol(source, place)
 	global_position = joueur.global_position
 	if vitesse.length() > 0.4:
 		joueur.rotation.y = atan2(-vitesse.x, -vitesse.z)
@@ -106,6 +114,27 @@ func _blesser_au_dessus() -> void:
 	for ennemi in source.ennemis_autour(global_position, RAYON):
 		source.frapper_ennemi(ennemi, attaque, global_position,
 			source.degats_flaque * INTERVALLE_COUPS)
+
+
+# Une gueule d'eau jaillit sous chaque ennemi au-dessus de la flaque, et se referme sur lui. (Au
+# plus une à la fois par ennemi, puis REPOS_MORSURE secondes de repos.)
+func _mordre_au_dessus() -> void:
+	for ennemi in source.ennemis_autour(global_position, RAYON):
+		var numero := ennemi.get_instance_id()
+		if temps < float(mordus.get(numero, 0.0)):
+			continue
+		mordus[numero] = temps + REPOS_MORSURE
+		var gueule := Machoires.new()
+		gueule.taille = clampf(0.75 + 0.55 * Attaque.rayon_de(ennemi), 0.9, 2.2)
+		gueule.proie = ennemi
+		gueule.top_level = true
+		gueule.position = Vector3(ennemi.global_position.x, global_position.y,
+			ennemi.global_position.z)
+		source.add_child(gueule)
+		# (C'est la source qui fait les dégâts : le héros a pu redevenir lui-même entre-temps.)
+		gueule.mord.connect(source.mordre.bind(ennemi, gueule, attaque))
+		EffetPonctuel.creer(Resurgence.SCENE_ECLABOUSSURE, source.lieu_des_effets(),
+			gueule.position, 1.4, Resurgence.COULEUR)
 
 
 # --- Le dessin : une goutte aplatie qui s'étire en glissant, ses gouttes et ses ondes -----------

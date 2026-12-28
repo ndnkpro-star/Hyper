@@ -9,5 +9,6 @@ rayon = 5.0
 petits_jets = 5
 intervalle_orbes = 1.5
 degats_flaque = 20.0
+degats_morsure = 40.0
 soin_flaque = 1.0
 orbes_flaque = true

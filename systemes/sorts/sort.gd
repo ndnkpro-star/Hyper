@@ -41,9 +41,6 @@ extends Resource
 ## chacune en « Projectiles Par Orbe » gouttes (0 = jamais).
 @export var explosion_orbes_apres: float = 0.0
 @export var projectiles_par_orbe: int = 3
-## Sort d'amélioration : chaque ennemi vaincu pendant l'effet le prolonge de ce nombre de
-## secondes (ex. Surcharge niv. 2 : 1 s).
-@export var prolongation_par_victoire: float = 0.0
 ## Temps (s) avant de pouvoir relancer le sort (pour récupérer une utilisation).
 @export var recharge: float = 4.0
 ## Nombre d'utilisations d'affilée avant de devoir attendre ; elles reviennent une par une.

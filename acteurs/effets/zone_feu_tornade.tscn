@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c65dek1xqre1"]
+
+[ext_resource type="PackedScene" uid="uid://eotbpgjf6w8n" path="res://acteurs/effets/zone_element.tscn" id="1_base"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_tornade"]
+height = 1.6
+radius = 1.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tornade"]
+top_radius = 1.6
+bottom_radius = 1.6
+height = 0.04
+
+[node name="ZoneFeuTornade" instance=ExtResource("1_base")]
+
+[node name="Collision" parent="."]
+shape = SubResource("CylinderShape3D_tornade")
+
+[node name="Forme" parent="."]
+mesh = SubResource("CylinderMesh_tornade")

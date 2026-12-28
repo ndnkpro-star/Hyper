@@ -6,11 +6,13 @@
 #   volent jusqu'au soleil en petites flammes (les zones de feu du héros au sol aussi : chacune
 #   compte pour « brulures_par_zone » Brûlures et s'éteint). « brulures_max » (50) au plus.
 # - Plus il en avale, plus il est grand et fort : son rayon va de « rayon_min » à « rayon_max »
-#   (5 m), ses dégâts de ceux de l'attaque du sort à « degats_max » (600). Le soleil a la taille de
-#   la zone qu'il va frapper.
+#   (5 m), ses dégâts de ceux de l'attaque du sort (90) à « degats_max » (900). Le soleil a la
+#   taille de la zone qu'il va frapper.
 # - Pendant ce temps, les commandes de déplacement bougent un CERCLE au sol (comme le vol de la
 #   Boule de feu niv. 3) : c'est là que le soleil tombera. Le bouton du sort le lance plus tôt.
 # - Au bout des 3 s, le soleil tombe sur le cercle et explose ; le héros redescend.
+# - Étape 579 : l'explosion laisse un SOL EN FEU deux fois plus large que le cercle, et le héros est
+#   soigné de toutes les Brûlures avalées (comme au niveau 2).
 # Le héros est piloté (Joueur.pilote) : rien ne le touche pendant le sort.
 class_name SoleilEmbrasement
 extends EffetSort
@@ -56,12 +58,17 @@ const TAILLE_LETTRES: float = 0.012
 ## Brûlures avalées au plus (le soleil est alors à son plus grand et à son plus fort).
 @export var brulures_max: int = 50
 ## Dégâts au plus (Brûlures au maximum) ; sans Brûlure : ceux de l'attaque du sort.
-@export var degats_max: float = 600.0
+@export var degats_max: float = 900.0
 ## Rayon (m) de la zone frappée (et du soleil), sans Brûlure et au maximum.
 @export var rayon_min: float = 1.5
 @export var rayon_max: float = 5.0
 ## Une zone de feu du héros au sol compte pour autant de Brûlures.
 @export var brulures_par_zone: int = 2
+## PV rendus au héros par Brûlure avalée.
+@export var soin_par_brulure: float = 1.0
+## Le sol en feu laissé par l'explosion : la scène, et son rayon (× celui du cercle).
+@export var scene_sol_en_feu: PackedScene
+@export var facteur_sol_en_feu: float = 2.0
 
 var temps: float = 0.0
 var avant_absorption: float = 0.0
@@ -277,6 +284,8 @@ func _exploser() -> void:
 	var degats := lerpf(sort.attaque.degats, degats_max, part)
 	for ennemi in ennemis_autour(centre_chute, rayon):
 		frapper_ennemi(ennemi, sort.attaque, centre_chute, degats)
+	_embraser_le_sol(rayon * facteur_sol_en_feu)
+	Embrasement.rendre_la_vie(joueur, brulures_prises * soin_par_brulure)
 	DisqueExplosion.afficher(lieu_des_effets(), centre_chute, rayon, COULEUR)
 	EffetPonctuel.creer(SCENE_IMPACT, lieu_des_effets(), centre_chute, maxf(rayon, 1.5), COULEUR)
 	Ressenti.quand_explosion()
@@ -284,6 +293,18 @@ func _exploser() -> void:
 	CameraSuiveuse.zoomer(self, 1.0, 0.6)
 	lacher_le_heros()
 	queue_free()
+
+
+# Un grand rond de sol en feu, qui pose des Brûlures à ceux qui y restent.
+func _embraser_le_sol(rayon: float) -> void:
+	if scene_sol_en_feu == null:
+		return
+	var zone := scene_sol_en_feu.instantiate() as ZoneRonde
+	zone.element = sort.element_du_sort()
+	zone.source = joueur
+	zone.grandeur = rayon
+	zone.position = Vector3(centre_chute.x, joueur.global_position.y + 0.02, centre_chute.z)
+	lieu_des_effets().add_child(zone)
 
 
 # Les commandes de déplacement (clavier, stick, joystick tactile) bougent le cercle.

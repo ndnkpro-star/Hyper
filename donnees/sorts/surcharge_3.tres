@@ -7,12 +7,11 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Surcharge"
-description = "Pendant 5 s : +40 % de vitesse, +50 % de vitesse d'attaque, +30 % de dégâts, zone des coups doublée. +2 s par ennemi vaincu."
+description = "Pendant 7 s : +40 % de vitesse, +25 % de vitesse d'attaque, +30 % de dégâts, zone des coups doublée. Rien ne te touche pendant tes combos."
 couleur = Color(0.8, 0.7, 1, 1)
 statut_lanceur = ExtResource("2_statut")
-prolongation_par_victoire = 2.0
 element = ExtResource("3_foudre")
-recharge = 16.0
+recharge = 18.0
 icone = "🌩"
 niveau = 3
-description_amelioration = "+50 % de vitesse d'attaque, +40 % de vitesse, +30 % de dégâts, et +2 s par ennemi vaincu."
+description_amelioration = "7 s, +25 % de vitesse d'attaque, +40 % de vitesse, +30 % de dégâts, et tu es intangible pendant tes combos d'arme."

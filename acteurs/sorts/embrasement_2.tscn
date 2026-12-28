@@ -6,3 +6,4 @@
 script = ExtResource("1_script")
 rayon = 9.0
 degats_par_brulure = 18.0
+soin_par_brulure = 1.0

@@ -182,8 +182,8 @@ func _autre_chose_se_passe() -> bool:
 		or hud.generaux_en_attente > 0 or hud.cadeaux_en_attente > 0)
 
 
-# Le combat est-il fini pour de bon ? (Entre deux vagues, non : la scène se joue tout de suite. Avant
-# l'étape 575, elle attendait la vague suivante, et elle était perdue.)
+# Le combat est-il fini pour de bon ? (Entre deux vagues, non : la scène se joue tout de suite.
+# Avant l'étape 575, elle attendait la vague suivante, et elle était perdue.)
 func _salle_finie() -> bool:
 	if get_tree().get_first_node_in_group(CombatJoueur.GROUPE_CIBLES) != null:
 		return false

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dyu4xh0n3320g"]
+
+[ext_resource type="PackedScene" uid="uid://eotbpgjf6w8n" path="res://acteurs/effets/zone_element.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://bysdhu5a2nti3" path="res://acteurs/effets/zone_ronde.gd" id="2_script"]
+
+[node name="ZoneRonde" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+duree = 4.0

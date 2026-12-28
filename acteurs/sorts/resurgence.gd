@@ -40,6 +40,8 @@ const DUREE_FONDU: float = 0.4
 @export_group("Le héros en flaque d'eau")
 ## Dégâts par seconde aux ennemis au-dessus de lui.
 @export var degats_flaque: float = 10.0
+## Niveau 2 (étape 579) : dégâts de la morsure, quand il passe sous un ennemi (0 = aucune).
+@export var degats_morsure: float = 0.0
 ## PV qu'il régénère par seconde (0 = aucun).
 @export var soin_flaque: float = 0.0
 ## Une orbe d'eau naît derrière lui chaque seconde.
@@ -163,6 +165,15 @@ func _devenir_une_flaque() -> void:
 	flaque_heros = FlaqueHeros.new()
 	add_child(flaque_heros)
 	flaque_heros.commencer(self)
+
+
+# La gueule d'eau vient de se refermer sur cet ennemi (niveau 2, voir FlaqueHeros).
+func mordre(cible: Variant, gueule: Machoires, attaque: Attaque) -> void:
+	var lieu := gueule.global_position
+	EffetPonctuel.creer(SCENE_ECLABOUSSURE, lieu_des_effets(), lieu + Vector3.UP, 1.8, COULEUR)
+	if is_instance_valid(cible) and (cible as Ennemi).peut_etre_touche():
+		frapper_ennemi(cible as Ennemi, attaque, lieu, degats_morsure)
+		Ressenti.secouer(0.12)
 
 
 func texte_du_bouton() -> String:

@@ -14,6 +14,7 @@ degats = 40.0
 recul = 3.0
 elements = Array[ExtResource("3_element")]([ExtResource("4_feu")])
 cumuls_en_plus = 1
+force_break = 2.0
 couleur = Color(1, 0.42, 0.12, 1)
 
 [resource]

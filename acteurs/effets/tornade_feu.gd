@@ -4,6 +4,7 @@
 # VENT sur un ennemi qui a 10 Brûlures ou plus : voir reaction_elementaire.gd).
 # Les attaques du joueur qui déplacent les ennemis (Bourrasque, combo du vent...) la
 # poussent aussi, ou l'attirent. Avec « Tempête de fuego 2 », elle laisse une traînée de feu.
+# Étape 579 : chaque fois qu'elle brûle un ennemi, elle le met en l'air.
 # Son dessin : « le cyclone de lave » de l'atelier 3D (étape 468, ModeleEffet) : elle naît, tourne
 # en boucle, puis finit ; le sol brûlé et fendu reste là où elle est NÉE (elle peut glisser), et
 # fond quand elle disparaît. Fichier absent : l'ancien dessin fait en code (un entonnoir, des
@@ -38,6 +39,7 @@ const DUREE_FONTE_SOL: float = 1.5
 # annoncent les attaques des ennemis.
 const HAUTEUR_SOL_FENDU: float = 0.005
 const APLATIR_SOL_FENDU: float = 0.6
+const EN_L_AIR: Statut = preload("res://donnees/statuts/en_l_air.tres")
 const COULEUR_BAS: Color = Color(1.0, 0.85, 0.3)
 const COULEUR_HAUT: Color = Color(1.0, 0.3, 0.08)
 
@@ -274,6 +276,7 @@ func _bruler() -> void:
 		ecart.y = 0.0
 		if ecart.length() <= rayon_zone:
 			ennemi.subir_degats_statut(degats, statut, lanceur)
+			TechniqueEnLAir.soulever(ennemi, EN_L_AIR, 0.0)
 
 
 # Une attaque du joueur qui la touche (appelé par son combat et ses sorts) : si cette attaque
