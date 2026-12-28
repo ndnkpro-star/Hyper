@@ -7,13 +7,13 @@
 
 [resource]
 script = ExtResource("1_script")
-facteur_recharge = 0.7
+facteur_cout = 0.7
 element_pose = ExtResource("2_foudre")
 portee = 10.0
 attaque_charge = ExtResource("10_charge")
 element_requis = ExtResource("2_foudre")
 nom = "Pas de l'éclair"
-description = "Ta roulade revient 30 % plus vite et lance un éclair sur l'ennemi le plus proche (15 dégâts, 1 charge de foudre).
+description = "Ta roulade coûte 30 % d'énergie en moins et lance un éclair sur l'ennemi le plus proche (15 dégâts, 1 charge de foudre).
 Demande la foudre."
 couleur = Color(0.7, 0.6, 1, 1)
 icone = "✨"

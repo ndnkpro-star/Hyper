@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_script")
 facteur = 1.5
+rare = true
 famille = ExtResource("2_feu")
 prix = 90
 nom = "Enclume d'Héphaïstos"

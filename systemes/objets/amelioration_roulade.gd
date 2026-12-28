@@ -1,14 +1,14 @@
 # amelioration_roulade.gd
-# Amélioration de la roulade : elle revient plus vite, et chaque roulade pose un élément
-# sur l'ennemi le plus proche. Exemple : le « Pas de l'éclair » (foudre).
+# Amélioration de la roulade : elle coûte moins d'énergie (étape 594), et chaque roulade pose un
+# élément sur l'ennemi le plus proche. Exemple : le « Pas de l'éclair » (foudre).
 # Depuis l'étape 176, la charge peut aussi faire des dégâts (« attaque_charge » : 15 pour le
 # Pas de l'éclair), et des cartes de renfort (AmeliorationRouladeRenfort, ex. « Pas de
 # l'éclair 2 ») ajoutent des cibles, des dégâts et de la portée.
 class_name AmeliorationRoulade
 extends Amelioration
 
-## Le temps pour récupérer une roulade est multiplié par ce nombre (0,7 = 30 % plus rapide).
-@export var facteur_recharge: float = 0.7
+## L'énergie dépensée par une roulade est multipliée par ce nombre (0,7 = 30 % en moins).
+@export var facteur_cout: float = 0.7
 ## L'élément posé (1 cumul) sur l'ennemi le plus proche au début de chaque roulade.
 @export var element_pose: Element
 ## Distance maximale (m) jusqu'à cet ennemi.
@@ -20,7 +20,7 @@ extends Amelioration
 
 func appliquer(joueur: Joueur) -> void:
 	super(joueur)
-	joueur.roulade.recharge *= facteur_recharge
+	joueur.roulade.facteur_cout *= facteur_cout
 
 
 func debut_roulade(joueur: Joueur) -> void:

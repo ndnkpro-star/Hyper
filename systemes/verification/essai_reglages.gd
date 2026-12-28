@@ -81,6 +81,11 @@ static func tout(photographe: Node) -> void:
 		await EssaiMenuArmes.tout(photographe)
 		PhotosRessenti.ecrire_tout()
 		return
+	# « --reglages --energie » : le 2e lot du 28/12/2026 (étapes 591 à 594).
+	if OS.get_cmdline_user_args().has("--energie"):
+		await EssaiEnergie.tout(photographe)
+		PhotosRessenti.ecrire_tout()
+		return
 	# « --reglages --lotus » : le lot du 25/12/2026 (étapes 551 à 555).
 	if OS.get_cmdline_user_args().has("--lotus"):
 		await EssaiLotus.tout(photographe)

@@ -92,7 +92,8 @@ func _remplir_un_boss(boss: Ennemi) -> void:
 		return
 	var recues := mini(int(boss.get_meta(META_RECUES, 0)) + 1, gouttes_pour_une_chute)
 	boss.set_meta(META_RECUES, recues)
-	if recues < gouttes_pour_une_chute or not _est_prete(boss) or _est_protege(boss):
+	if recues < gouttes_pour_une_chute or not _est_prete(boss) \
+			or ProtectionEnnemi.est_protege(boss):
 		return
 	boss.set_meta(META_RECUES, 0)
 	_noter_la_chute(boss)
@@ -127,11 +128,3 @@ static func _boss_de(corps: Node3D) -> Ennemi:
 	if corps is Boss or corps is MainGeante:
 		return corps as Ennemi
 	return null
-
-
-# Un boss derrière son bouclier (la Veuve de minuit au cadran fermé, Gambit fermé, une main qui
-# tient une pièce) : la jarre attend qu'il s'ouvre.
-static func _est_protege(boss: Ennemi) -> bool:
-	if BouclierMagique.protege(boss):
-		return true
-	return boss.has_method(&"est_protege") and bool(boss.call(&"est_protege"))

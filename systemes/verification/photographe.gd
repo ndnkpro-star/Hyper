@@ -191,6 +191,8 @@ func _preparer_la_salle(repere: String) -> void:
 		nuage.queue_free()
 	joueur.points_de_vie.maximum = 5000.0
 	joueur.points_de_vie.actuels = 5000.0
+	joueur.endurance.energie = joueur.endurance.maximum
+	joueur.endurance.lethargie = false
 	await _images(3)
 
 

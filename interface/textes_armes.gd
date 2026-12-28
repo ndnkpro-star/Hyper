@@ -67,6 +67,7 @@ static func decrire_sort(sort: Sort) -> String:
 			if statut.facteur_vitesse_attaque != 1.0:
 				morceaux.append("attaque %s" % pourcentage(statut.facteur_vitesse_attaque))
 			morceaux.append("pendant %s s" % nombre(statut.duree))
+		_ajouter_l_energie(morceaux, sort)
 		morceaux.append("recharge %s s" % nombre(sort.recharge))
 		return " · ".join(morceaux)
 	if attaque.degats > 0.0:
@@ -86,8 +87,15 @@ static func decrire_sort(sort: Sort) -> String:
 		morceaux.append("dissipe les projectiles")
 	if sort.utilisations > 1:
 		morceaux.append("%d utilisations" % sort.utilisations)
+	_ajouter_l_energie(morceaux, sort)
 	morceaux.append("recharge %s s" % nombre(sort.recharge))
 	return " · ".join(morceaux)
+
+
+# Ce que coûte un lancer (étape 594) : « 120 d'énergie », ou « sans énergie » s'il est gratuit.
+static func _ajouter_l_energie(morceaux: PackedStringArray, sort: Sort) -> void:
+	var cout := roundi(sort.energie())
+	morceaux.append("%d d'énergie" % cout if cout > 0 else "sans énergie")
 
 
 ## 1.3 -> « +30 % » ; 0.5 -> « -50 % ».

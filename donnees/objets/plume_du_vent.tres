@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="ObjetRouladeSupplementaire" format=3 uid="uid://161iveift4rb"]
+[gd_resource type="Resource" script_class="ObjetCoutRoulade" format=3 uid="uid://161iveift4rb"]
 
-[ext_resource type="Script" uid="uid://n8dkfo1e5e6m" path="res://systemes/objets/objet_roulade_supplementaire.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://n8dkfo1e5e6m" path="res://systemes/objets/objet_cout_roulade.gd" id="1_script"]
 [ext_resource type="Resource" uid="uid://kxgumerjqa4" path="res://donnees/elements/vent.tres" id="f_famille"]
 
 [resource]
 script = ExtResource("1_script")
-roulades_en_plus = 1
+facteur_cout = 0.5
 prix = 90
 famille = ExtResource("f_famille")
 nom = "Plume du vent"
-description = "Tu peux faire une roulade de plus d'affilée (2 roulades avant d'attendre)."
+description = "Tes roulades coûtent 2 fois moins d'énergie (25 au lieu de 50)."
 couleur = Color(0.7, 1, 0.85, 1)
 icone = "🪶"

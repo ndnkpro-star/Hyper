@@ -1,11 +1,13 @@
 # statue_echo.gd
-# Une Statue d'écho, posée par l'Écho des Ruines (étape 251).
+# Un PYLÔNE d'écho (avant : « statue »), posé par l'Écho des Ruines (étape 251).
 # Elle ne bouge pas et n'attaque pas elle-même : tant qu'elle est debout, chaque Dalle levée et
 # chaque Disque de l'Écho part AUSSI d'elle (EchoRuines). Il faut donc la briser.
 # Elle se brise en 3 COUPS, quelle que soit leur force (chaque coup lui retire 1 point : elle a
 # 3 points de vie) ; les malus (brûlure...) ne lui font rien : c'est de la pierre.
 # Synergie : un coup de FOUDRE sur une statue fait sauter un éclair vers les autres statues
 # (elles se fissurent) et jusqu'à l'Écho lui-même, qui subit les dégâts du coup.
+# Étape 593 (demande du 28/12/2026) : un trait de runes au sol la relie à l'Écho (TraitDeRune) ;
+# détruite, elle lui envoie un COURT-CIRCUIT qui arrête net son attaque (EchoRuines.court_circuit).
 class_name StatueEcho
 extends Ennemi
 
@@ -13,9 +15,14 @@ const COULEUR_FOUDRE := Color(0.75, 0.85, 1.0)
 
 ## La part (0 à 1) des dégâts du coup de foudre que l'éclair fait à l'Écho.
 @export var part_foudre_echo: float = 1.0
+## Le trait de runes qui la relie à l'Écho.
+@export var scene_rune: PackedScene
 
 ## L'Écho qui l'a posée (cherché dans la salle s'il n'est pas donné : un miroir en coop).
 var maitre: EchoRuines = null
+var rune: TraitDeRune = null
+## L'Écho s'est caché dedans et l'a brisée lui-même : pas de court-circuit.
+var brisee_par_l_echo: bool = false
 
 
 func _ready() -> void:
@@ -25,6 +32,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if rune == null and etat != Etat.MORT and temps_apparition <= 0.0:
+		rune = TraitDeRune.relier(scene_rune, self, _trouver_maitre())
 	# Coop : un miroir ne pense pas.
 	if miroir:
 		super(delta)
@@ -47,6 +56,14 @@ func recevoir_coup(coup: Coup) -> void:
 	super(coup)
 	if foudre and coup.source is Joueur:
 		_relayer_la_foudre(degats_du_coup)
+
+
+# Détruite : l'Écho reçoit le court-circuit (pas s'il l'a brisée lui-même, ni s'il est vaincu).
+func _mourir() -> void:
+	super()
+	var echo := _trouver_maitre()
+	if echo != null and not brisee_par_l_echo and echo.etat != Etat.MORT:
+		echo.court_circuit(global_position + Vector3.UP * 1.6)
 
 
 # La pierre ne brûle pas : les dégâts des malus ne lui font rien.

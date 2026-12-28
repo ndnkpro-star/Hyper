@@ -455,6 +455,8 @@ func _infliger_degats(actif: StatutActif) -> void:
 			montant *= joueur.facteur_degats_indirects
 			# Une amélioration peut renforcer ce statut (ex. Fournaise : la brûlure).
 			montant *= float(joueur.multiplicateurs_statuts.get(actif.statut.tag, 1.0))
+			if porteur is Ennemi:
+				montant *= ObjetDegatsATerre.facteur(joueur, porteur as Ennemi)
 			Statistiques.noter_degats_element(actif.element, montant)
 		# Celui qui a posé le statut a pu disparaître (un objet effacé fait planter l'appel).
 		var source: Node3D = actif.source if is_instance_valid(actif.source) else null

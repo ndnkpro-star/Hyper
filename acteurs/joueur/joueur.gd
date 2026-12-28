@@ -178,6 +178,7 @@ var elastique: CorpsElastique = CorpsElastique.new()
 @onready var corps: MeshInstance3D = $Corps
 @onready var combat: CombatJoueur = $Combat
 @onready var roulade: Roulade = $Roulade
+@onready var endurance: Endurance = $Endurance
 @onready var experience: Experience = $Experience
 @onready var statuts: Statuts = $Statuts
 @onready var lanceur_sort: LanceurSort = $LanceurSort
@@ -741,6 +742,8 @@ func _animer_modele(delta: float, teinte: Color) -> void:
 		modele_anime.voiler(Color(1.0, 1.0, 1.0, 0.3))
 	elif teinte.a > 0.0:
 		modele_anime.voiler(Color(teinte, 0.35))
+	elif endurance.lethargie:
+		modele_anime.voiler(Endurance.VOILE)
 	else:
 		modele_anime.voiler(Color.TRANSPARENT)
 

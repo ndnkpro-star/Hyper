@@ -19,3 +19,12 @@ func appliquer(joueur: Joueur) -> void:
 		return
 	var avant := float(joueur.multiplicateurs_contre_statut.get(statut.tag, 1.0))
 	joueur.multiplicateurs_contre_statut[statut.tag] = avant * multiplicateur
+
+
+## Le facteur des coups de ce héros contre un ennemi qui porte ces statuts (1 = rien de plus).
+static func facteur(joueur: Joueur, statuts: Statuts) -> float:
+	var total := 1.0
+	for tag: StringName in joueur.multiplicateurs_contre_statut:
+		if statuts.a_le_statut(tag):
+			total *= float(joueur.multiplicateurs_contre_statut[tag])
+	return total

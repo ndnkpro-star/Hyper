@@ -90,16 +90,11 @@ static func peut_projeter(cible: Ennemi) -> bool:
 	# L'Échassier, tant qu'il est sur ses échasses.
 	if cible is Echassier and not (cible as Echassier).est_au_sol():
 		return cible.etat == Ennemi.Etat.MORT
-	# L'Échiquier : César tant qu'on le porte, le Destrier en plein saut, le Pion derrière son
-	# bouclier ou sous un brancard.
+	# L'Échiquier : César tant qu'on le porte, le Destrier en plein saut, le Pion sous un brancard.
 	if _piece_intouchable(cible):
 		return cible.etat == Ennemi.Etat.MORT
-	# Un ennemi au bouclier magique ; le Garde de cuivre, tant que son ressort est remonté ; le
-	# Diable, tant que sa boîte est fermée ; la Veuve de minuit, tant que son cadran est fermé.
-	if BouclierMagique.protege(cible) \
-			or (cible is Automate and (cible as Automate).est_protege()) \
-			or (cible is DiableEnBoite and (cible as DiableEnBoite).est_protege()) \
-			or (cible is VeuveMinuit and (cible as VeuveMinuit).est_protege()):
+	# Derrière un bouclier, quel qu'il soit, rien ne le fait bouger (étape 592).
+	if ProtectionEnnemi.est_protege(cible):
 		return false
 	if cible.etat == Ennemi.Etat.MORT:
 		return true
@@ -114,10 +109,7 @@ static func _piece_intouchable(cible: Ennemi) -> bool:
 		return not (cible as Cesar).a_pied
 	if cible is Destrier:
 		return (cible as Destrier).en_vol
-	if cible is PionGladiateur:
-		var pion := cible as PionGladiateur
-		return pion.est_protege() or pion.porte_pour != null
-	return false
+	return cible is PionGladiateur and (cible as PionGladiateur).porte_pour != null
 
 
 ## Le temps (s) qu'il reste à cet ennemi à être étourdi (0 = il ne l'est pas) : le statut Étourdi,
@@ -141,11 +133,14 @@ static func etourdi_restant(cible: Ennemi) -> float:
 
 # Projette « cible » dans le sens « sens » (au sol), sur « distance » m. « par_combo » : c'est un
 # coup du combo du héros qui l'a projeté (ReactionCoup le dit). « tenu » : le héros le tenait déjà
-# (Ruée d'orage) : il part même si son étourdissement vient de finir. « heurtes » :
+# (Ruée d'orage) : il part même si son étourdissement vient de finir (pas s'il vient de recevoir un
+# bouclier). « heurtes » :
 # les ennemis déjà pris dans la même réaction en chaîne (Quilles de Borée).
 static func projeter(cible: Ennemi, sens: Vector3, distance: float, source: Node3D = null,
 		par_combo: bool = false, tenu: bool = false, heurtes: Array = []) -> void:
 	if distance <= 0.0 or not is_instance_valid(cible):
+		return
+	if ProtectionEnnemi.est_protege(cible):
 		return
 	if not peut_projeter(cible) and not (tenu and cible.peut_etre_touche()):
 		return
@@ -244,6 +239,8 @@ static func est_a_terre(cible: Ennemi) -> bool:
 		return true
 	if cible is MainGeante:
 		return (cible as MainGeante).est_tombee()
+	if cible is RoiDesCendres and (cible as RoiDesCendres).bouclier_actif:
+		return false
 	return cible is Boss and not peut_tomber(cible) and (cible as Boss).temps_etourdi() > 0.0
 
 
@@ -272,7 +269,7 @@ static func juste_debout(cible: Ennemi) -> bool:
 ## Il se relève, ou vient de le faire : il retombe à la renverse (étape 547).
 static func recoucher(cible: Ennemi) -> void:
 	var noeud := cible.get_node_or_null(NOM_NOEUD) as ProjectionEnnemi
-	if noeud == null or noeud.chute == null or noeud.vaincu:
+	if noeud == null or noeud.chute == null or noeud.vaincu or ProtectionEnnemi.est_protege(cible):
 		return
 	if noeud.chute.phase == ChuteProjetee.Phase.RELEVE or juste_debout(cible):
 		noeud.chute.recoucher()

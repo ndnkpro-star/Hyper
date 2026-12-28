@@ -2,6 +2,7 @@ class_name PlaqueJoueur
 extends Control
 ## En haut à gauche de l'écran : le niveau du joueur dans un médaillon (entouré d'un
 ## anneau qui se remplit avec l'expérience), sa barre de vie, son or et son Essence.
+## Étape 594 : sous la barre de vie, la barre d'énergie (BarreEndurance, un nœud à part).
 ## Tout est dessiné dans _draw(). Étape 494 (style « Verre ») : un disque de verre fumé dont le
 ## bord d'or se remplit avec l'expérience, une barre fine, et ses points écrits au-dessus.
 ## Les changements sont animés : la vie perdue laisse une traînée claire qui descend
@@ -22,7 +23,7 @@ const ECART_POINTS: float = 8.0
 const TAILLE_POINTS: int = 20
 ## La ligne de l'or et de l'Essence : où elle commence, et le bas des lettres.
 const DEBUT_RESSOURCES: float = 82.0
-const LIGNE_RESSOURCES: float = 78.0
+const LIGNE_RESSOURCES: float = 86.0
 const TAILLE_RESSOURCES: int = 20
 const ECART_RESSOURCES: float = 26.0
 ## Un changement les montre pendant ce temps (s) ; ils apparaissent et s'effacent à cette vitesse
@@ -47,6 +48,7 @@ const ATTENTE_TRAINEE: float = 0.35
 const VITESSE_TRAINEE: float = 0.7
 
 var joueur: Joueur = null
+var barre_endurance: BarreEndurance = null
 
 var _vie: float = 1.0
 var _vie_max: float = 1.0
@@ -82,7 +84,7 @@ var _dernier_instant: float = 0.0
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	custom_minimum_size = Vector2(320.0, 92.0)
+	custom_minimum_size = Vector2(320.0, 100.0)
 	Progression.essence_changee.connect(_quand_essence_change)
 	_essence = Progression.essence()
 	_dernier_instant = Time.get_ticks_msec() / 1000.0
@@ -91,6 +93,9 @@ func _ready() -> void:
 ## Écoute la vie, l'expérience et l'or de ce joueur.
 func brancher(nouveau_joueur: Joueur) -> void:
 	joueur = nouveau_joueur
+	if barre_endurance == null:
+		barre_endurance = BarreEndurance.creer(self, joueur.endurance, CADRE_VIE)
+	barre_endurance.endurance = joueur.endurance
 	var points_de_vie := joueur.points_de_vie
 	points_de_vie.points_changes.connect(_quand_vie_change)
 	_vie = points_de_vie.actuels

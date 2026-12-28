@@ -114,10 +114,7 @@ func _frapper(ennemi: Ennemi) -> void:
 
 # Un boss protégé en ce moment (cadran de la Veuve fermé, Gambit fermée, bouclier du Roi...).
 static func _tient_son_bouclier(ennemi: Ennemi) -> bool:
-	if not ChasseAme.est_un_boss(ennemi):
-		return false
-	return (ennemi.has_method("est_protege") and bool(ennemi.call("est_protege"))) \
-		or ennemi.get("bouclier_actif") == true
+	return ChasseAme.est_un_boss(ennemi) and ProtectionEnnemi.est_protege(ennemi)
 
 
 # Il tombe par terre. Un boss s'effondre comme pour un BREAK, mais moins longtemps (sauf s'il est

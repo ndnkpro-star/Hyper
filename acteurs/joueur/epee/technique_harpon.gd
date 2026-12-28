@@ -129,7 +129,8 @@ func _harponner(ennemi: Ennemi) -> void:
 	if not is_instance_valid(ennemi) or ennemi.etat == Ennemi.Etat.MORT:
 		return
 	if not ProjectionEnnemi.peut_projeter(ennemi):
-		ChiffreDegats.afficher_texte(ennemi, "Trop lourd", couleur())
+		var bloque := ProtectionEnnemi.est_protege(ennemi)
+		ChiffreDegats.afficher_texte(ennemi, "Protégé" if bloque else "Trop lourd", couleur())
 		return
 	var place := ChocsPhysiques.rayon(ennemi) + ChocsPhysiques.rayon(joueur) + MARGE_ARRIVEE
 	var chemin := parcouru - place

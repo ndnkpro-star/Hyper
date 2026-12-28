@@ -142,7 +142,8 @@ func retient_la_recharge() -> bool:
 
 # Tant que la fée est là et qu'il reste une utilisation du sort, le bouton du sort la RELANCE.
 func prend_le_bouton() -> bool:
-	return not fee_partie and lanceur != null and lanceur.charges > 0
+	return not fee_partie and lanceur != null and lanceur.charges > 0 \
+		and lanceur.a_assez_d_energie()
 
 
 func bouton_sort() -> void:

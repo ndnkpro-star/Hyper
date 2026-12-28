@@ -4,15 +4,16 @@
 # soit dans la salle, et lui plante l'épée dans le ventre (100 dégâts).
 # - Le saut se fait pendant la préparation du coup : le héros est placé par la technique (il passe
 #   au-dessus des murs et des ennemis) et rien ne peut le toucher.
-# - Un ennemi encore en plein vol compte aussi : le héros reste en l'air juste assez pour que sa
-#   lame arrive en même temps que lui au sol.
+# - Étape 591 (demande du 28/12/2026) : un ennemi encore en l'air (projeté, soulevé, ou qui
+#   bascule) ne compte PAS : il faut attendre qu'il ait touché le sol (avant, le coup partait
+#   pendant son vol).
 # - Pendant le saut, l'ennemi visé ne se relève pas.
 # - Personne à terre : rien ne se passe, la spéciale est rendue.
 # Étape 529 (« plus rapide et dynamique ») : il décolle d'un coup dans la poussière, fait un salto
 # en montant, se suspend un court instant, puis PLONGE lame la première ; des silhouettes dorées
 # restent derrière lui, et l'impact ouvre un anneau de lumière.
-# Étape 540 : son animation (atelier 3D) attend avec lui, l'épée retournée, si l'ennemi est encore
-# en l'air (sinon il la planterait dans le vide).
+# Étape 540 : si sa cible n'est pas encore couchée quand il arrive au-dessus (un ennemi tout juste
+# relevé qui retombe), son animation (atelier 3D) attend avec lui, l'épée retournée.
 # Étape 547 : une fois lancé, il aboutit TOUJOURS. L'ennemi se relevait (ou vient de se relever) :
 # il retombe à la renverse sous le héros (avant, il finissait de se relever et le héros restait figé
 # en l'air plus d'une seconde). L'ennemi disparaît pendant le saut : un autre à terre prend sa
@@ -24,7 +25,7 @@ extends TechniqueEpee
 @export var hauteur_saut: float = 1.7
 @export var hauteur_par_metre: float = 0.14
 @export var hauteur_max: float = 3.4
-## Il attend en haut du saut, au plus ce temps (s), que l'ennemi retombe.
+## Il attend en haut du saut, au plus ce temps (s), que l'ennemi soit couché.
 @export var attente_max: float = 1.4
 ## L'ennemi reste cloué au sol après le coup (s).
 @export var duree_cloue: float = 0.35
@@ -63,7 +64,7 @@ var sans_collision: Ennemi = null
 func commencer() -> void:
 	cible = _ennemi_a_achever()
 	if cible == null:
-		ChiffreDegats.afficher_texte(joueur, "Personne à terre", couleur())
+		ChiffreDegats.afficher_texte(joueur, _pourquoi_personne(), couleur())
 		# Coupé avant de frapper : CombatJoueur.interrompre() rend la spéciale.
 		combat.interrompre.call_deferred()
 		return
@@ -83,19 +84,24 @@ func retient_la_recharge() -> bool:
 	return cible == null
 
 
-# L'ennemi à terre le plus proche ; sinon, le plus proche de ceux qui vont y tomber ; sinon, de ceux
-# qui viennent tout juste de se relever.
+# L'ennemi à terre le plus proche ; sinon, le plus proche de ceux qui viennent tout juste de se
+# relever (il retombera sous le héros). Jamais un ennemi encore en l'air.
 func _ennemi_a_achever() -> Ennemi:
-	var en_vol: Ennemi = null
 	var debout: Ennemi = null
 	for ennemi in ennemis_autour(joueur.global_position, 1000.0):
 		if ProjectionEnnemi.est_a_terre(ennemi):
 			return ennemi
-		if en_vol == null and ProjectionEnnemi.dans_les_airs(ennemi):
-			en_vol = ennemi
-		elif debout == null and ProjectionEnnemi.juste_debout(ennemi):
+		if debout == null and ProjectionEnnemi.juste_debout(ennemi):
 			debout = ennemi
-	return en_vol if en_vol != null else debout
+	return debout
+
+
+# Ce qu'on dit au joueur : un ennemi va retomber (c'est juste trop tôt), ou personne n'est à terre.
+func _pourquoi_personne() -> String:
+	for ennemi in ennemis_autour(joueur.global_position, 1000.0):
+		if ProjectionEnnemi.dans_les_airs(ennemi):
+			return "Pas encore à terre"
+	return "Personne à terre"
 
 
 # C'est lui, sa cible : il reste (ou retombe) à terre jusqu'au coup, et ne le gêne plus.
@@ -136,7 +142,7 @@ func _physics_process(delta: float) -> void:
 	var duree := attaque.duree_preparation
 	if not is_instance_valid(cible) or cible.etat == Ennemi.Etat.MORT:
 		_changer_de_cible(combat._progression(duree))
-	# En haut du saut, il attend que l'ennemi soit assez près du sol : ils y arrivent ensemble.
+	# En haut du saut, il attend que l'ennemi soit couché (relevé de justesse, il retombe).
 	var plongeon := duree * 0.5 / combat.vitesse_du_coup()
 	if cible != null and attente < attente_max and combat.temps_dans_etat > duree * 0.5 \
 			and not plongeon_trace and ProjectionEnnemi.temps_avant_le_sol(cible) > plongeon:

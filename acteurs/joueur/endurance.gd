@@ -1,0 +1,91 @@
+# endurance.gd
+# L'ÉNERGIE du héros (étape 594, demande du 28/12/2026) : une barre de 300, sous sa barre de vie.
+# - Une roulade coûte 50 d'énergie (Roulade.cout) ; un sort coûte ses dégâts (Sort.energie()).
+#   Le combo, l'attaque chargée et la spéciale ne coûtent rien.
+# - Une action est permise tant qu'il reste de l'énergie, même s'il en manque un peu.
+# - À 0, le héros tombe en LÉTHARGIE : plus rien de ce qui coûte de l'énergie n'est possible tant
+#   que la barre n'est pas PLEINE.
+# - L'énergie revient toute seule, un court instant après la dernière dépense.
+# Dessin : BarreEndurance (interface), dans la plaque du héros, et les boutons du tactile.
+class_name Endurance
+extends Node
+
+const COULEUR: Color = Color(0.4, 0.86, 0.68)
+const COULEUR_LETHARGIE: Color = Color(0.66, 0.6, 0.86)
+# Le voile du héros pendant la léthargie, et le temps (s) entre deux rappels « Léthargie ».
+const VOILE: Color = Color(0.36, 0.32, 0.56, 0.42)
+const ECART_RAPPELS: float = 1.0
+
+## L'énergie quand la barre est pleine.
+@export var maximum: float = 300.0
+## Ce qui revient par seconde...
+@export var retour_par_seconde: float = 40.0
+## ... à partir de ce temps (s) après la dernière dépense.
+@export var attente_du_retour: float = 0.6
+
+var energie: float = 300.0
+var lethargie: bool = false
+var temps_avant_retour: float = 0.0
+# Combien de fois on a refusé une action (la barre clignote à chaque fois).
+var refus: int = 0
+var temps_avant_rappel: float = 0.0
+
+@onready var joueur: Joueur = get_parent() as Joueur
+
+
+func _ready() -> void:
+	energie = maximum
+
+
+func _physics_process(delta: float) -> void:
+	temps_avant_rappel = maxf(temps_avant_rappel - delta, 0.0)
+	if energie >= maximum:
+		return
+	if temps_avant_retour > 0.0:
+		temps_avant_retour -= delta
+		return
+	energie = minf(energie + retour_par_seconde * delta, maximum)
+	if lethargie and energie >= maximum:
+		lethargie = false
+		ChiffreDegats.afficher_texte(joueur, "Énergie pleine", COULEUR)
+
+
+## Peut-on faire une action qui coûte « cout » d'énergie ? (Ce qui ne coûte rien : toujours.)
+func permet(cout: float) -> bool:
+	return cout <= 0.0 or not lethargie
+
+
+## Dépense de l'énergie. S'il n'en reste plus : léthargie.
+func depenser(cout: float) -> void:
+	if cout <= 0.0:
+		return
+	energie = maxf(energie - cout, 0.0)
+	temps_avant_retour = attente_du_retour
+	if energie > 0.0 or lethargie:
+		return
+	lethargie = true
+	temps_avant_rappel = ECART_RAPPELS
+	ChiffreDegats.afficher_texte(joueur, "Léthargie !", COULEUR_LETHARGIE)
+
+
+## Le joueur vient d'essayer une action trop fatigante : on le lui rappelle.
+func refuser() -> void:
+	refus += 1
+	if temps_avant_rappel > 0.0:
+		return
+	temps_avant_rappel = ECART_RAPPELS
+	ChiffreDegats.afficher_texte(joueur, "Léthargie", COULEUR_LETHARGIE)
+
+
+## La part remplie de la barre (0 à 1).
+func part() -> float:
+	return clampf(energie / maxf(maximum, 1.0), 0.0, 1.0)
+
+
+## La fin de la léthargie, pour les boutons : x = la part qui manque, y = les secondes à attendre
+## (Vector2.ZERO hors léthargie).
+func attente() -> Vector2:
+	if not lethargie:
+		return Vector2.ZERO
+	var secondes := (maximum - energie) / maxf(retour_par_seconde, 0.01)
+	return Vector2(1.0 - part(), secondes + maxf(temps_avant_retour, 0.0))

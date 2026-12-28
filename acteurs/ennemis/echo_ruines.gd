@@ -4,8 +4,10 @@
 # silhouette bleu pâle reste là où il l'a lancée). Il garde ses distances.
 # 1. DALLES LEVÉES : une ligne de dalles jaillit du sol, l'une après l'autre, vers le héros.
 # 2. DISQUE RICOCHET : un disque de pierre qui rebondit 3 fois sur les murs (DisqueRicochet).
-# 3. STATUES D'ÉCHO : il pose 3 statues (StatueEcho), qui se brisent en 3 coups ; tant qu'elles
-#    sont debout, ses dalles et ses disques partent AUSSI de chaque statue.
+# 3. PYLÔNES D'ÉCHO : il pose 3 pylônes (StatueEcho) loin les uns des autres, qui se brisent en 3
+#    coups ; tant qu'ils sont debout, ses dalles et ses disques partent AUSSI de chacun d'eux.
+#    Un trait de runes les relie à lui ; en détruire un lui envoie un COURT-CIRCUIT : son attaque
+#    en cours est annulée, et il reste figé un instant (étape 593, demande du 28/12/2026).
 # 4. ONDE DE PIERRE (de près) : il repousse le héros (l'attaque « balayage » du boss).
 # À la moitié de sa vie, il s'énerve : DEUX échos au lieu d'un (1,5 s puis 3 s plus tard), et s'il
 # est trop frappé, il se CACHE dans une statue (il prend sa place, la statue vole en éclats).
@@ -16,8 +18,13 @@ extends Boss
 
 const COULEUR_ECHO := Color(0.45, 0.85, 1.0)
 const SCENE_POUSSIERE: PackedScene = preload("res://acteurs/effets/sorts/fumee_substitution.tscn")
-# Une statue ne naît pas à moins de cette distance (m) du héros (elle le coincerait).
-const DISTANCE_MIN_STATUE_HEROS: float = 1.8
+# Une statue ne naît pas à moins de cette distance (m) du héros (elle le coincerait), ni du boss.
+const DISTANCE_MIN_STATUE_HEROS: float = 2.2
+const DISTANCE_MIN_STATUE_BOSS: float = 3.0
+# On essaie tant de dispositions autour de la salle, et on garde la plus écartée.
+const DISPOSITIONS_ESSAYEES: int = 8
+# Les petits éclairs qui courent sur lui pendant un court-circuit.
+const ARCS_COURT_CIRCUIT: int = 6
 const HAUTEUR_FANTOME: float = 2.6
 # Le trait de visée au sol pendant qu'il prépare ses dalles ou son disque (étape 261).
 const LARGEUR_VISEE: float = 0.4
@@ -51,8 +58,12 @@ const LONGUEUR_VISEE_DISQUE: float = 10.0
 @export var attaque_statues: Attaque
 @export var scene_statue: PackedScene
 @export var nombre_statues: int = 3
-## Distance (m) entre lui et ses statues.
-@export var distance_statues: float = 5.5
+## Elles sont réparties autour du CENTRE de la salle, à cette part du chemin vers les murs.
+@export_range(0.2, 1.0) var part_vers_les_murs: float = 0.82
+## Sans salle (salle d'essai) : distance (m) entre lui et ses statues.
+@export var distance_statues: float = 9.0
+## Le court-circuit d'un pylône détruit le fige pendant ce temps (s).
+@export var duree_court_circuit: float = 0.8
 ## Il ne repose des statues que quand elles sont toutes brisées, et pas avant ce temps (s).
 @export var recharge_statues: float = 20.0
 
@@ -71,6 +82,8 @@ var temps_avant_dalles: float = 2.0
 var temps_avant_disque: float = 4.0
 var temps_avant_statues: float = 5.0
 var temps_avant_cachette: float = 0.0
+# Le temps (s) qu'il lui reste à être figé par un court-circuit.
+var temps_court_circuit: float = 0.0
 var degats_recents: float = 0.0
 var vie_precedente: float = -1.0
 # Les échos à rejouer : { "temps", "sorte", "depart", "direction" }.
@@ -94,6 +107,9 @@ func _physics_process(delta: float) -> void:
 	var oubli := points_de_vie.maximum * part_vie_cachette / maxf(fenetre_cachette, 0.1)
 	degats_recents = maxf(degats_recents - oubli * delta, 0.0)
 	_rejouer_les_echos(delta)
+	if temps_court_circuit > 0.0:
+		temps_court_circuit -= delta
+		_changer_etat(Etat.ETOURDI)
 	super(delta)
 
 
@@ -392,12 +408,9 @@ func _statues() -> Array[StatueEcho]:
 	return resultat
 
 
-# Des statues autour de lui, réparties en cercle (sur le sol, pas sur le héros).
+# Des statues loin les unes des autres, tout autour de la salle (sur le sol, pas sur le héros).
 func _poser_statues() -> void:
-	var sol := Salle.limites_du_sol(self, 1.5)
-	var angle_depart := randf() * TAU
-	for i in nombre_statues:
-		var point := _place_de_statue(angle_depart + TAU * i / float(nombre_statues), sol)
+	for point in _places_des_statues():
 		var statue := scene_statue.instantiate() as StatueEcho
 		if statue == null:
 			continue
@@ -414,20 +427,80 @@ func _poser_statues() -> void:
 	ChiffreDegats.afficher_texte(self, "%s !" % attaque_statues.nom, attaque_statues.couleur)
 
 
-# La place d'une statue : à « distance_statues » de lui dans cette direction, ramenée sur le sol,
-# et un peu plus loin autour de lui si elle tomberait sur le héros.
-func _place_de_statue(angle: float, sol: Rect2) -> Vector3:
-	var point := global_position
-	for essai in 4:
-		var essai_angle := angle + 0.6 * essai
-		point = global_position + Vector3(cos(essai_angle), 0.0, sin(essai_angle)) * distance_statues
-		if sol.has_area():
-			point.x = clampf(point.x, sol.position.x, sol.end.x)
-			point.z = clampf(point.z, sol.position.y, sol.end.y)
-		point = _au_sol_le_plus_proche(point)
-		if cible == null or point.distance_to(cible.global_position) >= DISTANCE_MIN_STATUE_HEROS:
-			break
-	return point
+# Les places des statues : un ovale à la forme de la salle, tourné au hasard. On essaie plusieurs
+# dispositions, et on garde celle où elles sont le plus écartées (entre elles, du héros et de lui).
+func _places_des_statues() -> Array[Vector3]:
+	var sol := Salle.limites_du_sol(self, 1.5)
+	var centre := global_position
+	var rayons := Vector2.ONE * distance_statues
+	if sol.has_area():
+		centre = Vector3(sol.get_center().x, global_position.y, sol.get_center().y)
+		rayons = sol.size * 0.5 * part_vers_les_murs
+	var meilleures: Array[Vector3] = []
+	var meilleur_ecart := -1.0
+	var tour := TAU / maxf(nombre_statues, 1.0)
+	var hasard := randf() * tour
+	for essai in DISPOSITIONS_ESSAYEES:
+		var places: Array[Vector3] = []
+		for i in nombre_statues:
+			var angle := hasard + tour * (i + essai / float(DISPOSITIONS_ESSAYEES))
+			var vers := Vector3(cos(angle) * rayons.x, 0.0, sin(angle) * rayons.y)
+			places.append(_au_sol_le_plus_proche(centre + vers))
+		var ecart := _ecart_des_places(places)
+		if ecart > meilleur_ecart:
+			meilleur_ecart = ecart
+			meilleures = places
+	return meilleures
+
+
+# Le plus petit écart (m) entre deux de ces places (presque rien si l'une est sur le héros ou lui).
+func _ecart_des_places(places: Array[Vector3]) -> float:
+	var ecart := INF
+	for i in places.size():
+		for j in i:
+			ecart = minf(ecart, places[i].distance_to(places[j]))
+		var gene := places[i].distance_to(global_position) < DISTANCE_MIN_STATUE_BOSS
+		if cible != null:
+			gene = gene or places[i].distance_to(cible.global_position) < DISTANCE_MIN_STATUE_HEROS
+		if gene:
+			ecart = minf(ecart, 0.1 * places[i].distance_to(global_position))
+	return ecart
+
+
+## Un de ses pylônes vient d'être détruit : la magie lui revient en pleine figure. Son attaque en
+## cours est annulée, et il reste figé « duree_court_circuit » s. (« depuis » : le haut du pylône.)
+func court_circuit(depuis: Vector3) -> void:
+	var milieu := global_position + Vector3.UP * 1.8
+	TraitLumineux.eclair(get_parent(), depuis, milieu, COULEUR_ECHO)
+	EffetPonctuel.creer(LanceurSort.SCENE_ECLAT_LANCER, get_parent(), milieu, 2.2, COULEUR_ECHO)
+	ChiffreDegats.afficher_texte(self, "Court-circuit !", COULEUR_ECHO)
+	Ressenti.secouer(0.35)
+	_gresiller()
+	# Coop : c'est le vrai boss, sur le serveur, qui s'arrête ; son miroir le suit.
+	if miroir:
+		return
+	temps_court_circuit = maxf(temps_court_circuit, duree_court_circuit)
+	_montrer_les_visees(false)
+	_changer_etat(Etat.ETOURDI)
+
+
+# De petits éclairs courent sur son corps tant qu'il est figé.
+func _gresiller() -> void:
+	temps_flash = ReactionCoup.DUREE_FLASH
+	var animation := create_tween()
+	for i in ARCS_COURT_CIRCUIT:
+		animation.tween_callback(_un_petit_arc)
+		animation.tween_interval(duree_court_circuit / ARCS_COURT_CIRCUIT)
+
+
+func _un_petit_arc() -> void:
+	if not is_inside_tree():
+		return
+	var angle := randf() * TAU
+	var cote := Vector3(cos(angle), 0.0, sin(angle))
+	var ici := global_position
+	TraitLumineux.arc_electrique(get_parent(), ici + cote * 0.7 + Vector3.UP * randf_range(0.2, 1.2),
+		ici - cote.rotated(Vector3.UP, 0.7) * 0.6 + Vector3.UP * randf_range(1.6, 3.0), COULEUR_ECHO)
 
 
 # --- La cachette (seconde phase) ----------------------------------------------------------
@@ -469,6 +542,7 @@ func _se_cacher_dans_une_statue() -> void:
 	var lieu := choisie.global_position
 	# (La statue brisée par lui ne rapporte rien au héros.)
 	choisie.dernier_attaquant = null
+	choisie.brisee_par_l_echo = true
 	choisie.s_effondrer()
 	global_position = Vector3(lieu.x, global_position.y, lieu.z)
 	reset_physics_interpolation()

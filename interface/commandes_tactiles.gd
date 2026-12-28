@@ -394,7 +394,9 @@ func _draw() -> void:
 	if joueur == null:
 		return
 	if bouton_roulade.visible:
-		_dessiner_charges_roulade()
+		# En léthargie (étape 594) : la part d'énergie qui manque, et les secondes.
+		var fatigue := joueur.endurance.attente()
+		_dessiner_recharge(bouton_roulade, fatigue.x, fatigue.y)
 	# Les recharges : celle de l'attaque spéciale et celle du sort.
 	# (Une spéciale qui se recharge en coups, la Potion : le nombre de coups qui manquent.)
 	var coups := joueur.combat.coups_avant_speciale
@@ -501,12 +503,6 @@ func _dessiner_recharge(
 		points.append(centre + Vector2.from_angle(angle) * bouton.rayon)
 	draw_colored_polygon(points, COULEUR_RECHARGE)
 	_ecrire(texte if not texte.is_empty() else _texte_secondes(secondes), centre, 24, COULEUR_TEXTE)
-
-
-# Avec plusieurs roulades d'affilée (Plume du vent...) : un petit rond par roulade
-# sous le bouton, plein si elle est disponible.
-func _dessiner_charges_roulade() -> void:
-	_dessiner_charges(bouton_roulade, joueur.roulade.charges, joueur.roulade.charges_max, 1.0)
 
 
 # Un petit rond par utilisation (plein si elle est prête), sous le bouton (cote = 1)

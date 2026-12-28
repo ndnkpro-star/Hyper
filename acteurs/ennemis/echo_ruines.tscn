@@ -59,7 +59,7 @@ perforant = true
 
 [sub_resource type="Resource" id="Attaque_statues"]
 script = ExtResource("3_attaque")
-nom = "Statues d'écho"
+nom = "Pylônes d'écho"
 geste = 7
 degats = 0.0
 recul = 0.0

@@ -31,6 +31,10 @@ var matiere: StandardMaterial3D = null
 static func soulever_si_besoin(ennemi: Ennemi, reste: float) -> void:
 	if ennemi == null or ennemi.etat == Ennemi.Etat.MORT or reste < 0.5:
 		return
+	# Derrière un bouclier, il garde les pieds au sol (étape 592).
+	if ProtectionEnnemi.est_protege(ennemi):
+		ennemi.statuts.retirer(TAG)
+		return
 	if ProjectionEnnemi.hauteur_de(ennemi) > 0.0 or ProjectionEnnemi.dans_les_airs(ennemi):
 		return
 	ProjectionEnnemi.soulever(ennemi, TechniqueEnLAir.HAUTEUR_PAR_COUP, reste)
