@@ -174,3 +174,7 @@ enroulent autour du héros. Son `.import` est sans LOD ni compression : les shad
 - `animations/taijutsu.glb` relivré (28 animations) : + `Taijutsu_Charge_Tigre` (0,667 s, les deux poings touchent à 45 %).
 - `effets/sorts/tigre_rugit.glb` : la tête du tigre bleu qui rugit (`Rugit`, 0,70 s, 54 petites formes, sans texture), jouée par
   `acteurs/effets/sorts/tigre_rugit.tscn`. Ne pas toucher au `cull_mode` de ses matériaux `halo_*` (un liseré dont on ne voit que l'arrière).
+
+## Livraison de l'atelier 3D du 28/12/2026 (étape 590)
+- 21 effets relivrés RÉPARÉS (mêmes formes, mêmes animations, mêmes durées) dans `effets/sorts/` et `effets/onde_tranchante/` : chaque forme `<nom>` est
+  maintenant rangée dans un nœud vide `<nom>_pose` (sa place et son orientation), ce qui évite des formes déformées. Rien à changer dans le jeu.

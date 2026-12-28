@@ -568,7 +568,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Transformateur `ObjetVitesseAttaque`, `Joueur.part_vitesse_en_vitesse_attaque` × vitesse de déplacement).
 - Sort d'amélioration : `Sort.statut_lanceur` (attaque vide), posé sur le joueur. `Statut.facteur_vitesse`
   peut dépasser 1 ; `Statut.facteur_vitesse_attaque` accélère les phases des coups du joueur.
-  Roulade : `charges` / `charges_max` (objet `ObjetRouladeSupplementaire`), `avancee()` (0 à 1),
+  Roulade : `cout` × `facteur_cout` = son énergie (étape 594, objet `ObjetCoutRoulade`), `avancee()` (0 à 1),
   `facteur_invulnerabilite` (objet `ObjetInvulnerabiliteRoulade`, Voile du zéphyr ; au-delà de la roulade,
   `invulnerabilite_apres`) ; vraie roulade du
   modèle si `Roulade.roulade_complete` (`BonusGeneral.roulade_complete`, Souplesse) : `ModeleAnime.pivoter_en_avant(angle,
@@ -1476,6 +1476,15 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   part, aucune règle du jeu) qui suit une fiche de `ScenesDesCoups.FICHES` (clé = `Attaque.nom`) : tout nouveau coup qui n'est pas un simple coup sur
   place a la sienne (renommer un coup = renommer sa clé). Vérifié par `VerifierCoups` (lignes « VERIF coups », « VERIF sets »). Essais :
   `-- --photos --reglages --menu-armes` (+ `--theatre` : chaque coup en 4 images).
+- 2e lot du 28/12/2026 (étapes 590 à 594, règles dans DESIGN.md) :
+  ÉNERGIE : `Endurance` (`acteurs/joueur/endurance.gd`, `joueur.endurance` : `permet(cout)`, `depenser(cout)`, `refuser()`, `lethargie`, `attente()`) ;
+  dessin = `BarreEndurance` (créée par `PlaqueJoueur`). Tout nouveau sort coûte ses dégâts (`Sort.energie()`) sauf si `Sort.cout_energie` est écrit ; il
+  passe par `LanceurSort.depenser_une_utilisation()`. Toute nouvelle action qui doit fatiguer le héros : `permet()` avant, `depenser()` quand elle part.
+  PROTÉGÉ : `ProtectionEnnemi.est_protege(ennemi)` = LA réponse pour tous les boucliers (dalle, pion, magique, boîte, cadran...) ; rien ne fait tomber,
+  ne projette ni ne soulève un ennemi protégé. Un nouvel ennemi protégé : une fonction `est_protege()` suffit.
+  À TERRE : `ObjetDegatsATerre.facteur(joueur, ennemi)` (Talon d'Achille ; coups et malus). Coup de grâce refusé tant que `dans_les_airs()`.
+  ÉCHO DES RUINES : `EchoRuines.court_circuit(depuis)` appelé par `StatueEcho._mourir()` (pas si `brisee_par_l_echo`), `TraitDeRune`
+  (`acteurs/effets/trait_de_rune.*`, décor seul). Commande : `docs/MODELES_ECHO_RUINES.md`. Essai : `-- --photos --reglages --energie` (`EssaiEnergie`).
 - **ABANDONNÉ (la personne, 25/12/2026) : les idées de nouveaux combos** (spéciale au milieu du combo, « le combo se souvient »...) : ne plus les
   proposer. `docs/IDEES_COUPS.md` ne garde que les mesures.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur

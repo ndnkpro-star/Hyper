@@ -135,6 +135,8 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
   terre prend sa place, sinon la spéciale est rendue. Son plongeon a un **liseré doré** (bleu depuis l'étape 560, comme la Demi-lune et l'Assaut aérien : demande du 25/12/2026).
 - **Étape 551 (demande du 25/12/2026)** : **Fend-terre** + 20 dégâts (**62**), et il touche aussi **tout près du héros, derrière et sur les côtés**
   (cercle de 2,2 m là où il retombe, `Attaque.rayon_autour`, dessiné au sol avec le rectangle).
+- **Étape 591 (demande du 28/12/2026)** : le **Coup de grâce** attend que l'ennemi ait vraiment **touché le sol** : pendant son vol (projeté, soulevé,
+  qui bascule), la spéciale ne part pas et reste prête (« Pas encore à terre »). La tolérance de 0,35 s pour un ennemi juste relevé reste.
 - **Retirés** (demande) : Taille, Coup puissant, Moulinet, Écrasement, Percée, Marque élémentaire, Double entaille, Coup de pommeau, et la spéciale
   **Estoc**. Un joueur qui les avait dans son combo sauvé retrouve le combo de départ.
 - **Coup fort** (`Coup.est_fort()`) : ce qui brise un bouclier = attaque chargée, spéciale, ou un coup avec `Attaque.brise_boucliers` (Fend-terre).
@@ -496,7 +498,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   Quilles de Borée ;
 - ⚡ **Foudre** : Arc électrique, Conducteur, Boucle d'Enel, Mjölnir, Transformateur,
   Essence de poursuite, Tambour de Raijin ;
-- **Neutre** : Baguette vorace, Baume du guérisseur, Coupe du vainqueur, Éclat de rage, Gantelets de force,
+- **Neutre** : Talon d'Achille, Baguette vorace, Baume du guérisseur, Coupe du vainqueur, Éclat de rage, Gantelets de force,
   Lentille du mage, Marteau sonnant, Parchemin d'écho, Sablier ensorcelé, Sangsue, Coup de grâce, Talisman étoilé,
   Sablier complice, Os du compagnon, Médaille du maître d'armes.
 
@@ -537,7 +539,8 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 | 👢 Bottes de braise | Roulade | La roulade laisse une traînée de feu | 100 |
 | 🌪 Roulade tempête | Roulade | La roulade va **1,5 fois plus loin** (6 m, en 0,42 s au lieu de 0,35 ; étape 203, demande du 05/12/2026 ; avant : 2 fois, 8 m en 0,49 s depuis l'étape 95) et repousse les ennemis traversés | 80 |
 | 🧤 Gantelets de force | Roulade | Chaque roulade donne **1 cumul de Force** (10 au plus, perdus 5 s après le dernier gagné, affichés « Force 3/10 » au-dessus du joueur). **Chaque attaque de l'arme** (combo, chargée ou spéciale ; **pas les sorts**, étape 45) en dépense **un seul** (étape 64 ; avant : tous) : **+30 % de dégâts** sur tous ses coups (projectiles compris) | 90 |
-| 🪶 Plume du vent | Roulade | **1 roulade de plus d'affilée** (2 roulades, puis elles reviennent une par une) | 90 |
+| 🪶 Plume du vent | Roulade | Une roulade coûte **2 fois moins d'énergie** (25 au lieu de 50 ; étape 594, demande du 28/12/2026 ; avant : 1 roulade de plus d'affilée) | 90 |
+| 🦶 Talon d'Achille (étape 591, demande du 28/12/2026) | Neutre | **+50 % de dégâts aux ennemis à terre**, boss compris (BREAK) : coups, sorts et malus qui durent (Brûlure). Un ennemi encore en l'air ne compte pas | 90 |
 | 💨 Voile du zéphyr (étape 205, demande du 05/12/2026) | Roulade (Vent) | L'**invulnérabilité de la roulade dure 50 % plus longtemps** : 80 % de la roulade normalement, 120 % avec l'objet (toute la roulade, puis encore 0,07 s après, pendant laquelle le héros reste blanchi). Disponible dès le départ jusqu'à l'étape 207 ; depuis, à débloquer chez la Collectionneuse (35 Essence) | 90 |
 
 ### Progression entre les parties : l'Essence et la Collectionneuse (étape 15)
@@ -731,7 +734,22 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 ### Défense : la roulade
 - Bouton « esquive » (Espace, Maj ou A) : roulade de 4 m en 0,35 s dans la direction des commandes
   (droit devant si on ne touche à rien).
-- Invulnérable pendant les 80 % premiers de la roulade ; 0,8 s d'attente avant la suivante.
+- Invulnérable pendant les 80 % premiers de la roulade. Étape 594 : plus d'attente entre deux roulades (0,8 s avant), c'est
+  l'ÉNERGIE qui limite.
+
+### L'énergie et la léthargie (étape 594, demande du 28/12/2026)
+- Barre de **300**, fine et verte, sous la barre de vie (`Endurance`, `BarreEndurance`).
+- **Roulade : 50**. **Sort : ses dégâts** (le nombre écrit chez le maître d'armes ; `Sort.cout_energie` permet d'en choisir un
+  autre) : Ruée d'orage 180 / 240 / 240, Boule de feu 120, Âme sœur 100 / 100 / 200, Bourrasque 64 / 128 / 192... Les sorts sans
+  dégâts (Surcharge, Fouet de l'Osa, Résurgence 1 et 2) ne coûtent rien. Relancer la Rouquine coûte son prix ; les boutons d'un
+  sort déjà lancé (flaque, échange d'Âme sœur, tirs de la Boule de feu 3) sont gratuits.
+- Combo, attaque chargée et spéciale : **gratuits**. Le temps de recharge des sorts ne change pas.
+- Une action est permise tant qu'il reste de l'énergie, même s'il en manque ; elle tombe alors à 0.
+- À **0** : **léthargie**. Plus aucune action qui coûte de l'énergie tant que la barre n'est pas **pleine**. La barre est violette
+  et porte le mot, les boutons montrent les secondes, le héros a un voile violet.
+- Choix faits sans demander : l'énergie revient de **40 par seconde**, 0,6 s après la dernière dépense (léthargie : 8,1 s).
+- **Plume du vent** : roulade à **25** (avant : une roulade de plus d'affilée). **Pas de l'éclair** : roulade 30 % moins chère
+  (avant : elle revenait 30 % plus vite).
 - **Depuis l'étape 225 (demande du 07/12/2026)**, elle part **à tout moment**, même en pleine frappe : elle
   coupe net l'attaque en cours (avant : seulement pendant la récupération). Une **spéciale coupée avant de
   frapper** (pendant sa préparation) est **rendue** (la Potion n'est pas perdue pour 1 min 30).
@@ -938,7 +956,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   |---|---|---|
   | 🌊 Ressac | l'eau | Chaque ennemi touché par l'**attaque chargée** laisse une **orbe d'eau** |
   | 🌊 Ressac 2 (étape 152, après Ressac) | l'eau | Chaque **orbe d'eau ramassée** soigne de **1 PV de plus** |
-  | ✨ Pas de l'éclair | la foudre | La roulade revient **30 % plus vite** ; chaque roulade lance un éclair (« Charge éclair ») sur l'ennemi le plus proche (10 m) : **1 charge de foudre** et, depuis l'étape 176, **15 dégâts** (coup du joueur, partie -1) |
+  | ✨ Pas de l'éclair | la foudre | La roulade coûte **30 % d'énergie en moins** (étape 594 ; avant : elle revenait 30 % plus vite) ; chaque roulade lance un éclair (« Charge éclair ») sur l'ennemi le plus proche (10 m) : **1 charge de foudre** et, depuis l'étape 176, **15 dégâts** (coup du joueur, partie -1) |
   | ✨ Pas de l'éclair 2 (étape 176, après Pas de l'éclair) | la foudre | L'éclair de la roulade touche **1 ennemi de plus** (les 2 plus proches), fait **15 dégâts de plus** (30), **compte comme un projectile** (Lentille du mage...) et va **2 fois plus loin** (20 m). Carte `AmeliorationRouladeRenfort` |
   | 💎 Marée haute (étape 114) | l'eau | Les **gouttes** et les **orbes d'eau** font **+20 % de dégâts** ; depuis l'étape 192 (demande du 04/12/2026), les **sorts d'eau** aussi (le Torrent et ses éclats) |
   | ☀ Fournaise (étape 114) | le feu | **Tous les dégâts de feu** font **+20 %** (étape 164 ; avant : seulement la brûlure) : les coups qui portent le feu (cartes de feu et des Vents ardents, Boule de feu...), la brûlure, la Combustion et la Tempête de fuego |
@@ -1640,9 +1658,13 @@ Les idées « juteuses » retenues (5, 6, 11, 13, 16, 17, 18). **Aucun son** : l
   d'annonce, 0,09 s entre deux dalles ; 18 dégâts chacune.
 - **Disque ricochet** (recharge 7 s) : 9 m/s, **3 rebonds** sur les murs et piliers, traverse ce qu'il touche et peut
   retoucher après un rebond ; 14 dégâts.
-- **Statues d'écho** : 3 statues autour de lui (5,5 m), **3 coups chacune** (chaque coup retire 1 point, les malus ne
-  font rien) ; tant qu'elles tiennent, ses dalles et disques partent **aussi d'elles** (pas d'écho pour ceux des
-  statues). Il n'en repose que quand **toutes** sont brisées (et pas avant 20 s).
+- **Pylônes d'écho** (« statues » avant l'étape 593) : 3 pylônes, **3 coups chacun** (chaque coup retire 1 point, les malus
+  ne font rien) ; tant qu'ils tiennent, ses dalles et disques partent **aussi d'eux** (pas d'écho pour ceux des
+  pylônes). Il n'en repose que quand **tous** sont brisés (et pas avant 20 s).
+  Étape 593 (demande du 28/12/2026) : **écartés** tout autour de la salle (82 % du chemin vers les murs ; avant : en cercle à
+  5,5 m de lui) ; un **trait de runes** au sol relie chacun à lui et le suit (décor : il ne blesse pas) ; un pylône brisé
+  par le joueur (ou la foudre) = **court-circuit** : attaque en cours annulée, boss figé **0,8 s**, le trait brûle jusqu'à
+  lui et disparaît. Pas de court-circuit quand il se cache lui-même dans un pylône ; ses échos déjà lancés partent quand même.
 - **Onde de pierre** (héros à 2,8 m ou moins) : 360°, 3,4 m, 12 dégâts, gros recul.
 - **Cachette** (énervé) : s'il perd 6 % de sa vie en ~3 s (recharge 10 s), il prend la place de la statue la plus
   loin du héros (elle vole en éclats, sans rien rapporter).
@@ -1829,6 +1851,9 @@ héros :
     vent** (arme ou sort) le **RENVERSE** (choix de la personne) : dans les deux cas, la dalle est perdue (nouvelle
     dalle 10 s plus tard). Sinon, au bout de 8 s, il la reprend en main. Le mur ne se dresse jamais sur quelqu'un.
   - Le Porte-dalle vaincu : son mur tombe à plat.
+- **Étape 592 (demande du 28/12/2026)** : tant qu'un ennemi est protégé (dalle, bouclier du Pion, bouclier magique, boîte fermée,
+  cadran fermé, Cœur en fusion du Roi des cendres...), rien ne peut le **faire tomber**, le **projeter** ni le **mettre en l'air** :
+  `ProtectionEnnemi.est_protege(ennemi)`. Le coup qui BRISE le bouclier, lui, garde ses effets.
 
 ### Phoque-bélier (étape 298, décisions du 18/12/2026)
 - **Glacier** (le monde 2 de la partie), modèle fait dans l'atelier 3D. Il avance lentement, coup de cornes de près.
@@ -2407,7 +2432,7 @@ Les actes : « ACTE II, Le public retient son souffle » sous 2/3 de sa vie, « 
 **Cartes, objets, taux** (étape 578)
 - **Agilité** : + 6 % de vitesse d'attaque en plus de la vitesse. **Charge rapide** : après 1 Agilité (Concentration avant).
 - **Objets RARES** (`Objet.rare`) : 4 fois moins de chances de sortir. Dernière étincelle et Sangsue, et rien d'autre pour l'instant (28/12/2026).
-- **Enclume d'Héphaïstos** (feu) : les dégâts de feu vident 50 % plus vite la barre de break des boss de monde. **Lotus des naïades** (eau) : un ennemi
+- **Enclume d'Héphaïstos** (feu, **RARE** depuis l'étape 591, demande du 28/12/2026) : les dégâts de feu vident 50 % plus vite la barre de break des boss de monde. **Lotus des naïades** (eau) : un ennemi
   achevé par la spéciale rend 5 PV.
 - Shopper : 15 % (30 avant). Salle de Midas : deux fois plus rare. Repos des Danaïdes : 40, 50, 60, 70 pièces au 1er soin (20 de plus dans chaque monde).
   Loterie : un lot de 300 Essence. Le mot « Bloqué » est plus gros.

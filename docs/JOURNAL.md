@@ -8545,3 +8545,31 @@ Demande : « ajoute un indicateur visuel pour le combo de coup sélectionné ».
 
 **Comment tester (éditeur Godot)** : ferme Godot, fais le Pull, rouvre-le. F5 → hub → maître d'armes : le cadre entoure les coups 1, 2 et 3. Vide le
 coup 3 (touche deux fois sa case) : la flèche qui y mène s'éteint.
+
+## Étapes 590 à 594 : pylônes, énergie et ennemis bien protégés (28/12/2026)
+
+**Ce qu'on a fait**
+- **590** : les 21 effets de sorts réparés par l'atelier 3D remplacent les anciens.
+- **591** : l'objet « Talon d'Achille » (+50 % contre un ennemi à terre), l'Enclume d'Héphaïstos devient rare, et le Coup de grâce attend que l'ennemi ait
+  touché le sol.
+- **592** : tant qu'un ennemi est protégé par un bouclier, rien ne le fait tomber, ne le projette ni ne le met en l'air.
+- **593** : l'Écho des Ruines : pylônes écartés, un trait de runes entre chacun et lui, et un court-circuit quand on en brise un.
+- **594** : la barre d'énergie (300) et la léthargie.
+
+**Notions apprises**
+- **Une seule question, un seul endroit** : « cet ennemi est-il protégé ? » était écrit dans quatre fichiers, avec quatre réponses un peu différentes.
+  Maintenant un seul script répond (`ProtectionEnnemi`), et tout le monde l'interroge. Un nouvel ennemi à bouclier se règle à un seul endroit.
+- **Un composant** : l'énergie n'est pas dans le script du héros, mais dans un petit nœud à part (`Endurance`), comme ses points de vie. La roulade et le
+  sort lui demandent « j'ai le droit ? », puis « enlève tant ».
+- **Un prix calculé** : le coût d'un sort n'est écrit nulle part ; le jeu lit ses dégâts. Si on change les dégâts d'un sort, son prix suit tout seul.
+- **Un shader qui écrit** : les runes du trait ne sont pas une image. Pour chaque case, un calcul tire au hasard 1 à 5 petits segments et éclaire les points
+  du sol qui en sont tout près. Le hasard dépend du numéro de la case : la rune garde donc la même forme pendant qu'elle avance.
+- **Essayer plusieurs places et garder la meilleure** : pour écarter les pylônes, le boss imagine 8 dispositions et choisit celle où les deux plus proches
+  sont le plus loin possible.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot (attends la fin de l'importation).
+2. F5 → hub : roule 6 fois de suite. La barre verte se vide, « Léthargie ! » s'écrit, et plus rien ne roule pendant environ 8 s.
+3. Hub → **salle d'essai** → pupitre : fais apparaître **L'Écho des Ruines**. Attends ses pylônes, brise-en un (3 coups) pendant qu'il prépare une attaque.
+4. Prends la **Plume du vent** au pupitre : 12 roulades au lieu de 6. Prends le **Talon d'Achille**, fais tomber un ennemi, frappe-le.
+5. Avec l'épée, projette un ennemi et appuie tout de suite sur la spéciale : « Pas encore à terre ». Attends qu'il retombe : elle part.
