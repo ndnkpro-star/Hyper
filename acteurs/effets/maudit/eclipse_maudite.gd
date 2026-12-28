@@ -17,6 +17,8 @@ const OR := Color(1.0, 0.9, 0.62)
 ## voile de nuit posé sur le sol : il s'épaissit jusqu'à la chute.
 const NUIT: float = 0.1
 const VOILE := Color(0.07, 0.0, 0.13, 0.0)
+## Quand la lune tombe, tout le sol s'éclaire de violet, sauf la dernière lumière.
+const FORCE_ECLAT: float = 0.75
 
 static var _cone: GradientTexture2D = null
 
@@ -205,7 +207,7 @@ func _eclairer(rang: int, ecoule: float, fin: float) -> void:
 func _frapper() -> void:
 	super()
 	lune.visible = false
-	sols.albedo_color = Color(0.95, 0.55, 1.0, 0.85)
+	sols.albedo_color = Color(0.5, 0.12, 0.72, FORCE_ECLAT)
 	Ressenti.secouer(1.0)
 	EffetPonctuel.creer(FrappePiece.SCENE_CHUTE, get_parent(), global_position, 5.0,
 		ImpactChute.couleur_du_sol(self))
@@ -213,7 +215,7 @@ func _frapper() -> void:
 
 
 func _pendant_l_effacement(fin: float) -> void:
-	sols.albedo_color.a = 0.85 * (1.0 - fin) * (1.0 - fin)
+	sols.albedo_color.a = FORCE_ECLAT * (1.0 - fin) * (1.0 - fin)
 	for i in lumieres.size():
 		_eclairer(i, 1.0, INF if i == lumieres.size() - 1 and fin < 0.6 else 0.0)
 
