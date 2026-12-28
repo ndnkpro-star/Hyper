@@ -479,7 +479,9 @@ func court_circuit(depuis: Vector3) -> void:
 	# Coop : c'est le vrai boss, sur le serveur, qui s'arrête ; son miroir le suit.
 	if miroir:
 		return
-	temps_court_circuit = maxf(temps_court_circuit, duree_court_circuit)
+	# La fin d'un étourdissement (« duree_etourdissement ») vient s'ajouter : on la retire d'avance.
+	var reste := maxf(duree_court_circuit - duree_etourdissement, 0.01)
+	temps_court_circuit = maxf(temps_court_circuit, reste)
 	_montrer_les_visees(false)
 	_changer_etat(Etat.ETOURDI)
 
