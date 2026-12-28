@@ -671,3 +671,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   - **Repos des Danaïdes** avant chaque boss, avec le Shopper : l'or a-t-il encore de la valeur avant ? (Il donne aussi toujours une occasion d'acheter.)
   - **Kirin × 2** : 300 dégâts par foudroiement au niveau 2, 8 fois : à surveiller contre les boss.
   - **Coop** : les coéquipiers voient les effets des nouveaux coups, mais pas le héros tourner ni monter (comme le Foo fighter).
+- **Étapes 601 et 602 (28/12/2026)** :
+  - **Restes au sol du Glacier** : 18 par salle. Posé sous un cercle d'attaque, un reste en cache un petit morceau : trop ? (« Nombre Epars » de
+    `donnees/decors/glacier.tres`.)
+  - **Images de chargement** : celle du Loup-garou montre encore l'ancien sol du Glacier.
+  - **Chapeau de l'Écho** : vu du téléphone, il cache presque tout son geste de court-circuit ; on voit surtout le cambré du début.

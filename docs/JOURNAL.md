@@ -8598,3 +8598,26 @@ coup 3 (touche deux fois sa case) : la flèche qui y mène s'éteint.
    l'ennemi. Prends **Maîtrise élémentaire** : chaque coup laisse un sillage.
 3. Pupitre → arme **Taijutsu**, coup **Balayage lunaire** ; puis le sort **Surcharge** en courant.
 4. Joue une partie jusqu'au premier boss : la porte après le Repos des Danaïdes montre lequel t'attend.
+
+## Étapes 601 et 602 : les pylônes de l'Écho et le sol du Glacier (28/12/2026)
+
+**Ce qu'on a fait**
+- **601** : les vrais pylônes de l'atelier 3D remplacent nos formes simples (un fût, une boule, deux yeux), avec les runes gravées du trait, les anneaux du
+  court-circuit et le geste du boss.
+- **602** : le Glacier a un nouveau sol, sombre, et des restes éparpillés par terre.
+
+**Notions apprises**
+- **Écouter un changement au lieu de le guetter** : le pylône ne vérifie pas sa vie à chaque image. Ses points de vie envoient un message (un *signal*) quand
+  ils changent, et le pylône joue la bonne fissure à ce moment-là. En coop, la vie recopiée envoie le même message : ça marche sans rien ajouter.
+- **L'ordre des transformations** : tourner puis étirer n'est pas la même chose qu'étirer puis tourner. Une plaque de sol étirée d'abord, tournée ensuite, était
+  allongée du mauvais côté et laissait un trou. On la tourne d'abord : même calcul, autre ordre.
+- **Le contraste** : pour qu'une attaque se voie, on peut changer sa couleur... ou celle du sol. Le rouge se détache environ deux fois mieux sur la
+  roche sombre que sur la glace claire.
+- **Les mipmaps** : des copies de plus en plus petites d'une image, pour la regarder de loin. Sans elles, des traits fins comme les runes scintillent.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot et attends la fin de l'importation.
+2. F5 → hub → **salle d'essai** → pupitre : fais apparaître **L'Écho des Ruines**. Quand il pose ses pylônes, frappe-en un : il penche au 1er coup, penche encore au
+   2e, éclate au 3e. Regarde le boss : les anneaux se referment sur lui.
+3. Joue une partie jusqu'au **Glacier** (2e monde) : le sol est sombre, avec des plaques de glace et des restes. Les cercles des loups et du golem se voient tout
+   de suite.

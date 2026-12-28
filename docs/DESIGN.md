@@ -1665,6 +1665,9 @@ Les idées « juteuses » retenues (5, 6, 11, 13, 16, 17, 18). **Aucun son** : l
   5,5 m de lui) ; un **trait de runes** au sol relie chacun à lui et le suit (décor : il ne blesse pas) ; un pylône brisé
   par le joueur (ou la foudre) = **court-circuit** : attaque en cours annulée, boss figé **0,8 s**, le trait brûle jusqu'à
   lui et disparaît. Pas de court-circuit quand il se cache lui-même dans un pylône ; ses échos déjà lancés partent quand même.
+  Étape 601 (atelier 3D, choix de la personne : « la pierre levée », « les portes », « la sphère », « le cambré ») : le pylône est fait de tambours qui
+  flottent ; il **penche un peu plus à chaque coup** (on voit combien il en reste) et ne se tourne plus vers le héros. Le court-circuit = trois anneaux
+  de runes qui se referment sur le boss, et son geste à lui. Aucune règle changée.
 - **Onde de pierre** (héros à 2,8 m ou moins) : 360°, 3,4 m, 12 dégâts, gros recul.
 - **Cachette** (énervé) : s'il perd 6 % de sa vie en ~3 s (recharge 10 s), il prend la place de la statue la plus
   loin du héros (elle vole en éclats, sans rien rapporter).
@@ -2462,6 +2465,11 @@ Les actes : « ACTE II, Le public retient son souffle » sous 2/3 de sa vie, « 
 - **Ten-Chi-Jin** (jet, 500 utilisations ; nom de Claude : « ciel, terre, homme ») : en l'air, kunai explosif (40, projette) ; à terre, sabre géant (90, tout
   ce qui est devant) ; debout, shuriken de 2 m qui roule, agrippe et monte (30, puis 4 × 10).
 - **Poing-canon** : se charge 0,5 s (une boule d'énergie grossit dans le poing).
+
+### Le sol du Glacier, « la tanière » (étape 602, demande de la personne : « améliore la visibilité des attaques des ennemis vis à vis du sol »)
+- **Le sol passe après les attaques** : roche sombre gris-bleu et plaques de glace au lieu de dalles claires. Un sol clair efface les zones de danger.
+- **Pas de carreaux** : 10 grandes plaques de 4 m, tournées au hasard, dont le dessin ne touche pas les bords (on ne voit pas les joints).
+- **Des restes par terre** (18 par salle) : branches, cailloux, os, traîneau cassé, sac... Décor seulement : on marche dessus, rien ne bloque.
 
 ### Ce qui se VOIT (étapes 595 à 599, demandes de la personne à l'atelier 3D, « Tout est validé » le 28/12/2026)
 - **Une porte par boss** : 13 portes à son image (12 boss ; la Veuve en a deux). Le boss est tiré quand la porte s'ouvre : elle dit donc la vérité. Une seule porte,

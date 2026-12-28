@@ -1495,6 +1495,11 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   PIED s'ajoute à `QUI_FRAPPE`, un projectile qui a déjà son effet à `SANS_ENVELOPPE`. `MalusElementaires` (nœud de chaque ennemi, lit ses statuts tout
   seul ; `voile_de()`). `TechniqueCoup.dessine_sa_trace()` vrai = la zone au sol du coup se fait discrète. `SilhouetteNeon.laisser_neon()`.
   Essais : `-- --photos --reglages --livraison` et `--portes a` / `b` (`EssaiLivraison`). `ennemi.gd` : 998 lignes (PLEIN).
+- Étapes 601 et 602 (28/12/2026, atelier) : pylône de l'Écho = `StatueEcho` + fiche `pylone_echo.tres` (`_montrer_les_fissures()` branché sur
+  `points_changes` : `Fissure_n` puis posture `Repos_fissure_n` ; `ECLATS` cachés jusqu'au 1er coup) ; anneaux = `EffetAtelier` `court_circuit.tscn`, geste
+  `Echo_Court_circuit` (`EchoRuines._animer_modele()` l'empêche d'être remplacé par le geste « touché »). SOL du Glacier : plaques `sol_taniere_*` de 4 m
+  (`ConstructeurDecor._paver()` tourne la dalle AVANT de l'étirer : garder cet ordre), restes = `DecorMonde.objets_epars`. Un sol de monde doit rester assez
+  sombre ou assez neutre pour que les zones de danger s'y voient. Essais : `-- --photos --reglages --pylones` et `--taniere` (`EssaiTaniere`).
 - **ABANDONNÉ (la personne, 25/12/2026) : les idées de nouveaux combos** (spéciale au milieu du combo, « le combo se souvient »...) : ne plus les
   proposer. `docs/IDEES_COUPS.md` ne garde que les mesures.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur

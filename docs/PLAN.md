@@ -449,6 +449,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - [x] **Étapes 595 à 600 (28/12/2026)** : les huit livraisons de l'atelier 3D : une porte par boss, zones au sol en trait de lumière, feux,
   Aspiration, Surcharge, lunes du Taijutsu, cœur de The Loved, coups imprégnés d'un élément, malus visibles sur les ennemis, gestes et modèles des
   corbeaux et du Ten-Chi-Jin, faux de M le Maudit, loups du Glacier ; Cendre de grâce et La buveuse doublées.
+- [x] **Étapes 601 et 602 (28/12/2026)** : les pylônes, les runes, le court-circuit et le geste de l'Écho des Ruines ; le nouveau sol du Glacier, « la tanière »
+  (atelier 3D).
 - [ ] **Deux salles d'événement de plus** (demande du 28/12/2026) : idées dans `docs/IDEES_SALLES.md`, la personne choisit.
 - [ ] **Deux demandes que la personne est en train d'écrire** (28/12/2026) : un **objet actif** (« toutes les 25 secondes », « au-dessus de 100 PV ») et un
   changement pour **Buddy**. Attendre la suite avant de commencer.

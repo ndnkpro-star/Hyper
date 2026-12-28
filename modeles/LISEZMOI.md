@@ -188,3 +188,13 @@ Tout est fait dans l'atelier, sauf le squelette et les animations des loups (CC 
 ## Livraison de l'atelier 3D du 28/12/2026 (étape 590)
 - 21 effets relivrés RÉPARÉS (mêmes formes, mêmes animations, mêmes durées) dans `effets/sorts/` et `effets/onde_tranchante/` : chaque forme `<nom>` est
   maintenant rangée dans un nœud vide `<nom>_pose` (sa place et son orientation), ce qui évite des formes déformées. Rien à changer dans le jeu.
+
+## Les livraisons de l'atelier 3D du 28/12/2026 au soir (étapes 601 et 602)
+Tout est fait dans l'atelier.
+- `creatures/pylone_echo.glb` : le pylône de l'Écho des Ruines (845 triangles, sans squelette : des pierres séparées et animées). Animations `Apparition`,
+  `Repos`, `Fissure_1` / `Repos_fissure_1`, `Fissure_2` / `Repos_fissure_2`, `Detruit` ; fiche `donnees/modeles/pylone_echo.tres`.
+- `effets/runes_echo.png` : 8 runes blanc sur noir (cases de 128 px), lues par `trait_de_rune.gdshader`. Ses **mipmaps** sont activés exprès : sans eux,
+  les runes scintillent.
+- `effets/sorts/court_circuit.glb` : les anneaux de runes (`Court_circuit`, 0,80 s), joués par `acteurs/effets/sorts/court_circuit.tscn`.
+- `animations/echo_ruines.glb` : le geste `Echo_Court_circuit` du boss (squelette « Rig » de KayKit).
+- `decors/decor_glacier.glb` relivré (34 pièces) : + 10 plaques de sol `sol_taniere_*` (4 × 4 m, dessus à 1,5 cm au plus) et 13 restes `reste_*`.
