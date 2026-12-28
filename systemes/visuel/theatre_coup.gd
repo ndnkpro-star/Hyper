@@ -25,7 +25,11 @@ const FINESSE: float = 2.0
 const ANGLE_CAMERA: float = 30.0
 const PENCHE_CAMERA: float = 0.27
 ## Ce que la caméra laisse de libre à gauche et à droite des deux personnages (m).
-const MARGE_COTES: float = 1.75
+const MARGE_COTES: float = 1.5
+## La taille d'un personnage, casque compris, avec un peu d'air (m).
+const TAILLE: float = 2.45
+## La caméra voit venir les sauts et les courses du héros (s).
+const AVANCE_CAMERA: float = 0.22
 ## Le temps (s) avant le coup, puis après la dernière chose qui se passe ; et le fondu entre deux.
 const PAUSE_AVANT: float = 0.6
 const PAUSE_APRES: float = 1.5
@@ -77,8 +81,8 @@ var place_cible := Node3D.new()
 var ombres: Array[MeshInstance3D] = []
 var heros: ModeleAnime = null
 var cible: ModeleAnime = null
-var chaine: MeshInstance3D = null
-# Où regarde la caméra : le milieu (x), et le haut de ce qu'elle doit montrer.
+var chaine: LameHarpon = null
+# Où regarde la caméra : le milieu (x), et le haut de ce qu'elle doit montrer (y).
 var centre: Vector2 = Vector2.ZERO
 var demi_largeur: float = 2.0
 
@@ -293,8 +297,6 @@ func _prevoir_les_effets() -> void:
 			_poser_effet(str(effet[1]), float(effet[2]), lieu.position))
 	if fiche.has("pose"):
 		_prevoir(float((fiche["pose"] as Array)[0]), _poser_un_objet.bind(fiche["pose"]))
-	if chaine != null:
-		chaine.visible = false
 
 
 # --- Le héros ----------------------------------------------------------------------------
@@ -330,6 +332,15 @@ func _avancee(instant: float) -> float:
 	return total
 
 
+# Et à quelle hauteur sont ses pieds.
+func _hauteur(instant: float) -> float:
+	var total := 0.0
+	for etape: Array in fiche["heros"]:
+		var part := _part(etape, instant)
+		total += float(etape[3]) * part + float(etape[4]) * 4.0 * part * (1.0 - part)
+	return maxf(total, 0.0)
+
+
 func _part(etape: Array, instant: float) -> float:
 	var debut := float(etape[0])
 	return clampf((instant - debut) / maxf(float(etape[1]) - debut, 0.01), 0.0, 1.0)
@@ -339,11 +350,7 @@ func _placer_le_heros(delta: float) -> void:
 	var avant := place_heros.position.x
 	place_heros.position.x = base_heros + _avancee(temps)
 	place_heros.rotation.y = -PI * 0.5 * sens
-	hauteur_heros = 0.0
-	for etape: Array in fiche["heros"]:
-		var part := _part(etape, temps)
-		hauteur_heros += float(etape[3]) * part + float(etape[4]) * 4.0 * part * (1.0 - part)
-	hauteur_heros = maxf(hauteur_heros, 0.0)
+	hauteur_heros = _hauteur(temps)
 	if heros == null:
 		return
 	var tour := _tours_faits("tours")
@@ -514,6 +521,9 @@ func _avancer_les_tirs(delta: float) -> void:
 		var but := place_cible.position + Vector3(0.0, 0.95 if _debout() else 0.35, 0.0)
 		var part := (temps - tir.debut) / tir.duree
 		if temps <= tir.fin:
+			if reglages.has("colle"):
+				# (Planté sur elle, du côté de la caméra : on le voit brûler.)
+				but += Vector3(-0.3, 0.05, 0.34)
 			tir.noeud.position = tir.depart.lerp(but, minf(part, 1.0))
 			tir.noeud.position.z += sin(PI * minf(part, 1.0)) * tir.ecart
 			continue
@@ -593,28 +603,42 @@ func _tracer(trace: Array) -> void:
 		attaque.couleur_affichee())
 
 
-# La chaîne du Harpon de lame : elle part de la main, attrape la cible, et la ramène.
+# Le Harpon de lame : l'épée part de sa main au bout de sa chaîne, attrape la cible et la ramène.
 func _tendre_la_chaine() -> void:
 	if not fiche.has("chaine"):
 		return
 	var instants: Array = fiche["chaine"]
 	var depart := float(instants[0])
+	var lancee := temps > depart and temps < float(instants[1])
+	if lancee != (chaine != null):
+		if lancee:
+			chaine = LameHarpon.new()
+			scene.add_child(chaine)
+		else:
+			chaine.queue_free()
+			chaine = null
+		if heros != null:
+			# (L'épée n'est plus dans sa main pendant qu'elle vole.)
+			heros.montrer_objets("" if lancee else arme.identifiant)
 	if chaine == null:
-		chaine = MeshInstance3D.new()
-		var maillon := BoxMesh.new()
-		maillon.size = Vector3(1.0, 0.05, 0.05)
-		chaine.mesh = maillon
-		chaine.material_override = _matiere(StyleVerre.DORE)
-		scene.add_child(chaine)
-	chaine.visible = temps > depart and temps < float(instants[1]) + 0.1
-	if not chaine.visible:
 		return
-	var main := place_heros.position.x + 0.45
+	var main := _main_du_heros()
 	var touche := float((fiche["coups"] as Array)[0])
 	var part := clampf((temps - depart) / maxf(touche - depart, 0.01), 0.0, 1.0)
-	var bout := lerpf(main, place_cible.position.x, part)
-	chaine.position = Vector3((main + bout) * 0.5, HAUTEUR_MAIN, 0.0)
-	chaine.scale.x = maxf(bout - main, 0.05)
+	var but := place_cible.position + Vector3(-0.6, 0.9 if _debout() else 0.5, 0.0)
+	var pointe := main.lerp(but, part)
+	chaine.placer(main, pointe, Vector3.RIGHT, (pointe.x - main.x) * 5.0)
+
+
+# Où est sa main droite en ce moment (l'os de son squelette).
+func _main_du_heros() -> Vector3:
+	if heros != null and heros.instance_modele != null:
+		for trouve in heros.instance_modele.find_children("*", "Skeleton3D", true, false):
+			var squelette := trouve as Skeleton3D
+			var os_main := squelette.find_bone(heros.description.os_main_droite)
+			if os_main >= 0:
+				return squelette.global_transform * squelette.get_bone_global_pose(os_main).origin
+	return place_heros.position + Vector3(0.4, HAUTEUR_MAIN, 0.0)
 
 
 # --- Le décor et la caméra ----------------------------------------------------------------
@@ -734,16 +758,26 @@ func _poser_les_ombres() -> void:
 	ombres[1].scale.x = 1.0 + 0.5 * couchee
 
 
-# La caméra garde les deux dans l'image, du sol jusqu'au plus haut des deux.
+# La caméra garde les deux dans l'image, du sol jusqu'au plus haut des deux. Elle recule vite (rien
+# n'est coupé) et se rapproche doucement.
 func _filmer(delta: float) -> void:
 	var a := place_heros.position.x
-	var b := place_cible.position.x if place_cible.visible else a + 0.8
+	var bientot := base_heros + _avancee(temps + AVANCE_CAMERA)
+	var gauche := minf(a, bientot)
+	var droite := maxf(a, bientot)
+	if place_cible.visible:
+		# (Couchée, sa tête est loin de ses pieds.)
+		var b := place_cible.position.x
+		gauche = minf(gauche, b)
+		droite = maxf(droite, b + 1.4 * clampf(place_cible.rotation.z / COUCHE, 0.0, 1.0))
 	var haut := maxf(place_cible.position.y, hauteur_heros)
-	var voulu := Vector2((a + b) * 0.5, haut + 1.95)
-	var large := absf(b - a) * 0.5 + MARGE_COTES
-	var part := 1.0 - exp(-7.0 * delta)
-	centre = centre.lerp(voulu, part)
-	demi_largeur = lerpf(demi_largeur, large, part)
+	haut = maxf(haut, _hauteur(temps + AVANCE_CAMERA)) + TAILLE
+	var large := (droite - gauche) * 0.5 + MARGE_COTES
+	var vite := 1.0 - exp(-14.0 * delta)
+	var doucement := 1.0 - exp(-4.0 * delta)
+	centre.x = lerpf(centre.x, (gauche + droite) * 0.5, vite)
+	centre.y = lerpf(centre.y, haut, vite if haut > centre.y else doucement)
+	demi_largeur = lerpf(demi_largeur, large, vite if large > demi_largeur else doucement)
 	var demi_angle := tan(deg_to_rad(ANGLE_CAMERA) * 0.5)
 	var proportion := size.x / maxf(size.y, 1.0)
 	var demi_hauteur := (centre.y + 0.35) * 0.5

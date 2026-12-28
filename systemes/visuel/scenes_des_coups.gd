@@ -87,7 +87,7 @@ const FICHES: Dictionary = {
 	},
 	"Potion": {"sans_cible": true, "effets": [[0.25, "lancer_sort", 2.0, "heros"]]},
 	# --- Arme de jet ---
-	"Grues de papier": {"ecart": 5.0, "tir": {"vitesse": 7.0, "eventail": 1.1}},
+	"Grues de papier": {"ecart": 5.0, "tir": {"vitesse": 6.5, "eventail": 1.3, "intervalle": 0.14}},
 	"Toupie céleste": {
 		"ecart": 4.6, "tir": {"tourne": 0.9, "revient": true}, "cible": [[0.0, "souleve", 1.0]],
 	},
