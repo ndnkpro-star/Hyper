@@ -20,8 +20,8 @@ const DEGATS_NEGLIGEABLES: float = 0.01
 
 ## Nombre de salles parfaites d'affilée (remis à 0 par une salle de combat où l'on est touché).
 var serie: int = 0
-## Nombre de salles parfaites depuis le début de la partie (partie.gd : à 14, le passage vers
-## l'Horlogerie, _ajouter_les_mondes_a_part).
+## Nombre de salles parfaites depuis le début de la partie (à 10, le prochain monde est le
+## Cirque : EnchainementMondes).
 var total: int = 0
 ## La salle en cours a-t-elle des ennemis ? Et les dégâts reçus (depuis le début de la partie)
 ## au moment où le joueur y est entré.

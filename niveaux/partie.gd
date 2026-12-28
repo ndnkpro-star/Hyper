@@ -5,11 +5,12 @@
 # - quand une salle est terminée, 2 portes s'ouvrent, chacune annonçant le type
 #   de la salle suivante (combat, combat difficile, fontaine de soin, trésor) ;
 # - après le nombre de salles prévu, une seule porte mène au boss du monde ;
-# - le boss vaincu, un portail mène au monde suivant ; après le dernier monde, c'est la victoire ;
-# - avec 14 salles parfaites, l'Horlogerie puis le Cirque des cauchemars remplacent les mondes qui
-#   restent (étape 471, _ajouter_les_mondes_a_part) ; le Cirque fini, « Partie terminée ».
+# - le boss vaincu, un portail mène au monde suivant ; après le 4e monde, la partie est terminée ;
+# - un boss vaincu très vite, ou assez de salles parfaites, changent le monde suivant (l'Horlogerie,
+#   le Cirque des cauchemars...) : voir EnchainementMondes (étape 576).
 # Le joueur, la caméra et le HUD restent les mêmes d'une salle (et d'un monde) à l'autre :
 # seul le décor change. Ainsi, le niveau, l'expérience, l'or et les objets suivent le joueur.
+class_name DeroulementPartie
 extends Node3D
 
 # L'annonce de M le Maudit : en rouge, en grand.
@@ -17,9 +18,6 @@ const COULEUR_MAUDIT: Color = Color(1.0, 0.15, 0.15)
 const TAILLE_ANNONCE_MAUDIT: int = 40
 # La prime d'or du Combat doré, annoncée en jaune d'or.
 const COULEUR_OR_FIN_DE_SALLE: Color = Color(1.0, 0.82, 0.25)
-# Le passage vers les mondes à part, annoncé en violet.
-const COULEUR_PASSAGE: Color = Color(0.85, 0.65, 1.0)
-# Le titre de l'écran de fin : après le dernier monde normal, ou après le Cirque.
 const TITRE_VICTOIRE: String = "Victoire !"
 const TITRE_FIN_DU_CIRQUE: String = "Partie terminée"
 ## Nombre de derniers plans de salle qu'on évite de reprendre (s'il en reste d'autres).
@@ -90,10 +88,12 @@ const DUREE_OUVERTURE_MONDE: float = 0.4
 ## 25/12/2026) : le Repos des Danaïdes. Elle est en plus : elle ne compte pas dans les salles.
 ## Vide = on passe directement au boss.
 @export var type_avant_boss: TypeSalle
-## Les mondes à part (étape 471 ; Jeu.MONDES_A_PART : l'Horlogerie, puis le Cirque) : avec ce nombre
-## de salles parfaites dans la partie, ils viennent juste après le boss du monde en cours (jamais en
-## coop). Pour essayer : mets 1 ici, le temps du test.
-@export var salles_parfaites_pour_mondes_a_part: int = 14
+## Les mondes à part (étape 576 ; voir EnchainementMondes). Le boss du 2e monde vaincu en moins de
+## ce temps (s) : le 3e monde est l'Horlogerie.
+@export var temps_boss_pour_l_horlogerie: float = 90.0
+## Avec ce nombre de salles parfaites dans la partie : le prochain monde est le Cirque. (Pour
+## essayer : mets 1 ici, le temps du test.)
+@export var salles_parfaites_pour_le_cirque: int = 10
 @export_group("M le Maudit (embuscade au départ d'une salle)")
 ## Le boss qui surgit parfois quand on touche une porte pour partir.
 @export var scene_maudit: PackedScene
@@ -142,10 +142,8 @@ var plans_recents: Array[PackedScene] = []
 # dans ce monde.
 var salle_loterie: int = 0
 var loterie_visitee: bool = false
-# Les mondes à part, chargés d'avance (_charger_les_mondes_a_part), et : ont-ils été ajoutés à la
-# partie (une seule fois) ?
-var mondes_a_part: Array[Monde] = []
-var mondes_a_part_ajoutes: bool = false
+# Quel monde après celui-ci ? (et le chrono du boss)
+var enchainement := EnchainementMondes.new()
 # L'écran noir des changements de salle et de monde (construit en code, voir rideau.gd).
 var rideau: Rideau = null
 # Vrai si on visite un monde à part depuis la salle d'essai (étape 460).
@@ -165,6 +163,8 @@ func _ready() -> void:
 		hasard.seed = Reseau.graine
 		Reseau.graine = 0
 	Jeu.en_partie = true
+	enchainement.partie = self
+	add_child(enchainement)
 	# Coop, sur le serveur : son propre héros ne joue pas (ni vu, ni visé, ni bousculé).
 	if Reseau.est_serveur() and joueur != null:
 		joueur.remove_from_group(&"joueur")
@@ -178,26 +178,12 @@ func _ready() -> void:
 		en_visite = true
 		Jeu.monde_visite = null
 	elif not Reseau.en_coop() and OS.get_cmdline_user_args().is_empty():
-		_tirer_les_jumeaux()
+		enchainement.tirer_les_jumeaux()
 	Statistiques.commencer(mondes[0].nombre_salles)
 	rideau = Rideau.new()
 	add_child(rideau)
 	# On attend que toute la scène soit prête avant de construire la première salle.
 	_entrer_dans_monde.call_deferred(0)
-
-
-# Un monde a parfois un JUMEAU (étape 528 : l'Échiquier, celui de la Crypte) : à chaque partie, on
-# tire lequel des deux on va traverser. Appelé au début d'une partie, sauf en coop (l'Échiquier n'y
-# est pas prêt) et pendant les essais de GitHub (ils passent toujours par les mêmes mondes).
-func _tirer_les_jumeaux() -> void:
-	# (Une nouvelle liste : celle de la scène ne doit pas changer.)
-	var liste: Array[Monde] = []
-	for un_monde in mondes:
-		var tire: Monde = null
-		if not un_monde.jumeau.is_empty() and hasard.randf() < 0.5:
-			tire = load(un_monde.jumeau) as Monde
-		liste.append(tire if tire != null else un_monde)
-	mondes = liste
 
 
 # Entre dans un monde : son décor (ciel, lumière), puis sa première salle.
@@ -379,10 +365,9 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 		salle_actuelle.mini_boss = monde.mini_boss
 	# Coop (serveur) : la salle est plus dure à plusieurs.
 	Reseau.serveur_renforcer_salle(salle_actuelle)
-	# Chez le boss, le passage vers les mondes à part peut s'ouvrir (en comptant cette salle).
-	if type == monde.type_boss and not mondes_a_part_ajoutes \
-			and salles_parfaites.total + 1 >= salles_parfaites_pour_mondes_a_part:
-		_charger_les_mondes_a_part()
+	# Chez le boss : le chrono, et les mondes à part qui peuvent s'ouvrir à sa mort.
+	if type == monde.type_boss:
+		enchainement.entrer_chez_le_boss()
 	# Les couleurs du monde (le Glacier : sol et murs de glace...).
 	if monde.regle != null:
 		salle_actuelle.graine_regle = hasard.randi()
@@ -480,17 +465,14 @@ func _quand_salle_terminee() -> void:
 	Reseau.serveur_salle_terminee()
 	# Finie sans perdre un PV ? « Salle parfaite ! » (étape 279).
 	var parfaite := salles_parfaites.terminer(joueur, hud)
-	if parfaite and salles_parfaites.total == salles_parfaites_pour_mondes_a_part \
-			and not en_visite and not Reseau.en_coop():
-		var quand := "s'ouvre !" if type_actuel == monde.type_boss else "s'ouvrira après le boss..."
-		hud.annoncer("%d salles parfaites !\nUn passage secret %s" % [salles_parfaites.total, quand],
-			COULEUR_PASSAGE)
+	if parfaite:
+		enchainement.annoncer_les_salles_parfaites()
 	# Les améliorations qui agissent à la fin d'une salle (ex. Combativité : +20 PV).
 	if not joueur.est_mort:
 		Amelioration.notifier_salle_terminee(joueur)
 		_donner_l_or_de_fin_de_salle()
 	if type_actuel == monde.type_boss:
-		_ajouter_les_mondes_a_part()
+		enchainement.choisir_la_suite(parfaite)
 		if en_visite:
 			# Une visite ne fait pas gagner la partie (ni sa prime) : une porte ramène au hub.
 			_ouvrir_la_sortie()
@@ -558,39 +540,11 @@ func _ouvrir_la_sortie() -> void:
 # Le dernier monde est fini : la prime, puis l'écran de fin (« Victoire ! », ou « Partie terminée »
 # après le Cirque).
 func _gagner_la_partie() -> void:
-	var titre := TITRE_FIN_DU_CIRQUE if mondes_a_part_ajoutes else TITRE_VICTOIRE
+	var titre := TITRE_FIN_DU_CIRQUE if enchainement.finit_au_cirque() else TITRE_VICTOIRE
 	_afficher("%s   Prime : +%d Essence" % [titre, prime_victoire])
 	Progression.ajouter_essence(prime_victoire)
 	Statistiques.noter_prime_victoire(prime_victoire)
 	hud.afficher_victoire(titre)
-
-
-# Les mondes à part (étape 471) : le boss vient d'être vaincu, et la partie compte assez de salles
-# parfaites : l'Horlogerie puis le Cirque viennent juste après le monde en cours, à la place des
-# mondes qui restaient (étape 473 : le Cirque vaincu, la partie est terminée). Une fois par partie,
-# jamais en coop (ces mondes n'y sont pas prêts).
-func _ajouter_les_mondes_a_part() -> void:
-	if mondes_a_part_ajoutes or en_visite or Reseau.en_coop() \
-			or salles_parfaites.total < salles_parfaites_pour_mondes_a_part:
-		return
-	mondes_a_part_ajoutes = true
-	_charger_les_mondes_a_part()
-	# On travaille sur une COPIE de la liste : l'originale sert aussi aux parties suivantes.
-	var liste: Array[Monde] = []
-	liste.assign(mondes.slice(0, index_monde + 1))
-	liste.append_array(mondes_a_part)
-	mondes = liste
-
-
-# Charge les fiches des mondes à part. Appelé en entrant chez un boss, derrière l'écran noir : à sa
-# mort, le jeu ne se fige pas pour les lire.
-func _charger_les_mondes_a_part() -> void:
-	if not mondes_a_part.is_empty():
-		return
-	for chemin in Jeu.MONDES_A_PART:
-		var a_part := load(chemin) as Monde
-		if a_part != null:
-			mondes_a_part.append(a_part)
 
 
 # Un réglage de difficulté du monde actuel (PV, dégâts, expérience), jamais plus bas que dans les
@@ -770,7 +724,7 @@ func _ouvrir_portail_monde_suivant(boss_vaincu: bool) -> void:
 	porte.couleur = Color(0.6, 0.9, 1.0)
 	if suivant.resource_path in Jeu.MONDES_A_PART:
 		porte.texte = "Passage secret\n%s" % suivant.nom
-		porte.couleur = COULEUR_PASSAGE
+		porte.couleur = EnchainementMondes.COULEUR_PASSAGE
 	porte.delai_activation = 1.0
 	salle_actuelle.add_child(porte)
 	porte.global_position = positions[0] if not positions.is_empty() else Vector3(0.0, 0.0, -6.0)
@@ -932,15 +886,10 @@ func _poser_le_butin(lieu: Vector3) -> void:
 		coffre.global_position = Vector3(lieu.x - demi_rangee + i * ecart, 0.0, lieu.z)
 
 
-# Le message du lieu, lu dans le menu Pause, avec le compte des salles parfaites (tant que le
-# passage vers les mondes à part n'est pas ouvert).
+# Le message du lieu, lu dans le menu Pause, avec les défis qui ouvrent les mondes à part.
 func _afficher(texte: String) -> void:
-	if message == null:
-		return
-	message.text = texte
-	if not en_visite and not mondes_a_part_ajoutes and not Reseau.en_coop():
-		message.text += "\nSalles parfaites : %d / %d" \
-			% [salles_parfaites.total, salles_parfaites_pour_mondes_a_part]
+	if message != null:
+		message.text = texte + enchainement.texte_des_defis()
 
 
 # Multiplicateur des dégâts des ennemis après « progression » salles traversées (étape 247) : il

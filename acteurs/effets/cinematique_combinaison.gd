@@ -29,7 +29,10 @@ const DUREE_RETOUR: float = 0.35
 const DUREE_GESTE_SEUL: float = 1.0
 const ATTENTE_GESTE_SEUL: float = 1.2
 ## Salle finie : des cartes à choisir vont peut-être s'ouvrir ; on attend ce calme (s).
-const CALME_SALLE_FINIE: float = 1.5
+const CALME_SALLE_FINIE: float = 0.7
+## Le ralenti du dernier coup, la fête du niveau, les cartes... ne comptent pas dans l'attente
+## (étape 575 : la scène était perdue à chaque fin de salle) ; mais jamais plus que ça en tout (s).
+const ATTENTE_TOTALE_MAX: float = 30.0
 ## Le héros ne peut pas être touché pendant ce temps (s) quand le jeu repart.
 const PROTECTION: float = 1.0
 ## La caméra : deux fois plus près, plus basse de tant de degrés (téléphone debout, écran large).
@@ -61,7 +64,10 @@ var acteur: Node3D = null
 var etape: Etape = Etape.ATTENTE
 # Le temps passé à attendre (s, pauses non comptées), et depuis quand rien d'autre ne se passe.
 var attente: float = 0.0
+var attente_totale: float = 0.0
 var calme: float = 0.0
+# La salle où elle s'est déclenchée : ailleurs, la scène n'a plus de sens (sauf une arrivée).
+var lieu_de_depart: int = 0
 var reste_geste: float = DUREE_GESTE_SEUL
 var modele: ModeleAnime = null
 var angle_avant: float = 0.0
@@ -110,6 +116,7 @@ static func se_prepare(la_fiche: SceneCombinaison) -> bool:
 func _ready() -> void:
 	point_camera.position = Vector3.UP * HAUTEUR_CAMERA
 	add_child(point_camera)
+	lieu_de_depart = _lieu()
 	if etape == Etape.ATTENTE:
 		process_mode = Node.PROCESS_MODE_ALWAYS
 		if fiche.role == SceneCombinaison.Role.ARRIVEE and is_instance_valid(acteur):
@@ -144,8 +151,16 @@ func _attendre(reel: float) -> void:
 	if get_tree().paused:
 		calme = 0.0
 		return
-	attente += reel
-	calme = 0.0 if _autre_chose_se_passe() else calme + reel
+	attente_totale += reel
+	if fiche.role != SceneCombinaison.Role.ARRIVEE \
+			and (attente_totale > ATTENTE_TOTALE_MAX or _lieu() != lieu_de_depart):
+		queue_free()
+		return
+	if _autre_chose_se_passe():
+		calme = 0.0
+	else:
+		calme += reel
+		attente += reel
 	if calme <= 0.0 or (_plus_d_ennemis() and calme < CALME_SALLE_FINIE):
 		return
 	if _heros_pret():

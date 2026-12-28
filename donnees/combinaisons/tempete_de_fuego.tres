@@ -12,4 +12,4 @@ titre = "Tempête de fuego"
 phrase = "La terre s'embrase"
 biais = 25.0
 role = 0
-attente_max = 3.0
+attente_max = 4.0

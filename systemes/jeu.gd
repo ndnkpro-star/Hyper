@@ -22,15 +22,15 @@ const PHOTOGRAPHE: String = "res://systemes/verification/photographe.gd"
 const ESSAI_MEMOIRE: String = "res://systemes/verification/essai_memoire.gd"
 ## Un combat sans fin, joué dans un vrai Safari (étape 550 : l'image coupée des iPhone).
 const ESSAI_COMBAT: String = "res://systemes/verification/essai_combat.gd"
-## Les mondes à part (étapes 460 et 464), dans l'ordre où on les traverse. Étape 471 : avec 14
-## salles parfaites, ils viennent après le boss du monde en cours, et le dernier finit la partie
-## (_ajouter_les_mondes_a_part dans partie.gd). On peut aussi les visiter (pupitre du bac à sable).
+## Les mondes à part (étapes 460 et 464). Étape 576 : un boss vaincu très vite mène à l'Horlogerie,
+## assez de salles parfaites au Cirque (EnchainementMondes). On peut aussi les visiter (pupitre du
+## bac à sable).
 const MONDES_A_PART: Array[String] = [
 	"res://donnees/mondes/horlogerie.tres",
 	"res://donnees/mondes/cirque.tres",
 ]
 ## Les mondes JUMEAUX (étape 528) : l'Échiquier prend la place de la Crypte, une partie sur deux au
-## hasard (Monde.jumeau, tiré par _tirer_les_jumeaux dans partie.gd). Ici, la liste pour ceux qui
+## hasard (Monde.jumeau, tiré par EnchainementMondes.tirer_les_jumeaux). Ici, la liste pour ceux qui
 ## montrent tous les mondes : Zango, le pupitre de la salle d'essai, les essais de GitHub.
 const MONDES_JUMEAUX: Array[String] = ["res://donnees/mondes/echiquier.tres"]
 ## Changement de lieu (étape 249) : images attendues avant (pour que l'écran « Chargement… »

@@ -12,4 +12,4 @@ titre = "Supersub"
 phrase = "Plus vite que l'orage"
 biais = 60.0
 role = 0
-attente_max = 3.0
+attente_max = 6.0

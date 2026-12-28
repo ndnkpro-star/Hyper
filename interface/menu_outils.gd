@@ -128,7 +128,7 @@ func _ajouter_bouton(boite: HFlowContainer, texte: String, action: Callable) -> 
 	boite.add_child(bouton)
 
 
-# Un monde à part (étape 460) : on le visite d'ici, sans les 14 salles parfaites d'une vraie partie.
+# Un monde à part (étape 460) : on le visite d'ici, sans les défis d'une vraie partie.
 func _visiter(monde: Monde) -> void:
 	fermer()
 	Jeu.visiter(monde)

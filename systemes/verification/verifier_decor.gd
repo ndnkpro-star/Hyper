@@ -557,25 +557,33 @@ func _traverser_les_mondes() -> void:
 		joueur.set("invulnerable", false)
 
 
-# Étapes 471 et 473 : avec 13 salles parfaites, rien ne change ; avec 14, après le boss du 2e monde,
-# l'Horlogerie puis le Cirque remplacent les mondes qui restaient. Dernier essai : après le Volcan,
-# pour que la traversée passe par les 6 mondes.
+# Étape 576 : quel monde après celui-ci ? Chaque essai : le boss vaincu (0 = 1er monde), le temps du
+# combat (s), les salles parfaites. Puis, pour que la traversée passe par tous les mondes, les
+# deux mondes à part viennent après le Volcan.
 func _ouvrir_les_mondes_a_part(partie: Node) -> void:
 	var parfaites: Object = partie.get("salles_parfaites")
+	var enchainement: Object = partie.get("enchainement")
 	var normaux: Array = partie.get("mondes")
-	for essai: Vector2i in [Vector2i(13, 1), Vector2i(14, 1), Vector2i(14, normaux.size() - 1)]:
-		var nombre := essai.x
+	for essai: Array in [[1, 200.0, 9], [1, 60.0, 9], [1, 200.0, 10], [1, 60.0, 10], [0, 20.0, 10],
+			[2, 20.0, 10], [3, 20.0, 12]]:
 		partie.set("mondes", normaux)
-		partie.set("mondes_a_part_ajoutes", false)
-		partie.set("index_monde", essai.y)
-		parfaites.set("total", nombre)
-		partie.call("_ajouter_les_mondes_a_part")
+		partie.set("index_monde", essai[0])
+		partie.set("monde", normaux[essai[0]])
+		parfaites.set("total", essai[2])
+		enchainement.call("entrer_chez_le_boss")
+		enchainement.set("chrono", essai[1])
+		enchainement.call("choisir_la_suite", false)
 		var noms: Array[String] = []
 		for monde: Resource in partie.get("mondes"):
 			noms.append(str(monde.get("nom")))
-		printerr("VERIF mondes, ", nombre, " salles parfaites, boss du monde ", essai.y + 1,
-			" : ", " > ".join(noms))
+		printerr("VERIF mondes, boss du monde ", int(essai[0]) + 1, " en ", essai[1], " s, ",
+			essai[2], " salles parfaites : ", " > ".join(noms))
+	var liste := normaux.duplicate()
+	for chemin: String in get_node(^"/root/Jeu").get("MONDES_A_PART"):
+		liste.append(load(chemin))
+	partie.set("mondes", liste)
 	partie.set("index_monde", 0)
+	partie.set("monde", normaux[0])
 	parfaites.set("total", 0)
 
 
@@ -586,7 +594,7 @@ func _ajouter_les_jumeaux(partie: Node) -> void:
 	var normaux: Array = partie.get("mondes")
 	var echangees := 0
 	for tirage in 40:
-		partie.call("_tirer_les_jumeaux")
+		(partie.get("enchainement") as Node).call("tirer_les_jumeaux")
 		echangees += int(partie.get("mondes") != normaux)
 		partie.set("mondes", normaux)
 	printerr("VERIF jumeaux : ", echangees, " parties sur 40 avec l'Échiquier")

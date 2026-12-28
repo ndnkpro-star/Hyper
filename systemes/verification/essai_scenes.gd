@@ -2,8 +2,9 @@
 # Pourquoi la scène d'une combinaison ne se voit-elle pas en partie ? (demande du 26/12/2026)
 # Ici, le héros se bat POUR DE VRAI pendant que la combinaison se déclenche : il marche, frappe
 # sans arrêt, roule, lance sa spéciale (« -- --photos --reglages --scenes »). Pour chaque
-# combinaison et chaque arme, une ligne « ESSAI » dit au bout de combien d'images la scène a commencé, ou, si elle
-# est abandonnée, ce qui l'a retenue. Puis la même chose quand le dernier ennemi vient de mourir.
+# combinaison et chaque arme, une ligne « ESSAI » dit au bout de combien d'images la scène a
+# commencé, ou, si elle est abandonnée, ce qui l'a retenue. Puis la même chose quand le dernier
+# ennemi vient de mourir.
 class_name EssaiScenes
 extends RefCounted
 
@@ -41,7 +42,9 @@ static func _un_cas(photographe: Node, arme: String, nom: String, dernier: bool)
 			ennemis.append(photographe._poser("squelette", place, 60.0) as Ennemi)
 		await _se_battre(photographe, 60 + i * 17)
 		_oublier_la_salle(photographe.joueur)
-		resultats.append(await _essayer(photographe, nom, ennemis if dernier else [] as Array[Ennemi]))
+		if not dernier:
+			ennemis.clear()
+		resultats.append(await _essayer(photographe, nom, ennemis))
 		_relacher()
 	print("ESSAI scène en combat, ", arme, ", ", nom, (" (dernier ennemi vaincu)" if dernier else ""),
 		" : ", " | ".join(resultats))
@@ -83,7 +86,10 @@ static func _raison(photographe: Node, scene: CinematiqueCombinaison) -> String:
 	if Engine.time_scale < 0.95:
 		return "ralenti"
 	if scene._autre_chose_se_passe():
-		return "autre chose"
+		var hud: Hud = photographe.partie.hud
+		return "autre chose (réserve %d, choix %s, fête %s, attente %d %d %d)" % [
+			joueur.experience.reserve, hud.choix_en_cours, hud.fete_en_cours,
+			hud.niveaux_en_attente, hud.generaux_en_attente, hud.cadeaux_en_attente]
 	if scene._plus_d_ennemis():
 		return "salle vide"
 	if joueur.roulade.en_cours:

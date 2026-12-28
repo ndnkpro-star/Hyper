@@ -12,4 +12,4 @@ titre = "Plasma"
 phrase = "Le tonnerre prend feu"
 biais = 18.0
 role = 0
-attente_max = 3.0
+attente_max = 6.0

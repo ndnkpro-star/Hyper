@@ -12,4 +12,4 @@ titre = "Flèche du cataclysme"
 phrase = "L'amour ne rate jamais sa cible"
 biais = 16.0
 role = 0
-attente_max = 1.0
+attente_max = 2.0
