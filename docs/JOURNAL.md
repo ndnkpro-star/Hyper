@@ -8507,3 +8507,27 @@ l'autre, comme une mâchoire) et la tête d'un **tigre bleu qui rugit**, qui jai
    couloirs. « Que la nuit tombe ! » : va dans le dernier rond de lumière.
 4. Au pupitre, prends le sort **Envol** : il passe par-dessus les murs. Avec **Résurgence**, rappuie dans l'eau : la flaque passe SOUS les murs.
 5. Une vraie partie : le menu Pause compte tes salles parfaites (sur 10) et, dans le 2e monde, rappelle le défi du boss (moins de 90 s).
+
+## Étapes 585 à 588 : le nouveau menu du maître d'armes (28/12/2026)
+
+**Ce qu'on a fait** (idées 1, 2, 3, 4, 11 et 12 choisies par la personne, plus les sets)
+- **585** : chaque coup porte des étiquettes (À terre, En l'air, Projette, Attire, De loin, Brise).
+- **586** : un seul écran. L'équipement reste en haut, la liste défile dessous ; téléphone couché, ils sont côte à côte.
+- **587** : six sets à enregistrer et à porter : arme, combo, spéciale et sort d'un coup.
+- **588** : reste appuyé sur un coup, et le héros le joue en 3D sur un squelette.
+
+**Notions apprises**
+- **Des cases à cocher dans un seul nombre** : « À terre » vaut 1, « En l'air » 2, « Projette » 4, puis 8, 16, 32 (chaque fois le double). En les
+  additionnant, un seul nombre dit exactement lesquelles sont cochées : 5 = 4 + 1 = « Projette » et « À terre ». L'éditeur Godot montre des cases.
+- **Ranger une adresse, pas une copie** : un set ne garde pas les coups, seulement le chemin de leurs fichiers. Si on règle les dégâts d'un coup
+  demain, tous les sets en profitent. Et si un coup disparaît du jeu, le set reprend celui de base au lieu de planter.
+- **Un théâtre dans une boîte** : la petite scène 3D est un monde à part (`SubViewport`), avec sa lumière et sa caméra, dont l'image est collée dans le
+  menu. Aucune règle du jeu n'y tourne : une « partition » (`ScenesDesCoups`) dit qui bouge, et à quel moment.
+- **« Sûr ? » dans le bouton lui-même** : pour effacer, le bouton change de texte et attend un 2e toucher. Plus rapide qu'une fenêtre, et le doigt est
+  déjà au bon endroit.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot (attends la fin de l'importation).
+2. F5 → hub → maître d'armes. Touche un coup dans la liste : il va dans la case en or, et la case suivante s'allume. Touche deux fois une case : vide.
+3. Reste appuyé une demi-seconde sur un coup (clic droit à la souris) : la petite scène s'ouvre.
+4. « Mes sets » → touche « SET 1 » (vide) : il garde ton équipement. Change d'arme, reviens dans « Mes sets », touche « SET 1 » : tout revient.

@@ -1,9 +1,9 @@
 # Le menu du maître d'armes : propositions d'ergonomie (28/12/2026)
 
-**Rien n'est codé : en attente du choix de la personne.** Une page privée, « Menu du maître d'armes », contient un prototype à essayer au doigt
-(son lien est dans la conversation). Le style (Verre, or, noir fumé) ne change pas : « ne change rien en terme de DA ».
+**CHOISI et CODÉ (étapes 585 à 588, 28/12/2026).** La personne garde les idées **1, 2, 3, 4, 11 et 12**, laisse les **5, 6, 7, 8, 9 et 10** (ne pas les
+reproposer) et ajoute : **« le fait de pouvoir sauvegarder des sets »**. Les règles sont dans `docs/DESIGN.md`. Le style (Verre, or, noir fumé) ne change pas : « ne change rien en terme de DA ».
 
-**Ce qui gêne aujourd'hui** : une seule longue page ; en bas de la liste on ne voit plus son combo ; « Fermer » et « Retirer » tout en bas ; un coup
+**Ce qui gênait** : une seule longue page ; en bas de la liste on ne voit plus son combo ; « Fermer » et « Retirer » tout en bas ; un coup
 verrouillé prend autant de place qu'un autre ; rien ne dit d'un coup d'œil ce qu'un coup fait à l'ennemi ; l'attaque chargée n'est décrite nulle part.
 
 | N° | Idée | Conseil |
@@ -20,6 +20,3 @@ verrouillé prend autant de place qu'un autre ; rien ne dit d'un coup d'œil ce 
 | 10 | 3 combos enregistrés par arme | à voir |
 | 11 | Appui long : le héros joue le coup en 3D dans une petite fenêtre | à voir (le plus long à faire) |
 | 12 | Téléphone couché : deux colonnes | oui |
-
-Pour coder : `interface/menu_armes.gd` / `.tscn` (560 lignes : prévoir un script à part pour le bandeau d'équipement) ; les étiquettes demandent un
-nouveau réglage sur `Attaque` (une liste d'effets), rempli pour les 28 coups et les 8 spéciales.

@@ -440,7 +440,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   moins de 90 s, 10 salles parfaites) ; boss plus solides, break plus court ; 2 objets et les objets rares ; Embrasement, Surcharge, Tempête de fuego,
   Résurgence ; Envol refait ; Âme sœur, The Lover, The Loved ; Meurtre de corbeaux, Ten-Chi-Jin ; trois grandes attaques et trois actes pour M le Maudit.
 - [ ] **Le Lac noir** : le 4e monde quand le Cirque est le 3e (étape 576 ; idées et choix à faire : `docs/IDEES_MONDES.md`).
-- [ ] **Menu du maître d'armes** : propositions d'ergonomie du 28/12/2026, à choisir (`docs/IDEES_MENU_ARMES.md`).
+- [x] **Étapes 585 à 588 (28/12/2026)** : nouveau menu du maître d'armes : un seul écran, étiquettes d'effet, 6 sets à enregistrer, appui long = le
+  héros joue le coup en 3D (choix de la personne : `docs/IDEES_MENU_ARMES.md`).
 - [ ] **Deux demandes que la personne est en train d'écrire** (28/12/2026) : un **objet actif** (« toutes les 25 secondes », « au-dessus de 100 PV ») et un
   changement pour **Buddy**. Attendre la suite avant de commencer.
   - [x] Étape 517 : l'expérience à la fin de la salle, ralenti final de 1 s, dégâts à la couleur de l'élément, réglages (Aimant brutal, Pied volant, Ruée d'orage...).

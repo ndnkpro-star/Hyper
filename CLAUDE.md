@@ -1468,6 +1468,14 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `EclipseMaudite`), `annuler()` = l'arrêter ; il fait son entrée 2,8 s même dans la salle d'essai (un essai attend `temps_apparition` <= 0).
   SCÈNES des combinaisons : après `CinematiqueCombinaison.PATIENCE` (1,2 s), elles n'attendent plus que le strict nécessaire.
   Essais : `-- --photos --reglages` avec `--maudit`, `--jet`, `--sorts`, `--scenes` ou `--break`. Menu du maître d'armes : `docs/IDEES_MENU_ARMES.md`.
+- Menu du maître d'armes (étapes 585 à 588, règles dans DESIGN.md) : `MenuArmes` (`interface/menu_armes.gd`, `Case` COUP_1 … SORT, `montrer_la_case()`,
+  `cartes` mises à jour sur place par `_actualiser()`), en haut `BandeauEquipement`, « Mes sets » = `ListeSets` + `SetsEnregistres`
+  (`systemes/progression/sets_enregistres.gd`, static, section « sets » de la sauvegarde, 6 places, chemins des fichiers) ; `BoutonSur` = bouton qui demande
+  « Sûr ? » ; textes d'un coup = `TextesArmes`. ÉTIQUETTES : `Attaque.effets` (cases à cocher `EFFET_...`) et `Attaque.demande`, à REMPLIR pour tout
+  nouveau coup. APPUI LONG : `FenetreCoup.jouer(menu, attaque, arme)` (`extends FicheSort`) → `TheatreCoup` (`systemes/visuel/theatre_coup.gd`, monde à
+  part, aucune règle du jeu) qui suit une fiche de `ScenesDesCoups.FICHES` (clé = `Attaque.nom`) : tout nouveau coup qui n'est pas un simple coup sur
+  place a la sienne (renommer un coup = renommer sa clé). Vérifié par `VerifierCoups` (lignes « VERIF coups », « VERIF sets »). Essais :
+  `-- --photos --reglages --menu-armes` (+ `--theatre` : chaque coup en 4 images).
 - **ABANDONNÉ (la personne, 25/12/2026) : les idées de nouveaux combos** (spéciale au milieu du combo, « le combo se souvient »...) : ne plus les
   proposer. `docs/IDEES_COUPS.md` ne garde que les mesures.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur

@@ -65,7 +65,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Arme de jet** : équilibrage (dégâts, vitesse, portée, recharge du piège), et viser au clavier
   (8 directions seulement : faut-il une aide à la visée au clavier aussi, ou viser à la souris ?).
   Formes simples des shurikens, kunai et du piège : à remplacer par de vrais modèles.
-- **Menu du maître d'armes** : simple et fonctionnel ; à embellir (adapté aux écrans étroits à l'étape 13).
+- ~~**Menu du maître d'armes** : simple et fonctionnel ; à embellir~~ : refait aux étapes 585 à 588 (28/12/2026).
 
 ## Sorts, objets, or
 - **Niveaux des sorts** (étapes 58 à 62) : tous à équilibrer en jeu (boules en orbite, éclats de la boule de

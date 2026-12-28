@@ -108,7 +108,7 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
 - **Étape 181 (demande du 03/12/2026) : tous les dégâts des armes +30 %** (chaque coup de l'épée et de l'arme
   de jet : combo, attaques chargées, spéciales ; ex. Taille 10 → 13, Tourbillon 30 → 39, Coup de pommeau 4 → 5,2).
   Les tableaux de dégâts plus bas donnent les chiffres d'avant ; le maître d'armes affiche les nouveaux.
-- **Choix de l'arme** : chez le **maître d'armes**, bouton « Partir avec : … ». L'arme équipée est
+- **Choix de l'arme** : chez le **maître d'armes** : toucher une arme débloquée l'équipe tout de suite (étape 586). L'arme équipée est
   sauvegardée et utilisée à chaque partie (et tout de suite dans le hub, pour l'essayer).
 
 ### Première arme : l'épée (`donnees/armes/epee.tres`, refaite à l'étape 520, demande du 24/12/2026)
@@ -395,10 +395,23 @@ jouerait un geste de secours (coup de poing, coup de pied, lancer...).
   et un **« ! » jaune flotte au-dessus du maître d'armes** dans le hub, tant que le coup n'a pas été vu dans
   son menu (il y est marqué ✨). Le coup est aussi rappelé dans le tableau de fin de partie.
 
+**Le menu du maître d'armes (étapes 585 à 588, choix de la personne le 28/12/2026)** ; le style (Verre, or, noir fumé) n'a pas changé :
+- **Un seul écran, plus d'onglets** : l'équipement reste visible en haut (arme, 3 coups, chargée, spéciale, sort), la liste défile dessous. Téléphone
+  couché ou grand écran : deux colonnes (équipement à gauche, liste à droite). La croix et les autres boutons ne défilent jamais.
+- **Un toucher place le coup**, et la case suivante est choisie toute seule. Toucher encore la case en or la vide (le combo garde au moins un coup).
+  Toucher une arme débloquée l'équipe ; une arme verrouillée se regarde seulement. « Combo d'origine » demande « Remettre ? ».
+- **Étiquettes** sur chaque coup : À terre, En l'air, Projette, Attire, De loin, Brise ; et « Demande : ... » pour un coup qui a besoin d'un ennemi à
+  terre, en l'air ou projeté.
+- **Appui long sur un coup** : le héros, dans sa tenue du moment, le joue en 3D, en boucle, sur un squelette qui réagit. Sur un sort : ses niveaux.
+- **Les sets (demande : « ajoute le fait de pouvoir sauvegarder des sets »)** : 6 places ; un set = arme + combo + spéciale + sort de départ. Toucher une
+  place vide enregistre, toucher un set le porte. « Remplacer » et « Vider » demandent « Sûr ? ». Pas de nom à écrire (le clavier est pénible sur le
+  web). Un coup ou un sort retiré du jeu depuis est remplacé par celui de base.
+- **Refusées** (ne pas les reproposer) : filtres par effet, ligne du combo, coups secrets regroupés, comparer, essayer au mannequin, combos par arme.
+
 ### Sorts
 - **Un seul sort à la fois**, lancé avec **L**, la **molette** ou **RB**, puis un temps de recharge.
   Il ne part pas pendant qu'un coup d'épée frappe, ni en roulade, ni étourdi ; il coupe la fin d'une attaque.
-- Le **sort de départ** se choisit chez le **maître d'armes** (onglet « Sorts », choix sauvegardé).
+- Le **sort de départ** se choisit chez le **maître d'armes** (case « Sort » depuis l'étape 586, choix sauvegardé).
   Les sorts y sont **rangés par élément** dans des **sous-onglets** (étape 63 ; des titres à l'étape 41) :
   🔥 Feu, 💨 Vent, ⚡ Foudre, 💧 Eau... ; on ne voit que les sorts de l'onglet ouvert (au départ, celui de
   l'élément du sort de départ). L'élément d'un sort = `Sort.element`, sinon celui de son attaque (Surcharge : Foudre).
