@@ -9,9 +9,26 @@ extends RefCounted
 const DEMANDES: Array[String] = ["à terre", "en l'air", "projeté"]
 
 
-## Ex. « 12 dégâts · portée 2,6 m · arc 35° », « 11 dégâts · ligne de 4 m », ou pour un lancer :
-## « 3 × 5 dégâts · tir 13 m », « 18 dégâts · tir 14 m · traverse ».
+## Ex. « 12 dégâts · portée 2,6 m · arc 35° · 12 d'énergie », « 11 dégâts · ligne de 4 m... », ou
+## pour un lancer : « 3 × 5 dégâts · tir 13 m · 15 d'énergie ».
 static func decrire(attaque: Attaque) -> String:
+	return "%s · %s" % [_decrire_le_coup(attaque), energie(attaque)]
+
+
+## Ce que coûte un coup (étape 605) : « 39 d'énergie », « 40 à 90 d'énergie », « sans énergie ».
+static func energie(attaque: Attaque) -> String:
+	if not attaque.texte_energie.is_empty():
+		return "%s d'énergie" % attaque.texte_energie
+	var texte := _d_energie(attaque.energie())
+	# La Rafale paie à chaque fois que ses poings repartent.
+	return texte + " par salve" if attaque.repetee_tant_que_tenue else texte
+
+
+static func _d_energie(cout: float) -> String:
+	return "%d d'énergie" % roundi(cout) if roundi(cout) > 0 else "sans énergie"
+
+
+static func _decrire_le_coup(attaque: Attaque) -> String:
 	var degats := "%s dégâts" % nombre(attaque.degats)
 	if attaque.scene_projectile != null:
 		if attaque.nombre_projectiles > 1:
@@ -94,8 +111,7 @@ static func decrire_sort(sort: Sort) -> String:
 
 # Ce que coûte un lancer (étape 594) : « 120 d'énergie », ou « sans énergie » s'il est gratuit.
 static func _ajouter_l_energie(morceaux: PackedStringArray, sort: Sort) -> void:
-	var cout := roundi(sort.energie())
-	morceaux.append("%d d'énergie" % cout if cout > 0 else "sans énergie")
+	morceaux.append(_d_energie(sort.energie()))
 
 
 ## 1.3 -> « +30 % » ; 0.5 -> « -50 % ».

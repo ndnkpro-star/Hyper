@@ -199,14 +199,20 @@ func _lire_commandes(delta: float) -> void:
 	# d'un sort.
 	if Input.is_action_just_pressed("attaque_speciale"):
 		if _speciale_prete():
-			_lancer_speciale()
+			if joueur.endurance.permet_la_speciale(arme.attaque_speciale):
+				_lancer_speciale()
 			return
 		if coups_avant_speciale > 0:
 			# Une spéciale qui se recharge en coups (la Potion) : on rappelle combien il en manque.
 			var texte := "Encore %d coup%s" % [coups_avant_speciale, "s" if coups_avant_speciale > 1 else ""]
 			ChiffreDegats.afficher_texte(joueur, texte, COULEUR_RAPPEL)
 
-	if Input.is_action_just_pressed("attaque"):
+	if joueur.endurance.lethargie:
+		# En léthargie (étape 605), plus aucun coup ne part.
+		en_charge = false
+		if Input.is_action_just_pressed("attaque"):
+			joueur.endurance.refuser()
+	elif Input.is_action_just_pressed("attaque"):
 		if etat == Etat.LIBRE:
 			# On commence à « charger ». C'est au relâchement qu'on saura si
 			# c'était un appui court (combo) ou un appui long (attaque chargée).
@@ -320,7 +326,8 @@ func _rendre_la_speciale() -> void:
 
 
 func _lancer_coup_du_combo() -> void:
-	if arme.combo.is_empty():
+	if arme.combo.is_empty() or joueur.endurance.lethargie:
+		demande_suivante = false
 		return
 	# « % » donne le reste de la division : après le dernier coup, on revient à 0.
 	index_combo = index_combo % arme.combo.size()
@@ -387,6 +394,7 @@ func _avancer_attaque(delta: float) -> void:
 				joueur.peut_tourner = attaque.repetee_tant_que_tenue
 				_changer_etat(Etat.ACTIVE)
 				frappe_lancee.emit(attaque, partie_en_cours, numero_coup)
+				joueur.endurance.payer_le_coup(self)
 				# La Potion : soin, statuts sur le joueur, zone sous ses pieds.
 				_effets_sur_le_lanceur(attaque)
 				# Un éclair sur les ennemis déjà marqués (Tourbillon de foudre).
@@ -429,11 +437,12 @@ func _avancer_attaque(delta: float) -> void:
 # La Rafale du Taijutsu (étape 418) : tant que le bouton reste appuyé, les coups repartent.
 func _rafale_continue(attaque: Attaque) -> bool:
 	return attaque.repetee_tant_que_tenue and Input.is_action_pressed("attaque") \
-		and joueur.peut_agir()
+		and joueur.peut_agir() and not joueur.endurance.lethargie
 
 
 func _coup_final_pret(attaque: Attaque) -> bool:
-	return attaque.attaque_finale != null and joueur.peut_agir()
+	return attaque.attaque_finale != null and joueur.peut_agir() \
+		and not joueur.endurance.lethargie
 
 
 # La vitesse d'attaque du coup en cours : les statuts et objets du héros (Surcharge,
@@ -454,6 +463,7 @@ func _relancer_la_rafale(attaque: Attaque) -> void:
 	# (Le modèle rejoue le geste, chez les coéquipiers aussi. Pas de nouveau « frappe_lancee » :
 	# le rayon du Plasma, les orbes de la spéciale... ne partent qu'une fois par Rafale.)
 	attaque_lancee.emit(attaque)
+	joueur.endurance.payer_le_coup(self)
 
 
 func _terminer_attaque() -> void:

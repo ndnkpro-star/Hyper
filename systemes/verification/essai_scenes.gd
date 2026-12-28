@@ -30,6 +30,56 @@ static func tout(photographe: Node) -> void:
 	RenderingServer.render_loop_enabled = true
 
 
+# Étape 607 : avec UNE combinaison, la scène à chaque fois ; avec PLUSIEURS, une scène par
+# combinaison et par salle, puis plus rien (« -- --photos --reglages --deux-combinaisons »).
+static func deux_combinaisons(photographe: Node) -> void:
+	photographe.get_window().size = EssaiReglages.DEBOUT
+	await photographe._images(20)
+	RenderingServer.render_loop_enabled = false
+	for suite: Array in [
+			[["kirin"], ["kirin", "kirin"]],
+			[["kirin", "blaster"], ["kirin", "plasma", "kirin", "plasma"]],
+			[["typhon_mystique", "supersub", "tempete_de_fuego"],
+				["typhon", "supersub", "tempete_de_fuego", "typhon", "tempete_de_fuego", "supersub"]],
+			[["kirin", "the_loved"], ["the_loved", "the_loved", "kirin", "kirin"]]]:
+		for salle in 2:
+			await _une_suite(photographe, suite[0] as Array, suite[1] as Array)
+	RenderingServer.render_loop_enabled = true
+
+
+static func _une_suite(photographe: Node, cartes: Array, declenchements: Array) -> void:
+	var joueur: Joueur = photographe.joueur
+	EssaiCombinaisons._renvoyer_le_compagnon(photographe)
+	await EssaiNouveautes._place(photographe, "epee")
+	joueur.bonus_obtenus.clear()
+	for carte: String in cartes:
+		joueur.bonus_obtenus.append(load("res://donnees/bonus/%s.tres" % carte) as Bonus)
+	photographe._poser("squelette", Vector3(1.8, 0.0, -0.8), 400.0)
+	await photographe._images(40)
+	var resultats := PackedStringArray()
+	for nom: String in declenchements:
+		if nom == "the_loved":
+			EssaiCombinaisons._renvoyer_le_compagnon(photographe)
+			await photographe._images(5)
+		var ennemi := _le_plus_proche(joueur)
+		if ennemi != null:
+			ennemi.global_position = joueur.global_position + Vector3(1.8, 0.0, -2.2)
+		await EssaiCombinaisons._declencher(photographe, nom)
+		await EssaiCombinaisons._attendre(photographe, true, 240)
+		var vue := photographe.get_tree().paused
+		await EssaiCombinaisons._attendre(photographe, false, 500)
+		await photographe._images(30)
+		var texte := "%s %s" % [nom, "SCÈNE" if vue else "rien"]
+		var appel := AppelCompagnon.de(joueur)
+		if nom == "the_loved" and appel != null and is_instance_valid(appel.compagnon):
+			texte += " (visible %s)" % appel.compagnon.is_visible_in_tree()
+		if joueur.modele_anime.action.begins_with("Combo_"):
+			texte += " (geste en cours)"
+		resultats.append(texte)
+	print("ESSAI ", CinematiqueCombinaison._combinaisons_du_heros(joueur), " combinaison(s) ",
+		cartes, " : ", " | ".join(resultats))
+
+
 # Trois fois la même combinaison en plein combat.
 static func _un_cas(photographe: Node, arme: String, nom: String, dernier: bool) -> void:
 	var resultats := PackedStringArray()
@@ -111,6 +161,7 @@ static func _se_battre(photographe: Node, images: int) -> void:
 static func _appuyer(photographe: Node, image: int) -> void:
 	var joueur: Joueur = photographe.joueur
 	var cible := _le_plus_proche(joueur)
+	joueur.endurance.remplir()
 	for i in 4:
 		Input.action_release(TOUCHES[i])
 	if cible != null:

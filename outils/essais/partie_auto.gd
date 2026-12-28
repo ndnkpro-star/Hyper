@@ -110,6 +110,8 @@ func _piloter(delta: float) -> void:
 			meilleure = distance
 			cible = ennemi as Node3D
 	_relacher_deplacement()
+	# (Sans cela, il passerait une grande partie de son temps en léthargie.)
+	(joueur.get("endurance") as Node).call("remplir")
 	if cible == null:
 		return
 	var vers := cible.global_position - joueur.global_position

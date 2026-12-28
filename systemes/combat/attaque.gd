@@ -69,6 +69,12 @@ const NOMS_EFFETS: Array[String] = [
 @export var brise_boucliers: bool = false
 ## Ses dégâts comptent ce nombre de fois pour la barre de break d'un boss (étape 578 ; 1 = normal).
 @export var force_break: float = 1.0
+## Coup de l'arme du héros : l'énergie qu'il dépense quand il frappe (étape 605, voir Endurance).
+## -1 = tous ses dégâts de base sur un ennemi (ses frappes ou ses projectiles additionnés). À écrire
+## si le coup frappe autrement que par ces réglages (ex. les 6 coups de pied de la Bicyclette).
+@export var cout_energie: float = -1.0
+## Écrit à la place du nombre chez le maître d'armes, si le coût change (Ten-Chi-Jin : « 40 à 90 »).
+@export var texte_energie: String = ""
 
 @export_group("Zone touchée")
 ## Distance maximale du coup, en mètres.
@@ -317,6 +323,17 @@ func couleur_affichee() -> Color:
 # Vrai si l'attaque frappe au corps à corps (pas de projectile, rien de posé au sol).
 func est_au_corps_a_corps() -> bool:
 	return scene_projectile == null and scene_posee == null
+
+
+# L'énergie que coûte ce coup du héros : ses dégâts de base (les cartes et les objets qui les
+# augmentent ne le rendent pas plus fatigant), sauf si on a choisi un autre nombre.
+func energie() -> float:
+	if cout_energie >= 0.0:
+		return cout_energie
+	var fois := maxi(nombre_frappes, 1)
+	if scene_projectile != null:
+		fois *= maxi(nombre_projectiles, 1)
+	return degats * fois
 
 
 # Les directions des projectiles, en éventail autour de « direction » (vu de dessus).

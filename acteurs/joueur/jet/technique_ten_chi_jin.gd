@@ -17,6 +17,9 @@ enum Forme { HOMME, CIEL, TERRE }
 @export var memoire: float = 1.6
 @export var angle_visee: float = 110.0
 @export var rayon_proche: float = 4.5
+## L'énergie de l'attaque de l'HOMME : la roue (30), puis ses 4 entailles de 10 (les deux autres
+## coûtent leurs dégâts).
+@export var energie_homme: float = 70.0
 
 @export_group("Ciel : le kunai")
 @export var scene_kunai: PackedScene
@@ -57,6 +60,7 @@ func lance_les_tirs() -> bool:
 func commencer() -> void:
 	cible = _choisir_la_cible()
 	forme = _forme_pour(cible)
+	attaque.cout_energie = _energie()
 	if cible != null:
 		tourner_vers(cible.global_position)
 	match forme:
@@ -69,6 +73,16 @@ func commencer() -> void:
 			_montrer_le_kunai(false)
 			joueur.peut_tourner = false
 			sabre = SabreGeant.creer(self, longueur_sabre * combat._echelle_zone(), couleur_sabre)
+
+
+# L'énergie que coûte ce lancer : les dégâts de l'attaque choisie (étape 605).
+func _energie() -> float:
+	match forme:
+		Forme.CIEL:
+			return degats_ciel
+		Forme.TERRE:
+			return degats_terre
+	return energie_homme
 
 
 func _choisir_la_cible() -> Ennemi:

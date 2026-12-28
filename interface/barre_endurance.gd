@@ -1,18 +1,22 @@
 class_name BarreEndurance
 extends Control
 ## La barre d'ÉNERGIE du héros (étape 594, demande du 28/12/2026), fine, juste sous sa barre de vie
-## dans la plaque (PlaqueJoueur la crée). Elle se vide à chaque roulade et à chaque sort ; la part
-## dépensée reste claire un court instant. En léthargie, elle devient violette, bat doucement et
-## porte le mot « Léthargie » jusqu'à ce qu'elle soit pleine. Un essai refusé la fait clignoter.
+## dans la plaque (PlaqueJoueur la crée). Elle se vide à chaque roulade, à chaque sort et à chaque
+## coup de l'arme. Étape 604 : la part dépensée reste en JAUNE un court instant, puis descend, comme
+## la vie perdue (coup après coup, le jaune s'allonge : on voit ce que tout l'assaut a coûté). En
+## léthargie, elle devient violette, bat doucement et porte le mot « Léthargie » jusqu'à ce qu'elle
+## soit pleine. Un essai refusé la fait clignoter.
 ## Le style « Verre » : voir StyleVerre. Les règles : Endurance (acteurs/joueur/endurance.gd).
 
 const HAUTEUR: float = 6.0
 ## L'écart sous la barre de vie.
 const ECART: float = 5.0
 const TAILLE_MOT: int = 14
-const COULEUR_TRAINEE: Color = Color(0.86, 1.0, 0.94, 0.7)
-const ATTENTE_TRAINEE: float = 0.25
-const VITESSE_TRAINEE: float = 0.9
+## La trace de l'énergie dépensée : elle attend, puis descend à cette vitesse (part par seconde).
+## Mêmes temps que la vie perdue (PlaqueJoueur).
+const COULEUR_TRAINEE: Color = Color(1.0, 0.82, 0.16, 0.95)
+const ATTENTE_TRAINEE: float = 0.35
+const VITESSE_TRAINEE: float = 0.7
 const DUREE_REFUS: float = 0.45
 
 var endurance: Endurance = null
@@ -21,6 +25,8 @@ var cadre: Rect2 = Rect2()
 var _part: float = 1.0
 var _trainee: float = 1.0
 var _attente: float = 0.0
+## La part d'énergie à l'image d'avant : si elle a baissé, on vient d'en dépenser.
+var _avant: float = 1.0
 var _refus_vus: int = 0
 var _refus: float = 0.0
 var _temps: float = 0.0
@@ -52,8 +58,9 @@ func _process(_delta: float) -> void:
 	if not is_instance_valid(endurance):
 		return
 	var cible := endurance.part()
-	if cible < _part - 0.02:
+	if cible < _avant - 0.001:
 		_attente = ATTENTE_TRAINEE
+	_avant = cible
 	_part = lerpf(_part, cible, minf(dt * 16.0, 1.0))
 	_attente = maxf(_attente - dt, 0.0)
 	if _attente <= 0.0:

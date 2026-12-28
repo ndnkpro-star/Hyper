@@ -12,6 +12,8 @@
 [ext_resource type="Resource" uid="uid://ya4rqx6i8pkm" path="res://donnees/decors/echiquier.tres" id="30_decor"]
 [ext_resource type="Resource" uid="uid://cxkjsd5i08vdj" path="res://donnees/ambiances/echiquier.tres" id="31_ambiance"]
 [ext_resource type="Resource" uid="uid://c7s4vsie5q8rl" path="res://donnees/mondes/regle_tours.tres" id="32_regle"]
+[ext_resource type="PackedScene" uid="uid://bpexr6grim7no" path="res://acteurs/ennemis/destrier.tscn" id="tardif_destrier"]
+[ext_resource type="PackedScene" uid="uid://ps0h0ndq31y" path="res://acteurs/ennemis/cesar.tscn" id="tardif_cesar"]
 
 [sub_resource type="StandardMaterial3D" id="Materiau_sol"]
 albedo_color = Color(0.45, 0.45, 0.46, 1)
@@ -51,6 +53,7 @@ multiplicateur_vie_ennemis = 1.8
 multiplicateur_experience = 2.0
 type_boss = ExtResource("7_boss")
 mini_boss = ExtResource("9_imperatrice")
+ennemis_tardifs = Array[PackedScene]([ExtResource("tardif_destrier"), ExtResource("tardif_cesar")])
 regle = ExtResource("32_regle")
 materiau_sol = SubResource("Materiau_sol")
 materiau_murs = SubResource("Materiau_murs")

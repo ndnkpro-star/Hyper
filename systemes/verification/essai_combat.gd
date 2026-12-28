@@ -249,6 +249,8 @@ func _piloter(delta: float) -> void:
 		Input.action_release(action)
 	if cible == null:
 		return
+	# (Un combat sans fin : l'énergie aussi. Sinon il passerait la moitié du temps en léthargie.)
+	joueur.endurance.remplir()
 	avant_grace -= delta
 	if avant_grace <= 0.0 and "--grace" in OS.get_cmdline_user_args():
 		avant_grace = 2.0

@@ -393,17 +393,11 @@ func _draw() -> void:
 			_dessiner_bouton(bouton)
 	if joueur == null:
 		return
-	if bouton_roulade.visible:
-		# En léthargie (étape 594) : la part d'énergie qui manque, et les secondes.
-		var fatigue := joueur.endurance.attente()
-		_dessiner_recharge(bouton_roulade, fatigue.x, fatigue.y)
-	# Les recharges : celle de l'attaque spéciale et celle du sort.
-	# (Une spéciale qui se recharge en coups, la Potion : le nombre de coups qui manquent.)
-	var coups := joueur.combat.coups_avant_speciale
-	_dessiner_recharge(
-		bouton_speciale, 1.0 - joueur.combat.progression_recharge_speciale(),
-		joueur.combat.recharge_speciale, str(coups) if coups > 0 else ""
-	)
+	# En léthargie (étapes 594 et 605) : la part d'énergie qui manque, et les secondes.
+	var fatigue := joueur.endurance.attente()
+	_dessiner_recharge(bouton_roulade, fatigue.x, fatigue.y)
+	_dessiner_recharge(bouton_attaque, fatigue.x, fatigue.y)
+	_dessiner_la_speciale(fatigue)
 	if bouton_sort.visible:
 		var lanceur := joueur.lanceur_sort
 		# La part sombre et les secondes : quand plus aucune utilisation n'est prête, ou
@@ -417,8 +411,22 @@ func _draw() -> void:
 			draw_arc(bouton_sort.centre, rayon, 0.0, TAU, 48, Color(bouton_sort.couleur, eclat_sort),
 				4.0, true)
 		_ecrire_dessous(bouton_sort, lanceur.texte_du_bouton())
-	if joueur.combat.arme != null and joueur.combat.arme.attaque_speciale != null:
-		_ecrire_dessous(bouton_speciale, joueur.combat.arme.attaque_speciale.nom)
+
+
+# La recharge de la spéciale (une spéciale qui se recharge en coups, la Potion : le nombre de coups
+# qui manquent), ou la fin de la léthargie si elle est plus longue ; et son nom, sous le bouton.
+func _dessiner_la_speciale(fatigue: Vector2) -> void:
+	var combat := joueur.combat
+	if combat.arme == null or combat.arme.attaque_speciale == null:
+		return
+	var coups := combat.coups_avant_speciale
+	if coups <= 0 and fatigue.y > combat.recharge_speciale \
+			and not joueur.endurance.permet(combat.arme.attaque_speciale.energie()):
+		_dessiner_recharge(bouton_speciale, fatigue.x, fatigue.y)
+	else:
+		_dessiner_recharge(bouton_speciale, 1.0 - combat.progression_recharge_speciale(),
+			combat.recharge_speciale, str(coups) if coups > 0 else "")
+	_ecrire_dessous(bouton_speciale, combat.arme.attaque_speciale.nom)
 
 
 # Le nom d'un sort ou d'une spéciale, sous son bouton.

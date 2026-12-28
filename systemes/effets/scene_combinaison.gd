@@ -11,8 +11,12 @@ extends Resource
 enum Role { AUCUN, FOUDRE, ARRIVEE }
 
 ## Coché : la scène à CHAQUE fois. Décoché : la scène une fois par salle, puis le geste seul (sans
-## arrêter le jeu).
+## arrêter le jeu). Ne compte que tant que le héros n'a qu'UNE combinaison (étape 607) : avec
+## plusieurs, c'est toujours une scène par salle et par combinaison.
 @export var a_chaque_fois: bool = true
+## Le nom de la combinaison, si elle a PLUSIEURS fiches, qui partagent alors leur scène par salle
+## (Ébullition : la flèche, l'arrivée et la mort d'un compagnon). Vide = le nom de ce fichier.
+@export var combinaison: String = ""
 ## Le geste du héros : une animation de modeles/animations/combinaisons.glb.
 @export var animation: String = ""
 ## Les deux couleurs de la scène : celles de l'élément de la combinaison (recopiées ici : une fiche

@@ -76,6 +76,15 @@ static func tout(photographe: Node) -> void:
 		await EssaiScenes.tout(photographe)
 		PhotosRessenti.ecrire_tout()
 		return
+	# « --deux-combinaisons » et « --cout-des-coups » : étapes 604 à 607.
+	if OS.get_cmdline_user_args().has("--deux-combinaisons"):
+		await EssaiScenes.deux_combinaisons(photographe)
+		PhotosRessenti.ecrire_tout()
+		return
+	if OS.get_cmdline_user_args().has("--cout-des-coups"):
+		await EssaiCoutDesCoups.tout(photographe)
+		PhotosRessenti.ecrire_tout()
+		return
 	# « --reglages --menu-armes » : le nouveau menu du maître d'armes (étapes 585 à 588).
 	if OS.get_cmdline_user_args().has("--menu-armes"):
 		await EssaiMenuArmes.tout(photographe)

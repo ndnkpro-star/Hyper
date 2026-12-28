@@ -9,6 +9,7 @@ nom = "Assaut aérien"
 description = "Fonce, 2 coups de pied, puis projette."
 effets = 4
 degats = 20.0
+cout_energie = 34.0
 recul = 0.0
 projection = 6.0
 portee = 0.0

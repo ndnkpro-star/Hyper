@@ -344,6 +344,8 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	salle_actuelle.salle_du_boss = type == monde.type_boss
 	salle_actuelle.boss_impose = boss_tire if salle_actuelle.salle_du_boss else null
 	boss_tire = null
+	# Les premières salles d'un monde n'ont pas encore toutes ses sortes d'ennemis (étape 606).
+	salle_actuelle.ennemis_absents = monde.ennemis_absents(numero_salle)
 	salles_parfaites.commencer(salle_actuelle, joueur)
 	# Les ennemis des mondes suivants sont plus solides, et la difficulté monte à chaque salle
 	# traversée : plus de PV, des vagues plus nombreuses (pas chez les boss), et des coups un peu

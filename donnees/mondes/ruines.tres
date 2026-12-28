@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://bktymbgaij2al" path="res://acteurs/ennemis/champion_ruines.tscn" id="20_mini_boss"]
 [ext_resource type="Resource" uid="uid://5qky15pn4a1u" path="res://donnees/decors/ruines.tres" id="30_decor"]
 [ext_resource type="Resource" uid="uid://cnbarm8j5g87u" path="res://donnees/ambiances/ruines.tres" id="31_ambiance"]
+[ext_resource type="PackedScene" uid="uid://dh8skbscq4kj3" path="res://acteurs/ennemis/elementaire_foudre.tscn" id="tardif_elementaire_foudre"]
+[ext_resource type="PackedScene" uid="uid://cyrc8is5rdw8r" path="res://acteurs/ennemis/porte_dalle.tscn" id="tardif_porte_dalle"]
 
 [resource]
 script = ExtResource("1_script")
@@ -20,5 +22,6 @@ type_premiere_salle = ExtResource("3_combat")
 types_au_choix = Array[ExtResource("2_type_salle")]([ExtResource("3_combat"), ExtResource("4_combat_difficile"), ExtResource("5_fontaine"), ExtResource("6_tresor"), ExtResource("8_combat_dore")])
 type_boss = ExtResource("7_boss")
 mini_boss = ExtResource("20_mini_boss")
+ennemis_tardifs = Array[PackedScene]([ExtResource("tardif_elementaire_foudre"), ExtResource("tardif_porte_dalle")])
 decor = ExtResource("30_decor")
 ambiance = ExtResource("31_ambiance")

@@ -10,6 +10,7 @@ nom = "Foo fighter"
 description = "17 coups de poing, puis 3 énormes."
 effets = 37
 degats = 4.5
+cout_energie = 355.5
 recul = 0.0
 portee = 0.0
 angle = 0.0

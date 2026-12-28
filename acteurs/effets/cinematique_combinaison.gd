@@ -13,6 +13,8 @@
 #   l'on ne peut pas figer les autres) : ni pause, ni caméra, ni titre ; il s'arrête dès que le
 #   héros bouge ou attaque ;
 # - rien du tout : une autre scène est en cours, ou le héros n'a pas été libre à temps.
+# PLUSIEURS COMBINAISONS (étape 607, demande du 28/12/2026) : dès que le héros en a plus d'une,
+# chacune ne joue sa scène qu'UNE FOIS PAR SALLE, et plus rien ensuite (pas même le geste seul).
 class_name CinematiqueCombinaison
 extends Node3D
 
@@ -100,11 +102,14 @@ static func declencher(le_joueur: Joueur, la_fiche: SceneCombinaison,
 		return
 	if is_instance_valid(active):
 		return
+	# Étape 607 : le héros a plusieurs combinaisons, et celle-ci a déjà eu sa scène dans cette salle.
+	if _deja_vue(le_joueur, _cle_combinaison(la_fiche)) and _combinaisons_du_heros(le_joueur) > 1:
+		return
 	var scene := CinematiqueCombinaison.new()
 	scene.fiche = la_fiche
 	scene.joueur = le_joueur
 	scene.acteur = son_acteur
-	if Reseau.en_coop() or (not la_fiche.a_chaque_fois and scene._deja_vue()):
+	if Reseau.en_coop() or (not la_fiche.a_chaque_fois and _deja_vue(le_joueur, _cle(la_fiche))):
 		scene.etape = Etape.ATTENTE_GESTE_SEUL
 	else:
 		active = scene
@@ -117,10 +122,20 @@ static func se_prepare(la_fiche: SceneCombinaison) -> bool:
 		and active.etape == Etape.ATTENTE
 
 
+# Combien de combinaisons élémentaires le héros a-t-il ? (Celles dont il a pris au moins une carte.)
+static func _combinaisons_du_heros(le_joueur: Joueur) -> int:
+	var combinaisons: Array[Element] = []
+	for pris in le_joueur.bonus_obtenus:
+		var element := pris.element_du_bonus()
+		if element != null and not element.composants.is_empty() and not element in combinaisons:
+			combinaisons.append(element)
+	return combinaisons.size()
+
+
 func _ready() -> void:
 	point_camera.position = Vector3.UP * HAUTEUR_CAMERA
 	add_child(point_camera)
-	lieu_de_depart = _lieu()
+	lieu_de_depart = _lieu(joueur)
 	if etape == Etape.ATTENTE:
 		process_mode = Node.PROCESS_MODE_ALWAYS
 		if fiche.role == SceneCombinaison.Role.ARRIVEE and is_instance_valid(acteur):
@@ -159,7 +174,7 @@ func _attendre(delta: float, reel: float) -> void:
 		return
 	attente_totale += reel
 	if fiche.role != SceneCombinaison.Role.ARRIVEE \
-			and (attente_totale > ATTENTE_TOTALE_MAX or _lieu() != lieu_de_depart):
+			and (attente_totale > ATTENTE_TOTALE_MAX or _lieu(joueur) != lieu_de_depart):
 		queue_free()
 		return
 	if _autre_chose_se_passe():
@@ -211,28 +226,40 @@ func _heros_pret() -> bool:
 		and is_zero_approx(technique.tour_du_heros()))
 
 
-# La salle (ou le lieu, dans la salle d'essai) de la dernière scène de cette fiche : notée sur lui.
-func _cle() -> StringName:
-	return StringName("scene_" + fiche.resource_path.get_file().get_basename())
+# La salle (ou le lieu, dans la salle d'essai) de la dernière scène est notée sur le héros : une
+# fois pour cette fiche, une fois pour sa combinaison (toutes ses fiches ensemble).
+static func _cle(une_fiche: SceneCombinaison) -> StringName:
+	return StringName("scene_" + une_fiche.resource_path.get_file().get_basename())
 
 
-func _lieu() -> int:
-	var arbre := joueur.get_tree()
+static func _cle_combinaison(une_fiche: SceneCombinaison) -> StringName:
+	if une_fiche.combinaison.is_empty():
+		return StringName("scene_de_" + une_fiche.resource_path.get_file().get_basename())
+	return StringName("scene_de_" + une_fiche.combinaison)
+
+
+static func _lieu(le_joueur: Joueur) -> int:
+	var arbre := le_joueur.get_tree()
 	var salle := arbre.get_first_node_in_group(Salle.GROUPE)
 	if salle == null:
 		salle = arbre.current_scene
 	return salle.get_instance_id() if salle != null else 0
 
 
-func _deja_vue() -> bool:
-	return int(joueur.get_meta(_cle(), -1)) == _lieu()
+static func _deja_vue(le_joueur: Joueur, cle: StringName) -> bool:
+	return int(le_joueur.get_meta(cle, -1)) == _lieu(le_joueur)
+
+
+func _noter_la_scene() -> void:
+	joueur.set_meta(_cle(fiche), _lieu(joueur))
+	joueur.set_meta(_cle_combinaison(fiche), _lieu(joueur))
 
 
 # --- 1. L'approche ---------------------------------------------------------------------------
 
 func _commencer() -> void:
 	etape = Etape.APPROCHE
-	joueur.set_meta(_cle(), _lieu())
+	_noter_la_scene()
 	get_tree().paused = true
 	modele = joueur.modele_anime
 	_preparer_le_heros()
@@ -463,6 +490,7 @@ func _attendre_pour_le_geste(reel: float) -> void:
 	if not _heros_tranquille() or not joueur.modele_anime.action.is_empty():
 		return
 	etape = Etape.GESTE_SEUL
+	_noter_la_scene()
 	modele = joueur.modele_anime
 	modele.jouer_action(fiche.animation, DUREE_GESTE_SEUL)
 	Reseau.partager_geste(fiche.animation, 0.0, DUREE_GESTE_SEUL)

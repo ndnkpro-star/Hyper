@@ -11,6 +11,8 @@
 [ext_resource type="Resource" uid="uid://qqebg2mc7yyi" path="res://donnees/decors/cirque.tres" id="30_decor"]
 [ext_resource type="Resource" uid="uid://bctqvpitkh6wa" path="res://donnees/ambiances/cirque.tres" id="31_ambiance"]
 [ext_resource type="Resource" uid="uid://wbw7xyn7fmtt" path="res://donnees/mondes/regle_projecteurs.tres" id="32_regle"]
+[ext_resource type="PackedScene" uid="uid://bo38rgjofek5p" path="res://acteurs/ennemis/illusionniste.tscn" id="tardif_illusionniste"]
+[ext_resource type="PackedScene" uid="uid://spif4igp5cc4" path="res://acteurs/ennemis/imitateur.tscn" id="tardif_imitateur"]
 
 [sub_resource type="StandardMaterial3D" id="Materiau_sol"]
 albedo_color = Color(0.26, 0.18, 0.32, 1)
@@ -47,6 +49,7 @@ nombre_salles = 8
 type_premiere_salle = ExtResource("3_combat")
 types_au_choix = Array[ExtResource("2_type_salle")]([ExtResource("3_combat"), ExtResource("4_combat_difficile"), ExtResource("5_fontaine"), ExtResource("6_tresor"), ExtResource("8_combat_dore")])
 type_boss = ExtResource("7_boss")
+ennemis_tardifs = Array[PackedScene]([ExtResource("tardif_illusionniste"), ExtResource("tardif_imitateur")])
 multiplicateur_vie_ennemis = 1.5
 multiplicateur_experience = 1.5
 materiau_sol = SubResource("Materiau_sol")

@@ -18,6 +18,12 @@ extends Resource
 @export var type_boss: TypeSalle
 ## Le mini-boss du monde, qui surgit à la fin d'une « maison de monstres » (événement de salle).
 @export var mini_boss: PackedScene
+## Étape 606 (demande du 28/12/2026) : les ennemis de ce monde qui n'arrivent qu'à partir de la
+## salle « Salle De Tous Les Ennemis ». Avant, les salles tirent les leurs parmi les autres (environ
+## 60 % des sortes d'ennemis du monde). Vide = tous, dès la 1re salle. (Ni boss ni invocations.)
+@export var ennemis_tardifs: Array[PackedScene] = []
+## La première salle où toutes les sortes d'ennemis peuvent venir.
+@export var salle_de_tous_les_ennemis: int = 5
 ## Les points de vie des ennemis de ce monde sont multipliés par ce nombre (1,5 = + 50 %).
 ## Pas ceux du boss (réglés à la main), mais bien ceux des créatures qu'il invoque.
 @export var multiplicateur_vie_ennemis: float = 1.0
@@ -52,6 +58,13 @@ extends Resource
 ## Le décor des salles : dalles, murs en pierre, objets... posés par-dessus le plan
 ## (vide = les boîtes simples du plan, peintes avec les matériaux ci-dessus).
 @export var decor: DecorMonde
+
+
+# Les ennemis qui ne viennent pas encore dans cette salle du monde (1 = la première).
+func ennemis_absents(numero_salle: int) -> Array[PackedScene]:
+	if numero_salle >= salle_de_tous_les_ennemis:
+		return []
+	return ennemis_tardifs
 
 
 # Habille un plan de salle aux couleurs du monde : le sol, les murs, les obstacles.

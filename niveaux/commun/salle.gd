@@ -56,6 +56,9 @@ var ennemis_par_elite: int = 0
 var salle_du_boss: bool = false
 # Le boss déjà tiré, celui que la porte annonçait (null : au hasard dans le type de salle).
 var boss_impose: PackedScene = null
+# Les sortes d'ennemis du monde qui ne viennent pas encore dans cette salle (étape 606 : les quatre
+# premières salles n'en ont qu'environ 60 % ; voir Monde.ennemis_tardifs).
+var ennemis_absents: Array[PackedScene] = []
 # Un événement de salle (ex. la maison de monstres), tiré par la partie ; null = aucun.
 var evenement: EvenementSalle = null
 # Le mini-boss qui apparaît après la dernière vague (null = aucun), et s'il est déjà là.
@@ -230,17 +233,28 @@ func _lancer_vague() -> void:
 	# On mélange les points d'apparition pour varier d'une vague à l'autre.
 	var points := _points_loin_du_joueur()
 	points.shuffle()
+	var possibles := ennemis_possibles()
 	for i in nombre:
 		var point := points[i % points.size()] as Node3D
 		# On tire un ennemi au hasard dans la liste, puis
 		# instantiate() fabrique un nouvel exemplaire de sa scène.
-		var scene: PackedScene = boss_impose if boss_impose != null else type.ennemis.pick_random()
+		var scene: PackedScene = boss_impose if boss_impose != null else possibles.pick_random()
 		# Si plusieurs ennemis partagent un point, on les décale un peu.
 		var decalage := Vector3.ZERO
 		if i >= points.size():
 			decalage = Vector3(randf_range(-1.0, 1.0), 0.0, randf_range(-1.0, 1.0))
 		# Les premiers de la vague sont les élites.
 		_faire_apparaitre(scene, point.global_position + decalage, i < elites)
+
+
+# Les ennemis parmi lesquels cette salle tire les siens : la liste de son type (un ennemi répété y
+# est plus fréquent), sans ceux qui n'arrivent que plus tard dans le monde (étape 606).
+func ennemis_possibles() -> Array[PackedScene]:
+	var possibles: Array[PackedScene] = []
+	for scene in type.ennemis:
+		if not scene in ennemis_absents:
+			possibles.append(scene)
+	return possibles if not possibles.is_empty() else type.ennemis
 
 
 # Les points d'apparition à au moins DISTANCE_APPARITION_MIN du joueur (tous, s'il n'y en a aucun).

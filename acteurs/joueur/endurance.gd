@@ -1,7 +1,8 @@
 # endurance.gd
 # L'ÉNERGIE du héros (étape 594, demande du 28/12/2026) : une barre de 300, sous sa barre de vie.
-# - Une roulade coûte 50 d'énergie (Roulade.cout) ; un sort coûte ses dégâts (Sort.energie()).
-#   Le combo, l'attaque chargée et la spéciale ne coûtent rien.
+# - Une roulade coûte 50 d'énergie (Roulade.cout) ; un sort coûte ses dégâts (Sort.energie()) et,
+#   depuis l'étape 605, chaque coup de l'arme aussi (Attaque.energie()), au moment où il frappe.
+#   Ce qui ne fait pas de dégâts (Potion, Marque de rappel...) ne coûte rien.
 # - Une action est permise tant qu'il reste de l'énergie, même s'il en manque un peu.
 # - À 0, le héros tombe en LÉTHARGIE : plus rien de ce qui coûte de l'énergie n'est possible tant
 #   que la barre n'est pas PLEINE.
@@ -53,6 +54,31 @@ func _physics_process(delta: float) -> void:
 ## Peut-on faire une action qui coûte « cout » d'énergie ? (Ce qui ne coûte rien : toujours.)
 func permet(cout: float) -> bool:
 	return cout <= 0.0 or not lethargie
+
+
+## La spéciale peut-elle partir ? Sinon (léthargie), on le rappelle au joueur. (Une utilisation
+## gratuite ne coûte rien : elle part même en léthargie.)
+func permet_la_speciale(attaque: Attaque) -> bool:
+	if SpecialeOfferte.nombre(joueur) > 0 or permet(attaque.energie()):
+		return true
+	refuser()
+	return false
+
+
+## Un coup de l'arme vient de frapper (étape 605) : il coûte ses dégâts. Un coup coupé avant de
+## frapper n'a donc rien coûté ; une spéciale gratuite, ou rendue (personne à toucher), non plus.
+func payer_le_coup(combat: CombatJoueur) -> void:
+	var speciale := combat.partie_en_cours == Arme.Partie.SPECIALE
+	if combat.attaque_en_cours == null \
+			or (speciale and (combat.speciale_gratuite or combat.speciale_rendue)):
+		return
+	depenser(combat.attaque_en_cours.energie())
+
+
+## Une barre pleine, tout de suite (essais et photos).
+func remplir() -> void:
+	energie = maximum
+	lethargie = false
 
 
 ## Dépense de l'énergie. S'il n'en reste plus : léthargie.

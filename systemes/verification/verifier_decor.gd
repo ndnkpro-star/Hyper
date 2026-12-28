@@ -109,6 +109,7 @@ func _verifier() -> void:
 	_verifier_tenues()
 	_verifier_armes()
 	VerifierCoups.tout()
+	VerifierEnnemis.tout(MONDES + _mondes_a_part())
 	_verifier_sorts()
 	# Une vraie partie, comme en jouant : le jeu construit la première salle du monde 1.
 	get_node(^"/root/Jeu").call("commencer_partie")
@@ -546,6 +547,7 @@ func _traverser_les_mondes() -> void:
 			await _attendre_le_changement(partie)
 			await _attendre(DUREE_PAR_SALLE)
 			_noter_la_memoire("monde %d, %s" % [index + 1, type.get("nom")])
+			VerifierEnnemis.noter(partie)
 			printerr("VERIF carte de navigation : ", (partie.get("salle_actuelle") as Node).get(
 				"pas_attendus"), " pas attendus avant les ennemis")
 			if type == a_visiter[0]:

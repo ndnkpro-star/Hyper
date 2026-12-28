@@ -9,6 +9,7 @@ nom = "Toupie céleste"
 description = "S'arrête à 9 m et tourne 1 s : ennemis en l'air. Puis revient."
 effets = 18
 degats = 7.8
+cout_energie = 23.4
 recul = 1.5
 portee = 1.0
 angle = 120.0

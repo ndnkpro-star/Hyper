@@ -451,7 +451,11 @@ func _ajouter_une_speciale(speciale: SpecialeArme) -> void:
 	var attaque := speciale.attaque
 	if speciale.description.is_empty() and attaque.description != "":
 		carte.ajouter_ligne(attaque.description)
-	carte.ajouter_ligne(speciale.texte_recharge())
+	var recharge := speciale.texte_recharge()
+	# (Une spéciale qui a sa propre description ne montre pas ses chiffres : son énergie est ici.)
+	if not speciale.description.is_empty():
+		recharge += " · " + TextesArmes.energie(attaque)
+	carte.ajouter_ligne(recharge)
 	var demande := TextesArmes.demande(attaque)
 	if not demande.is_empty():
 		carte.ajouter_ligne(demande)

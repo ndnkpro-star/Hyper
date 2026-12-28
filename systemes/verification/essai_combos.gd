@@ -94,6 +94,7 @@ static func _jouer(photographe: Node, carnet: Carnet, fin: String) -> void:
 	var attente := 0
 	for i in IMAGES_MAX:
 		await photographe._images(1)
+		joueur.endurance.remplir()
 		if not is_instance_valid(carnet.cible) or carnet.cible.etat == Ennemi.Etat.MORT:
 			return
 		carnet.suivre()

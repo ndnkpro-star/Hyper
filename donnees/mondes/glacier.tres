@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://blodxgethph8p" path="res://acteurs/ennemis/loup_alpha.tscn" id="20_mini_boss"]
 [ext_resource type="Resource" uid="uid://c10dtnbpd8ev2" path="res://donnees/decors/glacier.tres" id="30_decor"]
 [ext_resource type="Resource" uid="uid://cwn22leg1xc8s" path="res://donnees/ambiances/glacier.tres" id="31_ambiance"]
+[ext_resource type="PackedScene" uid="uid://d0ans3st185bp" path="res://acteurs/ennemis/golem_glace.tscn" id="tardif_golem_glace"]
+[ext_resource type="PackedScene" uid="uid://yiia7nsg41ye" path="res://acteurs/ennemis/phoque_belier.tscn" id="tardif_phoque_belier"]
 
 [sub_resource type="StandardMaterial3D" id="Materiau_sol"]
 albedo_color = Color(0.36, 0.45, 0.55, 1)
@@ -49,6 +51,7 @@ type_premiere_salle = ExtResource("5_fontaine")
 types_au_choix = Array[ExtResource("2_type_salle")]([ExtResource("3_combat"), ExtResource("4_combat_difficile"), ExtResource("5_fontaine"), ExtResource("6_tresor"), ExtResource("8_combat_dore")])
 type_boss = ExtResource("7_boss")
 mini_boss = ExtResource("20_mini_boss")
+ennemis_tardifs = Array[PackedScene]([ExtResource("tardif_golem_glace"), ExtResource("tardif_phoque_belier")])
 multiplicateur_vie_ennemis = 1.5
 multiplicateur_experience = 1.5
 materiau_sol = SubResource("Materiau_sol")

@@ -33,11 +33,6 @@ static func tout(photographe: Node) -> void:
 	await _les_roulades(photographe, "Plume du vent")
 
 
-static func _plein(joueur: Joueur) -> void:
-	joueur.endurance.energie = joueur.endurance.maximum
-	joueur.endurance.lethargie = false
-
-
 # --- L'énergie --------------------------------------------------------------------------------
 
 static func _appuyer(photographe: Node, action: StringName) -> void:
@@ -51,7 +46,7 @@ static func _appuyer(photographe: Node, action: StringName) -> void:
 static func _les_roulades(photographe: Node, nom: String) -> void:
 	await EssaiNouveautes._place(photographe, "epee")
 	var joueur: Joueur = photographe.joueur
-	_plein(joueur)
+	joueur.endurance.remplir()
 	var nombre := 0
 	while not joueur.endurance.lethargie and nombre < 30:
 		if joueur.roulade.en_cours:
@@ -87,7 +82,7 @@ static func _un_sort_en_lethargie(photographe: Node) -> void:
 	await EssaiNouveautes._place(photographe, "epee")
 	var joueur: Joueur = photographe.joueur
 	for nom: String in ["ruee_orage_3", "boule_de_feu", "surcharge"]:
-		_plein(joueur)
+		joueur.endurance.remplir()
 		joueur.lanceur_sort.equiper(load("res://donnees/sorts/%s.tres" % nom) as Sort)
 		await photographe._images(5)
 		await _appuyer(photographe, &"sort")
