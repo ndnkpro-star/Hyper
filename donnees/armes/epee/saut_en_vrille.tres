@@ -7,6 +7,7 @@
 script = ExtResource("1_script")
 nom = "Saut en vrille"
 description = "Bond de 5 m, 2 frappes, puis projette."
+effets = 4
 degats = 24.0
 recul = 4.0
 portee = 2.2

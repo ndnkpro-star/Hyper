@@ -7,6 +7,7 @@
 script = ExtResource("1_script")
 nom = "Bicyclette"
 description = "Saute (5 m) : 6 coups de pied en vélo."
+effets = 2
 degats = 5.0
 recul = 0.0
 portee = 0.0

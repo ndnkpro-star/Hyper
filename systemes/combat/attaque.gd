@@ -21,11 +21,27 @@ const RAYON_CIBLE: float = 0.4
 # Un très grand corps (étape 506 : la Veuve de minuit) note le sien ici (set_meta) : voir rayon_de.
 const META_RAYON: StringName = &"rayon_cible"
 
+# Les étiquettes d'effet (étape 585) : la valeur de chacune dans « effets », et leurs noms.
+const EFFET_A_TERRE: int = 1
+const EFFET_EN_L_AIR: int = 2
+const EFFET_PROJETTE: int = 4
+const EFFET_ATTIRE: int = 8
+const EFFET_DE_LOIN: int = 16
+const EFFET_BRISE: int = 32
+const NOMS_EFFETS: Array[String] = [
+	"À terre", "En l'air", "Projette", "Attire", "De loin", "Brise",
+]
+
 @export var nom: String = "Attaque"
 ## Ce que le coup a de spécial, en quelques mots (affiché chez le maître d'armes).
 ## Ex. « Touche tous les ennemis alignés. » Vide = rien de spécial.
 ## 40 caractères au plus : le texte ne passe pas à la ligne (écrans de téléphone).
 @export var description: String = ""
+## Ses ÉTIQUETTES chez le maître d'armes (étape 585) : ce qu'il fait à l'ennemi. À remplir pour
+## tout nouveau coup. (Elles n'ont aucun effet dans le jeu : elles décrivent.)
+@export_flags("À terre", "En l'air", "Projette", "Attire", "De loin", "Brise") var effets: int = 0
+## Ce qu'il lui faut pour partir (ex. le Coup de grâce : un ennemi à terre). 0 = rien.
+@export_flags("À terre", "En l'air", "Projeté") var demande: int = 0
 
 @export_group("Dégâts")
 ## Points de vie retirés à la cible.
@@ -247,6 +263,20 @@ var cumuls_par_element: Dictionary = {}
 # Le fichier de l'attaque d'origine, pour une copie (qui n'a pas de fichier à elle) : en coop,
 # le serveur envoie ce chemin pour la copie plus rapide d'un boss en colère (étape 426).
 var chemin_original: String = ""
+
+
+# Les étiquettes de ce coup (« À terre », « Brise »...), dans l'ordre de NOMS_EFFETS.
+func noms_des_effets() -> PackedStringArray:
+	var noms := PackedStringArray()
+	for i in NOMS_EFFETS.size():
+		if a_l_effet(1 << i):
+			noms.append(NOMS_EFFETS[i])
+	return noms
+
+
+# Vrai si le coup porte cette étiquette (ex. Attaque.EFFET_PROJETTE).
+func a_l_effet(effet: int) -> bool:
+	return effets & effet != 0
 
 
 # Le geste à jouer : celui choisi dans l'Inspecteur, sinon deviné d'après la zone touchée.

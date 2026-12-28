@@ -8,6 +8,7 @@
 script = ExtResource("1_script")
 nom = "Poing-canon"
 description = "Se charge 0,5 s, puis explose sur 4 m."
+effets = 20
 degats = 70.0
 recul = 5.0
 projection = 4.5

@@ -8,6 +8,7 @@
 script = ExtResource("1_script")
 nom = "Ten-Chi-Jin"
 description = "En l'air, à terre ou debout : 3 attaques"
+effets = 22
 degats = 30.0
 recul = 0.0
 portee = 1.0

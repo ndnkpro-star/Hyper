@@ -8,6 +8,8 @@
 script = ExtResource("2_attaque")
 nom = "Poursuite lunaire"
 description = "Téléporté derrière l'ennemi projeté."
+effets = 32
+demande = 4
 degats = 48.0
 recul = 0.0
 portee = 2.0

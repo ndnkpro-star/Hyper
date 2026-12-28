@@ -109,7 +109,7 @@ static func _les_menus_du_hub(photographe: Node, joueur: Joueur, sens: String) -
 		await PhotosRessenti._attendre(photographe, 0.8)
 		await PhotosRessenti._photo(photographe, "%s-%s" % [nom, sens])
 		if nom == "menu_armes":
-			menu.call("_montrer_onglet", true)
+			menu.call("montrer_la_case", MenuArmes.Case.SORT)
 			await PhotosRessenti._attendre(photographe, 0.4)
 			await PhotosRessenti._photo(photographe, "%s-sorts-%s" % [nom, sens])
 		elif nom == "menu_collection":

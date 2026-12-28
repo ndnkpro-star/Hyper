@@ -7,6 +7,7 @@
 script = ExtResource("1_script")
 nom = "Poing éclair"
 description = "Un pas, un poing : l'ennemi s'envole."
+effets = 2
 degats = 18.0
 recul = 1.0
 portee = 1.9

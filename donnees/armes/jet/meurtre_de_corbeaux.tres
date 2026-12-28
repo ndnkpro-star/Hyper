@@ -8,6 +8,7 @@
 script = ExtResource("1_script")
 nom = "Meurtre de corbeaux"
 description = "Lent : ils se croisent et font tomber."
+effets = 17
 degats = 12.0
 recul = 1.0
 portee = 1.0

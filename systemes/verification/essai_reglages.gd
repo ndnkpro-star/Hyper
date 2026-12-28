@@ -76,6 +76,11 @@ static func tout(photographe: Node) -> void:
 		await EssaiScenes.tout(photographe)
 		PhotosRessenti.ecrire_tout()
 		return
+	# « --reglages --menu-armes » : le nouveau menu du maître d'armes (étapes 585 à 588).
+	if OS.get_cmdline_user_args().has("--menu-armes"):
+		await EssaiMenuArmes.tout(photographe)
+		PhotosRessenti.ecrire_tout()
+		return
 	# « --reglages --lotus » : le lot du 25/12/2026 (étapes 551 à 555).
 	if OS.get_cmdline_user_args().has("--lotus"):
 		await EssaiLotus.tout(photographe)
@@ -311,7 +316,7 @@ static func _le_maitre_d_armes(photographe: Node) -> void:
 	var menu := (load("res://interface/menu_armes.tscn") as PackedScene).instantiate()
 	joueur.get_parent().add_child(menu)
 	menu.call("ouvrir")
-	menu.call("_montrer_onglet", true)
+	menu.call("montrer_la_case", MenuArmes.Case.SORT)
 	await PhotosRessenti._attendre(photographe, 0.6)
 	await PhotosRessenti._photo(photographe, "sorts")
 	var sort := (menu.get("catalogue_sorts") as CatalogueSorts).sorts[0]
@@ -325,7 +330,7 @@ static func _le_maitre_d_armes(photographe: Node) -> void:
 	Progression.donnees.set_value(NiveauxDeSort.SECTION, NiveauxDeSort.CLE, PackedStringArray([
 		BOULE.niveau_suivant.resource_path, BOULE.niveau_suivant.niveau_suivant.resource_path]))
 	await PhotosRessenti._attendre(photographe, 0.2)
-	FicheSort.ouvrir(menu, BOULE, Callable(menu, "_decrire_sort"))
+	FicheSort.ouvrir(menu, BOULE, TextesArmes.decrire_sort)
 	await PhotosRessenti._attendre(photographe, 0.6)
 	await PhotosRessenti._photo(photographe, "appui-long-connu")
 	_fiche(menu).fermer()
@@ -345,7 +350,7 @@ static func _fiche(menu: Node) -> FicheSort:
 
 static func _appuyer_sur_une_carte(photographe: Node, menu: Node, duree: float) -> void:
 	var carte: CarteChoix = null
-	for enfant in (menu.get("boite_sorts") as Node).get_children():
+	for enfant in (menu.get("liste") as Node).get_children():
 		if enfant is CarteChoix and carte == null:
 			carte = enfant as CarteChoix
 	if carte == null:

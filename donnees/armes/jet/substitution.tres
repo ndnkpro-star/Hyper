@@ -9,6 +9,7 @@
 [sub_resource type="Resource" id="Attaque_substitution"]
 script = ExtResource("2_attaque")
 nom = "Substitution"
+effets = 32
 description = "2 s : un coup reçu devient une bûche."
 degats = 50.0
 recul = 6.0

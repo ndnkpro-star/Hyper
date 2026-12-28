@@ -108,6 +108,7 @@ func _verifier() -> void:
 	printerr("VERIF hub : ", _decrire(get_tree().current_scene))
 	_verifier_tenues()
 	_verifier_armes()
+	VerifierCoups.tout()
 	_verifier_sorts()
 	# Une vraie partie, comme en jouant : le jeu construit la première salle du monde 1.
 	get_node(^"/root/Jeu").call("commencer_partie")

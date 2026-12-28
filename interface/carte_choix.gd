@@ -62,6 +62,7 @@ const TEINTE_ETEINTE: Color = Color(0.62, 0.6, 0.66)
 
 ## La dernière carte choisie, n'importe où dans le jeu (lue par VolDeCarte ; peut être supprimée).
 static var derniere_choisie: Control = null
+static var _etiquette: StyleBoxFlat = null
 
 ## Vrai : la carte ne peut pas être choisie (elle est grisée).
 var disabled: bool = false:
@@ -204,6 +205,48 @@ func ajouter_barre(valeur: float, maximum: float, texte: String) -> void:
 	etiquette.text = texte
 	ligne.add_child(etiquette)
 	_lignes.add_child(ligne)
+
+
+## Ajoute une rangée d'étiquettes sous la description (étape 585 : ce qu'un coup fait à l'ennemi,
+## « À terre », « Brise »...). Rien si la liste est vide.
+func ajouter_etiquettes(noms: PackedStringArray) -> void:
+	if noms.is_empty():
+		return
+	var rangee := HFlowContainer.new()
+	rangee.add_theme_constant_override("h_separation", 6)
+	rangee.add_theme_constant_override("v_separation", 4)
+	rangee.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for nom in noms:
+		var cadre := PanelContainer.new()
+		cadre.add_theme_stylebox_override("panel", _fond_des_etiquettes())
+		cadre.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var texte := Label.new()
+		texte.theme_type_variation = &"CarteCategorie"
+		texte.add_theme_color_override("font_color", StyleVerre.DORE)
+		texte.text = nom
+		cadre.add_child(texte)
+		rangee.add_child(cadre)
+	ajouter_noeud(rangee)
+
+
+## Ajoute ce qu'on veut sous la description (ex. une rangée de boutons).
+func ajouter_noeud(noeud: Control) -> void:
+	_lignes.add_child(noeud)
+
+
+# Le fond des étiquettes : un voile d'or aux bouts ronds (le même pour toutes).
+static func _fond_des_etiquettes() -> StyleBoxFlat:
+	if _etiquette == null:
+		_etiquette = StyleBoxFlat.new()
+		_etiquette.bg_color = Color(StyleVerre.DORE, 0.13)
+		_etiquette.border_color = Color(StyleVerre.DORE, 0.34)
+		_etiquette.set_border_width_all(1)
+		_etiquette.set_corner_radius_all(11)
+		_etiquette.content_margin_left = 9.0
+		_etiquette.content_margin_right = 9.0
+		_etiquette.content_margin_top = 1.0
+		_etiquette.content_margin_bottom = 2.0
+	return _etiquette
 
 
 ## Une carte plus petite, pour les longues listes (menu Pause, coups du maître d'armes).

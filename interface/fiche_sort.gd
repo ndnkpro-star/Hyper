@@ -56,6 +56,18 @@ func _init() -> void:
 
 func _ready() -> void:
 	_boite.custom_minimum_size.x = minf(LARGEUR_MAX, Ecran.largeur() - MARGES)
+	_remplir()
+	_bouton.text = "Fermer"
+	_bouton.theme_type_variation = &"BoutonPrincipal"
+	_bouton.custom_minimum_size = Vector2(180, 46)
+	_bouton.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_bouton.pressed.connect(fermer)
+	_boite.add_child(_bouton)
+	_bouton.grab_focus.call_deferred(Ecran.tactile)
+
+
+# Ce que montre la fenêtre, au-dessus du bouton (FenetreCoup met autre chose à la place).
+func _remplir() -> void:
 	var titre := Label.new()
 	titre.theme_type_variation = &"Titre"
 	titre.add_theme_font_size_override("font_size", 30)
@@ -68,13 +80,6 @@ func _ready() -> void:
 		_ajouter_un_niveau(version, rang)
 		version = version.niveau_suivant
 		rang += 1
-	_bouton.text = "Fermer"
-	_bouton.theme_type_variation = &"BoutonPrincipal"
-	_bouton.custom_minimum_size = Vector2(180, 46)
-	_bouton.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_bouton.pressed.connect(fermer)
-	_boite.add_child(_bouton)
-	_bouton.grab_focus.call_deferred(Ecran.tactile)
 
 
 func fermer() -> void:

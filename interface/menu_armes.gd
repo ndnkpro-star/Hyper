@@ -1,34 +1,35 @@
 # menu_armes.gd
-# Le menu du maître d'armes, en deux onglets.
-# Onglet « Armes » :
-# - en haut, les armes du jeu (la « classe » : celle marquée « équipée » est celle
-#   avec laquelle on part en partie) et l'avancement de celle qu'on regarde ;
-#   « Partir avec cette arme » l'équipe (choix sauvegardé) ;
-# - au milieu, les 3 emplacements du combo ;
-# - en bas, tous les coups de l'arme (débloqués ou encore verrouillés).
-# On choisit un emplacement, puis un coup débloqué pour l'y placer. Un coup déjà
-# dans le combo change simplement de place (pas de doublon). « Retirer le coup »
-# vide l'emplacement choisi (le combo garde toujours au moins un coup).
-# Onglet « Sorts » : tous les sorts du jeu (ce qu'ils font, leurs dégâts) ; on y
-# choisit son sort de départ. Rester appuyé sur un sort montre ses niveaux 2 et 3 (FicheSort).
-# Chaque changement est sauvegardé tout de suite.
-# Une arme ou un sort pas encore débloqué chez la Collectionneuse est affiché
-# « verrouillé » : on peut le regarder, mais pas le choisir.
-# Sur un écran étroit (téléphone debout), le menu est moins large et les coups
-# sont sur une seule colonne ; s'il est trop haut, on le fait défiler du doigt.
+# Le menu du maître d'armes, sur UN seul écran (refait à l'étape 586, choix de la personne du
+# 28/12/2026) :
+# - en haut (à gauche sur un écran large), TOUT l'équipement : l'arme, les 3 coups du combo,
+#   l'attaque chargée, la spéciale et le sort de départ (BandeauEquipement). La case en or est
+#   celle qu'on règle ;
+# - en dessous (à droite sur un écran large), la liste de ce qu'on peut y mettre : elle seule
+#   défile ;
+# - « Fermer » (la croix), « Combo d'origine » et « Mes sets » restent toujours sous le doigt.
+# Un seul toucher suffit : un coup se place dans la case en or, et la case suivante est choisie
+# toute seule. Un coup déjà dans le combo change de place (pas de doublon). Retoucher une case en or
+# la vide (le combo garde toujours au moins un coup).
+# Rester appuyé sur un coup : le héros le joue en 3D (FenetreCoup). Sur un sort : ses niveaux 2 et 3
+# (FicheSort).
+# Toucher une arme la porte tout de suite. Une arme ou un sort pas encore débloqué chez la
+# Collectionneuse est éteint : on peut regarder l'arme, mais pas partir avec.
+# Chaque changement est sauvegardé tout de suite, et le héros du hub le reçoit (pour l'essayer).
 class_name MenuArmes
 extends CanvasLayer
+
+## Les cases de l'équipement, dans l'ordre du bandeau (les 3 premières : le combo).
+enum Case { COUP_1, COUP_2, COUP_3, CHARGEE, SPECIALE, SORT }
 
 const COULEUR_CHOISIE: Color = StyleVerre.DORE
 const COULEUR_VERROUILLE: Color = Color(0.55, 0.55, 0.6)
 # Ce qu'on montre à la place du nom d'un coup jamais obtenu (étape 328).
 const COUP_SECRET: String = "???"
-const TEXTE_AIDE: String = "Choisis un emplacement du combo, puis un coup débloqué pour l'y placer."
-const TEXTE_AIDE_SORTS: String = "Choisis le sort avec lequel tu commences chaque partie. " \
-	+ "Reste appuyé sur un sort pour voir ses niveaux 2 et 3."
-# Largeur du contenu du menu, au plus ; et la place prise par les marges (panneau + écran).
-const LARGEUR_MAX: float = 720.0
-const MARGES: float = 88.0
+const CASE_VIDE: String = "Vide"
+# Le panneau n'est jamais plus large que cela, et sa colonne de gauche (écran large).
+const LARGEUR_MAX: float = 1100.0
+const LARGEUR_GAUCHE: float = 410.0
+const BORD: int = 12
 
 ## La liste des armes à afficher.
 @export var catalogue: CatalogueArmes
@@ -38,43 +39,39 @@ const MARGES: float = 88.0
 var arme: Arme = null
 # Le combo en cours de modification : 3 cases, chacune une Attaque ou null (vide).
 var combo_edite: Array = []
-var emplacement_choisi: int = 0
-# La largeur du contenu, adaptée à l'écran.
-var largeur_contenu: float = LARGEUR_MAX
-# Onglet « Sorts » : le sous-onglet ouvert (l'élément dont on voit les sorts ; null = « Neutre »).
+var case_choisie: int = Case.COUP_1
+# Vrai : la liste montre les sets, au lieu de ce qui va dans la case choisie.
+var sets_ouverts: bool = false
+# Les sorts sont rangés par élément : celui qu'on regarde (null = « Neutre »).
 var element_affiche: Element = null
-var sous_onglet_choisi: bool = false
+var element_choisi: bool = false
 # Les coups débloqués que le joueur n'avait pas encore vus (marqués « Nouveau » dans ce menu).
 var coups_nouveaux := PackedStringArray()
+# Les cartes de la liste : le coup, la spéciale ou le sort -> sa carte. (Après un choix, on change
+# leur aspect sans refaire la liste : elle ne bouge pas sous le doigt.)
+var cartes: Dictionary = {}
 
-@onready var boite: VBoxContainer = $Defilement/Centre/Panneau/Boite
-@onready var bouton_onglet_armes: Button = $Defilement/Centre/Panneau/Boite/Onglets/BoutonArmes
-@onready var bouton_onglet_sorts: Button = $Defilement/Centre/Panneau/Boite/Onglets/BoutonSorts
-@onready var page_armes: VBoxContainer = $Defilement/Centre/Panneau/Boite/PageArmes
-@onready var page_sorts: VBoxContainer = $Defilement/Centre/Panneau/Boite/PageSorts
-@onready var boite_sorts: VBoxContainer = $Defilement/Centre/Panneau/Boite/PageSorts/Sorts
-@onready var boite_armes: HFlowContainer = $Defilement/Centre/Panneau/Boite/PageArmes/Armes
-@onready var infos_arme: Label = $Defilement/Centre/Panneau/Boite/PageArmes/InfosArme
-@onready var barre_progression: ProgressBar = \
-	$Defilement/Centre/Panneau/Boite/PageArmes/BarreProgression
-@onready var bouton_equiper: Button = $Defilement/Centre/Panneau/Boite/PageArmes/BoutonEquiper
-@onready var boite_emplacements: HBoxContainer = \
-	$Defilement/Centre/Panneau/Boite/PageArmes/Emplacements
-@onready var boite_coups: GridContainer = $Defilement/Centre/Panneau/Boite/PageArmes/Coups
-@onready var boite_speciales: GridContainer = \
-	$Defilement/Centre/Panneau/Boite/PageArmes/Speciales
-@onready var aide: Label = $Defilement/Centre/Panneau/Boite/Aide
-@onready var bouton_retirer: Button = $Defilement/Centre/Panneau/Boite/Actions/BoutonRetirer
-@onready var bouton_fermer: Button = $Defilement/Centre/Panneau/Boite/Actions/BoutonFermer
+@onready var bords: MarginContainer = $Bords
+@onready var boite: VBoxContainer = $Bords/Panneau/Boite
+@onready var corps: BoxContainer = $Bords/Panneau/Boite/Corps
+@onready var gauche: VBoxContainer = $Bords/Panneau/Boite/Corps/Gauche
+@onready var bandeau: BandeauEquipement = $Bords/Panneau/Boite/Corps/Gauche/Equipement
+@onready var aide: Label = $Bords/Panneau/Boite/Corps/Gauche/Aide
+@onready var defilement: ScrollContainer = $Bords/Panneau/Boite/Corps/Defilement
+@onready var liste: VBoxContainer = $Bords/Panneau/Boite/Corps/Defilement/Marges/Liste
+@onready var actions: HBoxContainer = $Bords/Panneau/Boite/Actions
+@onready var bouton_fermer: Button = $Bords/Panneau/Boite/Entete/BoutonFermer
+@onready var bouton_origine: BoutonSur = $Bords/Panneau/Boite/Actions/BoutonOrigine
+@onready var bouton_sets: Button = $Bords/Panneau/Boite/Actions/BoutonSets
 
 
 func _ready() -> void:
 	visible = false
-	bouton_retirer.pressed.connect(_retirer_coup)
 	bouton_fermer.pressed.connect(fermer)
-	bouton_equiper.pressed.connect(_equiper)
-	bouton_onglet_armes.pressed.connect(_montrer_onglet.bind(false))
-	bouton_onglet_sorts.pressed.connect(_montrer_onglet.bind(true))
+	bouton_origine.confirme.connect(_remettre_le_combo_d_origine)
+	bouton_sets.pressed.connect(_ouvrir_ou_fermer_les_sets)
+	bandeau.arme_touchee.connect(_choisir_arme)
+	bandeau.case_touchee.connect(_toucher_une_case)
 	Ecran.disposition_changee.connect(_adapter_a_l_ecran)
 
 
@@ -92,9 +89,13 @@ func ouvrir() -> void:
 	# Les nouveaux coups sont marqués « Nouveau » pendant ce passage, puis comptent comme vus
 	# (l'icône ⚔ du HUD et le « ! » au-dessus du maître d'armes disparaissent).
 	coups_nouveaux = Progression.nouveaux_coups(true)
-	_montrer_onglet(false)
+	bandeau.preparer(catalogue.armes)
+	sets_ouverts = false
+	element_choisi = false
 	# On ouvre sur l'arme équipée.
-	_choisir_arme(Progression.arme_choisie(catalogue))
+	_regarder(Progression.arme_choisie(catalogue))
+	montrer_la_case(Case.COUP_1)
+	bandeau.cases[0].grab_focus.call_deferred(Ecran.tactile)
 
 
 func fermer() -> void:
@@ -110,104 +111,135 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-# Largeur du menu : 720 pixels, ou moins si l'écran est étroit.
+# Écran large (téléphone couché, ordinateur) : l'équipement et les boutons à gauche, la liste à
+# droite. Téléphone debout : tout en une colonne, les boutons en bas.
 func _adapter_a_l_ecran() -> void:
-	largeur_contenu = minf(LARGEUR_MAX, Ecran.largeur() - MARGES)
-	boite.custom_minimum_size.x = largeur_contenu
-	boite_coups.columns = 1 if Ecran.est_etroit() else 2
-	boite_speciales.columns = boite_coups.columns
-	if visible:
-		_montrer_onglet(page_sorts.visible)
+	var large := not Ecran.est_etroit()
+	var cote := maxi(BORD, roundi((Ecran.largeur() - LARGEUR_MAX) / 2.0))
+	bords.add_theme_constant_override("margin_left", cote)
+	bords.add_theme_constant_override("margin_right", cote)
+	corps.vertical = not large
+	gauche.custom_minimum_size.x = LARGEUR_GAUCHE if large else 0.0
+	# (Le message prend la place qui reste : les boutons sont tout en bas de la colonne.)
+	aide.size_flags_vertical = Control.SIZE_EXPAND_FILL if large else Control.SIZE_SHRINK_BEGIN
+	var place: Control = gauche if large else boite
+	if actions.get_parent() != place:
+		actions.reparent(place, false)
 
 
-# Affiche l'onglet « Armes » (sorts = false) ou l'onglet « Sorts » (sorts = true).
-func _montrer_onglet(sorts: bool) -> void:
-	page_armes.visible = not sorts
-	page_sorts.visible = sorts
-	bouton_retirer.visible = not sorts
-	_colorer(bouton_onglet_armes, not sorts)
-	_colorer(bouton_onglet_sorts, sorts)
-	if sorts:
-		_rafraichir_sorts.call_deferred(TEXTE_AIDE_SORTS)
-	elif arme != null:
-		_rafraichir.call_deferred(TEXTE_AIDE)
+# --- Ce qu'on règle --------------------------------------------------------------------
 
-
-# L'onglet ouvert est « enfoncé » : son texte est doré et souligné (variation « Onglet » du thème).
-func _colorer(bouton: Button, choisi: bool) -> void:
-	bouton.toggle_mode = true
-	bouton.set_pressed_no_signal(choisi)
-
-
-func _choisir_arme(nouvelle_arme: Arme) -> void:
+# Regarde cette arme : son combo, sa spéciale. (Sans la porter : voir _choisir_arme.)
+func _regarder(nouvelle_arme: Arme) -> void:
 	arme = nouvelle_arme
 	combo_edite = []
 	for attaque in Progression.combo_choisi(arme):
 		combo_edite.append(attaque)
 	while combo_edite.size() < Arme.TAILLE_COMBO_MAX:
 		combo_edite.append(null)
-	emplacement_choisi = 0
-	_rafraichir.call_deferred(TEXTE_AIDE)
 
 
-# « Partir avec cette arme » : elle devient l'arme équipée (sauvegardé), et le joueur
-# du hub la reçoit tout de suite pour l'essayer sur le mannequin.
-func _equiper() -> void:
+# On a touché une arme : elle devient l'arme équipée (sauvegardé), et le joueur du hub la reçoit
+# tout de suite. Verrouillée : on la regarde seulement.
+func _choisir_arme(nouvelle_arme: Arme) -> void:
+	_regarder(nouvelle_arme)
+	sets_ouverts = false
+	montrer_la_case(Case.COUP_1)
+	if not Progression.est_debloque_contenu(arme):
+		_dire("Verrouillée : %d Essence chez la Collectionneuse." % Progression.prix_deblocage(arme))
+		return
 	Progression.definir_arme_choisie(arme)
-	var joueur := get_tree().get_first_node_in_group(&"joueur") as Joueur
+	var joueur := _joueur()
 	if joueur != null:
 		joueur.combat.equiper_arme(arme)
-	_rafraichir.call_deferred("Tu pars maintenant avec : %s." % arme.nom)
+	_dire("Tu pars avec : %s." % arme.nom)
 
 
-func _choisir_emplacement(index: int) -> void:
-	emplacement_choisi = index
-	_rafraichir.call_deferred(TEXTE_AIDE)
+# On a touché une case : elle passe en or et la liste montre ce qui y va. Déjà en or : on la vide
+# (un coup du combo seulement).
+func _toucher_une_case(index: int) -> void:
+	if index == case_choisie and not sets_ouverts and index <= Case.COUP_3:
+		if combo_edite[index] != null:
+			_vider_la_case()
+			return
+	sets_ouverts = false
+	montrer_la_case(index)
 
 
-# Place un coup dans l'emplacement choisi. S'il est déjà ailleurs dans le combo,
-# les deux emplacements échangent leur contenu.
+## Choisit une case de l'équipement (voir Case) et montre la liste de ce qu'on peut y mettre.
+func montrer_la_case(index: int) -> void:
+	# D'une case du combo à l'autre, la liste est la même : on ne la refait pas.
+	var meme_liste := index <= Case.COUP_3 and case_choisie <= Case.COUP_3 and not cartes.is_empty()
+	meme_liste = meme_liste and liste.get_meta(&"arme", null) == arme
+	case_choisie = index
+	_actualiser()
+	if not meme_liste:
+		_remplir_la_liste.call_deferred()
+	match index:
+		Case.CHARGEE:
+			_dire("Garde le bouton d'attaque appuyé. Elle ne se change pas.")
+		Case.SPECIALE:
+			_dire("Touche une spéciale. Reste appuyé pour la voir.")
+		Case.SORT:
+			_dire("Touche ton sort de départ. Reste appuyé : niveaux 2 et 3.")
+		_:
+			_dire("Touche le coup %d. Reste appuyé pour le voir." % (index + 1))
+
+
+# Place un coup dans la case en or, puis passe à la suivante. S'il est déjà ailleurs dans le combo,
+# les deux cases échangent leur contenu.
 func _placer_coup(attaque: Attaque) -> void:
-	var ancien_index := combo_edite.find(attaque)
-	if ancien_index >= 0 and ancien_index != emplacement_choisi:
-		combo_edite[ancien_index] = combo_edite[emplacement_choisi]
-	combo_edite[emplacement_choisi] = attaque
-	_enregistrer("%s est placé dans l'emplacement %d." % [attaque.nom, emplacement_choisi + 1])
-
-
-func _retirer_coup() -> void:
-	if combo_edite[emplacement_choisi] == null:
-		_rafraichir.call_deferred("Cet emplacement est déjà vide.")
+	if case_choisie > Case.COUP_3:
 		return
+	var ancienne := combo_edite.find(attaque)
+	if ancienne >= 0 and ancienne != case_choisie:
+		combo_edite[ancienne] = combo_edite[case_choisie]
+	combo_edite[case_choisie] = attaque
+	var message := "%s : coup %d." % [attaque.nom, case_choisie + 1]
+	case_choisie = (case_choisie + 1) % Arme.TAILLE_COMBO_MAX
+	_enregistrer_le_combo(message)
+
+
+func _vider_la_case() -> void:
 	if _nombre_de_coups() <= 1:
-		_rafraichir.call_deferred("Le combo doit garder au moins un coup.")
+		_dire("Garde au moins un coup.")
+		_actualiser()
 		return
-	combo_edite[emplacement_choisi] = null
-	_enregistrer("Emplacement %d vidé." % (emplacement_choisi + 1))
+	var nom := (combo_edite[case_choisie] as Attaque).nom
+	combo_edite[case_choisie] = null
+	_enregistrer_le_combo("%s retiré." % nom)
 
 
 func _nombre_de_coups() -> int:
-	var nombre := 0
-	for attaque in combo_edite:
-		if attaque != null:
-			nombre += 1
-	return nombre
+	return combo_edite.size() - combo_edite.count(null)
+
+
+func _remettre_le_combo_d_origine() -> void:
+	var combo: Array[Attaque] = []
+	combo.append_array(arme.combo)
+	Progression.definir_combo(arme, combo)
+	_regarder(arme)
+	_recharger_arme_du_joueur()
+	sets_ouverts = false
+	montrer_la_case(Case.COUP_1)
+	_dire("Combo d'origine remis.")
 
 
 # Sauvegarde le combo et le donne tout de suite au joueur du hub (pour l'essayer).
-func _enregistrer(message: String) -> void:
+func _enregistrer_le_combo(message: String) -> void:
 	var combo: Array[Attaque] = []
 	for attaque in combo_edite:
 		if attaque != null:
 			combo.append(attaque)
 	Progression.definir_combo(arme, combo)
 	_recharger_arme_du_joueur()
-	_rafraichir.call_deferred(message)
+	_actualiser()
+	_dire(message)
 
 
 # Le joueur du hub reçoit tout de suite le nouveau réglage, s'il porte cette arme.
 func _recharger_arme_du_joueur() -> void:
-	var joueur := get_tree().get_first_node_in_group(&"joueur") as Joueur
+	var joueur := _joueur()
 	if joueur != null and joueur.combat.arme_originale == arme:
 		joueur.combat.charger_arme()
 
@@ -216,140 +248,155 @@ func _recharger_arme_du_joueur() -> void:
 func _choisir_speciale(speciale: SpecialeArme) -> void:
 	arme.choisir_speciale(speciale)
 	_recharger_arme_du_joueur()
-	_rafraichir.call_deferred("Attaque spéciale choisie : %s." % speciale.attaque.nom)
+	_actualiser()
+	_dire("Ta spéciale : %s." % speciale.attaque.nom)
 
 
-# --- Affichage ----------------------------------------------------------------------
+func _choisir_sort_de_depart(sort: Sort) -> void:
+	Progression.definir_sort_de_depart(sort)
+	var joueur := _joueur()
+	if joueur != null:
+		joueur.lanceur_sort.equiper(sort)
+	_actualiser()
+	_dire("Ton sort de départ : %s." % sort.nom)
 
-# Reconstruit tout le menu (armes, avancement, emplacements, coups).
-# Elle est appelée avec call_deferred : on ne supprime pas un bouton au moment
-# même où il signale qu'on vient de cliquer dessus.
-func _rafraichir(message: String) -> void:
-	_vider(boite_armes)
-	var equipee := Progression.arme_choisie(catalogue)
-	for une_arme in catalogue.armes:
-		var nom_affiche := une_arme.nom
-		if une_arme == equipee:
-			nom_affiche += "  (équipée)"
-		elif not Progression.est_debloque_contenu(une_arme):
-			nom_affiche += "  (verrouillée)"
-		var bouton := _creer_bouton(nom_affiche, une_arme == arme)
-		bouton.pressed.connect(_choisir_arme.bind(une_arme))
-		boite_armes.add_child(bouton)
-	# Le bouton pour l'équiper, seulement si on regarde une autre arme (débloquée) que celle équipée.
-	var debloquee := Progression.est_debloque_contenu(arme)
-	bouton_equiper.visible = arme != equipee and debloquee
-	bouton_equiper.text = "Partir avec : %s" % arme.nom
 
-	# Avancement de l'arme.
+func _joueur() -> Joueur:
+	return get_tree().get_first_node_in_group(&"joueur") as Joueur
+
+
+# --- Les sets (étape 587) ----------------------------------------------------------------
+
+func _ouvrir_ou_fermer_les_sets() -> void:
+	sets_ouverts = not sets_ouverts
+	if not sets_ouverts:
+		montrer_la_case(case_choisie)
+		return
+	_actualiser()
+	_remplir_la_liste.call_deferred()
+	_dire("Un set garde ton arme, ton combo, ta spéciale et ton sort.")
+
+
+func _porter_le_set(numero: int) -> void:
+	var portee := SetsEnregistres.porter(numero, catalogue, catalogue_sorts)
+	if portee == null:
+		_dire("Cette arme est verrouillée.")
+		return
+	_regarder(portee)
+	var joueur := _joueur()
+	if joueur != null:
+		joueur.combat.equiper_arme(portee)
+		joueur.lanceur_sort.equiper(Progression.sort_de_depart(catalogue_sorts))
+	_refaire_les_sets("Set %d porté : %s." % [numero, portee.nom])
+
+
+# Garde l'équipement PORTÉ (pas l'arme verrouillée qu'on serait en train de regarder).
+func _garder_le_set(numero: int) -> void:
+	SetsEnregistres.enregistrer(numero, Progression.arme_choisie(catalogue),
+		Progression.sort_de_depart(catalogue_sorts))
+	_refaire_les_sets("Set %d enregistré." % numero, numero)
+
+
+func _vider_le_set(numero: int) -> void:
+	SetsEnregistres.vider(numero)
+	_refaire_les_sets("Set %d vidé." % numero)
+
+
+func _refaire_les_sets(message: String, a_feter: int = 0) -> void:
+	_actualiser()
+	_dire(message)
+	for enfant in liste.get_children():
+		if enfant is ListeSets:
+			# call_deferred : on ne supprime pas une carte pendant qu'elle signale le toucher.
+			(enfant as ListeSets).remplir.call_deferred(a_feter)
+
+
+# --- Affichage ---------------------------------------------------------------------------
+
+func _dire(message: String) -> void:
+	aide.text = message
+
+
+# Met à jour le bandeau et l'aspect des cartes déjà là, sans refaire la liste.
+func _actualiser() -> void:
+	var contenus: Array[String] = []
+	for attaque: Attaque in combo_edite:
+		contenus.append(attaque.nom if attaque != null else CASE_VIDE)
+	contenus.append(arme.attaque_chargee.nom if arme.attaque_chargee != null else CASE_VIDE)
+	var speciale := arme.speciale_choisie()
+	contenus.append(speciale.attaque.nom)
+	var sort := Progression.sort_de_depart(catalogue_sorts)
+	contenus.append(sort.nom if sort != null else CASE_VIDE)
+	bandeau.montrer(arme, contenus, -1 if sets_ouverts else case_choisie)
+	bouton_sets.set_pressed_no_signal(sets_ouverts)
+	for contenu: Resource in cartes:
+		var carte := cartes[contenu] as CarteChoix
+		if contenu is Attaque:
+			_marquer_un_coup(carte, contenu as Attaque)
+		elif contenu is SpecialeArme:
+			_marquer_une_speciale(carte, contenu as SpecialeArme, speciale)
+		elif contenu is Sort:
+			_marquer_un_sort(carte, contenu as Sort, sort)
+
+
+# Refait la liste. Elle est appelée avec call_deferred : on ne supprime pas un bouton au moment
+# même où il signale qu'on vient de le toucher.
+func _remplir_la_liste() -> void:
+	for ancienne in liste.get_children():
+		liste.remove_child(ancienne)
+		ancienne.queue_free()
+	cartes.clear()
+	liste.set_meta(&"arme", arme)
+	defilement.scroll_vertical = 0
+	if sets_ouverts:
+		var sets := ListeSets.new(catalogue, catalogue_sorts)
+		sets.porter_demande.connect(_porter_le_set)
+		sets.garder_demande.connect(_garder_le_set)
+		sets.vider_demande.connect(_vider_le_set)
+		liste.add_child(sets)
+		sets.remplir()
+		return
+	match case_choisie:
+		Case.CHARGEE:
+			_lister_la_chargee()
+		Case.SPECIALE:
+			for speciale in arme.speciales_possibles():
+				_ajouter_une_speciale(speciale)
+		Case.SORT:
+			_lister_les_sorts()
+		_:
+			_montrer_l_avancement()
+			for coup in arme.coups:
+				_ajouter_un_coup(coup)
+	_actualiser()
+
+
+# L'avancement de l'arme, au-dessus de ses coups : son niveau, et la barre du prochain coup.
+func _montrer_l_avancement() -> void:
 	var utilisations := Progression.utilisations(arme)
 	var prochain := Progression.prochain_coup(arme)
-	var texte := "%s · Niveau %d · %d utilisations" % [
-		arme.nom, Progression.niveau(arme), utilisations
-	]
-	if prochain != null:
-		# Le nom d'un coup jamais obtenu reste secret (étape 328) : on sait seulement quand il arrive.
-		texte += "\nProchain coup : %s, à %d utilisations" % [
-			COUP_SECRET, prochain.utilisations_requises
-		]
-		barre_progression.max_value = prochain.utilisations_requises
-		barre_progression.value = utilisations
-	else:
-		texte += "\nTous les coups sont débloqués !"
-		barre_progression.max_value = 1
-		barre_progression.value = 1
-	if not debloquee:
-		texte += "\nVerrouillée : à débloquer chez la Collectionneuse (%d Essence)." % [
-			Progression.prix_deblocage(arme)
-		]
-	infos_arme.text = texte
-
-	# Les 3 emplacements du combo.
-	var bouton_choisi: Control = null
-	_vider(boite_emplacements)
-	for index in combo_edite.size():
-		var attaque: Attaque = combo_edite[index]
-		var nom := attaque.nom if attaque != null else "(vide)"
-		var bouton := _creer_bouton("%d · %s" % [index + 1, nom], index == emplacement_choisi)
-		# Trois emplacements côte à côte, qui se partagent la largeur du menu.
-		bouton.custom_minimum_size = Vector2(minf(200.0, (largeur_contenu - 24.0) / 3.0), 48)
-		bouton.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		bouton.pressed.connect(_choisir_emplacement.bind(index))
-		boite_emplacements.add_child(bouton)
-		if index == emplacement_choisi:
-			bouton_choisi = bouton
-
-	# Tous les coups de l'arme (sur 2 colonnes, ou 1 si l'écran est étroit),
-	# en cartes compactes (voir CarteChoix).
-	var largeur_coup := 350.0 if boite_coups.columns == 2 else largeur_contenu
-	_vider(boite_coups)
-	for coup in arme.coups:
-		boite_coups.add_child(_creer_carte_coup(coup, largeur_coup))
-
-	# Les attaques spéciales : celle de base (le Coup de grâce) et les autres (la Potion...).
-	_vider(boite_speciales)
-	var chemin_choisi := arme.speciale_choisie().resource_path
-	for speciale in arme.speciales_possibles():
-		var choisie := speciale.resource_path == chemin_choisi
-		boite_speciales.add_child(_creer_carte_speciale(speciale, choisie, largeur_coup))
-
-	aide.text = message
-	# Le focus revient sur l'emplacement choisi : on peut tout faire au clavier ou à la manette.
-	if bouton_choisi != null:
-		bouton_choisi.grab_focus.call_deferred()
-
-
-# --- Onglet « Sorts » ------------------------------------------------------------------
-
-# Les sorts sont rangés par élément, dans des sous-onglets (🔥 Feu, 💨 Vent, ⚡ Foudre,
-# 💧 Eau...) : on ne voit que les sorts de l'onglet ouvert. Une ligne par sort : son nom,
-# ce qu'il fait, ses chiffres. Cliquer le choisit comme sort de départ.
-func _rafraichir_sorts(message: String) -> void:
-	_vider(boite_sorts)
-	aide.text = message
-	if catalogue_sorts == null:
+	var texte := Label.new()
+	texte.theme_type_variation = &"Explication"
+	texte.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	texte.text = "Niveau %d · %d utilisations" % [Progression.niveau(arme), utilisations]
+	liste.add_child(texte)
+	if prochain == null:
+		texte.text += " · tous les coups sont débloqués"
 		return
-	var depart := Progression.sort_de_depart(catalogue_sorts)
-	var groupes := _sorts_par_element()
-	if groupes.is_empty():
-		return
-	# La première fois : l'onglet de l'élément du sort de départ.
-	if not sous_onglet_choisi:
-		sous_onglet_choisi = true
-		element_affiche = depart.element_du_sort() if depart != null else null
-	var groupe_affiche: Dictionary = groupes[0]
-	for groupe in groupes:
-		if groupe["element"] == element_affiche:
-			groupe_affiche = groupe
-	element_affiche = groupe_affiche["element"] as Element
-	# La rangée des sous-onglets (elle passe à la ligne sur un écran étroit).
-	var rangee := HFlowContainer.new()
-	rangee.add_theme_constant_override("h_separation", 8)
-	rangee.add_theme_constant_override("v_separation", 8)
-	boite_sorts.add_child(rangee)
-	var bouton_a_selectionner: Control = null
-	for groupe in groupes:
-		var bouton_onglet := _creer_sous_onglet(groupe["element"] as Element)
-		rangee.add_child(bouton_onglet)
-		if groupe == groupe_affiche:
-			bouton_a_selectionner = bouton_onglet
-	# Les sorts de l'onglet ouvert.
-	for sort: Sort in groupe_affiche["sorts"]:
-		var carte := _creer_carte_sort(sort, depart)
-		boite_sorts.add_child(carte)
-		if sort == depart:
-			bouton_a_selectionner = carte
-	if bouton_a_selectionner != null:
-		bouton_a_selectionner.grab_focus.call_deferred(Ecran.tactile)
+	texte.text += " · prochain coup à %d" % prochain.utilisations_requises
+	var barre := ProgressBar.new()
+	barre.show_percentage = false
+	barre.custom_minimum_size.y = 12
+	barre.max_value = prochain.utilisations_requises
+	barre.value = utilisations
+	liste.add_child(barre)
 
 
-# La carte d'un coup de l'arme : ce qu'il fait (dégâts, portée...) et son effet spécial.
-# Dans le combo : cadre lumineux. Pas encore débloqué : grisée, SANS son nom (« ??? », étape 328 :
-# on voit qu'il existe et quand il arrive, pas ce qu'il est).
-func _creer_carte_coup(coup: CoupDeblocable, largeur: float) -> CarteChoix:
-	var carte := CarteChoix.new()
-	carte.custom_minimum_size.x = largeur
-	carte.rendre_compacte()
+# La carte d'un coup de l'arme : ce qu'il fait (dégâts, portée...), son effet spécial et ses
+# étiquettes. Pas encore débloqué : grisée, SANS son nom (« ??? », étape 328 : on voit qu'il existe
+# et quand il arrive, pas ce qu'il est).
+func _ajouter_un_coup(coup: CoupDeblocable) -> void:
+	var carte := _nouvelle_carte()
 	var attaque := coup.attaque
 	if not Progression.est_debloque(arme, coup):
 		carte.remplir(
@@ -357,43 +404,118 @@ func _creer_carte_coup(coup: CoupDeblocable, largeur: float) -> CarteChoix:
 			"Débloqué à %d utilisations" % coup.utilisations_requises, COULEUR_VERROUILLE
 		)
 		carte.disabled = true
-		return carte
+		return
+	cartes[attaque] = carte
+	if attaque.description != "":
+		carte.ajouter_ligne(attaque.description)
+	carte.ajouter_etiquettes(attaque.noms_des_effets())
+	carte.pressed.connect(_placer_coup.bind(attaque))
+	_montrer_en_3d_si_on_reste_appuye(carte, attaque)
+
+
+func _marquer_un_coup(carte: CarteChoix, attaque: Attaque) -> void:
+	var place := combo_edite.find(attaque)
 	var nom := attaque.nom
 	if attaque.resource_path in coups_nouveaux:
 		nom = "✨ " + nom
-	var dans_le_combo := attaque in combo_edite
 	carte.remplir(
-		"DANS LE COMBO" if dans_le_combo else "COUP", "", nom, _decrire(attaque),
-		COULEUR_CHOISIE if dans_le_combo else attaque.couleur_affichee()
+		"COUP %d" % (place + 1) if place >= 0 else "COUP", "", nom, TextesArmes.decrire(attaque),
+		COULEUR_CHOISIE if place >= 0 else attaque.couleur_affichee()
 	)
+	carte.choisie = place >= 0
+
+
+# L'attaque chargée : une seule carte, à lire (la toucher la montre en 3D).
+func _lister_la_chargee() -> void:
+	var attaque := arme.attaque_chargee
+	if attaque == null:
+		return
+	var carte := _nouvelle_carte()
+	carte.remplir("ATTAQUE CHARGÉE", "", attaque.nom, TextesArmes.decrire(attaque),
+		attaque.couleur_affichee())
 	if attaque.description != "":
 		carte.ajouter_ligne(attaque.description)
-	carte.choisie = dans_le_combo
-	carte.pressed.connect(_placer_coup.bind(attaque))
-	return carte
+	if attaque.attaque_finale != null:
+		carte.ajouter_ligne("%s : %s" % [
+			attaque.attaque_finale.nom, TextesArmes.decrire(attaque.attaque_finale)])
+	carte.ajouter_ligne("Prête après %s s." % TextesArmes.nombre(arme.duree_charge))
+	carte.ajouter_etiquettes(attaque.noms_des_effets())
+	carte.pressed.connect(func() -> void: FenetreCoup.jouer(self, attaque, arme))
+	_montrer_en_3d_si_on_reste_appuye(carte, attaque)
 
 
-# La carte d'une attaque spéciale : ce qu'elle fait et sa recharge. Choisie : cadre lumineux.
-func _creer_carte_speciale(speciale: SpecialeArme, choisie: bool, largeur: float) -> CarteChoix:
-	var carte := CarteChoix.new()
-	carte.custom_minimum_size.x = largeur
-	carte.rendre_compacte()
+# La carte d'une attaque spéciale : ce qu'elle fait, ce qu'elle demande et sa recharge.
+func _ajouter_une_speciale(speciale: SpecialeArme) -> void:
+	var carte := _nouvelle_carte()
+	cartes[speciale] = carte
 	var attaque := speciale.attaque
-	var texte := speciale.description if not speciale.description.is_empty() else _decrire(attaque)
+	if speciale.description.is_empty() and attaque.description != "":
+		carte.ajouter_ligne(attaque.description)
+	carte.ajouter_ligne(speciale.texte_recharge())
+	var demande := TextesArmes.demande(attaque)
+	if not demande.is_empty():
+		carte.ajouter_ligne(demande)
+	carte.ajouter_etiquettes(attaque.noms_des_effets())
+	carte.pressed.connect(_choisir_speciale.bind(speciale))
+	_montrer_en_3d_si_on_reste_appuye(carte, attaque)
+
+
+func _marquer_une_speciale(carte: CarteChoix, speciale: SpecialeArme, portee: SpecialeArme) -> void:
+	var attaque := speciale.attaque
+	var choisie := speciale.resource_path == portee.resource_path
+	var texte := speciale.description
+	if texte.is_empty():
+		texte = TextesArmes.decrire(attaque)
 	carte.remplir(
 		"SPÉCIALE CHOISIE" if choisie else "SPÉCIALE", speciale.icone, attaque.nom, texte,
 		COULEUR_CHOISIE if choisie else attaque.couleur_affichee()
 	)
-	if speciale.description.is_empty() and attaque.description != "":
-		carte.ajouter_ligne(attaque.description)
-	carte.ajouter_ligne(speciale.texte_recharge())
 	carte.choisie = choisie
-	carte.pressed.connect(_choisir_speciale.bind(speciale))
+
+
+func _montrer_en_3d_si_on_reste_appuye(carte: CarteChoix, attaque: Attaque) -> void:
+	carte.appui_long_actif = true
+	carte.appui_long.connect(func() -> void: FenetreCoup.jouer(self, attaque, arme))
+
+
+func _nouvelle_carte() -> CarteChoix:
+	var carte := CarteChoix.new()
+	carte.rendre_compacte()
+	liste.add_child(carte)
 	return carte
 
 
-# Un sous-onglet : le nom de l'élément (avec son emoji), enfoncé et coloré s'il est ouvert.
-func _creer_sous_onglet(element: Element) -> Button:
+# --- Les sorts ---------------------------------------------------------------------------
+
+# Les sorts sont rangés par élément (🔥 Feu, 💨 Vent, ⚡ Foudre, 💧 Eau...) : une rangée de boutons,
+# puis les sorts de l'élément choisi. Toucher un sort le choisit comme sort de départ.
+func _lister_les_sorts() -> void:
+	var depart := Progression.sort_de_depart(catalogue_sorts)
+	var groupes := _sorts_par_element()
+	if groupes.is_empty():
+		return
+	# La première fois : l'élément du sort de départ.
+	if not element_choisi:
+		element_choisi = true
+		element_affiche = depart.element_du_sort() if depart != null else null
+	var groupe_affiche: Dictionary = groupes[0]
+	for groupe in groupes:
+		if groupe["element"] == element_affiche:
+			groupe_affiche = groupe
+	element_affiche = groupe_affiche["element"] as Element
+	# La rangée des éléments (elle passe à la ligne sur un écran étroit).
+	var rangee := HFlowContainer.new()
+	rangee.add_theme_constant_override("h_separation", 8)
+	rangee.add_theme_constant_override("v_separation", 8)
+	liste.add_child(rangee)
+	for groupe in groupes:
+		rangee.add_child(_creer_bouton_d_element(groupe["element"] as Element))
+	for sort: Sort in groupe_affiche["sorts"]:
+		_ajouter_un_sort(sort)
+
+
+# Le nom de l'élément (avec son emoji), en or s'il est ouvert.
+func _creer_bouton_d_element(element: Element) -> Button:
 	var bouton := Button.new()
 	# Sans élément : les sorts neutres (Fouet de l'Osa, étape 219).
 	bouton.text = (
@@ -402,17 +524,16 @@ func _creer_sous_onglet(element: Element) -> Button:
 	)
 	bouton.custom_minimum_size = Vector2(110, 44)
 	bouton.theme_type_variation = &"SousOnglet"
-	# toggle_mode : le bouton peut rester « enfoncé » (celui de l'onglet ouvert).
+	# toggle_mode : le bouton peut rester « enfoncé » (celui de l'élément ouvert).
 	bouton.toggle_mode = true
 	bouton.button_pressed = element == element_affiche
-	bouton.pressed.connect(_ouvrir_sous_onglet.bind(element))
+	bouton.pressed.connect(_ouvrir_un_element.bind(element))
 	return bouton
 
 
-func _ouvrir_sous_onglet(element: Element) -> void:
+func _ouvrir_un_element(element: Element) -> void:
 	element_affiche = element
-	# call_deferred : on ne recrée pas les boutons pendant que l'un d'eux signale le clic.
-	_rafraichir_sorts.call_deferred(aide.text)
+	_remplir_la_liste.call_deferred()
 
 
 # Les sorts du catalogue rangés par élément, dans l'ordre où les éléments apparaissent :
@@ -432,129 +553,23 @@ func _sorts_par_element() -> Array[Dictionary]:
 	return groupes
 
 
-# La carte d'un sort (voir CarteChoix) : son nom, ce qu'il fait et ses chiffres.
-# Le sort de départ a un cadre lumineux ; un sort verrouillé est grisé.
-func _creer_carte_sort(sort: Sort, depart: Sort) -> CarteChoix:
-	var carte := CarteChoix.new()
-	carte.custom_minimum_size.x = largeur_contenu
-	var debloque := Progression.est_debloque_contenu(sort)
-	var categorie := "SORT DE DÉPART" if sort == depart else "SORT"
-	if not debloque:
-		categorie = "VERROUILLÉ"
-	carte.remplir(categorie, sort.icone, sort.nom, sort.description, sort.couleur)
-	carte.ajouter_ligne(_decrire_sort(sort))
-	if not debloque:
+# La carte d'un sort : son nom, ce qu'il fait et ses chiffres. Verrouillé : grisée.
+func _ajouter_un_sort(sort: Sort) -> void:
+	var carte := _nouvelle_carte()
+	cartes[sort] = carte
+	carte.ajouter_ligne(TextesArmes.decrire_sort(sort))
+	if not Progression.est_debloque_contenu(sort):
 		carte.ajouter_ligne("À débloquer chez la Collectionneuse.")
 		carte.disabled = true
-	carte.choisie = sort == depart
 	carte.pressed.connect(_choisir_sort_de_depart.bind(sort))
 	carte.appui_long_actif = sort.niveau_suivant != null
-	carte.appui_long.connect(func() -> void: FicheSort.ouvrir(self, sort, _decrire_sort))
-	return carte
+	carte.appui_long.connect(
+		func() -> void: FicheSort.ouvrir(self, sort, TextesArmes.decrire_sort))
 
 
-func _choisir_sort_de_depart(sort: Sort) -> void:
-	Progression.definir_sort_de_depart(sort)
-	# Le joueur du hub le reçoit tout de suite (pour l'essayer sur le mannequin).
-	var joueur := get_tree().get_first_node_in_group(&"joueur") as Joueur
-	if joueur != null:
-		joueur.lanceur_sort.equiper(sort)
-	_rafraichir_sorts.call_deferred("%s sera ton sort de départ." % sort.nom)
-
-
-# Ex. « 20 dégâts · explosion de 2,5 m · Feu · recharge 4 s ».
-func _decrire_sort(sort: Sort) -> String:
-	var attaque := sort.attaque
-	var morceaux := PackedStringArray()
-	if attaque == null:
-		# Sort d'amélioration : on décrit son statut.
-		var statut := sort.statut_lanceur
-		if statut != null:
-			if statut.facteur_vitesse != 1.0:
-				morceaux.append("déplacement %s" % _pourcentage(statut.facteur_vitesse))
-			if statut.facteur_vitesse_attaque != 1.0:
-				morceaux.append("attaque %s" % _pourcentage(statut.facteur_vitesse_attaque))
-			morceaux.append("pendant %s s" % _nombre(statut.duree))
-		morceaux.append("recharge %s s" % _nombre(sort.recharge))
-		return " · ".join(morceaux)
-	if attaque.degats > 0.0:
-		morceaux.append("%d dégâts" % roundi(attaque.degats))
-	if sort.scene_effet != null:
-		# Sort à effet (étape 282) : sa description dit le reste.
-		pass
-	elif attaque.scene_projectile != null and attaque.rayon_explosion > 0.0:
-		morceaux.append("explosion de %s m" % _nombre(attaque.rayon_explosion))
-	elif attaque.scene_projectile != null:
-		morceaux.append("projectile")
-	else:
-		morceaux.append("portée %s m, arc %d°" % [_nombre(attaque.portee), roundi(attaque.angle)])
-	for element in attaque.elements:
-		morceaux.append(element.nom)
-	if attaque.annule_projectiles:
-		morceaux.append("dissipe les projectiles")
-	if sort.utilisations > 1:
-		morceaux.append("%d utilisations" % sort.utilisations)
-	morceaux.append("recharge %s s" % _nombre(sort.recharge))
-	return " · ".join(morceaux)
-
-
-# 1.3 -> « +30 % » ; 0.5 -> « -50 % ».
-func _pourcentage(facteur: float) -> String:
-	var ecart := roundi((facteur - 1.0) * 100.0)
-	return ("+%d %%" if ecart >= 0 else "%d %%") % ecart
-
-
-# 2.5 -> « 2,5 » ; 4.0 -> « 4 ».
-func _nombre(valeur: float) -> String:
-	if is_equal_approx(valeur, roundf(valeur)):
-		return str(roundi(valeur))
-	return ("%.1f" % valeur).replace(".", ",")
-
-
-# Ex. « 12 dégâts · portée 2,6 m · arc 35° », « 11 dégâts · ligne de 4 m », ou pour un lancer :
-# « 3 × 5 dégâts · tir 13 m », « 18 dégâts · tir 14 m · traverse ».
-func _decrire(attaque: Attaque) -> String:
-	if attaque.scene_projectile != null:
-		var texte := "%d dégâts" % roundi(attaque.degats)
-		if attaque.nombre_projectiles > 1:
-			texte = "%d × %d dégâts" % [attaque.nombre_projectiles, roundi(attaque.degats)]
-		texte += " · tir %s m" % _nombre(attaque.portee_projectile)
-		if attaque.perforant:
-			texte += " · traverse"
-		if attaque.rayon_explosion > 0.0:
-			texte += " · explosion %s m" % _nombre(attaque.rayon_explosion)
-		return texte
-	# Une ruée qui plante un objet dans chaque ennemi frôlé (Danse des ombres).
-	if attaque.traverse_tout:
-		var distance := _nombre(attaque.roulade_sans_cible)
-		var ruee := "%d dégâts · ruée %s m" % [roundi(attaque.degats), distance]
-		if attaque.rayon_explosion > 0.0:
-			ruee += " · explosion %s m" % _nombre(attaque.rayon_explosion)
-		return ruee
-	# Un coup qui ne frappe que par sa technique (Pied volant, Harpon de lame...).
-	if attaque.portee <= 0.0 and attaque.scene_technique != null:
-		return "%d dégâts" % roundi(attaque.degats)
-	var portee := ("%.1f" % attaque.portee).replace(".", ",")
-	var degats := "%d dégâts" % roundi(attaque.degats)
-	# Plusieurs frappes (X, de l'épée) : « 2 × 6 dégâts ».
-	if attaque.nombre_frappes > 1:
-		degats = "%d × %d dégâts" % [attaque.nombre_frappes, roundi(attaque.degats)]
-	if attaque.largeur_rectangle > 0.0:
-		return "%s · ligne de %s m" % [degats, _nombre(attaque.portee)]
-	return "%s · portée %s m · arc %d°" % [degats, portee, roundi(attaque.angle)]
-
-
-func _creer_bouton(texte: String, choisi: bool) -> Button:
-	var bouton := Button.new()
-	bouton.text = texte
-	# Celui qui est choisi reste enfoncé : il est tout en or.
-	bouton.theme_type_variation = &"SousOnglet"
-	bouton.toggle_mode = true
-	bouton.button_pressed = choisi
-	return bouton
-
-
-func _vider(boite: Container) -> void:
-	for enfant in boite.get_children():
-		boite.remove_child(enfant)
-		enfant.queue_free()
+func _marquer_un_sort(carte: CarteChoix, sort: Sort, depart: Sort) -> void:
+	var categorie := "SORT DE DÉPART" if sort == depart else "SORT"
+	if carte.disabled:
+		categorie = "VERROUILLÉ"
+	carte.remplir(categorie, sort.icone, sort.nom, sort.description, sort.couleur)
+	carte.choisie = sort == depart

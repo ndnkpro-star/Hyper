@@ -8,6 +8,8 @@
 script = ExtResource("2_attaque")
 nom = "Lotus"
 description = "Tête la première avec un ennemi en l'air."
+effets = 37
+demande = 2
 degats = 115.0
 recul = 0.0
 portee = 0.0

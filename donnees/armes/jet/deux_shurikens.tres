@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Deux shurikens"
+effets = 16
 degats = 3.9
 recul = 2.0
 portee = 1.0

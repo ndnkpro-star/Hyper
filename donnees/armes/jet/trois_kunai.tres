@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Trois kunai"
+effets = 16
 degats = 3.25
 recul = 2.0
 portee = 1.0

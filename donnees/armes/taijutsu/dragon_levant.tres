@@ -7,6 +7,7 @@
 script = ExtResource("1_script")
 nom = "Dragon levant"
 description = "Uppercut sauté : ennemis en l'air."
+effets = 2
 degats = 24.0
 recul = 1.0
 portee = 2.0

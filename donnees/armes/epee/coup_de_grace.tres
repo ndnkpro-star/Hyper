@@ -7,6 +7,8 @@
 script = ExtResource("1_script")
 nom = "Coup de grâce"
 description = "Saute sur un ennemi à terre."
+effets = 32
+demande = 1
 degats = 160.0
 recul = 0.0
 portee = 0.0
