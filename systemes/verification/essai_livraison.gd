@@ -47,6 +47,9 @@ static func tout(photographe: Node) -> void:
 static func seulement_les_coups(photographe: Node) -> void:
 	photographe.get_window().size = EssaiLotus.LARGE
 	await photographe._images(20)
+	if OS.get_cmdline_user_args().has("rayon"):
+		await _le_blaster(photographe)
+		return
 	await _les_coups(photographe)
 	await _debout(photographe)
 	photographe.get_window().size = EssaiLotus.LARGE
@@ -196,11 +199,18 @@ static func _le_blaster(photographe: Node) -> void:
 	photographe._placer_le_heros(Vector3(-5.0, 0.0, 1.0), Vector3(5.0, 0.0, 0.4))
 	if plasma != null:
 		plasma.gagner_charge(99)
-	await photographe._images(260)
-	photographe._frapper("epee/demi_lune")
-	for i: int in [16, 14, 40, 60]:
+	await photographe._images(200)
+	# (Le rayon part au 3e coup du combo.)
+	photographe.joueur.combat._lancer(load("res://donnees/armes/epee/demi_lune.tres") as Attaque,
+		false, Arme.Partie.COMBO)
+	plasma._tirer_rayon()
+	for i: int in [6, 14, 40, 60, 120]:
 		await photographe._images(i)
 		await PhotosRessenti._photo(photographe, "blaster-%d" % Engine.get_physics_frames())
+	print("ESSAI rayon : zones ", photographe.get_tree().get_nodes_in_group(ZoneElement.GROUPE).size(),
+		", feux ", ZoneElement._feux)
+	await photographe._images(480)
+	print("ESSAI rayon, 10 s après : feux ", ZoneElement._feux, " (attendu 0)")
 
 
 # --- Le héros -----------------------------------------------------------------------------------
