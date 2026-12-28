@@ -60,6 +60,17 @@ static func tout(photographe: Node) -> void:
 		await EssaiRugit.tout(photographe)
 		PhotosRessenti.ecrire_tout()
 		return
+	# « --maudit », « --jet », « --sorts » : le lot du 28/12/2026 (étapes 577 à 583).
+	for option: String in ["--maudit", "--jet", "--sorts"]:
+		if OS.get_cmdline_user_args().has(option):
+			if option == "--maudit":
+				await EssaiMaudit.tout(photographe)
+			elif option == "--jet":
+				await EssaiTenChiJin.tout(photographe)
+			else:
+				await EssaiSorts28.tout(photographe)
+			PhotosRessenti.ecrire_tout()
+			return
 	# « --reglages --scenes » : les scènes des combinaisons en plein combat (étape 575).
 	if OS.get_cmdline_user_args().has("--scenes"):
 		await EssaiScenes.tout(photographe)
