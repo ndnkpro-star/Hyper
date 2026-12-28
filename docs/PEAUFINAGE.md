@@ -649,8 +649,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
     `eau_typhon.gd`.) Il est fait par le programme : un modèle de l'atelier 3D serait plus fin, il faudrait lui commander un dragon tout droit.
   - **Scène des combinaisons** (étape 541) : The Lover joue sa scène à **chaque flèche** : trop souvent ? (la personne le testera ; case « A Chaque
     Fois » de `donnees/combinaisons/the_lover.tres`). La passer d'un toucher de l'écran : possible, pas fait.
-  - **Image coupée sur iPhone** (étapes 542 à 545, 550 et 556) : si ça arrive encore, regarder où (Pause > Options > Image). Le 25/12/2026, avec la
-    mise à jour 143 : « beaucoup plus stable », un quart d'heure jusqu'à l'Échiquier sans coupure ; essais en cours.
+  - ~~**Image coupée sur iPhone**~~ (étapes 542 à 545, 550 et 556) : **réglé**, confirmé par la personne le 28/12/2026 (« ce n'est plus arrivé »). Si ça
+    revenait : Pause > Options > Image > « Copier le rapport ».
   - **Finesse de l'écran** : limitée à 2 en qualité Normale ; les textes sont-ils assez nets ? (sinon qualité Belle, ou `Options.NETTETE`.)
   - **Fouet de l'Osa niv. 2 et 3** : chiffres de Claude (15 % puis 20 %).
   - **Coop** : la flaque, le Foo fighter et la chute des étourdis sont dessinés chez le joueur ; à essayer à plusieurs.

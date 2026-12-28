@@ -2390,7 +2390,7 @@ Les actes : « ACTE II, Le public retient son souffle » sous 2/3 de sa vie, « 
 
 **Cartes, objets, taux** (étape 578)
 - **Agilité** : + 6 % de vitesse d'attaque en plus de la vitesse. **Charge rapide** : après 1 Agilité (Concentration avant).
-- **Objets RARES** (`Objet.rare`) : 4 fois moins de chances de sortir. Pour l'instant : Dernière étincelle et Sangsue.
+- **Objets RARES** (`Objet.rare`) : 4 fois moins de chances de sortir. Dernière étincelle et Sangsue, et rien d'autre pour l'instant (28/12/2026).
 - **Enclume d'Héphaïstos** (feu) : les dégâts de feu vident 50 % plus vite la barre de break des boss de monde. **Lotus des naïades** (eau) : un ennemi
   achevé par la spéciale rend 5 PV.
 - Shopper : 15 % (30 avant). Salle de Midas : deux fois plus rare. Repos des Danaïdes : 40, 50, 60, 70 pièces au 1er soin (20 de plus dans chaque monde).

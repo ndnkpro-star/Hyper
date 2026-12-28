@@ -441,6 +441,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   Résurgence ; Envol refait ; Âme sœur, The Lover, The Loved ; Meurtre de corbeaux, Ten-Chi-Jin ; trois grandes attaques et trois actes pour M le Maudit.
 - [ ] **Le Lac noir** : le 4e monde quand le Cirque est le 3e (étape 576 ; idées et choix à faire : `docs/IDEES_MONDES.md`).
 - [ ] **Menu du maître d'armes** : propositions d'ergonomie du 28/12/2026, à choisir (`docs/IDEES_MENU_ARMES.md`).
+- [ ] **Deux demandes que la personne est en train d'écrire** (28/12/2026) : un **objet actif** (« toutes les 25 secondes », « au-dessus de 100 PV ») et un
+  changement pour **Buddy**. Attendre la suite avant de commencer.
   - [x] Étape 517 : l'expérience à la fin de la salle, ralenti final de 1 s, dégâts à la couleur de l'élément, réglages (Aimant brutal, Pied volant, Ruée d'orage...).
   - [x] Étape 524 : le Coup de grâce se recharge en 2 s.
   - [x] Étape 518 : trois objets (Dernière étincelle, La buveuse, Sillage d'écume) et l'Essence de poursuite refaite.
