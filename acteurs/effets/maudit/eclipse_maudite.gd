@@ -13,6 +13,10 @@ const CHUTE_LUNE: float = 0.3
 ## Une lumière qui va s'éteindre vacille pendant ce temps (s).
 const VACILLE: float = 0.7
 const OR := Color(1.0, 0.9, 0.62)
+## Ce qui reste de la lumière de la salle (l'œil voit un dixième de lumière comme un tiers), et le
+## voile de nuit posé sur le sol : il s'épaissit jusqu'à la chute.
+const NUIT: float = 0.1
+const VOILE := Color(0.07, 0.0, 0.13, 0.0)
 
 static var _cone: GradientTexture2D = null
 
@@ -51,7 +55,7 @@ func _ready() -> void:
 	for lieu in lumieres:
 		_allumer(lieu)
 	assombrie = true
-	ObscuriteSalle.assombrir(self, 0.22, 0.7)
+	ObscuriteSalle.assombrir(self, NUIT, 0.7)
 
 
 func _exit_tree() -> void:
@@ -78,7 +82,7 @@ func _couvrir_le_sol() -> void:
 	sols.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	sols.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	sols.disable_receive_shadows = true
-	sols.albedo_color = Color(0.35, 0.0, 0.32, 0.0)
+	sols.albedo_color = VOILE
 	sols.render_priority = -2
 	for rectangle in Salle.rectangles_du_sol(self):
 		var plan := PlaneMesh.new()
@@ -174,7 +178,8 @@ func _extinction(rang: int) -> float:
 
 func _pendant_l_annonce(ecoule: float) -> void:
 	var part := clampf(ecoule / maxf(delai, 0.01), 0.0, 1.0)
-	sols.albedo_color.a = 0.12 + 0.36 * part + 0.05 * sin(ecoule * lerpf(4.0, 18.0, part))
+	sols.albedo_color.a = 0.3 * minf(ecoule / 0.7, 1.0) + 0.38 * part \
+		+ 0.04 * sin(ecoule * lerpf(4.0, 18.0, part))
 	# La lune grossit, tremble, puis tombe.
 	var chute := clampf((ecoule - (delai - CHUTE_LUNE)) / CHUTE_LUNE, 0.0, 1.0)
 	lune.scale = Vector3.ONE * (0.05 + 0.95 * ease(minf(part * 1.25, 1.0), 0.6))
