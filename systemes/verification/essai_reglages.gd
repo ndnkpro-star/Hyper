@@ -89,7 +89,10 @@ static func tout(photographe: Node) -> void:
 	# « --livraison » et « --portes a / b » : les huit livraisons du 28/12/2026 (étapes 595 à 600).
 	var mots := OS.get_cmdline_user_args()
 	if mots.has("--livraison"):
-		await EssaiLivraison.tout(photographe)
+		if mots.has("coups"):
+			await EssaiLivraison.seulement_les_coups(photographe)
+		else:
+			await EssaiLivraison.tout(photographe)
 		PhotosRessenti.ecrire_tout()
 		return
 	if mots.has("--portes"):

@@ -40,6 +40,21 @@ static func tout(photographe: Node) -> void:
 	await _les_coups(photographe)
 	await _les_malus(photographe)
 	await _les_loups(photographe)
+	await _debout(photographe)
+
+
+# « --livraison coups » : seulement les coups imprégnés, le combat debout, puis le rayon du Blaster.
+static func seulement_les_coups(photographe: Node) -> void:
+	photographe.get_window().size = EssaiLotus.LARGE
+	await photographe._images(20)
+	await _les_coups(photographe)
+	await _debout(photographe)
+	photographe.get_window().size = EssaiLotus.LARGE
+	await photographe._images(20)
+	await _le_blaster(photographe)
+
+
+static func _debout(photographe: Node) -> void:
 	photographe.get_window().size = EssaiReglages.DEBOUT
 	await photographe._images(20)
 	await _un_combat_debout(photographe)
@@ -168,13 +183,17 @@ static func _les_feux(photographe: Node) -> void:
 	await photographe._images(60)
 	print("ESSAI feux, après : zones ", photographe.get_tree().get_nodes_in_group(
 		ZoneElement.GROUPE).size(), ", feux comptés ", ZoneElement._feux, " (attendu 0 et 0)")
-	# La traînée du Blaster.
+
+
+# La traînée de feu du Blaster. (La scène du Plasma joue d'abord : on l'attend.)
+static func _le_blaster(photographe: Node) -> void:
+	await EssaiNouveautes._place(photographe, "epee")
 	photographe._donner("blaster")
 	var plasma := EtatPlasma.de(photographe.joueur)
 	photographe._placer_le_heros(Vector3(-5.0, 0.0, 1.0), Vector3(5.0, 0.0, 0.4))
 	if plasma != null:
 		plasma.gagner_charge(99)
-	await photographe._images(20)
+	await photographe._images(260)
 	photographe._frapper("epee/demi_lune")
 	for i: int in [16, 14, 40, 60]:
 		await photographe._images(i)
@@ -270,6 +289,13 @@ static func _un_coup(photographe: Node, chemin: String, elements: Array) -> void
 
 # Niveau 1 : l'enveloppe ; avec la carte « Maîtrise élémentaire » : le sillage en plus.
 static func _les_coups(photographe: Node) -> void:
+	# Ce que l'essai a pris avant : le Blaster retire le feu de l'arme, The Loved cache le héros.
+	photographe.joueur.elements_retires_de_l_arme.clear()
+	var appel := AppelCompagnon.de(photographe.joueur)
+	if appel != null:
+		if is_instance_valid(appel.compagnon):
+			appel.compagnon.queue_free()
+		appel.queue_free()
 	for niveau: int in [1, 2]:
 		for cas: Array in [["epee", "epee/demi_lune", 5], ["taijutsu", "taijutsu/uppercut_celeste", 4],
 				["jet", "jet/trois_kunai", 4]]:
