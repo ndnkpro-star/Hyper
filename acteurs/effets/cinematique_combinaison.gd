@@ -33,6 +33,10 @@ const CALME_SALLE_FINIE: float = 0.7
 ## Le ralenti du dernier coup, la fête du niveau, les cartes... ne comptent pas dans l'attente
 ## (étape 575 : la scène était perdue à chaque fin de salle) ; mais jamais plus que ça en tout (s).
 const ATTENTE_TOTALE_MAX: float = 30.0
+## Après cette attente (s), on n'attend plus le moment parfait : ni les petits ralentis des coups,
+## ni les techniques intouchables, les pieds au sol (étape 584 : avec le Taijutsu, qui en enchaîne
+## sans arrêt, la scène de The Lover était perdue une fois sur trois).
+const PATIENCE: float = 1.2
 ## Le héros ne peut pas être touché pendant ce temps (s) quand le jeu repart.
 const PROTECTION: float = 1.0
 ## La caméra : deux fois plus près, plus basse de tant de degrés (téléphone debout, écran large).
@@ -169,7 +173,9 @@ func _attendre(reel: float) -> void:
 
 # Un ralenti, des cartes qui vont s'ouvrir, l'entrée d'un boss, un changement de salle...
 func _autre_chose_se_passe() -> bool:
-	if Engine.time_scale < 0.95 or ColereBoss.en_cours or CartePostale.en_cours \
+	var ralenti := Engine.time_scale < 0.95 and (attente_totale < PATIENCE
+		or Time.get_ticks_msec() < Ressenti.fin_ralenti_final)
+	if ralenti or ColereBoss.en_cours or CartePostale.en_cours \
 			or joueur.process_mode == Node.PROCESS_MODE_DISABLED:
 		return true
 	if joueur.experience.reserve > 0.0 and _salle_finie():
@@ -193,8 +199,10 @@ func _salle_finie() -> bool:
 
 # Il a les pieds sur terre, et rien ne le tient (roulade, chute, sort qui le pilote, bond...).
 func _heros_pret() -> bool:
-	if not joueur.peut_agir() or joueur.invulnerable or joueur.combat.en_ombre \
+	if not joueur.peut_agir() or joueur.combat.en_ombre \
 			or joueur.combat.avancee_saut_perilleux() >= 0.0:
+		return false
+	if joueur.invulnerable and (attente_totale < PATIENCE or joueur.roulade.en_cours):
 		return false
 	var technique := joueur.combat.technique
 	return not is_instance_valid(technique) or (technique.hauteur_du_heros() < 0.05

@@ -171,7 +171,7 @@ Une arme à distance : shurikens et kunai lancés dans la direction où l'on reg
 |---|---|---|---|
 | Combo 1 | Deux shurikens | 2 × 3,9 | Deux shurikens en petit éventail |
 | Combo 2 | Trois kunai | 3 × 3,25 | Trois kunai en éventail |
-| Combo 3 | Shuriken géant | 11,7 | Plus lent, **traverse** les ennemis (touche chacun une fois) |
+| ~~Combo 3~~ | ~~Shuriken géant~~ | | **Supprimé** à l'étape 582 (demande du 28/12/2026) : les **Grues de papier** prennent sa place dans le combo de départ |
 | Chargée | Kunai explosif | 40 | Un kunai qui **explose** à l'impact (rayon 2,5 m). Étape 248 : profite de l'**aide à la visée** (tactile), vers l'ennemi le plus proche à portée de tir |
 | Spéciale | Piège à kunai | 45,5 | Posé au sol ; explose (2,6 m) quand un ennemi entre dans son cercle ; recharge 5 s |
 | Spéciale (au choix) | Substitution | 50 | Voir plus bas ; recharge 15 s (10 s avant l'étape 246) |
@@ -892,7 +892,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 🌟 Maîtrise élémentaire (étape 103) | **+15 % de dégâts aux sorts** et aux **effets indirects des éléments** (brûlure et autres dégâts dans le temps, gouttes, orbes, éclats) — **3 fois au plus** depuis l'étape 218 (demande du 06/12/2026 ; avant : sans limite) |
   | 🛡 Peau dure (étape 145, après 3 Vigueur) | **8 % de dégâts subis en moins** (chaque prise réduit ce qui reste : 0,92 × 0,92…) |
   | 🔪 Cadence (étape 145 ; après **3 Agilité** depuis l'étape 218, 5 de l'étape 150 à 217) | coups du **combo 20 % plus rapides** — **une seule fois** (avant l'étape 150 : 10 % cumulables, après 2 Puissance) |
-  | 🧨 Charge rapide (étape 145, après 1 Concentration) | **attaque chargée prête 25 % plus vite** — **une seule fois** |
+  | 🧨 Charge rapide (étape 145, après 1 **Agilité** depuis l'étape 578) | **attaque chargée prête 25 % plus vite** — **une seule fois** |
   | ~~💰 Avarice~~ (étape 145, dès le départ ; **supprimée à l'étape 169**, demande du 03/12/2026) | ~~+25 % d'or ramassé — une seule fois~~ |
   | 💚 Second souffle (étape 146, après 5 Vigueur) | la **1re fois par salle** que la vie passe **sous 30 %**, **+25 PV** — une fois |
   | 🏹 Élan (étape 146, après **5 Agilité** depuis l'étape 218 ; avant : 3) | **après chaque roulade, +15 % de vitesse pendant 2 s** — une fois |
@@ -951,7 +951,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   | 🌿 Souplesse | 👢 Agilité × 3 |
   | 🛡 Peau dure | ❤ Vigueur × 3 |
   | 🔪 Cadence | 👢 Agilité × 3 (étape 218) |
-  | 🧨 Charge rapide | ⏳ Concentration × 1 |
+  | 🧨 Charge rapide | 💨 Agilité × 1 (Concentration avant l'étape 578) |
   | 💚 Second souffle | ❤ Vigueur × 5 |
   | 🏹 Élan | 👢 Agilité × 5 (étape 218) |
   | 🍀 Récupération | ⏳ Concentration × 5 |
@@ -2064,7 +2064,7 @@ héros :
     l'étape 440, **sauf si le boss est étourdi**.
   - **🪙 Le Marché noir (étape 407)** : depuis l'étape 477 (demande du 23/12/2026), il est **uniquement le boss du Cirque des
     cauchemars**, le dernier combat de la partie. **Son duel est retiré** (une salle proposée après 15 salles parfaites, étapes 407 à
-    476), avec son PNJ et ses trois « … ». **12 000 PV** tout rond (ni les + 20 % des boss, ni la difficulté ; ses dégâts, eux,
+    476), avec son PNJ et ses trois « … ». **15 600 PV** (12 000 avant l'étape 577) tout rond (ni les + 20 % des boss, ni la difficulté ; ses dégâts, eux,
     suivent la salle). Il s'énerve à la moitié de ses PV. (Le **marchand** du marché noir, qui vend à 300 or, reste.)
     - **Ouverture** : il lance **Boule de feu niv. 3** (il s'envole, tirs du ciel annoncés au sol). Étape 408 (demande
       du 19/12/2026, « plus théâtral ») : il s'envole **2 fois plus haut** (3,2 m), fait tomber **8 tirs** (3 + 5) et
@@ -2162,7 +2162,7 @@ héros :
       de deux coups (l'épée au départ) n'a pas de 3e coup, comme pour le Siphon et la Médaille.
     - **Parchemin explosif** (son explosion) et **Kunai explosif** : **projettent** à 4 m.
     - **Ruée d'orage** : 1 m plus loin (8 m, 9 m au niveau 3), 20 % plus rapide, projection de fin 5 → **7,5 m**.
-  - **Barre de BREAK des boss (étape 573, demande du 25/12/2026)** : sous la grande barre de vie, une barre **violette** qui vaut **60 % des PV max** du
+  - **Barre de BREAK des boss (étape 573, demande du 25/12/2026)** : sous la grande barre de vie, une barre **violette** qui vaut **40 % des PV max** (étape 577 ; 60 % avant) du
     boss. Tout ce qui le blesse la vide aussi ; les dégâts de **Brûlure** et les attaques **chargées** la vident **2 fois plus** (sa vie, elle, perd
     les dégâts normaux). Vide : « **BREAK !** », le temps ralentit et le boss **tombe par terre**. Choix de Claude :
     - il reste **5 s** à terre (il ne fait plus rien ; on peut le projeter, l'achever ou l'attraper comme un ennemi étourdi) ; pendant ces 5 s, la
@@ -2237,13 +2237,13 @@ héros :
 
 - **Deux mondes à part : l'Horlogerie et le Cirque des cauchemars (étapes 460 à 467, demande du 22/12/2026)**. Choisis par la
   personne parmi 5 thèmes (`docs/IDEES_MONDES.md`). Règles :
-  - **La règle pour y aller (étape 471, demande du 22/12/2026)** : avec **14 salles parfaites** dans la partie (d'affilée ou non),
+  - **REMPLACÉE à l'étape 576** (voir « Lot du 28/12/2026 », à la fin de ce document). Ancienne règle (étape 471, demande du 22/12/2026) : avec **14 salles parfaites** dans la partie (d'affilée ou non),
     le portail du boss du monde en cours mène à **l'Horlogerie**, puis l'Horlogerie mène au **Cirque**.
     - **Le Cirque vaincu, « Partie terminée »** (étape 473, demande du 22/12/2026) : l'écran de fin, avec la prime de victoire. Les
       mondes normaux qui restaient ne viennent plus. Après le boss du Volcan, le passage s'ouvre aussi ;
     - **Le boss du Cirque : le Marché noir** (étape 475, demande du 23/12/2026 : « l'un des boss du monde », d'autres pourront
       s'ajouter). Le vaincre termine la partie. Il apparaît tout seul, comme les autres boss, avec son entrée en scène ;
-      **12 000 PV** (étape 477 ; 7200 avant). Choix de Claude : les **projecteurs restent allumés** dans son arène, avec leur
+      **15 600 PV** (étape 577 ; 12 000 avant). Choix de Claude : les **projecteurs restent allumés** dans son arène, avec leur
       propre règle (voir plus bas) ; à plus de 7 m du héros, il s'approche avant d'agir (3,5 s au plus), pour rester à
       l'écran même sur un téléphone tenu debout ;
     - la salle du boss compte : finie sans être touché, elle peut être la 14e ;
@@ -2264,7 +2264,7 @@ héros :
     pour d'autres boss : le Cerveau de l'usine, le Dragon à ressort, l'Œil du carillon.
   - **Le boss de l'Horlogerie : La Veuve de minuit (étapes 506 à 508, modèle de l'atelier 3D à l'étape 516 ; elle remplace le Banquier du temps).** Une montre à gousset géante devenue
     araignée, 12 pattes, une par heure. Demande de la personne : « intégrer le fait qu'elle possède un cadran sur son dos dans son gameplay ».
-    Gardés de l'ancien combat : la banque, le quart rouge, le contre parfait, la Grande aiguille. 10 000 PV, aucun ennemi appelé. Chiffres réglables.
+    Gardés de l'ancien combat : la banque, le quart rouge, le contre parfait, la Grande aiguille. 13 000 PV (étape 577 ; 10 000 avant), aucun ennemi appelé. Chiffres réglables.
     - **LE CADRAN DE SON DOS commande tout.** Son aiguille **pointe toujours vers le héros** : la patte de cette heure va frapper là. Fermé, il
       la protège (« Bloqué »), mais **chaque coup avance l'heure** (100 dégâts = 1 heure, 2 au plus par coup, 1 pour un éclair) : la patte
       change, et un coup qui s'annonçait sur le héros passe à côté.
@@ -2360,6 +2360,67 @@ héros :
   | La langue (10) puis la morsure (24) | Elle attrape le héros, le ramène et le mord. | De côté, ou **un pion entre les deux** : elle l'avale et le recrache. |
   | Le crachat | Des pions géants en cloche ; un vrai pion sort de chacun (noir, puis blanc). | Garder un pion **blanc** : au tour des blancs, elle l'attend gueule ouverte tout le tour (sinon 2,5 s). |
   | Le livre (colère, à 50 %) | Au centre, ouverte à plat, une page géante s'abat sur une moitié du sol, puis sur l'autre (34). Point faible offert (× 2). | Changer de côté entre les deux pages. |
+
+### Lot du 28/12/2026 (étapes 576 à 583, demandes de la personne)
+« Choix de Claude » = à valider ou à régler en jouant.
+
+**L'enchaînement des mondes** (étape 576). Une partie = **4 mondes**, dans l'ordre Ruines, Glacier, Crypte (ou l'Échiquier), Volcan ; le 4e fini, la
+partie est terminée. Deux exploits changent le monde **suivant**, qui prend la place de celui qui était prévu :
+
+| Exploit | Effet |
+|---|---|
+| Le boss du **2e** monde vaincu en moins de **90 s** (choix de Claude ; `Partie.temps_boss_pour_l_horlogerie`) | le **3e** monde est l'**Horlogerie** |
+| **10 salles parfaites** dans la partie, d'affilée ou non | le prochain monde est le **Cirque** |
+| Les deux à la fois | l'Horlogerie, puis le Cirque |
+| Le Cirque en 3e monde | le 4e est le **Lac noir** ; tant que ce monde n'existe pas : le Volcan |
+
+**Les boss** (étape 577). PV des boss de monde **+ 30 %** ; barre de break à **40 %** des PV ; à terre **4 s** (5 avant). Chaque coup reçu pendant qu'il est
+brisé ou étourdi ajoute **0,1 s** (2 s de plus au maximum : choix de Claude). Un boss à terre est projeté **2 fois plus loin**. M le Maudit : **+ 50 %** de PV.
+
+**M le Maudit : trois grandes attaques, trois actes** (étape 583 ; « difficile, des attaques démentielles et très théâtrales »).
+
+| Attaque | Ce qui se passe | La réponse du héros |
+|---|---|---|
+| **Le Festin** (« À table ! ») | 6, 8 puis 10 gueules jaillissent sous le héros (17 chacune) ; une sur deux là où il VA. La dernière est géante. | Zigzaguer. Attirer la géante sur M : il est **mordu** (− 4 % de sa vie, groggy 2,5 s). |
+| **Le Bal des faux** (« Dansez ! ») | Il disparaît ; 5, 7 puis 9 fantômes traversent la salle en fauchant leur couloir (16). Au 3e acte, par deux, en croix. Le dernier, c'est lui. | Sortir des couloirs ; après le dernier, il est **essoufflé** 2,4 s. |
+| **L'Éclipse** (« Que la nuit tombe ! ») | La salle s'éteint, une lune noire grossit ; 3 ou 4 ronds de lumière meurent un par un. Puis elle tombe partout (36). | Être dans le **dernier** rond. L'étourdir ou le briser arrête l'éclipse. |
+
+Les actes : « ACTE II, Le public retient son souffle » sous 2/3 de sa vie, « ACTE III, Personne ne quitte la salle » sous 1/3. Chacun s'ouvre sur une
+éclipse, et tout s'accélère. L'Éclipse épargne les alliés du héros.
+
+**Cartes, objets, taux** (étape 578)
+- **Agilité** : + 6 % de vitesse d'attaque en plus de la vitesse. **Charge rapide** : après 1 Agilité (Concentration avant).
+- **Objets RARES** (`Objet.rare`) : 4 fois moins de chances de sortir. Pour l'instant : Dernière étincelle et Sangsue.
+- **Enclume d'Héphaïstos** (feu) : les dégâts de feu vident 50 % plus vite la barre de break des boss de monde. **Lotus des naïades** (eau) : un ennemi
+  achevé par la spéciale rend 5 PV.
+- Shopper : 15 % (30 avant). Salle de Midas : deux fois plus rare. Repos des Danaïdes : 40, 50, 60, 70 pièces au 1er soin (20 de plus dans chaque monde).
+  Loterie : un lot de 300 Essence. Le mot « Bloqué » est plus gros.
+
+**Les sorts** (étapes 579 et 580)
+
+| Sort | Ce qui change |
+|---|---|
+| 🔥 **Embrasement** | Vide 2 fois plus vite la barre de break. Niv. 2 : 1 PV rendu par Brûlure consumée (le niv. 3 le garde : choix de Claude). Niv. 3 : 90 à 900 dégâts (+ 50 %, écrits sur la carte) et un sol en feu 2 fois plus large que la cible, 4 s. |
+| 🌩 **Surcharge** | Vitesse d'attaque divisée par 2 (+ 15, 20, 25 %) ; 5, 6, 7 s ; recharge + 2 s (18 s) ; plus de prolongation par ennemi vaincu. Niv. 3 : **intangible** pendant les combos d'arme. |
+| 🌪 **Tempête de fuego** | Chaque dégât met **en l'air**. Tempête 2 : Feu 9 **et** Vent 9 ; traînée de feu 2 fois plus large. |
+| 💧 **Résurgence** | En flaque : 30 % plus vite, et **sous les murs**. Niv. 2 : une gueule d'eau **mord** l'ennemi au-dessus (40 ; niv. 3 : 80). |
+| 💨 **Envol** | Refait : un saut de **10 m** par-dessus les murs, en tourbillonnant ; 3 coups de pied de 30 ; **× 3** sur un ennemi à terre ou en l'air. Niv. 2 : 45, sur 3 m. Niv. 3 : deux sauts, le dernier coup met en l'air (niveaux inventés par Claude). |
+
+**Les invocations** (étape 581)
+- **Âme sœur** : portée + 50 % ; **indépendante** : elle choisit ses ennemis, les boss d'abord, et ne rejoint le héros que quand il n'y a plus personne.
+- **The Lover** : la flèche fait **tomber** les ennemis, même les boss, et passe les boucliers sauf ceux des boss. Son prix : la moitié des PV du moment
+  (ne tue pas, ne casse pas une salle parfaite : choix de Claude).
+- **The Loved** : la provocation devient un **charme** (16 m : vitesse ÷ 2, les ennemis viennent à lui) ; il **court là où il y a le plus d'ennemis** ; à sa
+  mort, la scène de l'Ébullition puis une **explosion** de 3 × les PV max du héros sur 6 m. (La demande disait « the lover » pour courir au milieu des
+  ennemis : compris comme The Loved, celui qui les attire.) Un boss charmé ralentit et le vise, sans marcher vers lui.
+- Les compagnons viennent aussi quand on **relance** un sort (Âme sœur, Rouquine, Résurgence).
+
+**Les armes** (étape 582)
+- **Meurtre de corbeaux** (jet, 400 utilisations) : 3 corbeaux à gauche, 3 à droite, 0,6 s d'attente, puis ils se croisent sur l'ennemi : 6 × 12 ; le sol est
+  tranché en dés de pierre ; à terre.
+- **Ten-Chi-Jin** (jet, 500 utilisations ; nom de Claude : « ciel, terre, homme ») : en l'air, kunai explosif (40, projette) ; à terre, sabre géant (90, tout
+  ce qui est devant) ; debout, shuriken de 2 m qui roule, agrippe et monte (30, puis 4 × 10).
+- **Poing-canon** : se charge 0,5 s (une boule d'énergie grossit dans le poing).
 
 ---
 

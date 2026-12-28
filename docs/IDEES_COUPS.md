@@ -21,7 +21,7 @@ spéciale achève : l'ennemi est toujours en mouvement.
 | **B.** Poing-canon, Bicyclette, Retourné | Poursuite lunaire | 94 % | 21 m |
 | **C.** Uppercut céleste, Retourné, Poing-canon | Poursuite lunaire | 95 % | 14 m |
 | **D.** Retourné, Pied volant, Poing-canon | Poursuite lunaire | 92 % | 17 m |
-| Arme de jet de départ : Deux shurikens, Trois kunai, Shuriken géant | Kunai explosif | 49 % | 6 m |
+| Arme de jet de départ, avant l'étape 582 : Deux shurikens, Trois kunai, Shuriken géant (supprimé) | Kunai explosif | 49 % | 6 m |
 | Arme de jet, le meilleur trouvé : Parchemin, Toupie, Danse des ombres | Kunai explosif | 60 % | 4 m |
 | **Après les étapes 563 à 565** : arme de jet, Shuriken explosif (nouveau), Toupie, Danse des ombres | Kunai explosif | **86 %** | 17 m |
 | **Après les étapes 563 à 565** : Taijutsu, Retourné, **Rush**, Uppercut céleste | Lotus | **94 %** | 10 m |

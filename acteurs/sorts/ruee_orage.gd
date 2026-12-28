@@ -70,7 +70,7 @@ var boule: MeshInstance3D = null
 # L'ennemi attrapé (traîné, puis projeté), ou null.
 var prise: Ennemi = null
 # Jusqu'où (m depuis le départ) l'ennemi traîné peut aller avant le mur.
-var place_libre: float = INF
+var distance_libre: float = INF
 var avant_silhouette: float = 0.0
 
 
@@ -141,7 +141,7 @@ func _point_d_arrivee() -> Vector3:
 			var point: Vector3 = choc["position"]
 			var jusqu_au_mur := Vector2(point.x - depart.x, point.z - depart.z).length()
 			jusqu_ou = maxf(jusqu_au_mur - MARGE_MUR, 0.0)
-			place_libre = maxf(jusqu_au_mur - MARGE_PRISE, 0.0)
+			distance_libre = maxf(jusqu_au_mur - MARGE_PRISE, 0.0)
 			break
 		exclus.append(choc["rid"])
 	var fin := depart + direction * jusqu_ou
@@ -200,7 +200,7 @@ func _trainer_la_prise() -> void:
 		return
 	var parcouru := depart.distance_to(Vector3(joueur.global_position.x, depart.y,
 		joueur.global_position.z))
-	var place := depart + direction * minf(parcouru + DISTANCE_PRISE, place_libre)
+	var place := depart + direction * minf(parcouru + DISTANCE_PRISE, distance_libre)
 	prise.global_position = Vector3(place.x, prise.global_position.y, place.z)
 	prise.velocity = Vector3.ZERO
 	prise.recul = Vector3.ZERO

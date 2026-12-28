@@ -436,6 +436,11 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   **Tambour de Raijin**, Rouquine (carré du temps restant, sphères rouges), nouveau coup **Charge du tigre** (`docs/ANIMATIONS_TIGRE.md`) et
   **barre de break** des boss.
 - [x] **Étape 574 (25/12/2026)** : le geste de la Charge du tigre et son tigre bleu qui rugit, livrés par l'atelier 3D.
+- [x] **Étapes 575 à 583 (28/12/2026)** : scènes des combinaisons qui se voient en partie ; ordre des mondes et passages secrets (boss du 2e monde en
+  moins de 90 s, 10 salles parfaites) ; boss plus solides, break plus court ; 2 objets et les objets rares ; Embrasement, Surcharge, Tempête de fuego,
+  Résurgence ; Envol refait ; Âme sœur, The Lover, The Loved ; Meurtre de corbeaux, Ten-Chi-Jin ; trois grandes attaques et trois actes pour M le Maudit.
+- [ ] **Le Lac noir** : le 4e monde quand le Cirque est le 3e (étape 576 ; idées et choix à faire : `docs/IDEES_MONDES.md`).
+- [ ] **Menu du maître d'armes** : propositions d'ergonomie du 28/12/2026, à choisir (`docs/IDEES_MENU_ARMES.md`).
   - [x] Étape 517 : l'expérience à la fin de la salle, ralenti final de 1 s, dégâts à la couleur de l'élément, réglages (Aimant brutal, Pied volant, Ruée d'orage...).
   - [x] Étape 524 : le Coup de grâce se recharge en 2 s.
   - [x] Étape 518 : trois objets (Dernière étincelle, La buveuse, Sillage d'écume) et l'Essence de poursuite refaite.

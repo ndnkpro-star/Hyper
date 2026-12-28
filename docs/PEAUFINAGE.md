@@ -495,6 +495,16 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   bouge pas). En coop, les coéquipiers voient l'ennemi normal, pas la grenouille.
 - **Courbe d'expérience (étape 299)** : +19 % par niveau après le 13 pour finir vers le niveau 24 (estimation de
   Claude d'après l'expérience des salles) : à vérifier sur de vraies parties.
+- **Lot du 28/12/2026 (étapes 576 à 583)**, chiffres de Claude à régler en jouant :
+  - **90 s** pour battre le boss du 2e monde : ses PV viennent de monter de 30 % ; est-ce faisable ? trop facile avec un gros sort ?
+  - **M le Maudit** : le Festin, le Bal et l'Éclipse montent avec la salle comme tous les dégâts ; assez difficile, ou injuste sur un petit écran ?
+    L'Éclipse est-elle lisible avec la luminosité du téléphone ? Son morceau d'atelier possible : sa faux et ses fantômes.
+  - **Surcharge niv. 3** : intangible pendant tous les combos, avec l'arme de jet on peut attaquer de loin sans arrêt : trop fort ?
+  - **Envol** : 3 × 30 × 3 = 270 dégâts sur un ennemi à terre, toutes les 8 s.
+  - **Flèche de The Lover** : la moitié des PV à chaque flèche ; il n'attend pas ton accord. Faut-il un moyen de la refuser ?
+  - **Explosion de The Loved** : 3 × les PV max ; avec beaucoup de Vigueur, elle vide une salle entière.
+  - **Meurtre de corbeaux, Ten-Chi-Jin** : gestes provisoires, commandés à l'atelier (`docs/ANIMATIONS_CORBEAUX.md`).
+  - **Coop** : le sabre géant du Ten-Chi-Jin et la ligne qui coupe l'écran ne se voient que chez celui qui frappe.
 - **Sol chargé de Kirin 2 (étape 300)** : durée de 5 s choisie par Claude ; le statut n'agit que sur les coups qui
   portent la foudre (les dégâts du statut « charge de foudre » eux-mêmes ne sont pas augmentés).
 - **Coups qui portent (étape 401)** : réglages à revoir en jouant (angle du recul 0,3 rad, glissade 0,18 m,
@@ -598,9 +608,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
     celui de l'Horlogerie peut jouer avec le ressort à remonter et les tapis roulants, celui du Cirque avec les projecteurs et la Vedette.
     Ensuite : une commande à l'atelier 3D, puis `mini_boss` dans `donnees/mondes/horlogerie.tres` et `cirque.tres`, la salle d'essai et le Lexique.
   - **Difficulté** : × 1,5 pour les PV et l'expérience, ou celle du monde le plus dur déjà traversé (étape 471). À vérifier en
-    jouant : les dégâts des ennemis montent à chaque salle. Si le passage s'ouvre après le Glacier, la partie n'a que
-    4 mondes (étape 473 : ni Crypte ni Volcan), mais la même prime de victoire : à garder ou à changer ?
-  - **Le Marché noir, boss du Cirque (étapes 475 et 477)** : 12 000 PV. Foudroiement de Kirin à 300 dégâts : un héros qui a 300 PV
+    jouant : les dégâts des ennemis montent à chaque salle. (Étape 576 : une partie fait toujours 4 mondes.)
+  - **Le Marché noir, boss du Cirque (étapes 475 et 477)** : 15 600 PV (étape 577). Foudroiement de Kirin à 300 dégâts : un héros qui a 300 PV
     ou moins en meurt encore ; la personne garde ce réglage (23/12/2026). 3000 dégâts en 10 s pour le break : faisable
     avec chaque arme ? Les projecteurs restent allumés pendant le combat : encore lisible avec ses propres effets ?
   - **La Veuve de minuit (étapes 506 à 508)**, à régler en jouant : 100 dégâts bloqués = 1 heure, est-ce trop rapide avec un héros très
@@ -610,7 +619,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   - **La Vedette (étape 476)** : + 30 % pendant 30 s, c'est assez fort ? Avec beaucoup d'ennemis, le héros est rarement choisi
     (1 chance sur 7 contre 6 ennemis). Une Vedette vaincue laisse tout le monde sans bonus jusqu'au tirage suivant : garder,
     ou refaire un tirage tout de suite ? Le temps et le nombre de projecteurs : `donnees/mondes/regle_projecteurs.tres`.
-  - **14 salles parfaites** : le nombre se règle dans `niveaux/partie.tscn`, nœud Partie (« Salles Parfaites Pour Mondes A Part »).
+  - **10 salles parfaites** et **90 s** contre le boss du 2e monde : les deux nombres se règlent dans `niveaux/partie.tscn`, nœud Partie (étape 576).
   - **Formes provisoires** des décors : remplacées par l'atelier 3D (étape 496) ; elles restent en secours si un fichier manque.
   - **Couteaux plantés** (étape 497) : agrandis d'un quart pour bien se voir. **Lueur des projectiles** : 45 % (`matiere_projectiles.tres`).
   - **Coop** : ces mondes ne sont pas prêts pour la coop (tapis, projecteurs, ressorts, copies de l'Illusionniste...).
