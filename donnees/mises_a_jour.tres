@@ -1350,7 +1350,7 @@ resume = "• ÉNERGIE : une barre verte de 300 sous ta vie. Une roulade coûte 
 script = ExtResource("2_mise_a_jour")
 numero = 155
 date = "28/12/2026"
-resume = "• Chaque BOSS a sa porte : 14 grandes portes, au milieu du mur. Elle te dit lequel t'attend
+resume = "• Chaque BOSS a sa porte : 13 grandes portes, au milieu du mur. Elle te dit lequel t'attend
 • Les zones au sol (tes coups, les ennemis, les boss) sont en trait de lumière : quand le front touche le bord, le coup part
 • Tes coups montrent leur élément : flammes, éclairs, eau ou vent autour de la lame, du poing, du pied ou du projectile. Avec Maîtrise élémentaire, un sillage en plus
 • Un ennemi brûlé, électrisé, mouillé ou en l'air le montre sur son corps, de plus en plus à chaque charge

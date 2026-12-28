@@ -2464,8 +2464,8 @@ Les actes : « ACTE II, Le public retient son souffle » sous 2/3 de sa vie, « 
 - **Poing-canon** : se charge 0,5 s (une boule d'énergie grossit dans le poing).
 
 ### Ce qui se VOIT (étapes 595 à 599, demandes de la personne à l'atelier 3D, « Tout est validé » le 28/12/2026)
-- **Une porte par boss** : 14 portes à son image (la Veuve en a deux). Le boss est tiré quand la porte s'ouvre : elle dit donc la vérité. Une seule porte,
-  au milieu du mur. Une 15e est prête pour un 2e boss du Cirque (`porte_dernier_acte`).
+- **Une porte par boss** : 13 portes à son image (12 boss ; la Veuve en a deux). Le boss est tiré quand la porte s'ouvre : elle dit donc la vérité. Une seule porte,
+  au milieu du mur. Une 14e est prête pour un 2e boss du Cirque (`porte_dernier_acte`).
 - **Zones au sol en trait de lumière** : un liseré net, et un front qui avance ; quand il touche le bord, le coup part. Mêmes formes et mêmes durées.
 - **Coups imprégnés d'un élément** : niveau 1, l'élément s'enroule autour de ce qui frappe ; niveau 2 et plus, il laisse aussi un sillage. Ce qui fait
   monter le niveau : la carte **Maîtrise élémentaire** (choix de Claude, à confirmer). Deux éléments au plus.
