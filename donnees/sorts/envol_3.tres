@@ -9,15 +9,16 @@
 [sub_resource type="Resource" id="Resource_attaque"]
 script = ExtResource("2_attaque")
 nom = "Envol"
-degats = 60.0
-recul = 4.0
+degats = 45.0
+recul = 1.5
+facteur_ressenti = 0.5
 elements = Array[ExtResource("3_element")]([ExtResource("4_element")])
 couleur = Color(0.7, 1, 0.85, 1)
 
 [resource]
 script = ExtResource("1_sort")
 nom = "Envol"
-description = "Deux bonds d'affilée (10 m), intouchable ; à chaque atterrissage, une onde de vent (5 m) : 60 dégâts et un grand recul."
+description = "Deux sauts tourbillonnants (10 m) : 3 coups de pied de 45 dégâts, × 3 à terre ou en l'air. Le dernier coup de pied met en l'air."
 couleur = Color(0.7, 1, 0.85, 1)
 icone = "💨"
 attaque = SubResource("Resource_attaque")
@@ -25,4 +26,4 @@ recharge = 8.0
 scene_effet = ExtResource("5_effet")
 utilisations = 2
 niveau = 3
-description_amelioration = "Deux bonds d'affilée (2 utilisations)."
+description_amelioration = "Deux sauts d'affilée, et le dernier coup de pied met en l'air : le saut suivant frappe 3 fois plus fort."

@@ -208,7 +208,7 @@ func _animer(_delta: float) -> void:
 func finir(en_jeu: bool) -> void:
 	if is_instance_valid(joueur):
 		if en_jeu:
-			joueur.global_position = _place_libre(joueur.global_position)
+			joueur.global_position = source.place_libre(joueur.global_position)
 			joueur.reset_physics_interpolation()
 			EffetPonctuel.creer(Resurgence.SCENE_ECLABOUSSURE, source.lieu_des_effets(),
 				joueur.global_position, 1.6, Resurgence.COULEUR)
@@ -217,21 +217,6 @@ func finir(en_jeu: bool) -> void:
 		joueur.collision_mask = masque_avant
 		_montrer_le_heros(true)
 	queue_free()
-
-
-# Deux corps au même endroit se repoussent très fort : on ressort à côté des ennemis.
-func _place_libre(depart: Vector3) -> Vector3:
-	for ecart: float in [0.0, 0.7, 1.3, 1.9]:
-		for i in 8:
-			var angle := joueur.rotation.y + TAU * i / 8.0
-			var point := depart + Vector3(sin(angle), 0.0, cos(angle)) * ecart
-			var sol := source.au_sol(point)
-			point = Vector3(sol.x, depart.y, sol.z)
-			if source.ennemis_autour(point, 0.45).is_empty():
-				return point
-			if ecart <= 0.0:
-				break
-	return depart
 
 
 func _montrer_le_heros(oui: bool) -> void:

@@ -10,15 +10,16 @@
 [sub_resource type="Resource" id="Resource_attaque"]
 script = ExtResource("2_attaque")
 nom = "Envol"
-degats = 40.0
-recul = 4.0
+degats = 30.0
+recul = 1.5
+facteur_ressenti = 0.5
 elements = Array[ExtResource("3_element")]([ExtResource("4_element")])
 couleur = Color(0.7, 1, 0.85, 1)
 
 [resource]
 script = ExtResource("1_sort")
 nom = "Envol"
-description = "Un bond de 8 m par-dessus ennemis et obstacles, intouchable ; à l'atterrissage, une onde de vent (4 m) : 40 dégâts et un grand recul."
+description = "Tu sautes et tourbillonnes sur 10 m, par-dessus les murs, intouchable : 3 coups de pied de 30 dégâts. × 3 sur un ennemi à terre ou en l'air."
 couleur = Color(0.7, 1, 0.85, 1)
 icone = "💨"
 attaque = SubResource("Resource_attaque")

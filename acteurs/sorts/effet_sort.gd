@@ -62,6 +62,11 @@ func hauteur_du_heros() -> float:
 	return 0.0
 
 
+# Le héros piloté tourne comme une toupie (radians ; TAU = un tour complet). 0 = droit.
+func vrille_du_heros() -> float:
+	return 0.0
+
+
 # Prend le héros en main (Joueur.pilote) : il ne marche plus, ne peut plus agir, rien ne le
 # touche, jusqu'à lacher_le_heros() (ou la fin de l'effet).
 func piloter_le_heros() -> void:
@@ -132,6 +137,22 @@ func au_sol(point: Vector3) -> Vector3:
 	if NavigationServer3D.map_get_regions(carte).is_empty():
 		return point
 	return NavigationServer3D.map_get_closest_point(carte, point)
+
+
+# Là où le héros peut reprendre pied : ce point, ou le plus proche où aucun ennemi ne le gêne (deux
+# corps au même endroit se repoussent très fort), sur le sol où l'on peut marcher.
+func place_libre(depart: Vector3) -> Vector3:
+	for ecart: float in [0.0, 0.7, 1.3, 1.9]:
+		for i in 8:
+			var angle := joueur.rotation.y + TAU * i / 8.0
+			var point := depart + Vector3(sin(angle), 0.0, cos(angle)) * ecart
+			var sol := au_sol(point)
+			point = Vector3(sol.x, depart.y, sol.z)
+			if ennemis_autour(point, 0.45).is_empty():
+				return point
+			if ecart <= 0.0:
+				break
+	return depart
 
 
 # Le nœud où poser les effets visuels (la salle, là où est le joueur).

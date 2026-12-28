@@ -4,5 +4,4 @@
 
 [node name="Envol" type="Node3D"]
 script = ExtResource("1_script")
-distance = 10.0
-rayon_onde = 5.0
+rayon_coup = 3.0

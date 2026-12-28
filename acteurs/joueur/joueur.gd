@@ -704,7 +704,7 @@ func _animer_modele(delta: float, teinte: Color) -> void:
 	# (un bond du Taijutsu, étape 417).
 	var levee_pilote := pilote.hauteur_du_heros() if is_instance_valid(pilote) else 0.0
 	var tour := 0.0
-	var vrille := 0.0
+	var vrille := pilote.vrille_du_heros() if is_instance_valid(pilote) else 0.0
 	if is_instance_valid(combat.technique):
 		levee_pilote = maxf(levee_pilote, combat.technique.hauteur_du_heros())
 		# (Un salto : sauf si l'animation de l'atelier 3D le fait déjà.)
