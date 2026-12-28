@@ -19,6 +19,10 @@ extends TechniqueCoup
 @export var inclinaison: float = 40.0
 
 
+func dessine_sa_trace() -> bool:
+	return true
+
+
 func frapper() -> void:
 	tracer_devant()
 
