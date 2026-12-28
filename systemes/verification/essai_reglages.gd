@@ -60,6 +60,11 @@ static func tout(photographe: Node) -> void:
 		await EssaiRugit.tout(photographe)
 		PhotosRessenti.ecrire_tout()
 		return
+	# « --reglages --scenes » : les scènes des combinaisons en plein combat (étape 575).
+	if OS.get_cmdline_user_args().has("--scenes"):
+		await EssaiScenes.tout(photographe)
+		PhotosRessenti.ecrire_tout()
+		return
 	# « --reglages --lotus » : le lot du 25/12/2026 (étapes 551 à 555).
 	if OS.get_cmdline_user_args().has("--lotus"):
 		await EssaiLotus.tout(photographe)
