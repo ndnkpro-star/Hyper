@@ -579,6 +579,10 @@ func _poser_effet(nom: String, taille: float, lieu: Vector3) -> void:
 		lieu += Vector3.UP * (0.95 if _debout() else 0.6)
 	var effet := EffetPonctuel.creer(modele, scene, Vector3(lieu.x, maxf(lieu.y, 0.0), lieu.z),
 		taille, teinte)
+	var fumee := effet.get_node_or_null("Fumee") as Node3D if effet != null else null
+	if nom == "impact_etoile" and fumee != null:
+		# (Sa fumée sombre, vue de côté sur ce fond de nuit, ferait un trou noir.)
+		fumee.visible = false
 	if effet is EffetAtelier:
 		# (Les effets de l'atelier 3D regardent vers +Z.)
 		effet.rotation.y = PI * 0.5 * sens
