@@ -8,6 +8,7 @@
 [ext_resource type="Resource" uid="uid://cqt0dd4q08qni" path="res://donnees/statuts/entrave.tres" id="6_entrave"]
 [ext_resource type="PackedScene" uid="uid://r0sy5sktcanu" path="res://acteurs/projectiles/boule_maudite.tscn" id="7_boule"]
 [ext_resource type="Resource" uid="uid://c77bm8l6l0eja" path="res://donnees/modeles/maudit.tres" id="95_modele"]
+[ext_resource type="Resource" uid="uid://dq7jmdpsjy60w" path="res://donnees/statuts/groggy.tres" id="96_groggy"]
 
 [sub_resource type="Resource" id="Attaque_zones"]
 script = ExtResource("3_attaque")
@@ -59,6 +60,51 @@ portee_projectile = 20.0
 elements = Array[ExtResource("4_element")]([ExtResource("5_malediction")])
 couleur = Color(0.6, 0.2, 1, 1)
 
+[sub_resource type="Resource" id="Attaque_festin"]
+script = ExtResource("3_attaque")
+nom = "Le Festin"
+degats = 17.0
+recul = 3.0
+portee = 1.5
+angle = 360.0
+duree_preparation = 0.7
+duree_active = 9.0
+duree_recuperation = 1.3
+avancee = 0.0
+elements = Array[ExtResource("4_element")]([ExtResource("5_malediction")])
+couleur = Color(0.85, 0.12, 0.38, 1)
+geste = 7
+
+[sub_resource type="Resource" id="Attaque_bal"]
+script = ExtResource("3_attaque")
+nom = "Le Bal des faux"
+degats = 16.0
+recul = 6.0
+portee = 1.5
+angle = 360.0
+duree_preparation = 0.6
+duree_active = 12.0
+duree_recuperation = 2.4
+avancee = 0.0
+elements = Array[ExtResource("4_element")]([ExtResource("5_malediction")])
+couleur = Color(0.95, 0.16, 0.42, 1)
+geste = 7
+
+[sub_resource type="Resource" id="Attaque_eclipse"]
+script = ExtResource("3_attaque")
+nom = "L'Éclipse"
+degats = 36.0
+recul = 9.0
+portee = 1.5
+angle = 360.0
+duree_preparation = 0.6
+duree_active = 5.6
+duree_recuperation = 1.6
+avancee = 0.0
+elements = Array[ExtResource("4_element")]([ExtResource("5_malediction")])
+couleur = Color(0.6, 0.1, 0.75, 1)
+geste = 7
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_maudit"]
 radius = 0.7
 height = 2.8
@@ -84,6 +130,10 @@ statut_ralenti = ExtResource("6_entrave")
 attaque_rayon = SubResource("Attaque_rayon")
 attaque_teleportation = SubResource("Attaque_teleportation")
 attaque_boule = SubResource("Attaque_boule")
+attaque_festin = SubResource("Attaque_festin")
+statut_groggy = ExtResource("96_groggy")
+attaque_bal = SubResource("Attaque_bal")
+attaque_eclipse = SubResource("Attaque_eclipse")
 teleportations_max = 8
 intervalle_teleportations = 0.6
 nom_bestiaire = "M le Maudit"
