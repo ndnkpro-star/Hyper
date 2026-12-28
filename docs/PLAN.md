@@ -446,7 +446,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - [x] **Étapes 590 à 594 (28/12/2026)** : effets réparés de l'atelier ; Talon d'Achille, Enclume rare, Coup de grâce seulement à terre ; ennemis
   protégés que rien ne fait tomber ; pylônes, traits de runes et court-circuit de l'Écho des Ruines (commande : `docs/MODELES_ECHO_RUINES.md`) ;
   **énergie** du héros et léthargie.
-- [ ] **Deux salles d'événement de plus** (demande du 28/12/2026) : idées proposées, la personne choisit.
+- [ ] **Deux salles d'événement de plus** (demande du 28/12/2026) : idées dans `docs/IDEES_SALLES.md`, la personne choisit.
 - [ ] **Deux demandes que la personne est en train d'écrire** (28/12/2026) : un **objet actif** (« toutes les 25 secondes », « au-dessus de 100 PV ») et un
   changement pour **Buddy**. Attendre la suite avant de commencer.
   - [x] Étape 517 : l'expérience à la fin de la salle, ralenti final de 1 s, dégâts à la couleur de l'élément, réglages (Aimant brutal, Pied volant, Ruée d'orage...).
