@@ -175,6 +175,16 @@ enroulent autour du héros. Son `.import` est sans LOD ni compression : les shad
 - `effets/sorts/tigre_rugit.glb` : la tête du tigre bleu qui rugit (`Rugit`, 0,70 s, 54 petites formes, sans texture), jouée par
   `acteurs/effets/sorts/tigre_rugit.tscn`. Ne pas toucher au `cull_mode` de ses matériaux `halo_*` (un liseré dont on ne voit que l'arrière).
 
+## Les huit livraisons de l'atelier 3D du 28/12/2026 (étapes 595 à 599)
+Tout est fait dans l'atelier, sauf le squelette et les animations des loups (CC BY 4.0, voir `creatures/LICENCE_loup.txt`).
+- `decors/portes_boss.glb` : une pièce par boss, `porte_` + le nom du fichier de sa scène (`PorteMonde.du_boss`). Parties `Grille` (se lève), `Lueur`, `Lave`.
+- `effets/sorts/` : `aspiration`, `feu_petit` / `feu_moyen` / `feu_grand` (Naissance, Brule, Fin), `bracelets` (Surcharge), `balayage`, `etoiles_depart` /
+  `_trajet` / `_arrivee` (Poursuite lunaire), `grand_coeur` (The Loved), `corbeau_tranchant`, `shuriken_roue`.
+- `animations/jet.glb` : + `Jet_Corbeaux`, `Jet_Ciel`, `Jet_Roue`, `Jet_Sabre`, `Envol_Tourbillon`.
+- `creatures/` : `loup_rayures.glb` et `loup_alpha_rayures.glb` (Glacier ; `loup.glb` reste pour le Molosse de lave), `faux_maudite.glb` (M le Maudit et ses
+  fantômes ; dans sa main : `faux_en_main.tscn`).
+- À côté de leur script, et non ici : `acteurs/effets/coups_elementaires/elements_coups.glb` et `acteurs/effets/malus/malus.glb`.
+
 ## Livraison de l'atelier 3D du 28/12/2026 (étape 590)
 - 21 effets relivrés RÉPARÉS (mêmes formes, mêmes animations, mêmes durées) dans `effets/sorts/` et `effets/onde_tranchante/` : chaque forme `<nom>` est
   maintenant rangée dans un nœud vide `<nom>_pose` (sa place et son orientation), ce qui évite des formes déformées. Rien à changer dans le jeu.

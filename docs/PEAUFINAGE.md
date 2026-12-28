@@ -503,8 +503,12 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   - **Envol** : 3 × 30 × 3 = 270 dégâts sur un ennemi à terre, toutes les 8 s.
   - **Flèche de The Lover** : la moitié des PV à chaque flèche ; il n'attend pas ton accord. Faut-il un moyen de la refuser ?
   - **Explosion de The Loved** : 3 × les PV max ; avec beaucoup de Vigueur, elle vide une salle entière.
-  - **Meurtre de corbeaux, Ten-Chi-Jin** : gestes provisoires, commandés à l'atelier (`docs/ANIMATIONS_CORBEAUX.md`).
   - **Coop** : le sabre géant du Ten-Chi-Jin et la ligne qui coupe l'écran ne se voient que chez celui qui frappe.
+- **Livraison du 28/12/2026 (étapes 595 à 599)** :
+  - **Textes des malus** (« Brûlure 4/10 ») : l'effet sur le corps suffit-il, ou faut-il garder le texte ?
+  - **Niveau 2 des coups imprégnés** : si c'est trop avec la trace de la lame, cacher la trace quand le coup a un élément.
+  - **Coop** : les coéquipiers n'ont pas l'élément sur leurs coups (`CoupsElementaires` a besoin du nœud `Combat`).
+  - **Roue du Ten-Chi-Jin** : vue de face ou de dos, on ne voit que sa tranche.
 - **Sol chargé de Kirin 2 (étape 300)** : durée de 5 s choisie par Claude ; le statut n'agit que sur les coups qui
   portent la foudre (les dégâts du statut « charge de foudre » eux-mêmes ne sont pas augmentés).
 - **Coups qui portent (étape 401)** : réglages à revoir en jouant (angle du recul 0,3 rad, glissade 0,18 m,

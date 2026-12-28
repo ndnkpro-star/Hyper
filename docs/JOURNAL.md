@@ -8573,3 +8573,28 @@ coup 3 (touche deux fois sa case) : la flèche qui y mène s'éteint.
 3. Hub → **salle d'essai** → pupitre : fais apparaître **L'Écho des Ruines**. Attends ses pylônes, brise-en un (3 coups) pendant qu'il prépare une attaque.
 4. Prends la **Plume du vent** au pupitre : 12 roulades au lieu de 6. Prends le **Talon d'Achille**, fais tomber un ennemi, frappe-le.
 5. Avec l'épée, projette un ennemi et appuie tout de suite sur la spéciale : « Pas encore à terre ». Attends qu'il retombe : elle part.
+
+## Étapes 595 à 600 : les huit livraisons de l'atelier 3D (28/12/2026)
+
+**Ce qu'on a fait**
+- **595** : une porte pour chaque boss. **596** : les zones au sol en trait de lumière. **597** : feux, Aspiration, Surcharge, Balayage et Poursuite
+  lunaires, cœur de The Loved. **598** : les coups qui montrent leur élément, et les ennemis qui montrent leurs malus. **599** : gestes et modèles des
+  corbeaux et du Ten-Chi-Jin, faux de M le Maudit, loups du Glacier. **600** : Cendre de grâce et La buveuse doublées.
+
+**Notions apprises**
+- **Dire la vérité au bon moment** : avant, le boss était tiré au hasard en entrant dans sa salle, donc trop tard pour que la porte le montre. On a
+  déplacé le tirage à l'ouverture de la porte, et la salle reçoit le nom du boss. Changer QUAND on décide suffit parfois.
+- **Dessiner une forme avec un calcul** : avant, chaque zone au sol était un petit modèle (un disque, un triangle...). Maintenant c'est toujours la même
+  plaque carrée : un shader calcule, pour chaque point, s'il est dans la zone, à quelle distance du bord, et si le front de lumière l'a déjà dépassé.
+- **Une réserve et une limite** : un feu au sol est plus lourd à dessiner qu'un disque. Le jeu compte donc ceux qui brûlent et n'en montre jamais plus de
+  26 à la fois. Les suivants brûlent toujours (la zone fait ses dégâts), mais avec l'ancien dessin.
+- **Un nœud qui se débrouille seul** : l'effet des malus est un enfant de l'ennemi qui regarde ses statuts à chaque image. L'ennemi ne sait rien de lui :
+  une seule ligne l'ajoute, et on pourrait l'enlever sans rien casser.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot et attends la fin de l'importation (beaucoup de nouveaux modèles). Si quelque chose est tout blanc, ferme et
+   rouvre une fois.
+2. F5 → hub → **salle d'essai** → pupitre : prends des cartes de feu, d'eau ou de foudre et frappe : l'élément s'enroule autour de ta lame, puis couvre
+   l'ennemi. Prends **Maîtrise élémentaire** : chaque coup laisse un sillage.
+3. Pupitre → arme **Taijutsu**, coup **Balayage lunaire** ; puis le sort **Surcharge** en courant.
+4. Joue une partie jusqu'au premier boss : la porte après le Repos des Danaïdes montre lequel t'attend.

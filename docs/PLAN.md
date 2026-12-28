@@ -446,6 +446,9 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - [x] **Étapes 590 à 594 (28/12/2026)** : effets réparés de l'atelier ; Talon d'Achille, Enclume rare, Coup de grâce seulement à terre ; ennemis
   protégés que rien ne fait tomber ; pylônes, traits de runes et court-circuit de l'Écho des Ruines (commande : `docs/MODELES_ECHO_RUINES.md`) ;
   **énergie** du héros et léthargie.
+- [x] **Étapes 595 à 600 (28/12/2026)** : les huit livraisons de l'atelier 3D : une porte par boss, zones au sol en trait de lumière, feux,
+  Aspiration, Surcharge, lunes du Taijutsu, cœur de The Loved, coups imprégnés d'un élément, malus visibles sur les ennemis, gestes et modèles des
+  corbeaux et du Ten-Chi-Jin, faux de M le Maudit, loups du Glacier ; Cendre de grâce et La buveuse doublées.
 - [ ] **Deux salles d'événement de plus** (demande du 28/12/2026) : idées dans `docs/IDEES_SALLES.md`, la personne choisit.
 - [ ] **Deux demandes que la personne est en train d'écrire** (28/12/2026) : un **objet actif** (« toutes les 25 secondes », « au-dessus de 100 PV ») et un
   changement pour **Buddy**. Attendre la suite avant de commencer.

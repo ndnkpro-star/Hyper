@@ -2178,8 +2178,8 @@ héros :
       frappe pas, ne l'use pas).
   - **Lot du 25/12/2026 (étapes 551 à 555, demandes de la personne)** : Fend-terre, Toupie céleste, mini-boss, Kirin, Repos des Danaïdes, 3 coups du
     Taijutsu et la spéciale Lotus (chacun à sa place plus haut), et un objet :
-    - ⚱ **Cendre de grâce** (Neutre, 35 Essence chez la Collectionneuse, 100 or) : chaque ennemi tué **par la spéciale** donne **+1 %** de dégâts à la
-      spéciale pour toute la partie, un **boss** (mini-boss compris) **+5 %**, une créature **invoquée** rien. Sans limite.
+    - ⚱ **Cendre de grâce** (Neutre, 35 Essence chez la Collectionneuse, 100 or) : chaque ennemi tué **par la spéciale** donne **+2 %** de dégâts à la
+      spéciale pour toute la partie, un **boss** (mini-boss compris) **+10 %** (doublé à l'étape 600, demande du 28/12/2026), une créature **invoquée** rien. Sans limite.
   - **Lot du 24/12/2026 (étapes 517 à 522, demandes de la personne)** :
     - **Dernier coup d'une salle** : le ralenti dure **1 s entière**, même si on appuie. Étape 532 (demande du 24/12/2026) : **1,7 s**, et le noir et
       blanc dure deux fois plus longtemps.
@@ -2190,8 +2190,8 @@ héros :
       reste vide, avec « ??? » au milieu. Aussi avec un clic droit, ou la touche du sort au clavier et à la manette.
     - **Chiffres de dégâts** à la couleur de l'élément du coup (blanc sans élément). **Compteur de combo** plus petit.
     - **3 objets**, 35 Essence chacun (noms de Claude, sauf La buveuse) : 🧨 **Dernière étincelle** (Feu, 90 or) : un ennemi vaincu explose sur 3 m et
-      inflige aux autres **30 % de ses PV max** ; 💀 **La buveuse** (Neutre) : chaque ennemi tué **par le sort** donne **+1 %** de dégâts pour
-      toute la partie (**+5 %** pour un boss ou un mini-boss, 0 pour une invocation ; la Rouquine et l'Âme sœur comptent) ; 🌊 **Sillage
+      inflige aux autres **30 % de ses PV max** ; 💀 **La buveuse** (Neutre) : chaque ennemi tué **par le sort** donne **+2 %** de dégâts pour
+      toute la partie (doublé à l'étape 600, demande du 28/12/2026 ; **+10 %** pour un boss ou un mini-boss, 0 pour une invocation ; la Rouquine et l'Âme sœur comptent) ; 🌊 **Sillage
       d'écume** (Vent) : un ennemi déplacé laisse une **orbe d'eau** là où il était.
     - **1 objet** (étape 548, demande du 24/12/2026) : 🏺 **Jarre des Danaïdes** (Eau, 90 or, 35 Essence, nom de Claude). Après **20 gouttes d'eau
       lancées**, la suivante est une grosse goutte qui met l'ennemi **à terre** (1,2 s). Un **boss** compte les gouttes **reçues** : la 20e le met à
@@ -2462,6 +2462,15 @@ Les actes : « ACTE II, Le public retient son souffle » sous 2/3 de sa vie, « 
 - **Ten-Chi-Jin** (jet, 500 utilisations ; nom de Claude : « ciel, terre, homme ») : en l'air, kunai explosif (40, projette) ; à terre, sabre géant (90, tout
   ce qui est devant) ; debout, shuriken de 2 m qui roule, agrippe et monte (30, puis 4 × 10).
 - **Poing-canon** : se charge 0,5 s (une boule d'énergie grossit dans le poing).
+
+### Ce qui se VOIT (étapes 595 à 599, demandes de la personne à l'atelier 3D, « Tout est validé » le 28/12/2026)
+- **Une porte par boss** : 14 portes à son image (la Veuve en a deux). Le boss est tiré quand la porte s'ouvre : elle dit donc la vérité. Une seule porte,
+  au milieu du mur. Une 15e est prête pour un 2e boss du Cirque (`porte_dernier_acte`).
+- **Zones au sol en trait de lumière** : un liseré net, et un front qui avance ; quand il touche le bord, le coup part. Mêmes formes et mêmes durées.
+- **Coups imprégnés d'un élément** : niveau 1, l'élément s'enroule autour de ce qui frappe ; niveau 2 et plus, il laisse aussi un sillage. Ce qui fait
+  monter le niveau : la carte **Maîtrise élémentaire** (choix de Claude, à confirmer). Deux éléments au plus.
+- **Malus sur les ennemis** (brûlure, foudre, mouillé, en l'air) : proportionnel au nombre de charges. Les textes (« Brûlure 4/10 ») restent pour l'instant.
+- **Aucune règle ne change** : dégâts, portées, durées et zones sont les mêmes.
 
 ---
 
