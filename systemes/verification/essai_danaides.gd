@@ -219,7 +219,7 @@ static func _la_jarre_d_un_boss(photographe: Node, nom: String) -> void:
 			await PhotosRessenti._suivre(photographe, "jarre-" + nom, [4, 20, 50])
 	print("ESSAI jarre, ", nom, " : tombe après ", chute, " gouttes lancées, reçues ",
 		boss.get_meta(ObjetChuteGoutte.META_RECUES, -1), ", état ",
-		Ennemi.Etat.keys()[boss.etat], ", protégé ", ObjetChuteGoutte._est_protege(boss))
+		Ennemi.Etat.keys()[boss.etat], ", protégé ", ProtectionEnnemi.est_protege(boss))
 	boss.queue_free()
 
 

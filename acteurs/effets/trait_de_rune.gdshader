@@ -1,8 +1,8 @@
 // trait_de_rune.gdshader (étape 593)
 // L'inscription de runes qui relie un pylône à l'Écho des Ruines : une bande plate posée au sol
 // (UV.y = 0 au pied du pylône, 1 aux pieds du boss). Deux filets fins, et entre eux des runes tirées au
-// hasard (une hampe et quelques branches) qui glissent lentement vers le boss. Rien d'autre n'est
-// dessiné : ce n'est pas une zone de danger, on voit le sol à travers.
+// hasard (une hampe et quelques branches) qui glissent lentement vers le boss. Le fond n'est qu'un
+// voile léger : ce n'est pas une zone de danger, on voit le sol à travers.
 shader_type spatial;
 render_mode unshaded, blend_mix, depth_draw_never, shadows_disabled, cull_disabled;
 
@@ -56,8 +56,10 @@ void fragment() {
 	vec2 p = vec2((fract(place) - 0.5) * ecart, en_travers);
 	float d = rune(p, mod(numero, 97.0));
 	d = min(d, abs(abs(en_travers) - 0.37) + 0.012);
-	float coeur = 1.0 - smoothstep(0.018, 0.04, d);
-	float creux = (1.0 - smoothstep(0.03, 0.085, d)) * 0.7;
+	float coeur = 1.0 - smoothstep(0.03, 0.055, d);
+	float creux = (1.0 - smoothstep(0.045, 0.12, d)) * 0.8;
+	// Un voile sombre entre les deux filets : sans lui, les runes se perdent dans l'herbe claire.
+	creux = max(creux, (1.0 - smoothstep(0.34, 0.4, abs(en_travers))) * 0.3);
 	float vague = pow(0.5 + 0.5 * sin(le_long * 1.1 - TIME * 4.5), 6.0);
 	// Le bout qui se grave, et celui qui brûle : un front presque blanc.
 	float front = 1.0 - smoothstep(0.0, 0.5, abs(UV.y - brule) * longueur);
