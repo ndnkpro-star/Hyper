@@ -21,9 +21,11 @@ const DOSSIER_EFFETS: String = "res://acteurs/effets/sorts/%s.tscn"
 const DOSSIER_OBJETS: String = "res://acteurs/projectiles/%s.tscn"
 
 ## L'image est dessinée plus grande que sa place : elle reste nette sur un téléphone.
-const FINESSE: float = 1.6
+const FINESSE: float = 2.0
 const ANGLE_CAMERA: float = 30.0
-const PENCHE_CAMERA: float = 0.2
+const PENCHE_CAMERA: float = 0.27
+## Ce que la caméra laisse de libre à gauche et à droite des deux personnages (m).
+const MARGE_COTES: float = 1.75
 ## Le temps (s) avant le coup, puis après la dernière chose qui se passe ; et le fondu entre deux.
 const PAUSE_AVANT: float = 0.6
 const PAUSE_APRES: float = 1.5
@@ -643,6 +645,7 @@ func _construire_la_scene() -> void:
 	vue.add_child(camera)
 	vue.add_child(scene)
 	_construire_le_sol()
+	_construire_le_fond()
 	scene.add_child(place_heros)
 	scene.add_child(place_cible)
 	heros = ModeleAnime.creer(place_heros, Tenue.modele_choisi(FICHE_HEROS))
@@ -698,6 +701,21 @@ func _construire_le_sol() -> void:
 	scene.add_child(piste)
 
 
+# Derrière eux, une grande lueur bleutée cerclée d'or, comme un projecteur sur un rideau de nuit.
+func _construire_le_fond() -> void:
+	for i in 2:
+		var lueur := MeshInstance3D.new()
+		var plaque := QuadMesh.new()
+		plaque.size = Vector2(17.0, 11.0) if i == 0 else Vector2(8.6, 8.6)
+		lueur.mesh = plaque
+		var matiere := _matiere(Color(0.3, 0.38, 0.6, 0.5) if i == 0 else Color(StyleVerre.DORE, 0.3))
+		matiere.albedo_texture = (
+			MateriauxEffets.image_ronde() if i == 0 else MateriauxEffets.image_anneau())
+		lueur.material_override = matiere
+		lueur.position = Vector3(2.0, 2.4, -7.0 + 0.1 * i)
+		scene.add_child(lueur)
+
+
 func _matiere(couleur: Color) -> StandardMaterial3D:
 	var matiere := StandardMaterial3D.new()
 	matiere.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -722,15 +740,18 @@ func _filmer(delta: float) -> void:
 	var b := place_cible.position.x if place_cible.visible else a + 0.8
 	var haut := maxf(place_cible.position.y, hauteur_heros)
 	var voulu := Vector2((a + b) * 0.5, haut + 1.95)
-	var large := absf(b - a) * 0.5 + 1.25
+	var large := absf(b - a) * 0.5 + MARGE_COTES
 	var part := 1.0 - exp(-7.0 * delta)
 	centre = centre.lerp(voulu, part)
 	demi_largeur = lerpf(demi_largeur, large, part)
 	var demi_angle := tan(deg_to_rad(ANGLE_CAMERA) * 0.5)
 	var proportion := size.x / maxf(size.y, 1.0)
 	var demi_hauteur := (centre.y + 0.35) * 0.5
-	var distance := maxf(demi_hauteur, demi_largeur / proportion) / demi_angle
-	var regarde := Vector3(centre.x, maxf(demi_hauteur, demi_largeur / proportion) - 0.4, 0.0)
+	var visible_en_haut := maxf(demi_hauteur, demi_largeur / proportion)
+	var distance := visible_en_haut / demi_angle
+	# (S'il reste de la place en hauteur, elle va un peu plus au-dessus d'eux qu'en dessous.)
+	var regarde := Vector3(
+		centre.x, demi_hauteur - 0.4 + (visible_en_haut - demi_hauteur) * 0.3, 0.0)
 	camera.position = regarde + Vector3(0.0, sin(PENCHE_CAMERA), cos(PENCHE_CAMERA)) * distance
 	camera.rotation = Vector3(-PENCHE_CAMERA, 0.0, 0.0)
 

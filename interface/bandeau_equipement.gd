@@ -94,8 +94,8 @@ func _ajouter_une_case(index: int) -> void:
 	nom.add_theme_constant_override("line_spacing", -4)
 	nom.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	nom.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	# (Pas de « … » pour un nom trop long : Godot ne lui laisserait alors qu'une seule ligne.)
 	nom.max_lines_visible = 2
-	nom.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	pile.add_child(nom)
 	noms.append(nom)
 
