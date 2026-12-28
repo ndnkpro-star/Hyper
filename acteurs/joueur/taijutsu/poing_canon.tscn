@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://decspm441gf8n"]
+
+[ext_resource type="Script" uid="uid://cgfa0wq6a142y" path="res://acteurs/joueur/taijutsu/technique_poing_canon.gd" id="1_script"]
+
+[node name="PoingCanon" type="Node3D"]
+script = ExtResource("1_script")

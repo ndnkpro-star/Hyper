@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://bwcsp43e6ixxt"]
+
+[ext_resource type="Script" uid="uid://cqqkggpi330nx" path="res://acteurs/effets/effet_ponctuel.gd" id="1_effet"]
+
+[sub_resource type="Gradient" id="Gradient_rond"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rond"]
+gradient = SubResource("Gradient_rond")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fumee"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_rond")
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="QuadMesh_fumee"]
+material = SubResource("StandardMaterial3D_fumee")
+size = Vector2(0.7, 0.7)
+
+[sub_resource type="Gradient" id="Gradient_fumee"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(0.55, 0.36, 1, 0.75, 0.16, 0.1, 0.3, 0.6, 0.06, 0.04, 0.12, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_plume"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+cull_mode = 2
+
+[sub_resource type="PrismMesh" id="PrismMesh_plume"]
+material = SubResource("StandardMaterial3D_plume")
+size = Vector3(0.09, 0.3, 0.012)
+
+[sub_resource type="Curve" id="Curve_plume"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7, 0.9), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_plume"]
+offsets = PackedFloat32Array(0, 0.6, 0.61, 1)
+colors = PackedColorArray(0.1, 0.07, 0.17, 1, 0.1, 0.07, 0.17, 1, 0.55, 0.36, 1, 1, 0.55, 0.36, 1, 1)
+
+[node name="PlumesCorbeau" type="Node3D"]
+script = ExtResource("1_effet")
+duree = 0.75
+taille_reference = 0.7
+part_flash = 0.55
+couleur_flash = Color(0.6, 0.4, 1, 0.6)
+duree_flash = 0.14
+avec_onde = false
+
+[node name="Fumee" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 5
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+lifetime_randomness = 0.3
+mesh = SubResource("QuadMesh_fumee")
+emission_shape = 1
+emission_sphere_radius = 0.15
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, 0.6, 0)
+initial_velocity_min = 0.6
+initial_velocity_max = 1.4
+damping_min = 1.0
+damping_max = 2.0
+scale_amount_min = 0.7
+scale_amount_max = 1.2
+color_ramp = SubResource("Gradient_fumee")
+
+[node name="Plumes" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 8
+lifetime = 0.72
+one_shot = true
+explosiveness = 1.0
+lifetime_randomness = 0.3
+mesh = SubResource("PrismMesh_plume")
+emission_shape = 1
+emission_sphere_radius = 0.2
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, -2.6, 0)
+initial_velocity_min = 1.4
+initial_velocity_max = 3.0
+damping_min = 2.0
+damping_max = 3.0
+angular_velocity_min = -360.0
+angular_velocity_max = 360.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.6
+scale_amount_max = 1.2
+scale_amount_curve = SubResource("Curve_plume")
+color_initial_ramp = SubResource("Gradient_plume")

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ddjx60chsl82d"]
+
+[ext_resource type="PackedScene" uid="uid://dhui131si7ofk" path="res://acteurs/projectiles/kunai_explosif.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://c8sdyqidext05" path="res://acteurs/projectiles/kunai_ciel.gd" id="2_script"]
+
+[node name="KunaiCiel" instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+
+[node name="Forme" parent="."]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, 0)

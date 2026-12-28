@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c6sp7qieb5bfq"]
+
+[ext_resource type="Script" uid="uid://bpqf08v8yocyj" path="res://acteurs/joueur/jet/technique_corbeaux.gd" id="1_script"]
+
+[node name="Corbeaux" type="Node3D"]
+script = ExtResource("1_script")

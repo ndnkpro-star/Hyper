@@ -1,14 +1,16 @@
-[gd_scene format=3 uid="uid://c7j5s322simsr"]
+[gd_scene format=3 uid="uid://7qqhtqpltnlp"]
 
-[ext_resource type="Script" uid="uid://trsvdtkqvko8" path="res://acteurs/projectiles/projectile.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://dedck3pq4gdj0" path="res://acteurs/projectiles/shuriken_roue.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://d0wbo8wvte246" path="res://donnees/statuts/en_l_air.tres" id="2_statut"]
+[ext_resource type="PackedScene" uid="uid://ctgv2edbxhfll" path="res://acteurs/effets/sorts/lancer_sort.tscn" id="3_eclat"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_zone"]
-radius = 0.75
+radius = 0.95
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_acier"]
 diffuse_mode = 3
 specular_mode = 2
-albedo_color = Color(0.7, 0.85, 1, 1)
+albedo_color = Color(0.62, 0.7, 0.86, 1)
 roughness = 0.45
 emission_enabled = true
 emission = Color(0.45, 0.65, 1, 1)
@@ -95,14 +97,20 @@ point_count = 2
 offsets = PackedFloat32Array(0.00, 0.50, 1.00)
 colors = PackedColorArray(0.85, 0.92, 1.0, 0.55, 0.7, 0.8, 1.0, 0.25, 0.6, 0.7, 1.0, 0.0)
 
-[node name="ShurikenGeant" type="Area3D"]
+[sub_resource type="Gradient" id="Gradient_etincelles"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 0.96, 0.8, 1, 1, 0.72, 0.3, 0.9, 1, 0.35, 0.1, 0)
+
+[node name="ShurikenRoue" type="Area3D"]
 script = ExtResource("1_script")
-rotation_forme = 720.0
+statut_en_l_air = ExtResource("2_statut")
+scene_impact = ExtResource("3_eclat")
 
 [node name="Zone" type="CollisionShape3D" parent="."]
 shape = SubResource("SphereShape3D_zone")
 
 [node name="Forme" type="Node3D" parent="."]
+transform = Transform3D(0, -1.254, 0, 1.254, 0, 0, 0, 0, 1.254, 0, 0, 0)
 
 [node name="Lame1" type="MeshInstance3D" parent="Forme"]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.4495)
@@ -138,20 +146,43 @@ cast_shadow = 0
 mesh = SubResource("TorusMesh_anneau")
 
 [node name="Trainee" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.95, 0.1)
 cast_shadow = 0
 emitting = false
-amount = 14
-lifetime = 0.18
-lifetime_randomness = 0.3
+amount = 26
+lifetime = 0.34
+lifetime_randomness = 0.4
 mesh = SubResource("QuadMesh_trainee")
 emission_shape = 1
-emission_sphere_radius = 0.435
+emission_sphere_radius = 0.1
+direction = Vector3(0, 0.7, 1)
+spread = 28.0
+gravity = Vector3(0, -9, 0)
+initial_velocity_min = 3.0
+initial_velocity_max = 6.0
+scale_amount_min = 0.25
+scale_amount_max = 0.6
+scale_amount_curve = SubResource("Curve_trainee")
+color_ramp = SubResource("Gradient_etincelles")
+
+[node name="Eclats" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 18
+lifetime = 0.3
+lifetime_randomness = 0.3
+mesh = SubResource("QuadMesh_trainee")
+emission_shape = 6
+emission_ring_axis = Vector3(1, 0, 0)
+emission_ring_height = 0.1
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.85
 direction = Vector3(0, 1, 0)
 spread = 180.0
-gravity = Vector3(0, 0.0, 0)
-initial_velocity_min = 0.0
-initial_velocity_max = 0.1
-scale_amount_min = 0.6
-scale_amount_max = 1.0
+gravity = Vector3(0, -4, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 2.6
+scale_amount_min = 0.25
+scale_amount_max = 0.55
 scale_amount_curve = SubResource("Curve_trainee")
 color_ramp = SubResource("Gradient_trainee")

@@ -28,7 +28,7 @@ const COMBOS: Array = [
 		"poursuite_lunaire"],
 	["taijutsu", 4.0, ["poing_canon", "bicyclette", "retourne_acrobatique"], "poursuite_lunaire"],
 	["taijutsu", 4.0, ["bicyclette", "poing_eclair", "retourne_acrobatique"], "poursuite_lunaire"],
-	["jet", 5.0, ["deux_shurikens", "trois_kunai", "shuriken_geant"], "chargee"],
+	["jet", 5.0, ["deux_shurikens", "trois_kunai", "grues_de_papier"], "chargee"],
 	["jet", 5.0, ["danse_des_ombres", "parchemin_explosif", "shuriken_explosif"], "chargee"],
 	["jet", 5.0, ["danse_des_ombres", "parchemin_explosif", "toupie_celeste"], "chargee"],
 	["jet", 5.0, ["shuriken_explosif", "danse_des_ombres", "parchemin_explosif"], "chargee"],

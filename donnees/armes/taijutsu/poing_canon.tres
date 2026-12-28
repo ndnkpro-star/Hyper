@@ -2,17 +2,18 @@
 
 [ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://c8ewx8orvq0ft" path="res://acteurs/projectiles/poing_energie.tscn" id="2_projectile"]
+[ext_resource type="PackedScene" uid="uid://decspm441gf8n" path="res://acteurs/joueur/taijutsu/poing_canon.tscn" id="3_technique"]
 
 [resource]
 script = ExtResource("1_script")
 nom = "Poing-canon"
-description = "Poing d'énergie (7 m) : explose sur 4 m et projette."
+description = "Se charge 0,5 s, puis explose sur 4 m."
 degats = 70.0
 recul = 5.0
 projection = 4.5
 portee = 1.0
 angle = 40.0
-duree_preparation = 0.14
+duree_preparation = 0.5
 duree_active = 0.1
 duree_recuperation = 0.3
 avancee = 0.0
@@ -25,3 +26,4 @@ couleur = Color(1, 0.82, 0.4, 1)
 geste = 8
 animation = "Taijutsu_Poing_Canon"
 scene_projectile = ExtResource("2_projectile")
+scene_technique = ExtResource("3_technique")

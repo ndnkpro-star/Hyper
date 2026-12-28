@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://b1shli7gpgxfl"]
+
+[ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://7qqhtqpltnlp" path="res://acteurs/projectiles/shuriken_roue.tscn" id="2_projectile"]
+[ext_resource type="PackedScene" uid="uid://butf63ik2bq5d" path="res://acteurs/joueur/jet/ten_chi_jin.tscn" id="3_technique"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Ten-Chi-Jin"
+description = "En l'air, à terre ou debout : 3 attaques"
+degats = 30.0
+recul = 0.0
+portee = 1.0
+angle = 110.0
+duree_preparation = 0.28
+duree_active = 0.3
+duree_recuperation = 0.34
+avancee = 0.0
+facteur_deplacement = 0.0
+vitesse_projectile = 15.0
+portee_projectile = 10.0
+rayon_explosion = 0.0
+nombre_projectiles = 1
+ecart_projectiles = 0.0
+perforant = false
+couleur = Color(0.66, 0.84, 1, 1)
+balayage_inverse = false
+scene_projectile = ExtResource("2_projectile")
+scene_technique = ExtResource("3_technique")
