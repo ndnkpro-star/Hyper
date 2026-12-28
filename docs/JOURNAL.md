@@ -8475,3 +8475,35 @@ l'autre, comme une mâchoire) et la tête d'un **tigre bleu qui rugit**, qui jai
 1. **Ferme Godot**, fais le Pull, rouvre Godot (attends la fin de l'importation).
 2. F5 → hub → maître d'armes : arme **Taijutsu**, avec **Charge du tigre** dans le combo.
 3. Salle d'essai : lance ce coup sur un ennemi à quelques mètres. Le héros court, glisse de côté, et le tigre bleu rugit quand ses poings touchent.
+
+## Étapes 575 à 584 : le grand lot du 28/12/2026
+
+**Ce qu'on a fait**
+- **575 et 584** : les scènes des combinaisons élémentaires se jouent vraiment en plein combat, avec les trois armes.
+- **576** : une partie = 4 mondes (Ruines, Glacier, Crypte ou Échiquier, Volcan). Boss du 2e monde battu en moins de 90 s : l'Horlogerie. 10 salles
+  parfaites : le Cirque.
+- **577** : boss de monde + 30 % de PV, barre de break à 40 %, 4 s à terre (+ 0,1 s par coup reçu), projetés 2 fois plus loin. M le Maudit + 50 % de PV.
+- **578** : Agilité, Charge rapide, objets rares, deux nouveaux objets, Shopper et Midas plus rares, prix des Danaïdes, lot de 300 Essence, « Bloqué ».
+- **579 et 580** : Embrasement, Surcharge, Tempête de fuego, Résurgence ; Envol entièrement refait.
+- **581** : Âme sœur indépendante, la flèche de The Lover a un prix, The Loved charme et explose, les compagnons viennent aussi quand on relance un sort.
+- **582** : deux coups pour l'arme de jet (Meurtre de corbeaux, Ten-Chi-Jin), Shuriken géant retiré, Poing-canon chargé 0,5 s.
+- **583** : M le Maudit a trois grandes attaques (le Festin, le Bal des faux, l'Éclipse) et un combat en trois actes.
+
+**Notions apprises**
+- **Tirer au sort avec des tickets** : pour qu'un objet rare sorte 4 fois moins, on donne 1 ticket à chaque objet et un quart de ticket à un rare, puis on
+  tire un ticket au hasard. Pas besoin de liste à part.
+- **Attendre le bon moment, mais pas pour toujours** : une scène attendait que rien d'autre ne se passe. En plein combat, ce moment n'arrivait
+  jamais. Maintenant elle attend 1,2 s, puis se contente d'un moment « assez bon ».
+- **Un nom déjà pris** : une fonction ajoutée au modèle de tous les sorts portait le même nom qu'une variable de la Ruée d'orage. Godot refusait alors de
+  charger ce sort. Un script « enfant » ne peut pas réutiliser un nom de son « parent » : c'est vérifié automatiquement depuis.
+- **Annoncer avant de frapper** : les attaques du Maudit font très mal, mais chacune se voit venir (un trou au sol, un couloir qui s'allume, une
+  lumière qui vacille). Difficile et juste : si on est touché, on sait pourquoi.
+- **Le silence compte** : le sabre géant assombrit l'image et fige tout un instant AVANT que le coup tombe. C'est cette pause qui le rend tranchant.
+
+**Comment tester (éditeur Godot)**
+1. **Ferme Godot**, fais le Pull, rouvre Godot (attends la fin de l'importation).
+2. F5 → hub → maître d'armes : arme **de jet**, mets **Grues de papier**, puis (400 et 500 utilisations) **Meurtre de corbeaux** et **Ten-Chi-Jin**.
+3. Hub → **salle d'essai** → pupitre : fais apparaître **M le Maudit**. « À table ! » : attire la dernière gueule sur lui. « Dansez ! » : sors des
+   couloirs. « Que la nuit tombe ! » : va dans le dernier rond de lumière.
+4. Au pupitre, prends le sort **Envol** : il passe par-dessus les murs. Avec **Résurgence**, rappuie dans l'eau : la flaque passe SOUS les murs.
+5. Une vraie partie : le menu Pause compte tes salles parfaites (sur 10) et, dans le 2e monde, rappelle le défi du boss (moins de 90 s).

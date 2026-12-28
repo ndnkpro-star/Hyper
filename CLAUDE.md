@@ -236,7 +236,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Attaque.facteur_recul`, × la poussée dans `creer_coup`, ex. Tourbillon de vent 0,5). Tous les projectiles
   sont dans le groupe `Projectile.GROUPE` ; `Attaque.annule_projectiles` (Bourrasque) les dissipe. `Arme.taille_lame`
   et `couleur_lame` règlent l'arme tenue en main. Obstacle d'un projectile : `Projectile.est_un_obstacle(corps)`
-  (StaticBody3D SAUF le sol, nœud `Projectile.NOM_SOL` = « Sol » ; étape 247 : le Shuriken géant agrandi par la
+  (StaticBody3D SAUF le sol, nœud `Projectile.NOM_SOL` = « Sol » ; étape 247 : un gros shuriken agrandi par la
   Surcharge touchait le sol) : toute nouvelle collision de projectile doit l'utiliser. Lancer partagé de l'arme
   (étape 247) : `Projectile.lancer` (dictionnaire de `CombatJoueur._lancer_projectiles`, copié par
   `_copier_reglages`) → `_noter_la_cible_du_lancer()` → `Coup.effets_deja_poses` (2e projectile du lancer sur la même
@@ -463,7 +463,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
 - Niveaux de sort : `Sort.niveau` / `niveau_suivant` (un fichier par niveau, ex. `boule_de_feu_2.tres`),
   `LanceurSort.sort_de_base`, `niveau_sort` (gardé au changement de sort), `ameliorer()`, `peut_ameliorer()` ;
   proposés par le HUD aux niveaux 10 et 20 (`ModeChoix.SORT`). Réglages des niveaux : `Attaque.projectiles_en_orbite`,
-  `eclats_a_l_impact`/`attaque_eclats`, `scene_zone_impact` ; `Sort.prolongation_par_victoire`, `echos`/`attaque_echo`. Inventaire du menu Pause : `interface/inventaire.gd`.
+  `eclats_a_l_impact`/`attaque_eclats`, `scene_zone_impact` ; `echos`/`attaque_echo`. Inventaire du menu Pause : `interface/inventaire.gd`.
 - Sorts À EFFET (étape 282) : `Sort.scene_effet` = une scène dont la racine hérite d'`EffetSort` (`acteurs/sorts/effet_sort.gd` :
   `lanceur`, `joueur`, `sort`, `direction`, `multiplicateur` remplis par `LanceurSort._poser_effet()`, crochets `commencer()`,
   `prend_le_bouton()` / `bouton_sort()`, `retient_la_recharge()` ; outils `ennemis_autour()`, `frapper_ennemi()` (coup de sort, objets
@@ -1065,7 +1065,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Attaque.imparable` → `Coup.imparable` : `Joueur.recevoir_coup` ne tente alors ni `Substitution.tenter` ni `BouclierAme.absorber`.
   Le Marché noir (étape 407 ; SEULEMENT boss du Cirque depuis l'étape 477 : le duel, son PNJ `MarcheNoirDuel` et sa salle sont
   RETIRÉS, ne pas les recréer ; le marchand `marche_noir.gd` reste).
-  Boss = `MarcheNoirBoss extends Boss` (`acteurs/ennemis/marche_noir_boss.gd/.tscn`, 12 000 PV EXACTS : son `renforcer_vie()` ne fait rien ; groupe `BarreBoss.GROUPE`,
+  Boss = `MarcheNoirBoss extends Boss` (`acteurs/ennemis/marche_noir_boss.gd/.tscn`, 15 600 PV EXACTS : son `renforcer_vie()` ne fait rien ; groupe `BarreBoss.GROUPE`,
   `Action` COMBO / PIERRE / BOULE_DE_FEU / MUR, Kirin après `ACTIONS_AVANT_KIRIN` (7), ETOURDI ignoré pendant Kirin,
   `_quand_points_changent` → barre de break) ; effets : `MurPierre` (`acteurs/effets/mur_pierre.gd`, StaticBody3D 3 m, groupe
   `MurPierre.GROUPE` + `FrappeAuSol.GROUPE_FRAPPABLES`, `creer()`, `frapper()`, `eclater(...)`) posé sur `LanceurSort.sort_lance`
@@ -1227,10 +1227,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   Traces au sol d'un `EffetAtelier` (`objets_fixes`) : posées à `HAUTEUR_TRACE` même si l'effet éclate en l'air.
 - Mondes à part (étapes 460 à 467, 22/12/2026, règles dans DESIGN.md) : `Jeu.MONDES_A_PART` (`donnees/mondes/horlogerie.tres`,
   `cirque.tres` ; PAS dans `partie.tscn`), visités par `Jeu.visiter(monde)` (pupitre de la salle d'essai, `Partie.en_visite`).
-  Étape 471 : `Partie.salles_parfaites_pour_mondes_a_part` (14, `SallesParfaites.total`) → au boss vaincu,
-  `_ajouter_les_mondes_a_part()` les met dans une COPIE de `mondes` après `index_monde`, À LA PLACE des mondes qui restaient
-  (étape 473 : le Cirque fini = `_gagner_la_partie()`, titre « Partie terminée ») (chargés d'avance en entrant chez le
-  boss ; jamais en coop ni en visite). Boss du Cirque (étape 475) = `marche_noir_boss.tscn`
+  Étape 576 : quel monde après celui-ci = `EnchainementMondes` (`systemes/partie/enchainement_mondes.gd`, nœud de la partie : `choisir_la_suite()`
+  au boss vaincu, `finit_au_cirque()`, `texte_des_defis()`) : 4 mondes par partie ; boss du 2e monde en moins de
+  `Partie.temps_boss_pour_l_horlogerie` (90 s) → l'Horlogerie ; 10 salles parfaites → le Cirque ; jamais en coop ni en visite. Le Lac noir
+  (4e monde après un Cirque en 3e) reste à construire. Boss du Cirque (étape 475) = `marche_noir_boss.tscn`
   (`donnees/salles/cirque/boss.tres` : en ajouter un autre = l'ajouter à la liste `ennemis`). Boss de l'Horlogerie (étape 504) =
   `veuve_minuit.tscn` (`donnees/salles/horlogerie/boss.tres`). `_ouvrir_la_sortie()` (appelé par `ouvrir_portes()` quand `types_portes` est
   vide) = portail suivant d'un monde sans boss. EN VISITE,
@@ -1449,6 +1449,25 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   toujours tomber, ou qui tombe à sa façon : `peut_etre_brise()` (faux = la barre vide attend), `tomber_brise(duree)`, `barre_de_break_active()` ;
   `quand_il_se_releve()` lance la colère retenue. Dessin : `BarreBoss` (sous la vie). Essais : `-- --photos --reglages --break` (`EssaiBreak`, un
   break par boss : y ajouter tout nouveau boss) et `--tigre` (`EssaiTigre`).
+- Lot du 28/12/2026 (étapes 575 à 584, règles dans DESIGN.md) :
+  OBJETS RARES : `Objet.rare` → `Objet.chance_de_sortir(bonus)` (0,25), lu par `CatalogueBonus.tirer()`. `ObjetForceBreak` (Enclume d'Héphaïstos),
+  `ObjetSoinSpeciale` (Lotus des naïades). `Attaque.force_break` (Embrasement 2). BREAK : `BarreBreak.quand_coup_recu(cible)` = + 0,1 s par coup reçu
+  brisé ou étourdi (2 s au plus) ; `Salle.FACTEUR_VIE_BOSS_MONDE` 1,3 (la Veuve et le Marché noir : PV exacts dans leur scène).
+  « Bloqué » : TOUT nouvel ennemi protégé l'écrit par `ChiffreDegats.afficher_bloque()`. `Coup.brise_tout` (flèche de The Lover) passe les boucliers :
+  jamais contre un boss.
+  SOL : `Salle.rectangles_du_sol(noeud)`, `Salle.garder_sur_le_sol(noeud, point)`. Très grande zone au sol = `ZoneRonde` (coupée au bord de la salle).
+  SORTS : `EffetSort.place_libre(depart)` (où le héros repose les pieds) et `vrille_du_heros()` ; un sort ne réutilise JAMAIS un nom de son parent
+  (Godot refuse alors le script : `ruee_orage.gd`, étape 584). `LanceurSort.sort_relance` = le bouton pris par un effet en cours (les compagnons
+  viennent). `Intangible.est_intangible(joueur)` (statut avec `intangible_en_combo`, Surcharge 3). `Machoires` (gueule qui claque, signal `mord` ; flaque
+  et Maudit) ; `FlaqueHeros` passe sous les murs. `Envol` : `facteur_malmene` 3 (à terre ou en l'air).
+  INVOCATIONS : `ChasseAme` (qui Âme sœur attaque ; `tir_pour()` = ses traits traversent les petits ennemis si elle vise un boss) ; `Provocation` = le
+  CHARME de The Loved (`marche(ennemi, delta)` appelé par `Ennemi`, statut `charme.tres`) ; `DernierBattement` (son explosion).
+  JET : `TechniqueCorbeaux` + `CorbeauTranchant` + `SolTranche` ; `TechniqueTenChiJin` (choisit CIEL / TERRE / HOMME) + `KunaiCiel`, `SabreGeant`,
+  `CoupeEcran.jouer()`, `ShurikenRoue`. `TechniquePoingCanon`. Commande : `docs/ANIMATIONS_CORBEAUX.md`.
+  M LE MAUDIT : `acte` 1 à 3, `_choisir_une_grande()`, effets dans `acteurs/effets/maudit/` (`GueuleMaudite`, `FaucheMaudite` + `FantomeMaudit`,
+  `EclipseMaudite`), `annuler()` = l'arrêter ; il fait son entrée 2,8 s même dans la salle d'essai (un essai attend `temps_apparition` <= 0).
+  SCÈNES des combinaisons : après `CinematiqueCombinaison.PATIENCE` (1,2 s), elles n'attendent plus que le strict nécessaire.
+  Essais : `-- --photos --reglages` avec `--maudit`, `--jet`, `--sorts`, `--scenes` ou `--break`. Menu du maître d'armes : `docs/IDEES_MENU_ARMES.md`.
 - **ABANDONNÉ (la personne, 25/12/2026) : les idées de nouveaux combos** (spéciale au milieu du combo, « le combo se souvient »...) : ne plus les
   proposer. `docs/IDEES_COUPS.md` ne garde que les mesures.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
