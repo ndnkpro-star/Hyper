@@ -154,20 +154,32 @@ static func limites_du_sol(noeud: Node, marge: float) -> Rect2:
 # Tous les rectangles du sol de la salle, vus de dessus (x, z) : le principal, puis les autres.
 static func rectangles_du_sol(noeud: Node) -> Array[Rect2]:
 	var rectangles: Array[Rect2] = []
-	var lieu := noeud.get_parent()
-	while lieu != null and rectangles.is_empty():
-		var sol := lieu.get_node_or_null(^"Sol")
-		if sol != null:
-			for enfant in sol.get_children():
-				var collision := enfant as CollisionShape3D
-				if collision == null or not collision.shape is BoxShape3D:
-					continue
-				var taille := (collision.shape as BoxShape3D).size
-				var centre := collision.global_position
-				rectangles.append(Rect2(centre.x - taille.x / 2.0, centre.z - taille.z / 2.0,
-					taille.x, taille.z))
-		lieu = lieu.get_parent()
+	var sol := _sol_du_lieu(noeud)
+	if sol == null:
+		return rectangles
+	for enfant in sol.get_children():
+		var collision := enfant as CollisionShape3D
+		if collision == null or not collision.shape is BoxShape3D:
+			continue
+		var taille := (collision.shape as BoxShape3D).size
+		var centre := collision.global_position
+		rectangles.append(Rect2(centre.x - taille.x / 2.0, centre.z - taille.z / 2.0,
+			taille.x, taille.z))
 	return rectangles
+
+
+# Le nœud « Sol » du lieu : en remontant les parents (un ennemi est dans la salle) ; sinon, celui de
+# la salle du moment (le héros et ses effets sont À CÔTÉ de la salle, pas dedans : étape 584).
+static func _sol_du_lieu(noeud: Node) -> Node:
+	var lieu := noeud.get_parent()
+	while lieu != null:
+		if lieu.has_node(^"Sol"):
+			return lieu.get_node(^"Sol")
+		lieu = lieu.get_parent()
+	for salle in noeud.get_tree().get_nodes_in_group(GROUPE):
+		if not salle.is_queued_for_deletion() and salle.has_node(^"Sol"):
+			return salle.get_node(^"Sol")
+	return null
 
 
 # Ce point s'il est sur le sol de la salle (même sous un mur du milieu) ; sinon, le bord du sol le

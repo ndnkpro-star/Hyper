@@ -192,6 +192,30 @@ static func _la_flaque(photographe: Node) -> void:
 	print("ESSAI flaque : passe de l'autre côté du mur (x = %.1f, mur à -0,8), morsures " % plus_loin,
 		" ".join(pertes), " ; ", EssaiNouveautes._heros(joueur))
 	mur.queue_free()
+	await _la_flaque_au_bord(photographe)
+
+
+# La source est contre le mur du bord : la flaque passe sous les murs, mais reste dans la salle.
+static func _la_flaque_au_bord(photographe: Node) -> void:
+	await EssaiNouveautes._place(photographe, "epee")
+	var joueur: Joueur = photographe.joueur
+	var sol := Salle.limites_du_sol(photographe.partie.salle_actuelle.point_depart, 0.0)
+	var centre: Vector3 = photographe.centre
+	var bord := Vector3(sol.end.x - 1.4, 0.0, sol.get_center().y) - centre
+	photographe._placer_le_heros(bord, bord + Vector3.RIGHT)
+	photographe._lancer_le_sort("resurgence_2")
+	await photographe._images(30)
+	Input.action_press(&"sort")
+	joueur.lanceur_sort.effet_en_cours.bouton_sort()
+	Input.action_press(&"deplacement_droite")
+	await photographe._images(70)
+	Input.action_release(&"deplacement_droite")
+	Input.action_release(&"sort")
+	var dehors := joueur.global_position.x - sol.end.x
+	await photographe._images(40)
+	print("ESSAI flaque au bord : %d rectangle(s) de sol, dépasse le bord de %.2f m, puis debout "
+		% [Salle.rectangles_du_sol(joueur).size(), dehors], "à %.2f m du bord ; "
+		% (sol.end.x - joueur.global_position.x), EssaiNouveautes._heros(joueur))
 
 
 # Un boss loin, un squelette tout près du héros : elle choisit le boss, et ne suit pas le héros.
