@@ -8,12 +8,14 @@
 [ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="6_feu"]
 [ext_resource type="Resource" uid="uid://bak0drucnkglq" path="res://donnees/elements/eau.tres" id="7_eau"]
 [ext_resource type="Resource" uid="uid://b6s30p0rnc5xg" path="res://donnees/combinaisons/the_loved.tres" id="9_scene"]
+[ext_resource type="Resource" uid="uid://ddyfliepxf5tm" path="res://donnees/attaques/dernier_battement.tres" id="10_mort"]
+[ext_resource type="Resource" uid="uid://d14wandm7t1yr" path="res://donnees/combinaisons/the_loved_mort.tres" id="11_scene_mort"]
 
 [resource]
 script = ExtResource("1_script")
 scene_arrivee = ExtResource("9_scene")
 modele = ExtResource("4_modele")
-rayon_provocation = 8.0
+rayon_provocation = 16.0
 duree_provocation = 4.0
 reduction_degats = 0.5
 intervalle_cycle = 15.0
@@ -23,6 +25,9 @@ duree_soin = 6.0
 degats_pour_canalisation = 200.0
 duree_canalisation = 3.0
 part_recharge_rendue = 1.0
+attaque_mort = ExtResource("10_mort")
+part_vie_heros_mort = 3.0
+scene_mort = ExtResource("11_scene_mort")
 part_vie = 0.6
 delai_retour = 30.0
 element_requis = ExtResource("2_ebullition")

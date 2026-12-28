@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Statut" format=3 uid="uid://16cw84sw7ugq"]
+
+[ext_resource type="Script" uid="uid://k6rgq1nb34wq" path="res://systemes/effets/statut.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+nom = "Charmé"
+tag = &"charme"
+couleur = Color(1, 0.55, 0.78, 1)
+duree = 1.4
+facteur_vitesse = 0.5

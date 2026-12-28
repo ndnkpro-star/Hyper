@@ -5,6 +5,9 @@
 # - Ses PV : 50 % des PV max du héros (× l'Os du compagnon : c'est une invocation).
 # - Elle frappe À DISTANCE avec un combo de 4 coups neutres (des traits lumineux) ; le niveau du
 #   sort débloque 2, 3 puis 4 coups. Elle suit la VITESSE D'ATTAQUE du héros.
+# - Étape 581 : elle mène son propre combat dans toute la salle (ChasseAme : les boss d'abord,
+#   sinon l'ennemi le plus proche d'elle). Elle ne suit le héros, de loin, que quand il n'y a
+#   plus d'ennemi.
 # - Étape 292 : elle garde ses distances (elle recule quand un ennemi la serre de près) et
 #   ESQUIVE les attaques (EsquiveAme) : son sort de déplacement la TÉLÉPORTE à 5 m (toutes les
 #   6 s) ; sinon, elle s'écarte en courant.
@@ -26,12 +29,13 @@ const SCENE_APPARITION: PackedScene = preload(
 	"res://acteurs/effets/sorts/apparition_ame_soeur.tscn")
 ## Sa place à côté du héros (de l'autre côté que Buddy).
 const DECALAGE_SUIVI: Vector3 = Vector3(-1.3, 0.0, 0.9)
-const DISTANCE_SUIVI: float = 1.8
+## Sans combat, elle ne le rejoint que s'il est à plus de cette distance (m)...
+const DISTANCE_SUIVI: float = 7.0
+## ... et s'arrête quand elle est à moins de cette distance (m) de sa place.
+const DISTANCE_REJOINT: float = 2.0
 const DISTANCE_POINT_ATTEINT: float = 0.4
-## Elle attaque les ennemis à moins de cette distance (m) du héros.
-const RAYON_CHASSE: float = 11.0
-## Elle tire d'aussi loin (m).
-const PORTEE_TIR: float = 8.0
+## Elle tire d'aussi loin (m) (étape 581 : +50 %).
+const PORTEE_TIR: float = 12.0
 ## Étape 292 : sa TÉLÉPORTATION (sort de déplacement) : un saut de cette distance (m)...
 const DISTANCE_SAUT: float = 5.0
 ## ... au plus toutes les RECHARGE_SAUT secondes.
@@ -66,8 +70,8 @@ const SEUIL_BOUCLIER: float = 0.5
 const TAILLE_ORBE: float = 1.8
 ## Temps (s) avant sa première météorite.
 const PREMIERE_METEORITE: float = 3.0
-## Distance (m) jusqu'où elle choisit la cible d'une météorite (autour du héros).
-const PORTEE_METEORITE: float = 12.0
+## Distance (m) jusqu'où elle choisit la cible d'une météorite (autour d'elle ; étape 581 : +50 %).
+const PORTEE_METEORITE: float = 18.0
 
 var joueur: Joueur
 var reglages: InvocationAmeSoeur
@@ -267,12 +271,12 @@ func _force() -> float:
 
 # --- Déplacements --------------------------------------------------------------------------
 
-# Hors combat, elle suit le héros ; s'il y a un ennemi près de lui, elle s'en approche
-# jusqu'à portée de tir, puis tire.
+# S'il reste un ennemi, où qu'il soit, elle s'en approche jusqu'à portée de tir (et jusqu'à le
+# voir), puis tire. Hors combat, elle accompagne le héros de loin.
 func _se_deplacer(delta: float) -> Vector3:
 	pause_restante = maxf(pause_restante - delta * _rythme(), 0.0)
 	if not _cible_valable(cible):
-		cible = _chercher_cible()
+		cible = ChasseAme.choisir(self)
 		numero_coup = 0
 	if cible == null or joueur.est_mort:
 		temps_recul = 0.0
@@ -295,10 +299,9 @@ func _se_deplacer(delta: float) -> Vector3:
 				and _se_teleporter(loin.normalized() if loin.length() > 0.01 else Vector3.BACK):
 			return Vector3.ZERO
 		return _direction_vers(EsquiveAme.point_de_recul(self, trop_pres), delta) * vitesse
-	if pause_restante <= 0.0 and distance <= PORTEE_TIR:
-		_commencer_coup()
-		return Vector3.ZERO
-	if distance <= PORTEE_TIR:
+	if distance <= PORTEE_TIR and ChasseAme.voit(self, cible):
+		if pause_restante <= 0.0:
+			_commencer_coup()
 		return Vector3.ZERO
 	return _direction_vers(cible.global_position, delta) * vitesse
 
@@ -310,7 +313,7 @@ func _suivre_le_joueur(delta: float) -> Vector3:
 	var distance := vers_place.length()
 	if distance > DISTANCE_SUIVI:
 		en_route = true
-	elif distance < DISTANCE_POINT_ATTEINT:
+	elif distance < DISTANCE_REJOINT:
 		en_route = false
 	if not en_route:
 		_tourner_vers(-joueur.global_transform.basis.z, delta)
@@ -321,28 +324,7 @@ func _suivre_le_joueur(delta: float) -> Vector3:
 
 
 func _cible_valable(ennemi: Variant) -> bool:  # (Variant : la cible peut être déjà libérée.)
-	if not is_instance_valid(ennemi) or not (ennemi as Node).is_in_group(&"ennemis"):
-		return false
-	if not (ennemi as Ennemi).peut_etre_touche():
-		return false
-	return (ennemi as Ennemi).global_position.distance_to(joueur.global_position) <= RAYON_CHASSE + 2.0
-
-
-# L'ennemi le plus proche d'elle, parmi ceux qui sont près du héros (null s'il n'y en a pas).
-func _chercher_cible() -> Ennemi:
-	var meilleure: Ennemi = null
-	var meilleure_distance := INF
-	for noeud in get_tree().get_nodes_in_group(&"ennemis"):
-		var ennemi := noeud as Ennemi
-		if ennemi == null or not ennemi.peut_etre_touche():
-			continue
-		if ennemi.global_position.distance_to(joueur.global_position) > RAYON_CHASSE:
-			continue
-		var distance := global_position.distance_to(ennemi.global_position)
-		if distance < meilleure_distance:
-			meilleure = ennemi
-			meilleure_distance = distance
-	return meilleure
+	return ChasseAme.valable(ennemi)
 
 
 # Nouvelle salle, ou trop loin du héros : elle le rejoint d'un coup. Après un changement de
@@ -361,7 +343,9 @@ func _rejoindre_le_joueur_si_besoin(delta: float) -> bool:
 			return true
 		_rejoindre()
 		return false
-	if global_position.distance_to(joueur.global_position) > DISTANCE_TELEPORTATION:
+	# (En plein combat, elle peut être à l'autre bout de la salle.)
+	if not _cible_valable(cible) \
+			and global_position.distance_to(joueur.global_position) > DISTANCE_TELEPORTATION:
 		_rejoindre()
 	return false
 
@@ -527,6 +511,8 @@ func _coup_suivant() -> void:
 			or not _cible_valable(cible):
 		numero_coup = 0
 		pause_restante = PAUSE_APRES_COMBO
+		# Elle choisit de nouveau qui attaquer (un boss vient peut-être d'arriver).
+		cible = null
 		# Combo fini : si un ennemi la serre encore, elle recule de nouveau avant le suivant.
 		temps_recul = 0.0
 	_changer_etat(Etat.SUIVRE)
@@ -559,7 +545,7 @@ func _verifier_bouclier(delta: float) -> void:
 	_faire_un_geste(FICHE.anim_sort)
 
 
-# NIVEAU 3 : une Météorite sur l'ennemi qui a le plus de voisins, près du héros.
+# NIVEAU 3 : une Météorite sur l'ennemi qui a le plus de voisins, autour d'elle.
 func _verifier_meteorite(delta: float) -> void:
 	if reglages.attaque_meteorite == null or joueur.est_mort:
 		return
@@ -578,14 +564,14 @@ func _verifier_meteorite(delta: float) -> void:
 
 
 # NIVEAU 3 (étape 293) : deux Sanctuaires, sous le héros et sous elle, quand un combat a lieu
-# (un ennemi près du héros) ; puis plus rien pendant « recharge_sanctuaires » secondes.
+# (il reste un ennemi) ; puis plus rien pendant « recharge_sanctuaires » secondes.
 func _verifier_sanctuaires(delta: float) -> void:
 	if reglages.duree_sanctuaires <= 0.0 or joueur.est_mort:
 		return
 	avant_sanctuaires -= delta
 	if avant_sanctuaires > 0.0:
 		return
-	if _chercher_cible() == null:
+	if ChasseAme.choisir(self) == null:
 		# Pas de combat : elle les garde pour plus tard.
 		avant_sanctuaires = 0.5
 		return
@@ -603,7 +589,7 @@ func _cible_de_la_meteorite() -> Ennemi:
 		var ennemi := noeud as Ennemi
 		if ennemi == null or not ennemi.peut_etre_touche():
 			continue
-		if ennemi.global_position.distance_to(joueur.global_position) <= PORTEE_METEORITE:
+		if ennemi.global_position.distance_to(global_position) <= PORTEE_METEORITE:
 			ennemis.append(ennemi)
 	var meilleur: Ennemi = null
 	var meilleur_compte := -1

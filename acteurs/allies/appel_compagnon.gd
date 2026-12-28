@@ -1,7 +1,9 @@
 # appel_compagnon.gd
 # Le nœud qui fait venir le compagnon d'une carte Ébullition (étape 402), ajouté au joueur par
 # AmeliorationCompagnon.appliquer(). Il n'y a qu'UN compagnon à la fois.
-# - The Lover vient quand le joueur LANCE SON SORT (signal LanceurSort.sort_lance).
+# - The Lover vient quand le joueur LANCE SON SORT (signal LanceurSort.sort_lance), ou le relance :
+#   avec un sort qui garde le bouton pour lui (Âme sœur, Rouquine, Résurgence...), chaque appui
+#   compte aussi (étape 581, signal sort_relance). Avant, il ne pouvait plus revenir.
 # - The Loved vient tout de suite, et revient tout seul.
 # Mort, le compagnon ne peut pas revenir avant « delai_retour » secondes (30 s).
 class_name AppelCompagnon
@@ -38,6 +40,7 @@ static func de(le_joueur: Node) -> AppelCompagnon:
 func _ready() -> void:
 	joueur = get_parent() as Joueur
 	joueur.lanceur_sort.sort_lance.connect(_quand_sort_lance)
+	joueur.lanceur_sort.sort_relance.connect(_quand_sort_relance)
 	if not reglages.vient_au_sort():
 		_faire_venir.call_deferred()
 
@@ -63,6 +66,12 @@ func _quand_sort_lance(_sort: Sort) -> void:
 			reglages.couleur)
 		return
 	_faire_venir()
+
+
+# Un sort déjà en cours est relancé : pareil (sans rappeler l'attente à chaque appui).
+func _quand_sort_relance() -> void:
+	if avant_retour <= 0.0:
+		_quand_sort_lance(null)
 
 
 # Une autre carte de compagnon. Le même compagnon en mieux (The Loved 2, étape 428) : il garde

@@ -2,7 +2,9 @@
 # La FLÈCHE DU CATACLYSME de The Lover (étape 402) : une flèche de lumière de 3 m, pointe en
 # forme de cœur, tirée sur l'ennemi qui a le plus de PV. Elle vire vers lui, traverse les murs et
 # TRANSPERCE : chaque ennemi touché par son long corps reçoit le coup (150 dégâts, feu + eau),
-# une seule fois. Une fois la cible touchée, elle file tout droit jusqu'au bout de sa portée.
+# une seule fois. Étape 581 : elle passe à travers les boucliers des ennemis (pas ceux des boss) et
+# fait TOMBER tous ceux qu'elle touche, même les boss. Une fois la cible touchée, elle file
+# tout droit jusqu'au bout de sa portée.
 # Faite en code (formes simples qui brillent, partagées par toutes les flèches).
 class_name FlecheCataclysme
 extends Node3D
@@ -13,6 +15,8 @@ const VITESSE: float = 20.0
 const VIRAGE: float = 7.0
 const PORTEE: float = 30.0
 const RAYON_TOUCHE: float = 0.8
+## Un boss touché reste à terre ce temps (s).
+const DUREE_BOSS_A_TERRE: float = 2.0
 
 static var _materiau_pointe: StandardMaterial3D = null
 static var _materiau_corps: StandardMaterial3D = null
@@ -99,9 +103,41 @@ func _frapper(ennemi: Ennemi) -> void:
 		return
 	var coup := attaque.creer_coup(lanceur, direction)
 	coup.degats *= multiplicateur
+	coup.brise_tout = not ChasseAme.est_un_boss(ennemi)
+	var bloquee := _tient_son_bouclier(ennemi)
 	ennemi.recevoir_coup(coup)
+	if not bloquee and ennemi.etat != Ennemi.Etat.MORT:
+		_renverser.call_deferred(ennemi, direction)
 	EffetPonctuel.creer(LanceurSort.SCENE_ECLAT_LANCER, get_parent(),
 		ennemi.global_position + Vector3.UP * 0.8, 1.0, COULEUR)
+
+
+# Un boss protégé en ce moment (cadran de la Veuve fermé, Gambit fermée, bouclier du Roi...).
+static func _tient_son_bouclier(ennemi: Ennemi) -> bool:
+	if not ChasseAme.est_un_boss(ennemi):
+		return false
+	return (ennemi.has_method("est_protege") and bool(ennemi.call("est_protege"))) \
+		or ennemi.get("bouclier_actif") == true
+
+
+# Il tombe par terre. Un boss s'effondre comme pour un BREAK, mais moins longtemps (sauf s'il est
+# déjà à terre, ou s'il fait quelque chose que rien n'arrête). (Variant : il a pu disparaître.)
+static func _renverser(touche: Variant, sens: Vector3) -> void:
+	if not is_instance_valid(touche):
+		return
+	var ennemi := touche as Ennemi
+	if ennemi is AnneauSerpent:
+		ennemi = (ennemi as AnneauSerpent).tete
+	if not is_instance_valid(ennemi) or ennemi.etat == Ennemi.Etat.MORT:
+		return
+	if ennemi is MainGeante:
+		(ennemi as MainGeante).tomber_brisee(DUREE_BOSS_A_TERRE)
+		return
+	var boss := ennemi as Boss
+	if boss == null:
+		ProjectionEnnemi.faire_tomber(ennemi, sens)
+	elif boss.peut_etre_brise() and boss.temps_etourdi() < DUREE_BOSS_A_TERRE:
+		boss.tomber_brise(DUREE_BOSS_A_TERRE)
 
 
 # Sa pointe (−Z) regarde où elle va.

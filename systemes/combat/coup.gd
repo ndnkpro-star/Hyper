@@ -52,11 +52,16 @@ var cumuls_bonus: Dictionary = {}
 var duree_bonus: Dictionary = {}
 
 
+## Ce coup traverse toutes les protections, d'où qu'il vienne (la Flèche du cataclysme, étape 581).
+## À ne pas mettre contre un boss : leurs boucliers doivent tenir.
+var brise_tout: bool = false
+
+
 # Un coup FORT brise les boucliers : l'attaque chargée, la spéciale, et les coups du combo réglés
 # pour ça (Attaque.brise_boucliers : le Fend-terre, étape 520). Tout nouvel ennemi protégé, mur ou
 # rempart doit passer par ici (ou par partie_forte, quand on n'a pas de Coup).
 func est_fort() -> bool:
-	return partie_forte(partie, attaque)
+	return brise_tout or partie_forte(partie, attaque)
 
 
 static func partie_forte(la_partie: int, l_attaque: Attaque) -> bool:

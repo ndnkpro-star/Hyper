@@ -25,6 +25,6 @@ part_vie = 0.4
 delai_retour = 30.0
 element_requis = ExtResource("2_ebullition")
 nom = "The Lover"
-description = "Ton sort appelle The Lover. À l'abri, il lie l'allié le plus blessé (6 s : 10 PV/s, +20 % dégâts) ou tire une flèche de 150 dégâts."
+description = "Ton sort l'appelle. Il lie l'allié le plus blessé (10 PV/s, +20 % dégâts). Tous en pleine forme : une flèche à 2× tes PV, contre la moitié de tes PV."
 couleur = Color(1, 0.55, 0.7, 1)
 icone = "🏹"

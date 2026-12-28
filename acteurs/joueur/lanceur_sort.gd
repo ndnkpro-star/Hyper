@@ -11,6 +11,9 @@ extends Node3D
 signal sort_change(sort: Sort)
 # Le joueur vient de lancer son sort (n'importe lequel). Écouté par le Typhon mystique.
 signal sort_lance(sort: Sort)
+# Le bouton du sort a été appuyé pendant qu'un sort à effet le gardait pour lui (échange d'Âme sœur,
+# relance de la Rouquine, flaque de la Résurgence...). Écouté par AppelCompagnon (étape 581).
+signal sort_relance
 
 # L'éclat de lumière à chaque sort lancé (un anneau et des étincelles de la couleur du sort).
 const SCENE_ECLAT_LANCER: PackedScene = preload("res://acteurs/effets/sorts/lancer_sort.tscn")
@@ -148,6 +151,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if effet_actif and effet_en_cours.prend_le_bouton():
 		effet_en_cours.bouton_sort()
+		sort_relance.emit()
 	elif sort != null and peut_lancer():
 		lancer()
 

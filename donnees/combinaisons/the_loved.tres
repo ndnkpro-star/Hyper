@@ -12,4 +12,4 @@ titre = "The Loved"
 phrase = "Personne ne touche à ceux qu'il aime"
 biais = 16.0
 role = 2
-attente_max = 60.0
+attente_max = 8.0

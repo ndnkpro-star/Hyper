@@ -25,8 +25,9 @@ const MARGE_FRAPPE: float = 0.6
 const DISTANCE_RECUL: float = 4.0
 ## Elle recule de cette distance (m) à la fois.
 const PAS_RECUL: float = 3.0
-## Plus loin que ça (m) du héros, elle recule plutôt vers lui.
-const DISTANCE_HEROS_MAX: float = 7.0
+## Plus loin que ça (m) du héros, elle recule plutôt vers lui (7 avant l'étape 581 : elle est
+## plus indépendante).
+const DISTANCE_HEROS_MAX: float = 18.0
 
 
 # La direction (à plat, longueur 1) où fuir la menace la plus pressante ; ZERO = aucune menace.

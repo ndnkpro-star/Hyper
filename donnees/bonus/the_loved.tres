@@ -5,23 +5,28 @@
 [ext_resource type="Resource" uid="uid://c5x4eeml3ak7m" path="res://donnees/bonus/the_lover.tres" id="3_the_lover"]
 [ext_resource type="Resource" uid="uid://cuw352w4vo5rj" path="res://donnees/modeles/the_loved.tres" id="4_modele"]
 [ext_resource type="Resource" uid="uid://b6s30p0rnc5xg" path="res://donnees/combinaisons/the_loved.tres" id="9_scene"]
+[ext_resource type="Resource" uid="uid://ddyfliepxf5tm" path="res://donnees/attaques/dernier_battement.tres" id="10_mort"]
+[ext_resource type="Resource" uid="uid://d14wandm7t1yr" path="res://donnees/combinaisons/the_loved_mort.tres" id="11_scene_mort"]
 
 [resource]
 script = ExtResource("1_script")
 scene_arrivee = ExtResource("9_scene")
 modele = ExtResource("4_modele")
-rayon_provocation = 8.0
+rayon_provocation = 16.0
 duree_provocation = 4.0
 reduction_degats = 0.5
 intervalle_cycle = 15.0
 rayon_soin = 1.5
 soin_par_seconde = 30.0
 duree_soin = 6.0
+attaque_mort = ExtResource("10_mort")
+part_vie_heros_mort = 3.0
+scene_mort = ExtResource("11_scene_mort")
 part_vie = 0.6
 delai_retour = 30.0
 element_requis = ExtResource("2_ebullition")
 nom = "The Loved"
-description = "The Loved te rejoint. Toutes les 15 s, il provoque les ennemis proches (4 s, -50 % de dégâts), puis soigne 30 PV/s autour de lui pendant 6 s."
+description = "The Loved court au milieu des ennemis, les charme (16 m : ralentis, attirés), puis soigne 30 PV/s autour de lui. S'il meurt, il explose (3× tes PV)."
 couleur = Color(1, 0.55, 0.7, 1)
 icone = "🛡"
 bonus_incompatibles = Array[Resource]([ExtResource("3_the_lover")])

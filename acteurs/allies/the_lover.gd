@@ -343,6 +343,19 @@ func _tirer_la_fleche(r: AmeliorationTheLover) -> void:
 		var voulus := joueur.points_de_vie.maximum * r.part_vie_heros_fleche
 		multiplicateur *= voulus / r.attaque_fleche.degats
 	FlecheCataclysme.tirer(self, cible, r.attaque_fleche, depart, r.longueur_fleche, multiplicateur)
+	_faire_payer_le_heros(r)
+
+
+# Le prix de la flèche (étape 581) : le héros perd la moitié de ses PV. Ce n'est pas un coup reçu
+# (ni bouclier, ni « salle parfaite » perdue), et il ne peut pas en mourir.
+func _faire_payer_le_heros(r: AmeliorationTheLover) -> void:
+	var prix := joueur.points_de_vie.actuels * r.part_vie_perdue
+	if prix <= 0.0 or joueur.est_mort:
+		return
+	joueur.points_de_vie.subir_degats(prix)
+	ChiffreDegats.afficher_texte(joueur, "-%d PV" % roundi(prix), COULEUR_COEUR)
+	TraitLumineux.tracer(joueur.get_parent(), joueur.global_position + Vector3.UP * HAUTEUR_POITRINE,
+		global_position + Vector3.UP * HAUTEUR_POITRINE, COULEUR_COEUR)
 
 
 # --- Dessin ----------------------------------------------------------------------------------

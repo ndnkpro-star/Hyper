@@ -249,8 +249,8 @@ func _physics_process(delta: float) -> void:
 	var vitesse_voulue := Vector3.ZERO
 	match etat:
 		Etat.POURSUITE:
-			# Les statuts peuvent le ralentir.
-			vitesse_voulue = _poursuivre(delta) * statuts.produit(&"facteur_vitesse")
+			# Les statuts peuvent le ralentir ; charmé, il marche vers The Loved (Provocation).
+			vitesse_voulue = Provocation.marche(self, delta) * statuts.produit(&"facteur_vitesse")
 		Etat.PREPARATION:
 			# Il ajuste encore sa visée pendant qu'il prend son élan.
 			_tourner_vers_cible(delta)

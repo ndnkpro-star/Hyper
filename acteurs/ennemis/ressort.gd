@@ -131,6 +131,10 @@ func remonter() -> void:
 func bloque(coup: Coup) -> bool:
 	if not bloque_les_coups or est_vide() or ennemi.temps_apparition > 0.0:
 		return false
+	if coup.brise_tout:
+		# La Flèche du cataclysme passe à travers, et son ressort lâche.
+		user(duree)
+		return false
 	var gros := coup.est_fort()
 	user(usure_gros_coup if gros else usure_coup_bloque)
 	var sens := Vector3(coup.direction.x, 0.0, coup.direction.z).normalized()

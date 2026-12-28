@@ -1,12 +1,16 @@
 # the_loved.gd
 # THE LOVED (carte de l'élément Ébullition, étape 403) : un gros ours rose gardien, allié du
 # héros. Il arrive dès qu'on prend la carte (AppelCompagnon), reste jusqu'à sa mort,
-# et revient tout seul 30 s après. Toutes les 15 s, dès qu'un ennemi est proche :
-# 1. PROVOCATION (4 s) : tous les ennemis à moins de 8 m ne visent plus que lui (Provocation),
-#    et il ne prend que la moitié des dégâts (bulle rose autour de lui) ;
+# et revient tout seul 30 s après. Étape 581 : il COURT là où il y a le plus d'ennemis, pour que ce
+# soit lui qu'ils attaquent. Toutes les 15 s, dès qu'il est au milieu d'eux :
+# 1. CHARME (4 s) : tous les ennemis à moins de 16 m sont charmés (Provocation : 2 fois plus lents,
+#    ils marchent jusqu'à lui et ne visent que lui), et il ne prend que la moitié des dégâts
+#    (bulle rose autour de lui) ;
 # 2. ZONE DE SOIN (6 s) : il pose autour de lui un disque de 3 m de diamètre (ZoneSoinAmour) :
 #    chaque seconde, le héros et ses alliés qui sont dedans regagnent 30 PV. Il y reste.
-# Le reste du temps, il suit le héros, à pied (étape 404 : jamais de téléportation, même loin).
+# Sans ennemi, il suit le héros, à pied (étape 404 : jamais de téléportation, même loin).
+# À SA MORT : la petite scène de l'Ébullition, puis il explose (DernierBattement : 3 fois les PV max
+# du héros, à 6 m).
 # Tous ses réglages sont dans sa carte (AmeliorationTheLoved).
 # Étape 425 : son modèle de l'atelier 3D (the_loved.glb : ours de 2,5 m, cœur sur le ventre,
 # petites ailes, auréole) : Idle, Walking_A / Running_A, Cheer (provocation), Spellcast_Long
@@ -23,9 +27,18 @@ const COULEUR_PEAU: Color = Color(1.0, 0.86, 0.76)
 const COULEUR_BOUCLIER: Color = Color(1.0, 0.3, 0.45)
 const COULEUR_OR: Color = Color(1.0, 0.85, 0.35)
 const COULEUR_BULLE: Color = Color(1.0, 0.45, 0.65, 0.28)
-const COULEUR_PROVOQUES: Color = Color(1.0, 0.35, 0.35)
+const COULEUR_PROVOQUES: Color = Color(1.0, 0.5, 0.72)
 const INTERVALLE_RAPPEL: float = 1.0
 const DUREE_ONDE: float = 0.45
+# Où il y a le plus d'ennemis : recalculé toutes les INTERVALLE_FOULE s ; deux ennemis à moins de
+# RAYON_FOULE m l'un de l'autre sont dans le même groupe ; un boss compte pour POIDS_BOSS ennemis.
+const INTERVALLE_FOULE: float = 0.4
+const RAYON_FOULE: float = 6.0
+const POIDS_BOSS: float = 3.0
+# Il est « au milieu d'eux » à cette distance (m) ; au bout d'ATTENTE_MAX s de course, il charme
+# d'où il est.
+const DISTANCE_AU_MILIEU: float = 2.5
+const ATTENTE_MAX: float = 3.0
 # Avec son modèle (2,5 m, 2,78 m avec l'auréole) : sa collision, sa bulle et sa barre de vie.
 const TAILLE_CORPS_MODELE: Vector2 = Vector2(0.7, 2.5)
 const HAUTEUR_BARRE_MODELE: float = 3.0
@@ -45,6 +58,9 @@ var temps_total: float = 0.0
 var bulle: MeshInstance3D
 var onde: MeshInstance3D
 var temps_onde: float = -1.0
+var foule: Vector3
+var avant_foule: float = 0.0
+var temps_de_course: float = 0.0
 # La canalisation de The Loved 2 (rien tant que sa carte ne la règle pas).
 var canalisation: CanalisationLoved
 
@@ -77,22 +93,61 @@ func _agir(delta: float) -> Vector3:
 			return Vector3.ZERO
 	if canalise:
 		return Vector3.ZERO
-	if avant_cycle <= 0.0 and _un_ennemi_proche(r):
+	return _aller_dans_la_foule(delta, r)
+
+
+# Il court là où il y a le plus d'ennemis ; arrivé au milieu d'eux, il les charme (si c'est prêt).
+func _aller_dans_la_foule(delta: float, r: AmeliorationTheLoved) -> Vector3:
+	avant_foule -= delta
+	if avant_foule <= 0.0:
+		avant_foule = INTERVALLE_FOULE
+		foule = _coeur_de_la_foule()
+	if not foule.is_finite():
+		temps_de_course = 0.0
+		return _suivre_le_joueur(delta)
+	var vers := foule - global_position
+	vers.y = 0.0
+	temps_de_course += delta
+	var arrive := vers.length() <= DISTANCE_AU_MILIEU
+	if avant_cycle <= 0.0 and (arrive or temps_de_course >= ATTENTE_MAX):
 		_provoquer(r)
 		return Vector3.ZERO
-	return _suivre_le_joueur(delta)
+	if arrive:
+		var proche := _ennemi_le_plus_proche()
+		if proche != null:
+			_tourner_vers(proche.global_position - global_position, delta)
+		return Vector3.ZERO
+	_tourner_vers(vers, delta)
+	return _direction_vers(foule, delta) * VITESSE_RATTRAPAGE * ObjetRenfortInvocations.facteur(joueur)
 
 
-# Il ne provoque que s'il y a un ennemi près de lui ou du héros.
-func _un_ennemi_proche(r: AmeliorationTheLoved) -> bool:
-	return not _ennemis_autour(global_position, r.rayon_provocation).is_empty() \
-		or not _ennemis_autour(joueur.global_position, r.rayon_provocation).is_empty()
+# Le milieu du plus gros groupe d'ennemis (à égalité, le plus proche de lui). INF : personne.
+func _coeur_de_la_foule() -> Vector3:
+	var meilleur := Vector3.INF
+	var meilleure_note := -INF
+	var ennemis := _ennemis_autour(global_position, INF)
+	for ennemi in ennemis:
+		var poids := 0.0
+		var milieu := Vector3.ZERO
+		for autre in ennemis:
+			if autre.global_position.distance_to(ennemi.global_position) > RAYON_FOULE:
+				continue
+			var son_poids := POIDS_BOSS if ChasseAme.est_un_boss(autre) else 1.0
+			poids += son_poids
+			milieu += autre.global_position * son_poids
+		milieu /= poids
+		var note := poids - milieu.distance_to(global_position) * 0.02
+		if note > meilleure_note:
+			meilleure_note = note
+			meilleur = milieu
+	return _au_sol(meilleur) if meilleur.is_finite() else meilleur
 
 
 func _provoquer(r: AmeliorationTheLoved) -> void:
 	_changer_etat(Etat.PROVOCATION)
 	avant_cycle = r.intervalle_cycle
 	avant_rappel = INTERVALLE_RAPPEL
+	temps_de_course = 0.0
 	provoque = true
 	bulle.visible = true
 	temps_onde = 0.0
@@ -100,9 +155,9 @@ func _provoquer(r: AmeliorationTheLoved) -> void:
 	# Il lève les bras (« venez ! »), puis reprend sa garde (Idle).
 	if modele_anime != null:
 		modele_anime.jouer_action(modele_anime.description.anim_invocation)
-	ChiffreDegats.afficher_texte(self, "Provocation !", _couleur())
+	ChiffreDegats.afficher_texte(self, "Charme !", _couleur())
 	for ennemi in Provocation.provoquer(self, global_position, r.rayon_provocation):
-		ChiffreDegats.afficher_texte(ennemi, "!", COULEUR_PROVOQUES)
+		ChiffreDegats.afficher_texte(ennemi, "❤", COULEUR_PROVOQUES)
 
 
 func _poser_la_zone_de_soin(r: AmeliorationTheLoved) -> void:
@@ -144,6 +199,12 @@ func _quand_la_salle_change() -> void:
 # (il ne rejoint le héros d'un coup qu'en changeant de salle).
 func _se_teleporte_si_trop_loin() -> bool:
 	return false
+
+
+# Il meurt : la petite scène de l'Ébullition, puis son cœur explose (étape 581).
+func _mourir() -> void:
+	super()
+	DernierBattement.poser(self, reglages as AmeliorationTheLoved)
 
 
 func _avant_de_partir() -> void:

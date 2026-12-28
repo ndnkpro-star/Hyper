@@ -6,6 +6,8 @@
 #   blessé ; cet allié et lui regagnent 10 PV par seconde, et l'allié fait +20 % de dégâts ;
 # - quand le héros et lui ont tous leurs PV : FLÈCHE DU CATACLYSME (3 s de canalisation), une
 #   flèche-cœur de 3 m lancée sur l'ennemi qui a le plus de PV (dégâts = 2 × PV max du héros).
+#   Étape 581 : elle a un PRIX (le héros perd la moitié de ses PV quand elle part), elle traverse
+#   les boucliers (pas ceux des boss) et fait tomber tous ceux qu'elle touche, même les boss.
 # Elle ne peut pas être prise avec The Loved (et inversement).
 # Ce fichier ne contient que les RÉGLAGES (lus par The Lover).
 class_name AmeliorationTheLover
@@ -35,6 +37,9 @@ extends AmeliorationCompagnon
 ## Dégâts de la flèche = PV max du héros × ce nombre (étape 404 : 2, soit 200 % de ses PV max ;
 ## 0 = les dégâts écrits dans l'attaque). × l'Os du compagnon et le Lien d'amour s'il l'a.
 @export var part_vie_heros_fleche: float = 2.0
+## Le prix de la flèche : part des PV du héros perdue quand elle part (0,5 = la moitié de ce qu'il
+## a à ce moment-là : elle ne peut donc pas le tuer).
+@export var part_vie_perdue: float = 0.5
 ## Longueur (m) de la flèche.
 @export var longueur_fleche: float = 3.0
 ## La petite scène du héros, juste avant que la flèche parte (étape 541).
