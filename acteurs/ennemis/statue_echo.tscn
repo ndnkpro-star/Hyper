@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bqvwqinvm7xqx" path="res://acteurs/ennemis/ennemi.tscn" id="1_base"]
 [ext_resource type="Script" uid="uid://cg4imacqcv8vo" path="res://acteurs/ennemis/statue_echo.gd" id="2_script"]
 [ext_resource type="PackedScene" uid="uid://3wecg1voapuh" path="res://acteurs/effets/trait_de_rune.tscn" id="3_rune"]
+[ext_resource type="Resource" uid="uid://dheock6jyuqtp" path="res://donnees/modeles/pylone_echo.tres" id="4_modele"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_statue"]
 radius = 0.55
@@ -40,10 +41,11 @@ size = Vector3(1.25, 0.3, 1.25)
 [node name="StatueEcho" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
 scene_rune = ExtResource("3_rune")
-modele = null
+modele = ExtResource("4_modele")
+duree_apparition = 0.6
 attaque = null
 vitesse = 0.0
-vitesse_rotation = 2.0
+vitesse_rotation = 0.0
 couleur = Color(0.55, 0.53, 0.48, 1)
 experience_donnee = 0.0
 or_donne = 0

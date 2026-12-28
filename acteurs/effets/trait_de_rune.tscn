@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dpxiur0e54t4s" path="res://acteurs/effets/trait_de_rune.gd" id="1_script"]
 [ext_resource type="Shader" uid="uid://kl2b0rlapi1v" path="res://acteurs/effets/trait_de_rune.gdshader" id="2_shader"]
+[ext_resource type="Texture2D" uid="uid://dwek7rprr43lr" path="res://modeles/effets/runes_echo.png" id="3_runes"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_trait"]
 size = Vector2(1, 1)
@@ -14,6 +15,8 @@ shader_parameter/sombre = Color(0.03, 0.16, 0.34, 1)
 shader_parameter/longueur = 8.0
 shader_parameter/largeur = 0.9
 shader_parameter/ecart = 0.78
+shader_parameter/runes = ExtResource("3_runes")
+shader_parameter/case_rune = 0.72
 shader_parameter/avance = 1.0
 shader_parameter/brule = 0.0
 shader_parameter/force = 0.85

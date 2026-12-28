@@ -6,7 +6,9 @@
 [resource]
 script = ExtResource("1_script")
 palette = "res://modeles/kaykit/donjon/palette_glacier.png"
-dalles = PackedStringArray("dalle", "dalle", "dalle", "dalle", "dalle", "dalle", "dalle_cassee_a", "dalle_cassee_a", "dalle_cassee_b", "dalle_cassee_b")
+dalles = PackedStringArray("sol_taniere_grande", "sol_taniere_grande", "sol_taniere_longue", "sol_taniere_longue", "sol_taniere_deux_a", "sol_taniere_deux_a", "sol_taniere_deux_b", "sol_taniere_deux_b", "sol_taniere_trois_a", "sol_taniere_trois_a", "sol_taniere_trois_b", "sol_taniere_trois_b", "sol_taniere_griffes_a", "sol_taniere_griffes_b", "sol_taniere_nue_a", "sol_taniere_nue_b")
+objets_epars = PackedStringArray("reste_cailloux", "reste_cailloux", "reste_cailloux", "reste_eboulis", "reste_eboulis", "reste_branche", "reste_branche", "reste_planches", "reste_traineau", "reste_sac", "reste_raquettes", "reste_feu_eteint", "reste_carcasse", "reste_os", "reste_os", "reste_fourrure", "reste_fourrure", "reste_peau", "reste_glacons")
+nombre_epars = 18
 murs = PackedStringArray("mur", "mur", "mur", "mur", "mur_fenetre")
 pilier = "pilier"
 facteur_hauteur_piliers = 1.4

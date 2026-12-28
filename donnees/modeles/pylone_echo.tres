@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://dheock6jyuqtp"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/creatures/pylone_echo.glb"
+anim_repos = "Repos"
+anim_marche = "Repos"
+anim_course = "Repos"
+anim_touche = ""
+anim_mort = "Detruit"
+anim_apparition = "Apparition"

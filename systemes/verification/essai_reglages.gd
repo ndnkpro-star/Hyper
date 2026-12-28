@@ -99,6 +99,15 @@ static func tout(photographe: Node) -> void:
 		await EssaiLivraison.les_portes(photographe, mots[mots.find("--portes") + 1])
 		PhotosRessenti.ecrire_tout()
 		return
+	# « --pylones » et « --taniere » : les deux livraisons suivantes (étapes 601 et 602).
+	for option: String in ["--pylones", "--taniere"]:
+		if mots.has(option):
+			if option == "--pylones":
+				await EssaiTaniere.les_pylones(photographe)
+			else:
+				await EssaiTaniere.la_taniere(photographe)
+			PhotosRessenti.ecrire_tout()
+			return
 	# « --reglages --lotus » : le lot du 25/12/2026 (étapes 551 à 555).
 	if OS.get_cmdline_user_args().has("--lotus"):
 		await EssaiLotus.tout(photographe)

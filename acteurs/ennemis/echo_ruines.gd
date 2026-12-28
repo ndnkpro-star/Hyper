@@ -57,6 +57,10 @@ const LONGUEUR_VISEE_DISQUE: float = 10.0
 @export_group("Statues d'écho")
 @export var attaque_statues: Attaque
 @export var scene_statue: PackedScene
+## L'effet du court-circuit : trois anneaux de runes se referment sur lui, puis se brisent.
+@export var scene_court_circuit: PackedScene = preload(
+	"res://acteurs/effets/sorts/court_circuit.tscn"
+)
 @export var nombre_statues: int = 3
 ## Elles sont réparties autour du CENTRE de la salle, à cette part du chemin vers les murs.
 @export_range(0.2, 1.0) var part_vers_les_murs: float = 0.82
@@ -64,6 +68,8 @@ const LONGUEUR_VISEE_DISQUE: float = 10.0
 @export var distance_statues: float = 9.0
 ## Le court-circuit d'un pylône détruit le fige pendant ce temps (s).
 @export var duree_court_circuit: float = 0.8
+## Son geste quand un pylône casse (modeles/animations/echo_ruines.glb).
+@export var anim_court_circuit: String = "Echo_Court_circuit"
 ## Il ne repose des statues que quand elles sont toutes brisées, et pas avant ce temps (s).
 @export var recharge_statues: float = 20.0
 
@@ -472,10 +478,12 @@ func _ecart_des_places(places: Array[Vector3]) -> float:
 func court_circuit(depuis: Vector3) -> void:
 	var milieu := global_position + Vector3.UP * 1.8
 	TraitLumineux.eclair(get_parent(), depuis, milieu, COULEUR_ECHO)
-	EffetPonctuel.creer(LanceurSort.SCENE_ECLAT_LANCER, get_parent(), milieu, 2.2, COULEUR_ECHO)
+	_poser_les_anneaux(milieu)
 	ChiffreDegats.afficher_texte(self, "Court-circuit !", COULEUR_ECHO)
 	Ressenti.secouer(0.35)
 	_gresiller()
+	if modele_anime != null:
+		modele_anime.jouer_action(anim_court_circuit, duree_court_circuit)
 	# Coop : c'est le vrai boss, sur le serveur, qui s'arrête ; son miroir le suit.
 	if miroir:
 		return
@@ -484,6 +492,26 @@ func court_circuit(depuis: Vector3) -> void:
 	temps_court_circuit = maxf(temps_court_circuit, reste)
 	_montrer_les_visees(false)
 	_changer_etat(Etat.ETOURDI)
+
+
+# Les anneaux de runes de l'atelier 3D (sans leur fichier : l'ancien éclat).
+func _poser_les_anneaux(milieu: Vector3) -> void:
+	var anneaux := EffetAtelier.poser(
+		scene_court_circuit, get_parent(), global_position, -1.0, duree_court_circuit
+	)
+	if anneaux == null or anneaux.modele != null:
+		return
+	anneaux.queue_free()
+	EffetPonctuel.creer(
+		LanceurSort.SCENE_ECLAT_LANCER, get_parent(), milieu, 2.2, COULEUR_ECHO
+	)
+
+
+# Pendant le court-circuit, son geste à lui remplace le geste « touché » des ennemis étourdis.
+func _animer_modele(teinte: Color) -> void:
+	if etat == Etat.ETOURDI and modele_anime.action == anim_court_circuit:
+		etat_anime = Etat.ETOURDI
+	super(teinte)
 
 
 # De petits éclairs courent sur son corps tant qu'il est figé.

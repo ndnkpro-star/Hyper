@@ -292,7 +292,7 @@ func _paver(morceau: MeshInstance3D) -> float:
 			var x := coin.x + (i + 0.5) * pas.x
 			var z := coin.y + (j + 0.5) * pas.y
 			var tour := Basis(Vector3.UP, hasard.randi_range(0, 3) * PI / 2.0)
-			var base := tour * Basis.from_scale(Vector3(pas.x / cote, 1.0, pas.y / cote))
+			var base := Basis.from_scale(Vector3(pas.x / cote, 1.0, pas.y / cote)) * tour
 			# Le dessus de chaque dalle est au niveau du sol (y = 0 dans le kit).
 			_ajouter(dalle, Transform3D(base, Vector3(x, dessus, z)), false, false)
 	morceau.visible = false

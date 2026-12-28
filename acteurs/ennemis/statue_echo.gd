@@ -12,6 +12,14 @@ class_name StatueEcho
 extends Ennemi
 
 const COULEUR_FOUDRE := Color(0.75, 0.85, 1.0)
+## Le modèle de l'atelier 3D (étape 601) a deux fissures : « Fissure_1 », puis la boucle
+## « Repos_fissure_1 » (il reste de travers), et pareil pour la 2.
+const FISSURES: int = 2
+## Les morceaux du modèle qui ne servent que s'il se casse (cachés avant : autant de dessins
+## en moins).
+const ECLATS: PackedStringArray = [
+	"Eclat_1", "Eclat_2", "Eclat_3", "Eclat_4", "Eclat_5", "Eclat_6", "Eclair",
+]
 
 ## La part (0 à 1) des dégâts du coup de foudre que l'éclair fait à l'Écho.
 @export var part_foudre_echo: float = 1.0
@@ -29,6 +37,14 @@ func _ready() -> void:
 	super()
 	# Rien ne la pousse : ni les coups, ni le héros qui marche contre elle.
 	resistance_recul = 1.0
+	if modele_anime != null:
+		_montrer_les_eclats(false)
+		# Sans fondu : sinon le pylône entier se verrait un instant, avant que ses pierres
+		# tombent une à une.
+		if not modele_anime.action.is_empty():
+			modele_anime.lecteur.play(modele_anime.action, 0.0)
+			modele_anime.lecteur.advance(0.0)
+		points_de_vie.points_changes.connect(_montrer_les_fissures)
 
 
 func _physics_process(delta: float) -> void:
@@ -60,10 +76,32 @@ func recevoir_coup(coup: Coup) -> void:
 
 # Détruite : l'Écho reçoit le court-circuit (pas s'il l'a brisée lui-même, ni s'il est vaincu).
 func _mourir() -> void:
+	_montrer_les_eclats(true)
 	super()
 	var echo := _trouver_maitre()
 	if echo != null and not brisee_par_l_echo and echo.etat != Etat.MORT:
 		echo.court_circuit(global_position + Vector3.UP * 1.6)
+
+
+# Un coup de plus : le modèle se fissure, et le reste. (Aussi chez un coéquipier : sa vie est
+# recopiée du serveur.)
+func _montrer_les_fissures(actuels: float, maximum: float) -> void:
+	var coups := roundi(maximum - actuels)
+	if coups <= 0 or actuels <= 0.0:
+		return
+	_montrer_les_eclats(true)
+	coups = mini(coups, FISSURES)
+	modele_anime.changer_de_posture("Repos_fissure_%d" % coups)
+	modele_anime.jouer_action("Fissure_%d" % coups)
+
+
+func _montrer_les_eclats(visibles: bool) -> void:
+	if modele_anime == null:
+		return
+	for nom in ECLATS:
+		var eclat := modele_anime.find_child(nom, true, false) as Node3D
+		if eclat != null:
+			eclat.visible = visibles
 
 
 # La pierre ne brûle pas : les dégâts des malus ne lui font rien.

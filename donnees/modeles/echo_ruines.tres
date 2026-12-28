@@ -8,6 +8,7 @@ fichier = "res://modeles/kaykit/mage.glb"
 echelle = 1.5
 texture = "res://modeles/kaykit/mage_pierre_texture.png"
 objets_caches = PackedStringArray("Spellbook", "Spellbook_open", "1H_Wand")
+animations_en_plus = PackedStringArray("res://modeles/animations/echo_ruines.glb")
 anim_invocation = "Spellcast_Long"
 anim_taille = "Spellcast_Shoot"
 anim_balayage = "Spellcast_Shoot"
