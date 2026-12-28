@@ -106,7 +106,7 @@ func frapper(attaque_recue: Attaque, partie: int = -1) -> void:
 	if coups_restants <= 0:
 		briser()
 		return
-	ChiffreDegats.afficher_texte(self, "Bloqué", COULEUR.lightened(0.3))
+	ChiffreDegats.afficher_bloque(self, COULEUR.lightened(0.3))
 	var secoue := create_tween()
 	secoue.tween_property(visuel, "position:x", 0.07, 0.04)
 	secoue.tween_property(visuel, "position:x", -0.07, 0.06)

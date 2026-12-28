@@ -129,7 +129,7 @@ func _montrer_le_coup() -> void:
 	if temps_avant_bloque > 0.0 or brise:
 		return
 	temps_avant_bloque = INTERVALLE_BLOQUE
-	ChiffreDegats.afficher_texte(porteur, "Bloqué", COULEUR)
+	ChiffreDegats.afficher_bloque(porteur, COULEUR)
 	if modele != null:
 		modele.jouer("Bloque")
 	if porteur.modele_anime != null and porteur.etat == Ennemi.Etat.POURSUITE:

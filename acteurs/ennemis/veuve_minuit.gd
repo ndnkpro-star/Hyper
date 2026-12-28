@@ -199,7 +199,7 @@ func _commencer_apparition() -> void:
 	add_child(CercleApparition.creer(couleur_entree, duree_apparition))
 
 
-# Ses points de vie sont ceux de la commande (10 000), quel que soit le monde.
+# Ses points de vie sont ceux de sa scène (13 000), quel que soit le monde.
 func renforcer_vie(_facteur: float) -> void:
 	pass
 
@@ -370,8 +370,8 @@ func _mettre_en_banque(coup: Coup) -> void:
 		temps_avant_message = PAUSE_MESSAGE
 		# (Du côté du coup, devant ses pattes : sur le cadran, on ne pourrait pas le lire.)
 		repere_blocages.global_position = global_position - sens * (CorpsVeuve.RAYON_BOITIER + 1.2)
-		ChiffreDegats.afficher_texte(repere_blocages, "Bloqué · %d h" % floori(heures),
-			COULEUR_ACIER)
+		ChiffreDegats.afficher_bloque(repere_blocages, COULEUR_ACIER,
+			"Bloqué · %d h" % floori(heures))
 
 
 func _faire_avancer(combien: float) -> void:
@@ -458,6 +458,14 @@ func tomber_brise(duree: float) -> void:
 	_assommer(duree)
 	_changer_etat(Etat.ETOURDI)
 	_ouvrir_le_cadran(duree + 0.5)
+
+
+# Son cadran reste ouvert aussi longtemps qu'elle est sonnée.
+func prolonger_l_etourdissement(secondes: float) -> void:
+	super(secondes)
+	if temps_a_terre > 0.0:
+		temps_a_terre += secondes
+		temps_ouvert += secondes
 
 
 func _ouvrir_le_cadran(duree: float) -> void:

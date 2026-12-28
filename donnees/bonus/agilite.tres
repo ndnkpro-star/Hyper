@@ -5,7 +5,8 @@
 [resource]
 script = ExtResource("1_script")
 vitesse = 0.06
+vitesse_attaque = 0.06
 nom = "Agilité"
-description = "+6 % de vitesse de déplacement."
+description = "+6 % de vitesse de déplacement et +6 % de vitesse d'attaque."
 couleur = Color(0.95, 0.88, 0.65, 1)
 icone = "👢"

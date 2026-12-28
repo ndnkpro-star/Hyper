@@ -120,7 +120,7 @@ func frapper(attaque_recue: Attaque, partie: int = -1) -> void:
 	elif Coup.partie_forte(partie, attaque_recue):
 		casser()
 	else:
-		ChiffreDegats.afficher_texte(self, "Bloqué", COULEUR_PIERRE)
+		ChiffreDegats.afficher_bloque(self, COULEUR_PIERRE)
 		var secoue := create_tween()
 		secoue.tween_property(visuel, "position:x", 0.05, 0.04)
 		secoue.tween_property(visuel, "position:x", -0.05, 0.06)

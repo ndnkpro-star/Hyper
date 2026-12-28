@@ -2,7 +2,8 @@
 # LE MARCHÉ NOIR (étape 407), le boss du CIRQUE DES CAUCHEMARS (étape 475, fiche
 # donnees/salles/cirque/boss.tres), le dernier combat de la partie. On ne le combat que là : le duel
 # d'avant (une salle proposée après 15 salles parfaites) a été retiré à l'étape 477.
-# 12 000 PV tout rond : ils ne suivent pas la difficulté de la partie ; ses dégâts, si.
+# 15 600 PV tout rond (12 000, + 30 % à l'étape 577) : ils ne suivent pas la difficulté de la
+# partie ; ses dégâts, si.
 # Il fait des ACTIONS, l'une après l'autre (jamais deux fois la même d'affilée) :
 # - le COMBO : 3 coups de dague, de près ;
 # - la PIERRE TRAQUEUSE (PierreTraqueuse) : il la guide, immobile, et elle poursuit sa cible à
@@ -161,7 +162,7 @@ func _ready() -> void:
 		mise_en_scene.allumer_les_yeux.call_deferred()
 
 
-# Ses PV sont exactement ceux de sa fiche (12 000, étape 477) : pas les + 20 % des autres boss.
+# Ses PV sont exactement ceux de sa fiche (15 600) : pas les + 20 % des autres boss.
 func renforcer_vie(_facteur: float) -> void:
 	pass
 
@@ -608,6 +609,12 @@ func temps_etourdi() -> float:
 	if _canalise():
 		return 0.0
 	return maxf(super(), etourdi_force)
+
+
+func prolonger_l_etourdissement(secondes: float) -> void:
+	super(secondes)
+	if etourdi_force > 0.0:
+		etourdi_force += secondes
 
 
 # L'étourdissement du break dure exactement le temps voulu : ni moins (son compte est tenu à 0), ni

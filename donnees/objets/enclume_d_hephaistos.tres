@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ObjetForceBreak" format=3 uid="uid://digjsb21fr4fq"]
+
+[ext_resource type="Script" uid="uid://k466l4qfm0e0" path="res://systemes/objets/objet_force_break.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="2_feu"]
+
+[resource]
+script = ExtResource("1_script")
+facteur = 1.5
+famille = ExtResource("2_feu")
+prix = 90
+nom = "Enclume d'Héphaïstos"
+description = "Tes dégâts de feu (sorts et Brûlure) vident 50 % plus vite la barre de break des boss de monde."
+couleur = Color(1, 0.42, 0.12, 1)
+icone = "🪨"

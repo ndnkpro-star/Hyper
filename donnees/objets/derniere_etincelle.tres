@@ -12,6 +12,7 @@ part_de_vie = 0.3
 attaque = ExtResource("3_attaque")
 scene_explosion = ExtResource("4_explosion")
 famille = ExtResource("2_feu")
+rare = true
 prix = 90
 nom = "Dernière étincelle"
 description = "Un ennemi qui meurt explose : les ennemis à 3 m perdent 30 % de ses PV max et prennent 1 Brûlure."

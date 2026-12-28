@@ -51,6 +51,8 @@ const META_RAYON: StringName = &"rayon_cible"
 ## Coup du héros qui BRISE LES BOUCLIERS (étape 520, le Fend-terre de l'épée) : il passe les
 ## protections des ennemis comme une attaque chargée ou une spéciale (voir Coup.est_fort).
 @export var brise_boucliers: bool = false
+## Ses dégâts comptent ce nombre de fois pour la barre de break d'un boss (étape 578 ; 1 = normal).
+@export var force_break: float = 1.0
 
 @export_group("Zone touchée")
 ## Distance maximale du coup, en mètres.

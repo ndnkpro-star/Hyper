@@ -160,7 +160,7 @@ func _bloquer(coup: Coup) -> void:
 	if temps_avant_bloque > 0.0:
 		return
 	temps_avant_bloque = INTERVALLE_BLOQUE
-	ChiffreDegats.afficher_texte(self, "Bloqué", COULEUR_BOITE)
+	ChiffreDegats.afficher_bloque(self, COULEUR_BOITE)
 	if modele_anime != null:
 		modele_anime.jouer_action("Bloque", -1.0, false)
 

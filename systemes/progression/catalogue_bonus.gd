@@ -15,12 +15,24 @@ extends Resource
 # qui n'ont pas encore été débloqués chez la Collectionneuse.
 func tirer(nombre: int, exclus: Array[Bonus], joueur: Joueur = null) -> Array[Bonus]:
 	var disponibles := disponibles_pour(exclus, joueur)
-	# shuffle() mélange la liste, comme un paquet de cartes.
-	disponibles.shuffle()
 	var tirage: Array[Bonus] = []
-	for i in mini(nombre, disponibles.size()):
-		tirage.append(disponibles[i])
+	while tirage.size() < nombre and not disponibles.is_empty():
+		tirage.append(disponibles.pop_at(_tirer_un_rang(disponibles)) as Bonus)
 	return tirage
+
+
+# Le rang d'un bonus au hasard. Chacun a un nombre de « tickets » (Objet.chance_de_sortir : 1
+# d'habitude, 0,25 pour un objet rare) : on tire un ticket, et on regarde à qui il est.
+func _tirer_un_rang(liste: Array[Bonus]) -> int:
+	var total := 0.0
+	for un_bonus in liste:
+		total += Objet.chance_de_sortir(un_bonus)
+	var ticket := randf() * total
+	for i in liste.size():
+		ticket -= Objet.chance_de_sortir(liste[i])
+		if ticket < 0.0:
+			return i
+	return liste.size() - 1
 
 
 # Tous les bonus qu'on peut proposer à ce joueur (mêmes règles que tirer(), sans hasard).

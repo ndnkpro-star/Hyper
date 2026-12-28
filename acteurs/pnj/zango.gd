@@ -75,11 +75,12 @@ func _quand_monde_choisi(index: int) -> void:
 			note += " Ici, 3 ennemis en plus d'une vague forment un ÉLITE (doré, plus grand) : " \
 				+ "PV × 3, coups +30 %, XP et or × 3."
 		if monde.resource_path in Jeu.MONDES_A_PART:
-			note += " Monde à part : on y entre avec 14 salles parfaites dans la partie."
+			note += " Monde à part : on y entre en réussissant un défi (voir le Lexique, " \
+				+ "« Passage secret »)."
 		if monde.resource_path in Jeu.MONDES_JUMEAUX:
 			note += " Il prend la place de la Crypte une partie sur deux, au hasard."
 		_montrer_liste(monde.nom, _scenes_du_monde(monde), monde.multiplicateur_vie_ennemis, note,
-			monde.multiplicateur_experience)
+			monde.multiplicateur_experience, monde.type_boss)
 	elif index == mondes.size():
 		var note := "PV de base (× le multiplicateur du monde où il surgit). Les mini-boss des " \
 			+ "trois mondes peuvent aussi surgir chez le Parieur."
@@ -91,11 +92,12 @@ func _quand_monde_choisi(index: int) -> void:
 # Une page du bestiaire : une ligne par ennemi.
 func _montrer_liste(
 	titre: String, scenes: Array[PackedScene], multiplicateur: float, note: String,
-	multiplicateur_xp: float = 1.0
+	multiplicateur_xp: float = 1.0, type_boss: TypeSalle = null
 ) -> void:
 	var lignes := PackedStringArray()
 	for scene in scenes:
-		lignes.append(_ligne(scene, multiplicateur, multiplicateur_xp))
+		var boss_de_monde := type_boss != null and scene in type_boss.ennemis
+		lignes.append(_ligne(scene, multiplicateur, multiplicateur_xp, boss_de_monde))
 	var message := "\n".join(lignes) + "\n\n" + note
 	_montrer(titre, message, PackedStringArray(["Retour", "Fermer"]), _quand_page_fermee)
 
@@ -107,11 +109,14 @@ func _quand_page_fermee(index: int) -> void:
 
 # « Loup des glaces — PV 90 — XP 10 » (on fabrique l'ennemi un instant pour lire ses réglages).
 # multiplicateur_xp : l'expérience du monde (Monde.multiplicateur_experience).
-func _ligne(scene: PackedScene, multiplicateur: float, multiplicateur_xp: float) -> String:
+func _ligne(scene: PackedScene, multiplicateur: float, multiplicateur_xp: float,
+		boss_de_monde: bool) -> String:
 	var ennemi := scene.instantiate() as Ennemi
-	# Le même calcul que la salle (renforcer_vie : le Marché noir, lui, garde ses 12 000 PV).
-	ennemi.renforcer_vie(Salle.FACTEUR_VIE_BOSS if ennemi is Boss
-		else multiplicateur * Salle.FACTEUR_VIE_ENNEMIS)
+	# Le même calcul que la salle (renforcer_vie : le Marché noir et la Veuve gardent leurs PV).
+	var fois := multiplicateur * Salle.FACTEUR_VIE_ENNEMIS
+	if ennemi is Boss:
+		fois = Salle.FACTEUR_VIE_BOSS * (Salle.FACTEUR_VIE_BOSS_MONDE if boss_de_monde else 1.0)
+	ennemi.renforcer_vie(fois)
 	var pv: float = (ennemi.get_node("PointsDeVie") as PointsDeVie).maximum
 	var xp := roundi(ennemi.experience_donnee * multiplicateur_xp)
 	var ligne := "%s — PV %d — XP %d" % [ennemi.nom_bestiaire, roundi(pv), xp]

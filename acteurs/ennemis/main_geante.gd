@@ -171,7 +171,7 @@ func recevoir_coup(coup: Coup) -> void:
 	if est_protege() and not coup.est_fort():
 		if temps_avant_bloque <= 0.0:
 			temps_avant_bloque = INTERVALLE_BLOQUE
-			ChiffreDegats.afficher_texte(self, "Bloqué", COULEUR_BLOQUE)
+			ChiffreDegats.afficher_bloque(self, COULEUR_BLOQUE)
 		return
 	if coup.est_fort():
 		_encaisser_un_gros_coup()

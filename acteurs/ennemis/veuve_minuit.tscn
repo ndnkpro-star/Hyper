@@ -187,7 +187,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 visible = false
 
 [node name="PointsDeVie" parent="."]
-maximum = 10000.0
+maximum = 13000.0
 
 [node name="Statuts" parent="."]
 hauteur_textes = 5.0

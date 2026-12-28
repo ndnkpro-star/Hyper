@@ -137,7 +137,7 @@ func bloque(coup: Coup) -> bool:
 	ennemi.recul = sens * coup.recul * PART_RECUL_BLOQUE * (1.0 - ennemi.resistance_recul)
 	if temps_avant_bloque <= 0.0:
 		temps_avant_bloque = INTERVALLE_BLOQUE
-		ChiffreDegats.afficher_texte(ennemi, "Bloqué", COULEUR_ACIER)
+		ChiffreDegats.afficher_bloque(ennemi, COULEUR_ACIER)
 		if ennemi.modele_anime != null:
 			# (Sans couper une attaque déjà partie.)
 			ennemi.modele_anime.jouer_action("Bloque", -1.0, false)

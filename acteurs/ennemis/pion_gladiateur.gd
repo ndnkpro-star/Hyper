@@ -115,7 +115,7 @@ func _bloquer(coup: Coup) -> void:
 	recul = sens * coup.recul * PART_RECUL_BLOQUE
 	if temps_avant_bloque <= 0.0:
 		temps_avant_bloque = INTERVALLE_BLOQUE
-		ChiffreDegats.afficher_texte(self, "Bloqué", COULEUR_BOUCLIER)
+		ChiffreDegats.afficher_bloque(self, COULEUR_BOUCLIER)
 	if modele_anime != null and etat == Etat.POURSUITE and temps_de_saut <= 0.0:
 		modele_anime.jouer_action("Bloque", 0.3)
 

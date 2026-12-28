@@ -172,6 +172,12 @@ func tomber_brise(duree: float) -> void:
 			main.tomber_brisee(duree)
 
 
+func prolonger_l_etourdissement(secondes: float) -> void:
+	for main in mains:
+		if is_instance_valid(main):
+			main.statuts.prolonger(STATUT_BREAK.tag, secondes)
+
+
 # --- La colère ----------------------------------------------------------------------------
 
 # Elles s'arrêtent et se rejoignent au centre, poings serrés ; la cinématique commence ensuite.

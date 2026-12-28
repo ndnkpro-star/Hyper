@@ -39,7 +39,7 @@ const DUREE_OUVERTURE_MONDE: float = 0.4
 ## Le Shopper, qui apparaît parfois à la fin d'une salle (jamais chez le mini-boss).
 @export var scene_shopper: PackedScene
 ## Chance (de 0 à 1) que le Shopper apparaisse à la fin d'une salle.
-@export_range(0.0, 1.0) var chance_boutique: float = 0.3
+@export_range(0.0, 1.0) var chance_boutique: float = 0.15
 ## Le Shopper du marché noir (étape 196) : il vend des améliorations (300 or l'une).
 @export var scene_marche_noir: PackedScene
 ## Chance qu'il apparaisse à la fin d'une salle (10 fois moins que le Shopper).

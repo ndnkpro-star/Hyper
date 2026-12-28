@@ -94,4 +94,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
 mesh = SubResource("CapsuleMesh_maudit")
 
 [node name="PointsDeVie" parent="."]
-maximum = 1296.0
+maximum = 1944.0

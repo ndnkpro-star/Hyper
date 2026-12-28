@@ -1,10 +1,12 @@
 # barre_break.gd
 # La BARRE DE BREAK d'un boss (étape 573, demande du 25/12/2026) : la fine barre violette sous sa
-# barre de vie (dessinée par BarreBoss). Elle vaut PART_DE_LA_VIE (60 %) de ses points de vie, et se
+# barre de vie (dessinée par BarreBoss). Elle vaut PART_DE_LA_VIE (40 %) de ses points de vie, et se
 # vide avec les dégâts qu'il reçoit. À zéro : BREAK ! Il tombe par terre pour DUREE secondes, à la
 # merci du héros ; pendant ce temps-là la barre se remplit, et quand il se relève elle est pleine.
 # - Les dégâts de Brûlure y comptent FORCE_BRULURE fois, les attaques chargées FORCE_CHARGEE fois
 #   (sur cette barre seulement : ses points de vie, eux, perdent les dégâts normaux).
+# - Chaque coup reçu par un boss à terre ou étourdi prolonge ce moment de 0,1 s, 2 s au plus à
+#   chaque fois (étape 577, demande du 28/12/2026).
 # - Pour qui : les boss qui ont la grande barre en haut de l'écran (boss de monde, M le Maudit,
 #   salle d'essai). Les mini-boss n'en ont pas.
 # - Comment il tombe : Boss.tomber_brise (chaque boss a sa façon). Quand il ne peut pas tomber (au
@@ -18,9 +20,12 @@ class_name BarreBreak
 extends Node
 
 const NOM_NOEUD: String = "BarreBreak"
-const PART_DE_LA_VIE: float = 0.6
+const PART_DE_LA_VIE: float = 0.4
 ## Il reste à terre ce temps-là (s).
-const DUREE: float = 5.0
+const DUREE: float = 4.0
+## Chaque coup reçu à terre ou étourdi le prolonge (s), et le total qu'on peut gagner à chaque fois.
+const PROLONGATION_PAR_COUP: float = 0.1
+const PROLONGATION_MAX: float = 2.0
 ## Combien de fois ces dégâts comptent pour la barre.
 const FORCE_BRULURE: float = 2.0
 const FORCE_CHARGEE: float = 2.0
@@ -32,6 +37,7 @@ const RALENTI: float = 0.25
 const DUREE_RALENTI: float = 0.5
 const ZOOM: float = 0.8
 const DUREE_CAMERA: float = 1.0
+const STATUT_SONNE: Statut = preload("res://donnees/statuts/groggy.tres")
 const SCENE_ECLAT: PackedScene = preload("res://acteurs/effets/sorts/lancer_sort.tscn")
 
 var boss: Boss = null
@@ -39,6 +45,10 @@ var boss: Boss = null
 var part: float = 1.0
 ## Le temps (s) qu'il lui reste à terre (0 = debout).
 var temps_a_terre: float = 0.0
+# Le temps gagné par les coups depuis qu'il est à terre, et l'heure (en pas de physique) où il
+# devait se relever : passée, on repart de zéro.
+var prolonge: float = 0.0
+var fin_prevue: int = 0
 # La caméra du break : le point qu'elle suit, et le zoom à lui rendre.
 var point_camera: Node3D = null
 var zoom_avant: float = 1.0
@@ -61,19 +71,70 @@ static func est_brise(ennemi: Ennemi) -> bool:
 	return barre != null and barre.temps_a_terre > 0.0
 
 
-## Combien de fois les dégâts de ce coup comptent pour la barre.
-static func force_du_coup(coup: Coup) -> float:
-	return FORCE_CHARGEE if coup.partie == Arme.Partie.CHARGEE else 1.0
+## Un coup vient de toucher « cible » (le boss, un anneau du Serpent, une des Deux Mains) : s'il est
+## à terre ou étourdi, il y reste un peu plus longtemps. Appelée par ReactionCoup.
+static func quand_coup_recu(cible: Ennemi) -> void:
+	if cible.miroir:
+		return
+	var touche := cible
+	if cible is AnneauSerpent:
+		touche = (cible as AnneauSerpent).tete
+	elif cible is MainGeante:
+		touche = (cible as MainGeante).chef
+	var son_boss := touche as Boss if is_instance_valid(touche) else null
+	var barre := de(son_boss) if son_boss != null else null
+	if barre != null:
+		barre._prolonger(cible)
 
 
-## Pareil pour les dégâts d'un malus (la Brûlure).
-static func force_du_statut(statut: Statut) -> float:
-	return FORCE_BRULURE if statut != null and statut.tag == TAG_BRULURE else 1.0
+## Combien de fois les dégâts de ce coup comptent pour la barre de « cible » : la charge, le réglage
+## de l'attaque (Attaque.force_break : l'Embrasement), et l'Enclume d'Héphaïstos (sorts de feu).
+static func force_du_coup(coup: Coup, cible: Ennemi) -> float:
+	var force := FORCE_CHARGEE if coup.partie == Arme.Partie.CHARGEE else 1.0
+	if coup.attaque != null:
+		force *= coup.attaque.force_break
+	if coup.par_sort:
+		for element in coup.elements:
+			if element.statut != null and element.statut.tag == TAG_BRULURE:
+				force *= ObjetForceBreak.facteur_pour(coup.source, cible)
+				break
+	return force
+
+
+## Pareil pour les dégâts d'un malus (la Brûlure), posé par « source ».
+static func force_du_statut(statut: Statut, source: Node3D, cible: Ennemi) -> float:
+	if statut == null or statut.tag != TAG_BRULURE:
+		return 1.0
+	return FORCE_BRULURE * ObjetForceBreak.facteur_pour(source, cible)
 
 
 func _ready() -> void:
 	set_physics_process(false)
 	boss.points_de_vie.degats_subis.connect(_quand_degats_subis)
+
+
+func _prolonger(cible: Ennemi) -> void:
+	var reste := maxf(boss.temps_etourdi(), temps_a_terre)
+	# (Une des Deux Mains, sonnée toute seule : c'est elle qu'on retient.)
+	var une_main := cible is MainGeante and temps_a_terre <= 0.0
+	if une_main:
+		reste = ProjectionEnnemi.etourdi_restant(cible)
+	if reste <= 0.0:
+		return
+	var maintenant := Engine.get_physics_frames()
+	if maintenant > fin_prevue:
+		prolonge = 0.0
+	var gagne := minf(PROLONGATION_PAR_COUP, PROLONGATION_MAX - prolonge)
+	if gagne <= 0.0:
+		return
+	prolonge += gagne
+	fin_prevue = maintenant + ceili((reste + gagne) * Engine.physics_ticks_per_second)
+	if une_main:
+		cible.statuts.prolonger(STATUT_SONNE.tag, gagne)
+		return
+	boss.prolonger_l_etourdissement(gagne)
+	if temps_a_terre > 0.0:
+		temps_a_terre += gagne
 
 
 func _quand_degats_subis(montant: float, force: float) -> void:

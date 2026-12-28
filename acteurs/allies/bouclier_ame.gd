@@ -17,7 +17,7 @@ static func absorber(porteur: Node3D, ses_statuts: Statuts) -> bool:
 	if ses_statuts == null or not ses_statuts.a_le_statut(TAG):
 		return false
 	ses_statuts.retirer(TAG)
-	ChiffreDegats.afficher_texte(porteur, "Bloqué !", COULEUR)
+	ChiffreDegats.afficher_bloque(porteur, COULEUR, "Bloqué !")
 	var lieu := porteur.get_parent()
 	if lieu != null:
 		EffetPonctuel.creer(SCENE_ECLAT, lieu, porteur.global_position + Vector3.UP * 0.8, 1.2, COULEUR)

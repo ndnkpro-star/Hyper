@@ -26,6 +26,9 @@ const DELAI_VAGUE_SUIVANTE: float = 27.0
 const FACTEUR_VIE_ENNEMIS: float = 1.1
 ## Les PV des boss (boss de monde, mini-boss, M le Maudit) sont multipliés par ça (+20 %).
 const FACTEUR_VIE_BOSS: float = 1.2
+## En plus, pour les boss de MONDE seulement (étape 577, demande du 28/12/2026 : + 30 %). La Veuve
+## de minuit et le Marché noir ont leurs PV exacts dans leur scène (déjà avec ces 30 %).
+const FACTEUR_VIE_BOSS_MONDE: float = 1.3
 # On attend la carte de navigation au plus ce nombre de pas de physique (60 = une seconde).
 const ATTENTE_CARTE_MAX: int = 60
 
@@ -221,7 +224,7 @@ func _faire_apparaitre(
 	if not ennemi is Boss:
 		ennemi.renforcer_vie(multiplicateur_vie * FACTEUR_VIE_ENNEMIS)
 	else:
-		ennemi.renforcer_vie(FACTEUR_VIE_BOSS)
+		ennemi.renforcer_vie(FACTEUR_VIE_BOSS * (FACTEUR_VIE_BOSS_MONDE if salle_du_boss else 1.0))
 		if salle_du_boss:
 			(ennemi as Boss).fin_de_salle_a_sa_mort = true
 	if elite and not ennemi is Boss:

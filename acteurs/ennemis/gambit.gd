@@ -185,7 +185,7 @@ func _bloquer(coup: Coup) -> void:
 	if temps_avant_bloque > 0.0:
 		return
 	temps_avant_bloque = INTERVALLE_BLOQUE
-	ChiffreDegats.afficher_texte(self, "Bloqué", COULEUR_BLOQUE)
+	ChiffreDegats.afficher_bloque(self, COULEUR_BLOQUE)
 	var sens := Vector3(coup.direction.x, 0.0, coup.direction.z).normalized()
 	ReactionCoup.etinceler(get_parent(), habit.milieu() - sens * DEMI.y, sens, coup.elements,
 		COULEUR_BLOQUE)

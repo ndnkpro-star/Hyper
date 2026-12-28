@@ -90,7 +90,7 @@ static func _raison(photographe: Node, scene: CinematiqueCombinaison) -> String:
 		return "autre chose (réserve %d, choix %s, fête %s, attente %d %d %d)" % [
 			joueur.experience.reserve, hud.choix_en_cours, hud.fete_en_cours,
 			hud.niveaux_en_attente, hud.generaux_en_attente, hud.cadeaux_en_attente]
-	if scene._plus_d_ennemis():
+	if scene._salle_finie():
 		return "salle vide"
 	if joueur.roulade.en_cours:
 		return "roulade"

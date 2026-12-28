@@ -212,7 +212,7 @@ mesh = SubResource("CapsuleMesh_marche")
 transform = Transform3D(0.6, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.45)
 
 [node name="PointsDeVie" parent="."]
-maximum = 12000.0
+maximum = 15600.0
 
 [node name="Statuts" parent="."]
 hauteur_textes = 2.6

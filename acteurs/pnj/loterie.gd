@@ -16,7 +16,7 @@
 extends Node3D
 
 # Les sortes de lots de la roue.
-enum Lot { BONUS, NIVEAUX, OR, MIDAS, SUPER_BINGO, RELANCES, FIDELITE }
+enum Lot { BONUS, NIVEAUX, OR, MIDAS, SUPER_BINGO, RELANCES, FIDELITE, ESSENCE }
 
 const TITRE: String = "Le forain"
 ## Les couleurs des parts de la roue (une par lot, dans l'ordre) : des pierres précieuses.
@@ -39,6 +39,8 @@ const DUREE_FETE: float = 2.0
 @export var nombre_niveaux: int = 2
 ## Pièces d'or de la part « or ».
 @export var or_gagne: int = 300
+## Essence de la part « Essence » (étape 578).
+@export var essence_gagnee: int = 300
 ## « Super bingo » : nombre d'améliorations générales à choisir.
 @export var nombre_bingo: int = 5
 ## « Choix supplémentaire » : relances de la boutique du Shopper gagnées (pour la partie).
@@ -104,6 +106,9 @@ func _preparer_lots() -> void:
 	lots.append({
 		"genre": Lot.OR, "icone": "🪙", "nom": "%d pièces d'or" % or_gagne,
 	})
+	lots.append({
+		"genre": Lot.ESSENCE, "icone": "💎", "nom": "%d Essence" % essence_gagnee,
+	})
 	if scene_coffre_midas != null:
 		lots.append({
 			"genre": Lot.MIDAS, "icone": "👑", "nom": "Un trésor de Midas",
@@ -137,7 +142,7 @@ func _parler() -> void:
 		add_child(dialogue)
 	# Étape 259 : un message court (le nom du lot s'affiche en grand quand il tombe).
 	var message := "Approchez ! Un tirage GRATUIT de la grande roue !\n" \
-		+ "Bonus, niveaux, 🪙, trésor de Midas, SUPER BINGO... Un seul tirage !"
+		+ "Bonus, niveaux, 🪙, 💎, trésor de Midas, SUPER BINGO... Un seul tirage !"
 	var choix := PackedStringArray(["Tourner la roue !", "Plus tard"])
 	dialogue.montrer(TITRE, message, choix, _quand_choisi)
 
@@ -221,6 +226,9 @@ func _donner_lot(lot: Dictionary) -> void:
 			Reseau.partager_experience(montant)
 		Lot.OR:
 			joueur.gagner_or(or_gagne)
+		Lot.ESSENCE:
+			joueur.gagner_essence(essence_gagnee)
+			Progression.sauvegarder()
 		Lot.SUPER_BINGO:
 			if hud != null:
 				hud.offrir_bonus_general(nombre_bingo, "🎰 Super bingo !")

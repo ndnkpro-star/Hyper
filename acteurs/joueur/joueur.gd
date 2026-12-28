@@ -136,12 +136,14 @@ var part_vitesse_en_vitesse_attaque: float = 0.0
 # Les éléments que les coups de l'ARME ne posent plus, et dont ils ne laissent plus la zone
 # (le Blaster, étape 223 : le feu ne brûle plus). Les sorts et les autres coups les gardent.
 var elements_retires_de_l_arme: Array[Element] = []
-# La vitesse d'attaque du joueur (1 = normale) : ses statuts (Surcharge...) et l'objet
+# Bonus général « Agilité » (étape 578) : +6 % de vitesse d'attaque par prise.
+var bonus_vitesse_attaque: float = 0.0
+# La vitesse d'attaque du joueur (1 = normale) : ses statuts (Surcharge...), l'Agilité et l'objet
 # Transformateur (ex. 30 % plus rapide que la normale -> 1,3 × 10 % = +13 % de vitesse d'attaque).
 # C'est une propriété : on la lit comme une variable, mais elle est recalculée à chaque lecture.
 var facteur_vitesse_attaque: float:
 	get:
-		var facteur := statuts.facteur_vitesse_attaque()
+		var facteur := statuts.facteur_vitesse_attaque() * (1.0 + bonus_vitesse_attaque)
 		if part_vitesse_en_vitesse_attaque > 0.0:
 			facteur *= 1.0 + part_vitesse_en_vitesse_attaque * _facteur_vitesse_deplacement()
 		return facteur

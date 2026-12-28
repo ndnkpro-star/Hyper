@@ -1,8 +1,8 @@
 # repos_danaides.gd
 # Le REPOS DES DANAÏDES (étape 549, demande du 24/12/2026) : une salle sans ennemis. The Lover y
 # veille sur le bassin des Danaïdes, et propose au héros de boire : 15 % de ses PV max contre de
-# l'or. Le premier prix dépend du monde (20, 30, 40, puis 50 pièces) et il est multiplié par 2,7 à
-# chaque achat : 20, 54, 146, 394... Le Shopper est toujours là aussi (TypeSalle.avec_shopper).
+# l'or. Le premier prix dépend du monde (40, 50, 60, puis 70 pièces) et il est multiplié par 2,7 à
+# chaque achat : 40, 108, 292... Le Shopper est toujours là aussi (TypeSalle.avec_shopper).
 # Le décor (jarre percée, filets d'eau) est dessiné par BassinDanaides.
 extends StaticBody3D
 
@@ -21,7 +21,7 @@ const BALANCEMENT: float = 0.07
 ## La part des PV max rendue à chaque achat.
 @export_range(0.0, 1.0) var part_soignee: float = 0.15
 ## Le premier prix, monde par monde (les mondes suivants gardent le dernier).
-@export var prix_par_monde: Array[int] = [20, 30, 40, 50]
+@export var prix_par_monde: Array[int] = [40, 50, 60, 70]
 ## Le prix est multiplié par ce nombre à chaque achat.
 @export var hausse_par_achat: float = 2.7
 ## La boîte de dialogue (interface/boite_dialogue.tscn).

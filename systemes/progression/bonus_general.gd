@@ -30,6 +30,8 @@ extends Bonus
 @export var protection: float = 0.0
 ## Combo plus rapide (0.1 = 10 % plus vite). Les prises s'additionnent.
 @export var vitesse_combo: float = 0.0
+## Vitesse d'attaque en plus : combo, chargée et spéciale (0.06 = +6 %). Les prises s'additionnent.
+@export var vitesse_attaque: float = 0.0
 ## Attaque chargée prête plus vite (0.25 = il faut maintenir 25 % de temps en moins).
 @export var rapidite_charge: float = 0.0
 ## Or ramassé en plus (0.25 = +25 %).
@@ -52,6 +54,7 @@ func appliquer(joueur: Joueur) -> void:
 		joueur.roulade.roulade_complete = true
 	joueur.facteur_degats_subis *= 1.0 - protection
 	joueur.bonus_vitesse_combo += vitesse_combo
+	joueur.bonus_vitesse_attaque += vitesse_attaque
 	joueur.facteur_charge *= 1.0 - rapidite_charge
 	joueur.facteur_or += bonus_or
 

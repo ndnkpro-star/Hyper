@@ -32,6 +32,7 @@ const MONTEE_TEXTE: float = 0.8
 # Taille du texte : normale jusqu'à DEGATS_NORMAUX, puis de plus en plus grande, jusqu'à
 # TAILLE_MAX fois plus grande pour DEGATS_ENORMES ou plus (les gros coups se voient).
 const TAILLE_POLICE: int = 48
+const TAILLE_BLOQUE: int = 92
 const DEGATS_NORMAUX: float = 20.0
 const DEGATS_ENORMES: float = 150.0
 const TAILLE_MAX: float = 2.2
@@ -126,6 +127,12 @@ static func afficher_texte(
 	chiffre.modulate = couleur
 	_lancer(chiffre, cible)
 	return chiffre
+
+
+# Le mot « Bloqué » (étape 578, demande du 28/12/2026) : plus gros que les autres textes, pour qu'on
+# voie tout de suite que le coup n'a rien fait. Tout nouvel ennemi protégé passe par ici.
+static func afficher_bloque(cible: Node3D, couleur: Color, texte: String = "Bloqué") -> void:
+	afficher_texte(cible, texte, couleur.lerp(Color.WHITE, 0.25), TAILLE_BLOQUE)
 
 
 # Un nouveau chiffre, pas encore dans la salle (le plus ancien laisse sa place s'il y en a trop).

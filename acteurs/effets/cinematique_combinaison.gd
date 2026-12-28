@@ -161,7 +161,7 @@ func _attendre(reel: float) -> void:
 	else:
 		calme += reel
 		attente += reel
-	if calme <= 0.0 or (_plus_d_ennemis() and calme < CALME_SALLE_FINIE):
+	if calme <= 0.0 or (_salle_finie() and calme < CALME_SALLE_FINIE):
 		return
 	if _heros_pret():
 		_commencer()
@@ -172,7 +172,7 @@ func _autre_chose_se_passe() -> bool:
 	if Engine.time_scale < 0.95 or ColereBoss.en_cours or CartePostale.en_cours \
 			or joueur.process_mode == Node.PROCESS_MODE_DISABLED:
 		return true
-	if joueur.experience.reserve > 0.0 and _plus_d_ennemis():
+	if joueur.experience.reserve > 0.0 and _salle_finie():
 		return true
 	var partie := get_tree().get_first_node_in_group(&"partie")
 	if partie != null and partie.get("changement_en_cours") == true:
@@ -182,8 +182,13 @@ func _autre_chose_se_passe() -> bool:
 		or hud.generaux_en_attente > 0 or hud.cadeaux_en_attente > 0)
 
 
-func _plus_d_ennemis() -> bool:
-	return get_tree().get_first_node_in_group(CombatJoueur.GROUPE_CIBLES) == null
+# Le combat est-il fini pour de bon ? (Entre deux vagues, non : la scène se joue tout de suite. Avant
+# l'étape 575, elle attendait la vague suivante, et elle était perdue.)
+func _salle_finie() -> bool:
+	if get_tree().get_first_node_in_group(CombatJoueur.GROUPE_CIBLES) != null:
+		return false
+	var salle := get_tree().get_first_node_in_group(Salle.GROUPE) as Salle
+	return salle == null or salle.type == null or salle.est_terminee
 
 
 # Il a les pieds sur terre, et rien ne le tient (roulade, chute, sort qui le pilote, bond...).

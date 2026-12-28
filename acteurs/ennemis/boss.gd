@@ -358,6 +358,13 @@ func tomber_brise(duree: float) -> void:
 	ProjectionEnnemi.faire_tomber(self)
 
 
+## Un coup reçu pendant qu'il est étourdi ou brisé le garde à terre un peu plus longtemps (voir
+## BarreBreak, étape 577).
+func prolonger_l_etourdissement(secondes: float) -> void:
+	for tag: StringName in [&"etourdi", &"sonne", &"groggy"]:
+		statuts.prolonger(tag, secondes)
+
+
 ## Le break est fini : s'il est passé sous la moitié de sa vie à terre, c'est maintenant qu'il
 ## s'énerve.
 func quand_il_se_releve() -> void:

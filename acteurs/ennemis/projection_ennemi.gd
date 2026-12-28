@@ -38,6 +38,8 @@ const VITESSE_CHOC_MUR: float = 2.5
 const FACE_AU_MUR: float = -0.45
 ## Les statuts d'un vrai étourdissement. (Pas « Projeté » ni « En l'air » : sinon une projection
 ## en permettrait une autre, sans fin.)
+## Un boss projeté (il est donc étourdi, brisé ou à terre) part plus loin (étape 577).
+const FACTEUR_DISTANCE_BOSS: float = 2.0
 const TAG_ETOURDI: StringName = &"etourdi"
 const TAGS_SONNE: Array[StringName] = [&"sonne", &"groggy"]
 ## Hauteur (m) du rayon qui cherche les murs devant un corps vaincu.
@@ -158,7 +160,10 @@ static func projeter(cible: Ennemi, sens: Vector3, distance: float, source: Node
 	noeud.quilles = ObjetProjectionEnChaine.de(noeud.heros)
 	noeud.deja_heurtes = heurtes if not heurtes.is_empty() else [cible]
 	ObjetEssencePoursuite.quand_projete(noeud.heros, cible)
-	noeud._commencer(direction.normalized(), distance, source)
+	var portee := distance
+	if cible is Boss and cible.etat != Ennemi.Etat.MORT:
+		portee *= FACTEUR_DISTANCE_BOSS
+	noeud._commencer(direction.normalized(), portee, source)
 
 
 # Le nœud de cet ennemi (ajouté la 1re fois).

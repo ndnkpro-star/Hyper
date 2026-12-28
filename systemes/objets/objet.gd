@@ -10,6 +10,7 @@ class_name Objet
 extends Bonus
 
 # L'ordre des familles d'objets dans les listes (inventaire, voyageur D.D).
+const CHANCE_RARE: float = 0.25
 const ORDRE_FAMILLES: Array[String] = ["Feu", "Eau", "Vent", "Foudre", "Neutre"]
 
 ## Prix chez le Shopper, en pièces d'or.
@@ -17,6 +18,9 @@ const ORDRE_FAMILLES: Array[String] = ["Feu", "Eau", "Vent", "Foudre", "Neutre"]
 ## La famille de l'objet : Feu, Eau, Vent ou Foudre (l'élément). Vide = Neutre.
 ## Elle est affichée sur sa carte, dans l'inventaire et chez le voyageur D.D.
 @export var famille: Element
+## Objet RARE (étape 578, demande du 28/12/2026) : il sort 4 fois moins souvent que les autres
+## (CatalogueBonus.tirer), et c'est écrit sur sa carte.
+@export var rare: bool = false
 
 
 func appliquer(joueur: Joueur) -> void:
@@ -24,7 +28,12 @@ func appliquer(joueur: Joueur) -> void:
 
 
 func categorie() -> String:
-	return "Objet · %s" % nom_famille()
+	return "%s · %s" % ["Objet rare" if rare else "Objet", nom_famille()]
+
+
+# Les chances qu'a ce bonus de sortir, par rapport à un autre (1 ; un objet rare : 0,25).
+static func chance_de_sortir(bonus: Bonus) -> float:
+	return CHANCE_RARE if bonus is Objet and (bonus as Objet).rare else 1.0
 
 
 # « Feu », « Eau », « Vent », « Foudre » ou « Neutre ».

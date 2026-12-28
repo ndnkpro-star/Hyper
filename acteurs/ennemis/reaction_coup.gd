@@ -72,6 +72,8 @@ var taille_posee: Vector3 = Vector3.ZERO
 # Appelée par Ennemi.recevoir_coup à chaque coup reçu.
 static func reagir(cible: Ennemi, coup: Coup) -> void:
 	cible.temps_flash = DUREE_FLASH
+	BarreBreak.quand_coup_recu(cible)
+	ObjetSoinSpeciale.noter(cible, coup)
 	# Son modèle accuse le coup (animation du fichier), s'il n'est pas en train d'attaquer.
 	if cible.modele_anime != null and cible.modele != null and cible.etat == Ennemi.Etat.POURSUITE:
 		cible.modele_anime.jouer_action(cible.modele.anim_touche, 0.4, false)
