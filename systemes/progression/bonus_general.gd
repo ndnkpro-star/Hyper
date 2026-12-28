@@ -46,9 +46,6 @@ func appliquer(joueur: Joueur) -> void:
 		joueur.soigner(vie_max)
 	joueur.facteur_degats += degats
 	joueur.facteur_degats_indirects += degats_indirects
-	if degats_indirects > 0.0:
-		# Maîtrise élémentaire : l'élément de ses coups laisse aussi son sillage (étape 598).
-		joueur.set_meta(CoupsElementaires.NIVEAU, CoupsElementaires.niveau_de(joueur) + 1)
 	joueur.bonus_vitesse += vitesse
 	# Ex. deux prises de 8 % : 0,92 × 0,92 = 0,85 (15 % de recharge en moins).
 	joueur.facteur_recharge *= 1.0 - recharge

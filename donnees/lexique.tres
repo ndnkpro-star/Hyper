@@ -1350,7 +1350,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Coups imprégnés"
 icone = "🔥"
-texte = "Quand un coup de ton arme porte un élément, il se voit : flammes, éclairs, eau ou vent s'enroulent autour de la lame, du poing, du pied ou du projectile. Avec la carte neutre « Maîtrise élémentaire », l'élément laisse aussi un SILLAGE derrière chaque coup. Un coup qui porte plusieurs éléments en montre deux."
+texte = "Quand un coup de ton arme porte un élément, il se voit : flammes, éclairs, eau ou vent s'enroulent autour de la lame, du poing, du pied ou du projectile. Dès que tu as pris une carte de COMBO d'un élément (Combo de feu, d'eau, de foudre, de vent...), l'élément laisse aussi un SILLAGE derrière tes coups. Un coup qui porte plusieurs éléments en montre deux."
 
 [sub_resource type="Resource" id="Entree_192"]
 script = ExtResource("2_entree")

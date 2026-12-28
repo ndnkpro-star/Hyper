@@ -2475,9 +2475,10 @@ Les actes : « ACTE II, Le public retient son souffle » sous 2/3 de sa vie, « 
 - **Une porte par boss** : 13 portes à son image (12 boss ; la Veuve en a deux). Le boss est tiré quand la porte s'ouvre : elle dit donc la vérité. Une seule porte,
   au milieu du mur. Une 14e est prête pour un 2e boss du Cirque (`porte_dernier_acte`).
 - **Zones au sol en trait de lumière** : un liseré net, et un front qui avance ; quand il touche le bord, le coup part. Mêmes formes et mêmes durées.
-- **Coups imprégnés d'un élément** : niveau 1, l'élément s'enroule autour de ce qui frappe ; niveau 2 et plus, il laisse aussi un sillage. Ce qui fait
-  monter le niveau : la carte **Maîtrise élémentaire** (choix de Claude, à confirmer). Deux éléments au plus.
-- **Malus sur les ennemis** (brûlure, foudre, mouillé, en l'air) : proportionnel au nombre de charges. Les textes (« Brûlure 4/10 ») restent pour l'instant.
+- **Coups imprégnés d'un élément** : niveau 1, l'élément s'enroule autour de ce qui frappe ; niveau 2, il laisse aussi un sillage. Ce qui allume
+  le sillage : la **première carte d'élément du combo** (Combo de feu 1, Combo ardent...), pour toute la partie et pour tous les coups qui portent un
+  élément (étape 603, demande de la personne ; avant : Maîtrise élémentaire). Deux éléments au plus.
+- **Malus sur les ennemis** (brûlure, foudre, mouillé, en l'air) : proportionnel au nombre de charges. Les textes (« Brûlure 4/10 ») **restent** (la personne, 28/12/2026).
 - **Aucune règle ne change** : dégâts, portées, durées et zones sont les mêmes.
 
 ---

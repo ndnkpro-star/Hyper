@@ -17,6 +17,8 @@ const MALUS: Dictionary = {
 	"feu": "brulure", "foudre": "charge_foudre", "eau": "mouille", "vent": "en_l_air"
 }
 const MAITRISE: Bonus = preload("res://donnees/bonus/maitrise_elementaire.tres")
+const FEU_CHARGE: Bonus = preload("res://donnees/bonus/feu_chargee.tres")
+const FEU_COMBO: Bonus = preload("res://donnees/bonus/feu_combo.tres")
 const CENDRE: Bonus = preload("res://donnees/objets/cendre_de_grace.tres")
 const BUVEUSE: Bonus = preload("res://donnees/objets/la_buveuse.tres")
 const SURCHARGE: Statut = preload("res://donnees/statuts/surcharge_3.tres")
@@ -49,6 +51,9 @@ static func seulement_les_coups(photographe: Node) -> void:
 	await photographe._images(20)
 	if OS.get_cmdline_user_args().has("rayon"):
 		await _le_blaster(photographe)
+		return
+	if OS.get_cmdline_user_args().has("sillage"):
+		await le_sillage(photographe)
 		return
 	await _les_coups(photographe)
 	await _debout(photographe)
@@ -300,7 +305,30 @@ static func _un_coup(photographe: Node, chemin: String, elements: Array) -> void
 	photographe.joueur.combat._lancer(attaque, false, Arme.Partie.COMBO)
 
 
-# Niveau 1 : l'enveloppe ; avec la carte « Maîtrise élémentaire » : le sillage en plus.
+# Étape 603 (« --livraison sillage ») : le sillage vient avec une carte de COMBO d'un élément, pas
+# avec les autres cartes. Ensuite, les trois vrais coups du combo : le feu est sur le dernier.
+static func le_sillage(photographe: Node) -> void:
+	photographe.get_window().size = EssaiLotus.LARGE
+	await photographe._images(20)
+	await _place_avec_un_ennemi(photographe, "epee", 1.8)
+	var joueur: Joueur = photographe.joueur
+	joueur.set_meta(CoupsElementaires.NIVEAU, 1)
+	for cas: Array in [[MAITRISE, 1], [FEU_CHARGE, 1], [FEU_COMBO, 2]]:
+		joueur.appliquer_bonus(cas[0])
+		print("ESSAI sillage, après ", cas[0].nom, " : niveau ",
+			CoupsElementaires.niveau_de(joueur), " (attendu ", cas[1], ")")
+	var coups := joueur.combat.arme.attaques_de_la_partie(Arme.Partie.COMBO)
+	for k in coups.size():
+		joueur.combat._lancer(coups[k], false, Arme.Partie.COMBO)
+		for i in 6:
+			await photographe._images(4)
+			await PhotosRessenti._photo(photographe, "sillage-%d-%d" % [k + 1, i])
+		print("ESSAI sillage, coup ", k + 1, " (", coups[k].nom, ") : éléments ",
+			CoupsElementaires.noms_des_elements(coups[k], joueur))
+		await photographe._images(40)
+
+
+# Niveau 1 : l'enveloppe ; avec une carte de combo d'un élément : le sillage en plus.
 static func _les_coups(photographe: Node) -> void:
 	# Ce que l'essai a pris avant : le Blaster retire le feu de l'arme, The Loved cache le héros.
 	photographe.joueur.elements_retires_de_l_arme.clear()
@@ -326,8 +354,8 @@ static func _les_coups(photographe: Node) -> void:
 			await photographe._images(5)
 			await PhotosRessenti._photo(photographe, "coup%d-epee-feu-eau-%d" % [niveau, i])
 		if niveau == 1:
-			photographe.joueur.appliquer_bonus(MAITRISE)
-		print("ESSAI coups : niveau de la maîtrise ", CoupsElementaires.niveau_de(photographe.joueur))
+			photographe.joueur.appliquer_bonus(FEU_COMBO)
+		print("ESSAI coups : niveau ", CoupsElementaires.niveau_de(photographe.joueur))
 
 
 static func _place_avec_un_ennemi(photographe: Node, arme: String, distance: float) -> void:

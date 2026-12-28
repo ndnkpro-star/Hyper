@@ -1491,7 +1491,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   ZONES AU SOL : toute zone qui montre où un coup tombe a la matière `MateriauZone` (`systemes/visuel/materiau_zone.gd`, `zone_lumiere.gdshader` : `part()`,
   `rectangle()`, `croix()`, `unie()` ; `avancement` 0 à 1 = le front, `eclat`) ; `VisuelArc.montrer(..., avancement)`. FEUX : `ZoneElement.modele_feu` /
   `rayon_du_feu`, 26 au plus à la fois (`FEUX_MAX`). `ModeleEffet.enchainer(debut, boucle)`, `creer_a_cote(porteur, chemin)`, `finir()`.
-  ÉLÉMENTS : `CoupsElementaires` (nœud du héros ; `habiller(projectile)` ; niveau en meta `NIVEAU`, monté par Maîtrise élémentaire) : un nouveau coup de
+  ÉLÉMENTS : `CoupsElementaires` (nœud du héros ; `habiller(projectile)` ; niveau en meta `NIVEAU` : 2 = sillage, dès la 1re carte d'élément du COMBO, `allumer_le_sillage()`, étape 603) : un nouveau coup de
   PIED s'ajoute à `QUI_FRAPPE`, un projectile qui a déjà son effet à `SANS_ENVELOPPE`. `MalusElementaires` (nœud de chaque ennemi, lit ses statuts tout
   seul ; `voile_de()`). `TechniqueCoup.dessine_sa_trace()` vrai = la zone au sol du coup se fait discrète. `SilhouetteNeon.laisser_neon()`.
   Essais : `-- --photos --reglages --livraison` et `--portes a` / `b` (`EssaiLivraison`). `ennemi.gd` : 998 lignes (PLEIN).

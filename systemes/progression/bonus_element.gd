@@ -87,6 +87,9 @@ func appliquer(joueur: Joueur) -> void:
 	var attaques := joueur.combat.arme.attaques_de_la_partie(partie)
 	if attaques.is_empty():
 		return
+	if partie == Arme.Partie.COMBO:
+		# Étape 603 : dès la première carte de combo, l'élément laisse un sillage derrière les coups.
+		CoupsElementaires.allumer_le_sillage(joueur)
 	var dernier: Attaque = attaques.back()
 	if recul_dernier_coup >= 0.0:
 		dernier.facteur_recul = recul_dernier_coup

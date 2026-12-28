@@ -451,6 +451,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   corbeaux et du Ten-Chi-Jin, faux de M le Maudit, loups du Glacier ; Cendre de grâce et La buveuse doublées.
 - [x] **Étapes 601 et 602 (28/12/2026)** : les pylônes, les runes, le court-circuit et le geste de l'Écho des Ruines ; le nouveau sol du Glacier, « la tanière »
   (atelier 3D).
+- [x] **Étape 603 (28/12/2026)** : le sillage des coups élémentaires dès la première carte de combo d'un élément.
 - [ ] **Deux salles d'événement de plus** (demande du 28/12/2026) : idées dans `docs/IDEES_SALLES.md`, la personne choisit.
 - [ ] **Deux demandes que la personne est en train d'écrire** (28/12/2026) : un **objet actif** (« toutes les 25 secondes », « au-dessus de 100 PV ») et un
   changement pour **Buddy**. Attendre la suite avant de commencer.

@@ -8621,3 +8621,17 @@ coup 3 (touche deux fois sa case) : la flèche qui y mène s'éteint.
    2e, éclate au 3e. Regarde le boss : les anneaux se referment sur lui.
 3. Joue une partie jusqu'au **Glacier** (2e monde) : le sol est sombre, avec des plaques de glace et des restes. Les cercles des loups et du golem se voient tout
    de suite.
+
+## Étape 603 : le sillage vient avec le combo (28/12/2026)
+
+**Ce qu'on a fait** : le sillage des coups élémentaires (feu, eau, foudre, vent) s'allume dès la première carte d'élément du **combo**. Avant, il fallait la carte
+Maîtrise élémentaire. Les textes comme « Brûlure 4/10 » restent au-dessus des ennemis.
+
+**Notion apprise**
+- **Mettre une règle au bon endroit** : « prendre une carte de combo » se passe dans une seule fonction, celle qui applique une carte d'élément. En écrivant la règle
+  là, elle vaut pour toutes les cartes de combo d'un coup (feu, eau, foudre, vent, et les combinaisons), et pour celles qu'on inventera.
+
+**Comment tester (éditeur Godot)**
+1. F5 → hub → **salle d'essai** → pupitre : prends **Combo de feu 1**.
+2. Fais un combo complet : au 3e coup, les flammes entourent la lame et laissent un sillage derrière elle.
+3. Avec **Combo de feu 3** (après le 2), les trois coups laissent leur sillage.

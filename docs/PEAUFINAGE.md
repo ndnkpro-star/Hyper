@@ -505,7 +505,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   - **Explosion de The Loved** : 3 × les PV max ; avec beaucoup de Vigueur, elle vide une salle entière.
   - **Coop** : le sabre géant du Ten-Chi-Jin et la ligne qui coupe l'écran ne se voient que chez celui qui frappe.
 - **Livraison du 28/12/2026 (étapes 595 à 599)** :
-  - **Textes des malus** (« Brûlure 4/10 ») : l'effet sur le corps suffit-il, ou faut-il garder le texte ?
+  - ~~**Textes des malus** (« Brûlure 4/10 »)~~ : **gardés** (la personne, 28/12/2026).
   - **Niveau 2 des coups imprégnés** : si c'est trop avec la trace de la lame, cacher la trace quand le coup a un élément.
   - **Coop** : les coéquipiers n'ont pas l'élément sur leurs coups (`CoupsElementaires` a besoin du nœud `Combat`).
   - **Roue du Ten-Chi-Jin** : vue de face ou de dos, on ne voit que sa tranche.
@@ -674,5 +674,5 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Étapes 601 et 602 (28/12/2026)** :
   - **Restes au sol du Glacier** : 18 par salle. Posé sous un cercle d'attaque, un reste en cache un petit morceau : trop ? (« Nombre Epars » de
     `donnees/decors/glacier.tres`.)
-  - **Images de chargement** : celle du Loup-garou montre encore l'ancien sol du Glacier.
+  - **Images de chargement** : celle du Loup-garou montre encore l'ancien sol du Glacier. **Gardée comme elle est pour l'instant** (la personne, 28/12/2026).
   - **Chapeau de l'Écho** : vu du téléphone, il cache presque tout son geste de court-circuit ; on voit surtout le cambré du début.

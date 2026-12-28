@@ -2,14 +2,13 @@
 # Les COUPS IMPRÉGNÉS D'UN ÉLÉMENT (atelier 3D, point 12 du 28/12/2026) : pendant un coup de
 # l'arme qui porte un élément, l'élément s'enroule autour de la lame, du poing ou du pied (niveau
 # 1 : l'enveloppe) ;
-# aux niveaux suivants de la maîtrise élémentaire, il laisse aussi derrière lui le sillage du coup
-# (niveau 2 et plus).
+# au niveau 2, il laisse aussi derrière lui le sillage du coup.
 # - Le héros : CoupsElementaires.poser(joueur) une fois ; ensuite il regarde tout seul le coup en
 # cours (joueur/Combat).
 # - Un projectile de l'arme : CoupsElementaires.habiller(projectile), dans son _ready().
-# - Le niveau : joueur.set_meta(CoupsElementaires.NIVEAU, 2). 0 = rien, 1 = l'enveloppe, 2 et plus
-# = l'enveloppe et le sillage. Sans réglage : 1. Il monte à chaque prise de la carte « Maîtrise
-# élémentaire » (voir BonusGeneral.appliquer).
+# - Le niveau : 0 = rien, 1 = l'enveloppe, 2 et plus = l'enveloppe et le sillage. Sans réglage : 1.
+# Il passe à 2 dès que le joueur prend une carte d'élément du COMBO (« Combo de feu 1 »...), pour
+# toute la partie : BonusElement.appliquer appelle allumer_le_sillage() (étape 603).
 class_name CoupsElementaires
 extends Node
 
@@ -99,6 +98,11 @@ static func poser(heros: Node3D) -> CoupsElementaires:
 
 static func niveau_de(qui: Node) -> int:
 	return int(qui.get_meta(NIVEAU, 1)) if qui != null and is_instance_valid(qui) else 1
+
+
+## Le joueur vient de prendre une carte d'élément du combo : ses coups laissent un sillage.
+static func allumer_le_sillage(heros: Node) -> void:
+	heros.set_meta(NIVEAU, maxi(niveau_de(heros), 2))
 
 
 ## Les noms des éléments d'une attaque que l'atelier sait dessiner (le dernier reçu d'abord, deux
