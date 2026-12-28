@@ -398,6 +398,9 @@ jouerait un geste de secours (coup de poing, coup de pied, lancer...).
 **Le menu du maître d'armes (étapes 585 à 588, choix de la personne le 28/12/2026)** ; le style (Verre, or, noir fumé) n'a pas changé :
 - **Un seul écran, plus d'onglets** : l'équipement reste visible en haut (arme, 3 coups, chargée, spéciale, sort), la liste défile dessous. Téléphone
   couché ou grand écran : deux colonnes (équipement à gauche, liste à droite). La croix et les autres boutons ne défilent jamais.
+- **Le combo se voit d'un coup d'œil (étape 589, demande du 28/12/2026 : « un indicateur visuel pour le combo »)** : un seul cadre d'or réunit les
+  3 coups, avec le mot « Combo » posé dans son trait et une petite flèche entre deux coups (éteinte si le suivant est vide). La case en or plein =
+  celle qu'on est en train de changer.
 - **Un toucher place le coup**, et la case suivante est choisie toute seule. Toucher encore la case en or la vide (le combo garde au moins un coup).
   Toucher une arme débloquée l'équipe ; une arme verrouillée se regarde seulement. « Combo d'origine » demande « Remettre ? ».
 - **Étiquettes** sur chaque coup : À terre, En l'air, Projette, Attire, De loin, Brise ; et « Demande : ... » pour un coup qui a besoin d'un ennemi à

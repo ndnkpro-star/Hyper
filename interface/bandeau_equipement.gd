@@ -3,6 +3,8 @@
 # toujours visible. Une rangée avec les armes, puis six cases : les 3 coups du combo, l'attaque
 # chargée, la spéciale et le sort de départ. La case choisie est en or ; la liste, à côté ou
 # dessous, montre ce qu'on peut y mettre.
+# Étape 589 : un cadre d'or, avec le mot « Combo » dans son trait, réunit les 3 coups, et une petite
+# flèche mène de l'un au suivant (en or si le suivant a un coup, éteinte s'il est vide).
 # Il montre et prévient, sans rien décider : arme_touchee, case_touchee (voir MenuArmes).
 class_name BandeauEquipement
 extends VBoxContainer
@@ -12,7 +14,20 @@ signal case_touchee(index: int)
 
 const TITRES: Array[String] = ["Coup 1", "Coup 2", "Coup 3", "Chargée", "Spéciale", "Sort"]
 const COLONNES: int = 3
-const ECART: int = 8
+const ECART: int = 12
+## Entre deux rangées, il faut la place du cadre du combo et de son titre.
+const ECART_RANGEES: int = 18
+const ECART_CASES: int = 16
+const NOMBRE_DE_COUPS: int = 3
+const TITRE_COMBO: String = "Combo"
+## Ce qui est écrit dans une case sans rien.
+const CASE_VIDE: String = "Vide"
+## Le cadre du combo : sa distance aux cases, l'arrondi de ses coins, l'épaisseur de son trait.
+const MARGE_CADRE: float = 6.0
+const ARRONDI_CADRE: float = 20.0
+const TRAIT_CADRE: float = 2.0
+## La petite flèche entre deux coups : sa largeur et sa demi-hauteur.
+const TAILLE_FLECHE := Vector2(4.5, 5.0)
 const HAUTEUR_ARME: float = 44.0
 const HAUTEUR_CASE: float = 66.0
 ## Une arme verrouillée reste lisible, mais éteinte.
@@ -25,16 +40,22 @@ var titres: Array[Label] = []
 var noms: Array[Label] = []
 # Une arme -> son bouton.
 var boutons_armes: Dictionary = {}
+# Les coups du combo qui ont vraiment un coup (faux = case vide), et l'éclat du cadre.
+var remplies: Array[bool] = [false, false, false]
+var eclat: float = 1.0
 
 
 func _init() -> void:
-	add_theme_constant_override("separation", ECART)
+	add_theme_constant_override("separation", ECART_RANGEES)
 	armes.add_theme_constant_override("separation", ECART)
 	add_child(armes)
 	grille.columns = COLONNES
 	grille.add_theme_constant_override("h_separation", ECART)
-	grille.add_theme_constant_override("v_separation", ECART)
+	grille.add_theme_constant_override("v_separation", ECART_CASES)
 	add_child(grille)
+	# (Le cadre suit les cases : il est redessiné dès qu'elles changent de place.)
+	sort_children.connect(queue_redraw)
+	grille.sort_children.connect(queue_redraw)
 	for index in TITRES.size():
 		_ajouter_une_case(index)
 
@@ -59,6 +80,11 @@ func montrer(arme_regardee: Arme, contenus: Array[String], choisie: int) -> void
 		bouton.set_pressed_no_signal(arme == arme_regardee)
 		var debloquee := Progression.est_debloque_contenu(arme)
 		bouton.self_modulate = Color.WHITE if debloquee else TEINTE_VERROUILLEE
+		if arme == arme_regardee:
+			eclat = 1.0 if debloquee else TEINTE_VERROUILLEE.a
+	for index in NOMBRE_DE_COUPS:
+		remplies[index] = contenus[index] != CASE_VIDE
+	queue_redraw()
 	for index in cases.size():
 		noms[index].text = contenus[index]
 		var en_or := index == choisie
@@ -68,6 +94,52 @@ func montrer(arme_regardee: Arme, contenus: Array[String], choisie: int) -> void
 			"font_color", StyleVerre.SOMBRE if en_or else StyleVerre.TEXTE_DOUX)
 		noms[index].add_theme_color_override(
 			"font_color", StyleVerre.SOMBRE if en_or else StyleVerre.TEXTE)
+
+
+# Le cadre du combo et ses flèches, derrière les cases (dans l'espace qui les entoure).
+func _draw() -> void:
+	var cadre := Rect2(grille.position + cases[0].position, cases[0].size)
+	cadre = cadre.merge(Rect2(
+		grille.position + cases[NOMBRE_DE_COUPS - 1].position, cases[NOMBRE_DE_COUPS - 1].size))
+	if cadre.size.x < 1.0:
+		return
+	var dore := Color(StyleVerre.DORE, eclat)
+	_dessiner_le_cadre(cadre.grow(MARGE_CADRE), dore)
+	for index in NOMBRE_DE_COUPS - 1:
+		var case_du_coup := cases[index]
+		var milieu := grille.position + case_du_coup.position + Vector2(
+			case_du_coup.size.x + ECART * 0.5, case_du_coup.size.y * 0.5)
+		var pointe := milieu + Vector2(TAILLE_FLECHE.x * 0.5, 0.0)
+		var fleche := PackedVector2Array([
+			pointe - TAILLE_FLECHE, pointe, pointe + Vector2(-TAILLE_FLECHE.x, TAILLE_FLECHE.y),
+		])
+		var allumee := remplies[index] and remplies[index + 1]
+		draw_polyline(fleche, dore if allumee else Color(dore, 0.3 * eclat), TRAIT_CADRE, true)
+
+
+# Un trait d'or aux coins ronds, ouvert en haut, au milieu, pour laisser passer le mot « Combo ».
+func _dessiner_le_cadre(cadre: Rect2, dore: Color) -> void:
+	var police := get_theme_font(&"font", &"CarteCategorie")
+	var taille := get_theme_font_size(&"font_size", &"CarteCategorie")
+	var largeur := police.get_string_size(TITRE_COMBO, HORIZONTAL_ALIGNMENT_LEFT, -1, taille).x
+	var milieu := cadre.get_center().x
+	var ouverture := largeur * 0.5 + 7.0
+	var tour := PackedVector2Array([Vector2(milieu + ouverture, cadre.position.y)])
+	var coins: Array[Vector2] = [
+		Vector2(cadre.end.x, cadre.position.y), cadre.end,
+		Vector2(cadre.position.x, cadre.end.y), cadre.position,
+	]
+	for i in coins.size():
+		# (Le centre de l'arrondi est vers l'intérieur du cadre.)
+		var vers_dedans := (cadre.get_center() - coins[i]).sign() * ARRONDI_CADRE
+		for pas in 9:
+			var angle := PI * 0.5 * (i - 1 + pas / 8.0)
+			tour.append(coins[i] + vers_dedans + Vector2.from_angle(angle) * ARRONDI_CADRE)
+	tour.append(Vector2(milieu - ouverture, cadre.position.y))
+	draw_polyline(tour, dore, TRAIT_CADRE, true)
+	# Le mot est posé au milieu du trait, à mi-hauteur de ses lettres.
+	draw_string(police, Vector2(milieu - largeur * 0.5, cadre.position.y + taille * 0.33), TITRE_COMBO,
+		HORIZONTAL_ALIGNMENT_LEFT, -1, taille, dore)
 
 
 func _ajouter_une_case(index: int) -> void:

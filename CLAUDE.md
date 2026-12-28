@@ -1469,7 +1469,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   SCÈNES des combinaisons : après `CinematiqueCombinaison.PATIENCE` (1,2 s), elles n'attendent plus que le strict nécessaire.
   Essais : `-- --photos --reglages` avec `--maudit`, `--jet`, `--sorts`, `--scenes` ou `--break`. Menu du maître d'armes : `docs/IDEES_MENU_ARMES.md`.
 - Menu du maître d'armes (étapes 585 à 588, règles dans DESIGN.md) : `MenuArmes` (`interface/menu_armes.gd`, `Case` COUP_1 … SORT, `montrer_la_case()`,
-  `cartes` mises à jour sur place par `_actualiser()`), en haut `BandeauEquipement`, « Mes sets » = `ListeSets` + `SetsEnregistres`
+  `cartes` mises à jour sur place par `_actualiser()`), en haut `BandeauEquipement` (cadre d'or « Combo » dessiné dans son `_draw()`, étape 589), « Mes sets » = `ListeSets` + `SetsEnregistres`
   (`systemes/progression/sets_enregistres.gd`, static, section « sets » de la sauvegarde, 6 places, chemins des fichiers) ; `BoutonSur` = bouton qui demande
   « Sûr ? » ; textes d'un coup = `TextesArmes`. ÉTIQUETTES : `Attaque.effets` (cases à cocher `EFFET_...`) et `Attaque.demande`, à REMPLIR pour tout
   nouveau coup. APPUI LONG : `FenetreCoup.jouer(menu, attaque, arme)` (`extends FicheSort`) → `TheatreCoup` (`systemes/visuel/theatre_coup.gd`, monde à

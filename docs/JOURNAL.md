@@ -8531,3 +8531,17 @@ l'autre, comme une mâchoire) et la tête d'un **tigre bleu qui rugit**, qui jai
 2. F5 → hub → maître d'armes. Touche un coup dans la liste : il va dans la case en or, et la case suivante s'allume. Touche deux fois une case : vide.
 3. Reste appuyé une demi-seconde sur un coup (clic droit à la souris) : la petite scène s'ouvre.
 4. « Mes sets » → touche « SET 1 » (vide) : il garde ton équipement. Change d'arme, reviens dans « Mes sets », touche « SET 1 » : tout revient.
+
+## Étape 589 : le cadre d'or du combo (28/12/2026)
+
+Demande : « ajoute un indicateur visuel pour le combo de coup sélectionné ». Les trois coups sont maintenant réunis par un seul cadre d'or, avec le mot
+« Combo » dans son trait, et de petites flèches montrent leur ordre.
+
+**Notions apprises**
+- **Regrouper plutôt que répéter** : trois cases encadrées une par une feraient trois objets à lire. Un seul cadre autour des trois dit tout de suite
+  « ces trois-là vont ensemble », avec trois fois moins de traits.
+- **Dessiner derrière ses enfants** : ce qu'un nœud d'interface dessine dans `_draw()` passe sous les boutons qu'il contient. Le cadre se glisse donc
+  dans l'espace entre les rangées, sans rien déplacer ni gêner le doigt.
+
+**Comment tester (éditeur Godot)** : ferme Godot, fais le Pull, rouvre-le. F5 → hub → maître d'armes : le cadre entoure les coups 1, 2 et 3. Vide le
+coup 3 (touche deux fois sa case) : la flèche qui y mène s'éteint.

@@ -25,7 +25,7 @@ const COULEUR_CHOISIE: Color = StyleVerre.DORE
 const COULEUR_VERROUILLE: Color = Color(0.55, 0.55, 0.6)
 # Ce qu'on montre à la place du nom d'un coup jamais obtenu (étape 328).
 const COUP_SECRET: String = "???"
-const CASE_VIDE: String = "Vide"
+const CASE_VIDE: String = BandeauEquipement.CASE_VIDE
 # Le panneau n'est jamais plus large que cela, et sa colonne de gauche (écran large).
 const LARGEUR_MAX: float = 1100.0
 const LARGEUR_GAUCHE: float = 410.0
