@@ -4,9 +4,8 @@
 
 [resource]
 script = ExtResource("1_script")
-fichier = "res://modeles/creatures/loup.glb"
+fichier = "res://modeles/creatures/loup_alpha_rayures.glb"
 echelle = 2.3
-texture = "res://modeles/creatures/loup_alpha_texture.png"
 anim_repos = "Survey"
 anim_marche = "Walk"
 anim_course = "Run"

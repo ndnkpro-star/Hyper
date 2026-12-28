@@ -83,6 +83,42 @@ func jouer(
 	return longueur / lecteur.speed_scale
 
 
+# Joue « debut » une fois, puis « boucle » sans fin (jusqu'à la prochaine animation).
+func enchainer(debut: String, boucle: String) -> void:
+	jouer(debut)
+	if a_l_animation(boucle):
+		lecteur.get_animation(boucle).loop_mode = Animation.LOOP_LINEAR
+		lecteur.queue(boucle)
+
+
+# Pose le modèle À CÔTÉ de ce porteur (dans la même salle, à ses pieds) au lieu de dans son effet :
+# quand l'effet est retiré d'un coup (un statut qui finit), le modèle a encore le temps de
+# s'éteindre (finir()). C'est à l'effet de le replacer à chaque image.
+static func creer_a_cote(porteur: Node3D, chemin: String) -> ModeleEffet:
+	if porteur == null or not porteur.is_inside_tree():
+		return null
+	var modele := creer(porteur.get_parent(), chemin)
+	if modele == null:
+		return null
+	modele.top_level = true
+	modele.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	modele.global_position = porteur.global_position
+	return modele
+
+
+# Joue sa dernière animation, puis disparaît tout seul.
+func finir(nom: String = "Fin") -> void:
+	if not is_inside_tree() or is_queued_for_deletion():
+		return
+	var attente := jouer(nom)
+	if attente <= 0.0:
+		queue_free()
+		return
+	var fin := create_tween()
+	fin.tween_interval(attente)
+	fin.tween_callback(queue_free)
+
+
 # Change la vitesse de l'animation en cours (1 = normale), ex. un grésillement plus vif.
 func changer_vitesse(vitesse: float) -> void:
 	if lecteur != null:

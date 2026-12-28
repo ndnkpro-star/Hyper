@@ -6,3 +6,4 @@
 [node name="ZoneRonde" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
 duree = 4.0
+modele_feu = ""

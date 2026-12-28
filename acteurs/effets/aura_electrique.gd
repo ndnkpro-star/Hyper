@@ -9,6 +9,9 @@
 # laisse des silhouettes violettes en courant (SilhouetteRemanente). L'éclair et les étincelles ne
 # sont posés que pour NOTRE héros (Joueur) : la coop les recopie chez les autres ; les silhouettes
 # sont faites par chaque appareil (aussi sur la copie d'un coéquipier, Coequipier).
+# Étape 597 : la Surcharge porte des BRACELETS DE FOUDRE de l'atelier 3D (« modele_aura ») à la
+# place des éclairs et de la lueur faits en code, et ses silhouettes sont des néons (« neon »).
+# L'aura du Plasma garde les siens.
 class_name AuraElectrique
 extends Node3D
 
@@ -39,6 +42,10 @@ const HAUTEUR_LUEUR: float = 0.07
 @export var rayon_lueur: float = 1.0
 
 @export_group("Effets de l'atelier")
+## Les anneaux de foudre autour du corps, à la place des éclairs et de la lueur (vide = en code).
+@export_file("*.glb") var modele_aura: String = ""
+## Ses silhouettes : un corps violet sombre au liseré qui brille (faux : une couleur unie).
+@export var neon: bool = false
 ## L'éclair qui tombe sur le héros quand l'aura apparaît (vide = aucun).
 @export var scene_eclair: PackedScene = null
 ## La petite gerbe d'étincelles laissée à chaque pas (vide = aucune).
@@ -54,7 +61,8 @@ const HAUTEUR_LUEUR: float = 0.07
 var _eclairs: Array[Node3D] = []
 var _avant_changement: float = 0.0
 var _temps: float = 0.0
-var _lueur: MeshInstance3D
+var _lueur: MeshInstance3D = null
+var _bracelets: ModeleEffet = null
 # Le porteur (le héros, ou la copie d'un coéquipier), là où il était à l'image d'avant, ce qu'il
 # a parcouru depuis le dernier pas, le pied du prochain pas et l'attente avant une silhouette.
 var _porteur: Node3D = null
@@ -65,6 +73,27 @@ var _avant_silhouette: float = 0.0
 
 
 func _ready() -> void:
+	_porteur = get_parent() as Node3D
+	_bracelets = ModeleEffet.creer_a_cote(_porteur, modele_aura)
+	if _bracelets != null:
+		_bracelets.enchainer("Naissance", "Tourne")
+	else:
+		_creer_les_eclairs()
+	if _porteur != null:
+		_dernier_point = _porteur.global_position
+		if _porteur is Joueur:
+			_poser_effet.call_deferred(scene_eclair, _porteur.global_position)
+
+
+# Le statut est fini : les bracelets s'éteignent.
+func _exit_tree() -> void:
+	if is_instance_valid(_bracelets):
+		_bracelets.finir()
+	_bracelets = null
+
+
+# Les éclairs et la lueur faits en code (l'aura du Plasma).
+func _creer_les_eclairs() -> void:
 	var boite := BoxMesh.new()
 	boite.size = Vector3.ONE
 	# Le halo (couleur de l'aura, qui s'ajoute à la lumière) et le cœur presque blanc.
@@ -91,16 +120,17 @@ func _ready() -> void:
 	_lueur.position.y = HAUTEUR_LUEUR
 	add_child(_lueur)
 	_changer_les_eclairs()
-	_porteur = get_parent() as Node3D
-	if _porteur != null:
-		_dernier_point = _porteur.global_position
-		if _porteur is Joueur:
-			_poser_effet.call_deferred(scene_eclair, _porteur.global_position)
 
 
 func _process(delta: float) -> void:
 	_temps += delta
 	_suivre_les_pas(delta)
+	if is_instance_valid(_bracelets):
+		# À ses pieds, sans tourner avec lui.
+		_bracelets.global_position = _porteur.get_global_transform_interpolated().origin
+		_bracelets.visible = _porteur.is_visible_in_tree()
+	if _lueur == null:
+		return
 	_avant_changement -= delta
 	if _avant_changement <= 0.0:
 		_changer_les_eclairs()
@@ -197,7 +227,10 @@ func _suivre_les_pas(delta: float) -> void:
 			_poser_effet(scene_pas, ici + cote)
 	if couleur_silhouettes.a > 0.0 and _avant_silhouette <= 0.0:
 		_avant_silhouette = intervalle_silhouettes
-		SilhouetteRemanente.laisser(_modele_du_porteur(), couleur_silhouettes)
+		if neon:
+			SilhouetteNeon.laisser_neon(_modele_du_porteur())
+		else:
+			SilhouetteRemanente.laisser(_modele_du_porteur(), couleur_silhouettes)
 
 
 func _poser_effet(scene: PackedScene, lieu: Vector3) -> void:

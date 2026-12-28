@@ -8,11 +8,16 @@
 # prévenu, elle pâlit puis disparaît) : seule sa forme change.
 # Son repère : X = en travers, Z = le long de la traînée (elle part de 0 vers +Z).
 # À régler AVANT de l'ajouter : « largeur » et « troncons ».
+# Étape 597 : quelques feux de l'atelier brûlent dessus (un tous les ECART_FEUX m, FEUX_PAR_TRAINEE
+# au plus : le Blaster laisse plusieurs traînées à la fois), et la bande reste visible dessous.
 class_name ZoneTrainee
 extends ZoneElement
 
 ## Hauteur (m) de la zone qui touche les ennemis (comme une zone ronde).
 const HAUTEUR: float = 1.6
+## L'écart (m) entre deux feux posés dessus, au moins, et leur nombre au plus.
+const ECART_FEUX: float = 2.0
+const FEUX_PAR_TRAINEE: int = 5
 
 # Réglés par celui qui crée la traînée, avant de l'ajouter.
 var largeur: float = 1.6
@@ -67,6 +72,22 @@ func _poser_les_collisions() -> void:
 			add_child(noeud)
 		noeud.shape = boite
 		noeud.position = Vector3(0.0, HAUTEUR * 0.5, (troncon.x + troncon.y) * 0.5)
+
+
+# Des feux répartis tout le long, là où il y a du sol.
+func _poser_les_feux() -> void:
+	var total := 0.0
+	for troncon in troncons:
+		total += troncon.y - troncon.x
+	var nombre := clampi(roundi(total / ECART_FEUX), 1, FEUX_PAR_TRAINEE)
+	for i in nombre:
+		var reste := total * (i + 0.5) / nombre
+		for troncon in troncons:
+			var longueur := troncon.y - troncon.x
+			if reste <= longueur:
+				_poser_un_feu(Vector3(0.0, 0.0, troncon.x + reste), rayon())
+				break
+			reste -= longueur
 
 
 # La moitié de la largeur (une traînée n'a pas de vrai rayon).

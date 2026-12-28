@@ -9,19 +9,15 @@
 class_name VisuelArc
 extends MeshInstance3D
 
-# Nombre de petits triangles qui forment l'arc (plus = plus arrondi).
-const NB_SEGMENTS: int = 24
 # Les petits éclairs : un toutes les INTERVALLE_PETITS_ECLAIRS secondes, et quelques-uns d'un
 # coup quand la zone apparaît ; leur longueur (en mètres, au hasard entre x et y).
 const INTERVALLE_PETITS_ECLAIRS: float = 0.04
 const PETITS_ECLAIRS_AU_DEBUT: int = 4
 const LONGUEUR_PETIT_ECLAIR := Vector2(0.4, 1.0)
 
-var materiau := StandardMaterial3D.new()
-# Les formes déjà fabriquées, pour ne pas les recalculer à chaque fois.
-# Clé : Vector3(portée, angle, longueur du couloir) -> valeur : la forme (ArrayMesh).
-# (Un rectangle : Vector4(largeur, portée, couloir, -1 - rayon touché autour du personnage).)
-var formes_en_memoire: Dictionary = {}
+var materiau := MateriauZone.new()
+# La forme montrée : portée, angle, couloir, largeur du rectangle, rayon autour.
+var forme_montree: Array = []
 # La couleur des petits éclairs (transparente : pas d'éclairs).
 var couleur_eclairs := Color.TRANSPARENT
 var attente_petit_eclair: float = 0.0
@@ -34,9 +30,6 @@ var largeur_montree: float = 0.0
 
 
 func _ready() -> void:
-	materiau.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED  # pas d'ombre ni de lumière
-	materiau.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA  # transparence autorisée
-	materiau.cull_mode = BaseMaterial3D.CULL_DISABLED  # visible des deux côtés
 	material_override = materiau
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	visible = false
@@ -48,20 +41,25 @@ func _ready() -> void:
 # avec_couloir : ajoute le couloir que l'attaque va parcourir (charge) ou tirer (projectile).
 # echelle : la zone est agrandie d'autant (2 pendant la Surcharge du joueur) ; la forme n'est
 # pas refaite, le nœud est simplement « étiré » à plat (scale sur X et Z).
-func montrer(attaque: Attaque, opacite: float, avec_couloir: bool = false, echelle := 1.0) -> void:
+# avancement : où en est le front de lumière (0 à 1 : quand il touche le bord, le coup part) ;
+# -1 : pas de front.
+func montrer(
+	attaque: Attaque, opacite: float, avec_couloir: bool = false, echelle: float = 1.0,
+	avancement: float = -1.0
+) -> void:
 	var couloir := attaque.longueur_couloir() if avec_couloir else 0.0
-	# La clé : de quoi reconnaître une forme déjà fabriquée (arc ou rectangle).
-	var cle: Variant = Vector3(attaque.portee, attaque.angle, couloir)
-	if attaque.largeur_rectangle > 0.0:
-		cle = Vector4(
-			attaque.largeur_rectangle, attaque.portee, couloir, -1.0 - attaque.rayon_autour)
-	if not formes_en_memoire.has(cle):
+	# La forme ne change que si l'attaque change (la matière la dessine elle-même sur une plaque).
+	var cle := [
+		attaque.portee, attaque.angle, couloir, attaque.largeur_rectangle, attaque.rayon_autour
+	]
+	if cle != forme_montree:
+		forme_montree = cle
 		if attaque.largeur_rectangle > 0.0:
-			formes_en_memoire[cle] = _fabriquer_rectangle(
-				attaque.largeur_rectangle, attaque.portee, attaque.rayon_autour)
+			materiau.rectangle(attaque.largeur_rectangle, attaque.portee, attaque.rayon_autour)
 		else:
-			formes_en_memoire[cle] = _fabriquer_forme(attaque.portee, attaque.angle, couloir)
-	mesh = formes_en_memoire[cle]
+			materiau.part(attaque.portee, attaque.angle, couloir)
+		mesh = materiau.plaque()
+	materiau.avancement = avancement
 	scale = Vector3(echelle, 1.0, echelle)
 	portee_montree = attaque.portee
 	angle_montre = attaque.angle
@@ -134,70 +132,3 @@ func _petit_eclair() -> void:
 	var arrivee := depart + direction * longueur + Vector3(0.0, randf_range(0.05, 0.4), 0.0)
 	TraitLumineux.petit_eclair(scene, depart, arrivee, couleur_eclairs)
 
-
-# Fabrique un arc de cercle plat, tourné vers l'avant (axe -Z),
-# précédé d'un couloir rectangulaire si « longueur_couloir » est plus grand que 0.
-func _fabriquer_forme(rayon: float, angle_degres: float, longueur_couloir: float) -> ArrayMesh:
-	var sommets := PackedVector3Array()
-	var demi_angle := deg_to_rad(angle_degres) / 2.0
-	if longueur_couloir > 0.0:
-		# Le couloir : un rectangle (2 triangles) aussi large que l'arc, devant le personnage.
-		# L'arc est alors dessiné au bout du couloir, là où la charge s'arrête.
-		var demi_largeur := rayon * sin(minf(demi_angle, PI / 2.0))
-		var bout := -longueur_couloir
-		sommets.append_array(PackedVector3Array([
-			Vector3(-demi_largeur, 0.0, 0.0), Vector3(demi_largeur, 0.0, 0.0),
-			Vector3(demi_largeur, 0.0, bout), Vector3(-demi_largeur, 0.0, 0.0),
-			Vector3(demi_largeur, 0.0, bout), Vector3(-demi_largeur, 0.0, bout),
-		]))
-	var decalage := Vector3(0.0, 0.0, -longueur_couloir)
-	for i in NB_SEGMENTS:
-		var a1 := lerpf(-demi_angle, demi_angle, float(i) / NB_SEGMENTS)
-		var a2 := lerpf(-demi_angle, demi_angle, float(i + 1) / NB_SEGMENTS)
-		# Un triangle : le centre, puis deux points sur le bord de l'arc.
-		sommets.append(decalage)
-		sommets.append(decalage + Vector3(-sin(a1), 0.0, -cos(a1)) * rayon)
-		sommets.append(decalage + Vector3(-sin(a2), 0.0, -cos(a2)) * rayon)
-	var tableaux := []
-	tableaux.resize(Mesh.ARRAY_MAX)
-	tableaux[Mesh.ARRAY_VERTEX] = sommets
-	var forme := ArrayMesh.new()
-	forme.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, tableaux)
-	return forme
-
-
-# Un rectangle plat devant le personnage (axe -Z) : « largeur » mètres de large,
-# « profondeur » mètres de long. « autour » > 0 : avec un disque de ce rayon autour du personnage ;
-# le rectangle part alors du bord du disque (sinon, la zone serait plus foncée là où ils se
-# recouvrent).
-func _fabriquer_rectangle(largeur: float, profondeur: float, autour: float = 0.0) -> ArrayMesh:
-	var demi := largeur / 2.0
-	var debut := 0.0
-	var sommets := PackedVector3Array()
-	if autour > demi:
-		debut = -sqrt(autour * autour - demi * demi)
-		_ajouter_le_disque(sommets, autour, demi, debut)
-	sommets.append_array(PackedVector3Array([
-		Vector3(-demi, 0.0, debut), Vector3(demi, 0.0, debut), Vector3(demi, 0.0, -profondeur),
-		Vector3(-demi, 0.0, debut), Vector3(demi, 0.0, -profondeur), Vector3(-demi, 0.0, -profondeur),
-	]))
-	var tableaux := []
-	tableaux.resize(Mesh.ARRAY_MAX)
-	tableaux[Mesh.ARRAY_VERTEX] = sommets
-	var forme := ArrayMesh.new()
-	forme.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, tableaux)
-	return forme
-
-
-# Le disque autour du personnage, coupé droit devant lui (là où le rectangle commence).
-func _ajouter_le_disque(
-		sommets: PackedVector3Array, rayon: float, demi: float, debut: float) -> void:
-	var ouverture := asin(demi / rayon)
-	var avant := Vector3(-demi, 0.0, debut)
-	for i in NB_SEGMENTS:
-		# Du bord gauche du rectangle, en passant derrière, jusqu'à son bord droit.
-		var angle := lerpf(ouverture, TAU - ouverture, float(i + 1) / NB_SEGMENTS)
-		var point := Vector3(-sin(angle), 0.0, -cos(angle)) * rayon
-		sommets.append_array(PackedVector3Array([Vector3.ZERO, avant, point]))
-		avant = point
-	sommets.append_array(PackedVector3Array([Vector3.ZERO, avant, Vector3(-demi, 0.0, debut)]))

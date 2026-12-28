@@ -79,6 +79,7 @@ func _ready() -> void:
 	# Le projectile « regarde » dans sa direction (un kunai vole pointe en avant).
 	if direction.length() > 0.01:
 		look_at(global_position + direction, Vector3.UP)
+	CoupsElementaires.habiller(self)
 
 
 func _physics_process(delta: float) -> void:

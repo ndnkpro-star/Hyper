@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://btp33cun6560h"]
+
+[ext_resource type="PackedScene" path="res://modeles/creatures/faux_maudite.glb" id="1_faux"]
+
+[node name="FauxEnMain" type="Node3D"]
+
+[node name="Faux" parent="." instance=ExtResource("1_faux")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)

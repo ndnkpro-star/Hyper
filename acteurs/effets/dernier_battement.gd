@@ -4,8 +4,9 @@
 # 3 fois les PV max du héros (feu + eau) et sont projetés.
 # La petite scène de l'élément Ébullition (CinematiqueCombinaison) se joue d'abord : le cœur attend
 # qu'elle soit finie pour éclater, pour qu'on voie bien l'explosion.
-# Tout est fait en code : une boule de lumière qui bat, un disque au sol qui montre la zone, puis
-# les impacts de feu et d'eau du jeu.
+# Son dessin (étape 597) est le grand cœur de l'atelier 3D : il gonfle, éclate à 0,5 s, et son onde
+# va jusqu'au bord de la zone. Fichier absent : une boule de lumière qui bat et un disque au sol,
+# faits en code, puis les impacts de feu et d'eau du jeu.
 class_name DernierBattement
 extends Node3D
 
@@ -15,7 +16,11 @@ const SCENE_FEU: PackedScene = preload("res://acteurs/effets/sorts/impact_feu.ts
 const SCENE_EAU: PackedScene = preload("res://acteurs/effets/sorts/impact_eau.tscn")
 ## Il tombe d'abord (s), puis son cœur gonfle (s).
 const DUREE_CHUTE: float = 0.45
-const DUREE_GONFLEMENT: float = 0.6
+const DUREE_GONFLEMENT: float = 0.5
+## Le grand cœur de l'atelier : son animation, et le rayon (m) de son onde dans le fichier.
+const FICHIER: String = "res://modeles/effets/sorts/grand_coeur.glb"
+const ANIMATION: String = "Explose"
+const RAYON_FICHIER: float = 4.0
 const HAUTEUR: float = 1.1
 ## La taille (m) de la boule : au début, puis juste avant d'éclater.
 const TAILLE_DEBUT: float = 0.25
@@ -29,6 +34,9 @@ var fiche: SceneCombinaison
 var corps: Variant = null
 var temps_chute: float = 0.0
 var temps_gonflement: float = 0.0
+# Le grand cœur, et le temps (s) qu'il lui reste une fois éclaté (-1 : pas encore éclaté).
+var grand_coeur: ModeleEffet = null
+var temps_reste: float = -1.0
 var boule: MeshInstance3D
 var coeur: MeshInstance3D
 var zone: MeshInstance3D
@@ -54,6 +62,10 @@ static func poser(loved: TheLoved, r: AmeliorationTheLoved) -> void:
 func _ready() -> void:
 	# Effacé au changement de salle (comme les pièges).
 	add_to_group(&"pieges")
+	grand_coeur = ModeleEffet.creer(self, FICHIER)
+	if grand_coeur != null:
+		grand_coeur.scale = Vector3.ONE * attaque.rayon_explosion / RAYON_FICHIER
+		return
 	boule = _ajouter(SphereMesh.new(), Color(COULEUR, 0.55), Vector3.UP * HAUTEUR)
 	coeur = _ajouter(SphereMesh.new(), COULEUR_COEUR, Vector3.UP * HAUTEUR)
 	var disque := CylinderMesh.new()
@@ -68,11 +80,26 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if temps_reste >= 0.0:
+		temps_reste -= delta
+		if temps_reste < 0.0:
+			queue_free()
+		return
 	temps_chute += delta
 	if temps_chute < DUREE_CHUTE or CinematiqueCombinaison.se_prepare(fiche):
 		return
+	if grand_coeur != null and is_zero_approx(temps_gonflement):
+		grand_coeur.jouer(ANIMATION)
 	temps_gonflement += delta
 	var avancee := clampf(temps_gonflement / DUREE_GONFLEMENT, 0.0, 1.0)
+	if grand_coeur == null:
+		_gonfler(avancee)
+	if avancee >= 1.0:
+		_eclater()
+
+
+# Le cœur fait en code.
+func _gonfler(avancee: float) -> void:
 	boule.visible = true
 	coeur.visible = true
 	zone.visible = true
@@ -82,8 +109,6 @@ func _physics_process(delta: float) -> void:
 	boule.scale = Vector3.ONE * taille
 	coeur.scale = Vector3.ONE * taille * 0.55
 	zone.scale = Vector3(avancee, 1.0, avancee)
-	if avancee >= 1.0:
-		_eclater()
 
 
 func _eclater() -> void:
@@ -101,13 +126,17 @@ func _eclater() -> void:
 		var coup := attaque.creer_coup(joueur, sens)
 		coup.degats = degats
 		ennemi.recevoir_coup(coup)
-	DisqueExplosion.afficher(lieu, centre, attaque.rayon_explosion, COULEUR)
-	EffetPonctuel.creer(SCENE_FEU, lieu, centre + Vector3.UP * 0.8, attaque.rayon_explosion, COULEUR)
-	EffetPonctuel.creer(SCENE_EAU, lieu, centre + Vector3.UP * 0.5, attaque.rayon_explosion * 0.7)
 	Ressenti.quand_explosion()
 	Ressenti.secouer(0.5)
 	if is_instance_valid(corps):
 		(corps as Node).queue_free()
+	if grand_coeur != null and grand_coeur.a_l_animation(ANIMATION):
+		# L'onde finit sa course avant de disparaître.
+		temps_reste = grand_coeur.lecteur.get_animation(ANIMATION).length - DUREE_GONFLEMENT
+		return
+	DisqueExplosion.afficher(lieu, centre, attaque.rayon_explosion, COULEUR)
+	EffetPonctuel.creer(SCENE_FEU, lieu, centre + Vector3.UP * 0.8, attaque.rayon_explosion, COULEUR)
+	EffetPonctuel.creer(SCENE_EAU, lieu, centre + Vector3.UP * 0.5, attaque.rayon_explosion * 0.7)
 	queue_free()
 
 

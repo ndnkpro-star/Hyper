@@ -8,37 +8,6 @@
 [sub_resource type="SphereShape3D" id="SphereShape3D_zone"]
 radius = 0.45
 
-[sub_resource type="Gradient" id="Gradient_rond"]
-offsets = PackedFloat32Array(0, 0.35, 1)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_rond"]
-gradient = SubResource("Gradient_rond")
-width = 32
-height = 32
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(1, 0.5)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trainee"]
-transparency = 1
-shading_mode = 0
-vertex_color_use_as_albedo = true
-albedo_texture = SubResource("GradientTexture2D_rond")
-billboard_mode = 3
-
-[sub_resource type="QuadMesh" id="QuadMesh_trainee"]
-material = SubResource("StandardMaterial3D_trainee")
-size = Vector2(0.5, 0.5)
-
-[sub_resource type="Curve" id="Curve_trainee"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.1), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="Gradient" id="Gradient_trainee"]
-offsets = PackedFloat32Array(0, 0.35, 1)
-colors = PackedColorArray(0.72, 0.55, 1, 0.9, 0.36, 0.2, 0.75, 0.6, 0.08, 0.05, 0.16, 0)
-
 [node name="CorbeauTranchant" type="Area3D"]
 script = ExtResource("1_script")
 scene_plumes = ExtResource("3_plumes")
@@ -49,22 +18,3 @@ shape = SubResource("SphereShape3D_zone")
 
 [node name="Forme" type="Node3D" parent="."]
 script = ExtResource("2_forme")
-
-[node name="Trainee" type="CPUParticles3D" parent="."]
-cast_shadow = 0
-emitting = false
-amount = 18
-lifetime = 0.22
-lifetime_randomness = 0.2
-mesh = SubResource("QuadMesh_trainee")
-emission_shape = 1
-emission_sphere_radius = 0.06
-direction = Vector3(0, 1, 0)
-spread = 180.0
-gravity = Vector3(0, 0, 0)
-initial_velocity_min = 0.0
-initial_velocity_max = 0.2
-scale_amount_min = 0.7
-scale_amount_max = 1.0
-scale_amount_curve = SubResource("Curve_trainee")
-color_ramp = SubResource("Gradient_trainee")

@@ -20,6 +20,8 @@ const RAPPORT_MURET: float = 2.5
 const SHADER_NEIGE: Shader = preload("res://systemes/visuel/grand_decor/neige_decor.gdshader")
 ## Le « kit » des pièces faites en code (voir PiecesProvisoires).
 const KIT_PROVISOIRE: String = "provisoire"
+## Les portes des salles de boss (atelier 3D), les mêmes pour tous les mondes.
+const KIT_PORTES_BOSS: String = "res://modeles/decors/portes_boss.glb"
 ## Écart minimal (m) entre deux vraies lumières de flamme (sinon, une seule suffit).
 const ECART_LUMIERES: float = 4.0
 
@@ -157,6 +159,11 @@ class BandeDecor:
 
 
 # --- Lecture des kits -------------------------------------------------------------------
+
+## Les portes des boss, lues pendant l'écran « Chargement… » (et pas quand une porte s'ouvre).
+static func preparer_les_portes() -> void:
+	_lire_kit(KIT_PORTES_BOSS)
+
 
 # Lit un kit (une seule fois) : chaque enfant de sa racine est une pièce, appelée par son nom.
 static func _lire_kit(chemin: String) -> void:
@@ -553,6 +560,7 @@ func poser(nom: String, place: Transform3D, contour: bool = true, ombre: bool = 
 ## par partie, appelée par le nom de la partie. Renvoie null si cette pièce n'existe pas.
 func monter(nom: String) -> Node3D:
 	_lire_kit(decor.kit_atelier)
+	_lire_kit(KIT_PORTES_BOSS)
 	var piece := _piece(nom)
 	if piece == null:
 		return null
@@ -748,7 +756,7 @@ func _materiau(forme: Mesh, piece: PieceDecor, contour: bool) -> Material:
 	var lueurs := decor.lueurs if piece.kit == decor.kit else decor.lueurs_kit_en_plus
 	# Les pièces de l'atelier 3D ont leur propre palette : l'image des lueurs d'un autre kit
 	# ferait briller n'importe quelle couleur (ce qui brille chez elles est une partie à part).
-	if piece.kit == decor.kit_atelier or not ResourceLoader.exists(lueurs):
+	if piece.kit in [decor.kit_atelier, KIT_PORTES_BOSS] or not ResourceLoader.exists(lueurs):
 		lueurs = ""
 	var cle := "%d|%s|%s|%s|%s" % [
 		source.get_instance_id() if source != null else 0,

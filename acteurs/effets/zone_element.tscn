@@ -13,6 +13,7 @@ height = 0.04
 
 [node name="ZoneElement" type="Area3D"]
 script = ExtResource("1_zone")
+modele_feu = "res://modeles/effets/sorts/feu_petit.glb"
 
 [node name="Collision" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)

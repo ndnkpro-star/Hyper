@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b71djl68advbx"]
+
+[ext_resource type="Script" uid="uid://bxk1yeep7g6ve" path="res://acteurs/effets/effet_atelier.gd" id="1_effet"]
+
+[node name="EtoilesDepart" type="Node3D"]
+script = ExtResource("1_effet")
+fichier = "res://modeles/effets/sorts/etoiles_depart.glb"
+animation = "Disparait"
+duree = 0.5
+avec_onde = false

@@ -14,6 +14,8 @@ height = 0.04
 [node name="ZoneFeuLarge" instance=ExtResource("1_base")]
 duree = 3.0
 intervalle = 0.5
+modele_feu = "res://modeles/effets/sorts/feu_grand.glb"
+rayon_du_feu = 2.6
 
 [node name="Collision" parent="."]
 shape = SubResource("CylinderShape3D_large")

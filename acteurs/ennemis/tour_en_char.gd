@@ -162,7 +162,7 @@ func _mettre_a_jour_visuel() -> void:
 	super()
 	if etat == Etat.PREPARATION and annonce != null:
 		var avancement := clampf(temps_dans_etat / attaque.duree_preparation, 0.0, 1.0)
-		visuel_arc.montrer(annonce, 0.14 + 0.36 * avancement)
+		visuel_arc.montrer(annonce, 0.2 + 0.3 * avancement, false, 1.0, avancement)
 
 
 # Les chevaux grattent le sol (« Vise »), puis galopent (« Charge »).

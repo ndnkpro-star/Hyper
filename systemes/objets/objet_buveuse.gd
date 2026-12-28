@@ -1,7 +1,7 @@
 # objet_buveuse.gd
 # Objet NEUTRE « La buveuse » (étape 518, demande du 24/12/2026) : chaque ennemi TUÉ PAR LE SORT du
 # joueur augmente TOUS ses dégâts jusqu'à la fin de la partie :
-# - ennemi normal : + « part_par_ennemi » (1 %) ; boss et mini-boss : + « part_par_boss » (5 %) ;
+# - ennemi normal : + « part_par_ennemi » (2 %) ; boss et mini-boss : + « part_par_boss » (10 %) ;
 # - créature invoquée (groupe « invocations ») : rien, sinon un boss qui en appelle sans fin la
 #   remplirait toute seule.
 # « Tué par le sort » : le coup qui le termine vient du sort (projectile, zone, fée Rouquine...), ou
@@ -17,9 +17,9 @@ const META_BU: StringName = &"buveuse_bu"
 const META_SORT: StringName = &"buveuse_sort"
 
 ## Dégâts en plus par ennemi (0,01 = + 1 %).
-@export var part_par_ennemi: float = 0.01
+@export var part_par_ennemi: float = 0.02
 ## Dégâts en plus par boss (0,05 = + 5 %).
-@export var part_par_boss: float = 0.05
+@export var part_par_boss: float = 0.1
 
 
 # Ce qu'elle a déjà bu : 0,07 = + 7 % de dégâts.

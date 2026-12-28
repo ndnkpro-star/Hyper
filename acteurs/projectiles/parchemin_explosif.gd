@@ -39,8 +39,8 @@ var temps_accroche: float = 0.0
 # Le disque de la zone (pâle) et son remplissage (qui grandit jusqu'à l'explosion).
 var disque: MeshInstance3D = null
 var remplissage: MeshInstance3D = null
-var materiau_disque := StandardMaterial3D.new()
-var materiau_remplissage := StandardMaterial3D.new()
+var materiau_disque := MateriauZone.new()
+var materiau_remplissage := MateriauZone.new()
 
 # Le sceau du parchemin (il palpite avant l'explosion), s'il y en a un dans la scène.
 @onready var sceau: Node3D = get_node_or_null(^"Forme/Sceau") as Node3D
@@ -140,17 +140,18 @@ func _annoncer_l_explosion() -> void:
 # Deux disques plats au sol, de la taille de l'explosion (posés à part : « top_level »).
 func _creer_les_disques() -> void:
 	var couleur := attaque.couleur_affichee()
-	for materiau: StandardMaterial3D in [materiau_disque, materiau_remplissage]:
-		materiau.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		materiau.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	materiau_disque.albedo_color = Color(couleur.darkened(0.2), 0.25)
+	for materiau: MateriauZone in [materiau_disque, materiau_remplissage]:
+		materiau.part(attaque.rayon_explosion)
+	materiau_disque.pleine = 0.25
+	materiau_remplissage.remplissage = true
+	materiau_disque.albedo_color = Color(couleur, 0.25)
 	materiau_remplissage.albedo_color = Color(couleur, 0.45)
 	disque = _creer_disque(materiau_disque)
 	remplissage = _creer_disque(materiau_remplissage)
 	remplissage.scale = Vector3(0.01, 1.0, 0.01)
 
 
-func _creer_disque(materiau: StandardMaterial3D) -> MeshInstance3D:
+func _creer_disque(materiau: MateriauZone) -> MeshInstance3D:
 	var forme_disque := CylinderMesh.new()
 	forme_disque.top_radius = attaque.rayon_explosion
 	forme_disque.bottom_radius = attaque.rayon_explosion

@@ -54,6 +54,8 @@ var ennemis_en_plus_par_vague: int = 0
 var ennemis_par_elite: int = 0
 # Vrai dans la salle du boss d'un monde (réglé par la partie) : sa mort termine la salle.
 var salle_du_boss: bool = false
+# Le boss déjà tiré, celui que la porte annonçait (null : au hasard dans le type de salle).
+var boss_impose: PackedScene = null
 # Un événement de salle (ex. la maison de monstres), tiré par la partie ; null = aucun.
 var evenement: EvenementSalle = null
 # Le mini-boss qui apparaît après la dernière vague (null = aucun), et s'il est déjà là.
@@ -232,7 +234,7 @@ func _lancer_vague() -> void:
 		var point := points[i % points.size()] as Node3D
 		# On tire un ennemi au hasard dans la liste, puis
 		# instantiate() fabrique un nouvel exemplaire de sa scène.
-		var scene: PackedScene = type.ennemis.pick_random()
+		var scene: PackedScene = boss_impose if boss_impose != null else type.ennemis.pick_random()
 		# Si plusieurs ennemis partagent un point, on les décale un peu.
 		var decalage := Vector3.ZERO
 		if i >= points.size():

@@ -12,6 +12,8 @@ bottom_radius = 1.6
 height = 0.04
 
 [node name="ZoneFeuTornade" instance=ExtResource("1_base")]
+modele_feu = "res://modeles/effets/sorts/feu_moyen.glb"
+rayon_du_feu = 1.6
 
 [node name="Collision" parent="."]
 shape = SubResource("CylinderShape3D_tornade")

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="Attaque" format=3 uid="uid://ch6xo1lckmvo2"]
 
 [ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://driqkd883taut" path="res://acteurs/joueur/taijutsu/balayage.tscn" id="2_technique"]
 
 [resource]
 script = ExtResource("1_script")
@@ -18,3 +19,4 @@ facteur_deplacement = 0.2
 couleur = Color(0.75, 0.85, 1, 1)
 geste = 9
 animation = "Taijutsu_Balayage"
+scene_technique = ExtResource("2_technique")

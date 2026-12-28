@@ -50,6 +50,7 @@ func _creer_disque(hauteur: float, materiau: Material) -> MeshInstance3D:
 		_forme_silhouette = _dessin_au_sol(_bonhomme(0.0))
 		_forme_contour = _dessin_au_sol(_bonhomme(0.09))
 	var forme := _forme_contour if materiau == materiau_disque else _forme_silhouette
+	(materiau as MateriauZone).unie()
 	var maillage := FormesDecor.montrer(self, forme)
 	maillage.material_override = materiau
 	maillage.position.y = hauteur

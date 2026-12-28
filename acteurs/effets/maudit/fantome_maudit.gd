@@ -6,20 +6,20 @@ class_name FantomeMaudit
 extends Node3D
 
 const TEINTE := Color(0.42, 0.16, 0.72, 0.85)
-const TEINTE_LAME := Color(1.0, 0.25, 0.5, 0.95)
-const TEINTE_MANCHE := Color(0.12, 0.05, 0.16, 0.95)
 const YEUX := Color(1.0, 0.12, 0.2)
 ## Il tient sa faux à cette hauteur (m), dressée puis couchée.
 const HAUTEUR_FAUX: float = 1.25
 const ANGLE_ARME: float = -1.35
 const ANGLE_FIN: float = 2.1
-const MORCEAUX: int = 8
-
-static var _lame: ArrayMesh = null
-static var _manche: CylinderMesh = null
+## La faux de l'atelier 3D, et où il la tient : à bout de bras (m, le long du manche).
+const FICHIER_FAUX: String = "res://modeles/creatures/faux_maudite.glb"
+const BOUT_DE_BRAS: float = 0.8
+## À la taille de M (1,27 fois celle des autres) : sinon son grand chapeau la cache.
+const GRANDEUR_FAUX: float = 1.25
+const OPACITE_FAUX: float = 0.95
 
 var matiere: StandardMaterial3D = null
-var matiere_lame: StandardMaterial3D = null
+var matieres_faux: Array[BaseMaterial3D] = []
 var pivot: Node3D = null
 var opacite: float = 0.0
 
@@ -60,6 +60,8 @@ func _prendre_la_pose(maudit: Ennemi) -> void:
 		# Ses formes sont copiées à leur place, puis suivent ce nœud.
 		global_transform = Transform3D(maudit.global_basis.orthonormalized(), modele.global_position)
 		for forme: MeshInstance3D in modele.formes:
+			if forme.name.begins_with("faux_maudite"):
+				continue
 			var copie := PoseFigee.new()
 			copie.material_override = matiere
 			copie.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -76,14 +78,6 @@ func _prendre_la_pose(maudit: Ennemi) -> void:
 
 
 func _prendre_la_faux() -> void:
-	if _lame == null:
-		_lame = _forme_de_la_lame()
-		_manche = CylinderMesh.new()
-		_manche.top_radius = 0.035
-		_manche.bottom_radius = 0.045
-		_manche.height = 2.9
-		_manche.radial_segments = 6
-		_manche.rings = 1
 	pivot = Node3D.new()
 	pivot.position.y = HAUTEUR_FAUX
 	pivot.rotation = Vector3(0.0, ANGLE_ARME, 0.75)
@@ -92,9 +86,24 @@ func _prendre_la_faux() -> void:
 	var faux := Node3D.new()
 	faux.rotation.z = -PI / 2.0
 	pivot.add_child(faux)
-	matiere_lame = _matiere(TEINTE_LAME)
-	_ajouter(faux, _manche, _matiere(TEINTE_MANCHE), Vector3.UP * 1.1)
-	_ajouter(faux, _lame, matiere_lame, Vector3.ZERO)
+	var modele := (load(FICHIER_FAUX) as PackedScene).instantiate() as Node3D
+	modele.position.y = BOUT_DE_BRAS
+	modele.scale = Vector3.ONE * GRANDEUR_FAUX
+	# (Dans le fichier, sa lame est vers -X : ici elle doit regarder devant, vers -Z.)
+	modele.rotation.y = -PI / 2.0
+	faux.add_child(modele)
+	for trouve in modele.find_children("*", "MeshInstance3D", true, false):
+		var forme := trouve as MeshInstance3D
+		forme.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		for i in forme.mesh.get_surface_count():
+			# Ses couleurs à elle, transparentes et sans ombre, comme le reste du fantôme.
+			var copie := forme.get_active_material(i).duplicate() as BaseMaterial3D
+			copie.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			copie.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			copie.disable_receive_shadows = true
+			GardeMateriaux.garder(copie)
+			forme.set_surface_override_material(i, copie)
+			matieres_faux.append(copie)
 
 
 func _ajouter(parent: Node3D, forme: Mesh, materiau: Material, place: Vector3) -> void:
@@ -115,30 +124,10 @@ func changer_l_opacite(part: float) -> void:
 	opacite = part
 	visible = part > 0.01
 	matiere.albedo_color.a = TEINTE.a * part
-	matiere_lame.albedo_color.a = TEINTE_LAME.a * part
+	for matiere_faux in matieres_faux:
+		matiere_faux.albedo_color.a = OPACITE_FAUX * part
 
 
 ## La faux se couche et passe devant lui (0 = armée, 1 = le coup est donné).
 func faucher(part: float) -> void:
 	pivot.rotation = Vector3(0.0, lerpf(ANGLE_ARME, ANGLE_FIN, part), lerpf(0.75, 0.0, part))
-
-
-# Un croissant, au bout du manche, dans le plan Y (manche) / -Z (devant).
-static func _forme_de_la_lame() -> ArrayMesh:
-	var outil := SurfaceTool.new()
-	outil.begin(Mesh.PRIMITIVE_TRIANGLES)
-	outil.set_normal(Vector3.RIGHT)
-	var pointe := Vector2(1.75, 1.75)
-	for i in MORCEAUX:
-		var points: Array[Vector3] = []
-		for bout: int in [i, i + 1]:
-			var part := float(bout) / MORCEAUX
-			for bord: Array in [[Vector2(-0.1, 2.62), Vector2(1.0, 2.95)],
-					[Vector2(-0.1, 2.3), Vector2(0.85, 2.45)]]:
-				var debut := bord[0] as Vector2
-				var milieu := bord[1] as Vector2
-				var point := debut.lerp(milieu, part).lerp(milieu.lerp(pointe, part), part)
-				points.append(Vector3(0.0, point.y, -point.x))
-		for rang: int in [0, 1, 3, 0, 3, 2]:
-			outil.add_vertex(points[rang])
-	return outil.commit()

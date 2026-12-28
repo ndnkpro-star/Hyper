@@ -86,7 +86,7 @@ func habiller(porte: PorteMonde) -> void:
 	porte_monde = porte
 	add_child(porte)
 	halo.visible = false
-	etiquette.position.y = PorteMonde.HAUTEUR_TEXTE
+	etiquette.position.y = porte.hauteur_texte
 	_montrer_allumage(1.0 if actif else 0.0)
 
 

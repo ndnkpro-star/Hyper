@@ -20,11 +20,6 @@ const GROUPE_FRAPPABLES: StringName = &"frappables_au_sol"
 # Les flammes de la frappe (les mêmes que l'impact de la boule de feu).
 const SCENE_IMPACT: PackedScene = preload("res://acteurs/effets/sorts/impact_feu.tscn")
 
-# Les formes des disques, PARTAGÉES par toutes les frappes de même rayon (étape 268 : en
-# fabriquer deux nouvelles à chaque frappe ralentissait le jeu quand il en tombe beaucoup,
-# comme la traînée de flammes de la Dame aux Cierges). Clé : le rayon (au centimètre).
-static var _formes_disques: Dictionary = {}
-
 ## La frappe contre le joueur et ses alliés (ses dégâts, ses éléments).
 var attaque: Attaque = null
 ## L'ennemi qui l'a lancée (null : personne, ou il a déjà disparu).
@@ -49,8 +44,8 @@ var scene_impact: PackedScene = SCENE_IMPACT
 
 var temps: float = 0.0
 var a_frappe: bool = false
-var materiau_disque := StandardMaterial3D.new()
-var materiau_remplissage := StandardMaterial3D.new()
+var materiau_disque := MateriauZone.new()
+var materiau_remplissage := MateriauZone.new()
 var disque: MeshInstance3D = null
 var remplissage: MeshInstance3D = null
 
@@ -58,10 +53,11 @@ var remplissage: MeshInstance3D = null
 func _ready() -> void:
 	if source != null:
 		add_to_group(Ennemi.GROUPE_EFFETS)
-	for materiau: StandardMaterial3D in [materiau_disque, materiau_remplissage]:
-		materiau.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		materiau.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	materiau_disque.albedo_color = Color(couleur.darkened(0.2), 0.3)
+	for materiau: MateriauZone in [materiau_disque, materiau_remplissage]:
+		materiau.part(rayon)
+	materiau_disque.pleine = 0.3
+	materiau_remplissage.remplissage = true
+	materiau_disque.albedo_color = Color(couleur, 0.3)
 	materiau_remplissage.albedo_color = Color(couleur, 0.5)
 	disque = _creer_disque(0.03, materiau_disque)
 	remplissage = _creer_disque(0.05, materiau_remplissage)
@@ -130,6 +126,7 @@ func _pendant_l_effacement(_fin: float) -> void:
 func _frapper() -> void:
 	a_frappe = true
 	materiau_remplissage.albedo_color = Color(couleur.lightened(0.5), 0.85)
+	materiau_remplissage.eclat = 1.0
 	if secousse:
 		Ressenti.quand_explosion()
 	if scene_impact != null:
@@ -171,17 +168,8 @@ func _sens_vers(cible: Node3D) -> Vector3:
 
 
 func _creer_disque(hauteur: float, materiau: Material) -> MeshInstance3D:
-	var cle := snappedf(rayon, 0.01)
-	var forme := _formes_disques.get(cle) as CylinderMesh
-	if forme == null:
-		forme = CylinderMesh.new()
-		forme.top_radius = cle
-		forme.bottom_radius = cle
-		forme.height = 0.01
-		# Un disque plat : 32 côtés suffisent (64 par défaut), et un seul anneau.
-		forme.radial_segments = 32
-		forme.rings = 1
-		_formes_disques[cle] = forme
+	# (Une plaque de deux triangles, partagée : c'est la matière qui dessine le disque.)
+	var forme := (materiau as MateriauZone).plaque()
 	var maillage := MeshInstance3D.new()
 	maillage.mesh = forme
 	maillage.material_override = materiau

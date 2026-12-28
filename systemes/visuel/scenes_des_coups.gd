@@ -121,7 +121,7 @@ const FICHES: Dictionary = {
 	},
 	# --- Taijutsu ---
 	"Balayage lunaire": {
-		"ecart": 1.6, "coups": [0.2], "traces": [[0.1, "trace_vrille", 1.8, 0.4, 84.0, 0.0]],
+		"ecart": 1.6, "coups": [0.2], "effets": [[0.0, "balayage", 1.0, "heros"]],
 	},
 	"Retourné acrobatique": {
 		"ecart": 1.9, "tours": [[0.22, 0.36, -1.0]], "heros": [[0.22, 0.36, 0.3, 0.0, 0.7]],
@@ -180,9 +180,9 @@ const FICHES: Dictionary = {
 	"Poursuite lunaire": {
 		"ecart": 1.8, "avant": 0.55, "coups": [0.3], "cible": [[0.3, "revient", 1.6]],
 		"saute_a": [[0.08, 1.2, -1]], "effets": [
-			[0.06, "fumee_substitution", 1.0, "heros"], [0.1, "lancer_sort", 1.4, "heros"],
+			[0.06, "etoiles_depart", 1.0, "heros"], [0.1, "etoiles_arrivee", 1.0, "heros"],
+			[0.1, "balayage", 1.0, "heros"],
 		],
-		"traces": [[0.2, "trace_vrille", 1.8, 0.4, 84.0, 0.0]],
 	},
 	"Marque de rappel": {
 		"sans_cible": true, "heros": [[0.4, 1.1, 3.4, 0.0, 0.0]], "saute_a": [[1.5, 0.0, 1]],

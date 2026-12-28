@@ -50,6 +50,7 @@ func _ready() -> void:
 func _creer_disque(hauteur: float, materiau: Material) -> MeshInstance3D:
 	var disque_pose := super(hauteur, materiau)
 	if en_croix:
+		(materiau as MateriauZone).croix(largeur, rayon, PI / 4.0)
 		disque_pose.mesh = _forme(0.01, 1.0)
 	return disque_pose
 

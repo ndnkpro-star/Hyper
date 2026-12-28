@@ -215,7 +215,7 @@ func _mettre_a_jour_visuel() -> void:
 			and annonce_glissade != null:
 		var duree := maxf(attaque_glissade.duree_preparation, 0.01)
 		var avancement := clampf(temps_dans_etat / duree, 0.0, 1.0)
-		visuel_arc.montrer(annonce_glissade, 0.1 + 0.3 * avancement, true)
+		visuel_arc.montrer(annonce_glissade, 0.2 + 0.25 * avancement, true, 1.0, avancement)
 
 
 # La glissade : il se jette sur le ventre à la fin de sa préparation (« Charge »), puis glisse

@@ -65,6 +65,7 @@ func annuler() -> void:
 
 
 func _creer_disque(hauteur: float, materiau: Material) -> MeshInstance3D:
+	(materiau as MateriauZone).rectangle(moitie.size.y, moitie.size.x).tournee(-PI / 2.0)
 	var forme := PlaneMesh.new()
 	forme.size = moitie.size
 	forme.center_offset = Vector3(moitie.size.x / 2.0, 0.0, 0.0)

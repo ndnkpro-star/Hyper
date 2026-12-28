@@ -32,6 +32,13 @@ const LUEURS: Dictionary = {
 	"mur_rideau": Color(1.0, 0.86, 0.3), "cage_fauve": Color(0.6, 1.0, 0.45),
 	"boite_surprise": LUEUR_CLOWN, "masque_clown": LUEUR_CLOWN, "porte_cirque": LUEUR_CLOWN,
 	"clown_geant": LUEUR_CLOWN,
+	# Les portes des boss (portes_boss.glb).
+	"porte_boss_ruines": Color(1.0, 0.8, 0.28), "porte_echo_ruines": Color(0.45, 1.0, 0.7),
+	"porte_loup_garou": Color(0.5, 0.93, 1.0), "porte_vampire": Color(1.0, 0.2, 0.17),
+	"porte_dame_cierges": Color(1.0, 0.78, 0.3), "porte_veuve_minuit": LUEUR_CADRAN,
+	"porte_veuve_minuit_b": Color(1.0, 0.22, 0.17),
+	"porte_marche_noir_boss": Color(0.82, 0.5, 1.0), "porte_dernier_acte": Color(1.0, 0.88, 0.5),
+	"porte_gambit": Color(1.0, 0.8, 0.25),
 }
 
 static var _faites: Dictionary = {}

@@ -4,10 +4,10 @@
 
 [resource]
 script = ExtResource("1_script")
-part_par_ennemi = 0.01
-part_par_boss = 0.05
+part_par_ennemi = 0.02
+part_par_boss = 0.1
 prix = 100
 nom = "Cendre de grâce"
-description = "Chaque ennemi tué par ta spéciale : +1 % de dégâts pour ta spéciale jusqu'à la fin de la partie (+5 % pour un boss, rien pour une invocation)."
+description = "Chaque ennemi tué par ta spéciale : +2 % de dégâts pour ta spéciale jusqu'à la fin de la partie (+10 % pour un boss, rien pour une invocation)."
 couleur = Color(0.95, 0.88, 0.65, 1)
 icone = "⚱"

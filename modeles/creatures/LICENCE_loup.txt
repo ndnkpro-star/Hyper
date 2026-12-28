@@ -1,5 +1,6 @@
-Loup des glaces, loup alpha (loup.glb, loup_*_texture.png)
-==========================================================
+Loup des glaces, loup alpha, molosse de lave (loup.glb, loup_rayures.glb, loup_alpha_rayures.glb,
+loup_*_texture.png)
+=================================================================================================
 
 D'après le modèle « Fox » des exemples glTF de Khronos (glTF-Sample-Assets) :
 https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox
@@ -11,3 +12,7 @@ https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox
 
 Modifications pour Hyper (outils/modeles/preparer_creatures.py) : mis en mètres, texture
 repeinte (loup des glaces, loup alpha), animations Survey, Walk et Run gardées.
+
+loup_rayures.glb et loup_alpha_rayures.glb (28/12/2026, étape 599) : le corps et la texture sont
+faits dans notre atelier 3D ; le squelette et les animations (Survey, Walk, Run) sont ceux de
+loup.glb ci-dessus, inchangés, sous la même licence CC BY 4.0.

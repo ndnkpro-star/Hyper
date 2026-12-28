@@ -1,7 +1,7 @@
 # objet_cendre.gd
 # Objet NEUTRE « Cendre de grâce » (étape 552, demande du 25/12/2026) : chaque ennemi TUÉ PAR LA
 # SPÉCIALE de l'arme augmente les dégâts de la spéciale jusqu'à la fin de la partie :
-# - ennemi normal : + « part_par_ennemi » (1 %) ; boss et mini-boss : + « part_par_boss » (5 %) ;
+# - ennemi normal : + « part_par_ennemi » (2 %) ; boss et mini-boss : + « part_par_boss » (10 %) ;
 # - créature invoquée (groupe « invocations ») : rien.
 # Comme « La buveuse » (objet_buveuse.gd), mais pour la spéciale au lieu du sort. Le total est noté
 # sur le joueur (il repart de 0 à chaque partie).
@@ -16,9 +16,9 @@ const META_COMPTE: StringName = &"cendre_compte"
 const META_SPECIALE: StringName = &"cendre_speciale"
 
 ## Dégâts de la spéciale en plus par ennemi (0,01 = + 1 %).
-@export var part_par_ennemi: float = 0.01
+@export var part_par_ennemi: float = 0.02
 ## Dégâts de la spéciale en plus par boss (0,05 = + 5 %).
-@export var part_par_boss: float = 0.05
+@export var part_par_boss: float = 0.1
 
 
 # Ce que la cendre a déjà gagné : 0,07 = + 7 % de dégâts pour la spéciale.

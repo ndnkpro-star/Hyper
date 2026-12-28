@@ -25,8 +25,8 @@ var couleur: Color = Color(0.55, 0.2, 0.8)
 
 var temps: float = 0.0
 var a_explose: bool = false
-var materiau_disque := StandardMaterial3D.new()
-var materiau_remplissage := StandardMaterial3D.new()
+var materiau_disque := MateriauZone.new()
+var materiau_remplissage := MateriauZone.new()
 var remplissage: MeshInstance3D = null
 var disque: MeshInstance3D = null
 
@@ -34,10 +34,11 @@ var disque: MeshInstance3D = null
 func _ready() -> void:
 	# Elle disparaît si celui qui l'a posée meurt (voir Ennemi._effacer_ses_effets).
 	add_to_group(Ennemi.GROUPE_EFFETS)
-	for materiau: StandardMaterial3D in [materiau_disque, materiau_remplissage]:
-		materiau.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		materiau.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	materiau_disque.albedo_color = Color(couleur.darkened(0.3), 0.35)
+	for materiau: MateriauZone in [materiau_disque, materiau_remplissage]:
+		materiau.part(rayon)
+	materiau_disque.pleine = 0.35
+	materiau_remplissage.remplissage = true
+	materiau_disque.albedo_color = Color(couleur, 0.35)
 	materiau_remplissage.albedo_color = Color(couleur.lightened(0.2), 0.55)
 	disque = _creer_disque(rayon, 0.02, materiau_disque)
 	remplissage = _creer_disque(rayon, 0.04, materiau_remplissage)
@@ -68,6 +69,7 @@ func _physics_process(delta: float) -> void:
 func _exploser(joueur: Joueur) -> void:
 	a_explose = true
 	materiau_remplissage.albedo_color = Color(couleur.lightened(0.5), 0.8)
+	materiau_remplissage.eclat = 1.0
 	Ressenti.quand_explosion()
 	if joueur == null or attaque == null or not _contient(joueur.global_position):
 		return

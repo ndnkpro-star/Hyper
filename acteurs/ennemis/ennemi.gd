@@ -194,6 +194,7 @@ func _ready() -> void:
 		modele_anime.montrer_objets("")
 	Elite.habiller(self)  # Un ennemi d'élite (étape 248) : plus grand, doré.
 	BarreVieEnnemi.ajouter(self)  # Petite barre de vie au-dessus de lui (étape 325).
+	MalusElementaires.poser(self)  # Flammes, arcs, gouttes, vent sur son corps (étape 598).
 	# On « branche » le signal « mort » des points de vie sur notre fonction _mourir.
 	points_de_vie.mort.connect(_mourir)
 	if duree_apparition > 0.0:
@@ -920,7 +921,7 @@ func _mettre_a_jour_visuel() -> void:
 		var duree := maxf(attaque_en_cours.duree_preparation, 0.01)
 		var avancement := clampf(temps_dans_etat / duree, 0.0, 1.0)
 		couleur_affichee = couleur.lerp(COULEUR_ALERTE, avancement)
-		visuel_arc.montrer(attaque_en_cours, 0.1 + 0.3 * avancement, true)
+		visuel_arc.montrer(attaque_en_cours, 0.2 + 0.25 * avancement, true, 1.0, avancement)
 	elif etat == Etat.ACTIVE:
 		visuel_arc.montrer(attaque_en_cours, 0.6)
 	else:
@@ -968,7 +969,7 @@ func _animer_modele(teinte: Color) -> void:
 		var duree := maxf(attaque_en_cours.duree_preparation, 0.01)
 		voile = Color(COULEUR_ALERTE, 0.6 * clampf(temps_dans_etat / duree, 0.0, 1.0))
 	if teinte.a > 0.0 and voile.a < 0.35:
-		voile = Color(teinte, 0.35)
+		voile = MalusElementaires.voile_de(self, Color(teinte, 0.35))
 	if temps_flash > 0.0:
 		voile = Color(1.0, 1.0, 1.0, 0.7)
 	modele_anime.voiler(voile)

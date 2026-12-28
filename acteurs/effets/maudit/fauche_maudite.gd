@@ -36,7 +36,6 @@ func appliquer_reglages_coop(reglages: Dictionary) -> void:
 func _ready() -> void:
 	rotation.y = angle
 	super()
-	materiau_disque.albedo_color = Color(0.1, 0.0, 0.16, 0.5)
 	fantome = FantomeMaudit.creer(get_parent(), _le_maudit(), largeur / 1.8)
 	fantome.placer(global_position, angle)
 
@@ -74,6 +73,7 @@ func _creer_disque(hauteur: float, materiau: Material) -> MeshInstance3D:
 		outil.append_from(boite, 0,
 			Transform3D(Basis.IDENTITY, Vector3(0.0, 0.0, -longueur / 2.0)))
 		_formes_couloir[cle] = outil.commit()
+	(materiau as MateriauZone).rectangle(largeur, longueur)
 	pose.mesh = _formes_couloir[cle] as Mesh
 	pose.position.y = hauteur + 0.03
 	return pose

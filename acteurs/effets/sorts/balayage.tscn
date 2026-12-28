@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://eq8qytvkkdgw"]
+
+[ext_resource type="Script" uid="uid://bxk1yeep7g6ve" path="res://acteurs/effets/effet_atelier.gd" id="1_effet"]
+
+[node name="Balayage" type="Node3D"]
+script = ExtResource("1_effet")
+fichier = "res://modeles/effets/sorts/balayage.glb"
+animation = "Balaye"
+duree = 0.6
+avec_onde = false

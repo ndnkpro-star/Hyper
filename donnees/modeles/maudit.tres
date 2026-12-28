@@ -6,7 +6,8 @@
 script = ExtResource("1_script")
 fichier = "res://modeles/kaykit/mage.glb"
 echelle = 1.27
-objets_caches = PackedStringArray("Spellbook", "Spellbook_open", "1H_Wand")
+objets_caches = PackedStringArray("Spellbook", "Spellbook_open", "1H_Wand", "2H_Staff")
+objet_main_droite = "res://modeles/creatures/faux_en_main.tscn"
 anim_invocation = "Spellcast_Long"
 anim_taille = "Spellcast_Shoot"
 anim_balayage = "Spellcast_Shoot"

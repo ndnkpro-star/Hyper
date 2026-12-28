@@ -20,6 +20,9 @@ const LEVEE_GRILLE: float = 2.3
 const HAUT_GRILLE: float = 3.3
 const TAILLE_VOILE := Vector2(1.75, 2.55)
 
+## Où l'on écrit le nom de la salle (au-dessus de la porte), et d'où elle sort du sol (m).
+var hauteur_texte: float = HAUTEUR_TEXTE
+var profondeur: float = PROFONDEUR
 var grille: Node3D = null
 var hauteur_grille: float = 0.0
 # Le haut de la grille quand elle est baissée (m).
@@ -27,16 +30,32 @@ var sommet_grille: float = HAUT_GRILLE
 var voile := ShaderMaterial.new()
 
 
-## La porte de ce monde, ou null s'il n'en a pas (le portail garde alors son simple halo).
-static func creer(decor: DecorMonde, couleur: Color) -> PorteMonde:
-	if decor == null or decor.porte.is_empty():
+## La porte de la salle d'un boss : chaque boss a la sienne (portes_boss.glb), appelée « porte_ »
+## + le nom de sa scène. Certains en ont deux (« _b »).
+static func du_boss(boss: PackedScene) -> String:
+	if boss == null:
+		return ""
+	var nom := "porte_" + boss.resource_path.get_file().get_basename()
+	return nom + "_b" if nom == "porte_veuve_minuit" and randf() < 0.5 else nom
+
+
+## La porte de ce monde (ou « piece », la porte d'un boss), ou null s'il n'en a pas (le portail
+## garde alors son simple halo).
+static func creer(decor: DecorMonde, couleur: Color, piece: String = "") -> PorteMonde:
+	if decor == null or (decor.porte.is_empty() and piece.is_empty()):
 		return null
-	var modele := ConstructeurDecor.new(decor, null).monter(decor.porte)
+	var constructeur := ConstructeurDecor.new(decor, null)
+	var modele := constructeur.monter(piece) if not piece.is_empty() else null
+	var boite := constructeur.boite_de(piece) if modele != null else AABB()
+	if modele == null:
+		modele = constructeur.monter(decor.porte)
 	if modele == null:
 		return null
 	var porte := PorteMonde.new()
 	porte.name = "PorteMonde"
 	porte.add_child(modele)
+	porte.hauteur_texte = maxf(HAUTEUR_TEXTE, boite.end.y + 0.8)
+	porte.profondeur = maxf(PROFONDEUR, boite.end.y + 0.2)
 	porte.grille = modele.get_node_or_null(^"Grille") as Node3D
 	if porte.grille != null:
 		porte.hauteur_grille = porte.grille.position.y
@@ -48,7 +67,7 @@ static func creer(decor: DecorMonde, couleur: Color) -> PorteMonde:
 
 
 func _ready() -> void:
-	position = Vector3(0.0, -PROFONDEUR, -RECUL)
+	position = Vector3(0.0, -profondeur, -RECUL)
 	var montee := create_tween()
 	montee.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	montee.tween_property(self, ^"position:y", 0.0, DUREE_MONTEE)

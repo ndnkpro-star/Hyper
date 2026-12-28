@@ -1,15 +1,24 @@
 # zone_element.gd
 # Une zone au sol qui pose un élément sur les ennemis qui s'y trouvent
 # (ex. la traînée de feu des Bottes de braise), puis disparaît.
+# Étape 597 : une zone de FEU montre un vrai feu, fait dans l'atelier 3D (« modele_feu ») : il
+# naît, brûle, puis s'éteint pendant sa dernière demi-seconde. Les autres zones (et les feux en
+# trop, voir FEUX_MAX) gardent le disque de couleur.
 class_name ZoneElement
 extends Area3D
 
 # Toutes les zones sont dans ce groupe (pour savoir si le joueur se tient dans une zone de feu).
 const GROUPE: StringName = &"zones_element"
+## Au plus tant de feux de l'atelier à la fois (au-delà, le simple disque : le jeu reste fluide).
+const FEUX_MAX: int = 26
+## Le temps (s) que met une zone à s'éteindre.
+const DUREE_FIN: float = 0.5
 
 # Vrai pendant qu'une zone pose son élément (étape 255) : la Sangsue ne soigne pas ces malus-là
 # (posés par un effet au sol, pas par un coup).
 static var pose_en_cours: bool = false
+# Combien de feux de l'atelier brûlent en ce moment.
+static var _feux: int = 0
 
 ## Durée de vie de la zone, en secondes.
 @export var duree: float = 2.0
@@ -18,6 +27,10 @@ static var pose_en_cours: bool = false
 @export var intervalle: float = 0.5
 ## Temps (s) entre deux « le joueur est dans la zone » (objets : l'Écaille de dragon soigne).
 @export var intervalle_joueur: float = 0.5
+## Le feu de l'atelier 3D, si l'élément est le Feu (vide : le disque de couleur), et le rayon (m)
+## pour lequel il est dessiné.
+@export_file("*.glb") var modele_feu: String = ""
+@export var rayon_du_feu: float = 0.8
 
 # Réglés par celui qui crée la zone, avant de l'ajouter.
 var element: Element
@@ -27,6 +40,9 @@ var temps_restant: float = 0.0
 var temps_avant_effet: float = 0.0
 var temps_avant_joueur: float = 0.0
 var materiau := StandardMaterial3D.new()
+# Les feux de l'atelier de cette zone, et s'ils sont en train de s'éteindre.
+var feux: Array[ModeleEffet] = []
+var s_eteint: bool = false
 
 @onready var forme: MeshInstance3D = $Forme
 @onready var collision: CollisionShape3D = $Collision
@@ -41,6 +57,40 @@ func _ready() -> void:
 	var couleur := element.couleur if element != null else Color.WHITE
 	materiau.albedo_color = Color(couleur, 0.45)
 	forme.material_override = materiau
+	if not modele_feu.is_empty() and element != null and _est_du_feu(element):
+		_poser_les_feux()
+
+
+func _exit_tree() -> void:
+	_feux -= feux.size()
+	feux.clear()
+
+
+static func _est_du_feu(quoi: Element) -> bool:
+	return quoi.resource_path.get_file() == "feu.tres"
+
+
+# Le feu de cette zone, à la place du disque (une traînée en pose plusieurs).
+func _poser_les_feux() -> void:
+	if _poser_un_feu(Vector3.ZERO, rayon()):
+		forme.visible = false
+
+
+# Un feu de l'atelier, à cet endroit de la zone, de ce rayon (m). Faux : il y en a déjà trop.
+func _poser_un_feu(place: Vector3, grand: float) -> bool:
+	if _feux >= FEUX_MAX:
+		return false
+	var feu := ModeleEffet.creer(self, modele_feu)
+	if feu == null:
+		return false
+	_feux += 1
+	feux.append(feu)
+	feu.position = place
+	# Tourné au hasard : deux feux côte à côte ne se ressemblent pas.
+	feu.rotation.y = randf() * TAU
+	feu.scale = Vector3.ONE * grand / maxf(rayon_du_feu, 0.1)
+	feu.enchainer("Naissance", "Brule")
+	return true
 
 
 func _physics_process(delta: float) -> void:
@@ -55,7 +105,11 @@ func _physics_process(delta: float) -> void:
 		temps_avant_joueur = intervalle_joueur
 		_prevenir_le_joueur()
 	# La zone pâlit pendant sa dernière demi-seconde.
-	materiau.albedo_color.a = 0.45 * clampf(temps_restant / 0.5, 0.0, 1.0)
+	materiau.albedo_color.a = 0.45 * clampf(temps_restant / DUREE_FIN, 0.0, 1.0)
+	if temps_restant <= DUREE_FIN and not s_eteint:
+		s_eteint = true
+		for feu in feux:
+			feu.jouer("Fin", DUREE_FIN)
 	if temps_restant <= 0.0:
 		queue_free()
 

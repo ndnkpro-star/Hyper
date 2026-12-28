@@ -82,6 +82,12 @@ func lance_les_tirs() -> bool:
 	return false
 
 
+# Vrai : la technique dessine elle-même la trace du coup (une lame, un croissant de lune) ; la zone
+# du coup, au sol, se fait alors discrète.
+func dessine_sa_trace() -> bool:
+	return false
+
+
 # Le modèle du héros est soulevé d'autant de mètres (un bond, un coup sauté...). 0 = au sol.
 func hauteur_du_heros() -> float:
 	return 0.0

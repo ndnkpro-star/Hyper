@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://driqkd883taut"]
+
+[ext_resource type="Script" uid="uid://b6s446a3cmuit" path="res://acteurs/joueur/taijutsu/technique_balayage.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://eq8qytvkkdgw" path="res://acteurs/effets/sorts/balayage.tscn" id="2_croissant"]
+
+[node name="Balayage" type="Node3D"]
+script = ExtResource("1_script")
+scene_croissant = ExtResource("2_croissant")

@@ -130,6 +130,8 @@ var evenement_actuel: EvenementSalle = null
 # Les types de salle derrière les portes de la salle actuelle, et ces portes (pour les
 # rouvrir après M le Maudit).
 var types_portes: Array[TypeSalle] = []
+# Le boss tiré pour la prochaine salle : sa porte est à son image. null : pas encore tiré.
+var boss_tire: PackedScene = null
 var portes: Array[Portail] = []
 # M le Maudit a-t-il déjà eu sa chance dans cette salle ? Et M lui-même (null sinon).
 var maudit_tente: bool = false
@@ -213,6 +215,7 @@ func _entrer_dans_monde(index: int) -> void:
 		monde.ambiance.appliquer(environnement, soleil, vignette)
 	elif vignette != null:
 		vignette.regler(Color.BLACK, 0.0)
+	ConstructeurDecor.preparer_les_portes()
 	# Au tout début de la partie, on passe d'abord par l'antichambre (Para et Doxe).
 	if index == 0 and type_antichambre != null:
 		_entrer_dans_salle(type_antichambre)
@@ -339,6 +342,8 @@ func _entrer_dans_salle(type: TypeSalle) -> void:
 	salle_actuelle = plan.instantiate() as Salle
 	salle_actuelle.type = type
 	salle_actuelle.salle_du_boss = type == monde.type_boss
+	salle_actuelle.boss_impose = boss_tire if salle_actuelle.salle_du_boss else null
+	boss_tire = null
 	salles_parfaites.commencer(salle_actuelle, joueur)
 	# Les ennemis des mondes suivants sont plus solides, et la difficulté monte à chaque salle
 	# traversée : plus de PV, des vagues plus nombreuses (pas chez les boss), et des coups un peu
@@ -505,6 +510,8 @@ func _ouvrir_les_portes_suivantes() -> void:
 		_afficher("Salle terminée ! Repose-toi avant le boss : %s." % type_avant_boss.nom)
 	elif fin_du_monde and monde.type_boss != null:
 		types.append(monde.type_boss)
+		var possibles := monde.type_boss.ennemis
+		boss_tire = possibles[hasard.randi_range(0, possibles.size() - 1)]
 		_afficher("Salle terminée ! %s t'attend." % monde.type_boss.nom)
 	elif not fin_du_monde:
 		types = _tirer_types(2)
@@ -619,7 +626,12 @@ func ouvrir_portes() -> void:
 		porte.delai_activation = 1.0
 		salle_actuelle.add_child(porte)
 		porte.global_position = positions[i]
-		porte.habiller(PorteMonde.creer(monde.decor, porte.couleur))
+		var piece := ""
+		if types[i] == monde.type_boss:
+			# La seule porte de la salle, et la plus grande : au milieu du mur.
+			porte.global_position.x = 0.0
+			piece = PorteMonde.du_boss(boss_tire)
+		porte.habiller(PorteMonde.creer(monde.decor, porte.couleur, piece))
 		# bind() : chaque porte sait vers quel type de salle elle mène.
 		porte.franchi.connect(_quand_porte_franchie.bind(types[i]))
 		portes.append(porte)

@@ -661,6 +661,8 @@ func _creer_modele() -> void:
 	combat.attaque_lancee.connect(_quand_attaque_lancee)
 	lanceur_sort.sort_lance.connect(_quand_sort_lance)
 	Options.tenue_changee.connect(_changer_de_tenue)
+	# L'élément d'un coup s'enroule autour de la lame, du poing ou du pied (étape 598).
+	CoupsElementaires.poser(self)
 
 
 # Une autre tenue vient d'être choisie (chez Zango) : on refait le modèle 3D avec sa fiche.

@@ -86,6 +86,16 @@ static func tout(photographe: Node) -> void:
 		await EssaiEnergie.tout(photographe)
 		PhotosRessenti.ecrire_tout()
 		return
+	# « --livraison » et « --portes a / b » : les huit livraisons du 28/12/2026 (étapes 595 à 600).
+	var mots := OS.get_cmdline_user_args()
+	if mots.has("--livraison"):
+		await EssaiLivraison.tout(photographe)
+		PhotosRessenti.ecrire_tout()
+		return
+	if mots.has("--portes"):
+		await EssaiLivraison.les_portes(photographe, mots[mots.find("--portes") + 1])
+		PhotosRessenti.ecrire_tout()
+		return
 	# « --reglages --lotus » : le lot du 25/12/2026 (étapes 551 à 555).
 	if OS.get_cmdline_user_args().has("--lotus"):
 		await EssaiLotus.tout(photographe)

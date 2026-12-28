@@ -69,8 +69,10 @@ func _creer_disque(hauteur: float, materiau: Material) -> MeshInstance3D:
 	# Un peu plus haut que les dalles du damier et que le dessin du plateau penché.
 	pose.position.y = hauteur + 0.03
 	if zone == Zone.CROIX:
+		(materiau as MateriauZone).croix(largeur, rayon)
 		pose.mesh = _forme_de_croix()
 	elif zone == Zone.COULOIR:
+		(materiau as MateriauZone).rectangle(largeur, rayon)
 		pose.mesh = _forme_de_couloir()
 	return pose
 

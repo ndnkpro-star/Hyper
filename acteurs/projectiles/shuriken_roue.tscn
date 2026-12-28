@@ -3,67 +3,10 @@
 [ext_resource type="Script" uid="uid://dedck3pq4gdj0" path="res://acteurs/projectiles/shuriken_roue.gd" id="1_script"]
 [ext_resource type="Resource" uid="uid://d0wbo8wvte246" path="res://donnees/statuts/en_l_air.tres" id="2_statut"]
 [ext_resource type="PackedScene" uid="uid://ctgv2edbxhfll" path="res://acteurs/effets/sorts/lancer_sort.tscn" id="3_eclat"]
+[ext_resource type="Script" path="res://acteurs/projectiles/forme_roue.gd" id="4_forme"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_zone"]
 radius = 0.95
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_acier"]
-diffuse_mode = 3
-specular_mode = 2
-albedo_color = Color(0.62, 0.7, 0.86, 1)
-roughness = 0.45
-emission_enabled = true
-emission = Color(0.45, 0.65, 1, 1)
-emission_energy_multiplier = 0.5
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_moyeu"]
-diffuse_mode = 3
-specular_mode = 2
-albedo_color = Color(0.2, 0.2, 0.3, 1)
-roughness = 0.45
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trou"]
-diffuse_mode = 3
-specular_mode = 2
-albedo_color = Color(0.05, 0.05, 0.07, 1)
-roughness = 0.45
-
-[sub_resource type="PrismMesh" id="PrismMesh_lame"]
-material = SubResource("StandardMaterial3D_acier")
-left_to_right = 0.2
-size = Vector3(0.435, 0.696, 0.1015)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_moyeu"]
-material = SubResource("StandardMaterial3D_moyeu")
-top_radius = 0.2175
-bottom_radius = 0.2175
-height = 0.145
-radial_segments = 12
-rings = 1
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_trou"]
-material = SubResource("StandardMaterial3D_trou")
-top_radius = 0.087
-bottom_radius = 0.087
-height = 0.1624
-radial_segments = 8
-rings = 1
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_anneau"]
-diffuse_mode = 3
-specular_mode = 2
-albedo_color = Color(0.85, 0.15, 0.15, 1)
-roughness = 0.45
-emission_enabled = true
-emission = Color(0.85, 0.15, 0.15, 1)
-emission_energy_multiplier = 0.8
-
-[sub_resource type="TorusMesh" id="TorusMesh_anneau"]
-material = SubResource("StandardMaterial3D_anneau")
-inner_radius = 0.2175
-outer_radius = 0.29
-rings = 16
-ring_segments = 6
 
 [sub_resource type="Gradient" id="Gradient_rond"]
 offsets = PackedFloat32Array(0, 0.35, 1)
@@ -110,40 +53,8 @@ scene_impact = ExtResource("3_eclat")
 shape = SubResource("SphereShape3D_zone")
 
 [node name="Forme" type="Node3D" parent="."]
-transform = Transform3D(0, -1.254, 0, 1.254, 0, 0, 0, 0, 1.254, 0, 0, 0)
-
-[node name="Lame1" type="MeshInstance3D" parent="Forme"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.4495)
-cast_shadow = 0
-mesh = SubResource("PrismMesh_lame")
-
-[node name="Lame2" type="MeshInstance3D" parent="Forme"]
-transform = Transform3D(0, -1, 0, 0, 0, 1, -1, 0, 0, -0.4495, 0, 0)
-cast_shadow = 0
-mesh = SubResource("PrismMesh_lame")
-
-[node name="Lame3" type="MeshInstance3D" parent="Forme"]
-transform = Transform3D(-1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0.4495)
-cast_shadow = 0
-mesh = SubResource("PrismMesh_lame")
-
-[node name="Lame4" type="MeshInstance3D" parent="Forme"]
-transform = Transform3D(0, 1, 0, 0, 0, 1, 1, 0, 0, 0.4495, 0, 0)
-cast_shadow = 0
-mesh = SubResource("PrismMesh_lame")
-
-[node name="Moyeu" type="MeshInstance3D" parent="Forme"]
-cast_shadow = 0
-mesh = SubResource("CylinderMesh_moyeu")
-
-[node name="Trou" type="MeshInstance3D" parent="Forme"]
-cast_shadow = 0
-mesh = SubResource("CylinderMesh_trou")
-
-[node name="Anneau" type="MeshInstance3D" parent="Forme"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.029, 0)
-cast_shadow = 0
-mesh = SubResource("TorusMesh_anneau")
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("4_forme")
 
 [node name="Trainee" type="CPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.95, 0.1)
