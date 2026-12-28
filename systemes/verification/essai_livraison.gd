@@ -72,6 +72,7 @@ static func les_portes(photographe: Node, moitie: String) -> void:
 		await photographe._attendre_la_salle()
 		for boss in partie.monde.type_boss.ennemis:
 			await _une_porte(photographe, monde, boss)
+		PhotosRessenti.ecrire_tout()
 
 
 # Le Repos des Danaïdes, la porte de ce boss, puis la salle derrière : c'est bien lui.
@@ -108,6 +109,8 @@ static func _une_porte(photographe: Node, monde: String, boss: PackedScene) -> v
 			break
 	print("ESSAI porte, ", monde, " : ", nom, ", porte en ", lieu.snappedf(0.1),
 		", texte à %.1f m ; derrière : %s" % [haut, trouve])
+	# (En attente : sans ennemi, la salle se croirait gagnée et le choix de cartes figerait l'essai.)
+	partie.salle_actuelle.en_attente = true
 	photographe.get_tree().call_group(&"ennemis", "queue_free")
 	await photographe._images(3)
 
