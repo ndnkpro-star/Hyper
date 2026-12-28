@@ -110,7 +110,7 @@ const FICHES: Dictionary = {
 	},
 	"Kunai explosif": {"ecart": 5.0, "explosion": 2.5},
 	"Piège à kunai": {
-		"ecart": 4.6, "heros": [[0.3, 0.7, -1.2, 0.0, 0.0]],
+		"ecart": 4.6, "heros": [[0.3, 0.75, -2.6, 0.0, 0.35]],
 		"pose": [0.15, "piege_kunai", "depart", 1.45],
 		"cible": [[0.55, "marche", -4.2], [1.6, "recule", 1.0]], "coups": [1.6], "explosion": 2.2,
 	},
@@ -134,7 +134,7 @@ const FICHES: Dictionary = {
 	"Pied volant": {
 		"ecart": 5.0, "coups": [0.42],
 		"heros": [[0.1, 0.43, 3.8, 0.0, 0.7], [0.43, 0.68, -1.4, 0.0, 0.45]],
-		"effets": [[0.42, "impact_etoile", 1.0, "cible"]],
+		"effets": [[0.42, "impact_etoile", 0.6, "cible"]],
 	},
 	"Rush": {
 		"ecart": 5.6, "heros": [[0.06, 0.46, 4.0, 0.0, 0.0], [0.46, 0.64, 0.5, 0.0, 0.35]],

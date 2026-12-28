@@ -27,7 +27,7 @@ const PENCHE_CAMERA: float = 0.27
 ## Ce que la caméra laisse de libre à gauche et à droite des deux personnages (m).
 const MARGE_COTES: float = 1.5
 ## La taille d'un personnage, casque compris, avec un peu d'air (m).
-const TAILLE: float = 2.45
+const TAILLE: float = 2.6
 ## La caméra voit venir les sauts et les courses du héros (s).
 const AVANCE_CAMERA: float = 0.22
 ## Le temps (s) avant le coup, puis après la dernière chose qui se passe ; et le fondu entre deux.
@@ -574,6 +574,9 @@ func _poser_effet(nom: String, taille: float, lieu: Vector3) -> void:
 		teinte = ImpactChute.COULEUR_SANS_DECOR
 	elif nom in ["lancer_sort", "impact_etoile"]:
 		teinte = attaque.couleur_affichee()
+	if nom == "impact_etoile":
+		# (À la hauteur du coup, comme en jeu : au ras du sol, le sol le couperait.)
+		lieu += Vector3.UP * (0.95 if _debout() else 0.6)
 	var effet := EffetPonctuel.creer(modele, scene, Vector3(lieu.x, maxf(lieu.y, 0.0), lieu.z),
 		taille, teinte)
 	if effet is EffetAtelier:
@@ -773,7 +776,7 @@ func _filmer(delta: float) -> void:
 	var haut := maxf(place_cible.position.y, hauteur_heros)
 	haut = maxf(haut, _hauteur(temps + AVANCE_CAMERA)) + TAILLE
 	var large := (droite - gauche) * 0.5 + MARGE_COTES
-	var vite := 1.0 - exp(-14.0 * delta)
+	var vite := 1.0 - exp(-20.0 * delta)
 	var doucement := 1.0 - exp(-4.0 * delta)
 	centre.x = lerpf(centre.x, (gauche + droite) * 0.5, vite)
 	centre.y = lerpf(centre.y, haut, vite if haut > centre.y else doucement)
