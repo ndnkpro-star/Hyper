@@ -511,7 +511,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Les mondes"
 icone = "🌋"
-texte = "Une partie traverse quatre mondes. Chaque monde a DEUX boss : à la fin, l'un des deux t'attend, tiré au hasard (sa porte est à son image : elle te dit lequel). Les mondes : les Ruines (8 salles), le Glacier (10 salles), la Crypte (9 salles) puis le Volcan (11 salles). Le Volcan (4e monde) : basalte, cristaux de magma, flaques de lave et braises qui volent. Ses ennemis sont les plus solides (PV × 2,5), frappent 20 % plus fort et rapportent le plus d'expérience (× 2,5). Ses deux boss ont aussi 50 % de PV en plus. Ils brûlent : le Molosse de lave bondit et mord, le Pyromancien lance des boules de lave qui explosent, et le Squelette calciné EXPLOSE à sa mort (un disque orange se remplit au sol : éloignez-vous ou roulez). Son explosion blesse aussi les autres ennemis : achevez-le au milieu d'eux ! Mini-boss : le Titan de magma (énervé, il fait trembler le sol et appelle des Squelettes calcinés). Ses boss : le Roi des cendres ou le Serpent des braises (voir leurs fiches, dans « Salles »)."
+texte = "Une partie traverse quatre mondes. Chaque monde a DEUX boss : à la fin, l'un des deux t'attend, tiré au hasard (sa porte est à son image : elle te dit lequel). Dans les 4 premières salles d'un monde, tu ne croises qu'une partie de ses ennemis ; à partir de la 5e, les plus étranges arrivent. Les mondes : les Ruines (8 salles), le Glacier (10 salles), la Crypte (9 salles) puis le Volcan (11 salles). Le Volcan (4e monde) : basalte, cristaux de magma, flaques de lave et braises qui volent. Ses ennemis sont les plus solides (PV × 2,5), frappent 20 % plus fort et rapportent le plus d'expérience (× 2,5). Ses deux boss ont aussi 50 % de PV en plus. Ils brûlent : le Molosse de lave bondit et mord, le Pyromancien lance des boules de lave qui explosent, et le Squelette calciné EXPLOSE à sa mort (un disque orange se remplit au sol : éloignez-vous ou roulez). Son explosion blesse aussi les autres ennemis : achevez-le au milieu d'eux ! Mini-boss : le Titan de magma (énervé, il fait trembler le sol et appelle des Squelettes calcinés). Ses boss : le Roi des cendres ou le Serpent des braises (voir leurs fiches, dans « Salles »)."
 
 [sub_resource type="Resource" id="Entree_70"]
 script = ExtResource("2_entree")
@@ -909,7 +909,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Foo fighter"
 icone = "🤼"
-texte = "2e spéciale du Taijutsu (au choix chez le maître d'armes). Tu attrapes l'ennemi le plus proche, tu le couches par terre et tu lui donnes 17 coups de poing très rapides (chacun vaut un coup de ta Rafale), puis trois énormes : × 4, × 16 et × 42. Le dernier fait une onde de choc qui PROJETTE tous les autres ennemis (4 m autour) ; ta cible, elle, reste à terre 1 s de plus. Pendant ce temps, rien ne te déplace et rien ne te blesse, même pas une brûlure (et tu ne peux pas rouler). Les cartes qui renforcent la Rafale renforcent aussi ces coups. Un boss ou un mini-boss : seulement s'il est ÉTOURDI. Recharge 20 s."
+texte = "2e spéciale du Taijutsu (au choix chez le maître d'armes). Tu attrapes l'ennemi le plus proche, tu le couches par terre et tu lui donnes 17 coups de poing très rapides (chacun vaut un coup de ta Rafale), puis trois énormes : × 4, × 16 et × 42. Le dernier fait une onde de choc qui PROJETTE tous les autres ennemis (4 m autour) ; ta cible, elle, reste à terre 1 s de plus. Pendant ce temps, rien ne te déplace et rien ne te blesse, même pas une brûlure (et tu ne peux pas rouler). Les cartes qui renforcent la Rafale renforcent aussi ces coups. Un boss ou un mini-boss : seulement s'il est ÉTOURDI. Il vide toute ta barre d'énergie. Recharge 20 s."
 
 [sub_resource type="Resource" id="Entree_129"]
 script = ExtResource("2_entree")
@@ -1231,7 +1231,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "La scène d'une combinaison"
 icone = "💥"
-texte = "Quand une combinaison élémentaire se déclenche, tout le jeu se fige un court instant : la caméra descend vers toi, tu ranges tes armes et tu fais un grand geste, différent pour chacune. Tu ne risques rien, et tu restes protégé pendant la première seconde. À chaque fois : 🐉 Kirin (le nuage est chargé : tu attrapes son éclair), l'état Plasma, l'état Supersub, la Flèche du cataclysme de The Lover et l'arrivée de The Loved. Une fois par salle : le Typhon mystique et la Tempête de fuego ; les fois suivantes, tu fais seulement le geste, sans que le jeu s'arrête, et il s'interrompt dès que tu bouges."
+texte = "Quand une combinaison élémentaire se déclenche, tout le jeu se fige un court instant : la caméra descend vers toi, tu ranges tes armes et tu fais un grand geste, différent pour chacune. Tu ne risques rien, et tu restes protégé pendant la première seconde. À chaque fois : 🐉 Kirin (le nuage est chargé : tu attrapes son éclair), l'état Plasma, l'état Supersub, la Flèche du cataclysme de The Lover et l'arrivée de The Loved. Une fois par salle : le Typhon mystique et la Tempête de fuego ; les fois suivantes, tu fais seulement le geste, sans que le jeu s'arrête, et il s'interrompt dès que tu bouges. Si tu as PLUSIEURS combinaisons, chacune ne joue sa scène qu'une fois par salle."
 
 [sub_resource type="Resource" id="Entree_175"]
 script = ExtResource("2_entree")
@@ -1315,14 +1315,14 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Énergie"
 icone = "🔋"
-texte = "La barre VERTE sous ta barre de vie : 300 d'énergie. Une roulade en coûte 50 ; un sort coûte ses dégâts (la Boule de feu : 120). Le combo, l'attaque chargée, la spéciale et les sorts qui ne font pas de dégâts (Surcharge, Fouet de l'Osa...) ne coûtent rien. Tu peux agir tant qu'il t'en reste, même un peu. Elle revient toute seule (40 par seconde) dès que tu arrêtes d'en dépenser. À zéro : LÉTHARGIE. La Plume du vent divise par 2 le coût des roulades ; le Pas de l'éclair le baisse de 30 %."
+texte = "La barre VERTE sous ta barre de vie : 300 d'énergie. Une roulade en coûte 50. Un coup d'arme (combo, attaque chargée, spéciale) et un sort coûtent les dégâts qu'ils font : le prix est écrit sur leur fiche, chez le maître d'armes. Ce qui ne fait pas de dégâts (Potion, Marque de rappel, Surcharge, Fouet de l'Osa...) ne coûte rien. Ce que tu viens de dépenser reste en JAUNE un court instant. Tu peux agir tant qu'il t'en reste, même un peu. Elle revient toute seule (40 par seconde) dès que tu arrêtes d'en dépenser : souffle entre deux assauts. À zéro : LÉTHARGIE. La Plume du vent divise par 2 le coût des roulades ; le Pas de l'éclair le baisse de 30 %."
 
 [sub_resource type="Resource" id="Entree_187"]
 script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Léthargie"
 icone = "🌀"
-texte = "Ton énergie est tombée à zéro : plus de roulade, ni de sort qui coûte de l'énergie, tant que la barre n'est pas PLEINE (environ 8 s). Ton combo, ton attaque chargée et ta spéciale marchent toujours. La barre devient violette, et les secondes s'écrivent sur les boutons."
+texte = "Ton énergie est tombée à zéro : plus d'attaque, plus de roulade, ni de sort qui coûte de l'énergie, tant que la barre n'est pas PLEINE (environ 8 s). Tu peux marcher, et lancer ce qui ne coûte rien (la Potion, la Surcharge...). La barre devient violette, et les secondes s'écrivent sur les boutons. Pour l'éviter : arrête-toi de frapper un instant avant que la barre soit vide."
 
 [sub_resource type="Resource" id="Entree_188"]
 script = ExtResource("2_entree")

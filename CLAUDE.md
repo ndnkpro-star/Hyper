@@ -1374,8 +1374,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `-- --photos --reglages --danaides` (`EssaiDanaides`).
 - Livraison de l'atelier du 24/12/2026 (étapes 537 à 543) :
   SCÈNE DES COMBINAISONS (étape 541) : `CinematiqueCombinaison.declencher(joueur, fiche, acteur)` (`acteurs/effets/cinematique_combinaison.gd`), fiches
-  `SceneCombinaison` (`donnees/combinaisons/*.tres` : `a_chaque_fois`, `animation`, couleurs, `titre`, `phrase`, `role`) ; toute nouvelle combinaison a sa
-  fiche et l'appelle quand elle se déclenche. Même principe que `ColereBoss` (jeu en pause) : ce que la scène change est rendu dans `_liberer()`.
+  `SceneCombinaison` (`donnees/combinaisons/*.tres` : `a_chaque_fois`, `animation`, couleurs, `titre`, `phrase`, `role`, `combinaison` = le nom
+  commun de plusieurs fiches) ; toute nouvelle combinaison a sa fiche et l'appelle quand elle se déclenche. Avec plusieurs combinaisons, une scène par
+  combinaison et par salle (étape 607) : ne JAMAIS compter sur la scène pour faire avancer l'effet. Essai : `-- --photos --reglages --deux-combinaisons`.
+  Même principe que `ColereBoss` (jeu en pause) : ce que la scène change est rendu dans `_liberer()`.
   `BourrasqueOnde` = nœud « Forme » de l'Onde tranchante (`finir()` appelé par `Projectile._disparaitre()`, `reglages_coop()`).
   PAGE WEB (étape 543) : après l'export, `outils/web/preparer_page.py` (travail « Préparer la page » de `version_web.yml`) donne aux fichiers un nom tiré
   de leur contenu, écrit `version.txt` et ajoute `outils/web/gardien.html` en haut de la page : version périmée → va chercher la neuve ; « webglcontextlost »
@@ -1480,6 +1482,9 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   ÉNERGIE : `Endurance` (`acteurs/joueur/endurance.gd`, `joueur.endurance` : `permet(cout)`, `depenser(cout)`, `refuser()`, `lethargie`, `attente()`) ;
   dessin = `BarreEndurance` (créée par `PlaqueJoueur`). Tout nouveau sort coûte ses dégâts (`Sort.energie()`) sauf si `Sort.cout_energie` est écrit ; il
   passe par `LanceurSort.depenser_une_utilisation()`. Toute nouvelle action qui doit fatiguer le héros : `permet()` avant, `depenser()` quand elle part.
+  Étape 605 : tout coup d'arme coûte `Attaque.energie()` = dégâts × `nombre_frappes` × `nombre_projectiles`, payé par `Endurance.payer_le_coup()` quand il
+  frappe : si une TECHNIQUE fait d'autres dégâts que ça, écrire `Attaque.cout_energie` (vérifié par l'essai `-- --photos --reglages --cout-des-coups`, qui
+  mesure les deux). Un essai qui frappe en boucle appelle `joueur.endurance.remplir()` à chaque image, sinon il finit en léthargie.
   PROTÉGÉ : `ProtectionEnnemi.est_protege(ennemi)` = LA réponse pour tous les boucliers (dalle, pion, magique, boîte, cadran...) ; rien ne fait tomber,
   ne projette ni ne soulève un ennemi protégé. Un nouvel ennemi protégé : une fonction `est_protege()` suffit.
   À TERRE : `ObjetDegatsATerre.facteur(joueur, ennemi)` (Talon d'Achille ; coups et malus). Coup de grâce refusé tant que `dans_les_airs()`.
@@ -1500,6 +1505,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Echo_Court_circuit` (`EchoRuines._animer_modele()` l'empêche d'être remplacé par le geste « touché »). SOL du Glacier : plaques `sol_taniere_*` de 4 m
   (`ConstructeurDecor._paver()` tourne la dalle AVANT de l'étirer : garder cet ordre), restes = `DecorMonde.objets_epars`. Un sol de monde doit rester assez
   sombre ou assez neutre pour que les zones de danger s'y voient. Essais : `-- --photos --reglages --pylones` et `--taniere` (`EssaiTaniere`).
+- Étape 606 (28/12/2026) : `Monde.ennemis_tardifs` + `salle_de_tous_les_ennemis` (5) → `Salle.ennemis_absents` → `Salle.ennemis_possibles()`. Un nouvel ennemi
+  de monde : l'ajouter aux listes `TypeSalle.ennemis`, et décider s'il est tardif (environ 60 % des sortes avant la 5e salle ; lignes « VERIF ennemis »).
 - **ABANDONNÉ (la personne, 25/12/2026) : les idées de nouveaux combos** (spéciale au milieu du combo, « le combo se souvient »...) : ne plus les
   proposer. `docs/IDEES_COUPS.md` ne garde que les mesures.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur

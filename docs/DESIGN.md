@@ -743,9 +743,17 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   autre) : Ruée d'orage 180 / 240 / 240, Boule de feu 120, Âme sœur 100 / 100 / 200, Bourrasque 64 / 128 / 192... Les sorts sans
   dégâts (Surcharge, Fouet de l'Osa, Résurgence 1 et 2) ne coûtent rien. Relancer la Rouquine coûte son prix ; les boutons d'un
   sort déjà lancé (flaque, échange d'Âme sœur, tirs de la Boule de feu 3) sont gratuits.
-- Combo, attaque chargée et spéciale : **gratuits**. Le temps de recharge des sorts ne change pas.
+- **Coup d'arme : ses dégâts** (étape 605, demande du 28/12/2026 ; avant : gratuit), combo, attaque chargée et spéciale : le total de
+  ce que le coup fait à UN ennemi (dégâts × frappes × projectiles), avec ses dégâts **de base** : les cartes de dégâts ne le rendent pas
+  plus cher. Ex. Balayage lunaire 12, Demi-lune 18, Shuriken explosif 80, Coup de grâce 160 ; Foo fighter 355 : il vide toujours la
+  barre. Potion et Marque de rappel : 0. Le prix est écrit sur la fiche du coup. Il se paie **au moment où le coup frappe** : un coup
+  coupé avant ne coûte rien, une spéciale rendue (personne à toucher) ou gratuite (Essence de poursuite) non plus.
+- **La trace jaune** (étape 604, même demande) : ce qu'on vient de dépenser reste en jaune derrière la barre 0,35 s, puis descend,
+  comme la vie perdue.
+- Le temps de recharge des sorts ne change pas.
 - Une action est permise tant qu'il reste de l'énergie, même s'il en manque ; elle tombe alors à 0.
-- À **0** : **léthargie**. Plus aucune action qui coûte de l'énergie tant que la barre n'est pas **pleine**. La barre est violette
+- À **0** : **léthargie**. Plus aucune action qui coûte de l'énergie (donc plus d'attaque depuis l'étape 605 ; la Potion, si) tant que
+  la barre n'est pas **pleine**. La barre est violette
   et porte le mot, les boutons montrent les secondes, le héros a un voile violet.
 - Choix faits sans demander : l'énergie revient de **40 par seconde**, 0,6 s après la dernière dépense (léthargie : 8,1 s).
 - **Plume du vent** : roulade à **25** (avant : une roulade de plus d'affilée). **Pas de l'éclair** : roulade 30 % moins chère
@@ -1535,6 +1543,9 @@ Les idées « juteuses » retenues (5, 6, 11, 13, 16, 17, 18). **Aucun son** : l
 - **Fréquence** (choix de la personne) : **à chaque activation** pour Kirin, le Plasma, le Supersub, The Lover (**chaque flèche** ; la personne jugera si
   c'est trop souvent) et The Loved ; **une fois par salle, puis le geste seul** pour la Tempête de fuego et le Typhon mystique. Réglage : la case
   « A Chaque Fois » de `donnees/combinaisons/*.tres`.
+- **Plusieurs combinaisons** (étape 607, demande du 28/12/2026) : dès que le héros en a **plus d'une** (au moins une carte de chacune), chaque
+  combinaison ne joue sa scène qu'**une fois par salle**, puis plus rien (pas même le geste seul). Choix fait sans demander : l'Ébullition compte pour
+  UNE combinaison (la flèche de The Lover, l'arrivée et le dernier battement de The Loved se partagent la scène de la salle).
 - **Le geste seul** ne fige rien : il s'arrête dès que le héros bouge ou attaque. En **coop**, c'est toujours le geste seul (on ne fige pas les autres).
 - Le héros roule, vole ou est à terre : la scène l'attend un peu, sinon elle n'a pas lieu (l'effet, lui, a toujours lieu).
 - Un allié collé au héros est caché pendant la scène (étape 542) : il serait devant la caméra.
@@ -1773,6 +1784,19 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
 | **Élémentaire de feu / de foudre** (couleur de l'élément, brillant) | 120 | Corps à corps. **Immunisé** contre son élément (« Immunisé » s'affiche). Ses coups posent son élément **sur le joueur** (brûlure, ou charges de foudre puis étourdi). |
 | **Mini-boss** | 1800 | Voir plus bas. |
 - Les salles de combat mélangent les ennemis au hasard (l'ennemi de base reste le plus fréquent).
+- **Une arrivée en deux temps** (étape 606, demande du 28/12/2026) : dans les **4 premières salles** d'un monde, environ **60 %** de ses sortes d'ennemis ;
+  à partir de la **5e**, toutes. Ce sont toujours les mêmes qui arrivent tard (les plus particuliers ; choix fait sans demander), pour que la 5e salle
+  soit une découverte. Boss, mini-boss et invocations : inchangés. Réglage : `Ennemis Tardifs` et `Salle De Tous Les Ennemis` de `donnees/mondes/*.tres`.
+
+  | Monde | Dès la 1re salle | À partir de la 5e |
+  |---|---|---|
+  | Les Ruines | ennemi de base, Archer, Élémentaire de feu | + Élémentaire de foudre, Porte-dalle |
+  | Le Glacier | Loup des glaces, Esprit du blizzard | + Golem de glace, Phoque-bélier |
+  | La Crypte | Corbeau, Spectre | + Nécromancien |
+  | L'Échiquier | Pion gladiateur, Tour en char, Augure | + Destrier, César |
+  | Le Volcan | Molosse de lave, Squelette calciné | + Pyromancien |
+  | L'Horlogerie | Soldat à clé, Garde de cuivre, Coucou | + Planétaire, Remonteur |
+  | Le Cirque | Acrobates, Échassier, Diable en boîte, Lanceuse de couteaux | + Illusionniste, Imitateur |
 
 **Ennemis du Glacier** (étape 22) ; leur givre pose la **Gelure** sur le joueur (60 % de vitesse pendant 2 s) :
 | Ennemi | PV | Comportement | Essence |

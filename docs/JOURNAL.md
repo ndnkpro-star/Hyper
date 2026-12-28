@@ -8635,3 +8635,27 @@ Maîtrise élémentaire. Les textes comme « Brûlure 4/10 » restent au-dessus 
 1. F5 → hub → **salle d'essai** → pupitre : prends **Combo de feu 1**.
 2. Fais un combo complet : au 3e coup, les flammes entourent la lame et laissent un sillage derrière elle.
 3. Avec **Combo de feu 3** (après le 2), les trois coups laissent leur sillage.
+
+## Étapes 604 à 607 : l'énergie des coups, les ennemis qui arrivent tard (28/12/2026)
+
+**Ce qu'on a fait**
+- **604** : ce que tu dépenses d'énergie reste en jaune derrière la barre, puis descend.
+- **605** : chaque coup d'arme coûte en énergie les dégâts qu'il fait.
+- **606** : dans les 4 premières salles d'un monde, environ 60 % de ses sortes d'ennemis ; toutes à partir de la 5e.
+- **607** : avec plusieurs combinaisons élémentaires, chacune ne joue sa scène qu'une fois par salle.
+
+**Notions apprises**
+- **Calculer plutôt que recopier** : le prix d'un coup n'est pas écrit à la main 36 fois. Le jeu multiplie ses dégâts par ses frappes et ses projectiles. Change les
+  dégâts d'un coup dans l'Inspecteur : son prix suit tout seul. Seuls 5 coups spéciaux, dont les dégâts viennent d'un script, ont leur prix écrit.
+- **Payer au bon moment** : on paie quand le coup frappe, pas quand on appuie. Un coup annulé par une roulade ne coûte donc rien.
+- **Une liste de ceux qui manquent** : pour les premières salles, on n'a pas refait les listes d'ennemis de chaque monde. On a seulement noté lesquels arrivent
+  tard, et la salle les saute. Les listes d'avant servent toujours à partir de la 5e salle.
+- **Se souvenir du lieu** : pour jouer une scène « une fois par salle », le héros porte une étiquette avec le numéro de la salle où elle a été jouée. Nouvelle
+  salle, nouveau numéro : l'étiquette ne correspond plus, et rien n'est à effacer.
+
+**Comment tester (éditeur Godot)**
+1. F5 → hub → **salle d'essai** : frappe un mannequin sans t'arrêter et regarde la barre verte sous ta vie : le jaune montre ce que tu viens de dépenser. À zéro :
+   « Léthargie », le héros ne frappe plus et ne roule plus. Arrête-toi un peu avant : elle remonte.
+2. Chez le **maître d'armes** (hub), ouvre un coup : son prix en énergie est écrit après ses dégâts.
+3. Joue une partie : dans les Ruines, pas de Porte-dalle ni d'Élémentaire de foudre avant la 5e salle.
+4. Au pupitre de la salle d'essai, prends **Kirin** et **Blaster**, et déclenche-les deux fois : une seule scène chacun.
