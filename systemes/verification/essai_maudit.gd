@@ -28,7 +28,10 @@ static func _en_place(photographe: Node, acte: int = 1) -> Maudit:
 	maudit.acte = acte
 	maudit.add_to_group(BarreBoss.GROUPE)
 	_calmer(maudit)
-	await photographe._images(40)
+	# (Il fait d'abord son entrée : le héros est figé, et lui aussi.)
+	while maudit.temps_apparition > 0.0:
+		await photographe._images(1)
+	await photographe._images(50)
 	return maudit
 
 
@@ -93,11 +96,11 @@ static func _mordu_par_sa_gueule(photographe: Node) -> void:
 	var vie := maudit.points_de_vie.actuels
 	_demander(maudit, maudit.attaque_festin)
 	var groggy := 0
-	for i in 420:
+	for i in 560:
 		await photographe._images(1)
 		if maudit.statuts.a_le_statut(&"groggy"):
 			groggy += 1
-			if groggy in [3, 40]:
+			if groggy in [3, 40, 90]:
 				await PhotosRessenti._photo(photographe, "mordu-%02d" % groggy)
 	print("ESSAI Maudit, mordu par sa gueule : il perd ", roundi(vie - maudit.points_de_vie.actuels),
 		" PV (sur ", roundi(maudit.points_de_vie.maximum), "), groggy %.1f s" % (groggy / 60.0))

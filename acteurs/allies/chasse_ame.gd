@@ -9,6 +9,9 @@ extends RefCounted
 
 const HAUTEUR_VUE: float = 1.0
 
+# Ses tirs qui traversent les ennemis (une copie par tir de son combo, gardée).
+static var _traversants: Dictionary = {}
+
 
 # L'ennemi qu'elle attaque maintenant (null : il n'y a plus personne).
 static func choisir(ame: AmeSoeur) -> Ennemi:
@@ -28,6 +31,18 @@ static func choisir(ame: AmeSoeur) -> Ennemi:
 			meilleure_distance = distance
 			un_boss = boss
 	return meilleure
+
+
+# Elle vise un boss (étape 584) : ses traits traversent les petits ennemis, qui ne peuvent plus lui
+# servir de bouclier. (Son orbe explose toujours sur le premier qu'elle touche.)
+static func tir_pour(attaque: Attaque, cible: Variant) -> Attaque:
+	if attaque.rayon_explosion > 0.0 or not valable(cible) or not est_un_boss(cible as Ennemi):
+		return attaque
+	if not _traversants.has(attaque):
+		var copie := attaque.copier()
+		copie.perforant = true
+		_traversants[attaque] = copie
+	return _traversants[attaque] as Attaque
 
 
 # (Variant : la cible peut être déjà libérée.)

@@ -490,6 +490,7 @@ func _tirer() -> void:
 		vers_cible.y = 0.0
 		if vers_cible.length() > 0.1:
 			direction = vers_cible.normalized()
+	attaque = ChasseAme.tir_pour(attaque, cible)
 	var lieu := joueur.get_parent()
 	for sens in attaque.directions_projectiles(direction):
 		var projectile := attaque.scene_projectile.instantiate() as Projectile

@@ -299,6 +299,7 @@ static func _avec_un_sort_relancable(photographe: Node, sort: String) -> void:
 		appel.compagnon.queue_free()
 	await photographe._images(3)
 	appel.avant_retour = 0.0
+	photographe.joueur.lanceur_sort.charges = 1
 	Input.action_press(&"sort")
 	await photographe._images(4)
 	Input.action_release(&"sort")
