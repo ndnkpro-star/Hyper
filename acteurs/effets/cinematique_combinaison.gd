@@ -66,7 +66,7 @@ var joueur: Joueur = null
 # Celui qui a un rôle dans la scène (le nuage de Kirin, un compagnon), ou null.
 var acteur: Node3D = null
 var etape: Etape = Etape.ATTENTE
-# Le temps passé à attendre (s, pauses non comptées), et depuis quand rien d'autre ne se passe.
+# Le temps passé à attendre (s du jeu, sans les pauses), et depuis quand rien d'autre ne se passe.
 var attente: float = 0.0
 var attente_totale: float = 0.0
 var calme: float = 0.0
@@ -139,7 +139,7 @@ func _process(delta: float) -> void:
 	var reel := delta / maxf(Engine.time_scale, 0.01)
 	match etape:
 		Etape.ATTENTE:
-			_attendre(reel)
+			_attendre(delta, reel)
 		Etape.ATTENTE_GESTE_SEUL:
 			_attendre_pour_le_geste(reel)
 		Etape.GESTE_SEUL:
@@ -148,7 +148,9 @@ func _process(delta: float) -> void:
 
 # --- Avant la scène ------------------------------------------------------------------------
 
-func _attendre(reel: float) -> void:
+# (« attente » compte le temps du JEU : pendant la petite pause d'un coup, la technique du héros est
+# presque arrêtée elle aussi, il ne faut pas que l'attente s'épuise pendant ce temps.)
+func _attendre(delta: float, reel: float) -> void:
 	if not is_instance_valid(joueur) or joueur.est_mort or attente > fiche.attente_max:
 		queue_free()
 		return
@@ -164,7 +166,7 @@ func _attendre(reel: float) -> void:
 		calme = 0.0
 	else:
 		calme += reel
-		attente += reel
+		attente += delta
 	if calme <= 0.0 or (_salle_finie() and calme < CALME_SALLE_FINIE):
 		return
 	if _heros_pret():
