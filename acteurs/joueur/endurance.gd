@@ -19,6 +19,9 @@ const COULEUR_LETHARGIE: Color = Color(0.66, 0.6, 0.86)
 # Le voile du héros pendant la léthargie, et le temps (s) entre deux rappels « Léthargie ».
 const VOILE: Color = Color(0.36, 0.32, 0.56, 0.42)
 const ECART_RAPPELS: float = 1.0
+# « Énergie rendue » (Coup de grâce) : ce temps (s) après le coup, un peu plus gros que les autres.
+const ATTENTE_DU_TEXTE: float = 0.55
+const TAILLE_DU_TEXTE: int = 64
 ## La part de ses dégâts que coûte un coup du combo ou l'attaque chargée (étape 609)...
 const PART_COUP: float = 0.5
 ## ... et une attaque spéciale (étape 608).
@@ -99,7 +102,7 @@ func payer_le_coup(combat: CombatJoueur) -> void:
 			or (speciale and (combat.speciale_gratuite or combat.speciale_rendue)):
 		return
 	if speciale and speciale_offerte:
-		ChiffreDegats.afficher_texte(joueur, "Énergie rendue", COULEUR)
+		_annoncer_le_remboursement()
 		return
 	var avant := energie
 	depenser(cout_du_coup(combat.attaque_en_cours, speciale))
@@ -127,7 +130,13 @@ func quand_ennemi_vaincu(ennemi: Node3D) -> void:
 	# rend ce qu'il a pris (et la léthargie qu'il a pu causer s'arrête).
 	energie = minf(energie + prix_de_la_speciale, maximum)
 	lethargie = false
-	ChiffreDegats.afficher_texte(joueur, "Énergie rendue", COULEUR)
+	_annoncer_le_remboursement()
+
+
+# (Un peu après le coup : le gros chiffre de ses dégâts passe d'abord, il cacherait le texte.)
+func _annoncer_le_remboursement() -> void:
+	get_tree().create_timer(ATTENTE_DU_TEXTE, false).timeout.connect(func() -> void:
+		ChiffreDegats.afficher_texte(joueur, "Énergie rendue", COULEUR, TAILLE_DU_TEXTE))
 
 
 ## Une barre plus grande jusqu'à la fin de la partie (la Pile de Volta) : la place en plus arrive

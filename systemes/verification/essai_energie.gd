@@ -142,6 +142,8 @@ static func _la_grace_qui_acheve(photographe: Node) -> void:
 			TextesArmes.energie(joueur.combat.arme.attaque_speciale, true), "), léthargie ",
 			endurance.lethargie)
 		if cas[1] < 100.0:
+			# (« Énergie rendue » s'écrit une demi-seconde après le coup.)
+			await photographe._images(35)
 			await PhotosRessenti._photo(photographe, "grace-energie-rendue-%d" % roundi(cas[0]))
 		elif is_instance_valid(cible):
 			# Comme en coop : l'annonce de sa mort arrive maintenant, après le paiement.
