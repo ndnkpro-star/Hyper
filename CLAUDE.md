@@ -1484,8 +1484,10 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   RETIRÉS, ne pas les remettre). Toute nouvelle action qui doit fatiguer le héros : `permet()` avant, `depenser()` quand elle part.
   Étape 605 : tout coup d'arme coûte `Attaque.energie()` = dégâts × `nombre_frappes` × `nombre_projectiles`, payé par `Endurance.payer_le_coup()` quand il
   frappe : si une TECHNIQUE fait d'autres dégâts que ça, écrire `Attaque.cout_energie` (vérifié par l'essai `-- --photos --reglages --cout-des-coups`, qui
-  mesure les deux). Étape 608 : une SPÉCIALE paie la moitié (`Endurance.cout_du_coup(attaque, speciale)` = LE prix, à lire partout, aussi pour un texte :
-  `TextesArmes.decrire(attaque, true)`). Un essai qui frappe en boucle appelle `joueur.endurance.remplir()` à chaque image, sinon il finit en léthargie.
+  mesure les deux). Étapes 608 et 609 : on n'en paie que la MOITIÉ (`PART_SPECIALE`, `PART_COUP`) ; `Endurance.cout_du_coup(attaque, speciale)` = LE prix, à lire
+  partout, aussi pour un texte (`TextesArmes.decrire(attaque, true)`) ; `cout_energie` et `cout_energie_entre` (coût qui change, Ten-Chi-Jin) s'écrivent ENTIERS.
+  `duree_lethargie` = 4 s, quelle que soit la barre. `Attaque.energie_rendue_si_victoire` (Coup de grâce) : `Endurance.quand_ennemi_vaincu()`, appelé par
+  `Joueur.notifier_ennemi_vaincu()` (solo : avant de payer ; coop : après, on rend). `Endurance.agrandir()` = `ObjetEnergieMax` (Pile de Volta). Un essai qui frappe en boucle appelle `joueur.endurance.remplir()` à chaque image, sinon il finit en léthargie.
   PROTÉGÉ : `ProtectionEnnemi.est_protege(ennemi)` = LA réponse pour tous les boucliers (dalle, pion, magique, boîte, cadran...) ; rien ne fait tomber,
   ne projette ni ne soulève un ennemi protégé. Un nouvel ennemi protégé : une fonction `est_protege()` suffit.
   À TERRE : `ObjetDegatsATerre.facteur(joueur, ennemi)` (Talon d'Achille ; coups et malus). Coup de grâce refusé tant que `dans_les_airs()`.

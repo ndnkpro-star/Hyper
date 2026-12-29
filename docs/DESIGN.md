@@ -497,7 +497,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 - 💨 **Vent** : Œil du cyclone, Roulade tempête, Plume du vent, Aimant brutal, Siphon, Voile du zéphyr,
   Quilles de Borée ;
 - ⚡ **Foudre** : Arc électrique, Conducteur, Boucle d'Enel, Mjölnir, Transformateur,
-  Essence de poursuite, Tambour de Raijin ;
+  Essence de poursuite, Tambour de Raijin, Pile de Volta ;
 - **Neutre** : Talon d'Achille, Baguette vorace, Baume du guérisseur, Coupe du vainqueur, Éclat de rage, Gantelets de force,
   Lentille du mage, Marteau sonnant, Parchemin d'écho, Sablier ensorcelé, Sangsue, Coup de grâce, Talisman étoilé,
   Sablier complice, Os du compagnon, Médaille du maître d'armes.
@@ -540,6 +540,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 | 🌪 Roulade tempête | Roulade | La roulade va **1,5 fois plus loin** (6 m, en 0,42 s au lieu de 0,35 ; étape 203, demande du 05/12/2026 ; avant : 2 fois, 8 m en 0,49 s depuis l'étape 95) et repousse les ennemis traversés | 80 |
 | 🧤 Gantelets de force | Roulade | Chaque roulade donne **1 cumul de Force** (10 au plus, perdus 5 s après le dernier gagné, affichés « Force 3/10 » au-dessus du joueur). **Chaque attaque de l'arme** (combo, chargée ou spéciale ; **pas les sorts**, étape 45) en dépense **un seul** (étape 64 ; avant : tous) : **+30 % de dégâts** sur tous ses coups (projectiles compris) | 90 |
 | 🪶 Plume du vent | Roulade | Une roulade coûte **2 fois moins d'énergie** (25 au lieu de 50 ; étape 594, demande du 28/12/2026 ; avant : 1 roulade de plus d'affilée) | 90 |
+| 🔋 Pile de Volta (étape 611, demande du 29/12/2026 ; nom et prix choisis par Claude) | Foudre | **+100 d'énergie maximum** (300 → 400), jusqu'à la fin de la partie ; les 100 en plus arrivent pleins. La léthargie dure toujours 4 s. 35 Essence chez la Collectionneuse | 90 |
 | 🦶 Talon d'Achille (étape 591, demande du 28/12/2026) | Neutre | **+50 % de dégâts aux ennemis à terre**, boss compris (BREAK) : coups, sorts et malus qui durent (Brûlure). Un ennemi encore en l'air ne compte pas | 90 |
 | 💨 Voile du zéphyr (étape 205, demande du 05/12/2026) | Roulade (Vent) | L'**invulnérabilité de la roulade dure 50 % plus longtemps** : 80 % de la roulade normalement, 120 % avec l'objet (toute la roulade, puis encore 0,07 s après, pendant laquelle le héros reste blanchi). Disponible dès le départ jusqu'à l'étape 207 ; depuis, à débloquer chez la Collectionneuse (35 Essence) | 90 |
 
@@ -743,9 +744,12 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   seul son temps de recharge compte.
 - **Spéciale : la moitié de ses dégâts** (étape 608, même demande ; avant : tous ; `Endurance.PART_SPECIALE`) : Coup de grâce 80, Lotus 58,
   Substitution 25, Poursuite lunaire 24, Piège à kunai 23, Foo fighter 178 (il ne vide plus toute la barre). Potion, Marque de rappel : 0.
-- **Coup d'arme : ses dégâts** (étape 605, demande du 28/12/2026 ; avant : gratuit), combo et attaque chargée : le total de
+- **Coup de grâce : rendu s'il achève sa cible** (étape 610, demande du 29/12/2026 ; `Attaque.energie_rendue_si_victoire`) : il ne coûte alors rien, même
+  s'il restait trop peu d'énergie (pas de léthargie). « Énergie rendue » s'écrit au-dessus du héros. Marche aussi en coop.
+- **Coup d'arme : la moitié de ses dégâts** (étape 609, demande du 29/12/2026 ; `Endurance.PART_COUP` ; avant : tous, étape 605, demande du
+  28/12/2026 ; encore avant : gratuit), combo et attaque chargée. Le prix des spéciales, déjà divisé par 2 à l'étape 608, n'a pas changé. On compte le total de
   ce que le coup fait à UN ennemi (dégâts × frappes × projectiles), avec ses dégâts **de base** : les cartes de dégâts ne le rendent pas
-  plus cher. Ex. Balayage lunaire 12, Demi-lune 18, Shuriken explosif 80. Le prix est écrit sur la fiche du coup. Il se paie **au moment où le coup frappe** : un coup
+  plus cher. Ex. Balayage lunaire 6, Demi-lune 9, Shuriken explosif 40. Le prix est écrit sur la fiche du coup. Il se paie **au moment où le coup frappe** : un coup
   coupé avant ne coûte rien, une spéciale rendue (personne à toucher) ou gratuite (Essence de poursuite) non plus.
 - Mesuré en vrai (combo de départ, sans jamais s'arrêter, barre pleine) : léthargie après **11,6 s** à l'épée, **7,2 s** à l'arme de jet, **5,5 s** au
   Taijutsu (Rafale tenue : 8,7 s) ; puis environ 8 s sans pouvoir frapper. Leviers si c'est trop : `retour_par_seconde`, `attente_du_retour` et
@@ -757,7 +761,9 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 - À **0** : **léthargie**. Plus aucune action qui coûte de l'énergie (plus de roulade ni d'attaque ; les sorts et la Potion, si) tant que
   la barre n'est pas **pleine**. La barre est violette
   et porte le mot, les boutons montrent les secondes, le héros a un voile violet.
-- Choix faits sans demander : l'énergie revient de **40 par seconde**, 0,6 s après la dernière dépense (léthargie : 8,1 s).
+- **La léthargie dure 4 s** (étape 609, demande du 29/12/2026 ; avant : 8,1 s ; `duree_lethargie`) : la barre se remplit alors plus vite, de quoi être pleine
+  pile à la fin. Même durée avec la Pile de Volta (choix de Claude : sinon l'objet aurait allongé la léthargie).
+- Choix faits sans demander : hors léthargie, l'énergie revient de **40 par seconde**, 0,6 s après la dernière dépense.
 - **Plume du vent** : roulade à **25** (avant : une roulade de plus d'affilée). **Pas de l'éclair** : roulade 30 % moins chère
   (avant : elle revenait 30 % plus vite).
 - **Depuis l'étape 225 (demande du 07/12/2026)**, elle part **à tout moment**, même en pleine frappe : elle

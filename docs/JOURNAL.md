@@ -8674,3 +8674,24 @@ Maîtrise élémentaire. Les textes comme « Brûlure 4/10 » restent au-dessus 
 1. F5 → hub → **maître d'armes** → spéciale : le Coup de grâce écrit « 80 d'énergie », le Foo fighter « 178 ». Les sorts n'écrivent plus d'énergie.
 2. **Salle d'essai** : lance ton sort. La barre verte ne bouge pas.
 3. Frappe sans t'arrêter jusqu'à la léthargie, puis lance ton sort : il part quand même.
+
+## Étapes 609 à 611 : une énergie plus généreuse (29/12/2026)
+
+**Ce qu'on a fait**
+- Étape 609 : la léthargie dure 4 secondes (8 avant), et les coups du combo et l'attaque chargée coûtent la moitié de leurs dégâts.
+- Étape 610 : le Coup de grâce qui achève sa cible ne coûte rien.
+- Étape 611 : un nouvel objet de foudre, la **Pile de Volta** : +100 d'énergie maximum.
+
+**Notions apprises**
+- **Régler ce qu'on veut vraiment** : avant, la durée de la léthargie n'était écrite nulle part, elle découlait de la taille de la barre et de sa vitesse. Maintenant
+  c'est elle qu'on écrit (`duree_lethargie = 4`), et le jeu calcule la vitesse. Avec la Pile de Volta, la barre est plus grande et la léthargie dure toujours 4 s.
+- **L'ordre des choses** : le Coup de grâce frappe, PUIS on paie. Au moment de payer, on sait déjà si l'ennemi est vaincu : il suffit de ne rien demander. À deux en
+  ligne, la nouvelle arrive un peu plus tard par le réseau : là, on a déjà payé, et on rend.
+- **Une case à cocher plutôt qu'un cas particulier** : le code ne dit pas « si c'est le Coup de grâce ». Il lit une case de l'attaque, « Energie Rendue Si Victoire ».
+  Coche-la sur une autre spéciale dans l'Inspecteur, et elle sera remboursée aussi.
+
+**Comment tester (éditeur Godot)**
+1. F5 → hub → **maître d'armes** : les coups du combo coûtent 2 fois moins qu'avant, et le Coup de grâce écrit « 80 d'énergie, rendue s'il achève ».
+2. **Salle d'essai** : frappe sans t'arrêter jusqu'à la léthargie : la barre violette se remplit en 4 secondes.
+3. Fais apparaître un squelette, fais-le tomber (Demi-lune), puis Coup de grâce : s'il meurt, « Énergie rendue » s'écrit et la barre ne bouge pas.
+4. Au pupitre, prends la **Pile de Volta** (Foudre) : la barre passe à 400.

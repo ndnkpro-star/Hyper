@@ -455,6 +455,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - [x] **Étapes 604 à 607 (28/12/2026)** : trace jaune derrière l'énergie dépensée ; chaque coup d'arme coûte ses dégâts en énergie ; environ 60 % des
   sortes d'ennemis dans les 4 premières salles d'un monde ; une scène par combinaison et par salle quand le héros en a plusieurs.
 - [x] **Étape 608 (29/12/2026)** : les spéciales coûtent la moitié de leurs dégâts en énergie ; les sorts ne coûtent plus rien.
+- [x] **Étapes 609 à 611 (29/12/2026)** : léthargie de 4 s ; coups du combo et attaque chargée à la moitié de leurs dégâts ; Coup de grâce
+  remboursé s'il achève sa cible ; objet de foudre « Pile de Volta » (+100 d'énergie maximum).
 - [ ] **Deux salles d'événement de plus** (demande du 28/12/2026) : idées dans `docs/IDEES_SALLES.md`, la personne choisit.
 - [ ] **Deux demandes que la personne est en train d'écrire** (28/12/2026) : un **objet actif** (« toutes les 25 secondes », « au-dessus de 100 PV ») et un
   changement pour **Buddy**. Attendre la suite avant de commencer.
