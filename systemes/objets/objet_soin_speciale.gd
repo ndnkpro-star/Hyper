@@ -22,10 +22,15 @@ static func noter(cible: Ennemi, coup: Coup) -> void:
 	cible.set_meta(META_MOMENT, Engine.get_physics_frames())
 
 
+## Cet ennemi vaincu a-t-il été achevé par l'attaque spéciale ? (Aussi pour l'énergie du Coup de
+## grâce : Endurance.)
+static func acheve_par_la_speciale(ennemi: Node3D) -> bool:
+	return int(ennemi.get_meta(META_PARTIE, -1)) == Arme.Partie.SPECIALE \
+		and Engine.get_physics_frames() - int(ennemi.get_meta(META_MOMENT, 0)) <= PAS_MAX
+
+
 func quand_ennemi_vaincu(joueur: Joueur, ennemi: Node3D) -> void:
-	if int(ennemi.get_meta(META_PARTIE, -1)) != Arme.Partie.SPECIALE:
-		return
-	if Engine.get_physics_frames() - int(ennemi.get_meta(META_MOMENT, 0)) > PAS_MAX:
+	if not acheve_par_la_speciale(ennemi):
 		return
 	var rendu := joueur.soigner(soin)
 	if rendu > 0.0:

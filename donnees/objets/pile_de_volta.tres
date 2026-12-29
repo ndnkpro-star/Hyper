@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ObjetEnergieMax" format=3 uid="uid://ug4u80te70g8"]
+
+[ext_resource type="Script" uid="uid://b4bq8oqfxn64c" path="res://systemes/objets/objet_energie_max.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://dhef05bhl3prq" path="res://donnees/elements/foudre.tres" id="3_foudre"]
+
+[resource]
+script = ExtResource("1_script")
+energie_max = 100.0
+famille = ExtResource("3_foudre")
+prix = 90
+nom = "Pile de Volta"
+description = "+100 d'énergie maximum : ta barre passe de 300 à 400."
+couleur = Color(0.7, 0.6, 1, 1)
+icone = "🔋"

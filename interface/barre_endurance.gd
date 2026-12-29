@@ -1,11 +1,11 @@
 class_name BarreEndurance
 extends Control
 ## La barre d'ÉNERGIE du héros (étape 594, demande du 28/12/2026), fine, juste sous sa barre de vie
-## dans la plaque (PlaqueJoueur la crée). Elle se vide à chaque roulade, à chaque sort et à chaque
-## coup de l'arme. Étape 604 : la part dépensée reste en JAUNE un court instant, puis descend, comme
-## la vie perdue (coup après coup, le jaune s'allonge : on voit ce que tout l'assaut a coûté). En
-## léthargie, elle devient violette, bat doucement et porte le mot « Léthargie » jusqu'à ce qu'elle
-## soit pleine. Un essai refusé la fait clignoter.
+## dans la plaque (PlaqueJoueur la crée). Elle se vide à chaque roulade et à chaque coup de l'arme
+## (pas pour un sort). Étape 604 : la part dépensée reste en JAUNE un court instant, puis descend,
+## comme la vie perdue (coup après coup, le jaune s'allonge : on voit ce que tout l'assaut a coûté).
+## En léthargie, elle devient violette, bat doucement et porte le mot « Léthargie » jusqu'à ce
+## qu'elle soit pleine. Un essai refusé la fait clignoter.
 ## Le style « Verre » : voir StyleVerre. Les règles : Endurance (acteurs/joueur/endurance.gd).
 
 const HAUTEUR: float = 6.0

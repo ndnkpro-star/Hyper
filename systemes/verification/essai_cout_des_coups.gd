@@ -1,8 +1,8 @@
 # essai_cout_des_coups.gd
 # L'énergie des coups d'arme et la trace jaune (étapes 604 et 605), jouées pour de vrai pendant la
 # séance « -- --photos --reglages --cout-des-coups » :
-# - chaque coup de chaque arme : l'énergie qu'il prend et les dégâts qu'il fait vraiment (une
-#   spéciale : la moitié de ses dégâts, étape 608) ;
+# - chaque coup de chaque arme : l'énergie qu'il prend (la moitié de ses dégâts, étapes 608 et 609)
+#   et les dégâts qu'il fait vraiment ;
 # - pour chaque arme, on frappe SANS S'ARRÊTER jusqu'à la léthargie : en combien de temps, combien
 #   de coups, et ce qui reste possible pendant ;
 # - des photos de la trace jaune et des boutons du tactile en léthargie.
@@ -208,7 +208,7 @@ static func _un_coup(
 		await photographe._images(1)
 		images += 1
 	await photographe._images(110)
-	var sorte := " (SPÉCIALE, moitié prix)" if speciale != null else ""
+	var sorte := " (SPÉCIALE)" if speciale != null else ""
 	print("ESSAI coup, ", arme.nom, ", ", attaque.nom, sorte, " : ",
 		_a(endurance.maximum - endurance.energie), " d'énergie, ",
 		_a(vie - cible.points_de_vie.actuels) if is_instance_valid(cible) else -1.0,

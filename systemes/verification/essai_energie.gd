@@ -3,12 +3,15 @@
 # « -- --photos --reglages --energie » : l'énergie (roulades, sorts, léthargie, Plume du vent), le
 # Coup de grâce refusé tant que l'ennemi vole, les ennemis protégés que rien ne fait tomber, le
 # Talon d'Achille, et l'Écho des Ruines (pylônes écartés, traits de runes, court-circuit).
+# Étapes 609 à 611 : la léthargie de 4 s, le Coup de grâce qui ne coûte rien s'il achève sa cible,
+# et la Pile de Volta.
 class_name EssaiEnergie
 extends RefCounted
 
 const PROFIL := EssaiReglages.PROFIL
 const DEPART := Vector3(-2.6, 0.0, 1.0)
 const PLUME: Bonus = preload("res://donnees/objets/plume_du_vent.tres")
+const PILE: Bonus = preload("res://donnees/objets/pile_de_volta.tres")
 const TALON: Bonus = preload("res://donnees/objets/talon_d_achille.tres")
 const EN_L_AIR: Statut = preload("res://donnees/statuts/en_l_air.tres")
 const BRULURE: Statut = preload("res://donnees/statuts/brulure.tres")
@@ -18,6 +21,7 @@ const PROTEGES: Array[String] = ["porte_dalle", "pion_gladiateur", "roi_cendres"
 static func tout(photographe: Node) -> void:
 	photographe.get_window().size = EssaiLotus.LARGE
 	await photographe._images(20)
+	await _la_grace_qui_acheve(photographe)
 	await _l_echo(photographe)
 	await _la_grace(photographe)
 	await _les_proteges(photographe)
@@ -29,6 +33,12 @@ static func tout(photographe: Node) -> void:
 	await _un_sort_en_lethargie(photographe)
 	photographe.joueur.appliquer_bonus(PLUME)
 	await _les_roulades(photographe, "Plume du vent")
+	var endurance: Endurance = photographe.joueur.endurance
+	endurance.energie = 120.0
+	photographe.joueur.appliquer_bonus(PILE)
+	print("ESSAI pile : énergie 120 / 300 → ", endurance.energie, " / ", endurance.maximum,
+		" (attendu 220 / 400)")
+	await _les_roulades(photographe, "Plume du vent et Pile de Volta")
 
 
 # --- L'énergie --------------------------------------------------------------------------------
@@ -65,7 +75,7 @@ static func _les_roulades(photographe: Node, nom: String) -> void:
 	while joueur.endurance.lethargie and images < 1200:
 		await photographe._images(1)
 		images += 1
-		if images == 300:
+		if images == 140:
 			await PhotosRessenti._photo(photographe, "energie-lethargie-milieu")
 	print("ESSAI énergie, ", nom, " : ", nombre, " roulades (coût ", joueur.roulade.cout_reel(),
 		") avant la léthargie ; roulade refusée ", joueur.endurance.refus > refus, ", bougé de ",
@@ -103,6 +113,44 @@ static func _un_sort_en_lethargie(photographe: Node) -> void:
 
 
 # --- Le Coup de grâce -------------------------------------------------------------------------
+
+# L'énergie avant et après le coup (étape 610) : il achève sa cible (rien à payer), ou non (80) ;
+# avec trop peu d'énergie (léthargie seulement s'il n'achève pas) ; et comme en coop, où la mort
+# n'arrive qu'après le paiement.
+static func _la_grace_qui_acheve(photographe: Node) -> void:
+	var joueur: Joueur = photographe.joueur
+	for cas: Array in [[300.0, 50.0], [300.0, 9000.0], [30.0, 50.0], [30.0, 9000.0]]:
+		var cible := await _en_place(photographe, "squelette", 4.0)
+		var endurance := joueur.endurance
+		cible.points_de_vie.maximum = 9000.0
+		cible.points_de_vie.actuels = cas[1]
+		ProjectionEnnemi.faire_tomber(cible, PROFIL)
+		ProjectionEnnemi.tenir_a_terre(cible, 3.0)
+		await photographe._images(30)
+		joueur.combat.recharge_speciale = 0.0
+		endurance.energie = cas[0]
+		# (L'énergie ne revient pas pendant la mesure.)
+		endurance.temps_avant_retour = 30.0
+		joueur.combat._lancer_speciale()
+		var images := 0
+		while joueur.combat.etat != CombatJoueur.Etat.RECUPERATION and images < 120:
+			await photographe._images(1)
+			images += 1
+		var vaincu := not is_instance_valid(cible) or cible.etat == Ennemi.Etat.MORT
+		print("ESSAI grâce qui achève, ", cas[1], " PV : vaincu ", vaincu, ", énergie ", cas[0],
+			" → ", snappedf(endurance.energie, 0.1), " (coût ",
+			TextesArmes.energie(joueur.combat.arme.attaque_speciale, true), "), léthargie ",
+			endurance.lethargie)
+		if cas[1] < 100.0:
+			await PhotosRessenti._photo(photographe, "grace-energie-rendue-%d" % roundi(cas[0]))
+		elif is_instance_valid(cible):
+			# Comme en coop : l'annonce de sa mort arrive maintenant, après le paiement.
+			cible.set_meta(ObjetSoinSpeciale.META_MOMENT, Engine.get_physics_frames())
+			endurance.quand_ennemi_vaincu(cible)
+			print("ESSAI grâce, mort annoncée après coup (coop) : énergie ",
+				snappedf(endurance.energie, 0.1), " (attendu ", cas[0], "), léthargie ",
+				endurance.lethargie, " (attendu false)")
+		await photographe._images(60)
 
 # Projeté : refusé tant qu'il vole ; dès qu'il a touché le sol, le même coup part.
 static func _la_grace(photographe: Node) -> void:

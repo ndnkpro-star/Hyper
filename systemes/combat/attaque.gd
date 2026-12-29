@@ -70,12 +70,16 @@ const NOMS_EFFETS: Array[String] = [
 ## Ses dégâts comptent ce nombre de fois pour la barre de break d'un boss (étape 578 ; 1 = normal).
 @export var force_break: float = 1.0
 ## Coup de l'arme du héros : l'énergie qu'il dépense quand il frappe (étape 605, voir Endurance ;
-## une spéciale n'en paie que la moitié, étape 608 : écrire ici le nombre entier).
+## il n'en paie que la moitié, étapes 608 et 609 : écrire ici le nombre ENTIER).
 ## -1 = tous ses dégâts de base sur un ennemi (ses frappes ou ses projectiles additionnés). À écrire
 ## si le coup frappe autrement que par ces réglages (ex. les 6 coups de pied de la Bicyclette).
 @export var cout_energie: float = -1.0
-## Écrit à la place du nombre chez le maître d'armes, si le coût change (Ten-Chi-Jin : « 40 à 90 »).
-@export var texte_energie: String = ""
+## Si le coût change d'une fois à l'autre (Ten-Chi-Jin : 40 à 90) : le plus petit (x) et le plus
+## grand (y), en nombres entiers eux aussi. Seulement pour le texte du maître d'armes.
+@export var cout_energie_entre: Vector2 = Vector2.ZERO
+## Attaque spéciale : si elle achève un ennemi, son énergie est rendue (étape 610, demande du
+## 29/12/2026 : le Coup de grâce de l'épée).
+@export var energie_rendue_si_victoire: bool = false
 
 @export_group("Zone touchée")
 ## Distance maximale du coup, en mètres.

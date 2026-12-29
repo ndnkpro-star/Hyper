@@ -1,12 +1,14 @@
 # endurance.gd
 # L'ÉNERGIE du héros (étape 594, demande du 28/12/2026) : une barre de 300, sous sa barre de vie.
-# - Une roulade coûte 50 d'énergie (Roulade.cout) ; chaque coup de l'arme, ses dégâts (étape 605,
-#   Attaque.energie()), au moment où il frappe. Une SPÉCIALE ne coûte que la moitié des siens et un
-#   SORT ne coûte rien (étape 608, demande du 29/12/2026) : il part même en léthargie.
+# - Une roulade coûte 50 d'énergie (Roulade.cout) ; chaque coup de l'arme, la MOITIÉ de ses dégâts
+#   (Attaque.energie() ; étape 608 pour les spéciales, étape 609 pour les autres coups), au moment
+#   où il frappe. Un SORT ne coûte rien (étape 608) : il part même en léthargie.
 #   Ce qui ne fait pas de dégâts (Potion, Marque de rappel...) ne coûte rien non plus.
+# - Le Coup de grâce qui achève un ennemi ne coûte rien (étape 610).
 # - Une action est permise tant qu'il reste de l'énergie, même s'il en manque un peu.
 # - À 0, le héros tombe en LÉTHARGIE : plus rien de ce qui coûte de l'énergie n'est possible tant
-#   que la barre n'est pas PLEINE.
+#   que la barre n'est pas PLEINE. Elle se remplit alors plus vite : la léthargie dure toujours
+#   « duree_lethargie » s (4 ; 8 avant l'étape 609), même avec une barre plus grande.
 # - L'énergie revient toute seule, un court instant après la dernière dépense.
 # Dessin : BarreEndurance (interface), dans la plaque du héros, et les boutons du tactile.
 class_name Endurance
@@ -17,15 +19,19 @@ const COULEUR_LETHARGIE: Color = Color(0.66, 0.6, 0.86)
 # Le voile du héros pendant la léthargie, et le temps (s) entre deux rappels « Léthargie ».
 const VOILE: Color = Color(0.36, 0.32, 0.56, 0.42)
 const ECART_RAPPELS: float = 1.0
-## La part de ses dégâts qu'une attaque spéciale coûte (étape 608 ; les autres coups : 1).
+## La part de ses dégâts que coûte un coup du combo ou l'attaque chargée (étape 609)...
+const PART_COUP: float = 0.5
+## ... et une attaque spéciale (étape 608).
 const PART_SPECIALE: float = 0.5
 
-## L'énergie quand la barre est pleine.
+## L'énergie quand la barre est pleine (la Pile de Volta l'augmente, étape 611).
 @export var maximum: float = 300.0
 ## Ce qui revient par seconde...
 @export var retour_par_seconde: float = 40.0
 ## ... à partir de ce temps (s) après la dernière dépense.
 @export var attente_du_retour: float = 0.6
+## Une léthargie dure ce temps (s), de la barre vide à la barre pleine.
+@export var duree_lethargie: float = 4.0
 
 var energie: float = 300.0
 var lethargie: bool = false
@@ -33,6 +39,9 @@ var temps_avant_retour: float = 0.0
 # Combien de fois on a refusé une action (la barre clignote à chaque fois).
 var refus: int = 0
 var temps_avant_rappel: float = 0.0
+# La spéciale en cours : a-t-elle achevé un ennemi, et ce qu'elle a déjà pris dans la barre.
+var speciale_offerte: bool = false
+var prix_de_la_speciale: float = 0.0
 
 @onready var joueur: Joueur = get_parent() as Joueur
 
@@ -48,10 +57,18 @@ func _physics_process(delta: float) -> void:
 	if temps_avant_retour > 0.0:
 		temps_avant_retour -= delta
 		return
-	energie = minf(energie + retour_par_seconde * delta, maximum)
+	energie = minf(energie + _retour() * delta, maximum)
 	if lethargie and energie >= maximum:
 		lethargie = false
 		ChiffreDegats.afficher_texte(joueur, "Énergie pleine", COULEUR)
+
+
+# L'énergie qui revient par seconde. En léthargie : juste ce qu'il faut pour que la barre soit
+# pleine au bout de « duree_lethargie » s.
+func _retour() -> float:
+	if not lethargie:
+		return retour_par_seconde
+	return maximum / maxf(duree_lethargie - attente_du_retour, 0.1)
 
 
 ## Peut-on faire une action qui coûte « cout » d'énergie ? (Ce qui ne coûte rien : toujours.)
@@ -59,9 +76,9 @@ func permet(cout: float) -> bool:
 	return cout <= 0.0 or not lethargie
 
 
-## Ce que coûte un coup de l'arme : ses dégâts, ou la moitié si c'est la spéciale.
+## Ce que coûte un coup de l'arme : la moitié de ses dégâts.
 static func cout_du_coup(attaque: Attaque, speciale: bool) -> float:
-	return attaque.energie() * (PART_SPECIALE if speciale else 1.0)
+	return attaque.energie() * (PART_SPECIALE if speciale else PART_COUP)
 
 
 ## La spéciale peut-elle partir ? Sinon (léthargie), on le rappelle au joueur. (Une utilisation
@@ -75,12 +92,49 @@ func permet_la_speciale(attaque: Attaque) -> bool:
 
 ## Un coup de l'arme vient de frapper (étape 605) : on paie son prix. Un coup coupé avant de
 ## frapper n'a donc rien coûté ; une spéciale gratuite, ou rendue (personne à toucher), non plus.
+## (On paie juste APRÈS la frappe : on sait déjà si le Coup de grâce a achevé sa cible.)
 func payer_le_coup(combat: CombatJoueur) -> void:
 	var speciale := combat.partie_en_cours == Arme.Partie.SPECIALE
 	if combat.attaque_en_cours == null \
 			or (speciale and (combat.speciale_gratuite or combat.speciale_rendue)):
 		return
+	if speciale and speciale_offerte:
+		ChiffreDegats.afficher_texte(joueur, "Énergie rendue", COULEUR)
+		return
+	var avant := energie
 	depenser(cout_du_coup(combat.attaque_en_cours, speciale))
+	if speciale:
+		prix_de_la_speciale = avant - energie
+
+
+## Une nouvelle spéciale part : elle n'a encore rien achevé, ni rien coûté.
+func commencer_la_speciale() -> void:
+	speciale_offerte = false
+	prix_de_la_speciale = 0.0
+
+
+## Le héros vient de vaincre un ennemi. Une spéciale réglée ainsi (« Energie Rendue Si Victoire » :
+## le Coup de grâce, étape 610) qui l'a achevé ne coûte rien.
+func quand_ennemi_vaincu(ennemi: Node3D) -> void:
+	var attaque := joueur.combat.arme.attaque_speciale
+	if speciale_offerte or attaque == null or not attaque.energie_rendue_si_victoire \
+			or not ObjetSoinSpeciale.acheve_par_la_speciale(ennemi):
+		return
+	speciale_offerte = true
+	if prix_de_la_speciale <= 0.0:
+		return
+	# Coop : la mort de l'ennemi arrive par le réseau, un peu après le coup. Il est déjà payé : on
+	# rend ce qu'il a pris (et la léthargie qu'il a pu causer s'arrête).
+	energie = minf(energie + prix_de_la_speciale, maximum)
+	lethargie = false
+	ChiffreDegats.afficher_texte(joueur, "Énergie rendue", COULEUR)
+
+
+## Une barre plus grande jusqu'à la fin de la partie (la Pile de Volta) : la place en plus arrive
+## pleine.
+func agrandir(en_plus: float) -> void:
+	maximum += en_plus
+	energie = minf(energie + en_plus, maximum)
 
 
 ## Une barre pleine, tout de suite (essais et photos).
@@ -121,5 +175,5 @@ func part() -> float:
 func attente() -> Vector2:
 	if not lethargie:
 		return Vector2.ZERO
-	var secondes := (maximum - energie) / maxf(retour_par_seconde, 0.01)
+	var secondes := (maximum - energie) / maxf(_retour(), 0.01)
 	return Vector2(1.0 - part(), secondes + maxf(temps_avant_retour, 0.0))

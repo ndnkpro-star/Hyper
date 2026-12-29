@@ -296,6 +296,7 @@ func _lancer_speciale() -> void:
 	# Une utilisation gratuite (l'Essence de poursuite) ne touche pas à la recharge. Sinon :
 	# recharge en coups qui touchent (la Potion) ou en secondes (les autres).
 	speciale_rendue = false
+	joueur.endurance.commencer_la_speciale()
 	speciale_gratuite = SpecialeOfferte.depenser(joueur)
 	if speciale_gratuite:
 		pass

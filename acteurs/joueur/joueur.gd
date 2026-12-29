@@ -489,6 +489,8 @@ func _est_un_gros_coup(partie: int, numero: int) -> bool:
 
 
 func notifier_ennemi_vaincu(ennemi: Node3D) -> void:
+	# Le Coup de grâce qui achève un ennemi ne coûte pas d'énergie (étape 610).
+	endurance.quand_ennemi_vaincu(ennemi)
 	for objet in objets:
 		objet.quand_ennemi_vaincu(self, ennemi)
 
