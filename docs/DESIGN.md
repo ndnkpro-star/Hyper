@@ -1787,7 +1787,7 @@ Les PV ci-dessous sont ceux de l'étape 123 (tous les PV des monstres doublés l
 | **Élémentaire de feu / de foudre** (couleur de l'élément, brillant) | 120 | Corps à corps. **Immunisé** contre son élément (« Immunisé » s'affiche). Ses coups posent son élément **sur le joueur** (brûlure, ou charges de foudre puis étourdi). |
 | **Mini-boss** | 1800 | Voir plus bas. |
 - Les salles de combat mélangent les ennemis au hasard (l'ennemi de base reste le plus fréquent).
-- **Une arrivée en deux temps** (étape 606, demande du 28/12/2026) : dans les **4 premières salles** d'un monde, environ **60 %** de ses sortes d'ennemis ;
+- **Une arrivée en deux temps** (étape 606, demande du 28/12/2026 ; répartition validée par la personne le 29/12/2026) : dans les **4 premières salles** d'un monde, environ **60 %** de ses sortes d'ennemis ;
   à partir de la **5e**, toutes. Ce sont toujours les mêmes qui arrivent tard (les plus particuliers ; choix fait sans demander), pour que la 5e salle
   soit une découverte. Boss, mini-boss et invocations : inchangés. Réglage : `Ennemis Tardifs` et `Salle De Tous Les Ennemis` de `donnees/mondes/*.tres`.
 
