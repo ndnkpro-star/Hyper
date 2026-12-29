@@ -8645,7 +8645,7 @@ Maîtrise élémentaire. Les textes comme « Brûlure 4/10 » restent au-dessus 
 - **607** : avec plusieurs combinaisons élémentaires, chacune ne joue sa scène qu'une fois par salle.
 
 **Notions apprises**
-- **Calculer plutôt que recopier** : le prix d'un coup n'est pas écrit à la main 36 fois. Le jeu multiplie ses dégâts par ses frappes et ses projectiles. Change les
+- **Calculer plutôt que recopier** : le prix d'un coup n'est pas écrit à la main une quarantaine de fois. Le jeu multiplie ses dégâts par ses frappes et ses projectiles. Change les
   dégâts d'un coup dans l'Inspecteur : son prix suit tout seul. Seuls 5 coups spéciaux, dont les dégâts viennent d'un script, ont leur prix écrit.
 - **Payer au bon moment** : on paie quand le coup frappe, pas quand on appuie. Un coup annulé par une roulade ne coûte donc rien.
 - **Une liste de ceux qui manquent** : pour les premières salles, on n'a pas refait les listes d'ennemis de chaque monde. On a seulement noté lesquels arrivent

@@ -748,6 +748,9 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   plus cher. Ex. Balayage lunaire 12, Demi-lune 18, Shuriken explosif 80, Coup de grâce 160 ; Foo fighter 355 : il vide toujours la
   barre. Potion et Marque de rappel : 0. Le prix est écrit sur la fiche du coup. Il se paie **au moment où le coup frappe** : un coup
   coupé avant ne coûte rien, une spéciale rendue (personne à toucher) ou gratuite (Essence de poursuite) non plus.
+- Mesuré en vrai (combo de départ, sans jamais s'arrêter, barre pleine) : léthargie après **11,6 s** à l'épée, **7,2 s** à l'arme de jet, **5,5 s** au
+  Taijutsu (Rafale tenue : 8,7 s) ; puis environ 8 s sans pouvoir frapper. Leviers si c'est trop : `retour_par_seconde`, `attente_du_retour` et
+  `maximum` (nœud Endurance du joueur), ou le prix d'un coup (`cout_energie`).
 - **La trace jaune** (étape 604, même demande) : ce qu'on vient de dépenser reste en jaune derrière la barre 0,35 s, puis descend,
   comme la vie perdue.
 - Le temps de recharge des sorts ne change pas.
