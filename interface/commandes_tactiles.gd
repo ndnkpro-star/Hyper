@@ -420,8 +420,8 @@ func _dessiner_la_speciale(fatigue: Vector2) -> void:
 	if combat.arme == null or combat.arme.attaque_speciale == null:
 		return
 	var coups := combat.coups_avant_speciale
-	if coups <= 0 and fatigue.y > combat.recharge_speciale \
-			and not joueur.endurance.permet(combat.arme.attaque_speciale.energie()):
+	var cout := Endurance.cout_du_coup(combat.arme.attaque_speciale, true)
+	if coups <= 0 and fatigue.y > combat.recharge_speciale and not joueur.endurance.permet(cout):
 		_dessiner_recharge(bouton_speciale, fatigue.x, fatigue.y)
 	else:
 		_dessiner_recharge(bouton_speciale, 1.0 - combat.progression_recharge_speciale(),

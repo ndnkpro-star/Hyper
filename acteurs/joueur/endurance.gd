@@ -1,8 +1,9 @@
 # endurance.gd
 # L'ÉNERGIE du héros (étape 594, demande du 28/12/2026) : une barre de 300, sous sa barre de vie.
-# - Une roulade coûte 50 d'énergie (Roulade.cout) ; un sort coûte ses dégâts (Sort.energie()) et,
-#   depuis l'étape 605, chaque coup de l'arme aussi (Attaque.energie()), au moment où il frappe.
-#   Ce qui ne fait pas de dégâts (Potion, Marque de rappel...) ne coûte rien.
+# - Une roulade coûte 50 d'énergie (Roulade.cout) ; chaque coup de l'arme, ses dégâts (étape 605,
+#   Attaque.energie()), au moment où il frappe. Une SPÉCIALE ne coûte que la moitié des siens et un
+#   SORT ne coûte rien (étape 608, demande du 29/12/2026) : il part même en léthargie.
+#   Ce qui ne fait pas de dégâts (Potion, Marque de rappel...) ne coûte rien non plus.
 # - Une action est permise tant qu'il reste de l'énergie, même s'il en manque un peu.
 # - À 0, le héros tombe en LÉTHARGIE : plus rien de ce qui coûte de l'énergie n'est possible tant
 #   que la barre n'est pas PLEINE.
@@ -16,6 +17,8 @@ const COULEUR_LETHARGIE: Color = Color(0.66, 0.6, 0.86)
 # Le voile du héros pendant la léthargie, et le temps (s) entre deux rappels « Léthargie ».
 const VOILE: Color = Color(0.36, 0.32, 0.56, 0.42)
 const ECART_RAPPELS: float = 1.0
+## La part de ses dégâts qu'une attaque spéciale coûte (étape 608 ; les autres coups : 1).
+const PART_SPECIALE: float = 0.5
 
 ## L'énergie quand la barre est pleine.
 @export var maximum: float = 300.0
@@ -56,23 +59,28 @@ func permet(cout: float) -> bool:
 	return cout <= 0.0 or not lethargie
 
 
+## Ce que coûte un coup de l'arme : ses dégâts, ou la moitié si c'est la spéciale.
+static func cout_du_coup(attaque: Attaque, speciale: bool) -> float:
+	return attaque.energie() * (PART_SPECIALE if speciale else 1.0)
+
+
 ## La spéciale peut-elle partir ? Sinon (léthargie), on le rappelle au joueur. (Une utilisation
 ## gratuite ne coûte rien : elle part même en léthargie.)
 func permet_la_speciale(attaque: Attaque) -> bool:
-	if SpecialeOfferte.nombre(joueur) > 0 or permet(attaque.energie()):
+	if SpecialeOfferte.nombre(joueur) > 0 or permet(cout_du_coup(attaque, true)):
 		return true
 	refuser()
 	return false
 
 
-## Un coup de l'arme vient de frapper (étape 605) : il coûte ses dégâts. Un coup coupé avant de
+## Un coup de l'arme vient de frapper (étape 605) : on paie son prix. Un coup coupé avant de
 ## frapper n'a donc rien coûté ; une spéciale gratuite, ou rendue (personne à toucher), non plus.
 func payer_le_coup(combat: CombatJoueur) -> void:
 	var speciale := combat.partie_en_cours == Arme.Partie.SPECIALE
 	if combat.attaque_en_cours == null \
 			or (speciale and (combat.speciale_gratuite or combat.speciale_rendue)):
 		return
-	depenser(combat.attaque_en_cours.energie())
+	depenser(cout_du_coup(combat.attaque_en_cours, speciale))
 
 
 ## Une barre pleine, tout de suite (essais et photos).

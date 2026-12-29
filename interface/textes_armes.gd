@@ -10,22 +10,19 @@ const DEMANDES: Array[String] = ["à terre", "en l'air", "projeté"]
 
 
 ## Ex. « 12 dégâts · portée 2,6 m · arc 35° · 12 d'énergie », « 11 dégâts · ligne de 4 m... », ou
-## pour un lancer : « 3 × 5 dégâts · tir 13 m · 15 d'énergie ».
-static func decrire(attaque: Attaque) -> String:
-	return "%s · %s" % [_decrire_le_coup(attaque), energie(attaque)]
+## pour un lancer : « 3 × 5 dégâts · tir 13 m · 15 d'énergie ». « speciale » : elle coûte moins.
+static func decrire(attaque: Attaque, speciale: bool = false) -> String:
+	return "%s · %s" % [_decrire_le_coup(attaque), energie(attaque, speciale)]
 
 
 ## Ce que coûte un coup (étape 605) : « 39 d'énergie », « 40 à 90 d'énergie », « sans énergie ».
-static func energie(attaque: Attaque) -> String:
+static func energie(attaque: Attaque, speciale: bool = false) -> String:
 	if not attaque.texte_energie.is_empty():
 		return "%s d'énergie" % attaque.texte_energie
-	var texte := _d_energie(attaque.energie())
+	var cout := roundi(Endurance.cout_du_coup(attaque, speciale))
+	var texte := "%d d'énergie" % cout if cout > 0 else "sans énergie"
 	# La Rafale paie à chaque fois que ses poings repartent.
 	return texte + " par salve" if attaque.repetee_tant_que_tenue else texte
-
-
-static func _d_energie(cout: float) -> String:
-	return "%d d'énergie" % roundi(cout) if roundi(cout) > 0 else "sans énergie"
 
 
 static func _decrire_le_coup(attaque: Attaque) -> String:
@@ -84,7 +81,6 @@ static func decrire_sort(sort: Sort) -> String:
 			if statut.facteur_vitesse_attaque != 1.0:
 				morceaux.append("attaque %s" % pourcentage(statut.facteur_vitesse_attaque))
 			morceaux.append("pendant %s s" % nombre(statut.duree))
-		_ajouter_l_energie(morceaux, sort)
 		morceaux.append("recharge %s s" % nombre(sort.recharge))
 		return " · ".join(morceaux)
 	if attaque.degats > 0.0:
@@ -104,14 +100,8 @@ static func decrire_sort(sort: Sort) -> String:
 		morceaux.append("dissipe les projectiles")
 	if sort.utilisations > 1:
 		morceaux.append("%d utilisations" % sort.utilisations)
-	_ajouter_l_energie(morceaux, sort)
 	morceaux.append("recharge %s s" % nombre(sort.recharge))
 	return " · ".join(morceaux)
-
-
-# Ce que coûte un lancer (étape 594) : « 120 d'énergie », ou « sans énergie » s'il est gratuit.
-static func _ajouter_l_energie(morceaux: PackedStringArray, sort: Sort) -> void:
-	morceaux.append(_d_energie(sort.energie()))
 
 
 ## 1.3 -> « +30 % » ; 0.5 -> « -50 % ».

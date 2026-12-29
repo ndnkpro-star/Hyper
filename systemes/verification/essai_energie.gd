@@ -10,7 +10,6 @@ const PROFIL := EssaiReglages.PROFIL
 const DEPART := Vector3(-2.6, 0.0, 1.0)
 const PLUME: Bonus = preload("res://donnees/objets/plume_du_vent.tres")
 const TALON: Bonus = preload("res://donnees/objets/talon_d_achille.tres")
-const SORTS: CatalogueSorts = preload("res://donnees/sorts/catalogue.tres")
 const EN_L_AIR: Statut = preload("res://donnees/statuts/en_l_air.tres")
 const BRULURE: Statut = preload("res://donnees/statuts/brulure.tres")
 const PROTEGES: Array[String] = ["porte_dalle", "pion_gladiateur", "roi_cendres", "squelette"]
@@ -23,7 +22,6 @@ static func tout(photographe: Node) -> void:
 	await _la_grace(photographe)
 	await _les_proteges(photographe)
 	await _le_talon(photographe)
-	_les_couts(photographe)
 	photographe.get_window().size = EssaiReglages.DEBOUT
 	await photographe._images(20)
 	await _l_echo_debout(photographe)
@@ -78,6 +76,8 @@ static func _les_roulades(photographe: Node, nom: String) -> void:
 	await photographe._images(40)
 
 
+# Un sort ne coûte rien (étape 608) : la barre ne bouge pas, et il part même en léthargie. Son
+# bouton ne montre alors aucune attente.
 static func _un_sort_en_lethargie(photographe: Node) -> void:
 	await EssaiNouveautes._place(photographe, "epee")
 	var joueur: Joueur = photographe.joueur
@@ -92,27 +92,14 @@ static func _un_sort_en_lethargie(photographe: Node) -> void:
 		joueur.endurance.depenser(1000.0)
 		await photographe._images(5)
 		if nom == "boule_de_feu":
-			await PhotosRessenti._photo(photographe, "energie-sort-bloque")
+			await PhotosRessenti._photo(photographe, "energie-sort-en-lethargie")
 		var charges := joueur.lanceur_sort.charges
+		var attente := joueur.lanceur_sort.attente_affichee()
 		await _appuyer(photographe, &"sort")
-		print("ESSAI énergie, ", nom, " : coûte ", joueur.lanceur_sort.sort.energie(), ", reste ",
-			snappedf(reste, 0.1), " / 300 ; en léthargie il part ",
-			joueur.lanceur_sort.charges < charges)
+		print("ESSAI énergie, ", nom, " : reste ", snappedf(reste, 0.1), " / 300 (attendu 300) ; ",
+			"en léthargie ", joueur.endurance.lethargie, ", attente du bouton ", attente,
+			", il part ", joueur.lanceur_sort.charges < charges, " (attendu true)")
 		await photographe._images(120)
-
-
-static func _les_couts(photographe: Node) -> void:
-	var textes := PackedStringArray()
-	for base in SORTS.sorts:
-		var sort := base
-		var couts := PackedStringArray()
-		while sort != null:
-			couts.append(str(roundi(sort.energie())))
-			sort = sort.niveau_suivant
-		textes.append("%s %s" % [base.nom, "/".join(couts)])
-	print("ESSAI énergie, coût des sorts : ", " ; ".join(textes))
-	print("ESSAI énergie, texte : ", TextesArmes.decrire_sort(SORTS.sorts[0]), " | ",
-		photographe.joueur.roulade.cout)
 
 
 # --- Le Coup de grâce -------------------------------------------------------------------------

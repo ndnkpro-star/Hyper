@@ -69,7 +69,8 @@ const NOMS_EFFETS: Array[String] = [
 @export var brise_boucliers: bool = false
 ## Ses dégâts comptent ce nombre de fois pour la barre de break d'un boss (étape 578 ; 1 = normal).
 @export var force_break: float = 1.0
-## Coup de l'arme du héros : l'énergie qu'il dépense quand il frappe (étape 605, voir Endurance).
+## Coup de l'arme du héros : l'énergie qu'il dépense quand il frappe (étape 605, voir Endurance ;
+## une spéciale n'en paie que la moitié, étape 608 : écrire ici le nombre entier).
 ## -1 = tous ses dégâts de base sur un ennemi (ses frappes ou ses projectiles additionnés). À écrire
 ## si le coup frappe autrement que par ces réglages (ex. les 6 coups de pied de la Bicyclette).
 @export var cout_energie: float = -1.0

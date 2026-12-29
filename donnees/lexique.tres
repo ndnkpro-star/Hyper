@@ -909,7 +909,7 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Foo fighter"
 icone = "🤼"
-texte = "2e spéciale du Taijutsu (au choix chez le maître d'armes). Tu attrapes l'ennemi le plus proche, tu le couches par terre et tu lui donnes 17 coups de poing très rapides (chacun vaut un coup de ta Rafale), puis trois énormes : × 4, × 16 et × 42. Le dernier fait une onde de choc qui PROJETTE tous les autres ennemis (4 m autour) ; ta cible, elle, reste à terre 1 s de plus. Pendant ce temps, rien ne te déplace et rien ne te blesse, même pas une brûlure (et tu ne peux pas rouler). Les cartes qui renforcent la Rafale renforcent aussi ces coups. Un boss ou un mini-boss : seulement s'il est ÉTOURDI. Il vide toute ta barre d'énergie. Recharge 20 s."
+texte = "2e spéciale du Taijutsu (au choix chez le maître d'armes). Tu attrapes l'ennemi le plus proche, tu le couches par terre et tu lui donnes 17 coups de poing très rapides (chacun vaut un coup de ta Rafale), puis trois énormes : × 4, × 16 et × 42. Le dernier fait une onde de choc qui PROJETTE tous les autres ennemis (4 m autour) ; ta cible, elle, reste à terre 1 s de plus. Pendant ce temps, rien ne te déplace et rien ne te blesse, même pas une brûlure (et tu ne peux pas rouler). Les cartes qui renforcent la Rafale renforcent aussi ces coups. Un boss ou un mini-boss : seulement s'il est ÉTOURDI. Il coûte 178 d'énergie, plus de la moitié de ta barre. Recharge 20 s."
 
 [sub_resource type="Resource" id="Entree_129"]
 script = ExtResource("2_entree")
@@ -1315,14 +1315,14 @@ script = ExtResource("2_entree")
 categorie = "Les bases"
 titre = "Énergie"
 icone = "🔋"
-texte = "La barre VERTE sous ta barre de vie : 300 d'énergie. Une roulade en coûte 50. Un coup d'arme (combo, attaque chargée, spéciale) et un sort coûtent les dégâts qu'ils font : le prix est écrit sur leur fiche, chez le maître d'armes. Ce qui ne fait pas de dégâts (Potion, Marque de rappel, Surcharge, Fouet de l'Osa...) ne coûte rien. Ce que tu viens de dépenser reste en JAUNE un court instant. Tu peux agir tant qu'il t'en reste, même un peu. Elle revient toute seule (40 par seconde) dès que tu arrêtes d'en dépenser : souffle entre deux assauts. À zéro : LÉTHARGIE. La Plume du vent divise par 2 le coût des roulades ; le Pas de l'éclair le baisse de 30 %."
+texte = "La barre VERTE sous ta barre de vie : 300 d'énergie. Une roulade en coûte 50. Un coup d'arme (combo, attaque chargée) coûte les dégâts qu'il fait, une spéciale la MOITIÉ des siens : le prix est écrit chez le maître d'armes. Les SORTS ne coûtent rien, ni la Potion et la Marque de rappel. Ce que tu viens de dépenser reste en JAUNE un court instant. Tu peux agir tant qu'il t'en reste, même un peu. Elle revient toute seule (40 par seconde) dès que tu arrêtes d'en dépenser : souffle entre deux assauts. À zéro : LÉTHARGIE. La Plume du vent divise par 2 le coût des roulades ; le Pas de l'éclair le baisse de 30 %."
 
 [sub_resource type="Resource" id="Entree_187"]
 script = ExtResource("2_entree")
 categorie = "Statuts"
 titre = "Léthargie"
 icone = "🌀"
-texte = "Ton énergie est tombée à zéro : plus d'attaque, plus de roulade, ni de sort qui coûte de l'énergie, tant que la barre n'est pas PLEINE (environ 8 s). Tu peux marcher, et lancer ce qui ne coûte rien (la Potion, la Surcharge...). La barre devient violette, et les secondes s'écrivent sur les boutons. Pour l'éviter : arrête-toi de frapper un instant avant que la barre soit vide."
+texte = "Ton énergie est tombée à zéro : plus d'attaque ni de roulade tant que la barre n'est pas PLEINE (environ 8 s). Tu peux marcher et lancer ton SORT (ou la Potion) : ils ne coûtent rien. La barre devient violette, et les secondes s'écrivent sur les boutons. Pour l'éviter : arrête-toi de frapper un instant avant que la barre soit vide."
 
 [sub_resource type="Resource" id="Entree_188"]
 script = ExtResource("2_entree")

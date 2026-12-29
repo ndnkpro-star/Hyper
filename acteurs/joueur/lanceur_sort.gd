@@ -3,8 +3,7 @@
 # (L, molette de la souris, RB). Après un lancer, il faut attendre la recharge.
 # Certains sorts ont plusieurs utilisations (ex. le Torrent : 2) : on peut les lancer
 # d'affilée, puis elles reviennent une par une.
-# Étape 594 : chaque lancer coûte aussi de l'énergie (Sort.energie(), voir Endurance) ; en
-# léthargie, un sort qui coûte de l'énergie ne part pas.
+# Un sort ne coûte pas d'énergie (étape 608) : il part même en léthargie.
 # Le sort de départ est celui choisi chez le maître d'armes ; en partie, un trésor
 # peut le remplacer par un autre.
 class_name LanceurSort
@@ -156,24 +155,17 @@ func _physics_process(delta: float) -> void:
 		sort_relance.emit()
 	elif sort != null and peut_lancer():
 		lancer()
-	elif sort != null and charges > 0 and not a_assez_d_energie() and not joueur.est_mort:
-		joueur.endurance.refuser()
 
 
 # Pas pendant qu'un coup d'épée part, ni en roulade, ni étourdi, ni mort.
 # Sauf un sort « lançable à tout moment » (la Bourrasque) : seulement pas étourdi, ni mort.
 func peut_lancer() -> bool:
-	if charges <= 0 or not a_assez_d_energie():
+	if charges <= 0:
 		return false
 	if sort != null and sort.lancable_a_tout_moment:
 		return not joueur.est_mort and not joueur.statuts.est_immobilise() \
 			and joueur.projection == null
 	return joueur.peut_agir() and joueur.combat.peut_etre_interrompu()
-
-
-# L'énergie du héros permet-elle ce sort ? (Un sort gratuit part même en léthargie.)
-func a_assez_d_energie() -> bool:
-	return sort == null or joueur.endurance.permet(sort.energie())
 
 
 func lancer() -> void:
@@ -233,12 +225,11 @@ func lancer() -> void:
 	_apres_lancer(direction)
 
 
-# Une utilisation du sort part : son énergie, compteurs, signal (Typhon, Focus...), éclat, et le
+# Une utilisation du sort part : compteurs, signal (Typhon, Focus...), éclat, et le
 # compte à rebours de la prochaine utilisation démarre (s'il ne tourne pas déjà). Aussi appelé par
 # un sort à effet qui se relance (la Rouquine, étape 294).
 func depenser_une_utilisation() -> void:
 	charges -= 1
-	joueur.endurance.depenser(sort.energie())
 	Exploits.ajouter("sorts_lances")
 	sort_lance.emit(sort)
 	EffetPonctuel.creer(
@@ -406,8 +397,7 @@ func progression_recharge() -> float:
 
 # Ce que montre le bouton du sort (étape 291) : x = la part sombre de la recharge (0 à 1),
 # y = les secondes restantes. Pendant un effet qui prend le bouton (ex. l'échange de places
-# d'Âme sœur), c'est SON attente ; sinon la recharge, quand plus aucune utilisation n'est prête, ou
-# la fin de la léthargie si elle est plus longue (étape 594).
+# d'Âme sœur), c'est SON attente ; sinon la recharge, quand plus aucune utilisation n'est prête.
 # Vector2.ZERO = rien à montrer.
 func attente_affichee() -> Vector2:
 	if EffetSort.bouton_pris(self):
@@ -415,9 +405,8 @@ func attente_affichee() -> Vector2:
 		if attente.x <= 0.0:
 			return Vector2.ZERO
 		return Vector2(clampf(attente.x / maxf(attente.y, 0.01), 0.0, 1.0), attente.x)
-	var fatigue := Vector2.ZERO if a_assez_d_energie() else joueur.endurance.attente()
-	if charges > 0 or fatigue.y > recharge_restante:
-		return fatigue
+	if charges > 0:
+		return Vector2.ZERO
 	return Vector2(1.0 - progression_recharge(), recharge_restante)
 
 

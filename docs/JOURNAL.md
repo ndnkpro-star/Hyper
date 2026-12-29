@@ -8659,3 +8659,18 @@ Maîtrise élémentaire. Les textes comme « Brûlure 4/10 » restent au-dessus 
 2. Chez le **maître d'armes** (hub), ouvre un coup : son prix en énergie est écrit après ses dégâts.
 3. Joue une partie : dans les Ruines, pas de Porte-dalle ni d'Élémentaire de foudre avant la 5e salle.
 4. Au pupitre de la salle d'essai, prends **Kirin** et **Blaster**, et déclenche-les deux fois : une seule scène chacun.
+
+## Étape 608 : spéciales à moitié prix, sorts gratuits (29/12/2026)
+
+**Ce qu'on a fait** : une attaque spéciale coûte la moitié de ses dégâts en énergie, et un sort ne coûte plus rien. Il part donc même en léthargie.
+
+**Notions apprises**
+- **Un seul endroit pour un réglage** : la moitié est écrite une seule fois, `PART_SPECIALE = 0.5`, tout en haut de `acteurs/joueur/endurance.gd`. Le combat, le bouton du téléphone et les
+  textes du maître d'armes posent tous la même question : « combien coûte ce coup ? ». Change ce nombre, et tout suit.
+- **Retirer, c'est aussi programmer** : pour les sorts, on n'a pas mis leur prix à 0, on a enlevé le calcul. Moins de lignes, moins d'endroits où un défaut peut se cacher. Git
+  garde l'ancienne version si on change d'avis.
+
+**Comment tester (éditeur Godot)**
+1. F5 → hub → **maître d'armes** → spéciale : le Coup de grâce écrit « 80 d'énergie », le Foo fighter « 178 ». Les sorts n'écrivent plus d'énergie.
+2. **Salle d'essai** : lance ton sort. La barre verte ne bouge pas.
+3. Frappe sans t'arrêter jusqu'à la léthargie, puis lance ton sort : il part quand même.

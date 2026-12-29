@@ -43,9 +43,6 @@ extends Resource
 @export var projectiles_par_orbe: int = 3
 ## Temps (s) avant de pouvoir relancer le sort (pour récupérer une utilisation).
 @export var recharge: float = 4.0
-## L'énergie dépensée à chaque lancer (étape 594, voir Endurance). -1 = les dégâts du sort (0 pour
-## un sort qui ne fait pas de dégâts : il ne coûte rien).
-@export var cout_energie: float = -1.0
 ## Nombre d'utilisations d'affilée avant de devoir attendre ; elles reviennent une par une.
 @export var utilisations: int = 1
 ## Si coché : les utilisations EN PLUS (objets, cartes) ne donnent pas d'autres lancers ; c'est
@@ -104,13 +101,6 @@ func element_du_sort() -> Element:
 	if attaque != null and not attaque.elements.is_empty():
 		return attaque.elements[0]
 	return null
-
-
-# L'énergie que coûte un lancer : ses dégâts, sauf si on a choisi un autre nombre.
-func energie() -> float:
-	if cout_energie >= 0.0:
-		return cout_energie
-	return attaque.degats if attaque != null else 0.0
 
 
 # Un sort offensif touche les ennemis (boule de feu, bourrasque...). Un sort

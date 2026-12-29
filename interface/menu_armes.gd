@@ -454,14 +454,14 @@ func _ajouter_une_speciale(speciale: SpecialeArme) -> void:
 	var recharge := speciale.texte_recharge()
 	# (Une spéciale qui a sa propre description ne montre pas ses chiffres : son énergie est ici.)
 	if not speciale.description.is_empty():
-		recharge += " · " + TextesArmes.energie(attaque)
+		recharge += " · " + TextesArmes.energie(attaque, true)
 	carte.ajouter_ligne(recharge)
 	var demande := TextesArmes.demande(attaque)
 	if not demande.is_empty():
 		carte.ajouter_ligne(demande)
 	carte.ajouter_etiquettes(attaque.noms_des_effets())
 	carte.pressed.connect(_choisir_speciale.bind(speciale))
-	_montrer_en_3d_si_on_reste_appuye(carte, attaque)
+	_montrer_en_3d_si_on_reste_appuye(carte, attaque, true)
 
 
 func _marquer_une_speciale(carte: CarteChoix, speciale: SpecialeArme, portee: SpecialeArme) -> void:
@@ -469,7 +469,7 @@ func _marquer_une_speciale(carte: CarteChoix, speciale: SpecialeArme, portee: Sp
 	var choisie := speciale.resource_path == portee.resource_path
 	var texte := speciale.description
 	if texte.is_empty():
-		texte = TextesArmes.decrire(attaque)
+		texte = TextesArmes.decrire(attaque, true)
 	carte.remplir(
 		"SPÉCIALE CHOISIE" if choisie else "SPÉCIALE", speciale.icone, attaque.nom, texte,
 		COULEUR_CHOISIE if choisie else attaque.couleur_affichee()
@@ -477,9 +477,10 @@ func _marquer_une_speciale(carte: CarteChoix, speciale: SpecialeArme, portee: Sp
 	carte.choisie = choisie
 
 
-func _montrer_en_3d_si_on_reste_appuye(carte: CarteChoix, attaque: Attaque) -> void:
+func _montrer_en_3d_si_on_reste_appuye(
+		carte: CarteChoix, attaque: Attaque, speciale: bool = false) -> void:
 	carte.appui_long_actif = true
-	carte.appui_long.connect(func() -> void: FenetreCoup.jouer(self, attaque, arme))
+	carte.appui_long.connect(func() -> void: FenetreCoup.jouer(self, attaque, arme, speciale))
 
 
 func _nouvelle_carte() -> CarteChoix:

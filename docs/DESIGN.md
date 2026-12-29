@@ -739,14 +739,13 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 
 ### L'énergie et la léthargie (étape 594, demande du 28/12/2026)
 - Barre de **300**, fine et verte, sous la barre de vie (`Endurance`, `BarreEndurance`).
-- **Roulade : 50**. **Sort : ses dégâts** (le nombre écrit chez le maître d'armes ; `Sort.cout_energie` permet d'en choisir un
-  autre) : Ruée d'orage 180 / 240 / 240, Boule de feu 120, Âme sœur 100 / 100 / 200, Bourrasque 64 / 128 / 192... Les sorts sans
-  dégâts (Surcharge, Fouet de l'Osa, Résurgence 1 et 2) ne coûtent rien. Relancer la Rouquine coûte son prix ; les boutons d'un
-  sort déjà lancé (flaque, échange d'Âme sœur, tirs de la Boule de feu 3) sont gratuits.
-- **Coup d'arme : ses dégâts** (étape 605, demande du 28/12/2026 ; avant : gratuit), combo, attaque chargée et spéciale : le total de
+- **Roulade : 50**. **Sort : rien** (étape 608, demande du 29/12/2026 ; avant : ses dégâts). Un sort part donc **même en léthargie** :
+  seul son temps de recharge compte.
+- **Spéciale : la moitié de ses dégâts** (étape 608, même demande ; avant : tous ; `Endurance.PART_SPECIALE`) : Coup de grâce 80, Lotus 58,
+  Substitution 25, Poursuite lunaire 24, Piège à kunai 23, Foo fighter 178 (il ne vide plus toute la barre). Potion, Marque de rappel : 0.
+- **Coup d'arme : ses dégâts** (étape 605, demande du 28/12/2026 ; avant : gratuit), combo et attaque chargée : le total de
   ce que le coup fait à UN ennemi (dégâts × frappes × projectiles), avec ses dégâts **de base** : les cartes de dégâts ne le rendent pas
-  plus cher. Ex. Balayage lunaire 12, Demi-lune 18, Shuriken explosif 80, Coup de grâce 160 ; Foo fighter 355 : il vide toujours la
-  barre. Potion et Marque de rappel : 0. Le prix est écrit sur la fiche du coup. Il se paie **au moment où le coup frappe** : un coup
+  plus cher. Ex. Balayage lunaire 12, Demi-lune 18, Shuriken explosif 80. Le prix est écrit sur la fiche du coup. Il se paie **au moment où le coup frappe** : un coup
   coupé avant ne coûte rien, une spéciale rendue (personne à toucher) ou gratuite (Essence de poursuite) non plus.
 - Mesuré en vrai (combo de départ, sans jamais s'arrêter, barre pleine) : léthargie après **11,6 s** à l'épée, **7,2 s** à l'arme de jet, **5,5 s** au
   Taijutsu (Rafale tenue : 8,7 s) ; puis environ 8 s sans pouvoir frapper. Leviers si c'est trop : `retour_par_seconde`, `attente_du_retour` et
@@ -755,7 +754,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   comme la vie perdue.
 - Le temps de recharge des sorts ne change pas.
 - Une action est permise tant qu'il reste de l'énergie, même s'il en manque ; elle tombe alors à 0.
-- À **0** : **léthargie**. Plus aucune action qui coûte de l'énergie (donc plus d'attaque depuis l'étape 605 ; la Potion, si) tant que
+- À **0** : **léthargie**. Plus aucune action qui coûte de l'énergie (plus de roulade ni d'attaque ; les sorts et la Potion, si) tant que
   la barre n'est pas **pleine**. La barre est violette
   et porte le mot, les boutons montrent les secondes, le héros a un voile violet.
 - Choix faits sans demander : l'énergie revient de **40 par seconde**, 0,6 s après la dernière dépense (léthargie : 8,1 s).
