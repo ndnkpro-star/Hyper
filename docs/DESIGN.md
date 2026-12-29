@@ -751,9 +751,9 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   ce que le coup fait à UN ennemi (dégâts × frappes × projectiles), avec ses dégâts **de base** : les cartes de dégâts ne le rendent pas
   plus cher. Ex. Balayage lunaire 6, Demi-lune 9, Shuriken explosif 40. Le prix est écrit sur la fiche du coup. Il se paie **au moment où le coup frappe** : un coup
   coupé avant ne coûte rien, une spéciale rendue (personne à toucher) ou gratuite (Essence de poursuite) non plus.
-- Mesuré en vrai (combo de départ, sans jamais s'arrêter, barre pleine) : léthargie après **11,6 s** à l'épée, **7,2 s** à l'arme de jet, **5,5 s** au
-  Taijutsu (Rafale tenue : 8,7 s) ; puis environ 8 s sans pouvoir frapper. Leviers si c'est trop : `retour_par_seconde`, `attente_du_retour` et
-  `maximum` (nœud Endurance du joueur), ou le prix d'un coup (`cout_energie`).
+- Mesuré en vrai (combo de départ, sans jamais s'arrêter, barre pleine ; étape 609, entre parenthèses avant) : léthargie après **36 s** à l'épée (11,6),
+  **15 s** à l'arme de jet (7,2), **12 s** au Taijutsu (5,5 ; Rafale tenue : 17 s, avant 8,7) ; puis 4 s sans pouvoir frapper (8,1). Leviers :
+  `retour_par_seconde`, `attente_du_retour`, `duree_lethargie` et `maximum` (nœud Endurance du joueur), ou le prix d'un coup (`cout_energie`).
 - **La trace jaune** (étape 604, même demande) : ce qu'on vient de dépenser reste en jaune derrière la barre 0,35 s, puis descend,
   comme la vie perdue.
 - Le temps de recharge des sorts ne change pas.

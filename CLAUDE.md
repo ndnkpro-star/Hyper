@@ -1487,7 +1487,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   mesure les deux). Étapes 608 et 609 : on n'en paie que la MOITIÉ (`PART_SPECIALE`, `PART_COUP`) ; `Endurance.cout_du_coup(attaque, speciale)` = LE prix, à lire
   partout, aussi pour un texte (`TextesArmes.decrire(attaque, true)`) ; `cout_energie` et `cout_energie_entre` (coût qui change, Ten-Chi-Jin) s'écrivent ENTIERS.
   `duree_lethargie` = 4 s, quelle que soit la barre. `Attaque.energie_rendue_si_victoire` (Coup de grâce) : `Endurance.quand_ennemi_vaincu()`, appelé par
-  `Joueur.notifier_ennemi_vaincu()` (solo : avant de payer ; coop : après, on rend). `Endurance.agrandir()` = `ObjetEnergieMax` (Pile de Volta). Un essai qui frappe en boucle appelle `joueur.endurance.remplir()` à chaque image, sinon il finit en léthargie.
+  `Joueur.notifier_ennemi_vaincu()` (solo : avant de payer ; coop : après, on rend). `Endurance.agrandir()` = `ObjetEnergieMax` (Pile de Volta). 
+  Un essai qui frappe en boucle appelle `joueur.endurance.remplir()` à chaque image, sinon il finit en léthargie.
   PROTÉGÉ : `ProtectionEnnemi.est_protege(ennemi)` = LA réponse pour tous les boucliers (dalle, pion, magique, boîte, cadran...) ; rien ne fait tomber,
   ne projette ni ne soulève un ennemi protégé. Un nouvel ennemi protégé : une fonction `est_protege()` suffit.
   À TERRE : `ObjetDegatsATerre.facteur(joueur, ennemi)` (Talon d'Achille ; coups et malus). Coup de grâce refusé tant que `dans_les_airs()`.
