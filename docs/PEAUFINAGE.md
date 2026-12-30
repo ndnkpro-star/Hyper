@@ -676,6 +676,12 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
     `donnees/decors/glacier.tres`.)
   - **Images de chargement** : celle du Loup-garou montre encore l'ancien sol du Glacier. **Gardée comme elle est pour l'instant** (la personne, 28/12/2026).
   - **Chapeau de l'Écho** : vu du téléphone, il cache presque tout son geste de court-circuit ; on voit surtout le cambré du début.
+- **Lot du 30/12/2026, 2e partie (étapes 620 à 630)**, à régler en jouant :
+  - **Rafale tenue** : + 20 % par seconde sans limite ; l'énergie l'arrête vers 17 s (× 4,4). Avec une Pile de Volta et beaucoup de Vigueur : trop fort contre un boss ?
+  - **Morsure au niveau 3** : 40 dégâts toutes les 0,5 s à tous les ennemis au-dessus (choix de Claude ; la demande donnait 20 pour le niveau 2).
+  - **Coucou** : quand son bouclier est brisé, il reste dehors et sonné : trop facile avec une spéciale qui se recharge vite ?
+  - **Coop** : les coéquipiers voient la flaque, pas le héros qui bondit pour mordre ; les scènes des combinaisons restent le geste seul.
+  - **Page relancée** : si le message « Le jeu s'est relancé tout seul » apparaît encore, envoyer le rapport (Pause > Options > Image > Copier le rapport).
 - **Lot du 30/12/2026 (étapes 612 à 619)**, chiffres de Claude à régler en jouant :
   - **Esquive parfaite** : 0,2 s de fenêtre (`EsquiveParfaite.FENETRE`) : trop facile, trop dur ? Ralenti de 0,45 s à 25 % (`Ressenti.FACTEUR_ESQUIVE`, `DUREE_ESQUIVE`).
   - **Coop** : pas d'esquive parfaite à plusieurs (les coups sont calculés par le serveur, qui n'a pas le leurre). Le répit de 0,5 s, lui, marche.

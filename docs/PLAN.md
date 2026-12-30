@@ -459,7 +459,11 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   remboursé s'il achève sa cible ; objet de foudre « Pile de Volta » (+100 d'énergie maximum).
 - [x] **Étapes 612 à 619 (30/12/2026)** : esquive parfaite ; répit de 0,5 s après un coup ; Poursuite lunaire qui rend l'énergie ; cartes précieuses des objets
   rares ; feu au sol à la forme de chaque zone ; malus qui grandissent avec les charges ; Embrasement 3 ; M le Maudit ; place du Shopper avant le boss.
-- [ ] **Valseuse de givre** : une façon de l'affaiblir, comme l'Écho des Ruines (« Le faux pas », `docs/IDEES_BOSS.md`, la personne choisit).
+- [x] **Étapes 620 à 630 (30/12/2026)** : parure de toutes les cartes, cartes rares encore plus précieuses ; la flaque de Résurgence mord ; Rafale plantée au
+  sol et de plus en plus forte ; bouclier du Coucou ; Onde tranchante ; Écho des Ruines ; Vigueur ; croix rouge du Voyageur ; une vraie scène par combinaison ;
+  mémoire du jeu réservée au lancement (page qui se relançait).
+- [ ] **Valseuse de givre** : une façon de l'affaiblir, comme l'Écho des Ruines (10 idées dans `docs/IDEES_BOSS.md`, « Le faux pas » refusé ; la personne choisit).
+- [ ] **Morsure de la flaque** : l'animation `Flaque_Morsure`, à l'atelier 3D (`docs/ANIMATIONS_MORSURE.md`).
 - [ ] **Deux salles d'événement de plus** (demande du 28/12/2026) : idées dans `docs/IDEES_SALLES.md`, la personne choisit.
 - [ ] **Deux demandes que la personne est en train d'écrire** (28/12/2026) : un **objet actif** (« toutes les 25 secondes », « au-dessus de 100 PV ») et un
   changement pour **Buddy**. Attendre la suite avant de commencer.

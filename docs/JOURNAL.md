@@ -8727,3 +8727,38 @@ Maîtrise élémentaire. Les textes comme « Brûlure 4/10 » restent au-dessus 
 4. Pose des Brûlures sur un ennemi : les flammes sont petites et pâles, puis grandissent.
 5. Chez le **Voyageur D.D** ou dans un coffre de Midas : la Sangsue, la Dernière étincelle et l'Enclume d'Héphaïstos ont leur carte dorée.
 6. Taijutsu, spéciale **Poursuite lunaire** : projette un ennemi presque mort, puis lance-la : « +80 d'énergie ».
+
+## Étapes 620 à 630 : la parure des cartes, la morsure et la mémoire du jeu (30/12/2026)
+
+**Ce qu'on a fait**
+- Étape 620 : toutes les cartes ont une parure ; les objets rares ont un vrai tableau dans un cadre d'or.
+- Étape 621 : un pylône de l'Écho brisé vide 3 % de sa barre de break, et n'abîme plus les autres.
+- Étape 622 : l'effet d'élément des projectiles est 2 fois plus petit.
+- Étape 623 : la flaque mord.
+- Étape 624 : Vigueur donne aussi 5 d'énergie maximum.
+- Étape 625 : le jeu réserve sa mémoire au lancement.
+- Étape 626 : la Rafale plante le héros au sol et devient plus forte avec le temps.
+- Étape 627 : le Coucou caché a un bouclier.
+- Étape 628 : une croix rouge sur les objets retirés chez le Voyageur.
+- Étape 629 : une Onde tranchante plus large, plus longue, plus forte.
+- Étape 630 : chaque combinaison a sa propre scène.
+
+**Notions apprises**
+- **La mémoire, c'est une boîte** : un jeu range tout ce qu'il utilise (cartes, monstres, sons) dans une boîte. Quand elle est pleine, il en demande une plus grande, et il faut
+  un instant pour tout y mettre. Sur un ordinateur, on ne voit rien. Sur un téléphone, demander plus de place en pleine partie peut suffire pour que le téléphone ferme la page.
+  On demande donc la grande boîte dès le début, pendant le chargement, quand il n'y a encore rien à perdre.
+- **Mesurer avant de réparer** : on a noté la taille de la boîte pendant une partie de 7 mondes. Elle ne grandit qu'une fois, au milieu du jeu, puis plus jamais : ce n'est donc pas
+  une « fuite » (une boîte qui se remplit sans fin). Sans cette mesure, on aurait cherché au mauvais endroit.
+- **Un défaut caché dans une bonne idée** : « un coup de foudre saute d'un pylône à l'autre » avait l'air d'un bonus. Mais avec une arme de foudre, CHAQUE coup sautait :
+  les trois pylônes tombaient ensemble, et le court-circuit ne servait plus à rien.
+- **Trop de lumière cache tout** : les gestes des combinaisons étaient différents, mais un grand éclair blanc couvrait le plus beau moment. On a baissé l'éclair, et chaque
+  geste s'est mis à se voir. Avant d'ajouter, regarder ce qui cache.
+- **Une file d'attente** : deux scènes demandées en même temps ? La 2e attend son tour dans une file, comme à la boulangerie, au lieu d'être jetée.
+
+**Comment tester (éditeur Godot)**
+1. F5 → hub → **salle d'essai** → pupitre : regarde les cartes, puis cherche la **Sangsue** (objet rare).
+2. Sort **Résurgence** au niveau 2 (pupitre) : lance-la près d'un squelette, garde le bouton du sort appuyé et passe sous lui : il se fait mordre.
+3. **Taijutsu**, garde l'attaque appuyée : « +20 % », « +40 % »... Fais apparaître un boss qui pousse (bouton « Poussée ») : tu ne bouges pas.
+4. Menu des outils → **L'Écho des Ruines** : avec une carte de foudre, brise un pylône : les deux autres restent entiers, et la barre blanche sous sa vie baisse.
+5. Hub → **Voyageur D.D** : retire un objet : une croix rouge barre sa carte.
+6. Pupitre : prends les cartes de deux combinaisons (par exemple Blaster et Tempête de fuego) : leurs scènes ne se ressemblent plus.

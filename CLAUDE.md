@@ -1255,7 +1255,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   (à rendre après une scène, plutôt que `zoom`). Tout nouvel allié qui marche doit appeler `SolMouvant.transporter`.
   ENNEMIS (modèles de l'atelier, étapes 480 à 483 ; les corps provisoires faits en code sont retirés) : « Être remonté » = nœud `Corps/Ressort` (`Ressort`, `acteurs/ennemis/ressort.gd`, réglages
   par scène : `duree`, `duree_vide`, `usure_attaque`, `allure_vide`, `degats_recus_vide`, `bloque_les_coups` ; groupe `ressorts`, `remonter()`) :
-  un nouvel automate = une scène avec ce nœud, sans script. Remonteur, Coucou (`peut_etre_touche()` = dehors), Illusionniste (`faux`,
+  un nouvel automate = une scène avec ce nœud, sans script. Remonteur, Coucou (caché = `BouclierMagique`, étape 627), Illusionniste (`faux`,
   `original`, `copies`), Échassier (`est_au_sol()`), Imitateur (`LanceurSort.sort_lance`), LanceurCouteaux (`SilhouetteCouteaux extends
   FrappeAuSol`), Acrobate (par deux ; `modele_du_partenaire` = le bleu). `ProjectionEnnemi.peut_projeter()` refuse l'Échassier perché, les
   faux Illusionnistes et tout ennemi protégé.
@@ -1523,6 +1523,17 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   CARTES PRÉCIEUSES : `CarteChoix.precieuse = Objet.est_rare(contenu)`, à écrire partout où l'on crée la carte d'un objet ; dessin = `ParurePrecieuse`.
   `Attaque.energie_gagnee_si_victoire` ; `Sort.statut_renforce` + `cumuls_max_en_plus` (tant que le sort est équipé, `Statuts._cumuls_max_pour`).
   Essai : `-- --photos --reglages --lot-30 combat` ou `feux` (`EssaiLot30`).
+- 2e lot du 30/12/2026 (étapes 620 à 630, règles dans DESIGN.md) :
+  CARTES : `ParureCarte` = toutes les cartes, `ParurePrecieuse` = les rares ; `CarteChoix.barree` = grosse croix rouge.
+  `RafaleTenue` (nœud `Joueur.rafale`) : `est_plante()` = plus aucun recul ni poussée ; `renforcer(coup)`. Tout nouveau « peut-il être déplacé ? » le teste, comme `Joueur.cloue`.
+  `BarreBreak.entamer(part)` = vider une part de la barre sans coup. `Projectile.bute_par_le_milieu` = un tir très large ne bute que par son milieu (il longe les murs).
+  FLAQUE : `MorsureFlaque` (`degats_morsure`, `intervalle_morsure` de `Resurgence`) ; `EffetSort.voile_du_heros()` = couleur du héros pendant un sort. Commande : `docs/ANIMATIONS_MORSURE.md`.
+  SCÈNES DES COMBINAISONS : décor d'une fiche = `SceneCombinaison.pieces` (`PieceDeScene` : fichier de l'atelier, moment, place, cercle, `ouverture` = arc vide côté caméra,
+  `teinte`), monté par `DecorCombinaison` ; caméra = `zoom`, `descente`, `biais` ; scènes en même temps = une file (groupe `GROUPE_FILE`).
+  MÉMOIRE DU JEU SUR LE WEB : `gardien.html` réserve `RESERVE` Mo au lancement (`hyper_reserve` dans la page : « non » = ce téléphone a refusé, plus jamais essayé). Si l'essai
+  web montre que la mémoire grandit encore en pleine partie, augmenter `RESERVE`. Une page fermée par le téléphone est reconnue au retour (`#relance`).
+  Ce que chaque morceau du jeu pèse : workflow `essai_place.yml` (`outils/essais/mesurer_memoire.gd`, lignes « PLACE »).
+  Essai : `-- --photos --reglages --lot-30b regles`, `cartes` ou `scenes` (`EssaiLot30b`).
 - **ABANDONNÉ (la personne, 25/12/2026) : les idées de nouveaux combos** (spéciale au milieu du combo, « le combo se souvient »...) : ne plus les
   proposer. `docs/IDEES_COUPS.md` ne garde que les mesures.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur

@@ -123,7 +123,7 @@ Autoload `Ressenti` (`systemes/ressenti.gd`) :
 - **Coups à débloquer** (utilisations) : Demi-lune 30 (18 dégâts, l'épée passe au-dessus de la tête, **projette** à 3,5 m), Harpon de lame 80
   (14, lancée à **6 m** au bout d'une chaîne, **ramène** l'ennemi touché, voir plus bas), **Fend-terre** 250 (62, saut périlleux avant, entaille de
   4,6 m dans le sol et 2,2 m tout autour du héros, **fait tomber à terre** depuis l'étape 559, **brise les boucliers**), **Assaut aérien** 400 (ruée de 2,5 m, 2 coups de pied de 7 qui soulèvent, puis 20 qui **projettent** à
-  6 m), Onde tranchante 500, Traversée 1000 (19,5, refaite à l'étape 547), Saut en vrille 1100 (2 × 24, bond de 5 m, la 2e frappe **projette** à 6 m). « Fend-terre » et « Assaut aérien » : noms de Claude.
+  6 m), Onde tranchante 500 (13,65 ; étape 629, demande du 30/12/2026 : 2 fois plus large, 9 m de portée, + 50 % de dégâts), Traversée 1000 (19,5, refaite à l'étape 547), Saut en vrille 1100 (2 × 24, bond de 5 m, la 2e frappe **projette** à 6 m). « Fend-terre » et « Assaut aérien » : noms de Claude.
 - **Étape 529 (demande du 24/12/2026)** : le **Harpon de lame** a une priorité invisible : il vise d'abord le **dernier ennemi projeté** par l'arme du
   héros (dans les 2,5 s, à 6 m au plus) ; le héros se tourne vers lui et la lame traverse les autres. **Coup de grâce** plus rapide (0,6 s en tout au
   lieu de 1 s) : décollage, salto, plongeon, silhouettes dorées. **Assaut aérien** : + 1 m de projection (le nom du coup manquait
@@ -340,6 +340,9 @@ Transformateur… et maintenant aussi la carte Cadence : `CombatJoueur.vitesse_d
 l'animation et les coéquipiers) ; la zone est un **rectangle de 2 m de long sur 1 m de large** devant lui ; quand on
 **lâche** le bouton, la rafale finit par un **Poing final** : **40 dégâts**, projette l'ennemi à **5 m**
 (`Attaque.attaque_finale`, compté comme l'attaque chargée).
+**Étape 626 (demande du 30/12/2026)** : pendant la Rafale et son Poing final, **rien ne déplace le héros** (recul, poussée, blizzard, bousculade ; les
+coups le blessent toujours) ; zone **30 % plus grande** (2,6 m × 1,3 m) ; **+ 20 % de dégâts par seconde tenue** (additionnés, arrondis à l'unité
+inférieure, Poing final compris), sans autre limite que l'énergie.
 
 **Spéciale de base : la Marque de rappel** 🌀 (idée de la personne) : 1er appui = une **marque** lumineuse au sol, à
 ses pieds (la spéciale reste prête) ; 2e appui = il est **téléporté sur la marque** (fumée au départ et à l'arrivée),
@@ -946,7 +949,7 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   limite** (on peut reprendre le même autant de fois qu'on veut ; l'inventaire affiche « ×3 ») :
   | Bonus | Effet (par prise) |
   |---|---|
-  | ❤ Vigueur | **+15 PV max**, et soigne de 15 PV |
+  | ❤ Vigueur | **+15 PV max**, et soigne de 15 PV ; **+5 d'énergie maximum** (étape 624, demande du 30/12/2026) |
   | 🗡 Puissance | **+8 % de dégâts** aux coups de l'**arme** (corps à corps et arme de jet ; depuis l'étape 111, plus les sorts ni les effets des éléments) |
   | 👢 Agilité | **+6 % de vitesse** de déplacement |
   | ⏳ Concentration | recharge de la spéciale et du sort **8 % plus courte** (chaque prise réduit ce qui reste : 0,92 × 0,92…) |
@@ -1567,6 +1570,10 @@ Les idées « juteuses » retenues (5, 6, 11, 13, 16, 17, 18). **Aucun son** : l
   combinaison ne joue sa scène qu'**une fois par salle**, puis plus rien (pas même le geste seul). Choix fait sans demander : l'Ébullition compte pour
   UNE combinaison (la flèche de The Lover, l'arrivée et le dernier battement de The Loved se partagent la scène de la salle).
 - **Le geste seul** ne fige rien : il s'arrête dès que le héros bouge ou attaque. En **coop**, c'est toujours le geste seul (on ne fige pas les autres).
+- **Une scène vraiment à elle** (étape 630, demande du 30/12/2026 : « j'ai l'impression que c'est toujours la même animation ») : les 6 gestes existaient, mais vus
+  sous le même éclair, dans la même lumière, ils se ressemblaient. Chaque combinaison a maintenant **son décor** et **sa caméra** : cercle de foudre (Kirin), flammes et
+  éclairs (Plasma), tourbillon (Supersub), tornade et mur de feu (Tempête de fuego), jets d'eau en cercle vus de plus haut (Typhon), grand cœur (Ébullition).
+  Deux combinaisons déclenchées ensemble passent **l'une après l'autre** (avant, la première arrivée effaçait les autres).
 - Le héros roule, vole ou est à terre : la scène l'attend un peu, sinon elle n'a pas lieu (l'effet, lui, a toujours lieu).
 - Un allié collé au héros est caché pendant la scène (étape 542) : il serait devant la caméra.
 
@@ -1699,10 +1706,12 @@ Les idées « juteuses » retenues (5, 6, 11, 13, 16, 17, 18). **Aucun son** : l
   Étape 601 (atelier 3D, choix de la personne : « la pierre levée », « les portes », « la sphère », « le cambré ») : le pylône est fait de tambours qui
   flottent ; il **penche un peu plus à chaque coup** (on voit combien il en reste) et ne se tourne plus vers le héros. Le court-circuit = trois anneaux
   de runes qui se referment sur le boss, et son geste à lui. Aucune règle changée.
+- **Étape 621 (demande du 30/12/2026)** : chaque pylône brisé par le joueur vide aussi **3 %** de la barre de break du boss. Défaut corrigé : un coup de foudre
+  abîmait tous les autres pylônes en même temps ; il faut maintenant les briser un par un.
 - **Onde de pierre** (héros à 2,8 m ou moins) : 360°, 3,4 m, 12 dégâts, gros recul.
 - **Cachette** (énervé) : s'il perd 6 % de sa vie en ~3 s (recharge 10 s), il prend la place de la statue la plus
   loin du héros (elle vole en éclats, sans rien rapporter).
-- **Synergies** : un coup de **foudre** sur une statue → éclair vers les autres statues (1 point de moins chacune) et
+- **Synergies** : un coup de **foudre** sur une statue → éclair vers les autres statues (un simple trait depuis l'étape 621 : il ne leur fait plus rien) et
   vers l'Écho (les dégâts du coup) ; la **Bourrasque** (toute attaque qui dissipe les projectiles) **renvoie** le disque
   vers lui, dégâts × 4 (coup du joueur : ses bonus comptent).
 
@@ -2393,7 +2402,7 @@ héros :
   | **Garde de cuivre** | 150 | Lent, hallebarde 18. **Rien ne le blesse tant qu'il est remonté** : un coup bloqué use 0,35 s de ressort, une chargée ou une spéciale 2 s. | 9 s, puis vulnérable 4,5 s (× 1,25). |
   | **Planétaire** | 68 | Magicien. **Bouclier magique** (voir plus bas). Une **étoile filante qui suit le héros**, puis explose sur 1,5 m (12). Un tir use 1 s. | 8 s, puis **affaibli** 5 s : lent (45 %), ne tire plus, plus de bouclier, × 1,5. |
   | **Remonteur** | 62 | Ne se bat pas. Remonte les automates vides (1,3 s, cercle, interrompu par un coup). Fuit le héros. Sans automate : découragé. | — |
-  | **Coucou** | 72 | Horloge fixe contre un mur, **intouchable fermée**. Toutes les 6,5 s, l'oiseau sort 2,6 s : 3 salves de 3 rouages (9). Tous les coucous sonnent ensemble. | — |
+  | **Coucou** | 72 | Horloge fixe contre un mur, **fermée, protégée par un bouclier** (étape 627, demande du 30/12/2026 ; intouchable avant) : un coup simple est « Bloqué », un coup fort le brise, l'oiseau tombe dehors, Groggy, sans tirer cette fois. Toutes les 6,5 s, l'oiseau sort 2,6 s : 3 salves de 3 rouages (9). Tous les coucous sonnent ensemble. | — |
 
   **Le Planétaire** (étape 481, demandes du 23/12/2026 ; il prend la place de l'Arbalétrier, mis de côté) :
   - **L'étoile** (« Elle te suit puis crée une explosion de 1,5 m ») : 7,5 m/s, elle vire de 105° par seconde ; elle explose sur le héros,
@@ -2481,6 +2490,9 @@ Les actes : « ACTE II, Le public retient son souffle » sous 2/3 de sa vie, « 
 - **Objets RARES** (`Objet.rare`) : 4 fois moins de chances de sortir. Dernière étincelle et Sangsue, et rien d'autre pour l'instant (28/12/2026).
   Étape 616 (demande du 30/12/2026) : leur carte est **précieuse** partout où on la voit (`ParurePrecieuse`) : verre ambré, double liseré d'or aux coins creusés,
   pierre taillée à la couleur de l'objet, étincelle qui court sur le bord, rayons d'or derrière l'image, et « OBJET RARE » en haut de la carte.
+  Étape 620 (demandes du 30/12/2026) : ce dessin a tellement plu que **toutes les cartes** en ont une version sobre (`ParureCarte` : second cadre fin aux coins
+  creusés, 4 petites pierres et anneau à la couleur de l'élément ; pas d'or, pas de pierre au sommet). Les cartes rares deviennent un tableau : cadre
+  d'orfèvre, ferrures en volutes aux coins, grands rayons, poussière d'or, deux étincelles qui se poursuivent, couronne de perles.
 - **Enclume d'Héphaïstos** (feu, **RARE** depuis l'étape 591, demande du 28/12/2026) : les dégâts de feu vident 50 % plus vite la barre de break des boss de monde. **Lotus des naïades** (eau) : un ennemi
   achevé par la spéciale rend 5 PV.
 - Shopper : 15 % (30 avant). Salle de Midas : deux fois plus rare. Repos des Danaïdes : 40, 50, 60, 70 pièces au 1er soin (20 de plus dans chaque monde).
@@ -2493,7 +2505,7 @@ Les actes : « ACTE II, Le public retient son souffle » sous 2/3 de sa vie, « 
 | 🔥 **Embrasement** | Vide 2 fois plus vite la barre de break. Niv. 2 : 1 PV rendu par Brûlure consumée (le niv. 3 le garde : choix de Claude). Niv. 3 : 90 à 900 dégâts (+ 50 %, écrits sur la carte) et un sol en feu 2 fois plus large que la cible, 4 s. |
 | 🌩 **Surcharge** | Vitesse d'attaque divisée par 2 (+ 15, 20, 25 %) ; 5, 6, 7 s ; recharge + 2 s (18 s) ; plus de prolongation par ennemi vaincu. Niv. 3 : **intangible** pendant les combos d'arme. |
 | 🌪 **Tempête de fuego** | Chaque dégât met **en l'air**. Tempête 2 : Feu 9 **et** Vent 9 ; traînée de feu 2 fois plus large. |
-| 💧 **Résurgence** | En flaque : 30 % plus vite, et **sous les murs**. Niv. 2 : une gueule d'eau **mord** l'ennemi au-dessus (40 ; niv. 3 : 80). |
+| 💧 **Résurgence** | En flaque : 30 % plus vite, et **sous les murs**. Niv. 2 : une gueule d'eau **mord** l'ennemi au-dessus. Étape 623 (demande du 30/12/2026) : dès le niv. 2, passer dessous ne fait plus de dégâts ; **le héros bondit hors de l'eau et mord** : 20 dégâts et 1 Mouillé, toutes les 0,5 s (niv. 3 : 40, choix de Claude). |
 | 💨 **Envol** | Refait : un saut de **10 m** par-dessus les murs, en tourbillonnant ; 3 coups de pied de 30 ; **× 3** sur un ennemi à terre ou en l'air. Niv. 2 : 45, sur 3 m. Niv. 3 : deux sauts, le dernier coup met en l'air (niveaux inventés par Claude). |
 
 **Les invocations** (étape 581)
@@ -2546,3 +2558,12 @@ Les actes : « ACTE II, Le public retient son souffle » sous 2/3 de sa vie, « 
   l'Embrasement niv. 3). Règle : liseré **orange** = ton feu ; liseré **rouge** = celui d'un ennemi. Les cercles des attaques passent toujours par-dessus.
 - **Embrasement niv. 3** (étape 619) : tant que ce sort est équipé, un ennemi peut porter **5 Brûlures de plus** (15 au lieu de 10, en plus de la Chandelle
   infernale) ; et le soleil **rend à chaque ennemi touché toutes les Brûlures qu'il a avalées** (jusqu'au maximum de l'ennemi). Avant : 4 Brûlures neuves.
+
+### Lot du 30/12/2026, 2e partie (étapes 620 à 630, demandes de la personne)
+- **Cartes**, **Écho des Ruines**, **Résurgence**, **Vigueur**, **Rafale**, **Coucou**, **Onde tranchante**, **scènes des combinaisons** : voir leurs paragraphes.
+- **Effets d'élément sur les projectiles** (étape 622) : 2 fois plus petits (`CoupsElementaires.TAILLE_DES_TIRS`). Ceux des coups d'épée et des poings ne changent pas.
+- **Voyageur D.D** (étape 628) : une **grosse croix rouge** en travers de la carte d'un objet retiré.
+- **La page qui se relance toute seule** (étape 625) : un téléphone ferme une page qui prend trop de mémoire, sans prévenir, et la recharge. Le jeu demandait de la place en pleine
+  partie ; il la **réserve maintenant d'un coup au lancement**. Si le téléphone refuse, il revient tout seul à l'ancienne façon. Et si la page est quand même relancée, un petit
+  message le dit au retour, avec un bouton « Copier le rapport ».
+- **Valseuse de givre** : « Le faux pas » est refusé ; 10 autres idées dans `docs/IDEES_BOSS.md`, la personne choisit.
