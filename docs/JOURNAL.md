@@ -8789,6 +8789,7 @@ Maîtrise élémentaire. Les textes comme « Brûlure 4/10 » restent au-dessus 
 | Mémoire prise par le jeu à la fin | 412 Mo | 199 Mo |
 | Images et formes 3D à la fin | 109 Mo | 72 Mo |
 | Entre la fin du 1er et du 2e tour | + 7 Mo | moins de 1 Mo |
+| La page entière dans Safari (Mac), après 7 minutes | 1 002 Mo | 789 Mo |
 
 **Notions apprises**
 - **Mesurer morceau par morceau** : la première idée (les brouillons) était bonne, mais ce n'était pas le plus gros. En ouvrant les menus un par un pendant la mesure, on a vu 77 Mo

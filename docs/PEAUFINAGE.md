@@ -690,10 +690,10 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   - **Poursuite lunaire** : 80 d'énergie en plus par ennemi achevé, toutes les 3 s : l'énergie compte-t-elle encore au Taijutsu ?
   - **Embrasement 3** : le soleil rend jusqu'à 15 Brûlures à chaque ennemi : trop fort avec les cartes de brûlure (Combustion, Fournaise) ?
 - **Poids de la page web (étapes 625 et 631)** : la mémoire du jeu est passée de 412 à 199 Mo après deux tours des 7 mondes (Chrome), et ne monte plus d'un tour à l'autre.
-  @@SAFARI@@
+  Dans le vrai Safari (Mac), la page entière prend environ 210 Mo de moins au même moment (789 Mo au lieu de 1 002 après 7 minutes) : le reste est surtout à Safari (le moteur
+  traduit pour la machine, les textes des shaders). Ce n'est donc pas une garantie sur iPhone : on attend les prochaines longues parties.
   Si l'iPhone ferme encore la page : envoyer le rapport (Pause > Options > Image > Copier le rapport), qui dit maintenant si la page était devant ou cachée. Pistes qui restent, de la
   plus sûre à la plus grosse : le fichier du jeu gardé en mémoire (37 Mo), les lettres (17 Mo d'images), le Lexique par morceaux (48 Mo pendant qu'on le lit), une vraie application.
   Mesurer : `CLAUDE.md`, « Mémoire du jeu sur le téléphone ».
-- **À surveiller** : le 30/12/2026, un essai automatique (pas une vraie partie) est resté arrêté en entrant dans le monde 3,
-  juste après le Frère de sang. Pas retrouvé en 36 salles et 7 changements de monde ; cause inconnue, sans doute un menu de cartes resté
-  ouvert. L'essai écrit maintenant « COMBAT RETENU » avec ce qui le bloque.
+- **Essai arrêté tout seul (30/12/2026)** : retrouvé une 2e fois, et cette fois expliqué. L'écran de fin de partie était ouvert : l'essai avait gagné ou perdu dans la salle du boss, puis
+  voulait quand même entrer dans le monde suivant. Une vraie partie ne fait jamais ça. L'essai le dit maintenant (« COMBAT FINI »).

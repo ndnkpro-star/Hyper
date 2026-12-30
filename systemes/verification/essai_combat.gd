@@ -186,7 +186,8 @@ func _combattre(lieu: String) -> void:
 		var delta := get_process_delta_time()
 		temps += delta
 		_fermer_les_menus()
-		joueur.points_de_vie.actuels = joueur.points_de_vie.maximum * 0.6
+		# (Un peu blessé, pour que les soins servent ; pas trop : une partie perdue arrêterait l'essai.)
+		joueur.points_de_vie.actuels = joueur.points_de_vie.maximum * 0.9
 		joueur.combat.recharge_speciale = minf(joueur.combat.recharge_speciale, 3.0)
 		avant_combo -= delta
 		avant_sort -= delta
@@ -311,6 +312,9 @@ func _dire_ce_qui_retient() -> void:
 	for noeud: Node in hud.find_children("*", "Control", false, false) if hud != null else []:
 		if (noeud as Control).visible:
 			ouverts.append(noeud.name)
+	if hud != null and (hud.get("ecran_fin") as Control).visible:
+		# Pas un défaut du jeu : l'essai a gagné ou perdu, puis a voulu continuer quand même.
+		print("COMBAT FINI : la partie est terminée (%s)" % (hud.get("titre_fin") as Label).text)
 	print("COMBAT RETENU : en pause %s, changement %s, carte postale %s, ralenti %.2f, menus [%s]" % [
 		get_tree().paused, partie.changement_en_cours, CartePostale.en_cours, Engine.time_scale,
 		" ".join(ouverts)])
