@@ -26,10 +26,19 @@ static func monter(scene: Node3D, fiche: SceneCombinaison, lieu: Vector3) -> Dec
 	decor.global_transform = Transform3D(Basis.IDENTITY, lieu)
 	for piece in fiche.pieces:
 		for i in piece.nombre:
-			var angle := -PI / 2.0 + TAU * i / float(piece.nombre)
+			var angle := _angle(piece, i)
 			var ou := piece.place + Vector3(cos(angle), 0.0, sin(angle)) * piece.rayon
 			decor.a_poser.append([piece.moment + i * piece.ecart, piece, ou])
 	return decor
+
+
+# En cercle, en partant du fond ; avec une « ouverture », en arc de la gauche à la droite, vide du
+# côté de la caméra (z positif).
+static func _angle(piece: PieceDeScene, i: int) -> float:
+	if piece.ouverture <= 0.0 or piece.nombre < 2:
+		return -PI / 2.0 + TAU * i / float(piece.nombre)
+	var arc := TAU - deg_to_rad(piece.ouverture)
+	return -PI / 2.0 - arc / 2.0 + arc * i / float(piece.nombre - 1)
 
 
 # (Au temps réel : le jeu est en pause, et un ralenti a pu rester derrière lui.)
@@ -55,6 +64,10 @@ func _poser(piece: PieceDeScene, ou: Vector3) -> void:
 		return
 	modele.position = ou
 	modele.scale = Vector3.ONE * piece.taille
+	if not piece.objets_caches.is_empty():
+		modele.cacher(piece.objets_caches)
+	if piece.teinte.a > 0.0:
+		modele.teinter(piece.teinte, piece.teinte_franche)
 	if piece.animation_en_boucle.is_empty():
 		modele.jouer(piece.animation, piece.duree)
 	else:

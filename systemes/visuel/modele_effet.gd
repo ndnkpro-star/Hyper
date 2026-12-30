@@ -22,6 +22,7 @@ const ECHELLE_INVISIBLE: float = 0.01
 # matériau du fichier et la force de sa lueur), et leurs copies transparentes (traces qui fondent).
 static var _copies: Dictionary = {}
 static var _copies_fondues: Dictionary = {}
+static var _copies_teintees: Dictionary = {}
 
 # Le fichier (chemin res://...), le modèle tiré du fichier et son lecteur d'animations.
 var fichier: String = ""
@@ -142,6 +143,19 @@ func cacher(noms: PackedStringArray) -> void:
 				formes.erase(objet)
 
 
+# Change les couleurs de l'effet (étape 630) sans toucher au fichier : les couleurs franches
+# prennent « franche », les plus pâles prennent « pale », le blanc reste blanc.
+func teinter(pale: Color, franche: Color) -> void:
+	for forme in formes:
+		if forme.mesh == null:
+			continue
+		for i in forme.mesh.get_surface_count():
+			var materiau := forme.get_active_material(i) as BaseMaterial3D
+			if materiau != null and materiau.emission.s > 0.05:
+				var voulue := franche if materiau.emission.s > 0.9 else pale
+				forme.set_surface_override_material(i, _copie_teintee(materiau, voulue))
+
+
 # Cache les formes minuscules du moment, remontre celles qui ont grandi. Quand l'animation est
 # finie, un dernier tri suffit (il ne reste que les objets fixes).
 func _process(_delta: float) -> void:
@@ -216,6 +230,15 @@ static func _copie_toon(materiau: BaseMaterial3D, force_lueur: float) -> BaseMat
 		GardeMateriaux.garder(copie)
 		_copies[cle] = copie
 	return _copies[cle] as BaseMaterial3D
+
+
+static func _copie_teintee(materiau: BaseMaterial3D, couleur: Color) -> BaseMaterial3D:
+	var cle := "%d|%s" % [materiau.get_instance_id(), couleur.to_html()]
+	if not _copies_teintees.has(cle):
+		var copie := materiau.duplicate() as BaseMaterial3D
+		copie.emission = couleur
+		_copies_teintees[cle] = copie
+	return _copies_teintees[cle] as BaseMaterial3D
 
 
 # Une copie transparente, à cet effet seulement (son opacité est animée) ; la version

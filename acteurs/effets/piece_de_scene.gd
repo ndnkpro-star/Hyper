@@ -23,5 +23,13 @@ extends Resource
 @export_range(1, 12) var nombre: int = 1
 @export var rayon: float = 0.0
 @export var ecart: float = 0.0
+## La part du cercle laissée vide du côté de la caméra (°) : rien ne passe devant le héros.
+@export_range(0.0, 300.0, 1.0) var ouverture: float = 0.0
+## D'autres couleurs que celles du fichier (transparent = celles du fichier) : pour ses couleurs
+## pâles, puis pour ses couleurs franches.
+@export var teinte: Color = Color.TRANSPARENT
+@export var teinte_franche: Color = Color.TRANSPARENT
+## Des objets du fichier qu'on ne veut pas voir (leurs noms).
+@export var objets_caches: PackedStringArray = []
 ## Il s'en va au moment du coup (un tourbillon qui charge, par exemple).
 @export var jusqu_au_coup: bool = false

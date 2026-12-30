@@ -10,8 +10,9 @@ animation = "Jaillir"
 moment = 0.1
 taille = 1.5
 nombre = 6
-rayon = 1.7
+rayon = 1.8
 ecart = 0.09
+ouverture = 105.0
 
 [sub_resource type="Resource" id="Piece_2"]
 script = ExtResource("2_piece")
@@ -36,9 +37,10 @@ script = ExtResource("2_piece")
 fichier = "res://modeles/effets/sorts/colonne_embrasement.glb"
 animation = "Jaillir"
 moment = 0.92
-taille = 2.6
-nombre = 4
-rayon = 2.3
+taille = 2.4
+nombre = 5
+rayon = 2.5
+ouverture = 130.0
 
 [resource]
 script = ExtResource("1_script")

@@ -19,8 +19,9 @@ animation = "Jaillir"
 moment = 0.1
 taille = 1.6
 nombre = 8
-rayon = 2.2
+rayon = 2.3
 ecart = 0.07
+ouverture = 70.0
 
 [sub_resource type="Resource" id="Piece_3"]
 script = ExtResource("2_piece")

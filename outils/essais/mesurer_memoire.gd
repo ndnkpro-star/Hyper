@@ -22,6 +22,7 @@ var garde: Array[Resource] = []
 
 func _initialize() -> void:
 	_noter("au départ (le moteur et les autoloads)", 0)
+	_deja_charges()
 	for chemin in LIEUX:
 		if ResourceLoader.exists(chemin):
 			var avant := _octets()
@@ -41,6 +42,39 @@ func _initialize() -> void:
 		print("PLACE modèle %.2f Mo (%s) %s" % [
 			float(modeles[i][0]) / 1048576.0, modeles[i][2], modeles[i][1]])
 	quit()
+
+
+# Ce que le lancement a déjà chargé, avant tout lieu : par sorte de fichier, puis les images
+# (sans écran elles comptent dans la mémoire du jeu ; au téléphone, dans celle de la puce).
+func _deja_charges() -> void:
+	var sortes := {}
+	var images: Array[Array] = []
+	for chemin in _tous("res://"):
+		if not ResourceLoader.has_cached(chemin):
+			continue
+		var sorte := chemin.get_extension()
+		sortes[sorte] = int(sortes.get(sorte, 0)) + 1
+		var image := load(chemin) as Texture2D
+		if image != null:
+			images.append([image.get_width() * image.get_height() * 4, chemin])
+	images.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0])
+	var total := 0
+	for trouvee in images:
+		total += int(trouvee[0])
+	print("PLACE déjà chargés au lancement : ", sortes)
+	print("PLACE %d images déjà chargées, %.1f Mo" % [images.size(), total / 1048576.0])
+	for i in mini(30, images.size()):
+		print("PLACE image %.2f Mo %s" % [int(images[i][0]) / 1048576.0, images[i][1]])
+
+
+func _tous(dossier: String) -> Array[String]:
+	var liste: Array[String] = []
+	for nom in DirAccess.get_files_at(dossier):
+		liste.append(dossier.path_join(nom))
+	for nom in DirAccess.get_directories_at(dossier):
+		if not nom.begins_with("."):
+			liste.append_array(_tous(dossier.path_join(nom)))
+	return liste
 
 
 func _octets() -> int:

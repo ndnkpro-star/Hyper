@@ -266,9 +266,14 @@ static func _le_voyageur(photographe: Node) -> void:
 	photographe.partie.salle_actuelle.add_child(voyageur)
 	var objets: Array[Bonus] = []
 	var catalogue := voyageur.get(&"catalogue") as CatalogueBonus
+	# (Une machine de GitHub n'a encore rien débloqué : on le fait à sa place.)
 	for bonus in catalogue.bonus:
-		if bonus != null and Progression.est_debloque_contenu(bonus.contenu_a_debloquer()):
-			objets.append(bonus)
+		if bonus == null:
+			continue
+		var contenu := bonus.contenu_a_debloquer()
+		if contenu != null:
+			Progression.donnees.set_value("collection", contenu.resource_path, true)
+		objets.append(bonus)
 	ObjetsRetires.tout_remettre()
 	ObjetsRetires.basculer(objets[0])
 	ObjetsRetires.basculer(objets[2])
