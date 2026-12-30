@@ -102,8 +102,8 @@ var precieuse: bool = false:
 			_nom.remove_theme_color_override("font_color")
 		set_process(valeur)
 		_mettre_a_jour_apparence()
-## Vrai : la carte est barrée d'une grosse croix rouge (étape 628), juste derrière ses textes, cernés
-## de noir : on lit toujours le nom de l'objet, pour savoir lequel remettre.
+## Vrai : la carte est barrée d'une grosse croix rouge (étape 628), juste derrière ses textes,
+## cernés de noir : on lit toujours le nom de l'objet, pour savoir lequel remettre.
 var barree: bool = false:
 	set(valeur):
 		barree = valeur
