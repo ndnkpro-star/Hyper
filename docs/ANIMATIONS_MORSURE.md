@@ -2,7 +2,7 @@
 
 Sort d'eau **Résurgence**, niveaux 2 et 3 : le héros est changé en flaque et glisse sous les ennemis. Quand il passe sous l'un d'eux, il **bondit hors de l'eau et
 le mord**, puis replonge. Le jeu marche déjà sans cette commande : il joue un geste du Taijutsu (`Taijutsu_Charge_Tigre`) à la place.
-- **Partie 1, l'animation du héros** : dès qu'elle est livrée sous ce nom, le jeu la prend tout seul.
+- **Partie 1, l'animation du héros** : le jeu l'attend déjà sous ce nom ; une fois livrée, dis-le à la conversation du jeu, qui la branche.
 - **Partie 2, la gueule d'eau** : facultative ; je la branche à la livraison.
 
 ## Partie 1 : l'animation
