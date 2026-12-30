@@ -1534,6 +1534,17 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   web montre que la mémoire grandit encore en pleine partie, augmenter `RESERVE`. Une page fermée par le téléphone est reconnue au retour (`#relance`).
   Ce que chaque morceau du jeu pèse : workflow `essai_place.yml` (`outils/essais/mesurer_memoire.gd`, lignes « PLACE »).
   Essai : `-- --photos --reglages --lot-30b regles`, `cartes` ou `scenes` (`EssaiLot30b`).
+- MÉMOIRE DU JEU SUR LE TÉLÉPHONE (étape 631 ; un iPhone ferme la page quand elle prend trop de place ; la mémoire du jeu ne fait que grandir, jamais rétrécir) :
+  RÈGLE DES TEXTES : un `Label` ou un `RichTextLabel` qui va à la ligne (`autowrap_mode`) et qui n'a pas encore de largeur (menu fermé, onglet caché, nœud pas encore
+  rangé) est coupé LETTRE PAR LETTRE : les 200 fiches du Lexique prenaient ainsi 80 Mo dans chaque lieu. Donc : une longue liste de textes ne se crée que
+  quand on la regarde, se vide quand on la ferme (`Inventaire._suivre_le_lexique()`), et chaque texte reçoit `size.x` AVANT `text`.
+  `Rangement.changer_de_lieu()` (`systemes/visuel/rangement.gd`) lâche les modèles et décors gardés de l'ancien monde : toute nouvelle liste `static` qui garde des
+  modèles, formes ou matières y est ajoutée. `Brouillons.tout_lire_et_rendre()` (`systemes/brouillons.gd`, au lancement) : lit tous les scripts, puis rend leurs
+  brouillons ; seulement avec NOTRE MOTEUR : `outils/moteur/` (`reglages.txt` = ce qu'on garde de Godot, `moins_de_memoire.patch`), fabriqué par `moteur_web.yml` (gardé en
+  réserve tant que ce dossier ne change pas), mis à la place de celui de Godot à chaque export web ; s'il manque, celui de Godot sert (ligne d'avertissement). Une fonction de Godot
+  absente sur le web seulement = un module retiré dans `reglages.txt`. Nouvelle version de Godot : adapter le patch, puis relancer les essais.
+  Mesurer : workflow `essai_moteur.yml` (à la main) : `quoi` = `["chrome"]` (lignes « PLACE », « GRANDIT », « CARTE » ; `jeu` = `--essai-memoire --tours 2`, ou `--detail`
+  = les grands menus) ou `["tas"]` (lignes « TAS » : la mémoire famille par famille) ; vrai Safari : `essai_safari.yml`, lignes « EMPREINTE ».
 - **ABANDONNÉ (la personne, 25/12/2026) : les idées de nouveaux combos** (spéciale au milieu du combo, « le combo se souvient »...) : ne plus les
   proposer. `docs/IDEES_COUPS.md` ne garde que les mesures.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur
