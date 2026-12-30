@@ -688,3 +688,12 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   - **Répit de 0,5 s** : il divise à peu près par 2 les dégâts des attaques en rafale (rayon de M le Maudit : un coup toutes les 0,25 s). À compenser, ou très bien ainsi ?
   - **Poursuite lunaire** : 80 d'énergie en plus par ennemi achevé, toutes les 3 s : l'énergie compte-t-elle encore au Taijutsu ?
   - **Embrasement 3** : le soleil rend jusqu'à 15 Brûlures à chaque ennemi : trop fort avec les cartes de brûlure (Combustion, Fournaise) ?
+- **Poids de la page web (étape 625, mesuré le 30/12/2026 dans le vrai Safari d'un Mac)** : environ 830 Mo après
+  une minute, puis 1 050 à 1 070 Mo après une dizaine de minutes, et cela ne monte plus ensuite. Dedans : 650 Mo pour la
+  mémoire du jeu, son code et ses fichiers ; 265 à 300 Mo pour les images et les formes 3D ; 55 Mo pour le code
+  traduit par Safari. Pas de fuite des objets graphiques en 30 minutes. À alléger si la page est encore relancée par un
+  iPhone (charger seulement les modèles du monde en cours, images plus petites, ou une vraie application).
+  Mesurer : workflow `essai_safari.yml`, lignes « EMPREINTE » (l'iPhone simulé ne sert à rien : son outil graphique plante).
+- **À surveiller** : le 30/12/2026, un essai automatique (pas une vraie partie) est resté arrêté en entrant dans le monde 3,
+  juste après le Frère de sang. Pas retrouvé en 36 salles et 7 changements de monde ; cause inconnue, sans doute un menu de cartes resté
+  ouvert. L'essai écrit maintenant « COMBAT RETENU » avec ce qui le bloque.
