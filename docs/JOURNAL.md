@@ -8823,21 +8823,19 @@ il n'y a pas de fuite.
 
 **Les chiffres** (même essai avant et après, dans Chrome)
 
-| Mémoire du jeu | Avant (MAJ 163) | Après |
+| Mémoire du jeu | Avant (MAJ 163) | Après (MAJ 164) |
 |---|---|---|
-| Le hub, en arrivant | 83 Mo | 74 Mo |
-| Le Lexique ouvert | 134 Mo | 83 Mo |
-| Le maître d'armes, tout regardé | 101 Mo | 82 Mo |
-| La Collectionneuse ouverte | 114 Mo | 89 Mo |
-| La liste du Voyageur ouverte | 129 Mo | 92 Mo |
-| Tous les menus refermés | 120 Mo | 84 Mo |
-| Le hub, refait ensuite | 114 Mo | 76 Mo |
-| Le plus haut de cet essai | 152 Mo | 112 Mo |
-| **Deux tours des 7 mondes** : le hub au retour | 111 Mo | 79 Mo |
-| … le menu Pause au deuxième tour | 149 Mo | 90 Mo |
-| … le plus haut | 179 Mo | 128 Mo |
+| Le hub, en arrivant | 83 Mo | 70 Mo |
+| Le Lexique ouvert | 134 Mo | 78 Mo |
+| Le maître d'armes, tout regardé | 101 Mo | 77 Mo |
+| La Collectionneuse ouverte | 114 Mo | 84 Mo |
+| La liste du Voyageur ouverte | 129 Mo | 88 Mo |
+| Tous les menus refermés | 120 Mo | 79 Mo |
+| **Deux tours des 7 mondes** : le hub au retour | 111 Mo | 75 Mo |
+| … le menu Pause au deuxième tour | 149 Mo | 84 Mo |
+| … le plus haut | 179 Mo | 127 Mo |
 | … la place totale prise par le jeu | 199 Mo | 138 Mo |
-| … les images sur la puce graphique, au retour | 47 Mo | 30 Mo |
+| … les images sur la puce graphique, au retour | 47 Mo | 27 Mo |
 
 **Notions apprises**
 - **Une page à moitié vide pèse autant qu'une page pleine** : Godot range les lettres sur des pages, comme des autocollants. Un seul « ! » écrit en très grand demandait une page
