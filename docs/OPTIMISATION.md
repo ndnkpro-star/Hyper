@@ -9,6 +9,22 @@ le 24/12/2026 : **rien n'est appliqué pour l'instant**. À relire ensemble quan
 - 36 images regardées : quelques pour cent du total (estimation).
 - L'atelier 3D est une conversation à part : il n'a pas été mesuré. Les images y pèsent sûrement plus.
 
+## Nouvelle mesure (30/12/2026, trois jours de travail : 920 opérations)
+- À chaque étape, Claude relit en moyenne 335 000 morceaux de mots (toute la conversation). `CLAUDE.md` a grossi : 180 Ko, 1 571 lignes (conseil officiel : moins de 200 lignes).
+- Où vont les opérations : lire et chercher 50 %, essais et photos sur GitHub 23 %, modifier 11 %. Seulement 110 sur 920 touchent aux documents.
+- Où va le temps : 201 minutes à attendre GitHub, 165 minutes à travailler. La mise en ligne joue deux longues vérifications l'une APRÈS l'autre (286 s puis 327 s).
+
+## Plan proposé le 30/12/2026 (à valider ; condition de la personne : ne jamais entraver la qualité du jeu)
+A. **Fiches qui s'ouvrent toutes seules** : couper `CLAUDE.md` en fiches par thème dans `.claude/rules/`, avec la liste des dossiers concernés (`paths`). Claude Code ouvre la fiche
+   quand Claude lit un fichier de ce dossier (avec Read, Edit, Write, `cat` ou `head` ; PAS quand il le change par `sed -i` ou un script : toujours lire avant). Rien n'est supprimé ;
+   les pièges dangereux restent dans `CLAUDE.md`. À vérifier sur une vraie demande.
+B. **`/clear` entre deux grands sujets**, avec une page `docs/EN_COURS.md` (questions en attente, travail commencé, dernière étape, dernière mise à jour), relue au début de chaque conversation.
+C. **Mise en ligne plus rapide** : les deux vérifications sur deux machines en même temps, puis coupées par moitié de mondes. Les mêmes vérifications, sans en retirer.
+D. **Outils de Claude rangés dans `outils/`** : une commande pour envoyer, attendre, lire les erreurs et préparer la planche de photos ; une autre pour la fin d'une demande (mise à jour,
+   Lexique, journal).
+E. **Une carte du jeu** : pour chaque chose (sort, coup, boss, écran), les fichiers qui la font. Fabriquée par un script, donc toujours juste.
+Refusé d'avance, car cela toucherait à la qualité : moins de vérifications, moins de photos des nouveautés, un modèle de Claude moins fort.
+
 ## Les idées, de la plus utile à la moins utile
 1. **Une nouvelle conversation par grand sujet** (un monde, un boss, une série de réglages) : Claude repart avec
    les règles et les décisions notées dans le projet, sans relire l'historique.
