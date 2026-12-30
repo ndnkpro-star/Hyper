@@ -94,7 +94,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - Le coffre et le Shopper sont placés entre les portes : vérifier qu'ils ne gênent pas dans chaque salle.
 
 ## Version web et mobile
-- **« Reprendre la partie »** (idée gardée par la personne le 25/12/2026, ne pas la faire avant qu'elle en parle) : enregistrer la partie à
+- **« Reprendre la partie »** (idée gardée par la personne le 25/12/2026 ; décidé le 30/12/2026 : la faire QUAND elle commencera à poser des questions sur la mise en ligne sur l'App Store, et la lui rappeler à ce moment-là) : enregistrer la partie à
   chaque salle, puis proposer un bouton « Reprendre la partie » après une coupure de l'image ou une page fermée. À enregistrer : monde, salle, PV,
   or, niveau et expérience, arme, sort et son niveau, cartes et objets pris, tirages déjà faits. Gros chantier : il touche au déroulement de
   toute la partie. À décider alors : la sauvegarde s'efface-t-elle dès qu'on reprend (pour ne pas rejouer une salle ratée) ? et en coop ?
@@ -698,6 +698,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
      `portes_boss` 1,9 Mo, les grenouilles 1,5 Mo chacune), avec l'atelier 3D.
   2. **Un seul exemplaire des animations** : les personnages bâtis sur le même squelette ont chacun leur copie des mêmes gestes (environ 0,7 Mo chacun).
   3. **Un moteur plus petit** : retirer aussi les classes de Godot dont le jeu ne se sert pas (moins à télécharger, moins à traduire pour Safari). Gain à mesurer, essais longs.
+     (30/12/2026 : la personne ne veut PAS des optimisations 2 et 3. Ne plus les proposer.)
   4. **L'ombre du soleil** (8 Mo sur la puce) : deux fois moins fine en qualité Normale ; se voit un peu.
   5. **Une vraie application** (sans page web) : plus de limite de Safari, mais il faut un compte Apple payant. Pas besoin d'acheter un Mac : GitHub en prête pour fabriquer
      l'application (ils se font parfois attendre longtemps). Le téléphone peut quand même fermer une application mise de côté : voir « Reprendre la partie ».

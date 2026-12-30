@@ -1,0 +1,33 @@
+# Où on en est
+
+La page que Claude lit au début de chaque conversation et remet à jour à la fin de chaque demande. Courte : ce qui est fini va dans `JOURNAL.md`.
+
+## Les numéros
+- Version en ligne : mise à jour **164**. Prochaine : **165**.
+- Prochaine étape : **637** (635 = organisation du travail, 636 = la Valseuse).
+- Le Lexique et les mises à jour se numérotent tout seuls (`outils/claude/ajouter.py`).
+
+## En ce moment
+- Étape 636 : la Valseuse de givre s'enferme dans un cercle de glace tous les 30 % de vie perdus et invoque 4 danseuses miniatures (idée de la personne, 30/12/2026).
+
+## Questions qui attendent une réponse
+(aucune)
+
+## La personne y réfléchit (ne pas commencer seul, ne pas redemander à chaque fois)
+- Les 2 salles d'événement à choisir dans `IDEES_SALLES.md`.
+- Ses textes sur l'« objet actif » et sur Buddy (« je suis encore en cours d'écriture »).
+- Les choix du Lac noir (`IDEES_MONDES.md`).
+- Ses avis de jeu : la Veuve de minuit, les boss de l'Échiquier, la difficulté de M le Maudit, les 90 s pour ouvrir l'Horlogerie.
+
+## Décidé, pour plus tard
+- « Reprendre la partie » (le jeu enregistre la partie à chaque salle) : la proposer quand la personne commencera à parler de la mise en ligne sur l'App Store (30/12/2026).
+- Le reste est dans `PEAUFINAGE.md`.
+
+## Refusé (ne plus proposer)
+- Les optimisations « animations partagées » et « moteur encore plus petit » (30/12/2026).
+- Les 10 idées pour la Valseuse et « Le faux pas » ; les nouveaux combos ; les idées 5 à 10 du menu du maître d'armes ; un coût en énergie pour les sorts.
+
+## À savoir sur ce conteneur
+- Godot n'y tourne pas : tout s'essaie sur GitHub (`outils/claude/github.py`).
+- Refusés par le réseau : la page du jeu en ligne, `docs.godotengine.org`, `forum.godotengine.org`, le téléchargement des artefacts de GitHub (lire les journaux à la place).
+- Aucun vrai iPhone ni Safari ici : les rapports de la personne (Pause > Options > Image, « Copier le rapport ») sont la seule mesure réelle.

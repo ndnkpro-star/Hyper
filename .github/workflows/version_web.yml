@@ -2,7 +2,9 @@
 # À chaque envoi (push) sur la branche main, GitHub :
 # 1. récupère le projet ;
 # 2. lance Godot (sans écran) pour exporter le jeu en version web ;
-# 3. publie le résultat sur GitHub Pages, à une adresse fixe qu'on ouvre
+# 3. vérifie le projet ET le jeu exporté, chacun coupé en deux moitiés : quatre machines en même temps
+#    (étape 635 ; avant, les deux vérifications se suivaient : 5 minutes de plus) ;
+# 4. publie le résultat sur GitHub Pages, à une adresse fixe qu'on ouvre
 #    dans un navigateur (par exemple Safari sur iPhone).
 name: Version web
 
@@ -72,32 +74,25 @@ jobs:
       - name: Importer le projet (première ouverture par Godot)
         run: godot --headless --import || godot --headless --editor --quit
 
-      # Le jeu, lancé sans écran avec « -- --verifier-decor », regarde le hub, commence une
-      # partie et construit le décor de chaque salle (systemes/verification/verifier_decor.gd) : les
-      # erreurs et les lignes « VERIF » s'écrivent dans le journal de cette étape.
-      # Elle ne bloque jamais la publication (continue-on-error).
-      - name: Vérifier le décor des salles
-        continue-on-error: true
-        run: timeout 335 godot --headless -- --verifier-decor
-
       - name: Exporter la version web
         run: |
           mkdir -v -p build/web
           godot --headless --verbose --export-release "Web" build/web/index.html
           ls -la build/web
 
-      # La même vérification, mais sur le jeu exporté (build/web/index.pck), avec la version
-      # « publiée » de Godot (celle des joueurs) : au plus près de ce que fait le navigateur.
-      - name: Vérifier le jeu exporté
-        continue-on-error: true
+      # La version « publiée » de Godot (celle des joueurs), pour vérifier le jeu exporté juste après.
+      - name: Garder la version publiée de Godot à côté du jeu
         run: |
-          MODELE=$(find / -name "linux_release.x86_64" 2>/dev/null | head -1)
-          echo "Version publiée de Godot : $MODELE"
-          # Cette version lit le jeu dans le fichier .pck du même nom qu'elle, à côté d'elle.
           mkdir -p build/essai
-          cp "$MODELE" build/essai/jeu.x86_64
+          cp "$HOME/.local/share/godot/export_templates/4.7.2.stable/linux_release.x86_64" build/essai/jeu.x86_64
           cp build/web/index.pck build/essai/jeu.pck
-          timeout 335 stdbuf -oL -eL build/essai/jeu.x86_64 --headless -- --verifier-decor
+
+      - name: Garder de quoi vérifier le jeu exporté
+        uses: actions/upload-artifact@v4
+        with:
+          name: jeu_a_verifier
+          path: build/essai
+          retention-days: 1
 
       - name: Garder le jeu exporté pour l'étape suivante
         uses: actions/upload-artifact@v4
@@ -106,11 +101,60 @@ jobs:
           path: build/web
           retention-days: 1
 
+  # Le jeu, lancé sans écran avec « -- --verifier-decor », regarde le hub, commence une partie,
+  # essaie chaque boss et construit le décor de chaque salle (systemes/verification/verifier_decor.gd) :
+  # les erreurs et les lignes « VERIF » s'écrivent dans le journal. Une fois avec l'éditeur (le projet
+  # tel quel) ; deux moitiés, en même temps. Elle ne bloque jamais la publication (continue-on-error).
+  verifier_projet:
+    name: Vérifier le projet, moitié ${{ matrix.moitie }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        moitie: [1, 2]
+    container:
+      image: barichello/godot-ci:4.7.2
+    steps:
+      - name: Récupérer le projet
+        uses: actions/checkout@v4
+      - name: Importer le projet (première ouverture par Godot)
+        run: godot --headless --import || godot --headless --editor --quit
+      - name: Vérifier
+        continue-on-error: true
+        run: timeout 335 godot --headless -- --verifier-decor --moitie ${{ matrix.moitie }}
+
+  # La même vérification, mais sur le jeu exporté (le fichier .pck), avec la version « publiée » de
+  # Godot : au plus près de ce que fait le navigateur.
+  verifier_export:
+    name: Vérifier le jeu exporté, moitié ${{ matrix.moitie }}
+    needs: construire
+    if: ${{ !cancelled() && needs.construire.result == 'success' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        moitie: [1, 2]
+    container:
+      image: barichello/godot-ci:4.7.2
+    steps:
+      - name: Récupérer le jeu exporté
+        uses: actions/download-artifact@v4
+        with:
+          name: jeu_a_verifier
+          path: essai
+      - name: Vérifier
+        continue-on-error: true
+        run: |
+          # Cette version lit le jeu dans le fichier .pck du même nom qu'elle, à côté d'elle.
+          chmod +x essai/jeu.x86_64
+          timeout 335 stdbuf -oL -eL essai/jeu.x86_64 --headless -- --verifier-decor --moitie ${{ matrix.moitie }}
+
   # Étape 543 : des fichiers aux noms neufs à chaque version, et le « gardien » de la page
   # (outils/web/) : plus jamais une vieille version du jeu ressortie par le navigateur.
   preparer:
     name: Préparer la page
-    needs: construire
+    # (La page n'est publiée qu'une fois les quatre vérifications finies.)
+    needs: [construire, verifier_projet, verifier_export]
     if: ${{ !cancelled() && needs.construire.result == 'success' }}
     runs-on: ubuntu-latest
     steps:

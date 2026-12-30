@@ -1,0 +1,29 @@
+---
+paths:
+  - "systemes/verification/**"
+  - "outils/essais/**"
+  - ".github/workflows/**"
+  - "outils/claude/**"
+---
+
+# Les essais en vrai et les photos sur GitHub
+
+- BANC D'ESSAI (étape 444) : `-- --essai-images [--monde N] [--paysage]` (`systemes/verification/essai_images.gd`), lancé par GitHub avec
+  un écran virtuel (`.github/workflows/essai_images.yml`, une machine par monde, le hub en étalon) : lignes « MESURE » (images/s, ms, dessins,
+  triangles, mémoire) et captures en texte, relues par `outils/essais/lire_captures.py <journal> <dossier>`. Les images/s sont
+  celles d'un processeur sans carte graphique : elles servent à COMPARER, pas à prédire un téléphone.
+- Pas de coop dans ces mondes. Banc d'essai : `essai_ennemis.gd` joue chaque ennemi du monde (lignes « ENNEMI », photos `N-ennemi-*`).
+- Essai de tout ce lot en vrai : `-- --photos --nouveautes` (`EssaiNouveautes`, lignes « ESSAI » du journal, + `PhotosNouveautes`) ; une seule séance :
+  `gh api -X POST repos/<dépôt>/actions/workflows/photos.yml/dispatches -f ref=main -f 'inputs[quoi]=--monde 0 --nouveautes'`.
+- Essai en vrai : `-- --photos --reglages` (`EssaiReglages`).
+- Essais : `-- --photos --reglages` avec `--maudit`, `--jet`, `--sorts`, `--scenes` ou `--break`. Menu du maître d'armes : `docs/IDEES_MENU_ARMES.md`.
+- Essais : `-- --photos --reglages --livraison` et `--portes a` / `b` (`EssaiLivraison`). `ennemi.gd` : 998 lignes (PLEIN).
+- Essai : `-- --photos --reglages --lot-30 combat` ou `feux` (`EssaiLot30`).
+- Essai : `-- --photos --reglages --lot-30b regles`, `cartes` ou `scenes` (`EssaiLot30b`).
+- UNE COMMANDE POUR TOUT (étape 635, `outils/claude/github.py`, à lancer en arrière-plan) : `publier "message"` (carte, vérification, commit, envoi, attente de la version
+  web, soucis), `envoyer "message"` (sans attendre ; `[skip ci]` tout seul si rien que des documents), `essai <nom> "--monde 0 --reglages --mon-essai"` (lance la séance de
+  photos, écrit les lignes « ESSAI », range les photos et fait les planches), `web` / `lire` (relire). Envoyer AVANT de lancer un essai : GitHub joue ce qui est sur `main`.
+- Un nouvel essai = un script `systemes/verification/essai_<sujet>.gd` (`static func tout(photographe)`) + son option dans `EssaiReglages.tout()`. Outils du photographe : `_images(n)`,
+  `_placer_le_heros(depart, vers)`, `_poser(nom, place, delai)`, `_frapper(coup)`, `PhotosRessenti._suivre(photographe, nom, images)`, `EssaiNouveautes._place(photographe, arme)`.
+- La version web vérifie le jeu sur 4 machines à la fois (étape 635) : le projet et le jeu exporté, chacun en 2 moitiés (`--verifier-decor --moitie 1` / `2`). Un nouvel essai
+  long de `verifier_decor.gd` se range dans la moitié la plus courte (la 1re : boss et mondes 1 à 3 ; la 2e : mondes 4 à 7 et fin de partie). 335 s au plus chacune.

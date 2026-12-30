@@ -8852,3 +8852,22 @@ bouton « Fermer », tout en bas). Elle s'ouvre maintenant toujours en haut.
 2. Menu des outils → **« Poussée : debout »** : laisse un ennemi te frapper, tu glisses debout. Puis **« Poussée : roulé »** : tu roules et tu te relèves un poing au sol.
 3. Échap → **Lexique** : fais défiler toute la liste, vite puis lentement : aucune fiche ne doit être vide.
 4. Ouvre et ferme plusieurs fois la Collectionneuse et le maître d'armes : leurs cartes sont toujours là, avec leurs emojis.
+
+---
+
+## Étape 635 : Travailler plus vite sans rien perdre (30/12/2026)
+
+**Pourquoi** : à chaque petite demande, Claude relisait 1 571 lignes de consignes, fouillait tout le code, et la moitié du temps passait à attendre GitHub.
+
+**Ce qu'on a fait** (le jeu lui-même ne change pas)
+- **A. Les consignes en fiches** : `CLAUDE.md` passe de 1 571 à une centaine de lignes. Les 1 470 autres sont rangées dans 16 fiches (`.claude/rules/`), par thème. Une fiche s'ouvre toute
+  seule quand Claude lit un fichier de son thème. Un petit programme a compté les mots avant et après : aucun mot perdu.
+- **B. La page « Où on en est »** (`EN_COURS.md`) : le travail commencé, les questions en attente, ce qui est refusé. Grâce à elle, on peut vider la conversation (`/clear`) entre deux
+  grands sujets.
+- **C. La mise en ligne** : les vérifications, coupées en quatre, tournent sur quatre machines en même temps au lieu de se suivre. Exactement les mêmes essais.
+- **D. Une seule commande** (`outils/claude/github.py`) vérifie, enregistre, envoie, attend et lit les erreurs ; une autre écrit les mises à jour et le Lexique.
+- **E. La carte du jeu** (`CARTE.md`) : chaque chose et les fichiers qui la font, refaite toute seule à chaque envoi.
+
+**Notions apprises**
+- **Travailler en même temps plutôt qu'à la suite** : quatre machines qui font chacune un quart du travail finissent bien plus tôt, et rien n'est sauté.
+- **Ranger, ce n'est pas jeter** : pour être sûr de ne rien perdre en rangeant, on compte avant et après.

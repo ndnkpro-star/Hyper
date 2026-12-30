@@ -9,6 +9,9 @@
 # et écrit tout dans le journal (lignes « VERIF »). Lancée deux fois : avec l'éditeur
 # (les scripts tels quels), puis avec la version « publiée » de Godot sur le jeu exporté
 # (comme le navigateur). Sert à trouver une erreur qu'on ne verrait sinon qu'en jouant.
+# Coupée en deux moitiés qui tournent en même temps sur deux machines (étape 635) : « --moitie 1 »
+# (les boss, les colères, les compagnons, le décor, puis les 3 premiers mondes) et « --moitie 2 »
+# (les autres mondes et la fin de la partie). Sans ce mot, tout est fait à la suite.
 # Ce script ne nomme aucune classe du jeu (seulement des chemins, avec load()).
 extends Node
 
@@ -33,6 +36,8 @@ const BOSS_EN_COLERE: Array[String] = [
 ## La traversée (étape 257) : salles visitées dans chaque monde (la dernière = celle du boss),
 ## temps passé dans chacune (s), groupes dont on compte les nœuds, nombre de classes écrites.
 const SALLES_PAR_MONDE: int = 4
+## La 1re moitié de la vérification traverse les mondes jusqu'à celui-ci, la 2e les autres.
+const MONDES_PREMIERE_MOITIE: int = 3
 const DUREE_PAR_SALLE: float = 3.0
 ## La fin de la partie (étape 475) : le temps (s) de l'entrée en scène du dernier boss, puis le
 ## temps laissé à l'écran de fin pour s'afficher.
@@ -103,32 +108,43 @@ func _ready() -> void:
 
 
 func _verifier() -> void:
-	printerr("VERIF début")
+	var moitie := _moitie()
+	printerr("VERIF début", " (moitié %d)" % moitie if moitie > 0 else "")
 	await get_tree().create_timer(3.0, true, false, true).timeout
 	printerr("VERIF hub : ", _decrire(get_tree().current_scene))
-	_verifier_tenues()
-	_verifier_armes()
-	VerifierCoups.tout()
-	VerifierEnnemis.tout(MONDES + _mondes_a_part())
-	_verifier_sorts()
+	if moitie != 2:
+		_verifier_tenues()
+		_verifier_armes()
+		VerifierCoups.tout()
+		VerifierEnnemis.tout(MONDES + _mondes_a_part())
+		_verifier_sorts()
 	# Une vraie partie, comme en jouant : le jeu construit la première salle du monde 1.
 	get_node(^"/root/Jeu").call("commencer_partie")
 	await get_tree().create_timer(8.0, true, false, true).timeout
 	for salle in get_tree().get_nodes_in_group(&"salle"):
 		printerr("VERIF partie, ", salle.name, " : ", _decrire(salle))
-	await _essayer_les_boss()
-	await _essayer_la_colere()
-	await _essayer_les_compagnons()
-	_verifier_le_souffle_du_loup()
-	_pas_a_pas(MONDES[0], PLEIN_AIR, ETAPES_PLEIN_AIR)
-	_pas_a_pas(MONDES[1], CONSTRUCTEUR, ETAPES_DONJON)
-	for chemin_monde: String in MONDES + _mondes_a_part():
-		_essayer_le_monde(chemin_monde)
-	await _traverser_les_mondes()
-	_verifier_les_kits_de_l_atelier()
-	await _essayer_la_fin_de_la_partie()
+	if moitie != 2:
+		await _essayer_les_boss()
+		await _essayer_la_colere()
+		await _essayer_les_compagnons()
+		_verifier_le_souffle_du_loup()
+		_pas_a_pas(MONDES[0], PLEIN_AIR, ETAPES_PLEIN_AIR)
+		_pas_a_pas(MONDES[1], CONSTRUCTEUR, ETAPES_DONJON)
+		for chemin_monde: String in MONDES + _mondes_a_part():
+			_essayer_le_monde(chemin_monde)
+	await _traverser_les_mondes(moitie)
+	if moitie != 1:
+		_verifier_les_kits_de_l_atelier()
+		await _essayer_la_fin_de_la_partie()
 	printerr("VERIF fin")
 	_quitter()
+
+
+# 0 : tout ; 1 ou 2 : une des deux moitiés (« --moitie 1 » à la fin de la commande).
+func _moitie() -> int:
+	var mots := OS.get_cmdline_user_args()
+	var place := mots.find("--moitie")
+	return int(mots[place + 1]) if place >= 0 and place + 1 < mots.size() else 0
 
 
 # Les mondes à part (l'Horlogerie, le Cirque) et les jumeaux (l'Échiquier) : listes dans jeu.gd.
@@ -509,7 +525,7 @@ func _rendre_les_attaques_pretes(boss: Node) -> void:
 # La traversée (étape 257 : le jeu semblait plus fragile à partir de la fin du monde 3) : chaque
 # monde, salle après salle, comme en jouant (héros invincible), en notant la mémoire et le nombre
 # d'objets. Une fuite se voit comme un nombre qui monte sans jamais redescendre.
-func _traverser_les_mondes() -> void:
+func _traverser_les_mondes(moitie: int) -> void:
 	var partie := get_tree().get_first_node_in_group(&"partie")
 	var joueur := get_tree().get_first_node_in_group(&"joueur")
 	if partie == null or joueur == null:
@@ -524,6 +540,10 @@ func _traverser_les_mondes() -> void:
 	var salles_avant := 0
 	for index in mondes.size():
 		var monde: Resource = mondes[index]
+		var premiere_moitie: bool = index < MONDES_PREMIERE_MOITIE
+		if (moitie == 1 and not premiere_moitie) or (moitie == 2 and premiere_moitie):
+			salles_avant += int(monde.get("nombre_salles"))
+			continue
 		# Comme en vraie partie : la difficulté (ennemis en plus, élites) suit les salles passées.
 		partie.set("salles_traversees", salles_avant)
 		partie.call("_entrer_dans_monde", index)

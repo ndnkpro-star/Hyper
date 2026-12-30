@@ -1,7 +1,7 @@
 # Optimisation du travail avec Claude
 
 Idées pour réduire les calculs de Claude **sans baisser la qualité**. Gardées de côté à la demande de la personne
-le 24/12/2026 : **rien n'est appliqué pour l'instant**. À relire ensemble quand elle en parle.
+le 24/12/2026, puis **appliquées le 30/12/2026** (étape 635, plan A à E plus bas).
 
 ## Ce qui a été mesuré (24/12/2026, environ 6 heures de travail sur le jeu)
 - 228 étapes ; à chacune, Claude relit toute la conversation (environ 305 000 « tokens », des morceaux de mots).
@@ -14,10 +14,10 @@ le 24/12/2026 : **rien n'est appliqué pour l'instant**. À relire ensemble quan
 - Où vont les opérations : lire et chercher 50 %, essais et photos sur GitHub 23 %, modifier 11 %. Seulement 110 sur 920 touchent aux documents.
 - Où va le temps : 201 minutes à attendre GitHub, 165 minutes à travailler. La mise en ligne joue deux longues vérifications l'une APRÈS l'autre (286 s puis 327 s).
 
-## Plan proposé le 30/12/2026 (à valider ; condition de la personne : ne jamais entraver la qualité du jeu)
+## Plan accepté et appliqué le 30/12/2026, étape 635 (condition de la personne : ne jamais entraver la qualité du jeu)
 A. **Fiches qui s'ouvrent toutes seules** : couper `CLAUDE.md` en fiches par thème dans `.claude/rules/`, avec la liste des dossiers concernés (`paths`). Claude Code ouvre la fiche
    quand Claude lit un fichier de ce dossier (avec Read, Edit, Write, `cat` ou `head` ; PAS quand il le change par `sed -i` ou un script : toujours lire avant). Rien n'est supprimé ;
-   les pièges dangereux restent dans `CLAUDE.md`. À vérifier sur une vraie demande.
+   les pièges dangereux restent dans `CLAUDE.md`. Vérifié : en lisant la Valseuse, seules les fiches « ennemis » et « boss » se sont ouvertes.
 B. **`/clear` entre deux grands sujets**, avec une page `docs/EN_COURS.md` (questions en attente, travail commencé, dernière étape, dernière mise à jour), relue au début de chaque conversation.
 C. **Mise en ligne plus rapide** : les deux vérifications sur deux machines en même temps, puis coupées par moitié de mondes. Les mêmes vérifications, sans en retirer.
 D. **Outils de Claude rangés dans `outils/`** : une commande pour envoyer, attendre, lire les erreurs et préparer la planche de photos ; une autre pour la fin d'une demande (mise à jour,
