@@ -8,7 +8,8 @@
 # Réglages : --monde N (seulement celui-là), --arme epee|jet|taijutsu, --coups harpon_de_lame,croix
 # (seulement ceux-là), --sans sorts,cartes (pour écarter une piste), --graine N, --grace (un Coup
 # de grâce toutes les 2 s : un ennemi tombe, le héros saute dessus), --rencontres (entre deux
-# combats, la Loterie puis le Frère de sang : les coupures du 25/12/2026 sont arrivées là).
+# combats, la Loterie puis le Frère de sang : les coupures du 25/12/2026 sont arrivées là),
+# --duree N (secondes par salle : 6 = on change de monde bien plus souvent).
 extends Node
 
 const ScriptPartie := preload("res://niveaux/partie.gd")
@@ -25,6 +26,8 @@ const CARTES_AU_DEBUT: int = 12
 ## Une rencontre : le temps de lire le dialogue, puis de voir la suite (la roue, les cartes).
 const DUREE_DIALOGUE: float = 2.5
 const DUREE_RENCONTRE: float = 14.0
+## Une salle qui n'arrive pas au bout de ce temps (s, temps réel) : on écrit ce qui la retient.
+const ATTENTE_MAX: float = 20.0
 
 var partie: ScriptPartie = null
 var hasard := RandomNumberGenerator.new()
@@ -175,9 +178,10 @@ func _combattre(lieu: String) -> void:
 		joueur.combat.attaque_lancee.connect(_quand_attaque)
 	var salle := partie.salle_actuelle
 	var debut := temps
+	var duree := float(_lire("--duree", str(DUREE_SALLE)))
 	var avant_combo := 0.0
 	var avant_sort := 3.0
-	while is_instance_valid(salle) and temps - debut < DUREE_SALLE:
+	while is_instance_valid(salle) and temps - debut < duree:
 		await get_tree().process_frame
 		var delta := get_process_delta_time()
 		temps += delta
@@ -289,7 +293,24 @@ func _relacher() -> void:
 func _attendre_la_salle() -> void:
 	for _i in 3:
 		await get_tree().process_frame
+	var debut := Time.get_ticks_msec()
 	while partie.changement_en_cours or partie.salle_actuelle == null or CartePostale.en_cours:
 		await get_tree().process_frame
+		if Time.get_ticks_msec() - debut > ATTENTE_MAX * 1000.0:
+			debut = Time.get_ticks_msec()
+			_dire_ce_qui_retient()
+			_fermer_les_menus()
 	for _i in 10:
 		await get_tree().process_frame
+
+
+# La salle n'arrive pas : est-ce le jeu, ou un menu ouvert que personne n'a fermé ?
+func _dire_ce_qui_retient() -> void:
+	var hud := get_tree().get_first_node_in_group(&"hud")
+	var ouverts := PackedStringArray()
+	for noeud: Node in hud.find_children("*", "Control", false, false) if hud != null else []:
+		if (noeud as Control).visible:
+			ouverts.append(noeud.name)
+	print("COMBAT RETENU : en pause %s, changement %s, carte postale %s, ralenti %.2f, menus [%s]" % [
+		get_tree().paused, partie.changement_en_cours, CartePostale.en_cours, Engine.time_scale,
+		" ".join(ouverts)])
