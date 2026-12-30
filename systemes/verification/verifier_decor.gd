@@ -348,14 +348,11 @@ func _verifier_tenues() -> void:
 func _animations_en_plus(fiche: Resource) -> int:
 	var nombre := 0
 	for fichier: String in fiche.get("animations_en_plus"):
-		var scene := load(fichier) as PackedScene
-		if scene == null:
+		# (Importés comme « Animation Library », étape 634 : ils ne contiennent que les gestes.)
+		var bibliotheque := load(fichier) as AnimationLibrary
+		if bibliotheque == null:
 			return 0
-		var instance := scene.instantiate()
-		var lecteur := instance.find_child("AnimationPlayer", true, false) as AnimationPlayer
-		if lecteur != null:
-			nombre += lecteur.get_animation_list().size()
-		instance.free()
+		nombre += bibliotheque.get_animation_list().size()
 	return nombre
 
 

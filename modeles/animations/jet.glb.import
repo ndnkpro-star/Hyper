@@ -1,15 +1,15 @@
 [remap]
 
-importer="scene"
+importer="animation_library"
 importer_version=1
-type="PackedScene"
+type="AnimationLibrary"
 uid="uid://dq6addsui4kd"
-path="res://.godot/imported/jet.glb-defa2ecd7f40278a4526d0c72782dac5.scn"
+path="res://.godot/imported/jet.glb-defa2ecd7f40278a4526d0c72782dac5.res"
 
 [deps]
 
 source_file="res://modeles/animations/jet.glb"
-dest_files=["res://.godot/imported/jet.glb-defa2ecd7f40278a4526d0c72782dac5.scn"]
+dest_files=["res://.godot/imported/jet.glb-defa2ecd7f40278a4526d0c72782dac5.res"]
 
 [params]
 

@@ -59,6 +59,7 @@ func _essayer() -> void:
 			await _images(1)
 		await _images(IMAGES)
 		_noter("tour %d, retour au hub" % (tour + 1))
+		print("LETTRES ", Lettres.decrire())
 	_finir()
 
 
@@ -93,9 +94,11 @@ func _detailler_le_hub() -> void:
 	get_tree().paused = false
 	await _images(IMAGES)
 	_place("fermée")
+	print("LETTRES ", Lettres.decrire())
 	Jeu.aller_au_hub()
 	await _images(IMAGES * 4)
 	_place("le hub refait")
+	print("LETTRES ", Lettres.decrire())
 
 
 func _place(quoi: String) -> void:
@@ -161,6 +164,8 @@ func _ouvrir_la_pause(tour: int) -> void:
 		touche.pressed = appuye
 		Input.parse_input_event(touche)
 		await _images(2)
+	_place("menu Pause refermé")
+	print("LETTRES ", Lettres.decrire())
 
 
 func _images(nombre: int) -> void:

@@ -1,15 +1,15 @@
 [remap]
 
-importer="scene"
+importer="animation_library"
 importer_version=1
-type="PackedScene"
+type="AnimationLibrary"
 uid="uid://dycov5di4eonm"
-path="res://.godot/imported/taijutsu.glb-75659e0ab12addfa0260c704a941da57.scn"
+path="res://.godot/imported/taijutsu.glb-75659e0ab12addfa0260c704a941da57.res"
 
 [deps]
 
 source_file="res://modeles/animations/taijutsu.glb"
-dest_files=["res://.godot/imported/taijutsu.glb-75659e0ab12addfa0260c704a941da57.scn"]
+dest_files=["res://.godot/imported/taijutsu.glb-75659e0ab12addfa0260c704a941da57.res"]
 
 [params]
 

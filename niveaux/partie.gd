@@ -204,6 +204,8 @@ func _entrer_dans_monde(index: int) -> void:
 	GardeMateriaux.changer_de_lieu(monde.nom)
 	# Pareil pour les modèles et les décors lus dans l'ancien monde (étape 631).
 	Rangement.changer_de_lieu()
+	# Et les images des lettres des menus ouverts jusque-là (étape 634).
+	Lettres.rendre()
 	numero_salle = 0
 	# La Loterie sera proposée à la fin d'une salle tirée au hasard (pas la dernière avant le boss).
 	loterie_visitee = false

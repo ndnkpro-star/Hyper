@@ -17,13 +17,26 @@ const TAILLE_ONGLETS: int = 19
 const TAILLE_ONGLETS_ETROITE: int = 17
 ## Largeur donnée d'avance aux textes du Lexique, si la liste n'a pas encore la sienne.
 const LARGEUR_MIN_LEXIQUE: float = 260.0
+## Les fiches du Lexique sont écrites un peu avant d'arriver à l'écran (en pixels).
+const AVANCE_LEXIQUE: float = 260.0
+
+## On garde les hauteurs de ses fiches pour tant de largeurs (avec et sans barre, debout, couché).
+const LARGEURS_GARDEES: int = 4
+
+# La hauteur de chaque fiche du Lexique, pour chaque largeur de la liste déjà vue.
+static var _hauteurs: Dictionary[int, PackedFloat32Array] = {}
 
 ## Le contenu de l'onglet « Lexique » (donnees/lexique.tres).
 @export var lexique: Lexique
 
+# Les fiches du Lexique, tant qu'on le regarde (étape 634 : FicheLexique).
+var fiches: Array[FicheLexique] = []
+var largeur_des_fiches: int = 0
+
 @onready var liste_ameliorations: VBoxContainer = $Ameliorations/Liste
 @onready var liste_objets: VBoxContainer = $Objets/Liste
 @onready var liste_lexique: VBoxContainer = $Lexique/Liste
+@onready var defilement_lexique: ScrollContainer = $Lexique
 
 
 func _ready() -> void:
@@ -36,6 +49,9 @@ func _ready() -> void:
 	Ecran.disposition_changee.connect(_adapter_a_l_ecran)
 	visibility_changed.connect(_suivre_le_lexique)
 	liste_lexique.visibility_changed.connect(_suivre_le_lexique)
+	liste_lexique.sort_children.connect(_ecrire_les_fiches_visibles, CONNECT_DEFERRED)
+	defilement_lexique.get_v_scroll_bar().value_changed.connect(
+		func(_place: float) -> void: _ecrire_les_fiches_visibles())
 
 
 func _adapter_a_l_ecran() -> void:
@@ -156,11 +172,13 @@ func _ajouter_niveau(texte: String, couleur: Color) -> void:
 
 
 # Le Lexique n'existe que pendant qu'on le regarde (étape 631). Avant, ses 200 fiches étaient
-# écrites au chargement, dans un menu fermé, donc sans largeur : une lettre par ligne, et
-# près de 80 Mo de mémoire pour rien, dans chaque lieu.
+# écrites dès l'arrivée dans chaque lieu, menu fermé : tout ce texte prenait 80 Mo de mémoire,
+# et sur un téléphone le navigateur finissait par fermer la page.
+# Étape 634 : et même ouvert, seules les fiches à l'écran sont écrites (FicheLexique).
 func _suivre_le_lexique() -> void:
 	if not is_visible_in_tree():
 		_vider_liste(liste_lexique)
+		fiches.clear()
 	elif _lexique_a_remplir():
 		# Deux images : le temps que la liste prenne sa vraie largeur.
 		for _i in 2:
@@ -177,6 +195,7 @@ func _lexique_a_remplir() -> bool:
 # sous le titre de sa catégorie (dans l'ordre où les catégories apparaissent).
 func _remplir_lexique() -> void:
 	_vider_liste(liste_lexique)
+	fiches.clear()
 	if lexique == null:
 		return
 	var categories: Array[String] = []
@@ -193,27 +212,69 @@ func _remplir_lexique() -> void:
 				_ajouter_definition(element.nom_avec_icone(), element.description, element.couleur)
 		for entree in lexique.entrees:
 			if entree.categorie == categorie:
-				var titre := entree.titre if entree.icone.is_empty() else "%s %s" % [entree.icone, entree.titre]
+				var titre := entree.titre if entree.icone.is_empty() \
+					else "%s %s" % [entree.icone, entree.titre]
 				_ajouter_definition(titre, entree.texte, COULEUR_SECTION.lightened(0.3))
+	_mesurer()
 
 
 func _ajouter_definition(titre: String, texte: String, couleur: Color) -> void:
-	# La largeur d'abord, le texte ensuite : sinon il serait coupé lettre par lettre.
-	var largeur := maxf(liste_lexique.size.x, LARGEUR_MIN_LEXIQUE)
-	var nom := Label.new()
-	nom.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	nom.size.x = largeur
-	nom.text = titre
-	nom.add_theme_font_size_override("font_size", 18)
-	nom.add_theme_color_override("font_color", couleur)
-	liste_lexique.add_child(nom)
-	var explication := Label.new()
-	explication.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	explication.size.x = largeur
-	explication.text = texte
-	explication.add_theme_font_size_override("font_size", 15)
-	explication.add_theme_color_override("font_color", COULEUR_TEXTE)
-	liste_lexique.add_child(explication)
+	var fiche := FicheLexique.new()
+	fiche.titre = titre
+	fiche.texte = texte
+	fiche.couleur = couleur
+	liste_lexique.add_child(fiche)
+	fiches.append(fiche)
+
+
+func _largeur_lexique() -> int:
+	return roundi(maxf(liste_lexique.size.x, LARGEUR_MIN_LEXIQUE))
+
+
+# La hauteur de chaque fiche, avec un vrai texte écrit puis effacé. Une seule fois par largeur.
+func _mesurer() -> void:
+	largeur_des_fiches = _largeur_lexique()
+	if not _hauteurs.has(largeur_des_fiches):
+		if _hauteurs.size() >= LARGEURS_GARDEES:
+			_hauteurs.clear()
+		_hauteurs[largeur_des_fiches] = _hauteurs_pour(largeur_des_fiches)
+	var hauteurs := _hauteurs[largeur_des_fiches]
+	for i in fiches.size():
+		fiches[i].montrer(false, largeur_des_fiches, 0)
+		fiches[i].custom_minimum_size.y = hauteurs[i]
+
+
+func _hauteurs_pour(largeur: int) -> PackedFloat32Array:
+	var hauteurs := PackedFloat32Array()
+	var ecart := liste_lexique.get_theme_constant(&"separation")
+	# (Dans la liste, pour avoir les bonnes polices ; effacé avant qu'elle ne se range.)
+	var essai := Control.new()
+	liste_lexique.add_child(essai)
+	for fiche in fiches:
+		var nom := FicheLexique.ligne(fiche.titre, FicheLexique.TAILLE_TITRE, Color.WHITE, largeur)
+		var suite := FicheLexique.ligne(fiche.texte, FicheLexique.TAILLE_TEXTE, Color.WHITE, largeur)
+		essai.add_child(nom)
+		essai.add_child(suite)
+		hauteurs.append(nom.get_minimum_size().y + ecart + suite.get_minimum_size().y)
+		nom.free()
+		suite.free()
+	essai.free()
+	return hauteurs
+
+
+# Seules les fiches à l'écran (et juste autour) sont écrites ; les autres rendent leur mémoire.
+func _ecrire_les_fiches_visibles() -> void:
+	if fiches.is_empty() or not is_visible_in_tree():
+		return
+	# La barre est apparue, ou l'écran a tourné : les hauteurs ne sont plus les bonnes.
+	if largeur_des_fiches != _largeur_lexique():
+		_mesurer()
+	var ecart := liste_lexique.get_theme_constant(&"separation")
+	var haut := defilement_lexique.scroll_vertical - AVANCE_LEXIQUE
+	var bas := defilement_lexique.scroll_vertical + defilement_lexique.size.y + AVANCE_LEXIQUE
+	for fiche in fiches:
+		var a_l_ecran := fiche.position.y + fiche.size.y > haut and fiche.position.y < bas
+		fiche.montrer(a_l_ecran, largeur_des_fiches, ecart)
 
 
 func _ajouter_titre(liste: VBoxContainer, texte: String) -> void:

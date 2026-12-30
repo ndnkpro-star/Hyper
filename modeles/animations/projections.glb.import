@@ -1,15 +1,15 @@
 [remap]
 
-importer="scene"
+importer="animation_library"
 importer_version=1
-type="PackedScene"
+type="AnimationLibrary"
 uid="uid://cbhbtxg4eq7sl"
-path="res://.godot/imported/projections.glb-25d5aea428c6a5d615bc8054717ce7b9.scn"
+path="res://.godot/imported/projections.glb-25d5aea428c6a5d615bc8054717ce7b9.res"
 
 [deps]
 
 source_file="res://modeles/animations/projections.glb"
-dest_files=["res://.godot/imported/projections.glb-25d5aea428c6a5d615bc8054717ce7b9.scn"]
+dest_files=["res://.godot/imported/projections.glb-25d5aea428c6a5d615bc8054717ce7b9.res"]
 
 [params]
 

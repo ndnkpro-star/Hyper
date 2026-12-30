@@ -68,9 +68,9 @@ static func _les_attaques() -> void:
 		var ennemi := (load("res://acteurs/ennemis/%s.tscn" % scene) as PackedScene).instantiate()
 		var trouvees := PackedStringArray()
 		for propriete in ennemi.get_property_list():
-			var attaque := ennemi.get(propriete["name"]) as Attaque
-			if attaque != null and attaque.poussee:
-				trouvees.append("%s = %s" % [attaque.nom, "roule" if attaque.poussee_au_sol
-					else "debout"])
+			var valeur: Variant = ennemi.get(propriete["name"])
+			if valeur is Attaque and (valeur as Attaque).poussee:
+				trouvees.append("%s = %s" % [(valeur as Attaque).nom,
+					"roule" if (valeur as Attaque).poussee_au_sol else "debout"])
 		print("ESSAI poussées de ", scene, " : ", " ; ".join(trouvees))
 		ennemi.free()

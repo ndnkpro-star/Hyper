@@ -1,15 +1,15 @@
 [remap]
 
-importer="scene"
+importer="animation_library"
 importer_version=1
-type="PackedScene"
+type="AnimationLibrary"
 uid="uid://031o2cr8i5ra"
-path="res://.godot/imported/combinaisons.glb-2ef7ce00a262cf9c5177d614acb4e3d0.scn"
+path="res://.godot/imported/combinaisons.glb-2ef7ce00a262cf9c5177d614acb4e3d0.res"
 
 [deps]
 
 source_file="res://modeles/animations/combinaisons.glb"
-dest_files=["res://.godot/imported/combinaisons.glb-2ef7ce00a262cf9c5177d614acb4e3d0.scn"]
+dest_files=["res://.godot/imported/combinaisons.glb-2ef7ce00a262cf9c5177d614acb4e3d0.res"]
 
 [params]
 

@@ -141,13 +141,16 @@ func _ajouter_les_animations_en_plus() -> void:
 
 
 # La bibliothèque d'animations d'un fichier (lue une seule fois), ou null s'il manque.
+# Étape 634 : ces fichiers sont importés comme « Animation Library » (voir leurs .import) : ils
+# ne contiennent plus que les gestes. Avant, chacun des 7 apportait aussi un chevalier entier
+# (son corps et son image), relu puis jeté à chaque changement de monde.
 static func _bibliotheque_de(fichier: String) -> AnimationLibrary:
 	if not _animations_chargees.has(fichier):
-		var bibliotheque: AnimationLibrary = null
-		# (Pas _charger() : son corps et son image, inutiles ici, resteraient en mémoire pour rien.)
-		var scene := load(fichier) as PackedScene if ResourceLoader.exists(fichier) else null
-		if scene != null:
-			var instance := scene.instantiate()
+		var lu: Resource = load(fichier) if ResourceLoader.exists(fichier) else null
+		var bibliotheque := lu as AnimationLibrary
+		# Un fichier importé comme une scène (réglage normal de Godot) : on y cherche ses animations.
+		if lu is PackedScene:
+			var instance := (lu as PackedScene).instantiate()
 			var lecteur_du_fichier := instance.find_child("AnimationPlayer", true, false) as AnimationPlayer
 			if lecteur_du_fichier != null and lecteur_du_fichier.has_animation_library(&""):
 				bibliotheque = lecteur_du_fichier.get_animation_library(&"")

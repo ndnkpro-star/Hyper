@@ -122,6 +122,9 @@ func _changer_de_scene(chemin: String) -> void:
 	Rangement.changer_de_lieu()
 	# Remplace toute la scène actuelle par une autre.
 	get_tree().change_scene_to_file(chemin)
+	# Les images des lettres de ses menus (étape 634) : l'ancien lieu est parti, le nouveau pas
+	# encore là, il n'y a que « Chargement… » à redessiner.
+	Lettres.rendre()
 	for _i in IMAGES_APRES_CHANGEMENT:
 		await get_tree().process_frame
 	changement_en_cours = false
