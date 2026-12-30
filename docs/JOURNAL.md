@@ -8715,6 +8715,8 @@ Maîtrise élémentaire. Les textes comme « Brûlure 4/10 » restent au-dessus 
   avec `mix(petit, grand, charge)` : à 0 on a le petit, à 1 le grand, à 0,5 le milieu.
 - **Décrire une forme, pas la dessiner** : une zone de feu donne la liste de ses rectangles et de ses ronds ; `FeuAuSol` sème les flammes dedans. Une nouvelle
   zone n'a rien à dessiner : elle dit sa forme, et le feu la remplit.
+- **Découper un sol en plaques** : pour la croûte craquelée du feu, on sème des points au hasard ; chaque plaque est « tout ce qui est plus près de MON
+  point que des autres ». C'est le dessin d'une boue séchée ou du pelage d'une girafe (un diagramme de Voronoï). On rétrécit chaque plaque : la lave se voit dans les fissures.
 - **La même carte, habillée autrement** : une carte précieuse est la carte normale avec une case cochée (`precieuse`). Le dessin en plus est dans un fichier à part
   (`parure_precieuse.gd`), donc tous les écrans qui montrent des cartes l'ont eu d'un coup.
 

@@ -1518,6 +1518,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   RÉPIT : `Joueur.PROTECTION_APRES_COUP` (0,5 s) posé par `recevoir_coup` (coups de plus de 0 dégât). Un essai qui frappe le héros en boucle doit en tenir compte.
   FEU AU SOL : `FeuAuSol` (`acteurs/effets/feu_au_sol.gd` : `ajouter_un_rectangle()`, `ajouter_un_rond()`, `hostile` = liseré rouge, `s_eteindre()`) = le dessin
   de TOUTE zone de feu qui dure ; elle donne sa forme exacte, jamais un rond dans un rectangle. `FLAMMES_EN_TOUT` 480.
+  COULEURS D'UN SHADER : une couleur mise sur les sommets d'une forme faite en code (`Mesh.ARRAY_COLOR`) arrive ASSOMBRIE dans le shader (mesuré le 30/12 : la lave
+  orange devenait rouge). Écrire la palette dans le shader, et ne donner aux sommets qu'un numéro (`UV2.x`).
   CARTES PRÉCIEUSES : `CarteChoix.precieuse = Objet.est_rare(contenu)`, à écrire partout où l'on crée la carte d'un objet ; dessin = `ParurePrecieuse`.
   `Attaque.energie_gagnee_si_victoire` ; `Sort.statut_renforce` + `cumuls_max_en_plus` (tant que le sort est équipé, `Statuts._cumuls_max_pour`).
   Essai : `-- --photos --reglages --lot-30 combat` ou `feux` (`EssaiLot30`).
