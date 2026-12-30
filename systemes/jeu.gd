@@ -68,6 +68,8 @@ func _ready() -> void:
 			var script := load(str(essai[1])) as GDScript
 			if script != null:
 				get_tree().root.add_child.call_deferred(script.new() as Node)
+	# Faire de la place avant de construire le premier lieu : les brouillons des scripts (étape 631).
+	Brouillons.tout_lire_et_rendre(get_script() as GDScript)
 
 
 # Retour au hub de démarrage (après une mort ou une victoire).

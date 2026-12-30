@@ -26,8 +26,15 @@ env:
   GODOT_VERSION: 4.7.2
 
 jobs:
+  moteur:
+    name: Le moteur
+    uses: ./.github/workflows/moteur_web.yml
+
   construire:
     name: Exporter le jeu pour le web
+    needs: moteur
+    # (Même si notre moteur n'a pas pu être fabriqué.)
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     # Une machine qui contient déjà Godot 4.7.2 et ses modèles d'export.
     container:
@@ -42,6 +49,24 @@ jobs:
             mkdir -v -p "$HOME/.local/share/godot/export_templates/"
             mv "/root/.local/share/godot/export_templates/${GODOT_VERSION}.stable" \
               "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          fi
+
+      # Notre moteur (étape 631, outils/moteur/) à la place de celui de Godot. S'il manque, celui de
+      # Godot marche aussi : le jeu prend seulement plus de mémoire.
+      - name: Récupérer notre moteur
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: moteur_web
+          path: /tmp/moteur
+      - name: Le mettre à la place de celui de Godot
+        run: |
+          M="$HOME/.local/share/godot/export_templates/4.7.2.stable/web_nothreads_release.zip"
+          ls -la "$M"
+          if [ -s /tmp/moteur/web_nothreads_release.zip ]; then
+            cp /tmp/moteur/web_nothreads_release.zip "$M" && echo "Notre moteur est en place." && ls -la "$M"
+          else
+            echo "::warning::Notre moteur manque : la page est faite avec celui de Godot."
           fi
 
       - name: Importer le projet (première ouverture par Godot)
@@ -86,6 +111,7 @@ jobs:
   preparer:
     name: Préparer la page
     needs: construire
+    if: ${{ !cancelled() && needs.construire.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Récupérer les outils
@@ -112,6 +138,7 @@ jobs:
   publier:
     name: Publier sur GitHub Pages
     needs: preparer
+    if: ${{ !cancelled() && needs.preparer.result == 'success' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages

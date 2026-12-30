@@ -12,6 +12,12 @@ on:
       quoi:
         description: "Quoi : [\"chrome\"], [\"tas\"] ou les deux"
         default: "[\"chrome\", \"tas\"]"
+      moteur:
+        description: "Quel moteur : « le nôtre » (outils/moteur/) ou « Godot » (version d'essai)"
+        default: "le nôtre"
+      jeu:
+        description: "Arguments du jeu dans Chrome"
+        default: "--essai-memoire --tours 2"
 
 permissions:
   contents: read
@@ -21,8 +27,15 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  moteur:
+    name: Le moteur
+    if: inputs.moteur != 'Godot'
+    uses: ./.github/workflows/moteur_web.yml
+
   exporter:
     name: Exporter le jeu
+    needs: moteur
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     container:
       image: barichello/godot-ci:4.7.2
@@ -34,11 +47,31 @@ jobs:
             mkdir -p "$HOME/.local/share/godot/export_templates/"
             mv /root/.local/share/godot/export_templates/4.7.2.stable "$HOME/.local/share/godot/export_templates/"
           fi
-      - name: Exporter (version d'essai)
+      # Notre moteur (étape 631, outils/moteur/) à la place de celui de Godot. S'il manque, celui de
+      # Godot marche aussi : le jeu prend seulement plus de mémoire.
+      - name: Récupérer notre moteur
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: moteur_web
+          path: /tmp/moteur
+      - name: Le mettre à la place de celui de Godot
+        run: |
+          M="$HOME/.local/share/godot/export_templates/4.7.2.stable/web_nothreads_release.zip"
+          ls -la "$M"
+          if [ -s /tmp/moteur/web_nothreads_release.zip ]; then
+            cp /tmp/moteur/web_nothreads_release.zip "$M" && echo "Notre moteur est en place." && ls -la "$M"
+          else
+            echo "::warning::Notre moteur manque : la page est faite avec celui de Godot."
+          fi
+
+      - name: Exporter
         run: |
           godot --headless --import > /dev/null 2>&1 || godot --headless --editor --quit
           mkdir -p build/web
-          godot --headless --export-debug "Web" build/web/index.html > export.txt 2>&1 || tail -40 export.txt
+          # (Godot ne compte sa mémoire que dans sa version d'essai ; notre moteur, toujours.)
+          SORTE=$([ "${{ inputs.moteur }}" = "Godot" ] && echo debug || echo release)
+          godot --headless --export-$SORTE "Web" build/web/index.html > export.txt 2>&1 || tail -40 export.txt
           ls -la build/web
       - uses: actions/upload-artifact@v4
         with:
@@ -48,7 +81,7 @@ jobs:
 
   chrome:
     name: Dans Chrome (version d'essai)
-    if: contains(fromJSON(inputs.quoi), 'chrome')
+    if: ${{ !cancelled() && needs.exporter.result == 'success' && contains(fromJSON(inputs.quoi), 'chrome') }}
     needs: exporter
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -65,11 +98,11 @@ jobs:
           mkdir -p "$RUNNER_TEMP/essai" && cd "$RUNNER_TEMP/essai"
           npm init -y > /dev/null && npm install --no-audit --no-fund playwright-core@1.56 > /dev/null
           cp "$GITHUB_WORKSPACE/outils/essais/essai_web.js" .
-          node essai_web.js "$GITHUB_WORKSPACE/build/web" --finesse 1 --minutes 32 --sans-reserve -- --essai-memoire --tours 2
+          node essai_web.js "$GITHUB_WORKSPACE/build/web" --finesse 1 --minutes 32 --sans-reserve -- ${{ inputs.jeu }}
 
   tas:
     name: Le tas, famille par famille
-    if: contains(fromJSON(inputs.quoi), 'tas')
+    if: ${{ !cancelled() && needs.exporter.result == 'success' && contains(fromJSON(inputs.quoi), 'tas') }}
     needs: exporter
     runs-on: ubuntu-latest
     timeout-minutes: 90
