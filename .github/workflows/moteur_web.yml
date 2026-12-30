@@ -1,0 +1,64 @@
+# Le moteur du jeu pour la page web (étape 631) : Godot 4.7.2, le même que l'éditeur, fabriqué ici avec
+# un petit ajout (outils/moteur/moins_de_memoire.patch : rendre les brouillons des scripts) et sans les
+# parties dont le jeu ne se sert pas (outils/moteur/reglages.txt).
+# Le fabriquer prend du temps : il est gardé de côté, et refait seulement quand un fichier de
+# outils/moteur/ change (ou quand GitHub l'a oublié, après une semaine sans servir).
+# Appelé par « Version web » et par les essais ; peut aussi se lancer à la main.
+name: Moteur du jeu (web)
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fabriquer:
+    name: Fabriquer le moteur
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - name: Déjà fabriqué ?
+        id: garde
+        uses: actions/cache/restore@v4
+        with:
+          path: moteur
+          key: moteur-web-4.7.2-${{ hashFiles('outils/moteur/**') }}
+
+      - uses: actions/checkout@v4
+        if: steps.garde.outputs.cache-hit != 'true'
+        with:
+          repository: godotengine/godot
+          ref: 4.7.2-stable
+          path: godot
+      - name: Le fabriquer
+        if: steps.garde.outputs.cache-hit != 'true'
+        run: |
+          python3 -m pip install --quiet scons==4.10.1
+          git clone --quiet --depth 1 https://github.com/emscripten-core/emsdk.git "$RUNNER_TEMP/emsdk"
+          "$RUNNER_TEMP/emsdk/emsdk" install 4.0.11 > /dev/null 2>&1
+          "$RUNNER_TEMP/emsdk/emsdk" activate 4.0.11 > /dev/null 2>&1
+          source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
+          cd godot
+          patch -p1 < ../outils/moteur/moins_de_memoire.patch
+          rm -rf editor
+          scons $(grep -v '^#' ../outils/moteur/reglages.txt) progress=no verbose=no -j$(nproc) 2>&1 | tail -60
+          ls -la bin
+          mkdir -p ../moteur
+          cp bin/godot.web.template_release.wasm32.nothreads.zip ../moteur/web_nothreads_release.zip
+          unzip -l ../moteur/web_nothreads_release.zip
+      - name: Le garder de côté
+        if: steps.garde.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: moteur
+          key: moteur-web-4.7.2-${{ hashFiles('outils/moteur/**') }}
+
+      - name: Le donner à la suite
+        uses: actions/upload-artifact@v4
+        with:
+          name: moteur_web
+          path: moteur
+          retention-days: 1
