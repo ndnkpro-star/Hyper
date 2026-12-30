@@ -8800,3 +8800,49 @@ Maîtrise élémentaire. Les textes comme « Brûlure 4/10 » restent au-dessus 
 **Comment tester**
 1. Éditeur Godot : F5, puis Échap → onglet **Lexique** : les fiches apparaissent comme avant. Ferme le menu, rouvre-le : pareil.
 2. Sur l'iPhone : une longue partie (plus de 25 minutes). Si la page se relance encore : Pause > Options > Image > « Copier le rapport ».
+
+## Étapes 632 à 634 : la flaque qui mord, le héros projeté, et la chasse aux mégaoctets (30/12/2026)
+
+**Ce qu'on a fait**
+- Étape 632 (atelier 3D) : dans la Résurgence, c'est maintenant **la flaque elle-même qui mord** : elle se ramasse en goutte, saute, ouvre une gueule énorme et avale la tête de
+  l'ennemi. 20 dégâts au niveau 2, 40 au niveau 3.
+- Étape 633 (atelier 3D) : quand un ennemi te projette, tu **glisses debout**, ou tu **roules au sol** si c'est une grosse charge (Destrier, Tour en char, Deux Mains, Ruée d'orage
+  du Marché noir). De la poussière montre d'où tu viens.
+- Étape 634 : on a vérifié que le jeu tient longtemps, et on a continué à l'alléger.
+
+**L'essai de longue durée** : 4 fois de suite les 7 mondes, tous les sorts, tous les boss, le menu Pause. Aucune erreur, et la mémoire ne monte plus que de **0,3 Mo par tour** :
+il n'y a pas de fuite.
+
+**Ce qu'on a allégé**
+- **Les emojis** : Godot gardait un dessin de chaque emoji pour CHAQUE taille d'écriture (jusqu'à 11 Mo par taille). Maintenant, un seul dessin, agrandi ou rétréci.
+- **Les lettres** : tous les dessins de lettres sont rendus en changeant de lieu, derrière l'écran de chargement. Avant, chaque menu ouvert en ajoutait pour toujours.
+- **Le Lexique** : seules les fiches que tu vois sont écrites. Les 200 ensemble prenaient 48 Mo.
+- **Les menus fermés** (Collectionneuse, maître d'armes, Voyageur, Midas) ne gardent plus leurs cartes.
+- **Les réserves** : la physique et le dessin des menus réservaient deux fois trop de place.
+- **Notre moteur** : les grandes lettres des titres sont rangées sur des pages plus petites.
+
+**Les chiffres** (même essai avant et après, dans Chrome)
+
+| Mémoire du jeu | Avant (MAJ 163) | Après |
+|---|---|---|
+| Le hub, en arrivant | 83 Mo | 74 Mo |
+| Le Lexique ouvert | 134 Mo | 83 Mo |
+| Le maître d'armes, tout regardé | 101 Mo | 82 Mo |
+| La Collectionneuse ouverte | 114 Mo | 89 Mo |
+| La liste du Voyageur ouverte | 129 Mo | 92 Mo |
+| Tous les menus refermés | 120 Mo | 84 Mo |
+| Le hub, refait ensuite | 114 Mo | 76 Mo |
+| Le plus haut de cet essai | 152 Mo | 112 Mo |
+
+**Notions apprises**
+- **Une page à moitié vide pèse autant qu'une page pleine** : Godot range les lettres sur des pages, comme des autocollants. Un seul « ! » écrit en très grand demandait une page
+  entière, 4 Mo à lui tout seul, contour compris. On l'écrit deux fois plus petit, puis on l'agrandit : même image, page 4 fois plus petite.
+- **Montrer seulement ce qu'on regarde** : une longue liste n'a besoin d'écrire que les lignes visibles. Les autres gardent leur place, vides. Tous les téléphones font comme ça.
+- **Une fuite ou un plafond ?** Si la mémoire monte à chaque tour, c'est une fuite. Si elle monte une fois puis reste, c'est un plafond. Il faut donc plusieurs tours pour savoir.
+- **Vérifier son remède** : le premier réglage des emojis marchait, mais il réservait 8 Mo d'un coup, même pour 4 emojis. C'est la mesure d'après qui l'a montré.
+
+**Comment tester (éditeur Godot)**
+1. F5 → hub → **salle d'essai** → pupitre : prends la **Résurgence** au niveau 2, lance-la, garde le bouton du sort appuyé et passe sous un squelette : la flaque saute et mord.
+2. Menu des outils → **« Poussée : debout »** : laisse un ennemi te frapper, tu glisses debout. Puis **« Poussée : roulé »** : tu roules et tu te relèves un poing au sol.
+3. Échap → **Lexique** : fais défiler toute la liste, vite puis lentement : aucune fiche ne doit être vide.
+4. Ouvre et ferme plusieurs fois la Collectionneuse et le maître d'armes : leurs cartes sont toujours là, avec leurs emojis.
