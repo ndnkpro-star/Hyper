@@ -34,6 +34,10 @@ static func noter(etat: String) -> void:
 		JavaScriptBridge.eval("window.hyper_etat = %s;" % JSON.stringify(etat))
 		# (Les sortes de matériaux gardées : chacune coûte environ 8 programmes, étape 556.)
 		noter_evenement("LIEU %s (%d sortes)" % [etat, GardeMateriaux.gardes.size()])
+		# La place dont le jeu s'est vraiment servi jusqu'ici, sur celle qu'il a réservée (étape 631 :
+		# notre moteur le dit ; celui de Godot répond 0).
+		JavaScriptBridge.eval("window.hyper_place = %d;" % (
+			OS.get_static_memory_peak_usage() / 1048576))
 
 
 # La boîte noire (étape 550) : ce qui vient de se passer. La page garde les dernières secondes.

@@ -244,7 +244,10 @@
 			+ puce.evites + " vides), " + puce.images + " images, " + puce.formes
 			+ " formes, premier coin " + (puce.premier_coin ? "oui" : "non") + " ; écran " + toile.width + "x" + toile.height + ", finesse "
 			+ window.devicePixelRatio + ", qualité " + (window.hyper_qualite === undefined ? "?" : window.hyper_qualite),
-			"mémoire du jeu : " + (memoire.histoire.join(", ") || "?") + " ; réservée : " + (lire(CLE_RESERVE) || "?"),
+			"mémoire du jeu : " + (memoire.histoire.join(", ") || "?") + " ; réservée : " + (lire(CLE_RESERVE) || "?")
+			+ " ; servie : " + (window.hyper_place || "?") + " Mo ; page " + (document.visibilityState === "visible"
+			? "devant" + (retour > 0 ? " (revenue il y a " + Math.round((Date.now() - retour) / 1000) + " s)" : "")
+			: "cachée"),
 			navigator.userAgent];
 		evenements.forEach(function (e) {
 			lignes.push("-" + ((maintenant - e[0]) / 1000).toFixed(2) + " s " + e[1]);
@@ -264,6 +267,9 @@
 	} catch (erreur) { /* mémoire du navigateur fermée : tant pis */ }
 	if (avant && (avant.visible || meme_onglet)) {
 		var ailleurs = !avant.visible;
+		// (Écrit toutes les 5 s : bien plus vieux, c'est que la page a été fermée PENDANT que le téléphone dormait.)
+		avant.rapport = String(avant.rapport || "") + "\ndernier signe de vie : "
+			+ Math.round((debut - (avant.quand || debut)) / 1000) + " s avant la relance";
 		noter("arret", avant.etat + (ailleurs ? " · en arrière-plan" : ""), avant.version, avant.minutes,
 			avant.rapport);
 		// (Bien plus tard, l'explication ne sert plus à rien : c'est seulement noté.)
