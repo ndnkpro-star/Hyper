@@ -72,6 +72,11 @@ static func _la_pause(photographe: Node, sens: String) -> void:
 		onglets.current_tab = i
 		await PhotosRessenti._attendre(photographe, 0.25)
 		await PhotosRessenti._photo(photographe, "pause-%d-%s" % [i, sens])
+		# Le Lexique plus bas : ses fiches s'écrivent au fil de la lecture (étape 634).
+		if i == 2:
+			hud.inventaire.defilement_lexique.scroll_vertical = 4000
+			await PhotosRessenti._attendre(photographe, 0.25)
+			await PhotosRessenti._photo(photographe, "pause-2-plus-bas-%s" % sens)
 	onglets.current_tab = 0
 	hud.fermer_pause()
 	await PhotosRessenti._attendre(photographe, 0.1)

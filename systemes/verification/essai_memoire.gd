@@ -159,6 +159,8 @@ func _ouvrir_la_pause(tour: int) -> void:
 				(onglets as TabContainer).current_tab = numero
 				await _images(4)
 				_place("onglet %d" % numero)
+				if numero == 2 and onglets is Inventaire:
+					await _faire_defiler_le_lexique(onglets as Inventaire)
 	_noter("tour %d, menu Pause (en pause : %s)" % [tour, get_tree().paused])
 	for appuye: bool in [true, false]:
 		touche.pressed = appuye
@@ -166,6 +168,25 @@ func _ouvrir_la_pause(tour: int) -> void:
 		await _images(2)
 	_place("menu Pause refermé")
 	print("LETTRES ", Lettres.decrire())
+
+
+# Le Lexique du haut jusqu'en bas : combien de fiches sont écrites, et y en a-t-il une vide ?
+func _faire_defiler_le_lexique(inventaire: Inventaire) -> void:
+	var barre := inventaire.defilement_lexique.get_v_scroll_bar()
+	for part: float in [0.0, 0.33, 0.66, 1.0]:
+		inventaire.defilement_lexique.scroll_vertical = roundi(barre.max_value * part)
+		await _images(4)
+		var ecrites := 0
+		var vides := 0
+		for fiche in inventaire.fiches:
+			ecrites += int(fiche.lignes != null)
+			var cadre := inventaire.defilement_lexique.get_global_rect()
+			vides += int(fiche.lignes == null and cadre.intersects(fiche.get_global_rect()))
+			if fiche.lignes != null and fiche.lignes.size.y > fiche.size.y + 1.0:
+				print("LEXIQUE fiche trop haute : ", fiche.titre, fiche.lignes.size, fiche.size)
+		print("LEXIQUE à %d %% : %d fiches écrites sur %d, %d vides à l'écran" % [
+			roundi(part * 100.0), ecrites, inventaire.fiches.size(), vides])
+	_place("Lexique lu jusqu'en bas")
 
 
 func _images(nombre: int) -> void:
