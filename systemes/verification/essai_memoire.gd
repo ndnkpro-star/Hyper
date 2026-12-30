@@ -6,7 +6,7 @@
 # ouvre le menu Pause, revient au hub... et recommence : la page note, à chaque ligne « MEMOIRE »,
 # ce que la carte graphique garde. Un nombre qui monte à chaque tour = une fuite.
 # « --hub » : le hub seulement ; « --monde N » : seulement ce monde ; « --tours N » : le nombre de
-# tours (2 sinon).
+# tours (2 sinon) ; « --detail » : au hub, ce que coûte et ce que rend chaque morceau (étape 631).
 extends Node
 
 const ScriptPartie := preload("res://niveaux/partie.gd")
@@ -43,6 +43,10 @@ func _finir() -> void:
 func _essayer() -> void:
 	await _images(IMAGES)
 	_noter("hub")
+	if OS.get_cmdline_user_args().has("--detail"):
+		await _detailler_le_hub()
+		_finir()
+		return
 	if OS.get_cmdline_user_args().has("--hub"):
 		_finir()
 		return
@@ -55,6 +59,44 @@ func _essayer() -> void:
 		await _images(IMAGES)
 		_noter("tour %d, retour au hub" % (tour + 1))
 	_finir()
+
+
+# D'où vient la place prise au hub et rendue seulement en ouvrant le menu Pause ?
+func _detailler_le_hub() -> void:
+	var hub := get_tree().current_scene
+	await _images(60)
+	_place("le hub, un peu plus tard")
+	get_tree().paused = true
+	await _images(10)
+	_place("jeu arrêté, sans menu")
+	get_tree().paused = false
+	await _images(10)
+	await _ouvrir_la_pause(0)
+	_place("menu Pause fermé")
+	# Chaque morceau du hub, refait seul : ce qu'il ajoute, et ce qui reste quand il est parti.
+	for enfant: Node in hub.get_children():
+		var chemin := enfant.scene_file_path
+		var copie: Node = null
+		if not chemin.is_empty():
+			copie = (load(chemin) as PackedScene).instantiate()
+		elif enfant.get_script() != null:
+			copie = enfant.duplicate()
+		if copie == null:
+			continue
+		get_tree().root.add_child(copie)
+		await _images(6)
+		_place("avec un 2e %s" % enfant.name)
+		copie.queue_free()
+		await _images(6)
+		_place("sans lui")
+	# Et le hub entier, comme au retour d'une partie.
+	Jeu.aller_au_hub()
+	await _images(IMAGES * 4)
+	_place("le hub refait")
+
+
+func _place(quoi: String) -> void:
+	print("DETAIL %.1f Mo : %s" % [OS.get_static_memory_usage() / 1048576.0, quoi])
 
 
 func _une_partie(tour: int) -> void:
@@ -101,11 +143,13 @@ func _ouvrir_la_pause(tour: int) -> void:
 		touche.pressed = appuye
 		Input.parse_input_event(touche)
 		await _images(2)
+	_place("menu Pause ouvert")
 	for onglets: Node in get_tree().root.find_children("Onglets", "TabContainer", true, false):
 		if (onglets as TabContainer).is_visible_in_tree():
 			for numero in (onglets as TabContainer).get_tab_count():
 				(onglets as TabContainer).current_tab = numero
 				await _images(4)
+				_place("onglet %d" % numero)
 	_noter("tour %d, menu Pause (en pause : %s)" % [tour, get_tree().paused])
 	for appuye: bool in [true, false]:
 		touche.pressed = appuye
