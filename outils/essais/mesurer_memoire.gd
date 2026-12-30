@@ -22,6 +22,10 @@ var garde: Array[Resource] = []
 
 func _initialize() -> void:
 	_noter("au départ (le moteur et les autoloads)", 0)
+	# (« PLACE_COURT=1 » : le départ seulement, pour comparer des réglages du projet.)
+	if OS.has_environment("PLACE_COURT"):
+		quit()
+		return
 	_deja_charges()
 	for chemin in LIEUX:
 		if ResourceLoader.exists(chemin):

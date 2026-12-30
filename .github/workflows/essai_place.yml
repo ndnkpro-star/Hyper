@@ -37,3 +37,15 @@ jobs:
         run: |
           godot --headless --import > /dev/null 2>&1 || godot --headless --editor --quit
           timeout 400 godot --headless --script res://outils/essais/mesurer_memoire.gd 2>&1 | grep -a "PLACE\|SCRIPT ERROR\|Parse Error"
+      - name: Le départ, avec d'autres réglages
+        run: |
+          cp project.godot "$RUNNER_TEMP/project.godot"
+          essayer() {
+            echo "PLACE --- $1"
+            PLACE_COURT=1 timeout 100 godot --headless --script res://outils/essais/mesurer_memoire.gd 2>&1 | grep -a "PLACE" || true
+            cp "$RUNNER_TEMP/project.godot" project.godot
+          }
+          sed -i '/physics_engine=/d' project.godot; essayer "sans Jolt (physique de Godot)"
+          sed -i 's/temporary_memory_buffer_size=8/temporary_memory_buffer_size=4\njolt_physics_3d\/limits\/max_bodies=2048/' project.godot; essayer "Jolt, 2048 corps au plus, tampon de 4 Mo"
+          sed -i '/^theme\/custom/d' project.godot; essayer "sans le thème des menus"
+          sed -i '/^\[autoload\]/,/^\[display\]/{/="\*res/d}' project.godot; essayer "sans les autoloads"
