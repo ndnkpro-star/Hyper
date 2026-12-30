@@ -118,3 +118,16 @@
  
  	GDScriptCache();
  	~GDScriptCache();
+--- a/modules/text_server_adv/text_server_adv.cpp
++++ b/modules/text_server_adv/text_server_adv.cpp
+@@ -847,7 +847,9 @@
+ 
+ 	if (ret.index == -1) {
+ 		// Could not find texture to fit, create one.
+-		int texsize = MAX(p_data->size.x * 0.125, 256);
++		// Hyper: pages twice smaller on each side for big letters (one page per font, size and outline is kept in the
++		// game's memory and on the graphics chip, and a title only uses a few letters).
++		int texsize = MAX(p_data->size.x * 0.0625, 256);
+ 
+ 		texsize = Math::next_power_of_2((uint32_t)texsize);
+ 		if (p_msdf) {

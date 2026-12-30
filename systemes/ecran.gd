@@ -22,8 +22,8 @@ const COTE_COURT_TACTILE: int = 540
 const LARGEUR_ETROITE: float = 900.0
 const POLICE_EMOJIS: String = "res://interface/polices/emoji.ttf"
 ## La taille sous laquelle Godot range les emojis, UNE fois pour toutes les tailles d'écriture
-## (étape 634). Leurs images restent celles de la police (116 pixels) : ce nombre règle seulement la
-## page où elles sont rangées. Jusqu'à 32 : de petites pages de 4 emojis (au-dessus : 4 Mo d'un coup).
+## (étape 634). Leurs images restent celles de la police (116 pixels) : ce nombre règle seulement
+## la page où elles sont rangées. Jusqu'à 32 : des pages de 4 emojis (au-dessus : 4 Mo d'un coup).
 const TAILLE_EMOJIS: int = 32
 
 var tactile: bool = false
