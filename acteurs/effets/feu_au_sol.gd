@@ -13,7 +13,7 @@ extends Node3D
 const SHADER_SOL: Shader = preload("res://acteurs/effets/feu_au_sol.gdshader")
 const SHADER_FLAMMES: Shader = preload("res://acteurs/effets/flammes_au_sol.gdshader")
 ## Les matières du sol : leurs couleurs (celles du feu de l'atelier) sont dans le shader, au même
-## numéro. (Pas dans les couleurs des sommets : Godot les assombrit, la lave devenait rouge.)
+## numéro.
 const LAVE: int = 0
 const DANGER: int = 1
 const CROUTE: int = 2

@@ -14,17 +14,17 @@ varying flat vec3 teinte;
 void vertex() {
 	vec3 p = vec3(mix(UV.x, VERTEX.x, vie), VERTEX.y, mix(UV.y, VERTEX.z, vie));
 	place = p.xz;
-	// (Les mêmes valeurs que les matières de modeles/effets/sorts/feu_grand.glb.)
+	// (Les matières de modeles/effets/sorts/feu_grand.glb, écrites « comme à l'écran » : Godot 4.7 les rend linéaires lui-même.)
 	if (UV2.x < 0.5) {
-		teinte = vec3(1.25, 0.166, 0.004);
+		teinte = vec3(1.25, 0.5, 0.05);
 	} else if (UV2.x < 1.5) {
-		teinte = vec3(1.5, 0.0, 0.03);
+		teinte = vec3(1.25, 0.02, 0.08);
 	} else if (UV2.x < 2.5) {
-		teinte = vec3(0.016, 0.004, 0.003);
+		teinte = vec3(0.135, 0.049, 0.040);
 	} else if (UV2.x < 3.5) {
-		teinte = vec3(0.029, 0.006, 0.004);
+		teinte = vec3(0.184, 0.071, 0.045);
 	} else {
-		teinte = vec3(0.010, 0.003, 0.003);
+		teinte = vec3(0.100, 0.036, 0.034);
 	}
 	VERTEX = (MODELVIEW_MATRIX * vec4(p, 1.0)).xyz;
 	VERTEX *= 1.0 - vers_la_camera / max(length(VERTEX), 0.5);

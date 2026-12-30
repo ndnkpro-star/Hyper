@@ -11,7 +11,7 @@ varying flat vec3 teinte;
 void vertex() {
 	float phase = float(INSTANCE_ID) * 2.4 + decalage;
 	float h = UV.y;
-	teinte = UV2.x < 0.5 ? vec3(0.888, 0.017, 0.003) : vec3(1.7, 0.97, 0.037);
+	teinte = UV2.x < 0.5 ? vec3(0.947, 0.138, 0.038) : vec3(1.7, 1.33, 0.27);
 	// Chacune prend feu à son tour, puis respire.
 	float debut = fract(phase * 0.37) * 0.45;
 	float taille = smoothstep(debut, debut + 0.55, vie) * (0.88 + 0.12 * sin(TIME * 2.3 + phase * 5.0));
