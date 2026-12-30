@@ -462,6 +462,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - [x] **Étapes 620 à 630 (30/12/2026)** : parure de toutes les cartes, cartes rares encore plus précieuses ; la flaque de Résurgence mord ; Rafale plantée au
   sol et de plus en plus forte ; bouclier du Coucou ; Onde tranchante ; Écho des Ruines ; Vigueur ; croix rouge du Voyageur ; une vraie scène par combinaison ;
   mémoire du jeu réservée au lancement (page qui se relançait).
+- [x] **Étape 631 (30/12/2026)** : la page que l'iPhone fermait : le Lexique écrit seulement quand on l'ouvre, notre propre moteur pour le web, les modèles des anciens
+  mondes lâchés ; règles et essais dans `CLAUDE.md` (« Mémoire du jeu sur le téléphone »).
 - [ ] **Valseuse de givre** : une façon de l'affaiblir, comme l'Écho des Ruines (10 idées dans `docs/IDEES_BOSS.md`, « Le faux pas » refusé ; la personne choisit).
 - [ ] **Morsure de la flaque** : l'animation `Flaque_Morsure`, à l'atelier 3D (`docs/ANIMATIONS_MORSURE.md`).
 - [ ] **Deux salles d'événement de plus** (demande du 28/12/2026) : idées dans `docs/IDEES_SALLES.md`, la personne choisit.

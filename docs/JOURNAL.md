@@ -8762,3 +8762,33 @@ Maîtrise élémentaire. Les textes comme « Brûlure 4/10 » restent au-dessus 
 4. Menu des outils → **L'Écho des Ruines** : avec une carte de foudre, brise un pylône : les deux autres restent entiers, et la barre blanche sous sa vie baisse.
 5. Hub → **Voyageur D.D** : retire un objet : une croix rouge barre sa carte.
 6. Pupitre : prends les cartes de deux combinaisons (par exemple Blaster et Tempête de fuego) : leurs scènes ne se ressemblent plus.
+
+## Étape 631 : la page que l'iPhone fermait (30/12/2026)
+
+**Le problème** : le rapport du téléphone montre un jeu fluide (60 images par seconde), puis plus rien : la page a été fermée après 25 minutes. La mémoire du jeu
+était montée à 413 Mo. Un iPhone ferme une page qui prend trop de place, sans prévenir.
+
+**Ce qu'on a trouvé, du plus gros au plus petit**
+- **Le Lexique** (menu Pause) : ses 200 fiches étaient écrites au chargement de chaque lieu, dans un menu fermé. Un menu fermé n'a pas de largeur : chaque texte était donc
+  coupé lettre par lettre, une lettre par ligne. 127 Mo au hub, pour des textes que personne ne regardait !
+- **Les brouillons des scripts** : pour lire un script, Godot en fait d'abord un brouillon. Comme nos scripts parlent tous les uns des autres, aucun brouillon n'était jeté : 35 Mo.
+- **Les modèles des mondes déjà traversés** : ils restaient en mémoire jusqu'à la fermeture du jeu.
+- **Le moteur lui-même** : Godot sait faire beaucoup de choses dont le jeu ne se sert pas (réalité virtuelle, vidéo...).
+
+**Ce qu'on a fait**
+- Le Lexique ne s'écrit que quand on ouvre son onglet, et s'efface quand on ferme le menu.
+- GitHub fabrique maintenant **notre propre version de Godot** pour la page web : 31 Mo au lieu de 39, et elle sait jeter les brouillons.
+- En changeant de monde, le jeu lâche les modèles et les décors de l'ancien.
+- Le rapport d'erreur dit maintenant si la page était devant toi ou cachée, et combien de mémoire sert vraiment.
+
+**Les chiffres** : au hub, le jeu occupe 83 Mo au lieu de 210 (même essai, dans Chrome). Une partie complète et le vrai Safari : mesures en cours.
+
+**Notions apprises**
+- **Mesurer morceau par morceau** : la première idée (les brouillons) était bonne, mais ce n'était pas le plus gros. En ouvrant les menus un par un pendant la mesure, on a vu 77 Mo
+  disparaître d'un coup en touchant l'onglet « Lexique ». Une bonne question (« quand est-ce que ça baisse ? ») vaut mieux qu'une longue réflexion.
+- **Ce qui est caché existe quand même** : `visible = false` cache un menu, mais tout ce qu'il contient reste en mémoire. Pour une longue liste, mieux vaut la créer quand on l'ouvre.
+- **Un cache, ça se vide** : garder un fichier déjà lu fait gagner du temps ; le garder pour toujours remplit la mémoire. Il faut décider quand on le lâche.
+
+**Comment tester**
+1. Éditeur Godot : F5, puis Échap → onglet **Lexique** : les fiches apparaissent comme avant. Ferme le menu, rouvre-le : pareil.
+2. Sur l'iPhone : une longue partie (plus de 25 minutes). Si la page se relance encore : Pause > Options > Image > « Copier le rapport ».
