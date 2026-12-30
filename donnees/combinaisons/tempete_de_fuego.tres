@@ -30,9 +30,10 @@ animation = "Naissance"
 animation_en_boucle = "Tourne"
 moment = 0.93
 taille = 0.5
-place = Vector3(0, 0, -0.6)
+place = Vector3(0, 0, -1.4)
 nombre = 2
-rayon = 3.0
+rayon = 2.1
+ouverture = 180.0
 
 [resource]
 script = ExtResource("1_script")
