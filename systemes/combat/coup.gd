@@ -19,6 +19,8 @@ var recul: float = 0.0
 var poussee: bool = false
 ## Longueur (m) du vol de la poussée (Attaque.distance_poussee, étape 414).
 var distance_poussee: float = 6.0
+## La poussée le fait rouler au sol (Attaque.poussee_au_sol).
+var poussee_au_sol: bool = false
 ## Coup qui projette les ennemis (Attaque.projection, étape 406) : distance (m), 0 = non.
 var projection: float = 0.0
 ## Coup imparable (Attaque.imparable, étape 407) : ni Substitution, ni Bouclier d'Âme sœur.

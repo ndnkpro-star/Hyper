@@ -127,6 +127,11 @@ static func tout(photographe: Node) -> void:
 		await EssaiLot30b.tout(photographe)
 		PhotosRessenti.ecrire_tout()
 		return
+	# « --reglages --projete » : le héros poussé et la flaque qui mord (étapes 632 et 633).
+	if mots.has("--projete"):
+		await EssaiProjete.tout(photographe)
+		PhotosRessenti.ecrire_tout()
+		return
 	# « --reglages --lotus » : le lot du 25/12/2026 (étapes 551 à 555).
 	if OS.get_cmdline_user_args().has("--lotus"):
 		await EssaiLotus.tout(photographe)

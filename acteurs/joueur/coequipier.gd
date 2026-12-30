@@ -132,7 +132,7 @@ func jouer(nom_geste: String, chemin: String, valeur: float) -> void:
 			anime.jouer_action(anime.description.anim_sort, valeur)
 		"projection":
 			# « valeur » est la phase (ProjectionJoueur.Phase : VOL au départ, CHOC contre un mur).
-			projection = ProjectionJoueur.vue_de_loin(projection, int(valeur))
+			projection = ProjectionJoueur.vue_de_loin(projection, int(valeur), self)
 
 
 # Un joueur en pause (menu, choix de carte) : les ennemis l'attendent ; on l'affiche sous son nom.

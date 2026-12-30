@@ -6,8 +6,8 @@
 # - Niveau 2 : il régénère, et une orbe d'eau naît chaque seconde derrière lui. Niveau 3 : plus
 #   de soin, et une morsure plus forte.
 # - Étape 579 : elle file 30 % plus vite, et passe SOUS les murs et les obstacles.
-# - Étape 623 : dès le niveau 2, plus de dégâts continus : elle MORD (MorsureFlaque). Le héros d'eau
-#   bondit hors de la flaque sous l'ennemi, toutes les 0,5 s au plus.
+# - Étape 623 : dès le niveau 2, plus de dégâts continus : elle MORD (MorsureFlaque). La flaque
+#   elle-même saute sur l'ennemi au-dessus d'elle, toutes les 0,5 s au plus.
 # - Une flaque ne se touche pas : rien ne le blesse (le héros est « piloté », Joueur.pilote).
 # Posée par Resurgence (son enfant) ; elle ne fait que le mouvement, les coups et le dessin.
 class_name FlaqueHeros
@@ -142,6 +142,13 @@ func _dessiner() -> void:
 		onde.top_level = true
 		onde.position = global_position + Vector3.UP * 0.09
 		ondes.append(onde)
+
+
+# Pendant la morsure, elle est en l'air (GueuleFlaque) : son dessin au sol est caché.
+func montrer(oui: bool) -> void:
+	corps.visible = oui
+	for morceau: MeshInstance3D in gouttes + ondes:
+		morceau.visible = oui
 
 
 func _boule(parent: Node3D, rayon: float, place: Vector3, echelle: Vector3,

@@ -72,6 +72,7 @@ geste = 3
 degats = 30.0
 recul = 6.0
 poussee = true
+poussee_au_sol = true
 distance_poussee = 12.0
 imparable = true
 portee = 1.6

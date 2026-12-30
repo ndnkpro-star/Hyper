@@ -10,7 +10,8 @@
 # change en FLAQUE (FlaqueHeros) : il glisse dans l'eau, rien ne le touche, et il blesse les ennemis
 # au-dessus de lui.
 # Étape 623 (demande du 30/12/2026) : dès le niveau 2, plus de dégâts continus : quand la flaque
-# passe sous un ennemi, le héros d'eau jaillit et MORD (MorsureFlaque), toutes les 0,5 s au plus.
+# passe sous un ennemi, elle saute hors de l'eau et le MORD (MorsureFlaque), toutes les 0,5 s au
+# plus.
 # Étape 530 (demande du 24/12/2026) : le sort se lance aussi pendant un coup ou une roulade, sans le
 # couper (Sort.lancable_a_tout_moment). Avec plusieurs utilisations : DANS l'eau, le bouton change
 # toujours le héros en flaque ; dehors, il pose une autre source. Son dessin : SourceResurgence.
@@ -174,17 +175,6 @@ func _devenir_une_flaque() -> void:
 
 func texte_du_bouton() -> String:
 	return "Flaque (tenir)" if prend_le_bouton() else ""
-
-
-# Pendant la morsure, le héros d'eau bondit hors de la flaque (voir MorsureFlaque).
-func hauteur_du_heros() -> float:
-	if flaque_heros == null or flaque_heros.morsure == null:
-		return 0.0
-	return flaque_heros.morsure.hauteur()
-
-
-func voile_du_heros() -> Color:
-	return MorsureFlaque.VOILE if flaque_heros != null else Color.TRANSPARENT
 
 
 func _heros_dans_l_eau() -> bool:

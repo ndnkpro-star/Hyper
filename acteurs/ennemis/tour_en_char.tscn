@@ -16,6 +16,7 @@ facteur_deplacement = 0.0
 nom = "Charge du char"
 degats = 17.0
 poussee = true
+poussee_au_sol = true
 largeur_rectangle = 2.2
 duree_preparation = 1.0
 duree_active = 2.3

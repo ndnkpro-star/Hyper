@@ -87,8 +87,9 @@ func _construire(message: String) -> void:
 	for scene in ennemis:
 		_ajouter_bouton(boite_ennemis, _nom_de_scene(scene), _faire_apparaitre.bind(scene))
 	_ajouter_bouton(boite_ennemis, "Élite : %s" % ("oui" if en_elite else "non"), _basculer_elite)
-	var poussee := _joueur() != null and bool(_joueur().get_meta(ProjectionJoueur.META_ESSAI, false))
-	_ajouter_bouton(boite_ennemis, "Poussée : %s" % ("oui" if poussee else "non"), _basculer_poussee)
+	var poussee := int(_joueur().get_meta(ProjectionJoueur.META_ESSAI, 0)) if _joueur() != null else 0
+	_ajouter_bouton(boite_ennemis, "Poussée : %s" % ["non", "debout", "roulé"][poussee],
+		_basculer_poussee)
 	_ajouter_bouton(boite_ennemis, "Vider la salle", _vider_la_salle)
 	_ajouter_bouton(boite_ennemis, "Finir la salle", _finir_la_salle)
 	if catalogue_elements != null:
@@ -165,9 +166,11 @@ func _basculer_poussee() -> void:
 	var joueur := _joueur()
 	if joueur == null:
 		return
-	var oui := not bool(joueur.get_meta(ProjectionJoueur.META_ESSAI, false))
-	joueur.set_meta(ProjectionJoueur.META_ESSAI, oui)
-	_construire("Tous les coups des ennemis poussent le héros." if oui else "Coups normaux.")
+	var poussee := (int(joueur.get_meta(ProjectionJoueur.META_ESSAI, 0)) + 1) % 3
+	joueur.set_meta(ProjectionJoueur.META_ESSAI, poussee)
+	_construire(["Coups normaux.",
+		"Tous les coups des ennemis poussent le héros : il encaisse debout.",
+		"Tous les coups des ennemis poussent le héros : il roule au sol."][poussee])
 
 
 # La cérémonie des meilleurs (coop) avec des bilans inventés : toi (MVP) et 2 coéquipiers.

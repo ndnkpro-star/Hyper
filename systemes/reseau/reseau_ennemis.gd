@@ -664,7 +664,7 @@ func _etre_blesse_par_statut(montant: float, chemin_statut: String) -> void:
 
 @rpc("authority", "call_remote", "reliable")
 func _etre_blesse(degats: float, recul: float, direction: Vector3,
-		elements: PackedStringArray, poussee: bool) -> void:
+		elements: PackedStringArray, poussee: bool, au_sol: bool, distance: float) -> void:
 	var joueur := _joueur()
 	if joueur == null:
 		return
@@ -672,6 +672,8 @@ func _etre_blesse(degats: float, recul: float, direction: Vector3,
 	coup.degats = degats
 	coup.recul = recul
 	coup.poussee = poussee
+	coup.poussee_au_sol = au_sol
+	coup.distance_poussee = distance
 	coup.direction = direction
 	for chemin in elements:
 		var element := load(chemin) as Element

@@ -303,6 +303,7 @@ func direction_regard() -> Vector3:
 # Appelée quand on change de salle : on repart proprement depuis l'entrée.
 func arreter_actions() -> void:
 	if projection != null and modele_anime != null:
+		projection.arreter_la_poussiere()
 		modele_anime.arreter_action()
 	projection = null
 	roulade.arreter()

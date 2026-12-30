@@ -476,7 +476,8 @@ func serveur_blesser(id: int, degats: float, coup: Coup, buddy: bool = false) ->
 	var elements := PackedStringArray()
 	for element in coup.elements:
 		elements.append(element.resource_path)
-	_etre_blesse.rpc_id(id, degats, coup.recul, coup.direction, elements, coup.poussee)
+	_etre_blesse.rpc_id(id, degats, coup.recul, coup.direction, elements, coup.poussee,
+			coup.poussee_au_sol, coup.distance_poussee)
 
 
 # --- Le Parieur (étape 324) : un pari pour toute l'équipe ------------------------------------
