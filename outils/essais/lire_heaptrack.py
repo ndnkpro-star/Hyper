@@ -35,6 +35,7 @@ for ligne in open(sys.argv[1], errors='replace'):
         if trouvee:
             famille = trouvee
             break
+    familles[famille] += cout
     fonctions.setdefault(famille, Counter()).update({' > '.join(noms[-6:])[:230]: cout})
 print('TAS total %.1f Mo' % (total / 1048576))
 for famille, cout in familles.most_common():

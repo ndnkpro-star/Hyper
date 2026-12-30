@@ -43,7 +43,6 @@ jobs:
           source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
           cd godot
           patch -p1 < ../outils/moteur/moins_de_memoire.patch
-          rm -rf editor
           scons $(grep -v '^#' ../outils/moteur/reglages.txt) progress=no verbose=no -j$(nproc) 2>&1 | tail -60
           ls -la bin
           mkdir -p ../moteur
