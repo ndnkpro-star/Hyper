@@ -21,6 +21,9 @@ const COTE_COURT_TACTILE: int = 540
 # En dessous de cette largeur (en pixels d'interface), les menus passent sur une colonne.
 const LARGEUR_ETROITE: float = 900.0
 const POLICE_EMOJIS: String = "res://interface/polices/emoji.ttf"
+## La taille où les emojis sont dessinés, UNE fois pour toutes les tailles d'écriture (étape 634) :
+## celle de leurs images dans la police.
+const TAILLE_EMOJIS: int = 93
 
 var tactile: bool = false
 var portrait: bool = false
@@ -44,9 +47,13 @@ func _ready() -> void:
 # cherche dans ses polices de secours. On l'ajoute à la police par défaut de Godot et à
 # toutes celles du thème du jeu (interface/theme_verre.tres, qui les a déjà en principe).
 func _ajouter_police_emojis() -> void:
-	var emojis := load(POLICE_EMOJIS) as Font
+	var emojis := load(POLICE_EMOJIS) as FontFile
 	if emojis == null:
 		return
+	# Sans ce réglage, Godot garde une copie de chaque emoji par taille d'écriture : jusqu'à 11 Mo
+	# par taille. Là, un seul dessin, agrandi ou rétréci (le même à l'écran : ce sont des images).
+	emojis.fixed_size = TAILLE_EMOJIS
+	emojis.fixed_size_scale_mode = TextServer.FIXED_SIZE_SCALE_ENABLED
 	var polices: Array[Font] = [ThemeDB.fallback_font]
 	var theme_du_jeu := ThemeDB.get_project_theme()
 	if theme_du_jeu != null:

@@ -420,9 +420,10 @@ func _construire_le_titre() -> void:
 	var titre := Label3D.new()
 	titre.text = "La Loterie"
 	titre.font = load(POLICE_TITRE) as Font
-	titre.font_size = 96
-	titre.pixel_size = 0.0056
-	titre.outline_size = 14
+	# (Au-dessus de 64, une seule lettre réserve une image quatre fois plus grande : étape 634.)
+	titre.font_size = 64
+	titre.pixel_size = 0.0084
+	titre.outline_size = 9
 	titre.modulate = Color(1.0, 0.86, 0.5)
 	titre.outline_modulate = Color(0.1, 0.03, 0.05)
 	titre.position = Vector3(0.0, HAUT + 0.5, 0.12)

@@ -45,6 +45,7 @@ static func _les_polices() -> Array[FontFile]:
 static func decrire() -> String:
 	var total := 0.0
 	var series: Array[Array] = []
+	var par_police: Dictionary[String, float] = {}
 	var vues: Array[RID] = []
 	for police in _les_polices():
 		for rid: RID in police.get_rids():
@@ -56,10 +57,14 @@ static func decrire() -> String:
 			for serie: Dictionary in serveur.font_get_size_cache_info(rid):
 				var poids := float(serie["textures_size"]) / 1048576.0
 				total += poids
-				series.append([poids, "%s %s : %.1f Mo, %d lettres" % [serveur.font_get_name(rid),
-					serie["size_px"], poids, serie["glyphs"]]])
+				var nom := serveur.font_get_name(rid)
+				par_police[nom] = float(par_police.get(nom, 0.0)) + poids
+				series.append([poids, "%s %s : %.1f Mo, %d lettres" % [nom, serie["size_px"], poids,
+					serie["glyphs"]]])
 	series.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) > float(b[0]))
 	var lignes := PackedStringArray()
+	for nom in par_police:
+		lignes.append("%s = %.1f Mo" % [nom, par_police[nom]])
 	for serie in series.slice(0, 8):
 		lignes.append(serie[1])
 	return "%.1f Mo en %d séries ; %s" % [total, series.size(), " | ".join(lignes)]
