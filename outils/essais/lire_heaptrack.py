@@ -26,9 +26,15 @@ for ligne in open(sys.argv[1], errors='replace'):
         continue
     cout = int(cout)
     total += cout
-    famille = next((nom for nom, motif in FAMILLES if re.search(motif, pile)), 'autre')
-    familles[famille] += cout
     noms = [re.sub(r'<.*|\(.*', '', n) for n in pile.split(';')]
+    # La famille de la fonction la plus proche de la demande de mémoire : lire un script fait aussi
+    # charger les modèles qu'il cite, et ce ne sont pas des brouillons.
+    famille = 'autre'
+    for nom_fonction in reversed(noms):
+        trouvee = next((nom for nom, motif in FAMILLES if re.search(motif, nom_fonction)), None)
+        if trouvee:
+            famille = trouvee
+            break
     fonctions.setdefault(famille, Counter()).update({' > '.join(noms[-6:])[:230]: cout})
 print('TAS total %.1f Mo' % (total / 1048576))
 for famille, cout in familles.most_common():
