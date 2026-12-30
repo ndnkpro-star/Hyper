@@ -79,6 +79,9 @@ for p, t in textes.items():
         for x in re.findall(r'^([a-z_0-9]+) = ', re.sub(r'"[^"]*"', '""', m.group(2)), re.M):
             if x not in dispo and x not in ('resource_name', 'resource_local_to_scene'):
                 ko += 1; print('KO', p, 'propriété inconnue', x)
+# Les noms qui n'existent pas (types, fonctions, variables de nos classes) : voir noms.py.
+import noms
+for x, l in noms.verifier(R).items(): ko += 1; print('KO nom inconnu', x, ':', ', '.join(l[:3]))
 # Images : tout ce que Godot importe a son .import.
 suivis = subprocess.run(['git', 'ls-files', '-co', '--exclude-standard'], capture_output=True, text=True,
     cwd=R).stdout.split('\n')

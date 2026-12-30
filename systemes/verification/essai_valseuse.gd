@@ -237,7 +237,7 @@ static func _pendant_un_break(photographe: Node) -> void:
 # Dans les trois arènes : la place du cercle est libre, d'où qu'elle parte.
 static func _les_places(photographe: Node) -> void:
 	for arene in ARENES:
-		var partie: Partie = photographe.partie
+		var partie: Node = photographe.partie
 		var type := partie.monde.type_boss.duplicate() as TypeSalle
 		type.plans = [load("res://niveaux/salles/%s.tscn" % arene) as PackedScene]
 		partie._changer_de_salle(type)

@@ -1,0 +1,210 @@
+.active
+.add_child
+.add_collision_exception_with
+.add_to_group
+.basis
+.call
+.can_process
+.cast_shadow
+.collision_layer
+.collision_mask
+.compteur
+.content_margin_bottom
+.content_margin_left
+.content_margin_right
+.content_margin_top
+.create_tween
+.custom_aabb
+.custom_minimum_size
+.duplicate
+.environment
+.find_child
+.find_children
+.free
+.get
+.get_children
+.get_global_rect
+.get_global_transform_interpolated
+.get_instance_id
+.get_meta
+.get_meta_list
+.get_node
+.get_node_or_null
+.get_overlapping_bodies
+.get_parent
+.get_rid
+.get_script
+.get_slide_collision
+.get_slide_collision_count
+.get_tree
+.get_viewport
+.get_world_3d
+.global_basis
+.global_position
+.global_rotation
+.global_transform
+.grab_focus
+.gui_input
+.has_meta
+.has_method
+.has_node
+.influence
+.is_ancestor_of
+.is_in_group
+.is_inside_tree
+.is_queued_for_deletion
+.is_visible_in_tree
+.layer
+.look_at
+.material_override
+.mesh
+.mouse_filter
+.move_and_collide
+.name
+.outline_modulate
+.physics_interpolation_mode
+.pivot_offset
+.position
+.process_mode
+.queue_free
+.remove_collision_exception_with
+.remove_from_group
+.remove_meta
+.reparent
+.reset_physics_interpolation
+.resource_path
+.rotation
+.scale
+.scene_file_path
+.set
+.set_content_margin
+.set_meta
+.set_physics_process
+.set_surface_override_material
+.size
+.size_flags_horizontal
+.text
+.theme_type_variation
+.top_level
+.transform
+.velocity
+.visible
+type AABB
+type AnimationLibrary
+type AnimationPlayer
+type Area3D
+type ArrayMesh
+type BaseButton
+type BaseMaterial3D
+type Basis
+type BoneAttachment3D
+type BoxContainer
+type BoxMesh
+type BoxShape3D
+type Button
+type ButtonGroup
+type CPUParticles3D
+type Camera3D
+type CanvasItem
+type CanvasLayer
+type CapsuleShape3D
+type CharacterBody3D
+type CheckButton
+type CollisionShape3D
+type Color
+type ColorRect
+type Control
+type CylinderMesh
+type CylinderShape3D
+type DirectionalLight3D
+type Environment
+type Font
+type FontFile
+type GDScript
+type GeometryInstance3D
+type Gradient
+type GradientTexture2D
+type GridContainer
+type HBoxContainer
+type HFlowContainer
+type HSlider
+type Image
+type InputEvent
+type InputEventJoypadButton
+type InputEventJoypadMotion
+type InputEventKey
+type InputEventMouseButton
+type InputEventMouseMotion
+type InputEventScreenDrag
+type InputEventScreenTouch
+type Label
+type Label3D
+type LineEdit
+type MarginContainer
+type Marker3D
+type Material
+type Mesh
+type MeshInstance3D
+type MultiMesh
+type MultiMeshInstance3D
+type NavigationMesh
+type NavigationRegion3D
+type Node
+type Node3D
+type Object
+type OmniLight3D
+type PackedByteArray
+type PackedColorArray
+type PackedFloat32Array
+type PackedInt32Array
+type PackedScene
+type PackedStringArray
+type PackedVector2Array
+type PackedVector3Array
+type PanelContainer
+type PhysicsBody3D
+type PlaneMesh
+type Polygon2D
+type PrimitiveMesh
+type ProcessMode
+type QuadMesh
+type RID
+type RandomNumberGenerator
+type Rect2
+type RefCounted
+type RegEx
+type Resource
+type RichTextLabel
+type SceneMultiplayer
+type SceneTree
+type Script
+type ScrollContainer
+type Shader
+type ShaderMaterial
+type Shape3D
+type Side
+type Skeleton3D
+type SkeletonModifier3D
+type SphereMesh
+type SphereShape3D
+type SpotLight3D
+type StandardMaterial3D
+type StaticBody3D
+type StyleBox
+type StyleBoxFlat
+type SubViewport
+type SurfaceTool
+type TabContainer
+type Texture2D
+type TextureRect
+type TorusMesh
+type Transform3D
+type Tween
+type VBoxContainer
+type Vector2
+type Vector2i
+type Vector3
+type Vector4
+type Viewport
+type WebSocketMultiplayerPeer
+type WorldEnvironment
