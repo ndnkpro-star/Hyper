@@ -7,6 +7,7 @@
 // réservent de la mémoire graphique (texImage2D, bufferData...) par des copies qui notent combien
 // d'octets sont pris, puis rendus. À chaque ligne « MEMOIRE » écrite par le jeu
 // (systemes/verification/essai_memoire.gd), on ajoute ce total et les plus gros morceaux.
+// « --sans-reserve » : la place n'est pas réservée d'avance (lignes « GRANDIT »).
 // « --coupure » : à la fin, on coupe l'image exprès, pour voir ce que la page affiche.
 "use strict";
 const http = require("http");
@@ -127,6 +128,16 @@ function compter() {
 		remplacer("deleteRenderbuffer", r => memoire.rendus.delete(r));
 		return gl;
 	};
+	// Chaque fois que la mémoire du jeu grandit : de combien, et (avec la version d'essai du moteur,
+	// « Version : debug ») quelle partie de Godot a demandé la place (étape 631).
+	const grandir = WebAssembly.Memory.prototype.grow;
+	WebAssembly.Memory.prototype.grow = function (pages) {
+		const avant = this.buffer.byteLength / 1048576;
+		const resultat = grandir.call(this, pages);
+		console.log("GRANDIT " + avant.toFixed(0) + " -> " + (this.buffer.byteLength / 1048576).toFixed(0) + " Mo\n"
+			+ String(new Error().stack).split("\n").slice(2, 30).map(l => l.trim().replace(/\(?http\S*/, "").slice(0, 110)).join(" < "));
+		return resultat;
+	};
 	// La mémoire du jeu lui-même (hors carte graphique).
 	for (const nom of ["instantiate", "instantiateStreaming"]) {
 		const vraie = WebAssembly[nom];
@@ -198,12 +209,16 @@ function compter() {
 	});
 	const page = await contexte.newPage();
 	await page.addInitScript(compter);
+	// « --sans-reserve » : le gardien ne réserve rien, pour voir de combien le jeu a vraiment besoin.
+	if (reglages.includes("--sans-reserve")) await page.addInitScript(() => {
+		try { localStorage.setItem("hyper_reserve", '"non"'); } catch (e) { /* page vide */ }
+	});
 	let fini;
 	const fin = new Promise(ok => { fini = ok; });
 	const debut = Date.now();
 	page.on("console", m => {
 		const texte = m.text();
-		console.log("[" + ((Date.now() - debut) / 1000).toFixed(0) + " s] " + texte.slice(0, 1500));
+		console.log("[" + ((Date.now() - debut) / 1000).toFixed(0) + " s] " + texte.slice(0, 3500));
 		if (texte.startsWith("MEMOIRE fin")) fini("fini");
 	});
 	page.on("dialog", d => { console.log("BOITE DU NAVIGATEUR : " + d.message()); d.dismiss(); });

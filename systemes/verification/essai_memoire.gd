@@ -5,7 +5,8 @@
 # lost »). Ce script traverse le hub, tous les mondes (une salle, puis le boss), lance chaque sort,
 # ouvre le menu Pause, revient au hub... et recommence : la page note, à chaque ligne « MEMOIRE »,
 # ce que la carte graphique garde. Un nombre qui monte à chaque tour = une fuite.
-# Avec « --monde N » : seulement ce monde ; « --tours N » : le nombre de tours (2 sinon).
+# « --hub » : le hub seulement ; « --monde N » : seulement ce monde ; « --tours N » : le nombre de
+# tours (2 sinon).
 extends Node
 
 const ScriptPartie := preload("res://niveaux/partie.gd")
@@ -34,11 +35,17 @@ func _ready() -> void:
 
 func _finir() -> void:
 	print("MEMOIRE fin")
+	# (Sans écran, sur l'ordinateur de GitHub : personne ne ferme le jeu à notre place.)
+	if not OS.has_feature("web"):
+		get_tree().quit()
 
 
 func _essayer() -> void:
 	await _images(IMAGES)
 	_noter("hub")
+	if OS.get_cmdline_user_args().has("--hub"):
+		_finir()
+		return
 	for tour in tours_voulus:
 		await _une_partie(tour + 1)
 		Jeu.aller_au_hub()
@@ -125,3 +132,10 @@ func _noter(lieu: String) -> void:
 		Performance.get_monitor(Performance.RENDER_BUFFER_MEM_USED) / 1048576.0,
 		Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0,
 	])
+	# (0 avec la version publiée de Godot : seule la version d'essai compte sa mémoire.)
+	print("PLACE %s | %.1f Mo (au plus %.1f) ; %d objets, %d ressources, %d nœuds" % [
+		lieu, OS.get_static_memory_usage() / 1048576.0,
+		OS.get_static_memory_peak_usage() / 1048576.0,
+		int(Performance.get_monitor(Performance.OBJECT_COUNT)),
+		int(Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT)),
+		int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))])
