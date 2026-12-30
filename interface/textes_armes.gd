@@ -26,6 +26,8 @@ static func energie(attaque: Attaque, speciale: bool = false) -> String:
 	var texte := "%d d'énergie" % cout if cout > 0 else "sans énergie"
 	if attaque.energie_rendue_si_victoire:
 		texte += ", rendue s'il achève"
+	if attaque.energie_gagnee_si_victoire > 0.0:
+		texte += " (+ %d)" % roundi(attaque.energie_gagnee_si_victoire)
 	# La Rafale paie à chaque fois que ses poings repartent.
 	return texte + " par salve" if attaque.repetee_tant_que_tenue else texte
 

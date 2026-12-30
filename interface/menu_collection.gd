@@ -460,6 +460,7 @@ func _creer_carte(deblocage: Deblocage) -> CarteChoix:
 		_categorie(contenu), _icone(contenu), nom, str(contenu.get("description")),
 		_couleur(contenu)
 	)
+	carte.precieuse = Objet.est_rare(contenu)
 	if debloque:
 		carte.ajouter_ligne("Débloqué", &"CarteObtenue")
 		carte.choisissable = false

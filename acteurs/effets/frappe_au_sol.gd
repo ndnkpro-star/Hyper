@@ -134,7 +134,7 @@ func _frapper() -> void:
 	if attaque == null:
 		return
 	var lanceur: Ennemi = source if is_instance_valid(source) else null
-	for groupe: StringName in [Ennemi.GROUPE_CIBLES, Ennemi.GROUPE_ALLIES]:
+	for groupe in EsquiveParfaite.GROUPES:
 		for noeud in get_tree().get_nodes_in_group(groupe):
 			var cible := noeud as Node3D
 			if not _peut_toucher(cible):

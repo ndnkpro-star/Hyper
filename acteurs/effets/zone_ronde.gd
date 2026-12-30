@@ -9,6 +9,8 @@ extends ZoneElement
 ## Le nombre de côtés du cercle dessiné.
 const COTES: int = 56
 const HAUTEUR: float = 1.6
+## Au plus tant de flammes (un rond de 10 m : on doit encore y voir les ennemis).
+const FLAMMES_DU_SOL: int = 110
 
 # Son rayon (m), réglé par celui qui la crée.
 var grandeur: float = 3.0
@@ -20,7 +22,17 @@ func _ready() -> void:
 	cylindre.radius = grandeur
 	cylindre.height = HAUTEUR
 	collision.shape = cylindre
-	forme.mesh = _dessin_sur_le_sol()
+	if feu_au_sol == null:
+		forme.mesh = _dessin_sur_le_sol()
+
+
+# Le feu (étape 615) : le rond, coupé par les bords du sol de la salle.
+func _donner_la_forme(feu: FeuAuSol) -> void:
+	var sols: Array[Rect2] = []
+	for sol in Salle.rectangles_du_sol(self):
+		sols.append(Rect2(sol.position - Vector2(global_position.x, global_position.z), sol.size))
+	feu.flammes_max = FLAMMES_DU_SOL
+	feu.ajouter_un_rond(Vector2.ZERO, grandeur, sols)
 
 
 # Le cercle, coupé par les rectangles du sol (sans salle : le cercle entier).

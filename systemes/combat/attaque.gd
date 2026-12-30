@@ -80,6 +80,9 @@ const NOMS_EFFETS: Array[String] = [
 ## Attaque spéciale : si elle achève un ennemi, son énergie est rendue (étape 610, demande du
 ## 29/12/2026 : le Coup de grâce de l'épée).
 @export var energie_rendue_si_victoire: bool = false
+## ... et elle donne cette énergie EN PLUS (étape 612, demande du 30/12/2026 : la Poursuite lunaire,
+## 80). Une fois par spéciale, même si elle achève plusieurs ennemis.
+@export var energie_gagnee_si_victoire: float = 0.0
 
 @export_group("Zone touchée")
 ## Distance maximale du coup, en mètres.

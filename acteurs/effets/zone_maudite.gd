@@ -71,6 +71,11 @@ func _exploser(joueur: Joueur) -> void:
 	materiau_remplissage.albedo_color = Color(couleur.lightened(0.5), 0.8)
 	materiau_remplissage.eclat = 1.0
 	Ressenti.quand_explosion()
+	# Le héros vient-il de la quitter d'une roulade, au dernier moment ? (EsquiveParfaite.)
+	for noeud in get_tree().get_nodes_in_group(EsquiveParfaite.GROUPE):
+		var leurre := noeud as EsquiveParfaite
+		if attaque != null and _contient(leurre.global_position):
+			leurre.recevoir_coup(attaque.creer_coup(_source_valide(), Vector3.FORWARD))
 	if joueur == null or attaque == null or not _contient(joueur.global_position):
 		return
 	var sens := joueur.global_position - global_position

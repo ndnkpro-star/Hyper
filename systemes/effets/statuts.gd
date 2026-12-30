@@ -161,7 +161,7 @@ func _facteur_duree(source: Node3D, statut: Statut) -> float:
 
 
 # Le maximum de cumuls de ce statut, posé par cette source : un objet du joueur peut
-# l'augmenter (ex. la Chandelle infernale : brûlure +5).
+# l'augmenter (ex. la Chandelle infernale : brûlure +5), et son sort aussi (l'Embrasement 3 : +5).
 # « source » n'est pas typée : celui qui a posé le statut a pu disparaître depuis (ennemi effacé
 # au changement de salle), et un objet effacé passé à un paramètre typé fait planter le script.
 func _cumuls_max_pour(statut: Statut, source: Variant) -> int:
@@ -169,6 +169,9 @@ func _cumuls_max_pour(statut: Statut, source: Variant) -> int:
 	if is_instance_valid(source) and source is Joueur and get_parent() is Ennemi:
 		var en_plus := (source as Joueur).cumuls_max_en_plus
 		maximum += int(en_plus.get(statut.tag, 0))
+		var lanceur := (source as Joueur).lanceur_sort
+		if lanceur != null and lanceur.sort != null and lanceur.sort.statut_renforce == statut:
+			maximum += lanceur.sort.cumuls_max_en_plus
 	return maximum
 
 

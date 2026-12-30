@@ -5,6 +5,8 @@
 #   en NOIR ET BLANC une fraction de seconde, puis la couleur revient et le jeu repart au RALENTI ;
 #   Étape 517 : ce ralenti dure 1 s, et rien ne le coupe : les cartes d'une montée de niveau et
 #   d'un boss l'attendent, et le menu Pause arrête son compte (il reprend après) ;
+# - l'ESQUIVE PARFAITE (étape 617) : le jeu passe au ralenti un instant, l'image pâlit, puis tout
+#   repart en douceur ;
 # - le TREMBLEMENT de l'écran (s'il est coché dans le menu Pause : Options.tremblement_ecran).
 # (Le flash blanc des ennemis touchés est dans ennemi.gd.)
 # Le temps du jeu est ralenti avec Engine.time_scale (1 = normal, 0,3 = trois fois plus lent).
@@ -41,6 +43,12 @@ const DUREE_RALENTI_FINAL: float = 1.7
 # Avant ce ralenti : l'image figée en noir et blanc, puis le temps que met la couleur à revenir.
 const DUREE_COUP_FINAL: float = 0.4
 const DUREE_RETOUR_COULEUR: float = 0.8
+# L'esquive parfaite : le jeu à 25 % de sa vitesse pendant 0,45 s, puis 0,3 s pour repartir ; les
+# couleurs pâlissent d'autant (0,6 = au plus fort, plus de la moitié de la couleur en moins).
+const FACTEUR_ESQUIVE: float = 0.25
+const DUREE_ESQUIVE: float = 0.45
+const DUREE_REPRISE: float = 0.3
+const PALEUR_ESQUIVE: float = 0.6
 # Touché très souvent (un rayon qui frappe 4 fois par seconde) : au plus un effet tous les 0,4 s.
 const INTERVALLE_JOUEUR_TOUCHE: int = 400
 
@@ -53,6 +61,8 @@ var fin_coup_final: int = -100000
 # Le moment où le ralenti du coup final s'arrête, et celui de l'image d'avant.
 var fin_ralenti_final: int = -100000
 var instant_d_avant: int = 0
+# Le moment où le ralenti d'une esquive parfaite commence à s'arrêter.
+var fin_esquive: int = -100000
 var dernier_coup_recu: int = -100000
 var derniere_micro_pause: int = -100000
 
@@ -134,7 +144,20 @@ func ralenti_final() -> void:
 # (lu par EnvironnementReglable).
 func noir_et_blanc() -> float:
 	var depuis := (Time.get_ticks_msec() - fin_coup_final) / 1000.0
-	return clampf(1.0 - depuis / DUREE_RETOUR_COULEUR, 0.0, 1.0)
+	var coup_final := clampf(1.0 - depuis / DUREE_RETOUR_COULEUR, 0.0, 1.0)
+	return maxf(coup_final, PALEUR_ESQUIVE * _force_de_l_esquive())
+
+
+# Le héros vient d'éviter un coup au tout dernier moment (EsquiveParfaite).
+func esquive_parfaite() -> void:
+	fin_esquive = Time.get_ticks_msec() + int(DUREE_ESQUIVE * 1000.0)
+	_appliquer()
+
+
+# De 1 (en plein ralenti de l'esquive parfaite) à 0 (tout est revenu à la normale).
+func _force_de_l_esquive() -> float:
+	var depuis := (Time.get_ticks_msec() - fin_esquive) / 1000.0
+	return clampf(1.0 - depuis / DUREE_REPRISE, 0.0, 1.0)
 
 
 # Le temps (s) qu'il reste avant que l'image figée du coup final reprenne vie.
@@ -175,6 +198,7 @@ func _appliquer() -> void:
 	var echelle := 1.0
 	if maintenant < fin_ralenti:
 		echelle = facteur_ralenti
+	echelle = minf(echelle, lerpf(1.0, FACTEUR_ESQUIVE, _force_de_l_esquive()))
 	if maintenant < fin_ralenti_final:
 		echelle = minf(echelle, FACTEUR_RALENTI_FINAL)
 	if maintenant < fin_micro_pause:

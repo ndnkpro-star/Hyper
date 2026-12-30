@@ -63,7 +63,10 @@ func _dessiner(rayon: float) -> void:
 func _toucher(rayon: float) -> void:
 	if attaque == null:
 		return
-	for noeud in get_tree().get_nodes_in_group(groupe_cibles):
+	var cibles := get_tree().get_nodes_in_group(groupe_cibles)
+	if groupe_cibles == Ennemi.GROUPE_CIBLES:
+		cibles.append_array(get_tree().get_nodes_in_group(EsquiveParfaite.GROUPE))
+	for noeud in cibles:
 		var cible := noeud as Node3D
 		if cible == null or cible in deja_touches or not cible.has_method("recevoir_coup"):
 			continue

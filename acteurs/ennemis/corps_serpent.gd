@@ -136,7 +136,7 @@ func bruler_au_contact(attaque_contact: Attaque, delta: float) -> void:
 		return
 	temps_avant_contact = INTERVALLE_CONTACT
 	var maintenant := Time.get_ticks_msec()
-	for groupe: StringName in [Ennemi.GROUPE_CIBLES, Ennemi.GROUPE_ALLIES]:
+	for groupe in EsquiveParfaite.GROUPES:
 		for noeud in tete.get_tree().get_nodes_in_group(groupe):
 			var cible := noeud as Node3D
 			if cible == null or not cible.has_method("recevoir_coup"):

@@ -2,14 +2,16 @@
 # Une zone au sol qui pose un élément sur les ennemis qui s'y trouvent
 # (ex. la traînée de feu des Bottes de braise), puis disparaît.
 # Étape 597 : une zone de FEU montre un vrai feu, fait dans l'atelier 3D (« modele_feu ») : il
-# naît, brûle, puis s'éteint pendant sa dernière demi-seconde. Les autres zones (et les feux en
-# trop, voir FEUX_MAX) gardent le disque de couleur.
+# naît, brûle, puis s'éteint pendant sa dernière demi-seconde.
+# Étape 615 : TOUTE zone de feu a un vrai feu, à sa forme : celle qui n'est pas un petit rond (une
+# traînée, un très grand rond), et les feux en trop (voir FEUX_MAX), ont celui de FeuAuSol, dessiné
+# par le jeu pour remplir exactement la zone. Les autres éléments gardent le disque de couleur.
 class_name ZoneElement
 extends Area3D
 
 # Toutes les zones sont dans ce groupe (pour savoir si le joueur se tient dans une zone de feu).
 const GROUPE: StringName = &"zones_element"
-## Au plus tant de feux de l'atelier à la fois (au-delà, le simple disque : le jeu reste fluide).
+## Au plus tant de feux de l'atelier à la fois (au-delà, celui de FeuAuSol, bien plus léger).
 const FEUX_MAX: int = 26
 ## Le temps (s) que met une zone à s'éteindre.
 const DUREE_FIN: float = 0.5
@@ -27,8 +29,8 @@ static var _feux: int = 0
 @export var intervalle: float = 0.5
 ## Temps (s) entre deux « le joueur est dans la zone » (objets : l'Écaille de dragon soigne).
 @export var intervalle_joueur: float = 0.5
-## Le feu de l'atelier 3D, si l'élément est le Feu (vide : le disque de couleur), et le rayon (m)
-## pour lequel il est dessiné.
+## Le feu de l'atelier 3D, si l'élément est le Feu (vide : celui de FeuAuSol, à la forme de la
+## zone), et le rayon (m) pour lequel il est dessiné.
 @export_file("*.glb") var modele_feu: String = ""
 @export var rayon_du_feu: float = 0.8
 
@@ -42,6 +44,7 @@ var temps_avant_joueur: float = 0.0
 var materiau := StandardMaterial3D.new()
 # Les feux de l'atelier de cette zone, et s'ils sont en train de s'éteindre.
 var feux: Array[ModeleEffet] = []
+var feu_au_sol: FeuAuSol = null
 var s_eteint: bool = false
 
 @onready var forme: MeshInstance3D = $Forme
@@ -57,7 +60,7 @@ func _ready() -> void:
 	var couleur := element.couleur if element != null else Color.WHITE
 	materiau.albedo_color = Color(couleur, 0.45)
 	forme.material_override = materiau
-	if not modele_feu.is_empty() and element != null and _est_du_feu(element):
+	if element != null and _est_du_feu(element):
 		_poser_les_feux()
 
 
@@ -70,10 +73,19 @@ static func _est_du_feu(quoi: Element) -> bool:
 	return quoi.resource_path.get_file() == "feu.tres"
 
 
-# Le feu de cette zone, à la place du disque (une traînée en pose plusieurs).
+# Le feu de cette zone, à la place du disque.
 func _poser_les_feux() -> void:
-	if _poser_un_feu(Vector3.ZERO, rayon()):
-		forme.visible = false
+	forme.visible = false
+	if not modele_feu.is_empty() and _poser_un_feu(Vector3.ZERO, rayon()):
+		return
+	feu_au_sol = FeuAuSol.new()
+	_donner_la_forme(feu_au_sol)
+	add_child(feu_au_sol)
+
+
+# La forme du feu : exactement celle de la zone (ici un rond ; une traînée : des rectangles).
+func _donner_la_forme(feu: FeuAuSol) -> void:
+	feu.ajouter_un_rond(Vector2.ZERO, rayon())
 
 
 # Un feu de l'atelier, à cet endroit de la zone, de ce rayon (m). Faux : il y en a déjà trop.
@@ -110,6 +122,8 @@ func _physics_process(delta: float) -> void:
 		s_eteint = true
 		for feu in feux:
 			feu.jouer("Fin", DUREE_FIN)
+		if feu_au_sol != null:
+			feu_au_sol.s_eteindre(DUREE_FIN)
 	if temps_restant <= 0.0:
 		queue_free()
 

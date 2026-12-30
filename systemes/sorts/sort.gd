@@ -62,6 +62,10 @@ extends Resource
 ## Sort À EFFET (étape 282) : une scène EffetSort posée au lancer, qui fait tout le travail
 ## (Embrasement, Résurgence...). Son attaque donne alors les dégâts et les éléments des coups.
 @export var scene_effet: PackedScene
+## Tant que le héros a ce sort, ce malus peut monter plus haut sur les ennemis (étape 619,
+## l'Embrasement niveau 3 : 5 Brûlures de plus). S'ajoute aux objets (la Chandelle infernale).
+@export var statut_renforce: Statut
+@export var cumuls_max_en_plus: int = 0
 ## Effet de l'atelier 3D (EffetAtelier, étape 436) posé aux pieds du héros au lancer, tourné
 ## comme lui (le claquement du Fouet de l'Osa). Vide = aucun.
 @export var scene_au_lancer: PackedScene

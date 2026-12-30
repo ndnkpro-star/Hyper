@@ -13,6 +13,9 @@
 # - Au bout des 3 s, le soleil tombe sur le cercle et explose ; le héros redescend.
 # - Étape 579 : l'explosion laisse un SOL EN FEU deux fois plus large que le cercle, et le héros est
 #   soigné de toutes les Brûlures avalées (comme au niveau 2).
+# - Étape 619 (demande du 30/12/2026) : chaque ennemi touché REÇOIT toutes les Brûlures avalées
+#   (jusqu'à son maximum), et ce maximum monte de 5 tant que le héros a ce sort
+#   (Sort.cumuls_max_en_plus).
 # Le héros est piloté (Joueur.pilote) : rien ne le touche pendant le sort.
 class_name SoleilEmbrasement
 extends EffetSort
@@ -284,6 +287,7 @@ func _exploser() -> void:
 	var degats := lerpf(sort.attaque.degats, degats_max, part)
 	for ennemi in ennemis_autour(centre_chute, rayon):
 		frapper_ennemi(ennemi, sort.attaque, centre_chute, degats)
+		_rendre_les_brulures(ennemi)
 	_embraser_le_sol(rayon * facteur_sol_en_feu)
 	Embrasement.rendre_la_vie(joueur, brulures_prises * soin_par_brulure)
 	DisqueExplosion.afficher(lieu_des_effets(), centre_chute, rayon, COULEUR)
@@ -293,6 +297,15 @@ func _exploser() -> void:
 	CameraSuiveuse.zoomer(self, 1.0, 0.6)
 	lacher_le_heros()
 	queue_free()
+
+
+# Toutes les Brûlures avalées par le soleil, sur cet ennemi (s'il tient encore debout).
+func _rendre_les_brulures(cible: Node3D) -> void:
+	var ennemi := cible as Ennemi
+	if brulures_prises <= 0 or ennemi == null or ennemi.statuts == null \
+			or ennemi.etat == Ennemi.Etat.MORT:
+		return
+	ennemi.statuts.appliquer(BRULURE, joueur, sort.element_du_sort(), brulures_prises)
 
 
 # Un grand rond de sol en feu, qui pose des Brûlures à ceux qui y restent.

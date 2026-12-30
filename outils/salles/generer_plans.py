@@ -471,7 +471,7 @@ PLANS = [
         'fontaine': True,
     },
     {   # Le Repos des Danaïdes (étape 549) : un peu plus grand que la salle de la fontaine. Le bassin
-        # est au centre (TypeSalle.scene_pnj), le Shopper derrière lui, entre les deux portes.
+        # est au centre (TypeSalle.scene_pnj), le Shopper à gauche de la porte du boss (étape 613).
         'nom': 'salle_danaides',
         'sols': [(-7, -7, 7, 7)],
         'obstacles': [],

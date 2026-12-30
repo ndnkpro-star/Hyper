@@ -179,6 +179,7 @@ func _toucher_les_cibles() -> void:
 	var derriere := -direction_regard()
 	var touches := attaque.trouver_cibles(self, derriere, GROUPE_CIBLES)
 	touches.append_array(attaque.trouver_cibles(self, derriere, GROUPE_ALLIES))
+	touches.append_array(attaque.trouver_cibles(self, derriere, EsquiveParfaite.GROUPE))
 	for touche in touches:
 		if touche in cibles_touchees or not touche.has_method("recevoir_coup"):
 			continue

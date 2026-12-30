@@ -1,10 +1,12 @@
 # texte_ecran.gd
 # Un GRAND TEXTE posé sur l'écran, par-dessus le jeu (étape 409, la mise en scène du Marché noir).
-# Trois façons de s'en servir (fonctions « static », sur la classe) :
+# Quatre façons de s'en servir (fonctions « static », sur la classe) :
 # - TexteEcran.titre(...) : un titre de cinéma qui TRAVERSE l'écran (il arrive de la droite,
 #   s'arrête au milieu, repart à gauche), avec un sous-titre, une bande sombre derrière lui, et
 #   deux bandes noires en haut et en bas de l'écran (comme au cinéma) ;
 # - TexteEcran.choc(...) : un mot ÉNORME qui frappe l'écran (« BREAK ! ») puis s'efface ;
+# - TexteEcran.eclat(...) : quelques mots dorés qui s'ouvrent au-dessus du héros sur un fin trait
+#   d'or, et s'envolent aussitôt (« Esquive parfaite », étape 617) ;
 # - TexteEcran.compteur(...) : un texte qui reste (« 23 / 50 ») : on le change avec changer(),
 #   et on l'enlève avec fermer().
 # Les tailles de police sont FIXES (deux tailles : écran étroit ou large) : une taille qui
@@ -32,8 +34,13 @@ const TAILLE_COMPTEUR_ETROIT: int = 58
 const PART_BANDES: float = 0.1
 ## La hauteur normale d'un titre sur l'écran (0 = en haut, 1 = en bas).
 const HAUTEUR_TITRE: float = 0.42
+## La hauteur d'un éclat (au-dessus du héros, qui est au milieu de l'écran).
+const HAUTEUR_ECLAT: float = 0.27
 ## De combien la bande sombre dépasse du titre et de son sous-titre (pixels).
 const MARGE_BANDE: float = 24.0
+
+# Le dernier éclat : un nouveau prend sa place (jamais deux l'un sur l'autre).
+static var _dernier_eclat: TexteEcran = null
 
 var fond := Control.new()
 var boite := VBoxContainer.new()
@@ -69,6 +76,16 @@ static func choc(depuis: Node, principal: String, couleur: Color) -> TexteEcran:
 		return null
 	ecran._frapper()
 	return ecran
+
+
+# Quelques mots qui s'ouvrent au-dessus du héros, et s'envolent en moins d'une seconde.
+static func eclat(depuis: Node, principal: String, couleur: Color) -> TexteEcran:
+	if is_instance_valid(_dernier_eclat):
+		_dernier_eclat.queue_free()
+	_dernier_eclat = _creer(depuis, principal, couleur, _taille(TAILLE_TITRE, TAILLE_TITRE_ETROIT))
+	if _dernier_eclat != null:
+		_dernier_eclat._s_ouvrir()
+	return _dernier_eclat
 
 
 # Un texte qui reste, à « hauteur » (0 = en haut de l'écran, 0,5 = au milieu).
@@ -233,6 +250,28 @@ func _poser_bande(bande: ColorRect, haut: float, bas: float, decalage_haut: floa
 	bande.offset_top = decalage_haut
 	bande.offset_bottom = decalage_bas
 	bande.color = Color(0.0, 0.0, 0.0, 0.0)
+
+
+# Le trait d'or s'ouvre du milieu vers les bords, les mots se posent dessus ; puis tout s'envole.
+func _s_ouvrir() -> void:
+	boite.anchor_top = HAUTEUR_ECLAT
+	boite.anchor_bottom = HAUTEUR_ECLAT
+	trait_dore.visible = true
+	trait_dore.pivot_offset = trait_dore.custom_minimum_size / 2.0
+	trait_dore.scale = Vector2(0.0, 1.0)
+	texte.scale = Vector2.ONE * 1.35
+	texte.modulate.a = 0.0
+	var animation := _animation().set_parallel(true)
+	animation.tween_property(texte, "modulate:a", 1.0, 0.12)
+	animation.tween_property(texte, "scale", Vector2.ONE, 0.28) \
+		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	animation.tween_property(trait_dore, "scale:x", 1.0, 0.3) \
+		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	animation.chain().tween_interval(0.45)
+	animation.chain().tween_property(boite, "modulate:a", 0.0, 0.3)
+	animation.tween_property(boite, "position:y", -26.0, 0.3).as_relative()
+	animation.tween_property(trait_dore, "scale:x", 1.4, 0.3)
+	animation.chain().tween_callback(queue_free)
 
 
 # Le mot arrive énorme, se pose d'un coup, tremble, reste un instant, puis grossit en s'effaçant.

@@ -231,6 +231,7 @@ func _ajouter_entree(
 		bonus.categorie().to_upper() if avec_categorie else "", bonus.icone_affichee(), nom,
 		bonus.description.strip_edges(), bonus.couleur, couleur_bis
 	)
+	carte.precieuse = Objet.est_rare(bonus)
 	liste.add_child(carte)
 
 

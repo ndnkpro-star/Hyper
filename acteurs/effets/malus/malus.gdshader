@@ -1,7 +1,8 @@
 // malus.gdshader — l'élément accroché à un ennemi (atelier 3D, point 13 du 28/12/2026). Un seul dessin par malus : la couleur est sur les sommets ; tout le reste est fait ici : combien de morceaux on voit
 // (« charge »), leur vie (flammes, éclairs, gouttes, volutes) et la taille de l'ennemi. (Ce que veulent dire UV, UV2 et CUSTOM0 : en tête de modeles/malus_elementaires/construire.py, dépôt hyper-atelier-3d.)
 shader_type spatial;
-render_mode unshaded, cull_back, shadows_disabled;
+// (depth_draw_always : à moitié transparent, il garde quand même le bon ordre entre ses morceaux.)
+render_mode unshaded, cull_back, shadows_disabled, depth_draw_always;
 
 // La part des charges : de 0 (rien) à 1 (toutes : l'image choisie par la personne).
 uniform float charge : hint_range(0.0, 1.0) = 1.0;
@@ -13,6 +14,9 @@ uniform float taille = 1.0;
 // À quelle hauteur du sol il flotte (« En l'air »), en mètres.
 uniform float monte = 1.0;
 uniform float decalage = 0.0;
+// Étape 614 (demande du 30/12/2026) : aux premières charges, il est à moitié plus petit et presque transparent ; il retrouve sa taille et sa force en proportion des charges.
+const float TAILLE_AU_DEBUT = 0.5;
+const float OPACITE_AU_DEBUT = 0.3;
 
 float vie(float vitesse, float phase) {
 	return fract((TIME + decalage) * vitesse + phase);
@@ -24,8 +28,8 @@ void vertex() {
 	float phase = CUSTOM0.w;
 	vec3 p = VERTEX - milieu;
 	float sorte = floor(UV.y + 0.5);
-	// Il apparaît à sa part des charges, puis grandit encore jusqu'au maximum.
-	float montre = smoothstep(UV.x - 0.12, UV.x - 0.02, charge) * mix(0.72, 1.0, charge);
+	// Il apparaît à sa part des charges, puis grandit jusqu'au maximum.
+	float montre = smoothstep(UV.x - 0.12, UV.x - 0.02, charge) * mix(TAILLE_AU_DEBUT, 1.0, charge);
 	vec3 place = vec3(ellipse * milieu.xz, milieu.y * hauteur).xzy;
 	if (sorte < 0.5) {
 		// une flamme : elle s'étire et sa pointe danse
@@ -77,4 +81,5 @@ void vertex() {
 
 void fragment() {
 	ALBEDO = COLOR.rgb * COLOR.a * 2.5;
+	ALPHA = mix(OPACITE_AU_DEBUT, 1.0, charge);
 }

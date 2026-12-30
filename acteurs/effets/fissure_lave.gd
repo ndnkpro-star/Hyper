@@ -5,7 +5,8 @@
 # Brûlures (le statut de « element ») sur le joueur et ses alliés qui marchent dessus
 # (pas pendant une roulade : on peut la franchir en roulant).
 # Elle est dans le groupe des effets de sa « source » : elle disparaît si le Roi est vaincu.
-# Tout est fabriqué par le code (des boîtes plates, quelques braises).
+# Étape 615 : dedans, un vrai feu, de la forme exacte de la zone qui brûle (FeuAuSol).
+# Tout est fabriqué par le code (des boîtes plates, le feu, quelques braises).
 class_name FissureLave
 extends Node3D
 
@@ -17,7 +18,6 @@ const DUREE_EFFACEMENT: float = 0.5
 # Une cible est « dessus » si elle est à moins de la demi-largeur + cette marge du milieu.
 const MARGE_CORPS: float = 0.25
 const COULEUR_BORD := Color(0.12, 0.04, 0.03, 0.85)
-const COULEUR_LAVE := Color(1.0, 0.42, 0.06, 0.9)
 
 ## Le Roi des cendres qui l'a ouverte (ses dégâts dans le temps suivent les siens).
 var source: Ennemi = null
@@ -34,29 +34,30 @@ var temps: float = 0.0
 var temps_avant_brulure: float = 0.0
 var troncons: Array[Node3D] = []
 var materiau_bord := StandardMaterial3D.new()
-var materiau_lave := StandardMaterial3D.new()
+var feu := FeuAuSol.new()
 
 
 func _ready() -> void:
 	if source != null:
 		add_to_group(Ennemi.GROUPE_EFFETS)
-	for materiau: StandardMaterial3D in [materiau_bord, materiau_lave]:
-		materiau.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		materiau.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	materiau_bord.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	materiau_bord.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	materiau_bord.albedo_color = COULEUR_BORD
-	materiau_lave.albedo_color = COULEUR_LAVE
-	# Les tronçons, de lui vers l'avant (axe -Z) : un bord sombre et un cœur de lave.
+	# La roche brisée tout autour, de lui vers l'avant (axe -Z), puis le feu dedans.
 	var pas := longueur / NOMBRE_TRONCONS
 	for i in NOMBRE_TRONCONS:
 		var troncon := Node3D.new()
 		var ecart := randf_range(-0.2, 0.2) * largeur
 		troncon.position = Vector3(ecart, 0.0, -pas * (i + 0.5))
 		troncon.rotation.y = randf_range(-0.25, 0.25)
-		troncon.add_child(_plaque(Vector3(largeur, 0.01, pas * 1.15), 0.035, materiau_bord))
-		troncon.add_child(_plaque(Vector3(largeur * 0.45, 0.01, pas * 1.05), 0.05, materiau_lave))
+		troncon.add_child(_plaque(Vector3(largeur, 0.01, pas * 1.15), 0.02, materiau_bord))
 		troncon.visible = false
 		add_child(troncon)
 		troncons.append(troncon)
+	feu.hostile = true
+	feu.position.y = 0.025
+	feu.ajouter_un_rectangle(Rect2(-largeur / 2.0, -longueur, largeur, longueur))
+	add_child(feu)
 	_ajouter_braises()
 
 
@@ -66,9 +67,10 @@ func _physics_process(delta: float) -> void:
 	var ouverts := ceili(clampf(temps / DUREE_OUVERTURE, 0.0, 1.0) * NOMBRE_TRONCONS)
 	for i in troncons.size():
 		troncons[i].visible = i < ouverts
-	# La lave palpite, puis tout s'efface à la fin.
+	# Tout s'efface à la fin.
 	var fin := clampf((temps - (duree - DUREE_EFFACEMENT)) / DUREE_EFFACEMENT, 0.0, 1.0)
-	materiau_lave.albedo_color.a = (0.75 + 0.2 * sin(temps * 6.0)) * (1.0 - fin)
+	if fin > 0.0 and not feu.eteint:
+		feu.s_eteindre(DUREE_EFFACEMENT)
 	materiau_bord.albedo_color.a = COULEUR_BORD.a * (1.0 - fin)
 	if temps >= duree:
 		queue_free()

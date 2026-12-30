@@ -4,7 +4,8 @@
 # pendant quelques secondes. Toutes les « intervalle » secondes, la lave blesse et brûle le
 # joueur et ses alliés qui sont dedans (pas pendant une roulade). Le Roi, lui, ne craint rien.
 # Elle est dans le groupe des effets de sa « source » : elle disparaît si le Roi est vaincu.
-# Tout est fabriqué par le code (une nappe plate et des braises).
+# Étape 615 : la lave est un vrai feu, à la forme de la moitié de salle (FeuAuSol, liseré rouge).
+# Tout est fabriqué par le code (une nappe plate pour l'annonce, le feu, des braises).
 class_name MareeLave
 extends Node3D
 
@@ -13,7 +14,8 @@ const INTERVALLE: float = 0.5
 const HAUTEUR_NAPPE: float = 0.08
 const DUREE_EFFACEMENT: float = 0.5
 const COULEUR_ANNONCE := Color(1.0, 0.12, 0.05)
-const COULEUR_LAVE := Color(1.0, 0.38, 0.05)
+## Au plus tant de flammes (elle est immense : il faut y voir le héros).
+const FLAMMES: int = 75
 
 ## Le Roi des cendres (ses dégâts dans le temps suivent les siens).
 var source: Ennemi = null
@@ -32,6 +34,8 @@ var temps: float = 0.0
 var temps_avant_degats: float = 0.0
 var materiau := StandardMaterial3D.new()
 var braises: CPUParticles3D = null
+var nappe: MeshInstance3D = null
+var feu: FeuAuSol = null
 
 
 func _ready() -> void:
@@ -44,7 +48,7 @@ func _ready() -> void:
 	materiau.albedo_color = Color(COULEUR_ANNONCE, 0.2)
 	var forme := BoxMesh.new()
 	forme.size = Vector3(zone.size.x, 0.02, zone.size.y)
-	var nappe := MeshInstance3D.new()
+	nappe = MeshInstance3D.new()
 	nappe.mesh = forme
 	nappe.material_override = materiau
 	nappe.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -61,11 +65,13 @@ func _physics_process(delta: float) -> void:
 		materiau.albedo_color = Color(COULEUR_ANNONCE, 0.15 + 0.25 * clignotement)
 		return
 	var dans_la_lave := temps - duree_annonce
-	if not braises.emitting:
-		braises.emitting = true
-	# La lave palpite, puis s'efface à la fin.
+	if feu == null:
+		_prendre_feu()
+	# La lave se referme à la fin.
 	var fin := clampf((dans_la_lave - (duree - DUREE_EFFACEMENT)) / DUREE_EFFACEMENT, 0.0, 1.0)
-	materiau.albedo_color = Color(COULEUR_LAVE, (0.72 + 0.08 * sin(temps * 4.0)) * (1.0 - fin))
+	if fin > 0.0 and not feu.eteint:
+		feu.s_eteindre(DUREE_EFFACEMENT)
+		braises.emitting = false
 	if dans_la_lave >= duree:
 		queue_free()
 		return
@@ -73,6 +79,18 @@ func _physics_process(delta: float) -> void:
 	if temps_avant_degats <= 0.0 and fin <= 0.0:
 		temps_avant_degats = INTERVALLE
 		_bruler()
+
+
+# L'annonce est finie : la lave couvre toute la zone.
+func _prendre_feu() -> void:
+	nappe.visible = false
+	braises.emitting = true
+	feu = FeuAuSol.new()
+	feu.hostile = true
+	feu.flammes_max = FLAMMES
+	feu.ajouter_un_rectangle(Rect2(-zone.size / 2.0, zone.size))
+	feu.position.y = 0.025 - HAUTEUR_NAPPE
+	add_child(feu)
 
 
 # Blesse et brûle le joueur et ses alliés qui sont dans la lave.

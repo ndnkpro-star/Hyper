@@ -11,5 +11,5 @@ void vertex() {
 
 void fragment() {
 	ALBEDO = COLOR.rgb;
-	ALPHA = COLOR.a * smoothstep(0.0, 0.3, charge);
+	ALPHA = COLOR.a * smoothstep(0.0, 0.05, charge) * mix(0.3, 1.0, charge);
 }

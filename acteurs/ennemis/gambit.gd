@@ -533,7 +533,7 @@ func _avaler_le_pion() -> void:
 
 # Le héros (ou son allié) touché est tiré jusque devant la gueule.
 func _toucher_de_la_langue() -> void:
-	for groupe: StringName in [GROUPE_CIBLES, GROUPE_ALLIES]:
+	for groupe in EsquiveParfaite.GROUPES:
 		for touche in attaque_langue.trouver_cibles(self, direction_regard(), groupe):
 			var distance := _distance_a_plat(touche)
 			if touche in cibles_touchees or distance > longueur_langue + 0.4:

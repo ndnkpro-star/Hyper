@@ -92,7 +92,9 @@ func _creer_carte(bonus: Bonus, largeur: float) -> CarteChoix:
 func _habiller_carte(carte: CarteChoix, bonus: Bonus) -> void:
 	var retire := ObjetsRetires.est_retire(bonus)
 	var rang_objet := _rang(bonus)
-	if rang_objet == RANG_MYSTERE and not retire:
+	var mystere := rang_objet == RANG_MYSTERE and not retire
+	carte.precieuse = Objet.est_rare(bonus) and not mystere
+	if mystere:
 		carte.remplir("MYSTÈRE", "🗝", "???",
 			"Réussis son exploit, puis débloque-le chez la Collectionneuse.", COULEUR_MYSTERE)
 	elif retire:

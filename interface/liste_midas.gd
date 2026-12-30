@@ -270,6 +270,7 @@ func _creer_carte(bonus: Bonus, largeur: float) -> CarteChoix:
 		bonus.categorie().to_upper(), bonus.icone_affichee(), bonus.nom, bonus.description,
 		bonus.couleur
 	)
+	carte.precieuse = Objet.est_rare(bonus)
 	carte.rendre_compacte()
 	if bonus == bonus_choisi:
 		carte.choisie = true

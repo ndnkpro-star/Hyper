@@ -5,6 +5,7 @@
 # annoncées des ennemis.
 # Étape 594 (demande du 28/12/2026) : plus d'attente entre deux roulades ; chacune coûte de
 # l'ÉNERGIE (« cout », voir Endurance). À court d'énergie, le héros ne roule plus.
+# Étape 617 : une roulade faite au dernier moment est une ESQUIVE PARFAITE (EsquiveParfaite).
 class_name Roulade
 extends Node
 
@@ -38,8 +39,16 @@ var temps: float = 0.0
 var direction: Vector3 = Vector3.ZERO
 # Les ennemis déjà touchés par un effet de cette roulade (objets de roulade).
 var deja_touches: Array[Node3D] = []
+# Le leurre qui guette les esquives parfaites (étape 617).
+var esquive: EsquiveParfaite = null
 
 @onready var joueur: Joueur = get_parent() as Joueur
+
+
+func _ready() -> void:
+	esquive = EsquiveParfaite.new()
+	esquive.joueur = joueur
+	add_child(esquive)
 
 
 func _physics_process(delta: float) -> void:
@@ -73,7 +82,9 @@ func peut_rouler() -> bool:
 func _commencer() -> void:
 	# La roulade coupe l'attaque en cours, à n'importe quel moment (c'est plus réactif).
 	joueur.combat.interrompre()
+	var energie_avant := joueur.endurance.energie
 	joueur.endurance.depenser(cout_reel())
+	esquive.ouvrir(energie_avant - joueur.endurance.energie)
 	direction = joueur.direction_commandes()
 	if direction.length() < 0.1:
 		direction = joueur.direction_regard()

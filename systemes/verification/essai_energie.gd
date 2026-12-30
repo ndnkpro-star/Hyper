@@ -22,6 +22,7 @@ static func tout(photographe: Node) -> void:
 	photographe.get_window().size = EssaiLotus.LARGE
 	await photographe._images(20)
 	await _la_grace_qui_acheve(photographe)
+	await la_poursuite_qui_acheve(photographe)
 	await _l_echo(photographe)
 	await _la_grace(photographe)
 	await _les_proteges(photographe)
@@ -153,6 +154,36 @@ static func _la_grace_qui_acheve(photographe: Node) -> void:
 				snappedf(endurance.energie, 0.1), " (attendu ", cas[0], "), léthargie ",
 				endurance.lethargie, " (attendu false)")
 		await photographe._images(60)
+
+
+# La Poursuite lunaire (étape 612) : si elle achève, elle ne coûte rien et rend 80 d'énergie.
+static func la_poursuite_qui_acheve(photographe: Node) -> void:
+	for cas: Array in [[200.0, 30.0], [200.0, 9000.0], [280.0, 30.0], [10.0, 9000.0]]:
+		await EssaiNouveautes._place(photographe, "taijutsu")
+		photographe._placer_le_heros(DEPART, DEPART + PROFIL)
+		var cible: Ennemi = photographe._poser("squelette", DEPART + PROFIL * 1.6, 60.0)
+		var joueur: Joueur = photographe.joueur
+		await photographe._images(40)
+		cible.points_de_vie.maximum = 9000.0
+		cible.points_de_vie.actuels = cas[1]
+		joueur.combat.arme.equiper_speciale(
+			load("res://donnees/armes/taijutsu/poursuite_lunaire.tres") as SpecialeArme)
+		joueur.combat.recharge_speciale = 0.0
+		joueur.endurance.remplir()
+		joueur.endurance.energie = cas[0]
+		joueur.endurance.temps_avant_retour = 30.0
+		ProjectionEnnemi.projeter(cible, PROFIL, 5.0, joueur)
+		await photographe._images(6)
+		joueur.combat._lancer_speciale()
+		await photographe._images(50)
+		await PhotosRessenti._photo(photographe, "poursuite-energie-%d-%d" % [cas[0], cas[1]])
+		var vaincu := not is_instance_valid(cible) or cible.etat == Ennemi.Etat.MORT
+		print("ESSAI poursuite, ", cas[1], " PV : vaincu ", vaincu, ", énergie ", cas[0], " → ",
+			snappedf(joueur.endurance.energie, 0.1), " (",
+			TextesArmes.energie(joueur.combat.arme.attaque_speciale, true), "), léthargie ",
+			joueur.endurance.lethargie)
+		await photographe._images(40)
+
 
 # Projeté : refusé tant qu'il vole ; dès qu'il a touché le sol, le même coup part.
 static func _la_grace(photographe: Node) -> void:

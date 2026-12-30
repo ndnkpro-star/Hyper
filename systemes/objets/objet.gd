@@ -19,7 +19,7 @@ const ORDRE_FAMILLES: Array[String] = ["Feu", "Eau", "Vent", "Foudre", "Neutre"]
 ## Elle est affichée sur sa carte, dans l'inventaire et chez le voyageur D.D.
 @export var famille: Element
 ## Objet RARE (étape 578, demande du 28/12/2026) : il sort 4 fois moins souvent que les autres
-## (CatalogueBonus.tirer), et c'est écrit sur sa carte.
+## (CatalogueBonus.tirer), et sa carte est précieuse (étape 616, ParurePrecieuse).
 @export var rare: bool = false
 
 
@@ -34,6 +34,12 @@ func categorie() -> String:
 # Les chances qu'a ce bonus de sortir, par rapport à un autre (1 ; un objet rare : 0,25).
 static func chance_de_sortir(bonus: Bonus) -> float:
 	return CHANCE_RARE if bonus is Objet and (bonus as Objet).rare else 1.0
+
+
+# Cette chose (un bonus, ou un contenu de la Collectionneuse) est-elle un objet rare ? Sa carte est
+# alors précieuse (étape 616, CarteChoix.precieuse).
+static func est_rare(contenu: Resource) -> bool:
+	return contenu is Objet and (contenu as Objet).rare
 
 
 # « Feu », « Eau », « Vent », « Foudre » ou « Neutre ».

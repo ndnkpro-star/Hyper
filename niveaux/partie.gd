@@ -22,6 +22,9 @@ const TITRE_VICTOIRE: String = "Victoire !"
 const TITRE_FIN_DU_CIRQUE: String = "Partie terminée"
 ## Nombre de derniers plans de salle qu'on évite de reprendre (s'il en reste d'autres).
 const PLANS_A_EVITER: int = 4
+## Le Shopper au Repos des Danaïdes : à gauche de la porte du boss, pas devant elle (étape 613 ; la
+## plus large de ces portes fait 3,4 m de chaque côté).
+const A_GAUCHE_DU_BOSS := Vector3(-4.2, 0.0, 0.9)
 # Le passage entre deux salles (étapes 211 et 493) : le pan de verre entre, puis repart (secondes).
 const DUREE_FERMETURE: float = 0.28
 const DUREE_OUVERTURE: float = 0.4
@@ -97,10 +100,10 @@ const DUREE_OUVERTURE_MONDE: float = 0.4
 @export_group("M le Maudit (embuscade au départ d'une salle)")
 ## Le boss qui surgit parfois quand on touche une porte pour partir.
 @export var scene_maudit: PackedScene
-## Chance qu'il surgisse quand on touche une porte (0,0125 = une fois sur 80 ;
-## une fois sur 20 avant l'étape 173, sur 40 à l'étape 173).
+## Chance qu'il surgisse quand on touche une porte (0,00625 = une fois sur 160 depuis l'étape 618 ;
+## une fois sur 80 avant).
 ## Jamais dans la salle du boss.
-@export_range(0.0, 1.0) var chance_maudit: float = 0.0125
+@export_range(0.0, 1.0) var chance_maudit: float = 0.00625
 ## Son butin en plus du coffre au trésor (étape 198) : un trésor de Midas (au milieu) et un
 ## coffre de statistique (scene_coffre_boss).
 @export var scene_coffre_midas: PackedScene
@@ -698,14 +701,19 @@ func _placer_tresor_et_boutique(positions_portes: Array[Vector3]) -> void:
 	if index_monde == 0 and numero_salle == 1:
 		return
 	var shopper_venu := false
+	var place := A_GAUCHE_DU_BOSS if type_actuel.avec_shopper else Vector3(0.0, 0.0, 1.6)
 	if hasard.randf() < chance_boutique or type_actuel.avec_shopper:
-		shopper_venu = _placer_marchand(scene_shopper, milieu + Vector3(0.0, 0.0, 1.6))
+		shopper_venu = _placer_marchand(scene_shopper, milieu + place)
 		if shopper_venu:
 			_afficher("Le Shopper est là !")
-	# Le marché noir : à côté du Shopper s'il est là, sinon à sa place.
+	# Le marché noir : à côté du Shopper s'il est là, sinon à sa place. (Au Repos des Danaïdes : de
+	# l'autre côté de la porte.)
 	if hasard.randf() < chance_marche_noir:
-		var ecart := 2.5 if shopper_venu else 0.0
-		if _placer_marchand(scene_marche_noir, milieu + Vector3(-ecart, 0.0, 1.6)):
+		if type_actuel.avec_shopper:
+			place.x = -place.x
+		elif shopper_venu:
+			place.x = -2.5
+		if _placer_marchand(scene_marche_noir, milieu + place):
 			_afficher("Psst... Le marché noir est là !")
 
 

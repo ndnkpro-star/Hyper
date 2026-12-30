@@ -10,6 +10,8 @@
 # veut en sortir s'y cogne la tête (SerpentBraises). Un coup d'eau du joueur qui touche la mare
 # la durcit (CombatJoueur, groupe des frappables au sol), et l'eau posée sur le serpent durcit
 # les mares autour de lui.
+# Étape 615 : la mare est un vrai feu, rond comme la zone qui brûle (FeuAuSol, liseré rouge) ;
+# durcie, le feu s'éteint et l'obsidienne apparaît.
 # Coop : chaque téléphone a sa copie (même classe), qui brûle SON héros.
 class_name MareSerpent
 extends FrappeAuSol
@@ -25,7 +27,6 @@ const FONDU: float = 0.8
 # La boule d'un crachat monte jusqu'à cette hauteur (m) au milieu de son vol.
 const HAUTEUR_VOL: float = 4.0
 
-static var _image_lave: GradientTexture2D = null
 static var _image_obsidienne: GradientTexture2D = null
 
 ## Crachat : la boule part de ce point (vide = pas de boule).
@@ -40,6 +41,7 @@ var bouillonne: bool = false
 var durcie: bool = false
 var temps_avant_brulure: float = 0.0
 var mare: MeshInstance3D = null
+var feu: FeuAuSol = null
 var boule: MeshInstance3D = null
 var bulles: CPUParticles3D = null
 var materiau_mare := StandardMaterial3D.new()
@@ -141,7 +143,9 @@ func durcir() -> void:
 	remove_from_group(GROUPE_FRAPPABLES)
 	EffetPonctuel.creer(SCENE_VAPEUR, get_parent(), global_position, rayon, Color(0.85, 0.85, 0.9))
 	ChiffreDegats.afficher_texte(self, "Durcie !", Color(0.7, 0.75, 0.95))
-	materiau_mare.albedo_texture = _image_d_obsidienne()
+	mare.visible = true
+	if feu != null:
+		feu.s_eteindre(0.4)
 
 
 # La boule du crachat vole en cloche, de la gueule jusqu'au centre du cercle.
@@ -162,7 +166,11 @@ func _frapper() -> void:
 		bulles.emitting = false
 	super()
 	if duree_mare > 0.0:
-		mare.visible = true
+		feu = FeuAuSol.new()
+		feu.hostile = true
+		feu.position.y = 0.025
+		feu.ajouter_un_rond(Vector2.ZERO, rayon)
+		add_child(feu)
 
 
 # Après l'impact : la mare reste, brûle ceux qui marchent dedans, puis s'efface.
@@ -175,10 +183,10 @@ func _pendant_l_effacement(fin: float) -> void:
 	var reste := duree_effacement - depuis
 	var apparition := clampf(depuis / 0.3, 0.0, 1.0)
 	mare.scale = Vector3(lerpf(0.5, 1.0, apparition), 1.0, lerpf(0.5, 1.0, apparition))
-	var opacite := clampf(reste / FONDU, 0.0, 1.0)
-	# La lave palpite doucement (l'obsidienne, non).
-	var palpitation := 0.0 if durcie else 0.08 * sin(depuis * 5.0)
-	materiau_mare.albedo_color.a = (0.9 + palpitation) * opacite
+	if reste < FONDU:
+		materiau_mare.albedo_color.a = 0.9 * clampf(reste / FONDU, 0.0, 1.0)
+		if feu != null and not feu.eteint:
+			feu.s_eteindre(FONDU)
 	if durcie or reste <= FONDU:
 		return
 	temps_avant_brulure -= get_physics_process_delta_time()
@@ -200,11 +208,11 @@ func _bruler() -> void:
 			heros.statuts.appliquer(element.statut, lanceur, element, 1)
 
 
-# La mare : un disque de lave (cachée jusqu'à l'impact).
+# L'obsidienne de la mare durcie (cachée jusque-là).
 func _creer_la_mare() -> void:
 	materiau_mare.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	materiau_mare.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	materiau_mare.albedo_texture = _image_de_lave()
+	materiau_mare.albedo_texture = _image_d_obsidienne()
 	materiau_mare.albedo_color = Color(1.0, 1.0, 1.0, 0.9)
 	var forme := PlaneMesh.new()
 	forme.size = Vector2(rayon * 2.2, rayon * 2.2)
@@ -277,20 +285,6 @@ static func _image_d_obsidienne() -> GradientTexture2D:
 			Color(0.08, 0.06, 0.1, 0.0),
 		]))
 	return _image_obsidienne
-
-
-# L'image de la lave : jaune au centre, orange, un bord de croûte sombre, puis transparent
-# (partagée par toutes les mares).
-static func _image_de_lave() -> GradientTexture2D:
-	if _image_lave == null:
-		_image_lave = _degrade_rond(PackedColorArray([
-			Color(1.0, 0.85, 0.3, 1.0),
-			Color(1.0, 0.45, 0.08, 1.0),
-			Color(0.75, 0.18, 0.04, 1.0),
-			Color(0.18, 0.07, 0.05, 1.0),
-			Color(0.1, 0.05, 0.04, 0.0),
-		]))
-	return _image_lave
 
 
 # Un dégradé rond de 5 couleurs (du centre vers le bord).

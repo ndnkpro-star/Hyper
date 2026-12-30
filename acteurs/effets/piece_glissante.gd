@@ -93,7 +93,7 @@ func _physics_process(delta: float) -> void:
 
 func _toucher() -> void:
 	var lanceur: Ennemi = source if is_instance_valid(source) else null
-	for groupe: StringName in [Ennemi.GROUPE_CIBLES, Ennemi.GROUPE_ALLIES]:
+	for groupe in EsquiveParfaite.GROUPES:
 		for noeud in get_tree().get_nodes_in_group(groupe):
 			var cible := noeud as Node3D
 			if cible == null or cible in touches or not cible.has_method("recevoir_coup"):

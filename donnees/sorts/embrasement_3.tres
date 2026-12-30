@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dorqukya6yhn4" path="res://systemes/effets/element.gd" id="3_element"]
 [ext_resource type="Resource" uid="uid://kkk1v7qrei7d" path="res://donnees/elements/feu.tres" id="4_feu"]
 [ext_resource type="PackedScene" uid="uid://dac8i7c6jpc5l" path="res://acteurs/sorts/embrasement_3.tscn" id="5_effet"]
+[ext_resource type="Resource" uid="uid://nq58lw2g6byx" path="res://donnees/statuts/brulure.tres" id="6_brulure"]
 
 [sub_resource type="Resource" id="Resource_attaque"]
 script = ExtResource("2_attaque")
@@ -19,11 +20,13 @@ couleur = Color(1, 0.42, 0.12, 1)
 [resource]
 script = ExtResource("1_sort")
 nom = "Embrasement"
-description = "Un soleil avale les Brûlures de la salle (50 au plus, 1 PV chacune) et tombe où tu vises : 90 à 900 dégâts sur 1,5 à 5 m, puis le sol brûle."
+description = "Un soleil avale les Brûlures (50 au plus, 1 PV chacune), tombe où tu vises (90 à 900 dégâts, 1,5 à 5 m) et les rend à chaque ennemi touché. Brûlures max + 5."
 couleur = Color(1, 0.42, 0.12, 1)
 icone = "🔥"
 attaque = SubResource("Resource_attaque")
 recharge = 10.0
 scene_effet = ExtResource("5_effet")
+statut_renforce = ExtResource("6_brulure")
+cumuls_max_en_plus = 5
 niveau = 3
-description_amelioration = "Tu formes un soleil qui avale les Brûlures de la salle et tombe où tu vises : 90 à 900 dégâts, et un sol en feu 2 fois plus large."
+description_amelioration = "Un soleil avale les Brûlures de la salle et tombe où tu vises : 90 à 900 dégâts, et il les rend à chaque ennemi touché. Brûlures max + 5."

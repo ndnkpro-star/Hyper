@@ -98,6 +98,8 @@ func _physics_process(delta: float) -> void:
 	# Au-dessus d'un tapis roulant (Horlogerie, étape 461), il est emporté un peu de côté.
 	global_position += SolMouvant.vitesse_sous(global_position) * delta
 	distance_parcourue += pas
+	if groupe_cibles == Ennemi.GROUPE_CIBLES:
+		EsquiveParfaite.quand_un_tir_passe(self)
 	# Trop loin : il disparaît (ou explose, s'il visait un point).
 	var portee := portee_imposee if portee_imposee >= 0.0 else attaque.portee_projectile
 	if distance_parcourue >= portee:
@@ -264,6 +266,8 @@ func _est_une_cible(corps: Node3D) -> bool:
 	if not corps.is_in_group(groupe_cibles) and not allie_vise:
 		return false
 	if corps.has_method("peut_etre_touche") and not corps.call("peut_etre_touche"):
+		if groupe_cibles == Ennemi.GROUPE_CIBLES:
+			EsquiveParfaite.frole(corps)
 		return false
 	return true
 
@@ -318,6 +322,7 @@ func _cibles_possibles() -> Array[Node]:
 	var cibles := get_tree().get_nodes_in_group(groupe_cibles)
 	if groupe_cibles == Ennemi.GROUPE_CIBLES:
 		cibles.append_array(get_tree().get_nodes_in_group(Ennemi.GROUPE_ALLIES))
+		cibles.append_array(get_tree().get_nodes_in_group(EsquiveParfaite.GROUPE))
 	return cibles
 
 

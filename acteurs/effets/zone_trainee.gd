@@ -8,16 +8,13 @@
 # prévenu, elle pâlit puis disparaît) : seule sa forme change.
 # Son repère : X = en travers, Z = le long de la traînée (elle part de 0 vers +Z).
 # À régler AVANT de l'ajouter : « largeur » et « troncons ».
-# Étape 597 : quelques feux de l'atelier brûlent dessus (un tous les ECART_FEUX m, FEUX_PAR_TRAINEE
-# au plus : le Blaster laisse plusieurs traînées à la fois), et la bande reste visible dessous.
+# Étape 615 : le feu la remplit d'un bout à l'autre, avec ses bords droits (FeuAuSol). Avant, cinq
+# petits feux ronds étaient posés sur une bande orange.
 class_name ZoneTrainee
 extends ZoneElement
 
 ## Hauteur (m) de la zone qui touche les ennemis (comme une zone ronde).
 const HAUTEUR: float = 1.6
-## L'écart (m) entre deux feux posés dessus, au moins, et leur nombre au plus.
-const ECART_FEUX: float = 2.0
-const FEUX_PAR_TRAINEE: int = 5
 
 # Réglés par celui qui crée la traînée, avant de l'ajouter.
 var largeur: float = 1.6
@@ -28,7 +25,8 @@ var troncons: PackedVector2Array = PackedVector2Array()
 func _ready() -> void:
 	# super() : ce que fait toute zone (groupe, matériau transparent de la couleur de l'élément).
 	super()
-	forme.mesh = _dessin_de_la_bande()
+	if feu_au_sol == null:
+		forme.mesh = _dessin_de_la_bande()
 	_poser_les_collisions()
 
 
@@ -74,20 +72,11 @@ func _poser_les_collisions() -> void:
 		noeud.position = Vector3(0.0, HAUTEUR * 0.5, (troncon.x + troncon.y) * 0.5)
 
 
-# Des feux répartis tout le long, là où il y a du sol.
-func _poser_les_feux() -> void:
-	var total := 0.0
+# Le feu : un rectangle par morceau de la traînée.
+func _donner_la_forme(feu: FeuAuSol) -> void:
 	for troncon in troncons:
-		total += troncon.y - troncon.x
-	var nombre := clampi(roundi(total / ECART_FEUX), 1, FEUX_PAR_TRAINEE)
-	for i in nombre:
-		var reste := total * (i + 0.5) / nombre
-		for troncon in troncons:
-			var longueur := troncon.y - troncon.x
-			if reste <= longueur:
-				_poser_un_feu(Vector3(0.0, 0.0, troncon.x + reste), rayon())
-				break
-			reste -= longueur
+		feu.ajouter_un_rectangle(
+			Rect2(-largeur * 0.5, troncon.x, largeur, troncon.y - troncon.x))
 
 
 # La moitié de la largeur (une traînée n'a pas de vrai rayon).

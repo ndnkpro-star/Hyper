@@ -1,7 +1,8 @@
 # malus_elementaires.gd
 # Les ennemis sous un MALUS ÉLÉMENTAIRE (étape 598, atelier 3D, livraison du 28/12/2026) : brûlure,
 # foudre, mouillé, « En l'air ». Plus l'ennemi a de charges, plus l'élément couvre son corps ; au
-# maximum, il a l'allure de l'image choisie par la personne.
+# maximum, il a l'allure de l'image choisie par la personne. Étape 614 : à la première charge, il
+# est petit (la moitié) et presque transparent ; sa taille et son opacité montent avec les charges.
 # Un nœud par ennemi : MalusElementaires.poser(ennemi), une fois (Ennemi._ready). Il regarde tout
 # seul ses statuts (ceux de la coop aussi), et se met à la taille de l'ennemi.
 class_name MalusElementaires

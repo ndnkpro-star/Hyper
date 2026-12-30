@@ -78,6 +78,9 @@ static func _etat_de(forme: Node) -> Array:
 	var noeud := forme as Node3D
 	var etat: Array = [noeud.global_transform, noeud.is_visible_in_tree()]
 	var lecteur: AnimationPlayer = null
+	if forme is FeuAuSol:
+		etat.append_array([Color.WHITE, (forme as FeuAuSol).eteint])
+		return etat
 	if forme is ModeleAnime:
 		lecteur = (forme as ModeleAnime).lecteur
 	elif forme is ModeleEffet:
@@ -106,7 +109,7 @@ func _formes(effet: Node) -> Array[Node]:
 	for noeud in candidats:
 		if noeud is ModeleAnime or noeud is ModeleEffet:
 			formes.append(noeud)
-		elif noeud is EauTyphon:
+		elif noeud is EauTyphon or noeud is FeuAuSol:
 			formes.append(noeud)
 		elif noeud is MeshInstance3D and (noeud as MeshInstance3D).mesh is PrimitiveMesh \
 				and not modeles.any(func(modele: Node) -> bool: return modele.is_ancestor_of(noeud)):
@@ -126,6 +129,9 @@ func _decrire(formes: Array[Node]) -> Array:
 			continue
 		if noeud is EauTyphon:
 			description.append(["EauTyphon", {}, {}])
+			continue
+		if noeud is FeuAuSol:
+			description.append(["FeuAuSol", (noeud as FeuAuSol).description(), {}])
 			continue
 		var mesh_instance := noeud as MeshInstance3D
 		var proprietes := {}
@@ -179,6 +185,11 @@ func _description(lieu: String, numero: int, description: Array) -> void:
 			continue
 		if str(donnees[0]) == "EauTyphon":
 			racine.add_child(EauTyphon.new())
+			continue
+		if str(donnees[0]) == "FeuAuSol":
+			var feu := FeuAuSol.refaire(donnees[1] as Dictionary)
+			feu.top_level = true
+			racine.add_child(feu)
 			continue
 		var mesh_instance := MeshInstance3D.new()
 		mesh_instance.top_level = true
@@ -252,6 +263,9 @@ func _positions(lieu: String, numero: int, etat: Array) -> void:
 		elif noeud is EauTyphon:
 			if donnees.size() >= 4:
 				(noeud as EauTyphon).suivre_a_distance(donnees[3] as Array)
+		elif noeud is FeuAuSol:
+			if donnees.size() >= 4:
+				(noeud as FeuAuSol).suivre_a_distance(bool(donnees[3]))
 		elif noeud is MeshInstance3D:
 			var materiau := (noeud as MeshInstance3D).material_override as StandardMaterial3D
 			materiau.albedo_color = donnees[2] as Color

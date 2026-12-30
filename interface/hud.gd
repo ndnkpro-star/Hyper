@@ -655,6 +655,7 @@ func _creer_carte(bonus: Bonus) -> CarteChoix:
 		bonus.categorie().to_upper(), bonus.icone_affichee(), bonus.nom, bonus.description,
 		bonus.couleur, couleur_bis
 	)
+	carte.precieuse = Objet.est_rare(bonus)
 	if not bonus.texte_prerequis().is_empty():
 		carte.ajouter_ligne("✨ Débloqué par : %s" % bonus.texte_prerequis())
 	if bonus is BonusSort and joueur.lanceur_sort.sort != null:

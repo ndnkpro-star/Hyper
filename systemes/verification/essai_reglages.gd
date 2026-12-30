@@ -117,6 +117,11 @@ static func tout(photographe: Node) -> void:
 				await EssaiTaniere.la_taniere(photographe)
 			PhotosRessenti.ecrire_tout()
 			return
+	# « --reglages --lot-30 combat » ou « feux » : le lot du 30/12/2026 (étapes 612 à 619).
+	if mots.has("--lot-30"):
+		await EssaiLot30.tout(photographe)
+		PhotosRessenti.ecrire_tout()
+		return
 	# « --reglages --lotus » : le lot du 25/12/2026 (étapes 551 à 555).
 	if OS.get_cmdline_user_args().has("--lotus"):
 		await EssaiLotus.tout(photographe)

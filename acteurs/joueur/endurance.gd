@@ -4,7 +4,9 @@
 #   (Attaque.energie() ; étape 608 pour les spéciales, étape 609 pour les autres coups), au moment
 #   où il frappe. Un SORT ne coûte rien (étape 608) : il part même en léthargie.
 #   Ce qui ne fait pas de dégâts (Potion, Marque de rappel...) ne coûte rien non plus.
-# - Le Coup de grâce qui achève un ennemi ne coûte rien (étape 610).
+# - Le Coup de grâce qui achève un ennemi ne coûte rien (étape 610) ; la Poursuite lunaire non
+#   plus, et elle rend 80 d'énergie en plus (étape 612).
+# - Une esquive parfaite rend l'énergie de la roulade (étape 617).
 # - Une action est permise tant qu'il reste de l'énergie, même s'il en manque un peu.
 # - À 0, le héros tombe en LÉTHARGIE : plus rien de ce qui coûte de l'énergie n'est possible tant
 #   que la barre n'est pas PLEINE. Elle se remplit alors plus vite : la léthargie dure toujours
@@ -102,7 +104,9 @@ func payer_le_coup(combat: CombatJoueur) -> void:
 			or (speciale and (combat.speciale_gratuite or combat.speciale_rendue)):
 		return
 	if speciale and speciale_offerte:
-		_annoncer_le_remboursement()
+		# (Une énergie gagnée en plus est déjà annoncée.)
+		if combat.attaque_en_cours.energie_gagnee_si_victoire <= 0.0:
+			_annoncer("Énergie rendue")
 		return
 	var avant := energie
 	depenser(cout_du_coup(combat.attaque_en_cours, speciale))
@@ -117,26 +121,29 @@ func commencer_la_speciale() -> void:
 
 
 ## Le héros vient de vaincre un ennemi. Une spéciale réglée ainsi (« Energie Rendue Si Victoire » :
-## le Coup de grâce, étape 610) qui l'a achevé ne coûte rien.
+## le Coup de grâce, la Poursuite lunaire) qui l'a achevé ne coûte rien, et donne peut-être de
+## l'énergie en plus (« Energie Gagnee Si Victoire »).
 func quand_ennemi_vaincu(ennemi: Node3D) -> void:
 	var attaque := joueur.combat.arme.attaque_speciale
 	if speciale_offerte or attaque == null or not attaque.energie_rendue_si_victoire \
 			or not ObjetSoinSpeciale.acheve_par_la_speciale(ennemi):
 		return
 	speciale_offerte = true
-	if prix_de_la_speciale <= 0.0:
+	var gagnee := attaque.energie_gagnee_si_victoire
+	if prix_de_la_speciale + gagnee <= 0.0:
 		return
 	# Coop : la mort de l'ennemi arrive par le réseau, un peu après le coup. Il est déjà payé : on
 	# rend ce qu'il a pris (et la léthargie qu'il a pu causer s'arrête).
-	energie = minf(energie + prix_de_la_speciale, maximum)
-	lethargie = false
-	_annoncer_le_remboursement()
+	energie = minf(energie + prix_de_la_speciale + gagnee, maximum)
+	if prix_de_la_speciale > 0.0 or energie >= maximum:
+		lethargie = false
+	_annoncer("+%d d'énergie" % roundi(gagnee) if gagnee > 0.0 else "Énergie rendue")
 
 
 # (Un peu après le coup : le gros chiffre de ses dégâts passe d'abord, il cacherait le texte.)
-func _annoncer_le_remboursement() -> void:
+func _annoncer(texte: String) -> void:
 	get_tree().create_timer(ATTENTE_DU_TEXTE, false).timeout.connect(func() -> void:
-		ChiffreDegats.afficher_texte(joueur, "Énergie rendue", COULEUR, TAILLE_DU_TEXTE))
+		ChiffreDegats.afficher_texte(joueur, texte, COULEUR, TAILLE_DU_TEXTE))
 
 
 ## Une barre plus grande jusqu'à la fin de la partie (la Pile de Volta) : la place en plus arrive
@@ -144,6 +151,15 @@ func _annoncer_le_remboursement() -> void:
 func agrandir(en_plus: float) -> void:
 	maximum += en_plus
 	energie = minf(energie + en_plus, maximum)
+
+
+## Rend l'énergie d'une action (l'esquive parfaite) : la léthargie qu'elle a pu causer s'arrête.
+func rendre(quantite: float) -> void:
+	if quantite <= 0.0:
+		return
+	energie = minf(energie + quantite, maximum)
+	temps_avant_retour = 0.0
+	lethargie = false
 
 
 ## Une barre pleine, tout de suite (essais et photos).

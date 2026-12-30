@@ -513,9 +513,10 @@ func _debut_attaque_active() -> void:
 
 # Pendant le coup : touche les cibles dans la zone (corps à corps).
 func _toucher_les_cibles() -> void:
-	var touches := attaque_en_cours.trouver_cibles(self, direction_regard(), GROUPE_CIBLES)
 	# Ses coups touchent aussi les alliés du joueur (Buddy).
-	touches.append_array(attaque_en_cours.trouver_cibles(self, direction_regard(), GROUPE_ALLIES))
+	var touches: Array[Node3D] = []
+	for groupe in EsquiveParfaite.GROUPES:
+		touches.append_array(attaque_en_cours.trouver_cibles(self, direction_regard(), groupe))
 	for touche in touches:
 		if touche in cibles_touchees:
 			continue

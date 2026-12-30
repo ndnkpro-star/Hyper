@@ -222,7 +222,7 @@ func _pendant_l_effacement(fin: float) -> void:
 
 # Le héros, où qu'il soit, sauf dans la dernière lumière.
 func _peut_toucher(cible: Node3D, _marge: float = MARGE_CORPS) -> bool:
-	if cible == null or not cible.is_in_group(Ennemi.GROUPE_CIBLES):
+	if cible == null or cible.is_in_group(Ennemi.GROUPE_ALLIES):
 		return false
 	if cible.has_method("peut_etre_touche") and not cible.call("peut_etre_touche"):
 		return false

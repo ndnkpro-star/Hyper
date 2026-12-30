@@ -13,6 +13,7 @@ extends PanelContainer
 ## entre par la gauche ; un cercle fin de cette couleur autour de l'emoji ; un cadre et une lueur
 ## d'or quand elle est choisie. Assez large, tous ses textes sont à droite de l'emoji ; étroite
 ## (plusieurs cartes côte à côte), la description passe dessous (_ranger).
+## Étape 616 : « precieuse » (un objet rare) lui donne une parure d'or (ParurePrecieuse).
 ## Ses textes viennent du thème : CarteCategorie, CarteNom, CarteTexte et CartePrix.
 
 ## Envoyé quand on choisit la carte (jamais quand elle est éteinte).
@@ -79,6 +80,18 @@ var choisissable: bool = true:
 var choisie: bool = false:
 	set(valeur):
 		choisie = valeur
+		_mettre_a_jour_apparence()
+## Vrai : une carte précieuse (un objet rare), avec sa parure d'or animée.
+var precieuse: bool = false:
+	set(valeur):
+		precieuse = valeur
+		_verre.haut = ParurePrecieuse.VERRE_HAUT if valeur else StyleVerre.VERRE_HAUT
+		_verre.bas = ParurePrecieuse.VERRE_BAS if valeur else StyleVerre.VERRE_BAS
+		if valeur:
+			_nom.add_theme_color_override("font_color", ParurePrecieuse.OR_CLAIR)
+		else:
+			_nom.remove_theme_color_override("font_color")
+		set_process(valeur)
 		_mettre_a_jour_apparence()
 var appui_long_actif: bool = false
 ## Couleur principale de la carte (élément, sort...) et 2e couleur (élément combiné).
@@ -151,6 +164,14 @@ func _init() -> void:
 	# Seule la carte reçoit la souris : ce qu'elle contient la laisse passer.
 	for controle: Control in [_boite, _ligne, _cote, _medaillon, _texte, _lignes]:
 		controle.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# (Seule une carte précieuse s'anime sans arrêt.)
+	set_process(false)
+
+
+func _process(_delta: float) -> void:
+	if is_visible_in_tree():
+		queue_redraw()
+		_medaillon.queue_redraw()
 
 
 ## Écrit le contenu de la carte. « icone » : un emoji (vide = pas de médaillon).
@@ -377,6 +398,9 @@ func _notification(what: int) -> void:
 func _draw() -> void:
 	if size.x < 40.0 or size.y < 40.0:
 		return
+	if precieuse:
+		ParurePrecieuse.dessiner(self, size, ARRONDI, couleur, _compacte,
+			Time.get_ticks_msec() / 1000.0)
 	_dessiner_reflet()
 
 
@@ -446,6 +470,8 @@ func _mettre_a_jour_apparence() -> void:
 	# (Éteinte mais sélectionnée à la manette : le cadre d'or montre où l'on est.)
 	if active or (disabled and focus_visible) or (choisie and not disabled):
 		_verre.liserer(StyleVerre.DORE, 3, LUEUR, 18)
+	elif precieuse:
+		_verre.liserer(Color(StyleVerre.DORE, 0.9), 2, ParurePrecieuse.LUEUR, 16)
 	else:
 		_verre.liserer(StyleVerre.LISERE)
 	var teinte := TEINTE_ETEINTE if disabled else Color.WHITE
@@ -491,6 +517,8 @@ func _dessiner_medaillon() -> void:
 	var centre := _medaillon.size / 2.0
 	var rayon := minf(centre.x, centre.y)
 	_medaillon.draw_circle(centre, rayon, Color(StyleVerre.HALO, 0.4), true, -1.0, true)
+	if precieuse:
+		ParurePrecieuse.dessiner_medaillon(_medaillon, centre, rayon, Time.get_ticks_msec() / 1000.0)
 	var cercle := Color.WHITE.lerp(Color(couleur, 1.0), 0.72)
 	_medaillon.draw_arc(centre, rayon - 1.0, 0.0, TAU, 48, cercle, 2.0, true)
 	if couleur_bis.a > 0.0:

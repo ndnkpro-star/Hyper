@@ -7,3 +7,4 @@
 script = ExtResource("2_script")
 duree = 10.0
 intervalle = 1.0
+modele_feu = ""

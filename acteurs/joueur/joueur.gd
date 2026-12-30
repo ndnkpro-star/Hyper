@@ -41,6 +41,8 @@ const COULEUR_OMBRE: Color = Color(0.1, 0.04, 0.18, 0.8)
 const COULEUR_CACHE: Color = Color(0.78, 0.84, 0.95, 0.72)
 ## Après le choix d'une montée de niveau : tant de secondes sans subir de dégâts (étape 249).
 const PROTECTION_APRES_NIVEAU: float = 0.5
+## Après chaque coup reçu : tant de secondes sans subir de dégâts (étape 617).
+const PROTECTION_APRES_COUP: float = 0.5
 # Sur le verglas (étape 253) : la marche rattrape la direction voulue à cette vitesse (m/s par
 # seconde) multipliée par l'adhérence des statuts (Verglas : 0,1).
 const ACCELERATION_GLISSADE: float = 60.0
@@ -72,8 +74,9 @@ var pilote: EffetSort = null
 # Projeté par une attaque de poussée (étape 295) : vol, choc, chute, relevé. null = rien.
 # Pendant tout ce temps, il est intouchable et ne peut rien faire (voir ProjectionJoueur).
 var projection: ProjectionJoueur = null
-# Secondes de protection restantes (aucun dégât, ni coup ni statut), réglées par le HUD après
-# le choix d'une montée de niveau (voir PROTECTION_APRES_NIVEAU).
+# Secondes de protection restantes (aucun dégât, ni coup ni statut) : après chaque coup reçu
+# (PROTECTION_APRES_COUP), et après le choix d'une montée de niveau (réglée par le HUD, voir
+# PROTECTION_APRES_NIVEAU).
 var protection_restante: float = 0.0
 # CLOUÉ sur place (étape 569, le Foo fighter) : plus rien ne le déplace (ni le joystick, ni la
 # roulade, ni un coup, ni un tapis roulant, ni un ennemi) et rien ne le blesse, malus compris.
@@ -535,6 +538,9 @@ func soigner(montant: float, depuis_fontaine: bool = false) -> float:
 # Appelée par une attaque ennemie qui nous touche.
 func recevoir_coup(coup: Coup) -> void:
 	if est_mort or invulnerable or cloue or invincible or protection_restante > 0.0:
+		# Évité d'un cheveu, en pleine roulade : une esquive parfaite (étape 617).
+		if coup.degats > 0.0:
+			EsquiveParfaite.frole(self)
 		return
 	# Héros piloté par un sort, projeté par une poussée (étape 295), ou dans un Sanctuaire
 	# d'Âme sœur (étape 293) : rien.
@@ -563,6 +569,9 @@ func recevoir_coup(coup: Coup) -> void:
 	# Le coup se sent : micro-pause et tremblement de l'écran (voir Ressenti).
 	Ressenti.quand_joueur_touche(coup.degats)
 	coup_recu.emit(coup)
+	# Un court répit après chaque coup (étape 617).
+	if coup.degats > 0.0:
+		protection_restante = maxf(protection_restante, PROTECTION_APRES_COUP)
 	SolMouvant.quand_coup_recu(global_position, coup)
 	var sens := Vector3(coup.direction.x, 0.0, coup.direction.z).normalized()
 	recul = sens * coup.recul

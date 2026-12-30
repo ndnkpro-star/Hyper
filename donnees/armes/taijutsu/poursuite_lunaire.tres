@@ -11,6 +11,8 @@ description = "Téléporté derrière l'ennemi projeté."
 effets = 32
 demande = 4
 degats = 48.0
+energie_rendue_si_victoire = true
+energie_gagnee_si_victoire = 80.0
 recul = 0.0
 portee = 2.0
 angle = 360.0
@@ -27,6 +29,6 @@ scene_technique = ExtResource("3_technique")
 [resource]
 script = ExtResource("1_speciale")
 icone = "🌙"
-description = "Te téléporte derrière le dernier ennemi que tu as projeté (d'abord ceux du combo), l'arrête net et enchaîne un Balayage lunaire × 4 (48)."
+description = "Te téléporte derrière le dernier ennemi projeté, l'arrête net et enchaîne un Balayage lunaire × 4 (48). S'il tue : énergie rendue, + 80."
 attaque = SubResource("Attaque_poursuite")
 recharge = 3.0
