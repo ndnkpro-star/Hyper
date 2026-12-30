@@ -15,7 +15,7 @@ extends PanelContainer
 ## (plusieurs cartes côte à côte), la description passe dessous (_ranger).
 ## Étape 620 : toutes les cartes ont une parure (ParureCarte : cadre fin aux coins creusés, petites
 ## pierres) ; « precieuse » (un objet rare) lui donne celle d'un orfèvre (ParurePrecieuse).
-## « barree » (un objet retiré, chez le Voyageur D.D) : une grosse croix rouge par-dessus.
+## « barree » (un objet retiré, chez le Voyageur D.D) : une grosse croix rouge en travers.
 ## Ses textes viennent du thème : CarteCategorie, CarteNom, CarteTexte et CartePrix.
 
 ## Envoyé quand on choisit la carte (jamais quand elle est éteinte).
@@ -64,6 +64,9 @@ const COULEUR_REFLET: Color = Color(1.0, 0.95, 0.8, 0.09)
 const COULEUR_CROIX: Color = Color(0.93, 0.16, 0.16, 0.95)
 const EPAISSEUR_CROIX: float = 11.0
 const RETRAIT_CROIX: float = 18.0
+## Le cerne noir des textes posés sur la croix.
+const CONTOUR_BARRE: int = 7
+const NOIR_BARRE: Color = Color(0.05, 0.02, 0.03, 0.95)
 ## Teinte d'une carte éteinte (déjà achetée, pas assez d'or).
 const TEINTE_ETEINTE: Color = Color(0.62, 0.6, 0.66)
 
@@ -99,18 +102,26 @@ var precieuse: bool = false:
 			_nom.remove_theme_color_override("font_color")
 		set_process(valeur)
 		_mettre_a_jour_apparence()
-## Vrai : la carte est barrée d'une grosse croix rouge (étape 628), et son texte s'efface un peu.
+## Vrai : la carte est barrée d'une grosse croix rouge (étape 628), juste derrière ses textes, cernés
+## de noir : on lit toujours le nom de l'objet, pour savoir lequel remettre.
 var barree: bool = false:
 	set(valeur):
 		barree = valeur
-		_boite.modulate.a = 0.55 if valeur else 1.0
 		if valeur and _croix == null:
 			_croix = Control.new()
 			_croix.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			_croix.draw.connect(_dessiner_la_croix)
 			add_child(_croix)
+			move_child(_croix, _boite.get_index())
 		if _croix != null:
 			_croix.visible = valeur
+		for etiquette: Control in [_categorie, _nom, _texte]:
+			if valeur:
+				etiquette.add_theme_constant_override("outline_size", CONTOUR_BARRE)
+				etiquette.add_theme_color_override("font_outline_color", NOIR_BARRE)
+			else:
+				etiquette.remove_theme_constant_override("outline_size")
+				etiquette.remove_theme_color_override("font_outline_color")
 		_mettre_a_jour_apparence()
 var appui_long_actif: bool = false
 ## Couleur principale de la carte (élément, sort...) et 2e couleur (élément combiné).
