@@ -99,6 +99,7 @@ func ouvrir() -> void:
 
 func fermer() -> void:
 	visible = false
+	_vider_la_liste()
 	# À la fin de l'image : la touche utilisée pour fermer ne déclenche rien d'autre.
 	get_tree().set_deferred("paused", false)
 
@@ -124,6 +125,9 @@ func _adapter_a_l_ecran() -> void:
 # Appelée avec call_deferred : on ne supprime pas une carte (ou un onglet) au moment même où
 # elle signale qu'on vient de la choisir.
 func _rafraichir(message: String, animer := false, a_feter: Resource = null) -> void:
+	# Fermé entre-temps : rien à écrire.
+	if not visible:
+		return
 	texte_essence.text = "💎 Ton Essence : %d" % Progression.essence()
 	if section_choisie.is_empty():
 		section_choisie = _section_de_depart()
@@ -170,13 +174,19 @@ func _remplir_sous_onglets() -> void:
 		sous_onglets.add_child(bouton)
 
 
+# Enlève toutes les cartes. Aussi à la fermeture (étape 634) : cachées, elles gardaient leur place
+# en mémoire jusqu'à la prochaine visite.
+func _vider_la_liste() -> void:
+	for enfant in liste.get_children():
+		liste.remove_child(enfant)
+		enfant.queue_free()
+
+
 # Les cartes de l'onglet et du sous-onglet choisis, groupées (à débloquer, exploits à
 # réussir, déjà débloquées ; dans « À acheter » : par sorte), chaque groupe sous son titre.
 # Renvoie la carte à fêter (ou null).
 func _remplir_liste(animer: bool, a_feter: Resource) -> CarteChoix:
-	for enfant in liste.get_children():
-		liste.remove_child(enfant)
-		enfant.queue_free()
+	_vider_la_liste()
 	var deblocages := _deblocages_affiches()
 	var carte_a_feter: CarteChoix = null
 	var groupe_actuel := ""

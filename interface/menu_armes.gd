@@ -100,6 +100,7 @@ func ouvrir() -> void:
 
 func fermer() -> void:
 	visible = false
+	_vider_la_liste()
 	# À la fin de l'image : la touche utilisée pour fermer ne déclenche rien d'autre.
 	get_tree().set_deferred("paused", false)
 
@@ -339,13 +340,22 @@ func _actualiser() -> void:
 			_marquer_un_sort(carte, contenu as Sort, sort)
 
 
-# Refait la liste. Elle est appelée avec call_deferred : on ne supprime pas un bouton au moment
-# même où il signale qu'on vient de le toucher.
-func _remplir_la_liste() -> void:
+# Enlève toutes les cartes. Aussi à la fermeture (étape 634) : cachées, elles gardaient leur place
+# en mémoire jusqu'à la prochaine visite.
+func _vider_la_liste() -> void:
 	for ancienne in liste.get_children():
 		liste.remove_child(ancienne)
 		ancienne.queue_free()
 	cartes.clear()
+
+
+# Refait la liste. Elle est appelée avec call_deferred : on ne supprime pas un bouton au moment
+# même où il signale qu'on vient de le toucher.
+func _remplir_la_liste() -> void:
+	_vider_la_liste()
+	# Fermé entre-temps : rien à écrire.
+	if not visible:
+		return
 	liste.set_meta(&"arme", arme)
 	defilement.scroll_vertical = 0
 	if sets_ouverts:

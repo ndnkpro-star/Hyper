@@ -67,6 +67,9 @@ const RETRAIT_CROIX: float = 18.0
 ## Le cerne noir des textes posés sur la croix.
 const CONTOUR_BARRE: int = 7
 const NOIR_BARRE: Color = Color(0.05, 0.02, 0.03, 0.95)
+## La largeur d'un texte avant que la carte soit rangée à l'écran (pixels). Sans elle, il serait
+## coupé lettre par lettre en attendant : beaucoup de mémoire pour rien (étape 634).
+const LARGEUR_DE_DEPART: float = 300.0
 ## Teinte d'une carte éteinte (déjà achetée, pas assez d'or).
 const TEINTE_ETEINTE: Color = Color(0.62, 0.6, 0.66)
 
@@ -193,6 +196,8 @@ func _init() -> void:
 	_cote.add_child(_texte)
 	_lignes.add_theme_constant_override("separation", 2)
 	_cote.add_child(_lignes)
+	for texte: Control in [_categorie, _nom, _texte]:
+		texte.size.x = LARGEUR_DE_DEPART
 	# Seule la carte reçoit la souris : ce qu'elle contient la laisse passer.
 	for controle: Control in [_boite, _ligne, _cote, _medaillon, _texte, _lignes]:
 		controle.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -235,6 +240,7 @@ func ajouter_ligne(texte: String, variation: StringName = &"Explication") -> voi
 	var etiquette := Label.new()
 	etiquette.theme_type_variation = variation
 	etiquette.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	etiquette.size.x = LARGEUR_DE_DEPART
 	etiquette.text = texte
 	_lignes.add_child(etiquette)
 

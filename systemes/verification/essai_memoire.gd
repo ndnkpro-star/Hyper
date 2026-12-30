@@ -90,10 +90,12 @@ func _detailler_le_hub() -> void:
 	liste.montrer_les_objets(objets)
 	await _images(IMAGES)
 	_place("la liste du Voyageur (%d objets)" % objets.size())
+	liste._fermer(null)
+	await _images(IMAGES)
+	_place("fermée")
 	liste.queue_free()
 	get_tree().paused = false
 	await _images(IMAGES)
-	_place("fermée")
 	print("LETTRES ", Lettres.decrire())
 	Jeu.aller_au_hub()
 	await _images(IMAGES * 4)

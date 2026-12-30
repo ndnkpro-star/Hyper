@@ -319,6 +319,19 @@ func _fermer(pris: Bonus) -> void:
 	if a_mis_en_pause and not visible:
 		a_mis_en_pause = false
 		get_tree().set_deferred("paused", false)
+	_vider.call_deferred()
+
+
+# Fermée, la liste ne garde pas ses cartes (étape 634) : cachées, elles gardaient leur place en
+# mémoire. (Sauf si elle vient d'être rouverte.)
+func _vider() -> void:
+	if visible:
+		return
+	carte_choisie = null
+	for boite: Node in [_liste, _pastilles]:
+		for enfant in boite.get_children():
+			boite.remove_child(enfant)
+			enfant.queue_free()
 
 
 # Le focus (clavier, manette) : sur la 1re carte (sinon sur « Plus tard »).
