@@ -173,6 +173,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `Coequipier`). Tout nouveau « le héros peut-il agir / rouler / lancer / être touché ? » doit tester
   `joueur.projection`. Essai : meta `ProjectionJoueur.META_ESSAI` (bouton « Poussée » du menu des outils).
   `_etre_blesse` transmet `poussee` (coup reçu par la doublure du serveur).
+  Étape 633 : `Attaque.poussee_au_sol` (→ `Coup.poussee_au_sol`) = le héros ROULE au sol au lieu de rester debout (phases ROULE / SE_RELEVE / ROULE_LOIN) : à
+  cocher pour toute grosse charge ; animations `modeles/animations/projections.glb`, poussière `PoussiereProjection`. Essai : `-- --photos --reglages --projete`.
   Ennemis « protégés » (étape 297, règles dans DESIGN.md) : Porte-dalle = `PorteDalle extends Ennemi`
   (`acteurs/ennemis/porte_dalle.gd`, `dalle` EN_MAIN / PLANTEE / SANS ; `recevoir_coup` ne laisse passer que
   `Coup.partie` CHARGEE ou SPECIALE, qui casse la dalle) ; statut `groggy.tres` (immobilise, tag `groggy` : PAS
@@ -1388,8 +1390,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   `essai_web.yml`) : lignes « CARTE » du journal (images, formes, tampons, mémoire du moteur après chaque lieu). Règles (étape 544) : tout nouveau
   `Sky` a `radiance_size = 1` ; ombre du soleil et finesse de l'écran selon la qualité (`Options.OMBRES`, `Options.NETTETE` →
   `PageWeb.limiter_la_nettete()`, un nombre ENTIER) ; après avoir refait `emoji.ttf`, lancer `outils/polices/alleger_emojis.py` ; pas de nouvelle taille
-  d'écriture sans besoin (chaque taille garde ses propres images de lettres). `project.godot` (étape 545) : `gl_compatibility/item_buffer_size` 2048
-  (dessin des menus : 21 réserves de 2 Mo avec la valeur de Godot) et limites de Jolt réduites (réserve de calcul de la physique).
+  d'écriture sans besoin (chaque taille garde ses propres images de lettres). `project.godot` (étape 545) : `gl_compatibility/item_buffer_size` 1024
+  (dessin des menus : 21 réserves de 2 Mo avec la valeur de Godot, de 128 Ko depuis l'étape 634) et limites de Jolt réduites (réserve de calcul de la physique).
 - Coupures de l'image sur iPhone (étape 550, 25/12/2026) :
   RÈGLE : ne JAMAIS relire la mémoire de la puce graphique pendant le jeu (sur le web, tout le jeu attend, et Safari finit par couper l'image) :
   pas de `bake_mesh_from_current_skeleton_pose()`, `Mesh.surface_get_arrays()`, `get_image()`, `ArrayMesh.create_from` ou `SurfaceTool.create_from` sur
@@ -1527,7 +1529,8 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   CARTES : `ParureCarte` = toutes les cartes, `ParurePrecieuse` = les rares ; `CarteChoix.barree` = grosse croix rouge.
   `RafaleTenue` (nœud `Joueur.rafale`) : `est_plante()` = plus aucun recul ni poussée ; `renforcer(coup)`. Tout nouveau « peut-il être déplacé ? » le teste, comme `Joueur.cloue`.
   `BarreBreak.entamer(part)` = vider une part de la barre sans coup. `Projectile.bute_par_le_milieu` = un tir très large ne bute que par son milieu (il longe les murs).
-  FLAQUE : `MorsureFlaque` (`degats_morsure`, `intervalle_morsure` de `Resurgence`) ; `EffetSort.voile_du_heros()` = couleur du héros pendant un sort. Commande : `docs/ANIMATIONS_MORSURE.md`.
+  FLAQUE : `MorsureFlaque` (`degats_morsure`, `intervalle_morsure` de `Resurgence`) = les règles, `GueuleFlaque` (étape 632) = le dessin : la flaque elle-même saute
+  et mord ; `EffetSort.voile_du_heros()` = couleur du héros pendant un sort.
   SCÈNES DES COMBINAISONS : décor d'une fiche = `SceneCombinaison.pieces` (`PieceDeScene` : fichier de l'atelier, moment, place, cercle, `ouverture` = arc vide côté caméra,
   `teinte`), monté par `DecorCombinaison` ; caméra = `zoom`, `descente`, `biais` ; scènes en même temps = une file (groupe `GROUPE_FILE`).
   MÉMOIRE DU JEU SUR LE WEB : `gardien.html` réserve `RESERVE` Mo au lancement (200 : ce que deux tours des 7 mondes demandent, étape 631 ; `hyper_reserve` dans la page : « non » = ce téléphone a refusé, plus jamais essayé). Si l'essai
@@ -1543,7 +1546,13 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   brouillons ; seulement avec NOTRE MOTEUR : `outils/moteur/` (`reglages.txt` = ce qu'on garde de Godot, `moins_de_memoire.patch`), fabriqué par `moteur_web.yml` (gardé en
   réserve tant que ce dossier ne change pas), mis à la place de celui de Godot à chaque export web ; s'il manque, celui de Godot sert (ligne d'avertissement). Une fonction de Godot
   absente sur le web seulement = un module retiré dans `reglages.txt`. Nouvelle version de Godot : adapter le patch, puis relancer les essais.
-  Mesurer : workflow `essai_moteur.yml` (à la main) : `quoi` = `["chrome"]` (lignes « PLACE », « GRANDIT », « CARTE » ; `jeu` = `--essai-memoire --tours 2`, ou `--detail`
+  LES LETTRES (étape 634) : Godot garde un dessin de chaque lettre par police, par TAILLE et par contour, dans la mémoire du jeu ET sur la puce, sans jamais les
+  rendre. Donc : reprendre une taille déjà utilisée ; pas de taille au-dessus de 64 (agrandir par `pixel_size` ou `scale`) ; emojis = un seul dessin pour toutes
+  les tailles (`Ecran.TAILLE_EMOJIS`, jamais plus de 32) ; `Lettres.rendre()` (`systemes/visuel/lettres.gd`) à chaque changement de lieu.
+  UN GRAND MENU rend ses cartes en se fermant (`_vider_la_liste()`) et les refait à l'ouverture ; `CarteChoix.LARGEUR_DE_DEPART` = largeur
+  donnée aux textes d'une carte avant leur texte. Lexique : `FicheLexique` n'écrit que les fiches à l'écran. Un `.glb` d'animations seules s'importe en
+  `animation_library`. `project.godot` : réserve de Jolt 4 Mo, 2048 contacts (aucun corps qui roule librement dans le jeu : à revoir si on en ajoute).
+  Mesurer : workflow `essai_moteur.yml` (à la main) : `quoi` = `["chrome"]` (lignes « PLACE », « GRANDIT », « CARTE », « LETTRES » ; `jeu` = `--essai-memoire --tours 2`, ou `--detail`
   = les grands menus) ou `["tas"]` (lignes « TAS » : la mémoire famille par famille) ; vrai Safari : `essai_safari.yml`, lignes « EMPREINTE ».
 - **ABANDONNÉ (la personne, 25/12/2026) : les idées de nouveaux combos** (spéciale au milieu du combo, « le combo se souvient »...) : ne plus les
   proposer. `docs/IDEES_COUPS.md` ne garde que les mesures.

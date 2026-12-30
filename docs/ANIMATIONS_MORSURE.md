@@ -1,5 +1,9 @@
 # Commande pour l'atelier 3D : la morsure de la flaque (30/12/2026)
 
+> **LIVRÉE ET INTÉGRÉE le 30/12/2026 (étape 632), autrement que commandée** : la personne a choisi avec l'atelier l'idée « la goutte ». C'est la flaque elle-même qui
+> devient une gueule (`modeles/effets/sorts/flaque_mord.glb`, bougée par `acteurs/sorts/gueule_flaque.gd`) ; le héros ne sort plus de l'eau. Ni l'animation
+> `Flaque_Morsure` ni la gueule d'eau de la partie 2 ne sont donc à faire. Ce qui suit est gardé pour mémoire.
+
 Sort d'eau **Résurgence**, niveaux 2 et 3 : le héros est changé en flaque et glisse sous les ennemis. Quand il passe sous l'un d'eux, il **bondit hors de l'eau et
 le mord**, puis replonge. Le jeu marche déjà sans cette commande : il joue un geste du Taijutsu (`Taijutsu_Charge_Tigre`) à la place.
 - **Partie 1, l'animation du héros** : le jeu l'attend déjà sous ce nom ; une fois livrée, dis-le à la conversation du jeu, qui la branche.

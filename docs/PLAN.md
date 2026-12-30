@@ -464,8 +464,10 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   mémoire du jeu réservée au lancement (page qui se relançait).
 - [x] **Étape 631 (30/12/2026)** : la page que l'iPhone fermait : le Lexique écrit seulement quand on l'ouvre, notre propre moteur pour le web, les modèles des anciens
   mondes lâchés ; règles et essais dans `CLAUDE.md` (« Mémoire du jeu sur le téléphone »).
+- [x] **Étapes 632 et 633 (30/12/2026)** : livraisons de l'atelier : la flaque qui mord (Résurgence) et le héros projeté (debout ou roulé au sol, poussière).
+- [x] **Étape 634 (30/12/2026)** : stabilité (4 tours des 7 mondes sans fuite) et mémoire : Lexique écrit au fil de la lecture, menus vidés quand on les ferme, un
+  seul dessin par emoji, lettres rendues entre deux lieux, réserve de la physique, pages des grandes lettres. Ce qui reste possible : `docs/PEAUFINAGE.md`.
 - [ ] **Valseuse de givre** : une façon de l'affaiblir, comme l'Écho des Ruines (10 idées dans `docs/IDEES_BOSS.md`, « Le faux pas » refusé ; la personne choisit).
-- [ ] **Morsure de la flaque** : l'animation `Flaque_Morsure`, à l'atelier 3D (`docs/ANIMATIONS_MORSURE.md`).
 - [ ] **Deux salles d'événement de plus** (demande du 28/12/2026) : idées dans `docs/IDEES_SALLES.md`, la personne choisit.
 - [ ] **Deux demandes que la personne est en train d'écrire** (28/12/2026) : un **objet actif** (« toutes les 25 secondes », « au-dessus de 100 PV ») et un
   changement pour **Buddy**. Attendre la suite avant de commencer.

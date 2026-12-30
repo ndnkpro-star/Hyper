@@ -198,3 +198,12 @@ Tout est fait dans l'atelier.
 - `effets/sorts/court_circuit.glb` : les anneaux de runes (`Court_circuit`, 0,80 s), joués par `acteurs/effets/sorts/court_circuit.tscn`.
 - `animations/echo_ruines.glb` : le geste `Echo_Court_circuit` du boss (squelette « Rig » de KayKit).
 - `decors/decor_glacier.glb` relivré (34 pièces) : + 10 plaques de sol `sol_taniere_*` (4 × 4 m, dessus à 1,5 cm au plus) et 13 restes `reste_*`.
+
+## Livraisons de l'atelier du 30/12/2026 (étapes 632 et 633)
+Tout est fait dans l'atelier.
+- `effets/sorts/flaque_mord.glb` : la flaque de Résurgence qui mord. Sept formes sans animation : c'est `acteurs/sorts/gueule_flaque.gd` qui les bouge
+  (goutte, mâchoire ouverte, claquement, retour en flaque).
+- `animations/projections.glb` : `Projete_Debout` (0,7 s), `Projete_Roule` et `Projete_Roule_Loin` (le héros roule, puis se relève), cités par les fiches du héros.
+- `effets/sorts/poussiere_projection.glb` : la poussière d'une projection (`acteurs/effets/poussiere_projection.gd`).
+- **Fichiers d'animations seules** (`animations/*.glb`) : importés en « bibliothèque d'animations » (`importer="animation_library"` dans leur `.import`) depuis
+  l'étape 634 : le jeu ne garde plus leur modèle. À faire aussi pour tout nouveau fichier d'animations.
