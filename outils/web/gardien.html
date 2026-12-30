@@ -120,12 +120,12 @@
 	}
 	window.requestAnimationFrame(chaque_image);
 	// La mémoire du jeu lui-même (étape 625) : quand elle grossit, c'est noté (elle ne rétrécit jamais).
-	// Elle grossissait par bonds, le dernier (286 -> 343 Mo) EN PLEINE PARTIE : c'est à ce moment-là que
-	// Safari, sur iPhone, ferme la page et la rouvre sans rien dire. On réserve donc tout de suite la
-	// taille dont le jeu a besoin, avant qu'il démarre : elle ne bouge plus ensuite (une place réservée
+	// Elle grossissait par bonds, le dernier EN PLEINE PARTIE : c'est à ce moment-là que Safari, sur
+	// iPhone, ferme la page et la rouvre sans rien dire. On réserve donc tout de suite la taille dont le
+	// jeu a besoin (199 Mo après deux tours des 7 mondes, étape 631 ; c'était 412 avant), avant qu'il démarre : elle ne bouge plus ensuite (une place réservée
 	// mais vide ne coûte rien). Si un téléphone ne le supporte pas (la page ne va pas jusqu'au hub), on
 	// ne réserve plus rien sur ce téléphone.
-	var RESERVE = 344; // Mo
+	var RESERVE = 200; // Mo
 	var CLE_RESERVE = "hyper_reserve"; // "essai" : pas encore arrivé au hub ; "oui" ; "non".
 	var memoire = { objet: null, octets: 0, histoire: [] };
 	function reserver() {

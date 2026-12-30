@@ -80,7 +80,9 @@ function verifier(quoi, juste, detail) {
 	verifier("les fichiers du jeu se chargent", await page.evaluate("__charge") === "200,200");
 	const taille = p => p.evaluate("__memoire.buffer.byteLength / 1048576");
 	const reserve = p => p.evaluate("localStorage.getItem('hyper_reserve')");
-	verifier("la mémoire est réservée dès le départ", await taille(page) === 344, await taille(page) + " Mo");
+	// (La taille voulue est lue dans la page : c'est elle qui décide.)
+	const voulue = Number(fs.readFileSync(path.join(__dirname, "gardien.html"), "utf8").match(/var RESERVE = (\d+);/)[1]);
+	verifier("la mémoire est réservée dès le départ", await taille(page) === voulue, await taille(page) + " Mo");
 	await page.waitForTimeout(800);
 	verifier("arrivé au jeu : le téléphone la supporte", await reserve(page) === '"oui"', await reserve(page));
 	// Un téléphone qui a fermé la page pendant le chargement : on ne réserve plus.

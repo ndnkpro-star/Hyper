@@ -8781,7 +8781,14 @@ Maîtrise élémentaire. Les textes comme « Brûlure 4/10 » restent au-dessus 
 - En changeant de monde, le jeu lâche les modèles et les décors de l'ancien.
 - Le rapport d'erreur dit maintenant si la page était devant toi ou cachée, et combien de mémoire sert vraiment.
 
-**Les chiffres** : au hub, le jeu occupe 83 Mo au lieu de 210 (même essai, dans Chrome). Une partie complète et le vrai Safari : mesures en cours.
+**Les chiffres** (même essai avant et après, dans Chrome : le hub, tous les sorts, les 7 mondes et leurs boss, deux fois de suite)
+
+| | Avant | Après |
+|---|---|---|
+| Le jeu, au hub (avant et après la correction du Lexique seule) | 210 Mo | 83 Mo |
+| Mémoire prise par le jeu à la fin | 412 Mo | 199 Mo |
+| Images et formes 3D à la fin | 109 Mo | 72 Mo |
+| Entre la fin du 1er et du 2e tour | + 7 Mo | moins de 1 Mo |
 
 **Notions apprises**
 - **Mesurer morceau par morceau** : la première idée (les brouillons) était bonne, mais ce n'était pas le plus gros. En ouvrant les menus un par un pendant la mesure, on a vu 77 Mo

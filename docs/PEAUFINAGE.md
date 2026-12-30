@@ -676,6 +676,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
     `donnees/decors/glacier.tres`.)
   - **Images de chargement** : celle du Loup-garou montre encore l'ancien sol du Glacier. **Gardée comme elle est pour l'instant** (la personne, 28/12/2026).
   - **Chapeau de l'Écho** : vu du téléphone, il cache presque tout son geste de court-circuit ; on voit surtout le cambré du début.
+- **Notre moteur** (étape 631) : fabriqué pour Godot 4.7.2 ; à chaque nouvelle version de Godot, adapter `outils/moteur/moins_de_memoire.patch` et relancer les essais.
 - **Lot du 30/12/2026, 2e partie (étapes 620 à 630)**, à régler en jouant :
   - **Rafale tenue** : + 20 % par seconde sans limite ; l'énergie l'arrête vers 17 s (× 4,4). Avec une Pile de Volta et beaucoup de Vigueur : trop fort contre un boss ?
   - **Morsure au niveau 3** : 40 dégâts toutes les 0,5 s à tous les ennemis au-dessus (choix de Claude ; la demande donnait 20 pour le niveau 2).
@@ -688,12 +689,11 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   - **Répit de 0,5 s** : il divise à peu près par 2 les dégâts des attaques en rafale (rayon de M le Maudit : un coup toutes les 0,25 s). À compenser, ou très bien ainsi ?
   - **Poursuite lunaire** : 80 d'énergie en plus par ennemi achevé, toutes les 3 s : l'énergie compte-t-elle encore au Taijutsu ?
   - **Embrasement 3** : le soleil rend jusqu'à 15 Brûlures à chaque ennemi : trop fort avec les cartes de brûlure (Combustion, Fournaise) ?
-- **Poids de la page web (étape 625, mesuré le 30/12/2026 dans le vrai Safari d'un Mac)** : environ 830 Mo après
-  une minute, puis 1 050 à 1 070 Mo après une dizaine de minutes, et cela ne monte plus ensuite. Dedans : 650 Mo pour la
-  mémoire du jeu, son code et ses fichiers ; 265 à 300 Mo pour les images et les formes 3D ; 55 Mo pour le code
-  traduit par Safari. Pas de fuite des objets graphiques en 30 minutes. À alléger si la page est encore relancée par un
-  iPhone (charger seulement les modèles du monde en cours, images plus petites, ou une vraie application).
-  Mesurer : workflow `essai_safari.yml`, lignes « EMPREINTE » (l'iPhone simulé ne sert à rien : son outil graphique plante).
+- **Poids de la page web (étapes 625 et 631)** : la mémoire du jeu est passée de 412 à 199 Mo après deux tours des 7 mondes (Chrome), et ne monte plus d'un tour à l'autre.
+  @@SAFARI@@
+  Si l'iPhone ferme encore la page : envoyer le rapport (Pause > Options > Image > Copier le rapport), qui dit maintenant si la page était devant ou cachée. Pistes qui restent, de la
+  plus sûre à la plus grosse : le fichier du jeu gardé en mémoire (37 Mo), les lettres (17 Mo d'images), le Lexique par morceaux (48 Mo pendant qu'on le lit), une vraie application.
+  Mesurer : `CLAUDE.md`, « Mémoire du jeu sur le téléphone ».
 - **À surveiller** : le 30/12/2026, un essai automatique (pas une vraie partie) est resté arrêté en entrant dans le monde 3,
   juste après le Frère de sang. Pas retrouvé en 36 salles et 7 changements de monde ; cause inconnue, sans doute un menu de cartes resté
   ouvert. L'essai écrit maintenant « COMBAT RETENU » avec ce qui le bloque.
