@@ -23,6 +23,11 @@ C. **Mise en ligne plus rapide** : les deux vérifications sur deux machines en 
 D. **Outils de Claude rangés dans `outils/`** : une commande pour envoyer, attendre, lire les erreurs et préparer la planche de photos ; une autre pour la fin d'une demande (mise à jour,
    Lexique, journal).
 E. **Une carte du jeu** : pour chaque chose (sort, coup, boss, écran), les fichiers qui la font. Fabriquée par un script, donc toujours juste.
+
+**Mesuré le 30/12/2026** (construction 52818424259, sans compter une panne de GitHub de 4 heures) : la mise en ligne prend 5 min 49 s, contre 12 min 57 s le matin même. Les 4 vérifications
+vont au bout, avec 890 lignes « VERIF » (860 avant) : rien n'a été retiré.
+F. **Les noms qui n'existent pas** (ajouté le 30/12/2026) : `verif.py` cherche aussi, en une seconde, les types, fonctions et variables inconnus (`noms.py`). Une faute de ce genre a coûté
+   un aller-retour sur GitHub pour l'essai de la Valseuse ; elle se voit maintenant avant l'envoi.
 Refusé d'avance, car cela toucherait à la qualité : moins de vérifications, moins de photos des nouveautés, un modèle de Claude moins fort.
 
 ## Les idées, de la plus utile à la moins utile

@@ -23,6 +23,8 @@ paths:
 - UNE COMMANDE POUR TOUT (étape 635, `outils/claude/github.py`, à lancer en arrière-plan) : `publier "message"` (carte, vérification, commit, envoi, attente de la version
   web, soucis), `envoyer "message"` (sans attendre ; `[skip ci]` tout seul si rien que des documents), `essai <nom> "--monde 0 --reglages --mon-essai"` (lance la séance de
   photos, écrit les lignes « ESSAI », range les photos et fait les planches), `web` / `lire` (relire). Envoyer AVANT de lancer un essai : GitHub joue ce qui est sur `main`.
+- Noms inconnus : `verif.py` appelle `noms.py` (types, fonctions, variables de nos classes). « KO nom inconnu » : soit une faute, soit un nom de Godot jamais utilisé avant ; dans ce
+  cas, après l'avoir vérifié, `python3 outils/claude/noms.py --accepter` l'ajoute à `noms_godot.txt`. `Partie` n'est PAS un type (`partie.gd` n'a pas de `class_name`) : écrire `Node`.
 - Un nouvel essai = un script `systemes/verification/essai_<sujet>.gd` (`static func tout(photographe)`) + son option dans `EssaiReglages.tout()`. Outils du photographe : `_images(n)`,
   `_placer_le_heros(depart, vers)`, `_poser(nom, place, delai)`, `_frapper(coup)`, `PhotosRessenti._suivre(photographe, nom, images)`, `EssaiNouveautes._place(photographe, arme)`.
 - La version web vérifie le jeu sur 4 machines à la fois (étape 635) : le projet et le jeu exporté, chacun en 2 moitiés (`--verifier-decor --moitie 1` / `2`). Un nouvel essai
