@@ -329,3 +329,14 @@ func _donner_le_focus() -> void:
 			cible = groupe.get_child(0) as Control
 			break
 	cible.grab_focus.call_deferred(Ecran.tactile)
+	_remonter_en_haut()
+
+
+# Quand la 1re carte reçoit le focus, les cartes n'ont pas encore leur vraie taille : la liste
+# descendait pour « bien la montrer », et s'ouvrait au milieu (étape 628). On la remonte ensuite.
+func _remonter_en_haut() -> void:
+	for i in 3:
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+	_defilement.scroll_vertical = 0

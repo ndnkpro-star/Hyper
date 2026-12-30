@@ -1434,7 +1434,7 @@ resume = "• Toutes les cartes ont leur parure : cadre fin et petites pierres �
 • Coucou : caché, il est protégé par un bouclier (une attaque chargée ou une spéciale le brise)
 • Vigueur : + 5 d'énergie maximum
 • Effets d'élément sur les projectiles 2 fois plus petits
-• Voyageur D.D : une grosse croix rouge sur les objets retirés
+• Voyageur D.D : une grosse croix rouge sur les objets retirés ; sa liste et celle du coffre de Midas s'ouvrent bien en haut
 • Le jeu réserve sa mémoire dès le lancement pour ne plus être relancé en pleine partie ; si ça arrive quand même, la page te le dit"
 
 [resource]

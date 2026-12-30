@@ -274,6 +274,8 @@ static func _le_voyageur(photographe: Node) -> void:
 		if contenu != null:
 			Progression.donnees.set_value("collection", contenu.resource_path, true)
 		objets.append(bonus)
+	# (Dans l'ordre de la liste, pour que les cartes barrées soient en haut.)
+	objets.sort_custom(Objet.avant)
 	ObjetsRetires.tout_remettre()
 	ObjetsRetires.basculer(objets[0])
 	ObjetsRetires.basculer(objets[2])
