@@ -138,10 +138,12 @@ jobs:
         run: |
           M=$(ls -S godot/bin/godot* | head -1)
           ls -la build/web
-          timeout 60 $M --headless --main-pack build/web/index.pck -- --essai-memoire --hub 2>&1 | head -40 || true
+          # Le jeu à côté du moteur, sous son nom : cette version de Godot refuse « --main-pack ».
+          cp build/web/index.pck "$M.pck"
+          cp build/web/index.pck "${M%.*}.pck"
           for lieu in "--hub" "--tours 1"; do
             echo "TAS ===== $lieu"
-            timeout 1500 heaptrack -o tas $M --headless --main-pack build/web/index.pck -- --essai-memoire $lieu > sortie.txt 2>&1 || true
+            timeout 1500 heaptrack -o tas $M --headless -- --essai-memoire $lieu > sortie.txt 2>&1 || true
             grep -a "PLACE\|SCRIPT ERROR\|heaptrack stats" sortie.txt | head -60
             head -12 sortie.txt; tail -4 sortie.txt
             F=$(ls tas*.zst tas*.gz 2>/dev/null | head -1)

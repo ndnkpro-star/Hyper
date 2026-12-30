@@ -6,12 +6,13 @@
 # ouvre le menu Pause, revient au hub... et recommence : la page note, à chaque ligne « MEMOIRE »,
 # ce que la carte graphique garde. Un nombre qui monte à chaque tour = une fuite.
 # « --hub » : le hub seulement ; « --monde N » : seulement ce monde ; « --tours N » : le nombre de
-# tours (2 sinon) ; « --detail » : au hub, ce que coûte et ce que rend chaque morceau (étape 631).
+# tours (2 sinon) ; « --detail » : les grands menus du hub, ouverts puis fermés (étape 631).
 extends Node
 
 const ScriptPartie := preload("res://niveaux/partie.gd")
 const SORTS: CatalogueSorts = preload("res://donnees/sorts/catalogue.tres")
 const BUDDY: Bonus = preload("res://donnees/bonus/buddy.tres")
+const TRESORS: CatalogueBonus = preload("res://donnees/bonus/catalogue_tresor.tres")
 ## Au bout de tant de secondes, on s'arrête quoi qu'il arrive.
 const DUREE_MAX: float = 1500.0
 ## Images laissées à chaque lieu avant de le mesurer (le dessin est lent sans carte graphique).
@@ -61,42 +62,47 @@ func _essayer() -> void:
 	_finir()
 
 
-# D'où vient la place prise au hub et rendue seulement en ouvrant le menu Pause ?
+# Ce que coûtent les grands menus, ouverts puis fermés, et le hub refait (étape 631).
 func _detailler_le_hub() -> void:
 	var hub := get_tree().current_scene
-	await _images(60)
-	_place("le hub, un peu plus tard")
-	get_tree().paused = true
-	await _images(10)
-	_place("jeu arrêté, sans menu")
-	get_tree().paused = false
-	await _images(10)
+	_place("le hub")
 	await _ouvrir_la_pause(0)
 	_place("menu Pause fermé")
-	# Chaque morceau du hub, refait seul : ce qu'il ajoute, et ce qui reste quand il est parti.
-	for enfant: Node in hub.get_children():
-		var chemin := enfant.scene_file_path
-		var copie: Node = null
-		if not chemin.is_empty():
-			copie = (load(chemin) as PackedScene).instantiate()
-		elif enfant.get_script() != null:
-			copie = enfant.duplicate()
-		if copie == null:
-			continue
-		get_tree().root.add_child(copie)
-		await _images(6)
-		_place("avec un 2e %s" % enfant.name)
-		copie.queue_free()
-		await _images(6)
-		_place("sans lui")
-	# Et le hub entier, comme au retour d'une partie.
+	for menu: Node in hub.find_children("*", "", true, false):
+		if menu.has_method(&"est_ouvert") and menu.has_method(&"ouvrir"):
+			menu.call(&"ouvrir")
+			await _images(IMAGES)
+			_place("%s ouvert" % menu.name)
+			if menu is MenuArmes:
+				for case in (menu as MenuArmes).Case.size():
+					(menu as MenuArmes).montrer_la_case(case)
+					await _images(IMAGES)
+				_place("toutes ses cases vues")
+			menu.call(&"fermer")
+			await _images(IMAGES)
+			_place("fermé")
+	var liste := ListeVoyageur.new()
+	hub.add_child(liste)
+	var objets: Array[Bonus] = []
+	for bonus in TRESORS.bonus:
+		objets.append(bonus)
+	liste.montrer_les_objets(objets)
+	await _images(IMAGES)
+	_place("la liste du Voyageur (%d objets)" % objets.size())
+	liste.queue_free()
+	get_tree().paused = false
+	await _images(IMAGES)
+	_place("fermée")
 	Jeu.aller_au_hub()
 	await _images(IMAGES * 4)
 	_place("le hub refait")
 
 
 func _place(quoi: String) -> void:
-	print("DETAIL %.1f Mo : %s" % [OS.get_static_memory_usage() / 1048576.0, quoi])
+	print("DETAIL %.1f Mo (au plus %.1f) : %s" % [
+		OS.get_static_memory_usage() / 1048576.0,
+		OS.get_static_memory_peak_usage() / 1048576.0, quoi
+	])
 
 
 func _une_partie(tour: int) -> void:

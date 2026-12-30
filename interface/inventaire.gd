@@ -15,6 +15,8 @@ const COULEUR_GRISEE: Color = Color(0.5, 0.53, 0.58)
 ## La taille des titres d'onglets, pour que les quatre tiennent sur la ligne.
 const TAILLE_ONGLETS: int = 19
 const TAILLE_ONGLETS_ETROITE: int = 17
+## Largeur donnée d'avance aux textes du Lexique, si la liste n'a pas encore la sienne.
+const LARGEUR_MIN_LEXIQUE: float = 260.0
 
 ## Le contenu de l'onglet « Lexique » (donnees/lexique.tres).
 @export var lexique: Lexique
@@ -32,7 +34,8 @@ func _ready() -> void:
 	set_tab_title(3, "Options")
 	_adapter_a_l_ecran()
 	Ecran.disposition_changee.connect(_adapter_a_l_ecran)
-	_remplir_lexique()
+	visibility_changed.connect(_suivre_le_lexique)
+	liste_lexique.visibility_changed.connect(_suivre_le_lexique)
 
 
 func _adapter_a_l_ecran() -> void:
@@ -152,6 +155,24 @@ func _ajouter_niveau(texte: String, couleur: Color) -> void:
 	liste_ameliorations.add_child(ligne)
 
 
+# Le Lexique n'existe que pendant qu'on le regarde (étape 631). Avant, ses 200 fiches étaient
+# écrites au chargement, dans un menu fermé, donc sans largeur : une lettre par ligne, et
+# près de 80 Mo de mémoire pour rien, dans chaque lieu.
+func _suivre_le_lexique() -> void:
+	if not is_visible_in_tree():
+		_vider_liste(liste_lexique)
+	elif _lexique_a_remplir():
+		# Deux images : le temps que la liste prenne sa vraie largeur.
+		for _i in 2:
+			await get_tree().process_frame
+		if is_inside_tree() and _lexique_a_remplir():
+			_remplir_lexique()
+
+
+func _lexique_a_remplir() -> bool:
+	return liste_lexique.is_visible_in_tree() and liste_lexique.get_child_count() == 0
+
+
 # L'onglet « Lexique » : les éléments (lus dans leurs fichiers), puis chaque entrée, rangée
 # sous le titre de sa catégorie (dans l'ordre où les catégories apparaissent).
 func _remplir_lexique() -> void:
@@ -177,15 +198,19 @@ func _remplir_lexique() -> void:
 
 
 func _ajouter_definition(titre: String, texte: String, couleur: Color) -> void:
+	# La largeur d'abord, le texte ensuite : sinon il serait coupé lettre par lettre.
+	var largeur := maxf(liste_lexique.size.x, LARGEUR_MIN_LEXIQUE)
 	var nom := Label.new()
-	nom.text = titre
 	nom.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	nom.size.x = largeur
+	nom.text = titre
 	nom.add_theme_font_size_override("font_size", 18)
 	nom.add_theme_color_override("font_color", couleur)
 	liste_lexique.add_child(nom)
 	var explication := Label.new()
-	explication.text = texte
 	explication.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	explication.size.x = largeur
+	explication.text = texte
 	explication.add_theme_font_size_override("font_size", 15)
 	explication.add_theme_color_override("font_color", COULEUR_TEXTE)
 	liste_lexique.add_child(explication)
