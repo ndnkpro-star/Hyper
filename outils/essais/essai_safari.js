@@ -216,7 +216,9 @@ function memoire() {
 		const detail = essayer("sudo", ["-n", "footprint", l.trim().split(/\s+/)[0]], 60000).split("\n");
 		const total = detail.find(d => /Footprint:/.test(d));
 		if (total) console.log("  EMPREINTE " + total.trim());
-		if (/GPU/.test(l)) for (const d of detail.filter(x => /^\s+\d+(\.\d+)? MB/.test(x)).slice(0, 8)) console.log("    " + d.trim());
+		// De quoi ce poids est fait (étape 625) : la page du jeu et la puce, pas les petites pages à côté.
+		if (!total || !/Footprint: \d+ MB/.test(total) || parseInt(total.match(/Footprint: (\d+)/)[1], 10) < 40) continue;
+		for (const d of detail.filter(x => /^\s+\d+(\.\d+)? MB/.test(x)).slice(0, 12)) console.log("    " + d.trim().replace(/\s+/g, " "));
 	}
 }
 
