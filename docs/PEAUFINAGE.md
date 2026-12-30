@@ -700,6 +700,8 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   3. **Un moteur plus petit** : retirer aussi les classes de Godot dont le jeu ne se sert pas (moins à télécharger, moins à traduire pour Safari). Gain à mesurer, essais longs.
   4. **L'ombre du soleil** (8 Mo sur la puce) : deux fois moins fine en qualité Normale ; se voit un peu.
   5. **Une vraie application** (sans page web) : plus de limite de Safari, mais il faut un Mac et un compte Apple.
+  Laissé exprès : une cinquantaine de petites matières d'effets gardées en plus à chaque tour des mondes (0,1 Mo) ; les rendre ferait refabriquer leur dessin en plein combat.
+  Essai du 30/12/2026 : 30 minutes de combat sans fin dans Chrome (3 mondes, Loterie, Frère de sang) : aucune erreur, aucune coupure de l'image.
   Mesurer : `CLAUDE.md`, « Mémoire du jeu sur le téléphone ».
 - **Essai arrêté tout seul (30/12/2026)** : retrouvé une 2e fois, et cette fois expliqué. L'écran de fin de partie était ouvert : l'essai avait gagné ou perdu dans la salle du boss, puis
   voulait quand même entrer dans le monde suivant. Une vraie partie ne fait jamais ça. L'essai le dit maintenant (« COMBAT FINI »).
