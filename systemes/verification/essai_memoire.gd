@@ -74,11 +74,13 @@ func _detailler_le_hub() -> void:
 			menu.call(&"ouvrir")
 			await _images(IMAGES)
 			_place("%s ouvert" % menu.name)
+			await _images(IMAGES)
 			if menu is MenuArmes:
 				for case in (menu as MenuArmes).Case.size():
 					(menu as MenuArmes).montrer_la_case(case)
 					await _images(IMAGES)
 				_place("toutes ses cases vues")
+				await _images(IMAGES)
 			menu.call(&"fermer")
 			await _images(IMAGES)
 			_place("fermé")
@@ -90,6 +92,7 @@ func _detailler_le_hub() -> void:
 	liste.montrer_les_objets(objets)
 	await _images(IMAGES)
 	_place("la liste du Voyageur (%d objets)" % objets.size())
+	await _images(IMAGES)
 	liste._fermer(null)
 	await _images(IMAGES)
 	_place("fermée")

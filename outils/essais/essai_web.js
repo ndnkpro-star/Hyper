@@ -8,6 +8,7 @@
 // d'octets sont pris, puis rendus. À chaque ligne « MEMOIRE » écrite par le jeu
 // (systemes/verification/essai_memoire.gd), on ajoute ce total et les plus gros morceaux.
 // « --sans-reserve » : la place n'est pas réservée d'avance (lignes « GRANDIT »).
+// Les lignes « DETAIL ... ouvert » (les grands menus, essai_memoire.gd --detail) sont photographiées.
 // « --coupure » : à la fin, on coupe l'image exprès, pour voir ce que la page affiche.
 "use strict";
 const http = require("http");
@@ -216,10 +217,18 @@ function compter() {
 	let fini;
 	const fin = new Promise(ok => { fini = ok; });
 	const debut = Date.now();
+	const photos = [];
 	page.on("console", m => {
 		const texte = m.text();
 		console.log("[" + ((Date.now() - debut) / 1000).toFixed(0) + " s] " + texte.slice(0, 3500));
 		if (texte.startsWith("MEMOIRE fin")) fini("fini");
+		// Les grands menus : une photo de chacun (le jeu attend un peu après cette ligne).
+		if (/^DETAIL .*(ouvert|onglet 2|cases vues|objets\))$/.test(texte)) {
+			const nom = "menu_" + (photos.length + 1);
+			photos.push(nom);
+			page.screenshot({ path: nom + ".jpg", type: "jpeg", quality: 70, timeout: 60000 })
+				.catch(e => console.log("Photo manquée : " + String(e).slice(0, 200)));
+		}
 	});
 	page.on("dialog", d => { console.log("BOITE DU NAVIGATEUR : " + d.message()); d.dismiss(); });
 	page.on("pageerror", e => console.log("ERREUR DE PAGE : " + String(e).slice(0, 500)));
@@ -238,7 +247,7 @@ function compter() {
 	} catch (e) { console.log("Capture impossible : " + String(e).slice(0, 300)); }
 	await navigateur.close();
 	serveur.close();
-	for (const nom of ["ecran", "coupure"]) {
+	for (const nom of ["ecran", "coupure"].concat(photos)) {
 		if (!fs.existsSync(nom + ".jpg")) continue;
 		const texte = fs.readFileSync(nom + ".jpg").toString("base64");
 		console.log("CAPTURE_DEBUT " + nom);

@@ -18,6 +18,9 @@ on:
       jeu:
         description: "Arguments du jeu dans Chrome"
         default: "--essai-memoire --tours 2"
+      finesse:
+        description: "Finesse de l'écran : 1 (rapide), 3 = celle d'un iPhone (plus lent, lettres plus grandes)"
+        default: "1"
 
 permissions:
   contents: read
@@ -98,7 +101,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/essai" && cd "$RUNNER_TEMP/essai"
           npm init -y > /dev/null && npm install --no-audit --no-fund playwright-core@1.56 > /dev/null
           cp "$GITHUB_WORKSPACE/outils/essais/essai_web.js" .
-          node essai_web.js "$GITHUB_WORKSPACE/build/web" --finesse 1 --minutes 32 --sans-reserve -- ${{ inputs.jeu }}
+          node essai_web.js "$GITHUB_WORKSPACE/build/web" --finesse ${{ inputs.finesse }} --minutes 32 --sans-reserve -- ${{ inputs.jeu }}
 
   tas:
     name: Le tas, famille par famille
