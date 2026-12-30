@@ -89,6 +89,7 @@ func ouvrir() -> void:
 	# Pause : le hub s'arrête, sauf ce menu (réglé sur « Process > Mode : Always »).
 	get_tree().paused = true
 	visible = true
+	defilement.scroll_vertical = 0
 	# Les exploits réussis depuis la dernière visite : on les marque ✨, puis ils sont « vus ».
 	exploits_nouveaux = Exploits.nouveaux(true)
 	section_choisie = ""
@@ -226,7 +227,17 @@ func _donner_le_focus() -> void:
 				cible = carte
 				break
 	focus_voulu = ""
-	cible.grab_focus.call_deferred(Ecran.tactile)
+	_poser_le_focus.call_deferred(cible)
+
+
+# La liste suit le focus, sauf quand il va sur « Fermer », tout en bas : rien à prendre, donc
+# elle reste où elle est (étape 634 : le menu s'ouvrait au milieu de la liste).
+func _poser_le_focus(cible: Control) -> void:
+	if not is_instance_valid(cible) or not cible.is_inside_tree():
+		return
+	defilement.follow_focus = cible != bouton_fermer
+	cible.grab_focus(Ecran.tactile)
+	defilement.follow_focus = true
 
 
 func _choisir_section(section: String) -> void:

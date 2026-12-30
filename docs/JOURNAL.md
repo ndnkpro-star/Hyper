@@ -8821,6 +8821,9 @@ il n'y a pas de fuite.
 - **Les réserves** : la physique et le dessin des menus réservaient deux fois trop de place.
 - **Notre moteur** : les grandes lettres des titres sont rangées sur des pages plus petites.
 
+**Un défaut trouvé en regardant les photos** : la Collectionneuse s'ouvrait au milieu de sa liste quand tu n'avais pas assez d'Essence pour acheter (le jeu allait chercher le
+bouton « Fermer », tout en bas). Elle s'ouvre maintenant toujours en haut.
+
 **Les chiffres** (même essai avant et après, dans Chrome)
 
 | Mémoire du jeu | Avant (MAJ 163) | Après (MAJ 164) |
