@@ -13,6 +13,9 @@
 # À la moitié de sa vie, elle s'énerve : un BLIZZARD (BlizzardValseuse) pousse tout le monde
 # d'un côté de la salle toutes les « intervalle_blizzard » secondes, et ses stalactites tombent
 # plus nombreuses.
+# 6. RONDE DE GLACE (étape 636) : chaque fois qu'elle a perdu 30 % de sa vie maximum, elle s'enferme
+#    dans un cercle de glace qu'elle vient de patiner et appelle quatre danseuses miniatures ; les
+#    vaincre brise le cercle (tout est dans RondeDeGlace). Pendant ce temps, rien ne la blesse.
 # Synergies : le FEU fait fondre ses murs et son verglas (un coup de feu porté à elle fait fondre
 # la glace autour du héros ; les zones de feu du joueur fondent la glace qu'elles touchent) ; le
 # VENT la déséquilibre : un coup de vent pendant qu'elle patine la fait tomber (sonnée), et sur
@@ -32,10 +35,14 @@ const RECHARGE_SYNERGIE: float = 1.0
 const GLISSADE_VENT: float = 2.5
 # Un pan n'est pas posé à moins de cette distance (m) d'un héros (il ne doit pas l'enfermer).
 const DISTANCE_MUR_HEROS: float = 1.2
-# Les bits de etat_special() : la phase du blizzard (2 bits), son sens (2 bits), l'Arabesque.
+# Les bits de etat_special() : la phase du blizzard (2 bits), son sens (2 bits), l'Arabesque, puis
+# la ronde de glace.
 const BITS_PHASE: int = 3
 const DECALAGE_SENS: int = 2
 const BIT_ARABESQUE: int = 4
+const DECALAGE_RONDE: int = 5
+# Après la ronde, elle ne relance pas une grande attaque avant ce temps (s).
+const REPRISE: float = 1.5
 
 @export_group("Synergies")
 @export var element_feu: Element
@@ -96,6 +103,10 @@ const BIT_ARABESQUE: int = 4
 @export var duree_souffle_blizzard: float = 2.5
 @export var force_blizzard: float = 3.6
 
+@export_group("Ronde de glace")
+## Les danseuses miniatures qui sortent de la glace.
+@export var scene_danseuse: PackedScene
+
 var temps_avant_arabesque: float = 6.0
 var temps_avant_verglas: float = 3.0
 var temps_avant_stalactites: float = 8.0
@@ -120,6 +131,12 @@ var blizzard: BlizzardValseuse = null
 var phase_blizzard: int = BlizzardValseuse.Phase.CALME
 var sens_blizzard: int = 0
 var temps_phase_blizzard: float = 0.0
+var ronde: RondeDeGlace = null
+
+
+func _init() -> void:
+	ronde = RondeDeGlace.new()
+	ronde.valseuse = self
 
 
 func _ready() -> void:
@@ -141,6 +158,12 @@ func _physics_process(delta: float) -> void:
 	# Coop : un miroir ne pense pas (ses attaques viennent du serveur).
 	if miroir or etat == Etat.MORT:
 		super(delta)
+		return
+	# La ronde de glace la conduit : elle ne pense plus à rien d'autre.
+	if ronde.avancer(delta):
+		velocity = ronde.vitesse
+		temps_flash = maxf(temps_flash - delta, 0.0)
+		_mettre_a_jour_visuel()
 		return
 	temps_avant_arabesque = maxf(temps_avant_arabesque - delta, 0.0)
 	temps_avant_verglas = maxf(temps_avant_verglas - delta, 0.0)
@@ -226,6 +249,13 @@ func _mettre_a_jour_visuel() -> void:
 		visuel_arc.cacher()
 
 
+# Enfermée dans son cercle, elle tourne les bras levés, comme la danseuse d'une boîte à musique.
+func _animer_modele(teinte: Color) -> void:
+	if ronde.phase == RondeDeGlace.Phase.ENFERMEE:
+		modele_anime.lever_les_bras(0.3)
+	super(teinte)
+
+
 # Quitter l'Arabesque (finie, sonnée, vaincue).
 func _changer_etat(nouvel_etat: Etat) -> void:
 	if patine and nouvel_etat != Etat.ACTIVE:
@@ -246,6 +276,7 @@ func _s_enerver() -> void:
 
 
 func _mourir() -> void:
+	ronde.abandonner()
 	if patine:
 		_finir_de_patiner()
 	_changer_de_phase(BlizzardValseuse.Phase.CALME, sens_blizzard)
@@ -258,29 +289,98 @@ func _mourir() -> void:
 
 # Un de ses miroirs est brisé : elle perd l'équilibre (sonnée).
 func miroir_brise(_miroir_brise: Node3D) -> void:
-	if etat == Etat.MORT:
+	if etat == Etat.MORT or est_protege():
 		return
 	_tomber("Reflet brisé !")
 
 
-# --- Coop : le blizzard et l'Arabesque ----------------------------------------------------
+# --- La ronde de glace (étape 636) --------------------------------------------------------
+
+# Dès qu'elle commence à patiner son cercle, et jusqu'à ce qu'il se brise.
+func est_protege() -> bool:
+	return ronde.phase != RondeDeGlace.Phase.AUCUNE
+
+
+# (Les alliés, la visée automatique et la barre de break l'oublient pendant ce temps.)
+func peut_etre_touche() -> bool:
+	return super() and not est_protege()
+
+
+func _quand_points_changent(actuels: float, maximum: float) -> void:
+	ronde.noter_la_vie(actuels, maximum)
+	super(actuels, maximum)
+
+
+func subir_degats_statut(montant: float, statut: Statut, source: Node3D) -> void:
+	if not est_protege():
+		super(montant, statut, source)
+
+
+func appliquer_element(element: Element, source: Node3D, nombre_cumuls: int = 1) -> void:
+	if not est_protege():
+		super(element, source, nombre_cumuls)
+
+
+# Appelé par la ronde : elle laisse tout ce qu'elle faisait, et le blizzard se tait.
+func quand_la_ronde_commence() -> void:
+	_changer_etat(Etat.POURSUITE)
+	recul = Vector3.ZERO
+	poussee_joueur = Vector3.ZERO
+	_changer_de_phase(BlizzardValseuse.Phase.CALME, sens_blizzard)
+	_traverser_les_heros(true)
+	ChiffreDegats.afficher_texte(self, "Ronde de glace !", COULEUR_GIVRE)
+
+
+# Appelé par la ronde : le cercle est fermé, ses danseuses arrivent.
+func quand_elle_s_enferme() -> void:
+	var hud := get_tree().get_first_node_in_group(&"hud") as Hud
+	if hud != null:
+		hud.annoncer("Quatre danseuses gardent la glace", COULEUR_GIVRE)
+
+
+# Appelé par la ronde : le cercle est brisé, le combat reprend.
+func quand_la_ronde_finit() -> void:
+	_traverser_les_heros(false)
+	temps_avant_arabesque = maxf(temps_avant_arabesque, REPRISE)
+	temps_avant_verglas = maxf(temps_avant_verglas, REPRISE)
+	temps_avant_stalactites = maxf(temps_avant_stalactites, REPRISE)
+	temps_avant_miroirs = maxf(temps_avant_miroirs, REPRISE)
+	temps_avant_eclats = maxf(temps_avant_eclats, REPRISE)
+	temps_avant_blizzard = maxf(temps_avant_blizzard, REPRISE * 2.0)
+
+
+# Elle passe à travers les héros (sans les bousculer), ou plus.
+func _traverser_les_heros(oui: bool) -> void:
+	for noeud in get_tree().get_nodes_in_group(GROUPE_CIBLES):
+		var corps_heros := noeud as PhysicsBody3D
+		if corps_heros != null and oui:
+			add_collision_exception_with(corps_heros)
+		elif corps_heros != null:
+			remove_collision_exception_with(corps_heros)
+
+
+# --- Coop : le blizzard, l'Arabesque et la ronde -------------------------------------------
 
 func etat_special() -> int:
 	var code := phase_blizzard & BITS_PHASE
 	code |= (sens_blizzard & 3) << DECALAGE_SENS
 	if patine:
 		code |= 1 << BIT_ARABESQUE
-	return code
+	return code | (ronde.code() << DECALAGE_RONDE)
 
 
 func recevoir_etat_special(code: int) -> void:
 	_changer_de_phase(code & BITS_PHASE, (code >> DECALAGE_SENS) & 3)
 	patine = (code & (1 << BIT_ARABESQUE)) != 0
+	ronde.recevoir(code >> DECALAGE_RONDE)
 
 
 # --- Synergies (là où le coup est porté : seule, ou sur le téléphone en coop) -------------
 
 func recevoir_coup(coup: Coup) -> void:
+	if est_protege():
+		ChiffreDegats.afficher_bloque(self, COULEUR_GIVRE)
+		return
 	var vent := coup.elements.has(element_vent) if element_vent != null else false
 	var feu := coup.elements.has(element_feu) if element_feu != null else false
 	super(coup)
@@ -345,10 +445,7 @@ func _commencer_l_arabesque() -> void:
 	croisement_passe = false
 	patine = true
 	# Elle traverse les héros (elle les frôle et les blesse, sans s'y cogner).
-	for noeud in get_tree().get_nodes_in_group(GROUPE_CIBLES):
-		var corps_heros := noeud as PhysicsBody3D
-		if corps_heros != null:
-			add_collision_exception_with(corps_heros)
+	_traverser_les_heros(true)
 	ChiffreDegats.afficher_texte(self, "%s !" % attaque_arabesque.nom, COULEUR_GIVRE)
 
 
@@ -445,10 +542,7 @@ func _finir_de_patiner() -> void:
 	patine = false
 	sur_le_huit = false
 	vitesse_patin = Vector3.ZERO
-	for noeud in get_tree().get_nodes_in_group(GROUPE_CIBLES):
-		var corps_heros := noeud as PhysicsBody3D
-		if corps_heros != null:
-			remove_collision_exception_with(corps_heros)
+	_traverser_les_heros(false)
 
 
 # --- Verglas et stalactites ----------------------------------------------------------------

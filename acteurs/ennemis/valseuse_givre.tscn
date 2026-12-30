@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://ba5hy1acpnv73" path="res://donnees/statuts/verglas.tres" id="9_verglas"]
 [ext_resource type="PackedScene" uid="uid://lsfg2bvhglnf" path="res://acteurs/ennemis/miroir_givre.tscn" id="10_miroir"]
 [ext_resource type="PackedScene" uid="uid://dc3hfqiq8lo1v" path="res://acteurs/projectiles/eclat_givre.tscn" id="11_eclat"]
+[ext_resource type="PackedScene" uid="uid://btt5cn73q7yhj" path="res://acteurs/ennemis/danseuse_givre.tscn" id="12_danseuse"]
 [ext_resource type="Resource" uid="uid://duicjqq4lmgbc" path="res://donnees/modeles/valseuse_givre.tres" id="95_modele"]
 
 [sub_resource type="Resource" id="Attaque_pirouette"]
@@ -137,6 +138,7 @@ statut_sonnee = ExtResource("8_sonne")
 attaque_arabesque = SubResource("Attaque_arabesque")
 attaque_verglas = SubResource("Attaque_verglas")
 statut_verglas = ExtResource("9_verglas")
+scene_danseuse = ExtResource("12_danseuse")
 attaque_stalactites = SubResource("Attaque_stalactites")
 attaque_miroirs = SubResource("Attaque_miroirs")
 scene_miroir = ExtResource("10_miroir")

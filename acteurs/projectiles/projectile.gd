@@ -165,6 +165,7 @@ func _s_ecraser(corps: Node3D) -> void:
 		MurGlace.ebrecher(corps, attaque)
 		RempartDalle.ebrecher(corps, attaque, partie)
 		MurPierre.ebrecher(corps, attaque, partie)  # Étape 412 : mur du Marché noir retourné.
+		CercleDeGlace.bloquer(corps)  # Étape 636 : rien ne casse le cercle de la Valseuse.
 	if attaque.rayon_explosion > 0.0:
 		_exploser()
 	_apres_impact(null)

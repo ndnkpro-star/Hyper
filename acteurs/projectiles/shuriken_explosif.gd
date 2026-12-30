@@ -131,6 +131,7 @@ func _quand_un_corps_entre(corps: Node3D) -> void:
 		MurGlace.ebrecher(corps, attaque)
 		RempartDalle.ebrecher(corps, attaque, partie)
 		MurPierre.ebrecher(corps, attaque, partie)
+		CercleDeGlace.bloquer(corps)
 		_eclater()
 
 
