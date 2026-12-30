@@ -13,7 +13,9 @@ extends PanelContainer
 ## entre par la gauche ; un cercle fin de cette couleur autour de l'emoji ; un cadre et une lueur
 ## d'or quand elle est choisie. Assez large, tous ses textes sont à droite de l'emoji ; étroite
 ## (plusieurs cartes côte à côte), la description passe dessous (_ranger).
-## Étape 616 : « precieuse » (un objet rare) lui donne une parure d'or (ParurePrecieuse).
+## Étape 620 : toutes les cartes ont une parure (ParureCarte : cadre fin aux coins creusés, petites
+## pierres) ; « precieuse » (un objet rare) lui donne celle d'un orfèvre (ParurePrecieuse).
+## « barree » (un objet retiré, chez le Voyageur D.D) : une grosse croix rouge par-dessus.
 ## Ses textes viennent du thème : CarteCategorie, CarteNom, CarteTexte et CartePrix.
 
 ## Envoyé quand on choisit la carte (jamais quand elle est éteinte).
@@ -58,6 +60,10 @@ const LARGEUR_REFLET: float = 70.0
 ## Un bout du reflet plus petit que cela (pixels carrés) ne se voit pas : on ne le dessine pas.
 const AIRE_MIN_REFLET: float = 4.0
 const COULEUR_REFLET: Color = Color(1.0, 0.95, 0.8, 0.09)
+## La croix rouge d'une carte barrée : sa couleur, l'épaisseur de ses traits, leur retrait (pixels).
+const COULEUR_CROIX: Color = Color(0.93, 0.16, 0.16, 0.95)
+const EPAISSEUR_CROIX: float = 11.0
+const RETRAIT_CROIX: float = 18.0
 ## Teinte d'une carte éteinte (déjà achetée, pas assez d'or).
 const TEINTE_ETEINTE: Color = Color(0.62, 0.6, 0.66)
 
@@ -93,6 +99,19 @@ var precieuse: bool = false:
 			_nom.remove_theme_color_override("font_color")
 		set_process(valeur)
 		_mettre_a_jour_apparence()
+## Vrai : la carte est barrée d'une grosse croix rouge (étape 628), et son texte s'efface un peu.
+var barree: bool = false:
+	set(valeur):
+		barree = valeur
+		_boite.modulate.a = 0.55 if valeur else 1.0
+		if valeur and _croix == null:
+			_croix = Control.new()
+			_croix.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_croix.draw.connect(_dessiner_la_croix)
+			add_child(_croix)
+		if _croix != null:
+			_croix.visible = valeur
+		_mettre_a_jour_apparence()
 var appui_long_actif: bool = false
 ## Couleur principale de la carte (élément, sort...) et 2e couleur (élément combiné).
 var couleur: Color = Color.WHITE
@@ -120,6 +139,8 @@ var _anim_reflet: Tween
 ## Avancement du reflet qui traverse la carte (0 → 1) ; -1 = pas de reflet.
 var _reflet: float = -1.0
 var _compacte: bool = false
+## La croix rouge (créée la première fois qu'on barre la carte).
+var _croix: Control = null
 ## Le verre de la carte.
 var _verre := BoiteVerre.new(ARRONDI, MARGES)
 
@@ -400,8 +421,31 @@ func _draw() -> void:
 		return
 	if precieuse:
 		ParurePrecieuse.dessiner(self, size, ARRONDI, couleur, _compacte,
-			Time.get_ticks_msec() / 1000.0)
+			Time.get_ticks_msec() / 1000.0, _milieu_du_medaillon())
+	else:
+		ParureCarte.dessiner(self, size, couleur, _compacte)
 	_dessiner_reflet()
+
+
+# Le milieu de l'emoji, vu de la carte (les grands rayons d'une carte rare partent de là).
+func _milieu_du_medaillon() -> Vector2:
+	return _boite.position + _ligne.position + _medaillon.position + _medaillon.size / 2.0
+
+
+# La croix va d'un coin à l'autre. (Elle est posée comme les textes, dans les marges : on repart du
+# vrai coin de la carte.) Un bord sombre la détache de tout ce qu'il y a dessous.
+func _dessiner_la_croix() -> void:
+	var coin := -_croix.position + Vector2.ONE * RETRAIT_CROIX
+	var fin := -_croix.position + size - Vector2.ONE * RETRAIT_CROIX
+	var barres := [
+		[coin, fin], [Vector2(fin.x, coin.y), Vector2(coin.x, fin.y)],
+	]
+	for passe: Array in [[5.0, Color(0.1, 0.01, 0.02, 0.75)], [0.0, COULEUR_CROIX]]:
+		var epaisseur := EPAISSEUR_CROIX + float(passe[0])
+		for bouts: Array in barres:
+			_croix.draw_line(bouts[0], bouts[1], passe[1], epaisseur, true)
+			for bout: Vector2 in bouts:
+				_croix.draw_circle(bout, epaisseur / 2.0, passe[1], true, -1.0, true)
 
 
 # Le reflet : une bande de lumière en biais, qui traverse la carte de gauche à droite.
@@ -470,8 +514,10 @@ func _mettre_a_jour_apparence() -> void:
 	# (Éteinte mais sélectionnée à la manette : le cadre d'or montre où l'on est.)
 	if active or (disabled and focus_visible) or (choisie and not disabled):
 		_verre.liserer(StyleVerre.DORE, 3, LUEUR, 18)
+	elif barree:
+		_verre.liserer(Color(COULEUR_CROIX, 0.8), 2)
 	elif precieuse:
-		_verre.liserer(Color(StyleVerre.DORE, 0.9), 2, ParurePrecieuse.LUEUR, 16)
+		_verre.liserer(StyleVerre.DORE, 3, ParurePrecieuse.LUEUR, 22)
 	else:
 		_verre.liserer(StyleVerre.LISERE)
 	var teinte := TEINTE_ETEINTE if disabled else Color.WHITE
@@ -519,6 +565,8 @@ func _dessiner_medaillon() -> void:
 	_medaillon.draw_circle(centre, rayon, Color(StyleVerre.HALO, 0.4), true, -1.0, true)
 	if precieuse:
 		ParurePrecieuse.dessiner_medaillon(_medaillon, centre, rayon, Time.get_ticks_msec() / 1000.0)
+	else:
+		ParureCarte.dessiner_medaillon(_medaillon, centre, rayon, couleur)
 	var cercle := Color.WHITE.lerp(Color(couleur, 1.0), 0.72)
 	_medaillon.draw_arc(centre, rayon - 1.0, 0.0, TAU, 48, cercle, 2.0, true)
 	if couleur_bis.a > 0.0:

@@ -1,6 +1,37 @@
 [gd_resource type="Resource" script_class="SceneCombinaison" format=3 uid="uid://ccnqk77pwra7t"]
 
 [ext_resource type="Script" uid="uid://cqvb5gc027h25" path="res://systemes/effets/scene_combinaison.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://byq1l0wvqu55m" path="res://acteurs/effets/piece_de_scene.gd" id="2_piece"]
+
+[sub_resource type="Resource" id="Piece_1"]
+script = ExtResource("2_piece")
+fichier = "res://modeles/effets/sorts/tempete_fuego.glb"
+animation = "Naissance"
+animation_en_boucle = "Tourne"
+moment = 0.45
+taille = 1.0
+place = Vector3(0, 0, -3.4)
+
+[sub_resource type="Resource" id="Piece_2"]
+script = ExtResource("2_piece")
+fichier = "res://modeles/effets/sorts/colonne_embrasement.glb"
+animation = "Jaillir"
+moment = 0.1
+taille = 1.6
+nombre = 8
+rayon = 2.2
+ecart = 0.07
+
+[sub_resource type="Resource" id="Piece_3"]
+script = ExtResource("2_piece")
+fichier = "res://modeles/effets/sorts/tempete_fuego.glb"
+animation = "Naissance"
+animation_en_boucle = "Tourne"
+moment = 0.93
+taille = 0.5
+place = Vector3(0, 0, -0.6)
+nombre = 2
+rayon = 3.0
 
 [resource]
 script = ExtResource("1_script")
@@ -13,3 +44,6 @@ phrase = "La terre s'embrase"
 biais = 25.0
 role = 0
 attente_max = 4.0
+zoom = 0.56
+descente = -42.0
+pieces = Array[ExtResource("2_piece")]([SubResource("Piece_1"), SubResource("Piece_2"), SubResource("Piece_3")])

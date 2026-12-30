@@ -23,6 +23,9 @@ const COUCHE_DES_MAINS: int = 2
 ## scène EffetPonctuel. S'il y en a un, il remplace le disque de l'explosion.
 ## (Sa traînée, s'il en a une, est le nœud CPUParticles3D « Trainee » de sa scène.)
 @export var scene_impact: PackedScene
+## Un tir très large (l'Onde tranchante, étape 629) : seul son MILIEU s'arrête contre un mur ou un
+## pilier. Sinon il disparaîtrait dès que son bord en frôle un.
+@export var bute_par_le_milieu: bool = false
 
 # Réglés par celui qui tire, avant d'ajouter le projectile à la salle.
 var attaque: Attaque
@@ -98,6 +101,8 @@ func _physics_process(delta: float) -> void:
 	# Au-dessus d'un tapis roulant (Horlogerie, étape 461), il est emporté un peu de côté.
 	global_position += SolMouvant.vitesse_sous(global_position) * delta
 	distance_parcourue += pas
+	if bute_par_le_milieu and _buter_par_le_milieu(pas):
+		return
 	if groupe_cibles == Ennemi.GROUPE_CIBLES:
 		EsquiveParfaite.quand_un_tir_passe(self)
 	# Trop loin : il disparaît (ou explose, s'il visait un point).
@@ -147,19 +152,43 @@ func _quand_un_corps_entre(corps: Node3D) -> void:
 			_toucher(corps, direction)
 		_apres_impact(corps)
 		_disparaitre()
-	elif Projectile.est_un_obstacle(corps) and not traverse_les_murs:
-		# Un mur, un pilier : le projectile s'y écrase (et explose s'il le peut).
-		a_touche = true
-		# Un projectile du joueur ébrèche un mur de glace de la Valseuse (étape 253), ou frappe
-		# le Rempart d'un Porte-dalle (étape 297 : chargé ou spécial, il le casse).
-		if groupe_cibles == &"ennemis":
-			MurGlace.ebrecher(corps, attaque)
-			RempartDalle.ebrecher(corps, attaque, partie)
-			MurPierre.ebrecher(corps, attaque, partie)  # Étape 412 : mur du Marché noir retourné.
-		if attaque.rayon_explosion > 0.0:
-			_exploser()
-		_apres_impact(null)
-		_disparaitre()
+	elif Projectile.est_un_obstacle(corps) and not traverse_les_murs and not bute_par_le_milieu:
+		_s_ecraser(corps)
+
+
+# Un mur, un pilier : le projectile s'y écrase (et explose s'il le peut).
+func _s_ecraser(corps: Node3D) -> void:
+	a_touche = true
+	# Un projectile du joueur ébrèche un mur de glace de la Valseuse (étape 253), ou frappe
+	# le Rempart d'un Porte-dalle (étape 297 : chargé ou spécial, il le casse).
+	if groupe_cibles == &"ennemis":
+		MurGlace.ebrecher(corps, attaque)
+		RempartDalle.ebrecher(corps, attaque, partie)
+		MurPierre.ebrecher(corps, attaque, partie)  # Étape 412 : mur du Marché noir retourné.
+	if attaque.rayon_explosion > 0.0:
+		_exploser()
+	_apres_impact(null)
+	_disparaitre()
+
+
+# Y a-t-il un mur sur le chemin que son milieu vient de faire ? (Un rayon, qui ne garde que les
+# obstacles : le sol et les ennemis ne l'arrêtent pas.)
+func _buter_par_le_milieu(pas: float) -> bool:
+	if a_touche or traverse_les_murs:
+		return a_touche
+	var requete := PhysicsRayQueryParameters3D.create(
+		global_position - direction * pas, global_position + direction * 0.2, collision_mask)
+	var exclus: Array[RID] = []
+	for i in 8:
+		requete.exclude = exclus
+		var choc := get_world_3d().direct_space_state.intersect_ray(requete)
+		if choc.is_empty():
+			return false
+		if Projectile.est_un_obstacle(choc["collider"] as Node3D):
+			_s_ecraser(choc["collider"] as Node3D)
+			return true
+		exclus.append(choc["rid"])
+	return false
 
 
 # Vrai pour un mur, un pilier, un rocher... sur lequel un projectile s'arrête. Le SOL ne compte

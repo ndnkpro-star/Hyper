@@ -28,6 +28,12 @@ enum Role { AUCUN, FOUDRE, ARRIVEE }
 @export var phrase: String = ""
 ## De combien il se tourne de côté (degrés) au lieu de faire face à la caméra.
 @export_range(-90.0, 90.0) var biais: float = 22.0
+## La caméra : sa distance (× la normale : 0,5 = deux fois plus près), et de combien de degrés elle
+## descend (téléphone debout). Chaque combinaison a sa vue.
+@export_range(0.25, 1.0) var zoom: float = 0.4
+@export_range(-50.0, 0.0) var descente: float = -36.0
+## Ses effets autour du héros, dans l'ordre où ils se jouent (DecorCombinaison).
+@export var pieces: Array[PieceDeScene] = []
 ## FOUDRE : un éclair tombe du nuage dans sa main. ARRIVEE : le compagnon apparaît au coup.
 @export var role: Role = Role.AUCUN
 ## Le héros roule, vole, est à terre... : la scène l'attend ce temps au plus (s de jeu). Après, il

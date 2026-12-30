@@ -6,9 +6,9 @@
 [resource]
 script = ExtResource("1_script")
 nom = "Onde tranchante"
-description = "Une onde porte l'élément du combo."
+description = "Une large onde porte l'élément du combo."
 effets = 16
-degats = 9.1
+degats = 13.65
 recul = 2.0
 portee = 1.0
 angle = 120.0
@@ -19,7 +19,7 @@ avancee = 0.0
 facteur_deplacement = 0.2
 scene_projectile = ExtResource("2_projectile")
 vitesse_projectile = 13.0
-portee_projectile = 6.0
+portee_projectile = 9.0
 perforant = true
 couleur = Color(0.75, 0.9, 1, 1)
 balayage_inverse = false

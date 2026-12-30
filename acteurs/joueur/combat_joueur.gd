@@ -520,6 +520,7 @@ func _toucher_les_cibles() -> void:
 			var coup := attaque_en_cours.creer_coup(joueur, vers_cible)
 			coup.degats *= multiplicateur_degats
 			joueur.preparer_coup(coup, partie_en_cours, numero_coup)
+			joueur.rafale.renforcer(coup)
 			cible.call("recevoir_coup", coup)
 	# Les tornades de feu dans la zone sont poussées comme les ennemis (une fois par attaque).
 	for tornade in attaque_en_cours.trouver_cibles(joueur, direction, TornadeFeu.GROUPE, echelle):

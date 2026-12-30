@@ -1,8 +1,10 @@
 # coucou.gd
 # Le COUCOU de l'Horlogerie (étape 463) : une horloge posée contre un mur, qui ne bouge pas.
-# - Son aiguille fait un tour en « periode » secondes. Fermée, l'horloge ne craint aucun coup.
-# - À midi, la petite porte s'ouvre : l'oiseau jaillit au bout de son ressort et tire des salves
-#   de rouages sur le héros. C'est le seul moment où on peut le blesser.
+# - Son aiguille fait un tour en « periode » secondes. Fermée, l'horloge est derrière un BOUCLIER
+#   MAGIQUE (étape 627, demande du 30/12/2026 : le même que celui du Planétaire) : les coups sont
+#   bloqués ; une attaque CHARGÉE ou SPÉCIALE le brise, et l'oiseau tombe dehors, Groggy.
+# - À midi, le bouclier s'éteint et la petite porte s'ouvre : l'oiseau jaillit au bout de son
+#   ressort et tire des salves de rouages sur le héros. C'est le moment de le frapper.
 # - Tous les Coucous de la salle sont à la même heure : ils sortent ensemble.
 # - Étourdi pendant qu'il est dehors, il ne peut plus rentrer tant que l'étourdissement dure.
 class_name Coucou
@@ -10,8 +12,8 @@ extends Ennemi
 
 const GROUPE: StringName = &"coucous"
 const COULEUR_COUCOU := Color(0.55, 0.85, 1.0)
-const COULEUR_BOIS := Color(0.75, 0.58, 0.42)
-const INTERVALLE_FERME: float = 0.35
+# Son bouclier dure tant qu'il est caché (s en plus de la durée du statut).
+const SANS_FIN: float = 9999.0
 # D'où partent les rouages : le bec de l'oiseau sorti, à cette distance (m) devant l'horloge (plus
 # près si le héros est collé à elle), à hauteur du héros.
 const DISTANCE_BEC: float = 1.5
@@ -42,7 +44,6 @@ const RETARD_MAX: float = 0.2
 var heure: float = 0.0
 var dehors: bool = false
 var salves_tirees: int = 0
-var temps_avant_ferme: float = 0.0
 var pose_contre_le_mur: bool = false
 var annonce: bool = false
 ## L'aiguille de son cadran : un objet à part de son modèle, que l'heure fait tourner.
@@ -73,7 +74,6 @@ func _physics_process(delta: float) -> void:
 	super(delta)
 	if etat == Etat.MORT:
 		return
-	temps_avant_ferme = maxf(temps_avant_ferme - delta, 0.0)
 	heure += delta
 	if heure >= periode:
 		heure = 0.0
@@ -86,7 +86,18 @@ func _physics_process(delta: float) -> void:
 		_ouvrir_ou_fermer(voulu)
 		if dehors:
 			ChiffreDegats.afficher_texte(self, "Coucou !", COULEUR_COUCOU)
+	_suivre_le_bouclier()
 	_animer()
+
+
+# Caché : derrière son bouclier. Dehors : plus de bouclier.
+func _suivre_le_bouclier() -> void:
+	if temps_apparition > 0.0:
+		return
+	if dehors:
+		BouclierMagique.enlever(self)
+	elif not BouclierMagique.protege(self):
+		BouclierMagique.donner(self, SANS_FIN)
 
 
 # L'oiseau jaillit, ou rentre.
@@ -137,14 +148,18 @@ func _tirer_une_salve() -> void:
 		get_parent().add_child(rouage)
 
 
-# Fermée, l'horloge ne craint rien.
+# Caché, c'est son bouclier qui prend les coups (BouclierMagique.bloque, appelé par Ennemi). Brisé
+# par un coup fort, il ne protège plus l'oiseau, qui tombe dehors : il ne tirera pas cette fois-ci,
+# et ne rentre qu'une fois remis du Groggy.
 func recevoir_coup(coup: Coup) -> void:
-	if etat != Etat.MORT and temps_apparition <= 0.0 and not dehors:
-		if temps_avant_ferme <= 0.0:
-			temps_avant_ferme = INTERVALLE_FERME
-			ChiffreDegats.afficher_texte(self, "Fermé", COULEUR_BOIS)
-		return
+	var protege := BouclierMagique.protege(self)
 	super(coup)
+	if etat == Etat.MORT or miroir or not protege or BouclierMagique.protege(self):
+		return
+	heure = 0.0
+	salves_tirees = moments_des_salves.size()
+	if not dehors:
+		_ouvrir_ou_fermer(true)
 
 
 func appliquer_element(element: Element, source: Node3D, nombre_cumuls: int = 1) -> void:

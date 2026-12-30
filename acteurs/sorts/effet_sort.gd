@@ -62,6 +62,12 @@ func hauteur_du_heros() -> float:
 	return 0.0
 
 
+# Crochet (étape 623) : la couleur posée sur le héros piloté (il est fait d'eau pendant la morsure
+# de la Résurgence). Transparente = aucune.
+func voile_du_heros() -> Color:
+	return Color.TRANSPARENT
+
+
 # Le héros piloté tourne comme une toupie (radians ; TAU = un tour complet). 0 = droit.
 func vrille_du_heros() -> float:
 	return 0.0

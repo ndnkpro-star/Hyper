@@ -12,13 +12,18 @@
 # - LE GESTE SEUL (fiche non cochée « à chaque fois », et déjà vue dans cette salle ; ou en coop, où
 #   l'on ne peut pas figer les autres) : ni pause, ni caméra, ni titre ; il s'arrête dès que le
 #   héros bouge ou attaque ;
-# - rien du tout : une autre scène est en cours, ou le héros n'a pas été libre à temps.
+# - rien du tout : le héros n'a pas été libre à temps.
 # PLUSIEURS COMBINAISONS (étape 607, demande du 28/12/2026) : dès que le héros en a plus d'une,
 # chacune ne joue sa scène qu'UNE FOIS PAR SALLE, et plus rien ensuite (pas même le geste seul).
+# Étape 630 (demande du 30/12/2026 : « j'ai l'impression que c'est toujours la même animation ») :
+# - chaque combinaison a sa caméra et son décor (la fiche, DecorCombinaison) en plus de son geste,
+#   et la caméra vient plus près : ses auras et ses textes, qui le cachaient, sont cachés ;
+# - LA FILE : une combinaison qui se déclenche pendant la scène d'une autre attend son tour. Avant,
+#   sa scène était perdue : on voyait presque toujours celle de la combinaison la plus fréquente.
 class_name CinematiqueCombinaison
 extends Node3D
 
-enum Etape { ATTENTE, APPROCHE, GESTE, RETOUR, FINIE, ATTENTE_GESTE_SEUL, GESTE_SEUL }
+enum Etape { ATTENTE, APPROCHE, GESTE, RETOUR, FINIE, ATTENTE_GESTE_SEUL, GESTE_SEUL, FILE }
 
 ## Durées (s, temps réel). L'animation fait 1,8 s, son coup tombe à 0,933 s ; l'éclair de Kirin met
 ## 0,07 s à tomber : il part juste avant.
@@ -41,10 +46,17 @@ const ATTENTE_TOTALE_MAX: float = 30.0
 const PATIENCE: float = 1.2
 ## Le héros ne peut pas être touché pendant ce temps (s) quand le jeu repart.
 const PROTECTION: float = 1.0
-## La caméra : deux fois plus près, plus basse de tant de degrés (téléphone debout, écran large).
-const ZOOM: float = 0.5
-const DESCENTE_PORTRAIT: float = -30.0
-const DESCENTE_PAYSAGE: float = -20.0
+## Les scènes qui attendent leur tour (s de jeu, au plus), le calme (s) entre deux scènes, et le
+## temps (s) pendant lequel une scène dans la file retient encore son effet (se_prepare).
+const GROUPE_FILE: StringName = &"scenes_en_file"
+const FILE_MAX: float = 12.0
+const ECART_SCENES: float = 1.2
+const FILE_RETIENT: float = 2.5
+## La caméra (SceneCombinaison.zoom et descente) : sur un écran large, elle est déjà plus basse, et
+## descend moins. Elle avance encore un peu pendant qu'il se charge, et recule au coup.
+const PART_PAYSAGE: float = 0.6
+const AVANCEE_CAMERA: float = 0.86
+const RECUL_CAMERA: float = 1.08
 ## S'il y a un obstacle entre elle et lui : elle descend moins (parts essayées, dans l'ordre).
 const PARTS_DESCENTE: Array[float] = [1.0, 0.65, 0.35]
 const HAUTEUR_CAMERA: float = 0.9
@@ -60,8 +72,9 @@ const SANS_ARME: String = "taijutsu"
 # Un allié plus près que ça (m), à côté ou devant lui, est caché pendant la scène.
 const DISTANCE_ALLIES: float = 2.6
 
-# La scène du moment (une seule à la fois) : elle attend, ou elle se joue.
+# La scène du moment (une seule à la fois) : elle attend, ou se joue ; et la fin de la dernière.
 static var active: CinematiqueCombinaison = null
+static var fin_derniere: int = -100000
 
 var fiche: SceneCombinaison = null
 var joueur: Joueur = null
@@ -81,6 +94,8 @@ var point_camera := Node3D.new()
 var ecran: CanvasLayer = null
 var flash: ColorRect = null
 var etincelles: CPUParticles3D = null
+var decor: DecorCombinaison = null
+var fichiers_du_decor: Array[Resource] = []
 # Ce que la scène cache (les chiffres en vol, un allié devant lui), remontré à la fin.
 var chiffres_caches: Array[Node3D] = []
 # La caméra, et ses réglages d'avant (rendus à la fin).
@@ -100,26 +115,49 @@ static func declencher(le_joueur: Joueur, la_fiche: SceneCombinaison,
 	var son_modele := le_joueur.modele_anime
 	if son_modele == null or not son_modele.a_l_animation(la_fiche.animation):
 		return
-	if is_instance_valid(active):
-		return
 	# Étape 607 : le héros a plusieurs combinaisons, et celle-ci a déjà eu sa scène dans cette salle.
 	if _deja_vue(le_joueur, _cle_combinaison(la_fiche)) and _combinaisons_du_heros(le_joueur) > 1:
+		return
+	var geste_seul := Reseau.en_coop() \
+		or (not la_fiche.a_chaque_fois and _deja_vue(le_joueur, _cle(la_fiche)))
+	var occupe := is_instance_valid(active)
+	if occupe and (geste_seul or _attend_deja(le_joueur, _cle_combinaison(la_fiche))):
 		return
 	var scene := CinematiqueCombinaison.new()
 	scene.fiche = la_fiche
 	scene.joueur = le_joueur
 	scene.acteur = son_acteur
-	if Reseau.en_coop() or (not la_fiche.a_chaque_fois and _deja_vue(le_joueur, _cle(la_fiche))):
+	if geste_seul:
 		scene.etape = Etape.ATTENTE_GESTE_SEUL
+	elif occupe:
+		scene.etape = Etape.FILE
+		scene.add_to_group(GROUPE_FILE)
 	else:
 		active = scene
 	le_joueur.add_child(scene)
 
 
+# Cette combinaison a-t-elle déjà une scène en cours, ou dans la file ?
+static func _attend_deja(le_joueur: Joueur, cle: StringName) -> bool:
+	if _cle_combinaison(active.fiche) == cle:
+		return true
+	for noeud in le_joueur.get_tree().get_nodes_in_group(GROUPE_FILE):
+		if _cle_combinaison((noeud as CinematiqueCombinaison).fiche) == cle:
+			return true
+	return false
+
+
 ## Vrai si la scène de cette fiche va commencer d'un instant à l'autre (l'ange retient sa flèche).
 static func se_prepare(la_fiche: SceneCombinaison) -> bool:
-	return is_instance_valid(active) and active.fiche == la_fiche \
-		and active.etape == Etape.ATTENTE
+	if not is_instance_valid(active):
+		return false
+	if active.fiche == la_fiche and active.etape == Etape.ATTENTE:
+		return true
+	for noeud in active.get_tree().get_nodes_in_group(GROUPE_FILE):
+		var scene := noeud as CinematiqueCombinaison
+		if scene.fiche == la_fiche and scene.attente < FILE_RETIENT:
+			return true
+	return false
 
 
 # Combien de combinaisons élémentaires le héros a-t-il ? (Celles dont il a pris au moins une carte.)
@@ -148,11 +186,14 @@ func _exit_tree() -> void:
 	_montrer_l_acteur()
 	if active == self:
 		active = null
+		fin_derniere = Time.get_ticks_msec()
 
 
 func _process(delta: float) -> void:
 	var reel := delta / maxf(Engine.time_scale, 0.01)
 	match etape:
+		Etape.FILE:
+			_attendre_son_tour(delta)
 		Etape.ATTENTE:
 			_attendre(delta, reel)
 		Etape.ATTENTE_GESTE_SEUL:
@@ -162,6 +203,21 @@ func _process(delta: float) -> void:
 
 
 # --- Avant la scène ------------------------------------------------------------------------
+
+# Dans la file : la scène d'une autre combinaison se joue ; la sienne vient après un petit calme.
+func _attendre_son_tour(delta: float) -> void:
+	attente += delta
+	if joueur.est_mort or attente > FILE_MAX or _lieu(joueur) != lieu_de_depart:
+		queue_free()
+		return
+	if is_instance_valid(active) or Time.get_ticks_msec() - fin_derniere < ECART_SCENES * 1000.0:
+		return
+	active = self
+	etape = Etape.ATTENTE
+	attente = 0.0
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	remove_from_group(GROUPE_FILE)
+
 
 # (« attente » compte le temps du JEU : pendant la petite pause d'un coup, la technique du héros est
 # presque arrêtée elle aussi, il ne faut pas que l'attente s'épuise pendant ce temps.)
@@ -263,7 +319,12 @@ func _commencer() -> void:
 	get_tree().paused = true
 	modele = joueur.modele_anime
 	_preparer_le_heros()
+	# (Les fichiers de son décor : maintenant, pendant que la caméra part, pas en plein geste.)
+	for piece in fiche.pieces:
+		if ResourceLoader.exists(piece.fichier):
+			fichiers_du_decor.append(load(piece.fichier))
 	_cacher_les_chiffres()
+	_cacher_les_auras()
 	_cacher_les_allies()
 	_prendre_la_camera()
 	if not ObscuriteSalle.est_assombrie(self):
@@ -319,6 +380,15 @@ func _cacher_les_chiffres() -> void:
 			chiffres_caches.append(chiffre)
 
 
+# Ses auras (l'état Plasma, la Surcharge...) et les textes au-dessus de lui cacheraient son geste.
+func _cacher_les_auras() -> void:
+	for actif: Statuts.StatutActif in joueur.statuts.actifs.values():
+		for dessin: Variant in [actif.effet, actif.etiquette]:
+			if is_instance_valid(dessin) and dessin is Node3D and (dessin as Node3D).visible:
+				(dessin as Node3D).visible = false
+				chiffres_caches.append(dessin as Node3D)
+
+
 # Un allié collé à lui (Buddy, The Loved...) le cacherait : la caméra descend tout près. (Celui qui
 # a un rôle dans la scène reste.)
 func _cacher_les_allies() -> void:
@@ -343,13 +413,13 @@ func _prendre_la_camera() -> void:
 	point_avant = camera.point_suivi
 	camera.process_mode = Node.PROCESS_MODE_ALWAYS
 	camera.point_suivi = point_camera
-	CameraSuiveuse.zoomer(self, ZOOM, DUREE_APPROCHE)
+	CameraSuiveuse.zoomer(self, fiche.zoom, DUREE_APPROCHE)
 	CameraSuiveuse.pencher(self, _descente_libre(), DUREE_APPROCHE)
 
 
 # De combien elle peut descendre sans qu'un pilier ou un mur ne le cache.
 func _descente_libre() -> float:
-	var voulue := DESCENTE_PORTRAIT if Ecran.portrait else DESCENTE_PAYSAGE
+	var voulue := fiche.descente * (1.0 if Ecran.portrait else PART_PAYSAGE)
 	for part in PARTS_DESCENTE:
 		if _vue_degagee(voulue * part):
 			return voulue * part
@@ -358,7 +428,7 @@ func _descente_libre() -> float:
 
 func _vue_degagee(degres: float) -> bool:
 	var depart := joueur.global_position + Vector3.UP * HAUTEUR_CAMERA
-	var place := camera.decalage_droit.rotated(Vector3.RIGHT, -deg_to_rad(degres)) * ZOOM
+	var place := camera.decalage_droit.rotated(Vector3.RIGHT, -deg_to_rad(degres)) * fiche.zoom
 	var requete := PhysicsRayQueryParameters3D.create(depart, depart + place)
 	var exclus: Array[RID] = [joueur.get_rid()]
 	for i in 12:
@@ -381,6 +451,9 @@ func _faire_le_geste() -> void:
 	etape = Etape.GESTE
 	modele.jouer_action(fiche.animation, DUREE_ANIMATION)
 	_allumer_les_etincelles()
+	decor = DecorCombinaison.monter(self, fiche, joueur.global_position)
+	if camera != null:
+		CameraSuiveuse.zoomer(self, fiche.zoom * AVANCEE_CAMERA, MOMENT_DU_COUP)
 
 
 # Kirin : l'éclair tombe du nuage dans sa main, tendue vers le sol (pour l'image : aucun dégât).
@@ -397,15 +470,25 @@ func _frapper() -> void:
 	if etincelles != null:
 		etincelles.emitting = false
 	Ressenti.secouer(0.85)
-	flash.color = Color(fiche.couleur.lightened(0.4), 0.7)
+	# (Court et léger : un flash trop fort cachait le geste, juste au moment du coup.)
+	flash.color = Color(fiche.couleur.lightened(0.4), 0.42)
 	var animation := create_tween().set_ignore_time_scale(true)
-	animation.tween_property(flash, "color:a", 0.0, 0.4).set_ease(Tween.EASE_OUT)
+	animation.tween_property(flash, "color:a", 0.0, 0.2).set_ease(Tween.EASE_OUT)
+	animation.parallel().tween_method(_faire_briller_le_heros, 0.6, 0.12, 0.5)
+	if camera != null:
+		CameraSuiveuse.zoomer(self, fiche.zoom * RECUL_CAMERA, 0.16)
 	ColereBoss.poser_une_onde(self, fiche.couleur, TAILLE_ONDE, 0.0)
 	ColereBoss.poser_une_onde(self, fiche.couleur_bis, TAILLE_ONDE * 0.8, ECART_ONDES)
 	var titre := TexteEcran.titre(self, fiche.titre.to_upper(), fiche.phrase,
 		fiche.couleur.lightened(0.15), 0.55, HAUTEUR_TITRE)
 	if titre != null:
 		titre.process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+# Il brille de la couleur de la combinaison (il se détache de la salle assombrie).
+func _faire_briller_le_heros(force: float) -> void:
+	if is_instance_valid(modele):
+		modele.voiler(Color(fiche.couleur.lightened(0.3), force))
 
 
 # Un compagnon qui arrive apparaît au moment du coup, dans un éclat (ou dès que la scène s'arrête).
@@ -429,6 +512,9 @@ func _revenir() -> void:
 	_tourner_le_modele(angle_avant, DUREE_RETOUR)
 	modele.arreter_action()
 	modele.mettre_a_jour(0.0, 0.0)
+	modele.voiler(Color.TRANSPARENT)
+	if decor != null:
+		decor.replier(DUREE_RETOUR)
 	_rendre_ses_armes()
 	_rendre_la_camera(DUREE_RETOUR)
 	_rendre_la_lumiere(DUREE_RETOUR)

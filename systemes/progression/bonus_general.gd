@@ -10,6 +10,8 @@ extends Bonus
 
 ## Points de vie maximum en plus (le joueur est aussi soigné d'autant).
 @export var vie_max: float = 0.0
+## Énergie maximum en plus (la barre jaune ; elle se remplit d'autant, étape 624).
+@export var energie_max: float = 0.0
 ## Dégâts en plus pour les coups de l'arme (corps à corps et arme de jet ; pas les sorts ni les
 ## effets des éléments) (0.08 = +8 %).
 @export var degats: float = 0.0
@@ -44,6 +46,8 @@ func appliquer(joueur: Joueur) -> void:
 	if vie_max > 0.0:
 		joueur.points_de_vie.maximum += vie_max
 		joueur.soigner(vie_max)
+	if energie_max > 0.0:
+		joueur.endurance.agrandir(energie_max)
 	joueur.facteur_degats += degats
 	joueur.facteur_degats_indirects += degats_indirects
 	joueur.bonus_vitesse += vitesse

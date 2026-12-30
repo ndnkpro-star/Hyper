@@ -4,10 +4,12 @@
 # chaque Disque de l'Écho part AUSSI d'elle (EchoRuines). Il faut donc la briser.
 # Elle se brise en 3 COUPS, quelle que soit leur force (chaque coup lui retire 1 point : elle a
 # 3 points de vie) ; les malus (brûlure...) ne lui font rien : c'est de la pierre.
-# Synergie : un coup de FOUDRE sur une statue fait sauter un éclair vers les autres statues
-# (elles se fissurent) et jusqu'à l'Écho lui-même, qui subit les dégâts du coup.
+# Synergie : un coup de FOUDRE sur une statue fait sauter un éclair jusqu'à l'Écho lui-même, qui
+# subit les dégâts du coup. (Étape 621 : l'éclair fissurait aussi les autres statues, et les trois
+# cassaient ensemble. Chaque pylône ne se brise plus que sous les coups qu'IL reçoit.)
 # Étape 593 (demande du 28/12/2026) : un trait de runes au sol la relie à l'Écho (TraitDeRune) ;
-# détruite, elle lui envoie un COURT-CIRCUIT qui arrête net son attaque (EchoRuines.court_circuit).
+# détruite, elle lui envoie un COURT-CIRCUIT qui arrête net son attaque et entame sa barre de break
+# (EchoRuines.court_circuit).
 class_name StatueEcho
 extends Ennemi
 
@@ -109,17 +111,10 @@ func subir_degats_statut(_montant: float, _statut: Statut, _source: Node3D) -> v
 	pass
 
 
-# Un éclair part d'elle vers les autres statues (un point de moins chacune) et vers l'Écho.
+# Un éclair part d'elle vers l'Écho, qui prend les dégâts du coup.
 func _relayer_la_foudre(degats: float) -> void:
 	var echo := _trouver_maitre()
 	var depart := global_position + Vector3.UP * 1.6
-	for noeud in get_tree().get_nodes_in_group(&"ennemis"):
-		var autre := noeud as StatueEcho
-		if autre == null or autre == self or autre.etat == Etat.MORT:
-			continue
-		var vers_autre := autre.global_position + Vector3.UP * 1.6
-		TraitLumineux.eclair(get_parent(), depart, vers_autre, COULEUR_FOUDRE)
-		autre.fissurer()
 	if echo != null and echo.etat != Etat.MORT:
 		var vers_echo := echo.global_position + Vector3.UP * 1.8
 		TraitLumineux.eclair(get_parent(), depart, vers_echo, COULEUR_FOUDRE)
@@ -127,14 +122,6 @@ func _relayer_la_foudre(degats: float) -> void:
 		if montant > 0.0:
 			ChiffreDegats.afficher(echo, montant, COULEUR_FOUDRE)
 			echo.points_de_vie.subir_degats(montant)
-
-
-# L'éclair d'une autre statue la fissure : un point de moins.
-func fissurer() -> void:
-	if etat == Etat.MORT:
-		return
-	temps_flash = 0.12
-	points_de_vie.subir_degats(1.0)
 
 
 func _porte_la_foudre(coup: Coup) -> bool:

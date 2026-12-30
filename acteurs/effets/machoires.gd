@@ -1,7 +1,7 @@
 # machoires.gd
 # Une GUEULE qui jaillit du sol, s'ouvre et claque (étape 579) : la morsure de la flaque du héros
-# (Résurgence niveau 2). Un dessin seulement : celui qui la pose fait les dégâts, au moment où elle
-# se referme (le signal « mord »).
+# (Résurgence niveau 2, MorsureFlaque) et celle de M le Maudit. Un dessin seulement : celui qui la
+# pose fait les dégâts, au moment où elle se referme (le signal « mord »).
 # Deux mâchoires (à gauche et à droite, vues de la caméra) tournent autour de leur pied ; chacune a
 # ses dents et son œil. Tout est fait de formes simples, d'une couleur unie.
 class_name Machoires
@@ -26,6 +26,8 @@ var taille: float = 1.0
 var couleur := Color(0.2, 0.5, 0.95, 0.96)
 var couleur_dedans := Color(0.07, 0.2, 0.5)
 var couleur_dents := Color(0.92, 0.98, 1.0)
+# Plus vite (2 = deux fois plus vite).
+var rythme: float = 1.0
 # Qui elle suit (null : elle reste où elle est).
 var proie: Node3D = null
 
@@ -45,7 +47,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	temps += delta
+	temps += delta * rythme
 	if is_instance_valid(proie) and not a_mordu:
 		global_position = Vector3(proie.global_position.x, global_position.y, proie.global_position.z)
 	var fin_claque := DUREE_MONTEE + DUREE_CLAQUE

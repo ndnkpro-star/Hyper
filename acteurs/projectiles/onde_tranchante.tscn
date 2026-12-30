@@ -4,14 +4,15 @@
 [ext_resource type="Script" uid="uid://dsx0uv7am854j" path="res://acteurs/projectiles/bourrasque_onde.gd" id="2_bourrasque"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_zone"]
-size = Vector3(1.6, 0.8, 0.4)
+size = Vector3(3.2, 0.8, 0.4)
 
 [node name="OndeTranchante" type="Area3D"]
 script = ExtResource("1_projectile")
+bute_par_le_milieu = true
 
 [node name="Zone" type="CollisionShape3D" parent="."]
 shape = SubResource("BoxShape3D_zone")
 
 [node name="Forme" type="Node3D" parent="."]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+transform = Transform3D(-2, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
 script = ExtResource("2_bourrasque")

@@ -9,6 +9,8 @@
 # Étape 522 (demande du 24/12/2026) : dans l'eau, le héros garde le bouton du sort appuyé et se
 # change en FLAQUE (FlaqueHeros) : il glisse dans l'eau, rien ne le touche, et il blesse les ennemis
 # au-dessus de lui.
+# Étape 623 (demande du 30/12/2026) : dès le niveau 2, plus de dégâts continus : quand la flaque
+# passe sous un ennemi, le héros d'eau jaillit et MORD (MorsureFlaque), toutes les 0,5 s au plus.
 # Étape 530 (demande du 24/12/2026) : le sort se lance aussi pendant un coup ou une roulade, sans le
 # couper (Sort.lancable_a_tout_moment). Avec plusieurs utilisations : DANS l'eau, le bouton change
 # toujours le héros en flaque ; dehors, il pose une autre source. Son dessin : SourceResurgence.
@@ -38,10 +40,13 @@ const DUREE_FONDU: float = 0.4
 @export var jaillit_a_la_fin: bool = false
 
 @export_group("Le héros en flaque d'eau")
-## Dégâts par seconde aux ennemis au-dessus de lui.
+## Niveau 1 : dégâts par seconde aux ennemis au-dessus de lui (0 = aucun).
 @export var degats_flaque: float = 10.0
-## Niveau 2 (étape 579) : dégâts de la morsure, quand il passe sous un ennemi (0 = aucune).
+## Dès le niveau 2 : dégâts de la morsure, quand il passe sous un ennemi (0 = aucune). Elle pose
+## aussi 1 Mouillé.
 @export var degats_morsure: float = 0.0
+## Temps (s) entre deux morsures.
+@export var intervalle_morsure: float = 0.5
 ## PV qu'il régénère par seconde (0 = aucun).
 @export var soin_flaque: float = 0.0
 ## Une orbe d'eau naît derrière lui chaque seconde.
@@ -167,17 +172,19 @@ func _devenir_une_flaque() -> void:
 	flaque_heros.commencer(self)
 
 
-# La gueule d'eau vient de se refermer sur cet ennemi (niveau 2, voir FlaqueHeros).
-func mordre(cible: Variant, gueule: Machoires, attaque: Attaque) -> void:
-	var lieu := gueule.global_position
-	EffetPonctuel.creer(SCENE_ECLABOUSSURE, lieu_des_effets(), lieu + Vector3.UP, 1.8, COULEUR)
-	if is_instance_valid(cible) and (cible as Ennemi).peut_etre_touche():
-		frapper_ennemi(cible as Ennemi, attaque, lieu, degats_morsure)
-		Ressenti.secouer(0.12)
-
-
 func texte_du_bouton() -> String:
 	return "Flaque (tenir)" if prend_le_bouton() else ""
+
+
+# Pendant la morsure, le héros d'eau bondit hors de la flaque (voir MorsureFlaque).
+func hauteur_du_heros() -> float:
+	if flaque_heros == null or flaque_heros.morsure == null:
+		return 0.0
+	return flaque_heros.morsure.hauteur()
+
+
+func voile_du_heros() -> Color:
+	return MorsureFlaque.VOILE if flaque_heros != null else Color.TRANSPARENT
 
 
 func _heros_dans_l_eau() -> bool:

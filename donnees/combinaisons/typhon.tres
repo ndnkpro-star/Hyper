@@ -1,6 +1,27 @@
 [gd_resource type="Resource" script_class="SceneCombinaison" format=3 uid="uid://bgw8vibqydo4d"]
 
 [ext_resource type="Script" uid="uid://cqvb5gc027h25" path="res://systemes/effets/scene_combinaison.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://byq1l0wvqu55m" path="res://acteurs/effets/piece_de_scene.gd" id="2_piece"]
+
+[sub_resource type="Resource" id="Piece_1"]
+script = ExtResource("2_piece")
+fichier = "res://modeles/effets/sorts/impact_torrent.glb"
+animation = "Gerbe"
+moment = 0.05
+taille = 1.4
+nombre = 8
+rayon = 2.0
+ecart = 0.1
+
+[sub_resource type="Resource" id="Piece_2"]
+script = ExtResource("2_piece")
+fichier = "res://modeles/effets/sorts/impact_torrent.glb"
+animation = "Gerbe"
+moment = 0.92
+taille = 2.4
+nombre = 6
+rayon = 3.1
+ecart = 0.03
 
 [resource]
 script = ExtResource("1_script")
@@ -13,3 +34,6 @@ phrase = "La mer se lève"
 biais = 20.0
 role = 0
 attente_max = 4.0
+zoom = 0.5
+descente = -14.0
+pieces = Array[ExtResource("2_piece")]([SubResource("Piece_1"), SubResource("Piece_2")])

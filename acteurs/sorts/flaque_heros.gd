@@ -2,11 +2,12 @@
 # Le héros changé en FLAQUE D'EAU (étape 522, demande du 24/12/2026), pendant une Résurgence :
 # il fond, et une flaque vive glisse dans l'eau de la source (elle ne peut pas en sortir) tant que
 # le bouton du sort reste appuyé.
-# - Les ennemis SOUS LESQUELS il passe perdent « degats_par_seconde » PV par seconde.
+# - Niveau 1 : les ennemis SOUS LESQUELS il passe perdent « degats_flaque » PV par seconde.
 # - Niveau 2 : il régénère, et une orbe d'eau naît chaque seconde derrière lui. Niveau 3 : plus
-#   de dégâts et de soin.
-# - Étape 579 : elle file 30 % plus vite, passe SOUS les murs et les obstacles, et au niveau 2 elle
-#   MORD : quand elle passe sous un ennemi, l'eau jaillit et une gueule se referme sur lui.
+#   de soin, et une morsure plus forte.
+# - Étape 579 : elle file 30 % plus vite, et passe SOUS les murs et les obstacles.
+# - Étape 623 : dès le niveau 2, plus de dégâts continus : elle MORD (MorsureFlaque). Le héros d'eau
+#   bondit hors de la flaque sous l'ennemi, toutes les 0,5 s au plus.
 # - Une flaque ne se touche pas : rien ne le blesse (le héros est « piloté », Joueur.pilote).
 # Posée par Resurgence (son enfant) ; elle ne fait que le mouvement, les coups et le dessin.
 class_name FlaqueHeros
@@ -19,8 +20,6 @@ const COULEUR_REFLET := Color(0.86, 0.96, 1.0, 0.95)
 const RAYON: float = 0.75
 ## Vitesse : × la marche du héros. Et le temps (s) pour prendre cette vitesse.
 const FACTEUR_VITESSE: float = 1.755
-## Temps (s) avant de pouvoir remordre le même ennemi.
-const REPOS_MORSURE: float = 1.3
 const ELAN: float = 9.0
 ## Temps (s) entre deux coups sur le même ennemi.
 const INTERVALLE_COUPS: float = 0.5
@@ -42,8 +41,8 @@ var attaque: Attaque = null
 var corps: Node3D = null
 var gouttes: Array[MeshInstance3D] = []
 var ondes: Array[MeshInstance3D] = []
-# Les ennemis mordus il y a peu : n° de l'ennemi -> moment (temps) où on peut le remordre.
-var mordus: Dictionary = {}
+# Dès le niveau 2 : la morsure (null : la flaque ne mord pas).
+var morsure: MorsureFlaque = null
 
 
 # Le héros fond : son modèle disparaît, les ennemis passent au-dessus de lui.
@@ -62,6 +61,10 @@ func commencer(la_source: Resurgence) -> void:
 	_montrer_le_heros(false)
 	_dessiner()
 	global_position = joueur.global_position
+	if source.degats_morsure > 0.0:
+		morsure = MorsureFlaque.new()
+		add_child(morsure)
+		morsure.preparer(self)
 	EffetPonctuel.creer(Resurgence.SCENE_ECLABOUSSURE, source.lieu_des_effets(),
 		joueur.global_position, 1.3, Resurgence.COULEUR)
 
@@ -72,12 +75,13 @@ func _physics_process(delta: float) -> void:
 	temps += delta
 	_glisser(delta)
 	_animer(delta)
-	avant_coups -= delta
-	if avant_coups <= 0.0:
-		avant_coups += INTERVALLE_COUPS
-		_blesser_au_dessus()
-	if source.degats_morsure > 0.0:
-		_mordre_au_dessus()
+	if source.degats_flaque > 0.0:
+		avant_coups -= delta
+		if avant_coups <= 0.0:
+			avant_coups += INTERVALLE_COUPS
+			_blesser_au_dessus()
+	if morsure != null:
+		morsure.avancer(delta)
 	if source.soin_flaque > 0.0:
 		avant_soin -= delta
 		if avant_soin <= 0.0:
@@ -114,27 +118,6 @@ func _blesser_au_dessus() -> void:
 	for ennemi in source.ennemis_autour(global_position, RAYON):
 		source.frapper_ennemi(ennemi, attaque, global_position,
 			source.degats_flaque * INTERVALLE_COUPS)
-
-
-# Une gueule d'eau jaillit sous chaque ennemi au-dessus de la flaque, et se referme sur lui. (Au
-# plus une à la fois par ennemi, puis REPOS_MORSURE secondes de repos.)
-func _mordre_au_dessus() -> void:
-	for ennemi in source.ennemis_autour(global_position, RAYON):
-		var numero := ennemi.get_instance_id()
-		if temps < float(mordus.get(numero, 0.0)):
-			continue
-		mordus[numero] = temps + REPOS_MORSURE
-		var gueule := Machoires.new()
-		gueule.taille = clampf(0.75 + 0.55 * Attaque.rayon_de(ennemi), 0.9, 2.2)
-		gueule.proie = ennemi
-		gueule.top_level = true
-		gueule.position = Vector3(ennemi.global_position.x, global_position.y,
-			ennemi.global_position.z)
-		source.add_child(gueule)
-		# (C'est la source qui fait les dégâts : le héros a pu redevenir lui-même entre-temps.)
-		gueule.mord.connect(source.mordre.bind(ennemi, gueule, attaque))
-		EffetPonctuel.creer(Resurgence.SCENE_ECLABOUSSURE, source.lieu_des_effets(),
-			gueule.position, 1.4, Resurgence.COULEUR)
 
 
 # --- Le dessin : une goutte aplatie qui s'étire en glissant, ses gouttes et ses ondes -----------
@@ -203,10 +186,13 @@ func _animer(_delta: float) -> void:
 
 # --- Il redevient lui-même --------------------------------------------------------------------
 
-# Appelé par la source : le héros ressort de l'eau (là où aucun ennemi ne le gêne). « en_jeu »
+# Appelé par la source : une morsure commencée porte quand même, et le héros ressort de l'eau (là
+# où aucun ennemi ne le gêne). « en_jeu »
 # faux : la salle change, on le rend seulement (rien à dessiner dans une salle qui part).
 func finir(en_jeu: bool) -> void:
 	if is_instance_valid(joueur):
+		if morsure != null:
+			morsure.finir(en_jeu)
 		if en_jeu:
 			joueur.global_position = source.place_libre(joueur.global_position)
 			joueur.reset_physics_interpolation()

@@ -11,7 +11,7 @@
 # 4. ONDE DE PIERRE (de près) : il repousse le héros (l'attaque « balayage » du boss).
 # À la moitié de sa vie, il s'énerve : DEUX échos au lieu d'un (1,5 s puis 3 s plus tard), et s'il
 # est trop frappé, il se CACHE dans une statue (il prend sa place, la statue vole en éclats).
-# Synergies : la FOUDRE saute de statue en statue jusqu'à lui (StatueEcho) ; le VENT renvoie son
+# Synergies : la FOUDRE saute d'une statue frappée jusqu'à lui (StatueEcho) ; le VENT renvoie son
 # disque (DisqueRicochet).
 class_name EchoRuines
 extends Boss
@@ -68,6 +68,8 @@ const LONGUEUR_VISEE_DISQUE: float = 10.0
 @export var distance_statues: float = 9.0
 ## Le court-circuit d'un pylône détruit le fige pendant ce temps (s).
 @export var duree_court_circuit: float = 0.8
+## Et il lui retire cette part de sa barre de break (0.03 = 3 %, étape 621).
+@export_range(0.0, 1.0) var break_par_pylone: float = 0.03
 ## Son geste quand un pylône casse (modeles/animations/echo_ruines.glb).
 @export var anim_court_circuit: String = "Echo_Court_circuit"
 ## Il ne repose des statues que quand elles sont toutes brisées, et pas avant ce temps (s).
@@ -490,6 +492,8 @@ func court_circuit(depuis: Vector3) -> void:
 	# La fin d'un étourdissement (« duree_etourdissement ») vient s'ajouter : on la retire d'avance.
 	var reste := maxf(duree_court_circuit - duree_etourdissement, 0.01)
 	temps_court_circuit = maxf(temps_court_circuit, reste)
+	# Chaque pylône détruit entame sa barre de break (étape 621).
+	BarreBreak.de(self).entamer(break_par_pylone)
 	_montrer_les_visees(false)
 	_changer_etat(Etat.ETOURDI)
 

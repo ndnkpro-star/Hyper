@@ -2,8 +2,8 @@
 # La liste du Voyageur D.D (étape 272, demande du 11/12/2026) : la MÊME présentation que le
 # trésor de Midas (ListeMidas : cartes rangées par élément, pastilles en haut), mais pour
 # RETIRER des objets de ses parties (jusqu'à ObjetsRetires.MAXIMUM, voir ObjetsRetires).
-# Toucher une carte retire l'objet (cadre lumineux, « RETIRÉ ») ; la toucher encore le
-# remet. « Terminé » (ou Échap) ferme la liste.
+# Toucher une carte retire l'objet (« RETIRÉ », barré d'une grosse croix rouge) ; la toucher encore
+# le remet. « Terminé » (ou Échap) ferme la liste.
 # Étape 281 (demande du 14/12/2026) : le bouton « Tout remettre en jeu » remet d'un coup tous les
 # objets retirés (ObjetsRetires.tout_remettre()) ; il est éteint quand aucun objet n'est retiré.
 # Un objet dont l'exploit n'est pas réussi reste un mystère (« 🗝 ??? ») : on ne voit ni son
@@ -88,7 +88,7 @@ func _creer_carte(bonus: Bonus, largeur: float) -> CarteChoix:
 	return carte
 
 
-# Ce que montre la carte : le mystère, l'objet retiré (cadre lumineux), ou l'objet.
+# Ce que montre la carte : le mystère, l'objet retiré (une croix rouge, étape 628), ou l'objet.
 func _habiller_carte(carte: CarteChoix, bonus: Bonus) -> void:
 	var retire := ObjetsRetires.est_retire(bonus)
 	var rang_objet := _rang(bonus)
@@ -106,7 +106,7 @@ func _habiller_carte(carte: CarteChoix, bonus: Bonus) -> void:
 			categorie = "À DÉBLOQUER (COLLECTIONNEUSE)"
 		carte.remplir(categorie, bonus.icone_affichee(), bonus.nom, bonus.description,
 			bonus.couleur)
-	carte.choisie = retire
+	carte.barree = retire
 
 
 # Toucher une carte : l'objet est retiré, ou remis (pas un mystère, ni un 6e objet).

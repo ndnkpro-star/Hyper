@@ -1,6 +1,33 @@
 [gd_resource type="Resource" script_class="SceneCombinaison" format=3 uid="uid://cqnv5auan5a6t"]
 
 [ext_resource type="Script" uid="uid://cqvb5gc027h25" path="res://systemes/effets/scene_combinaison.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://byq1l0wvqu55m" path="res://acteurs/effets/piece_de_scene.gd" id="2_piece"]
+
+[sub_resource type="Resource" id="Piece_1"]
+script = ExtResource("2_piece")
+fichier = "res://modeles/effets/sorts/lotus_tourbillon.glb"
+animation = "Tourne"
+animation_en_boucle = "Tourne"
+moment = 0.05
+taille = 1.0
+jusqu_au_coup = true
+
+[sub_resource type="Resource" id="Piece_2"]
+script = ExtResource("2_piece")
+fichier = "res://modeles/effets/sorts/eclair_surcharge.glb"
+animation = "Frappe"
+moment = 0.92
+taille = 0.3
+nombre = 3
+rayon = 1.6
+ecart = 0.05
+
+[sub_resource type="Resource" id="Piece_3"]
+script = ExtResource("2_piece")
+fichier = "res://modeles/effets/sorts/balayage.glb"
+animation = "Balaye"
+moment = 0.9
+taille = 1.0
 
 [resource]
 script = ExtResource("1_script")
@@ -13,3 +40,6 @@ phrase = "Plus vite que l'orage"
 biais = 60.0
 role = 0
 attente_max = 6.0
+zoom = 0.36
+descente = -42.0
+pieces = Array[ExtResource("2_piece")]([SubResource("Piece_1"), SubResource("Piece_2"), SubResource("Piece_3")])

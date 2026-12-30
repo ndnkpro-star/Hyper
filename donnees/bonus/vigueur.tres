@@ -5,7 +5,8 @@
 [resource]
 script = ExtResource("1_script")
 vie_max = 15.0
+energie_max = 5.0
 nom = "Vigueur"
-description = "+15 points de vie maximum (et 15 PV soignés tout de suite)."
+description = "+15 points de vie maximum (et 15 PV soignés tout de suite), et +5 d'énergie maximum."
 couleur = Color(0.95, 0.88, 0.65, 1)
 icone = "❤"

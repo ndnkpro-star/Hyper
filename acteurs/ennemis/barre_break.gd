@@ -138,12 +138,16 @@ func _prolonger(cible: Ennemi) -> void:
 
 
 func _quand_degats_subis(montant: float, force: float) -> void:
+	entamer(montant * force / maxf(boss.points_de_vie.maximum * PART_DE_LA_VIE, 1.0))
+
+
+## Retire cette part de la barre (0.03 = 3 % ; un pylône de l'Écho détruit, étape 621).
+func entamer(en_moins: float) -> void:
 	if boss.miroir or temps_a_terre > 0.0 or part <= 0.0 or boss.etat == Ennemi.Etat.MORT:
 		return
 	if not BarreBoss.montre_le_boss(boss) or not boss.barre_de_break_active():
 		return
-	var pleine := maxf(boss.points_de_vie.maximum * PART_DE_LA_VIE, 1.0)
-	part = maxf(part - montant * force / pleine, 0.0)
+	part = maxf(part - en_moins, 0.0)
 	# Vide : le break se fait au pas suivant (le coup en cours finit d'abord ce qu'il fait).
 	if part <= 0.0:
 		set_physics_process(true)

@@ -29,6 +29,9 @@ const DEMI_LARGEUR: float = 0.30
 const SANS_ENVELOPPE: PackedStringArray = [
 	"onde_tranchante", "piege_kunai", "parchemin_explosif", "buche_substitution"
 ]
+## La taille de l'élément autour d'un projectile (étape 622, demande du 30/12/2026 : il était deux
+## fois trop gros, on ne voyait plus le kunai).
+const TAILLE_DES_TIRS: float = 0.5
 ## La taille du héros pour laquelle tout est dessiné (l'échelle du chevalier dans le jeu).
 const TAILLE_DU_HEROS: float = 0.82
 
@@ -158,7 +161,7 @@ static func habiller(projectile: Projectile) -> void:
 	var rayon := 0.3
 	if zone != null and zone.shape is SphereShape3D:
 		rayon = (zone.shape as SphereShape3D).radius * zone.scale.x
-	var taille := clampf(rayon / 0.3, 0.7, 2.5)
+	var taille := clampf(rayon / 0.3, 0.7, 2.5) * TAILLE_DES_TIRS
 	for k in 1 if niveau >= 2 else noms.size():
 		var gros := taille * (1.0 if k == 0 else 1.25)
 		var enveloppe := forme("enveloppe_coup_" + noms[k], Vector3.UP)

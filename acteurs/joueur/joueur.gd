@@ -81,6 +81,8 @@ var protection_restante: float = 0.0
 # CLOUÉ sur place (étape 569, le Foo fighter) : plus rien ne le déplace (ni le joystick, ni la
 # roulade, ni un coup, ni un tapis roulant, ni un ennemi) et rien ne le blesse, malus compris.
 var cloue: bool = false
+# La Rafale du Taijutsu tenue longtemps (étape 626) : planté sur place, et des dégâts qui montent.
+var rafale: RafaleTenue = null
 
 var est_mort: bool = false
 # Salle d'essai : si vrai, le joueur ne perd plus de points de vie.
@@ -193,6 +195,8 @@ func _ready() -> void:
 	# Style toon : ombres en aplats et contour sombre (voir StyleToon).
 	StyleToon.habiller(materiau)
 	points_de_vie.mort.connect(_mourir)
+	rafale = RafaleTenue.new()
+	add_child(rafale)
 	_creer_modele()
 
 
@@ -217,6 +221,10 @@ func _physics_process(delta: float) -> void:
 		var vol := projection.vitesse(delta)
 		velocity.x = vol.x
 		velocity.z = vol.z
+	# Planté dans sa Rafale : plus rien ne le fait reculer (il garde l'élan de son Poing final).
+	if rafale.est_plante():
+		velocity -= Vector3(recul.x, 0.0, recul.z)
+		recul = Vector3.ZERO
 	if cloue:
 		velocity.x = 0.0
 		velocity.z = 0.0
@@ -576,7 +584,8 @@ func recevoir_coup(coup: Coup) -> void:
 	var sens := Vector3(coup.direction.x, 0.0, coup.direction.z).normalized()
 	recul = sens * coup.recul
 	# Une attaque de poussée (étape 295) : il est projeté 6 m en arrière (à la place du recul).
-	if not est_mort and ProjectionJoueur.est_une_poussee(self, coup):
+	# Sauf s'il est planté dans sa Rafale (étape 626) : il encaisse le coup sans bouger.
+	if not est_mort and not rafale.est_plante() and ProjectionJoueur.est_une_poussee(self, coup):
 		projection = ProjectionJoueur.commencer(self, coup)
 	# Les éléments du coup (élémentaires) posent leur statut sur nous.
 	if not est_mort:
@@ -731,7 +740,8 @@ func _animer_modele(delta: float, teinte: Color) -> void:
 	elif saut >= 0.0:
 		var levee := sin(PI * saut) * HAUTEUR_SAUT_PERILLEUX
 		modele_anime.pivoter_en_avant(-TAU * saut, HAUTEUR_PIVOT_ROULADE, levee)
-	elif levee_pilote > 0.0 or tour != 0.0 or vrille != 0.0:
+	# (Négatif : encore sous le sol, le héros d'eau de la Résurgence, étape 623.)
+	elif levee_pilote != 0.0 or tour != 0.0 or vrille != 0.0:
 		var pivot := HAUTEUR_PIVOT_ROULADE if tour != 0.0 else 0.0
 		modele_anime.pivoter_en_avant(tour, pivot, levee_pilote,
 			tour == 0.0 or combat.technique.tour_en_boule, vrille)
@@ -740,10 +750,15 @@ func _animer_modele(delta: float, teinte: Color) -> void:
 		modele_anime.pivoter_en_avant(TAU * roulade.avancee(), HAUTEUR_PIVOT_ROULADE)
 	elif sautait:
 		modele_anime.pivoter_en_avant(0.0, 0.0)
-	sautait = saut >= 0.0 or levee_pilote > 0.0 or tour != 0.0 or vrille != 0.0 \
+	sautait = saut >= 0.0 or levee_pilote != 0.0 or tour != 0.0 or vrille != 0.0 \
 		or projection != null
+	var voile_du_sort := Color.TRANSPARENT
+	if is_instance_valid(pilote):
+		voile_du_sort = pilote.voile_du_heros()
 	if temps_flash > 0.0:
 		modele_anime.voiler(Color(COULEUR_BLESSE, 0.55))
+	elif voile_du_sort.a > 0.0:
+		modele_anime.voiler(voile_du_sort)
 	elif combat.en_ombre:
 		modele_anime.voiler(COULEUR_OMBRE)
 	elif Intangible.est_intangible(self):

@@ -1,6 +1,17 @@
 [gd_resource type="Resource" script_class="SceneCombinaison" format=3 uid="uid://dg72oxg7wqrnt"]
 
 [ext_resource type="Script" uid="uid://cqvb5gc027h25" path="res://systemes/effets/scene_combinaison.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://byq1l0wvqu55m" path="res://acteurs/effets/piece_de_scene.gd" id="2_piece"]
+
+[sub_resource type="Resource" id="Piece_1"]
+script = ExtResource("2_piece")
+fichier = "res://modeles/effets/sorts/eclair_surcharge.glb"
+animation = "Frappe"
+moment = 0.05
+taille = 0.34
+nombre = 6
+rayon = 2.1
+ecart = 0.13
 
 [resource]
 script = ExtResource("1_script")
@@ -13,3 +24,6 @@ phrase = "Le ciel tombe dans sa main"
 biais = 22.0
 role = 1
 attente_max = 8.0
+zoom = 0.44
+descente = -34.0
+pieces = Array[ExtResource("2_piece")]([SubResource("Piece_1")])
