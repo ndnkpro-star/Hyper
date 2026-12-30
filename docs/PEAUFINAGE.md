@@ -690,11 +690,16 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   - **Répit de 0,5 s** : il divise à peu près par 2 les dégâts des attaques en rafale (rayon de M le Maudit : un coup toutes les 0,25 s). À compenser, ou très bien ainsi ?
   - **Poursuite lunaire** : 80 d'énergie en plus par ennemi achevé, toutes les 3 s : l'énergie compte-t-elle encore au Taijutsu ?
   - **Embrasement 3** : le soleil rend jusqu'à 15 Brûlures à chaque ennemi : trop fort avec les cartes de brûlure (Combustion, Fournaise) ?
-- **Poids de la page web (étapes 625 et 631)** : la mémoire du jeu est passée de 412 à 199 Mo après deux tours des 7 mondes (Chrome), et ne monte plus d'un tour à l'autre.
-  Dans le vrai Safari (Mac), la page entière prend environ 210 Mo de moins au même moment (789 Mo au lieu de 1 002 après 7 minutes) : le reste est surtout à Safari (le moteur
-  traduit pour la machine, les textes des shaders). Ce n'est donc pas une garantie sur iPhone : on attend les prochaines longues parties.
-  Si l'iPhone ferme encore la page : envoyer le rapport (Pause > Options > Image > Copier le rapport), qui dit maintenant si la page était devant ou cachée. Pistes qui restent, de la
-  plus sûre à la plus grosse : le fichier du jeu gardé en mémoire (37 Mo), les lettres (17 Mo d'images), le Lexique par morceaux (48 Mo pendant qu'on le lit), une vraie application.
+- **Poids de la page web (étapes 625, 631 et 634)** : la mémoire du jeu, après deux tours des 7 mondes (Chrome) : 412 Mo, puis 199, puis **138**. Quatre tours de suite : elle ne
+  monte que de 0,3 à 0,6 Mo par tour. Dans le vrai Safari, une grande part de la page est à Safari lui-même (le moteur traduit pour la machine, les textes des shaders) : ce n'est donc
+  pas une garantie sur iPhone. Si l'iPhone ferme encore la page : envoyer le rapport (Pause > Options > Image > Copier le rapport).
+  **Ce qu'on peut encore faire**, du plus utile au moins utile :
+  1. **Le fichier du jeu** (37 Mo gardés en mémoire) : réduire les 18 images de chargement (4,6 Mo de photos) et les modèles les plus lourds (`decor_echiquier` 3,3 Mo, `elements_coups` et
+     `portes_boss` 1,9 Mo, les grenouilles 1,5 Mo chacune), avec l'atelier 3D.
+  2. **Un seul exemplaire des animations** : les personnages bâtis sur le même squelette ont chacun leur copie des mêmes gestes (environ 0,7 Mo chacun).
+  3. **Un moteur plus petit** : retirer aussi les classes de Godot dont le jeu ne se sert pas (moins à télécharger, moins à traduire pour Safari). Gain à mesurer, essais longs.
+  4. **L'ombre du soleil** (8 Mo sur la puce) : deux fois moins fine en qualité Normale ; se voit un peu.
+  5. **Une vraie application** (sans page web) : plus de limite de Safari, mais il faut un Mac et un compte Apple.
   Mesurer : `CLAUDE.md`, « Mémoire du jeu sur le téléphone ».
 - **Essai arrêté tout seul (30/12/2026)** : retrouvé une 2e fois, et cette fois expliqué. L'écran de fin de partie était ouvert : l'essai avait gagné ou perdu dans la salle du boss, puis
   voulait quand même entrer dans le monde suivant. Une vraie partie ne fait jamais ça. L'essai le dit maintenant (« COMBAT FINI »).

@@ -8833,6 +8833,11 @@ il n'y a pas de fuite.
 | Tous les menus refermés | 120 Mo | 84 Mo |
 | Le hub, refait ensuite | 114 Mo | 76 Mo |
 | Le plus haut de cet essai | 152 Mo | 112 Mo |
+| **Deux tours des 7 mondes** : le hub au retour | 111 Mo | 79 Mo |
+| … le menu Pause au deuxième tour | 149 Mo | 90 Mo |
+| … le plus haut | 179 Mo | 128 Mo |
+| … la place totale prise par le jeu | 199 Mo | 138 Mo |
+| … les images sur la puce graphique, au retour | 47 Mo | 30 Mo |
 
 **Notions apprises**
 - **Une page à moitié vide pèse autant qu'une page pleine** : Godot range les lettres sur des pages, comme des autocollants. Un seul « ! » écrit en très grand demandait une page

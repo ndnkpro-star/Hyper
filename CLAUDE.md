@@ -1533,7 +1533,7 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   et mord ; `EffetSort.voile_du_heros()` = couleur du héros pendant un sort.
   SCÈNES DES COMBINAISONS : décor d'une fiche = `SceneCombinaison.pieces` (`PieceDeScene` : fichier de l'atelier, moment, place, cercle, `ouverture` = arc vide côté caméra,
   `teinte`), monté par `DecorCombinaison` ; caméra = `zoom`, `descente`, `biais` ; scènes en même temps = une file (groupe `GROUPE_FILE`).
-  MÉMOIRE DU JEU SUR LE WEB : `gardien.html` réserve `RESERVE` Mo au lancement (200 : ce que deux tours des 7 mondes demandent, étape 631 ; `hyper_reserve` dans la page : « non » = ce téléphone a refusé, plus jamais essayé). Si l'essai
+  MÉMOIRE DU JEU SUR LE WEB : `gardien.html` réserve `RESERVE` Mo au lancement (160 : deux tours des 7 mondes demandent 138, étape 634 ; `hyper_reserve` dans la page : « non » = ce téléphone a refusé, plus jamais essayé). Si l'essai
   web montre que la mémoire grandit encore en pleine partie, augmenter `RESERVE`. Une page fermée par le téléphone est reconnue au retour (`#relance`).
   Ce que chaque morceau du jeu pèse : workflow `essai_place.yml` (`outils/essais/mesurer_memoire.gd`, lignes « PLACE »).
   Essai : `-- --photos --reglages --lot-30b regles`, `cartes` ou `scenes` (`EssaiLot30b`).
