@@ -71,13 +71,24 @@ static func dernier_rapport() -> String:
 	return ""
 
 
-# « 2 coupures de l'image. La dernière : 24/12/2026 14:18, Le Glacier, salle 3 (12 min). »
+# « L'image s'est coupée 2 fois, le jeu s'est relancé tout seul 1 fois. La dernière : 24/12/2026
+# 14:18, Le Glacier, salle 3 (12 min de jeu). » (Étape 625 : les deux ne sont plus mélangées.)
 static func texte_des_coupures() -> String:
 	var liste := coupures()
 	if liste.is_empty() or not liste.back() is Dictionary:
 		return ""
 	var derniere: Dictionary = liste.back()
-	return "Image coupée par le téléphone : %d fois. La dernière : %s, %s (%d min de jeu)." % [
-		liste.size(), derniere.get("date", "?"), derniere.get("etat", "?"),
-		int(derniere.get("minutes", 0)),
+	var relances := 0
+	for coupure: Variant in liste:
+		if coupure is Dictionary and str((coupure as Dictionary).get("sorte", "")) == "arret":
+			relances += 1
+	var phrases := PackedStringArray()
+	if liste.size() > relances:
+		phrases.append("image coupée par le téléphone : %d fois" % (liste.size() - relances))
+	if relances > 0:
+		phrases.append("jeu relancé tout seul (page fermée par le téléphone) : %d fois" % relances)
+	var texte := " ; ".join(phrases)
+	return "%s. La dernière fois : %s, %s (%d min de jeu)." % [
+		texte.left(1).to_upper() + texte.substr(1), derniere.get("date", "?"),
+		derniere.get("etat", "?"), int(derniere.get("minutes", 0)),
 	]

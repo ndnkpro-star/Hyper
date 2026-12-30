@@ -8,7 +8,10 @@
      ce qui s'est passé et relance le jeu. Chaque coupure est notée (lue par page_web.gd).
   3. La boîte noire (étape 550) : la page garde les dernières secondes du jeu (ce qui arrive,
      donné par boite_noire.gd, le rythme des images, les programmes de la puce fabriqués). Après
-     une coupure, « Copier le rapport » donne tout cela en texte. Rien n'est envoyé nulle part. -->
+     une coupure, « Copier le rapport » donne tout cela en texte. Rien n'est envoyé nulle part.
+  4. Le jeu qui se relance tout seul (étape 625) : un téléphone FERME une page qui prend trop de
+     mémoire, sans prévenir, et la rouvre aussitôt : le jeu repart du début. La page neuve reconnaît
+     ce cas (la page d'avant n'a pas dit au revoir) et l'explique en bas de l'écran, avec le rapport. -->
 <style>
 #gardien { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center;
 	justify-content: center; background: #07070bf2; padding: 24px;
@@ -22,6 +25,13 @@
 #gardien button ~ button { font-size: 16px; padding: 10px 18px; margin-top: 12px; color: #e8c477;
 	background: transparent; border: 1px solid #c9a35a; }
 #gardien small { display: block; margin-top: 16px; font-size: 13px; color: #9c9484; }
+#relance { position: fixed; left: 12px; right: 12px; bottom: 26px; z-index: 900; margin: 0 auto;
+	max-width: 440px; padding: 16px 18px; box-sizing: border-box; border: 1px solid #c9a35a;
+	border-radius: 12px; background: linear-gradient(#1c1a22, #0e0d13); color: #e9e2d0;
+	font-family: Georgia, "Times New Roman", serif; font-size: 15px; line-height: 1.4; text-align: center; }
+#relance b { display: block; margin-bottom: 6px; font-size: 18px; font-weight: normal; color: #e8c477; }
+#relance button { font: inherit; margin: 12px 6px 0; padding: 9px 16px; color: #e8c477;
+	background: transparent; border: 1px solid #c9a35a; border-radius: 9px; }
 </style>
 <script>
 (function () {
@@ -29,6 +39,8 @@
 	var VERSION = "@VERSION@";
 	var CLE_COUPURES = "hyper_coupures";
 	var CLE_EN_COURS = "hyper_en_cours";
+	// Gardé par CET onglet seulement, même si le téléphone ferme la page et la rouvre (étape 625).
+	var CLE_ONGLET = "hyper_onglet";
 	var debut = Date.now();
 	var retour = 0; // Le moment où la personne est revenue sur la page (0 = jamais partie).
 	var coupee = false;
@@ -107,6 +119,48 @@
 		if (!coupee) { window.requestAnimationFrame(chaque_image); }
 	}
 	window.requestAnimationFrame(chaque_image);
+	// La mémoire du jeu lui-même (étape 625) : quand elle grossit, c'est noté (elle ne rétrécit jamais).
+	// Elle grossissait par bonds, le dernier (286 -> 343 Mo) EN PLEINE PARTIE : c'est à ce moment-là que
+	// Safari, sur iPhone, ferme la page et la rouvre sans rien dire. On réserve donc tout de suite la
+	// taille dont le jeu a besoin, avant qu'il démarre : elle ne bouge plus ensuite (une place réservée
+	// mais vide ne coûte rien). Si un téléphone ne le supporte pas (la page ne va pas jusqu'au hub), on
+	// ne réserve plus rien sur ce téléphone.
+	var RESERVE = 344; // Mo
+	var CLE_RESERVE = "hyper_reserve"; // "essai" : pas encore arrivé au hub ; "oui" ; "non".
+	var memoire = { objet: null, octets: 0, histoire: [] };
+	function reserver() {
+		var choix = lire(CLE_RESERVE);
+		if (choix === "essai") { choix = "non"; ecrire(CLE_RESERVE, choix); }
+		var manque = RESERVE * 16 - memoire.objet.buffer.byteLength / 65536; // (Des pages de 64 Ko.)
+		if (choix === "non" || manque <= 0) { return; }
+		if (choix !== "oui") { ecrire(CLE_RESERVE, "essai"); }
+		try { memoire.objet.grow(manque); } catch (erreur) { ecrire(CLE_RESERVE, "non"); }
+	}
+	["instantiate", "instantiateStreaming"].forEach(function (nom) {
+		var vraie = window.WebAssembly && WebAssembly[nom];
+		if (!vraie) { return; }
+		WebAssembly[nom] = function () {
+			return vraie.apply(WebAssembly, arguments).then(function (resultat) {
+				var sorties = (resultat.instance || resultat).exports || {};
+				Object.keys(sorties).forEach(function (cle) {
+					if (sorties[cle] instanceof WebAssembly.Memory) { memoire.objet = sorties[cle]; }
+				});
+				if (memoire.objet) { reserver(); }
+				return resultat;
+			});
+		};
+	});
+	function regarder_la_memoire() {
+		if (window.hyper_etat && lire(CLE_RESERVE) === "essai") { ecrire(CLE_RESERVE, "oui"); }
+		var octets = memoire.objet ? memoire.objet.buffer.byteLength : 0;
+		if (octets === memoire.octets) { return; }
+		memoire.octets = octets;
+		var texte = Math.round(octets / 1048576) + " Mo à " + Math.round((Date.now() - debut) / 1000) + " s";
+		memoire.histoire.push(texte);
+		if (memoire.histoire.length > 12) { memoire.histoire.shift(); }
+		evenement("(mémoire du jeu : " + texte + ")");
+	}
+	window.setInterval(regarder_la_memoire, 1000);
 	// Ce que le jeu demande à la puce graphique : on compte, sans rien changer.
 	var obtenir = HTMLCanvasElement.prototype.getContext;
 	HTMLCanvasElement.prototype.getContext = function (sorte, reglages) {
@@ -189,7 +243,8 @@
 			"puce : " + puce.programmes + " programmes (" + puce.fabriques + " fabriqués, dont "
 			+ puce.evites + " vides), " + puce.images + " images, " + puce.formes
 			+ " formes, premier coin " + (puce.premier_coin ? "oui" : "non") + " ; écran " + toile.width + "x" + toile.height + ", finesse "
-			+ window.devicePixelRatio + ", qualité " + (window.hyper_qualite || "?"),
+			+ window.devicePixelRatio + ", qualité " + (window.hyper_qualite === undefined ? "?" : window.hyper_qualite),
+			"mémoire du jeu : " + (memoire.histoire.join(", ") || "?") + " ; réservée : " + (lire(CLE_RESERVE) || "?"),
 			navigator.userAgent];
 		evenements.forEach(function (e) {
 			lignes.push("-" + ((maintenant - e[0]) / 1000).toFixed(2) + " s " + e[1]);
@@ -198,14 +253,29 @@
 	}
 
 	// La dernière fois, le jeu a-t-il disparu d'un coup (page tuée par le téléphone, sans message) ?
+	// Une page qu'on ferme ou qu'on recharge soi-même dit au revoir (« pagehide ») : elle ne laisse rien
+	// ici. Il reste donc : la page fermée par le téléphone pendant le jeu (« visible »), ou pendant qu'on
+	// était sur une autre application (le même onglet revient, alors qu'on ne l'a jamais fermé).
 	var avant = lire(CLE_EN_COURS);
-	if (avant && avant.visible) {
-		noter("arret", avant.etat, avant.version, avant.minutes, avant.rapport);
+	var meme_onglet = false;
+	try {
+		meme_onglet = window.sessionStorage.getItem(CLE_ONGLET) === "1";
+		window.sessionStorage.setItem(CLE_ONGLET, "1");
+	} catch (erreur) { /* mémoire du navigateur fermée : tant pis */ }
+	if (avant && (avant.visible || meme_onglet)) {
+		var ailleurs = !avant.visible;
+		noter("arret", avant.etat + (ailleurs ? " · en arrière-plan" : ""), avant.version, avant.minutes,
+			avant.rapport);
+		// (Bien plus tard, l'explication ne sert plus à rien : c'est seulement noté.)
+		var minutes_passees = (Date.now() - (avant.quand || 0)) / 60000;
+		if (minutes_passees < (ailleurs ? 30 : 3)) { annoncer_la_relance(avant, ailleurs); }
 	}
 	ecrire(CLE_EN_COURS, null);
+	// (Une page qui s'en va devient aussi « cachée », juste APRÈS son au revoir : on n'écrit plus rien.)
+	var partie = false;
 	function suivre() {
-		if (window.hyper_etat && !coupee) {
-			ecrire(CLE_EN_COURS, { etat: window.hyper_etat, version: VERSION, minutes: minutes(),
+		if (window.hyper_etat && !coupee && !partie) {
+			ecrire(CLE_EN_COURS, { etat: window.hyper_etat, version: VERSION, minutes: minutes(), quand: Date.now(),
 				visible: document.visibilityState === "visible", rapport: faire_le_rapport("arrêt") });
 		}
 	}
@@ -214,7 +284,13 @@
 		if (document.visibilityState === "visible") { retour = Date.now(); }
 		suivre();
 	});
-	window.addEventListener("pagehide", function () { ecrire(CLE_EN_COURS, null); });
+	window.addEventListener("pagehide", function () {
+		partie = true;
+		ecrire(CLE_EN_COURS, null);
+		// (Page quittée soi-même avant le hub : ce n'est pas un échec.)
+		if (lire(CLE_RESERVE) === "essai") { ecrire(CLE_RESERVE, null); }
+	});
+	window.addEventListener("pageshow", function () { partie = false; });
 
 	// Le bouton « Copier le rapport » : par le presse-papiers, sinon le texte s'affiche.
 	function copier(bouton, rapport) {
@@ -230,7 +306,29 @@
 			bouton.textContent = "Copié : colle-le dans ton message";
 		}).catch(a_la_main);
 	}
+	// En bas de l'écran, pendant que le jeu se recharge : ce qui vient de se passer.
+	function annoncer_la_relance(avant, ailleurs) {
+		if (!document.body) {
+			document.addEventListener("DOMContentLoaded", function () { annoncer_la_relance(avant, ailleurs); });
+			return;
+		}
+		var note = document.createElement("div");
+		note.id = "relance";
+		note.setAttribute("role", "status");
+		note.innerHTML = "<b>Le jeu s'est relancé tout seul</b><span></span><br>"
+			+ "<button type='button'>Copier le rapport</button><button type='button'>D'accord</button>";
+		note.querySelector("span").textContent = (ailleurs
+			? "Ton téléphone a fermé la page pendant que tu étais ailleurs, pour récupérer sa mémoire."
+			: "Le navigateur a fermé la page d'un coup, le plus souvent parce qu'elle prenait trop de mémoire.")
+			+ " Tes armes, ton Essence et tes exploits sont gardés. (" + avant.etat + ")";
+		var boutons = note.querySelectorAll("button");
+		boutons[0].addEventListener("click", function () { copier(boutons[0], avant.rapport || ""); });
+		boutons[1].addEventListener("click", function () { note.remove(); });
+		document.body.appendChild(note);
+	}
 	function montrer(etat, rapport) {
+		var note = document.getElementById("relance");
+		if (note) { note.remove(); }
 		var fond = document.createElement("div");
 		fond.id = "gardien";
 		fond.innerHTML = "<div role='alertdialog' aria-labelledby='gardien_titre'>"

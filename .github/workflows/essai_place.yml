@@ -1,0 +1,39 @@
+# Ce qui prend de la place dans la mémoire du jeu (étape 625), morceau par morceau :
+# outils/essais/mesurer_memoire.gd. Quelques minutes. Rien n'est publié.
+# Lancé seulement à la main (ou quand on change ces fichiers).
+name: Essai de la place en mémoire
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "outils/essais/mesurer_memoire.gd"
+      - ".github/workflows/essai_place.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: essai-place
+  cancel-in-progress: true
+
+jobs:
+  mesurer:
+    name: Mesurer
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: barichello/godot-ci:4.7.2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Un projet vide, pour comparer
+        run: |
+          mkdir -p "$RUNNER_TEMP/vide" && cd "$RUNNER_TEMP/vide"
+          printf 'config_version=5\n[application]\nconfig/name="vide"\n' > project.godot
+          printf 'extends SceneTree\nfunc _initialize() -> void:\n\tprint("PLACE projet vide %%.1f Mo" %% (Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0))\n\tquit()\n' > vide.gd
+          godot --headless --script res://vide.gd 2>&1 | grep PLACE
+      - name: Mesurer
+        run: |
+          godot --headless --import > /dev/null 2>&1 || godot --headless --editor --quit
+          timeout 400 godot --headless --script res://outils/essais/mesurer_memoire.gd 2>&1 | grep -a "PLACE\|SCRIPT ERROR\|Parse Error"

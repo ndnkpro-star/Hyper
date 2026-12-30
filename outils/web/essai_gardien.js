@@ -14,6 +14,9 @@ Engine.getMissingFeatures = function () { return []; };
 Engine.prototype.startGame = function () {
 	const c = document.getElementById("canvas");
 	window.__gl = c.getContext("webgl2");
+	// Un vrai petit programme, dont la mémoire fait 32 Mo au départ (comme celui de Godot).
+	const petit = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 5, 4, 1, 0, 128, 4, 7, 10, 1, 6, 109, 101, 109, 111, 114, 121, 2, 0]);
+	WebAssembly.instantiate(petit, {}).then(r => { window.__memoire = r.instance.exports.memory; });
 	c.addEventListener("webglcontextlost", function () { alert("WebGL context lost, please reload the page"); });
 	const pack = window.__config.mainPack || window.__config.executable + ".pck";
 	return Promise.all([fetch(pack), fetch(window.__config.executable + ".wasm")]).then(function (r) {
@@ -65,6 +68,7 @@ function verifier(quoi, juste, detail) {
 	const adresse = "http://127.0.0.1:" + serveur.address().port + "/";
 	const navigateur = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 	const contexte = await navigateur.newContext({ viewport: { width: 428, height: 790 }, deviceScaleFactor: 2 });
+	contexte.setDefaultTimeout(5000);
 	const page = await contexte.newPage();
 	const alertes = [];
 	page.on("dialog", d => { alertes.push(d.message()); d.dismiss(); });
@@ -74,6 +78,18 @@ function verifier(quoi, juste, detail) {
 	await ouvrir();
 	verifier("page à jour : une seule ouverture", pages === 1 && await page.evaluate("hyper_version") === "1111111111");
 	verifier("les fichiers du jeu se chargent", await page.evaluate("__charge") === "200,200");
+	const taille = p => p.evaluate("__memoire.buffer.byteLength / 1048576");
+	const reserve = p => p.evaluate("localStorage.getItem('hyper_reserve')");
+	verifier("la mémoire est réservée dès le départ", await taille(page) === 344, await taille(page) + " Mo");
+	await page.waitForTimeout(800);
+	verifier("arrivé au jeu : le téléphone la supporte", await reserve(page) === '"oui"', await reserve(page));
+	// Un téléphone qui a fermé la page pendant le chargement : on ne réserve plus.
+	await page.evaluate(() => window.addEventListener("pagehide", () => localStorage.setItem("hyper_reserve", '"essai"')));
+	await page.reload();
+	await page.waitForTimeout(300);
+	verifier("téléphone qui ne la supporte pas : plus de réserve",
+		await taille(page) === 32 && await reserve(page) === '"non"', await taille(page) + " Mo, " + await reserve(page));
+	await page.evaluate(() => localStorage.removeItem("hyper_reserve"));
 
 	publiee = V2;
 	page_servie = a => (a.searchParams.has("v") ? V2 : V1);
@@ -124,6 +140,36 @@ function verifier(quoi, juste, detail) {
 	const autre = await contexte.newPage();
 	await autre.goto(adresse);
 	verifier("un arrêt brutal est noté", JSON.parse(await autre.evaluate("hyper_coupures()")).pop().sorte === "arret");
+	const note = await autre.locator("#relance").innerText();
+	verifier("relance : un message l'explique", /relancé tout seul/.test(note) && /Monde 2, salle 3/.test(note), note);
+	await autre.screenshot({ path: path.join(os.tmpdir(), "relance.png") });
+	await autre.click("#relance button >> nth=0");
+	await autre.waitForTimeout(200);
+	const rapport_relance = await autre.evaluate(() => navigator.clipboard.readText());
+	verifier("relance : le rapport se copie, avec la mémoire du jeu", /mémoire du jeu : /.test(rapport_relance),
+		String.fromCharCode(10) + rapport_relance);
+	await autre.click("#relance button >> nth=1");
+	verifier("relance : « D'accord » enlève le message", await autre.locator("#relance").count() === 0);
+
+	// Le téléphone ferme la page pendant qu'on est ailleurs : le même onglet revient, sans au revoir.
+	const poser = quand => autre.evaluate(q => {
+		// (Après l'au revoir de cette page : c'est comme si elle n'avait pas pu le dire.)
+		window.addEventListener("pagehide", () => localStorage.setItem("hyper_en_cours", JSON.stringify({
+			etat: "Monde 3, salle 1", version: "x", minutes: 9, visible: false, quand: Date.now() - q, rapport: "r" })));
+	}, quand);
+	await poser(60000);
+	await autre.reload();
+	verifier("fermée en arrière-plan : c'est expliqué", /pendant que tu étais ailleurs/.test(
+		await autre.locator("#relance").innerText()));
+	await poser(3 * 3600000);
+	await autre.reload();
+	verifier("fermée il y a des heures : seulement noté", await autre.locator("#relance").count() === 0
+		&& /arrière-plan/.test(JSON.parse(await autre.evaluate("hyper_coupures()")).pop().etat));
+	await autre.evaluate(() => localStorage.setItem("hyper_en_cours", JSON.stringify({ etat: "Hub", visible: false,
+		quand: Date.now(), minutes: 1 })));
+	const neuf = await contexte.newPage();
+	await neuf.goto(adresse);
+	verifier("un nouvel onglet après une fermeture normale : rien", await neuf.locator("#relance").count() === 0);
 	await navigateur.close();
 	serveur.close();
 	console.log(echecs === 0 ? "GARDIEN OK" : "GARDIEN : " + echecs + " échec(s)");
