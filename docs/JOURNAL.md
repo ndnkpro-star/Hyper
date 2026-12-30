@@ -8871,3 +8871,25 @@ bouton « Fermer », tout en bas). Elle s'ouvre maintenant toujours en haut.
 **Notions apprises**
 - **Travailler en même temps plutôt qu'à la suite** : quatre machines qui font chacune un quart du travail finissent bien plus tôt, et rien n'est sauté.
 - **Ranger, ce n'est pas jeter** : pour être sûr de ne rien perdre en rangeant, on compte avant et après.
+
+---
+
+## Étape 636 : La Ronde de glace de la Valseuse de givre (30/12/2026)
+
+**Pourquoi** : la personne voulait que ce boss ait, comme l'Écho des Ruines, un moment où il faut faire autre chose que taper. L'idée est la sienne.
+
+**Ce qu'on a fait**
+- Tous les 30 % de vie perdus, la Valseuse **patine un cercle** : la glace sort de terre derrière elle, et elle s'y enferme. Plus rien ne la touche.
+- **Quatre danseuses miniatures** sortent alors de la glace. Elles dansent en rond autour du héros et le traversent d'une glissade, chacune son tour.
+- Chaque danseuse vaincue **fissure un quart** du cercle. La dernière le fait voler en éclats : le combat reprend.
+
+**Notions apprises**
+- **Un chef d'orchestre à part** : la ronde a son propre script. Quand elle commence, elle prend le boss par la main ; quand elle finit, elle le rend. Le reste du boss n'a pas changé.
+- **Danser ensemble sans se parler** : les danseuses lisent toutes la même horloge. Chacune calcule sa place d'après l'heure et son rang : elles restent à égale distance.
+- **Dessiner 49 blocs d'un coup** : la puce graphique reçoit deux formes (un bloc, un cristal) et la liste des endroits où les poser. C'est bien plus léger que 49 objets.
+
+**Comment tester (éditeur Godot)**
+1. F5 → hub → **salle d'essai** → menu des outils → **La Valseuse de givre**.
+2. Fais-lui perdre un tiers de sa vie : elle file patiner un cercle, la glace monte derrière elle.
+3. Frappe le cercle : « Bloqué ». Frappe les quatre danseuses : le cercle s'affaisse d'un quart à chaque fois, puis vole en éclats.
+4. Recommence : la ronde revient à 40 %, puis à 10 % de sa vie.

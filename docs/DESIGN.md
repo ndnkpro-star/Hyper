@@ -1773,6 +1773,15 @@ Les idées « juteuses » retenues (5, 6, 11, 13, 16, 17, 18). **Aucun son** : l
 - **Synergies** : **coup de feu** sur elle → sa glace (murs et verglas) fond dans 4,5 m autour du héros (1 fois
   par seconde au plus) ; **coup de vent** pendant l'arabesque → elle tombe, **sonnée 2 s** ; coup de vent quand
   elle est sur son propre verglas → recul × 2,5.
+- **Ronde de glace (étape 636, idée de la personne, 30/12/2026)** : chaque fois qu'elle a perdu **30 % de sa vie maximum** (à 70, 40 et 10 %), elle quitte le combat.
+  1. Elle file vers une place libre, à 6 m du héros environ, et y **patine un cercle** de 2,8 m de rayon (1,3 s) : la glace sort de terre juste derrière elle. Le héros pris
+     dedans est doucement poussé dehors.
+  2. Enfermée, elle tourne au milieu, les bras levés, et appelle **4 danseuses miniatures**. Dès le premier coup de patin, **rien ne la touche** (coups, sorts, brûlures, break) ;
+     le cercle ne casse ni aux coups ni au feu : « Bloqué ».
+  3. **Danseuse de givre** : 60 PV (× l'étage, comme toute invocation), 11 dégâts (Givre), ni expérience, ni or, ni Essence. Elles dansent en rond autour du héros et, chacune
+     son tour (toutes les 1,5 s), le traversent d'une **glissade** de 7,5 m (couloir allumé au sol 0,7 s avant). Un coup les interrompt, elles tombent et volent comme les autres.
+  4. Chaque danseuse vaincue **fissure un quart** du cercle ; la dernière le **fait voler en éclats** et le combat reprend.
+  - À terre, étourdie, en l'air ou au milieu de sa colère : la ronde attend. Deux tranches de 30 % perdues d'un seul coup : une seule ronde.
 
 #### Le Serpent des braises (Volcan, étape 254)
 - Formes simples (tête ronde à cornes, gueule de lave, collier de lave ; anneaux de roche ceinturés de lave).
@@ -2570,4 +2579,4 @@ Les actes : « ACTE II, Le public retient son souffle » sous 2/3 de sa vie, « 
 - **La page qui se relance toute seule** (étape 625) : un téléphone ferme une page qui prend trop de mémoire, sans prévenir, et la recharge. Le jeu demandait de la place en pleine
   partie ; il la **réserve maintenant d'un coup au lancement**. Si le téléphone refuse, il revient tout seul à l'ancienne façon. Et si la page est quand même relancée, un petit
   message le dit au retour, avec un bouton « Copier le rapport ».
-- **Valseuse de givre** : « Le faux pas » est refusé ; 10 autres idées dans `docs/IDEES_BOSS.md`, la personne choisit.
+- **Valseuse de givre** : « Le faux pas » et les 10 autres idées sont refusés ; la personne a donné la sienne, la **Ronde de glace** (étape 636, voir la Valseuse).

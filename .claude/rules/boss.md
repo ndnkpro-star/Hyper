@@ -109,6 +109,11 @@ paths:
   `EclatGivre extends Projectile` (rebond sur un miroir). Glisser : `Statut.adherence` (< 1 = malus) →
   `Joueur._glisser()` (`marche_glissee`, `ACCELERATION_GLISSADE`). Synergie vent : `coup.elements` dans
   `recevoir_coup` (l'élément Vent n'a pas de statut).
+  Ronde de glace (étape 636) : `RondeDeGlace` (`acteurs/ennemis/ronde_glace.gd`, RefCounted `ValseuseGivre.ronde` : `phase` AUCUNE / PATINE / ENFERMEE, `noter_la_vie()`,
+  `avancer(delta)` = vrai quand elle conduit le boss (son `_physics_process` saute alors tout le reste), `abandonner()`, `code()` / `recevoir()` = bits 5 et plus de
+  `etat_special()`) ; `est_protege()` = pendant toute la ronde. `CercleDeGlace extends FrappeAuSol` (`acteurs/effets/cercle_glace.gd`, 2 MultiMesh, `fissurer(restantes)`,
+  `se_briser()`, `CercleDeGlace.bloquer(corps)` appelé par les projectiles du joueur ; `_garder_dehors()` écarte héros et alliés). `DanseuseGivre extends Ennemi` (groupe
+  `DanseuseGivre.GROUPE`, l'heure commune = les pas de physique ; le modèle = celui de la Valseuse, × 0,74). Essai : `-- --monde 2 --photos --reglages --valseuse` (`EssaiValseuse`).
   Le Serpent des braises (étape 254, `SerpentBraises extends Boss`) : corps = `CorpsSerpent` (RefCounted : `creer()`,
   `suivre(point)` = trace de la tête, `bruler_au_contact()`, `couper()`, `effondrer()` ; static `accepter_coup()`,
   `anneaux_de()`, `faire_courir_la_foudre()`) qui pose des `AnneauSerpent extends Ennemi` (sans IA, groupe `invocations`,

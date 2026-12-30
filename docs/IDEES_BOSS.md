@@ -1,6 +1,6 @@
 # Idées pour les boss
 
-## La Valseuse de givre : 10 autres idées (30/12/2026, pas codées, la personne choisit)
+## La Valseuse de givre : 10 autres idées (30/12/2026, REFUSÉES par la personne : ne plus les proposer ; elle a donné la sienne, étape 636)
 
 « Le faux pas » (plus bas) est **refusé** par la personne : ne plus le proposer. Même demande qu'avant : donner au héros **quelque chose de précis à faire** pour l'affaiblir,
 comme les pylônes de l'Écho des Ruines. Les chiffres sont des propositions. « Break » = sa barre de break.

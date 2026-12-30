@@ -467,7 +467,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - [x] **Étapes 632 et 633 (30/12/2026)** : livraisons de l'atelier : la flaque qui mord (Résurgence) et le héros projeté (debout ou roulé au sol, poussière).
 - [x] **Étape 634 (30/12/2026)** : stabilité (4 tours des 7 mondes sans fuite) et mémoire : Lexique écrit au fil de la lecture, menus vidés quand on les ferme, un
   seul dessin par emoji, lettres rendues entre deux lieux, réserve de la physique, pages des grandes lettres. Ce qui reste possible : `docs/PEAUFINAGE.md`.
-- [ ] **Valseuse de givre** : une façon de l'affaiblir, comme l'Écho des Ruines (10 idées dans `docs/IDEES_BOSS.md`, « Le faux pas » refusé ; la personne choisit).
+- [x] **Étape 635 (30/12/2026)** : travailler plus vite : consignes en fiches, page « Où on en est », vérifications en parallèle, une seule commande, carte du jeu.
+- [x] **Étape 636 (30/12/2026)** : la Valseuse de givre s'enferme dans un cercle de glace tous les 30 % de vie perdus ; vaincre ses 4 danseuses miniatures le brise.
 - [ ] **Deux salles d'événement de plus** (demande du 28/12/2026) : idées dans `docs/IDEES_SALLES.md`, la personne choisit.
 - [ ] **Deux demandes que la personne est en train d'écrire** (28/12/2026) : un **objet actif** (« toutes les 25 secondes », « au-dessus de 100 PV ») et un
   changement pour **Buddy**. Attendre la suite avant de commencer.
