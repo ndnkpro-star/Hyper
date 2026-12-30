@@ -457,6 +457,9 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - [x] **Étape 608 (29/12/2026)** : les spéciales coûtent la moitié de leurs dégâts en énergie ; les sorts ne coûtent plus rien.
 - [x] **Étapes 609 à 611 (29/12/2026)** : léthargie de 4 s ; coups du combo et attaque chargée à la moitié de leurs dégâts ; Coup de grâce
   remboursé s'il achève sa cible ; objet de foudre « Pile de Volta » (+100 d'énergie maximum).
+- [x] **Étapes 612 à 619 (30/12/2026)** : esquive parfaite ; répit de 0,5 s après un coup ; Poursuite lunaire qui rend l'énergie ; cartes précieuses des objets
+  rares ; feu au sol à la forme de chaque zone ; malus qui grandissent avec les charges ; Embrasement 3 ; M le Maudit ; place du Shopper avant le boss.
+- [ ] **Valseuse de givre** : une façon de l'affaiblir, comme l'Écho des Ruines (« Le faux pas », `docs/IDEES_BOSS.md`, la personne choisit).
 - [ ] **Deux salles d'événement de plus** (demande du 28/12/2026) : idées dans `docs/IDEES_SALLES.md`, la personne choisit.
 - [ ] **Deux demandes que la personne est en train d'écrire** (28/12/2026) : un **objet actif** (« toutes les 25 secondes », « au-dessus de 100 PV ») et un
   changement pour **Buddy**. Attendre la suite avant de commencer.

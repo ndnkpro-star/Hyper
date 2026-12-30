@@ -1511,6 +1511,16 @@ de fichiers en plus à l'ouverture (et donc pas de conflits git) :
   sombre ou assez neutre pour que les zones de danger s'y voient. Essais : `-- --photos --reglages --pylones` et `--taniere` (`EssaiTaniere`).
 - Étape 606 (28/12/2026) : `Monde.ennemis_tardifs` + `salle_de_tous_les_ennemis` (5) → `Salle.ennemis_absents` → `Salle.ennemis_possibles()`. Un nouvel ennemi
   de monde : l'ajouter aux listes `TypeSalle.ennemis`, et décider s'il est tardif (environ 60 % des sortes avant la 5e salle ; lignes « VERIF ennemis »).
+- Lot du 30/12/2026 (étapes 612 à 619, règles dans DESIGN.md) :
+  ESQUIVE PARFAITE : `EsquiveParfaite` (`acteurs/joueur/esquive_parfaite.gd`, `Roulade.esquive`) = un LEURRE laissé 0,2 s au départ de la roulade, groupe
+  `EsquiveParfaite.GROUPE`. TOUTE nouvelle attaque d'ennemi qui cherche le héros parcourt `EsquiveParfaite.GROUPES` (joueur, alliés, leurre), pas seulement `joueur` (sauf la
+  lave, le feu et ce qu'une roulade n'évite pas). `Endurance.rendre(quantite)` ; `Ressenti.esquive_parfaite()` ; `TexteEcran.eclat()` = un mot bref en l'air.
+  RÉPIT : `Joueur.PROTECTION_APRES_COUP` (0,5 s) posé par `recevoir_coup` (coups de plus de 0 dégât). Un essai qui frappe le héros en boucle doit en tenir compte.
+  FEU AU SOL : `FeuAuSol` (`acteurs/effets/feu_au_sol.gd` : `ajouter_un_rectangle()`, `ajouter_un_rond()`, `hostile` = liseré rouge, `s_eteindre()`) = le dessin
+  de TOUTE zone de feu qui dure ; elle donne sa forme exacte, jamais un rond dans un rectangle. `FLAMMES_EN_TOUT` 480.
+  CARTES PRÉCIEUSES : `CarteChoix.precieuse = Objet.est_rare(contenu)`, à écrire partout où l'on crée la carte d'un objet ; dessin = `ParurePrecieuse`.
+  `Attaque.energie_gagnee_si_victoire` ; `Sort.statut_renforce` + `cumuls_max_en_plus` (tant que le sort est équipé, `Statuts._cumuls_max_pour`).
+  Essai : `-- --photos --reglages --lot-30 combat` ou `feux` (`EssaiLot30`).
 - **ABANDONNÉ (la personne, 25/12/2026) : les idées de nouveaux combos** (spéciale au milieu du combo, « le combo se souvient »...) : ne plus les
   proposer. `docs/IDEES_COUPS.md` ne garde que les mesures.
 - `trait` est un MOT RÉSERVÉ de Godot 4.7 : jamais comme nom de variable (gdparse ne le voit pas ; erreur

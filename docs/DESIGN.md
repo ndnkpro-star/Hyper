@@ -737,6 +737,16 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   (droit devant si on ne touche à rien).
 - Invulnérable pendant les 80 % premiers de la roulade. Étape 594 : plus d'attente entre deux roulades (0,8 s avant), c'est
   l'ÉNERGIE qui limite.
+- **Le répit après un coup** (étape 617, demande du 30/12/2026) : un coup qui blesse le héros le rend **invulnérable 0,5 s** (`Joueur.PROTECTION_APRES_COUP`) : coups,
+  tirs (ils le traversent) et dégâts des malus. Plusieurs ennemis ne peuvent donc plus l'écraser d'un seul coup. Le coup reçu fait tout son effet
+  (dégâts, malus, poussée) ; c'est le suivant qui passe à côté.
+- **L'esquive parfaite** (étape 617, même demande) : la roulade part dans les **0,2 s** avant qu'un coup touche l'endroit que le héros vient de quitter. Alors : le
+  jeu ralentit un instant (à 25 % pendant 0,45 s, puis 0,3 s pour revenir ; l'image pâlit un peu), « **Esquive parfaite** » s'écrit en or, et **l'énergie de la
+  roulade est rendue** (50, ou 25 avec la Plume du vent), même si elle venait de provoquer la léthargie.
+  - Comment : un leurre invisible reste 0,2 s au départ de la roulade (`EsquiveParfaite`) ; si une attaque le touche, c'est gagné. Une par roulade.
+  - Compte : coups au corps à corps, flèches et boules, cercles et couloirs annoncés au sol, charges, corps des boss.
+  - Ne compte pas (choix de Claude) : la lave et le feu qui durent, les zones qui ralentissent, la grande aiguille de la Veuve (une roulade ne l'évite pas), et une
+    roulade faite pendant le répit de 0,5 s (il n'y avait rien à esquiver). Pas encore en coop : les coups y sont calculés par le serveur.
 
 ### L'énergie et la léthargie (étape 594, demande du 28/12/2026)
 - Barre de **300**, fine et verte, sous la barre de vie (`Endurance`, `BarreEndurance`).
@@ -746,6 +756,8 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
   Substitution 25, Poursuite lunaire 24, Piège à kunai 23, Foo fighter 178 (il ne vide plus toute la barre). Potion, Marque de rappel : 0.
 - **Coup de grâce : rendu s'il achève sa cible** (étape 610, demande du 29/12/2026 ; `Attaque.energie_rendue_si_victoire`) : il ne coûte alors rien, même
   s'il restait trop peu d'énergie (pas de léthargie). « Énergie rendue » s'écrit au-dessus du héros. Marche aussi en coop.
+- **Poursuite lunaire : rendue si elle achève un ennemi, + 80 d'énergie** (étape 612, demande du 30/12/2026 ; `Attaque.energie_gagnee_si_victoire`) :
+  une seule fois par Poursuite, même si elle en achève trois. « +80 d'énergie » s'écrit au-dessus du héros.
 - **Coup d'arme : la moitié de ses dégâts** (étape 609, demande du 29/12/2026 ; `Endurance.PART_COUP` ; avant : tous, étape 605, demande du
   28/12/2026 ; encore avant : gratuit), combo et attaque chargée. Le prix des spéciales, déjà divisé par 2 à l'étape 608, n'a pas changé. On compte le total de
   ce que le coup fait à UN ennemi (dégâts × frappes × projectiles), avec ses dégâts **de base** : les cartes de dégâts ne le rendent pas
@@ -1340,7 +1352,7 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
 ### M le Maudit : l'embuscade au départ (étape 88, choix du 01/12/2026)
 - Quand le joueur touche une porte pour quitter une salle (n'importe laquelle sauf celle du boss, ni, depuis
   l'étape 192 (demande du 04/12/2026), une salle où se trouve une **fontaine**), il y a
-  **1 chance sur 80** (1 sur 20 avant l'étape 173, 1 sur 40 à l'étape 173) que **M le Maudit** surgisse : les portes **disparaissent** et « **« M le Maudit » vous
+  **1 chance sur 160** (étape 618, demande du 30/12/2026 ; 1 sur 80 avant, 1 sur 40 à l'étape 173, 1 sur 20 au début) que **M le Maudit** surgisse : les portes **disparaissent** et « **« M le Maudit » vous
   attaque !** » s'affiche **en grand et en rouge**. Une seule chance par salle.
 - M (grande capsule violet sombre, qui luit) : **1000 PV** × le multiplicateur du monde et de la difficulté
   qui monte ; rapporte l'or et l'Essence d'un mini-boss, et **2 fois son expérience** (120, étape 110). Pas interrompu par les coups.
@@ -1348,7 +1360,7 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
   | Attaque | Effet | Recharge |
   |---|---|---|
   | **Zones maudites** | 4 disques violets au sol (un sous le joueur, 3 au hasard), de 1,6 m de rayon : le joueur qui marche dessus est **ralenti de moitié** (Entrave) ; ils **explosent 3 s** après leur apparition (**20 dégâts** sur le joueur encore dessus) | 7 s |
-  | **Rayon maudit** | après 1 s (couloir au sol), un **rayon continu pendant 3 s** (14 m, arrêté par les murs et les piliers), qui suit **lentement** le joueur (45°/s) : **5 dégâts toutes les 0,25 s** ; puis **2 s de repos** | 8 s |
+  | **Rayon maudit** | après 1 s (couloir au sol), un **rayon continu pendant 3 s** (**28 m** depuis l'étape 618, 14 avant ; arrêté par les murs et les piliers), qui suit **lentement** le joueur (45°/s) : **5 dégâts toutes les 0,25 s** ; puis **2 s de repos** | 8 s |
   | **Téléportations** | **2 à 8 fois de suite** (5 avant l'étape 110 ; toutes les **0,6 s** : 0,3 s de l'étape 163 à l'étape 173), il disparaît et réapparaît ailleurs dans la salle (4 à 12 m du joueur), et lance à chaque fois une **boule d'énergie** sur le joueur (**12 dégâts**) | 9 s |
 - Depuis l'étape 163 : **ses dégâts sont doublés** (« Facteur Degats » 2,4 = le double des autres ennemis ;
   les chiffres du tableau sont ceux d'avant ce doublement).
@@ -2467,6 +2479,8 @@ Les actes : « ACTE II, Le public retient son souffle » sous 2/3 de sa vie, « 
 **Cartes, objets, taux** (étape 578)
 - **Agilité** : + 6 % de vitesse d'attaque en plus de la vitesse. **Charge rapide** : après 1 Agilité (Concentration avant).
 - **Objets RARES** (`Objet.rare`) : 4 fois moins de chances de sortir. Dernière étincelle et Sangsue, et rien d'autre pour l'instant (28/12/2026).
+  Étape 616 (demande du 30/12/2026) : leur carte est **précieuse** partout où on la voit (`ParurePrecieuse`) : verre ambré, double liseré d'or aux coins creusés,
+  pierre taillée à la couleur de l'objet, étincelle qui court sur le bord, rayons d'or derrière l'image. Pas de mot « rare » écrit en plus.
 - **Enclume d'Héphaïstos** (feu, **RARE** depuis l'étape 591, demande du 28/12/2026) : les dégâts de feu vident 50 % plus vite la barre de break des boss de monde. **Lotus des naïades** (eau) : un ennemi
   achevé par la spéciale rend 5 PV.
 - Shopper : 15 % (30 avant). Salle de Midas : deux fois plus rare. Repos des Danaïdes : 40, 50, 60, 70 pièces au 1er soin (20 de plus dans chaque monde).
@@ -2520,3 +2534,15 @@ Les actes : « ACTE II, Le public retient son souffle » sous 2/3 de sa vie, « 
 - D'autres facteurs d'évolution des armes (en plus de l'utilisation) : plus tard.
 - Sujets reportés au peaufinage (réactions entre éléments, autres bonus, équilibrage…) :
   voir `docs/PEAUFINAGE.md`.
+
+### Lot du 30/12/2026 (étapes 612 à 619, demandes de la personne)
+- **Poursuite lunaire**, **répit après un coup**, **esquive parfaite** : voir « Défense » et « L'énergie et la léthargie ». **M le Maudit** : voir son embuscade.
+  **Objets rares** : voir « Cartes, objets, taux ».
+- **Repos des Danaïdes** (étape 613) : le Shopper est **à gauche de la porte du boss** (avant : loin de la porte, au milieu du mur).
+- **Malus visibles sur les ennemis** (étape 614) : à la 1re charge, l'élément est **2 fois plus petit** et **presque transparent** (30 %) ; taille et opacité montent
+  au prorata des charges ; au maximum, il retrouve sa taille et son opacité d'avant.
+- **Le feu a la forme de la zone** (étape 615) : toutes les zones de feu qui durent ont maintenant un vrai feu de l'atelier, qui remplit **exactement** la zone qui
+  brûle : un rectangle pour la traînée du Plasma, la fissure et la marée du Roi des cendres ; un rond pour les flaques (coupé au bord de la salle pour
+  l'Embrasement niv. 3). Règle : liseré **orange** = ton feu ; liseré **rouge** = celui d'un ennemi. Les cercles des attaques passent toujours par-dessus.
+- **Embrasement niv. 3** (étape 619) : tant que ce sort est équipé, un ennemi peut porter **5 Brûlures de plus** (15 au lieu de 10, en plus de la Chandelle
+  infernale) ; et le soleil **rend à chaque ennemi touché toutes les Brûlures qu'il a avalées** (jusqu'au maximum de l'ennemi). Avant : 4 Brûlures neuves.

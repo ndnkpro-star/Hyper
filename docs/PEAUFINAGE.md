@@ -676,3 +676,9 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
     `donnees/decors/glacier.tres`.)
   - **Images de chargement** : celle du Loup-garou montre encore l'ancien sol du Glacier. **Gardée comme elle est pour l'instant** (la personne, 28/12/2026).
   - **Chapeau de l'Écho** : vu du téléphone, il cache presque tout son geste de court-circuit ; on voit surtout le cambré du début.
+- **Lot du 30/12/2026 (étapes 612 à 619)**, chiffres de Claude à régler en jouant :
+  - **Esquive parfaite** : 0,2 s de fenêtre (`EsquiveParfaite.FENETRE`) : trop facile, trop dur ? Ralenti de 0,45 s à 25 % (`Ressenti.FACTEUR_ESQUIVE`, `DUREE_ESQUIVE`).
+  - **Coop** : pas d'esquive parfaite à plusieurs (les coups sont calculés par le serveur, qui n'a pas le leurre). Le répit de 0,5 s, lui, marche.
+  - **Répit de 0,5 s** : il divise à peu près par 2 les dégâts des attaques en rafale (rayon de M le Maudit : un coup toutes les 0,25 s). À compenser, ou très bien ainsi ?
+  - **Poursuite lunaire** : 80 d'énergie en plus par ennemi achevé, toutes les 3 s : l'énergie compte-t-elle encore au Taijutsu ?
+  - **Embrasement 3** : le soleil rend jusqu'à 15 Brûlures à chaque ennemi : trop fort avec les cartes de brûlure (Combustion, Fournaise) ?

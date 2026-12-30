@@ -8695,3 +8695,33 @@ Maîtrise élémentaire. Les textes comme « Brûlure 4/10 » restent au-dessus 
 2. **Salle d'essai** : frappe sans t'arrêter jusqu'à la léthargie : la barre violette se remplit en 4 secondes.
 3. Fais apparaître un squelette, fais-le tomber (Demi-lune), puis Coup de grâce : s'il meurt, « Énergie rendue » s'écrit et la barre ne bouge pas.
 4. Au pupitre, prends la **Pile de Volta** (Foudre) : la barre passe à 400.
+
+## Étapes 612 à 619 : esquive parfaite, répit et cartes précieuses (30/12/2026)
+
+**Ce qu'on a fait**
+- Étape 612 : la Poursuite lunaire qui achève un ennemi rend son énergie, + 80.
+- Étape 613 : le Shopper du Repos des Danaïdes est à gauche de la porte du boss.
+- Étape 614 : les malus dessinés sur les ennemis grandissent et deviennent nets avec les charges.
+- Étape 615 : le feu au sol a la forme exacte de la zone qui brûle.
+- Étape 616 : les objets rares ont une carte précieuse.
+- Étape 617 : invulnérable 0,5 s après un coup, et l'esquive parfaite.
+- Étape 618 : M le Maudit deux fois plus rare, son rayon deux fois plus long.
+- Étape 619 : l'Embrasement 3 rend les Brûlures avalées, et en permet 5 de plus.
+
+**Notions apprises**
+- **Un leurre plutôt que mille questions** : comment savoir qu'un coup « aurait touché » le héros ? On pourrait le demander à chaque attaque du jeu. À la
+  place, la roulade laisse un **leurre invisible** à son point de départ pendant 0,2 s. Les attaques le frappent comme un héros ; s'il est touché, l'esquive est parfaite.
+- **Une seule valeur, deux effets** : pour les malus, le nombre de charges devient un nombre entre 0 et 1. Ce même nombre règle la taille ET l'opacité,
+  avec `mix(petit, grand, charge)` : à 0 on a le petit, à 1 le grand, à 0,5 le milieu.
+- **Décrire une forme, pas la dessiner** : une zone de feu donne la liste de ses rectangles et de ses ronds ; `FeuAuSol` sème les flammes dedans. Une nouvelle
+  zone n'a rien à dessiner : elle dit sa forme, et le feu la remplit.
+- **La même carte, habillée autrement** : une carte précieuse est la carte normale avec une case cochée (`precieuse`). Le dessin en plus est dans un fichier à part
+  (`parure_precieuse.gd`), donc tous les écrans qui montrent des cartes l'ont eu d'un coup.
+
+**Comment tester (éditeur Godot)**
+1. F5 → hub → **salle d'essai** → un squelette. Attends qu'il lève son arme, et roule au dernier moment : ralenti, « Esquive parfaite », et la barre verte remonte.
+2. Laisse-toi toucher par trois squelettes à la fois : un seul coup passe, puis 0,5 s de répit.
+3. Au pupitre, prends **Blaster** (Plasma) et tire le rayon : la traînée brûle en rectangle, avec un liseré orange.
+4. Pose des Brûlures sur un ennemi : les flammes sont petites et pâles, puis grandissent.
+5. Chez le **Voyageur D.D** ou dans un coffre de Midas : la Sangsue, la Dernière étincelle et l'Enclume d'Héphaïstos ont leur carte dorée.
+6. Taijutsu, spéciale **Poursuite lunaire** : projette un ennemi presque mort, puis lance-la : « +80 d'énergie ».
