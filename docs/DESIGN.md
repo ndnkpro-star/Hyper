@@ -2480,7 +2480,7 @@ Les actes : « ACTE II, Le public retient son souffle » sous 2/3 de sa vie, « 
 - **Agilité** : + 6 % de vitesse d'attaque en plus de la vitesse. **Charge rapide** : après 1 Agilité (Concentration avant).
 - **Objets RARES** (`Objet.rare`) : 4 fois moins de chances de sortir. Dernière étincelle et Sangsue, et rien d'autre pour l'instant (28/12/2026).
   Étape 616 (demande du 30/12/2026) : leur carte est **précieuse** partout où on la voit (`ParurePrecieuse`) : verre ambré, double liseré d'or aux coins creusés,
-  pierre taillée à la couleur de l'objet, étincelle qui court sur le bord, rayons d'or derrière l'image. Pas de mot « rare » écrit en plus.
+  pierre taillée à la couleur de l'objet, étincelle qui court sur le bord, rayons d'or derrière l'image, et « OBJET RARE » en haut de la carte.
 - **Enclume d'Héphaïstos** (feu, **RARE** depuis l'étape 591, demande du 28/12/2026) : les dégâts de feu vident 50 % plus vite la barre de break des boss de monde. **Lotus des naïades** (eau) : un ennemi
   achevé par la spéciale rend 5 PV.
 - Shopper : 15 % (30 avant). Salle de Midas : deux fois plus rare. Repos des Danaïdes : 40, 50, 60, 70 pièces au 1er soin (20 de plus dans chaque monde).

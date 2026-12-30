@@ -1,14 +1,17 @@
 // flammes_au_sol.gdshader (étape 615) — les flammes d'une zone de feu (FeuAuSol) : toutes les copies d'une même flamme (MultiMesh), chacune avec sa danse. Un seul dessin par zone.
-// UV.y : la hauteur sur la flamme (0 = le pied, 1 = la pointe). Elles restent debout et tournées vers la caméra : le cœur jaune est devant, comme sur le feu de l'atelier 3D.
+// UV.y : la hauteur sur la flamme (0 = le pied, 1 = la pointe) ; UV2.x : 0 la flamme rouge, 1 son cœur jaune. Elles restent debout et tournées vers la caméra : le cœur jaune est devant, comme sur le feu de l'atelier 3D.
 shader_type spatial;
 render_mode unshaded, cull_disabled, shadows_disabled, skip_vertex_transform;
 
 uniform float vie : hint_range(0.0, 1.0) = 0.0;
 uniform float decalage = 0.0;
 
+varying flat vec3 teinte;
+
 void vertex() {
 	float phase = float(INSTANCE_ID) * 2.4 + decalage;
 	float h = UV.y;
+	teinte = UV2.x < 0.5 ? vec3(0.888, 0.017, 0.003) : vec3(1.7, 0.97, 0.037);
 	// Chacune prend feu à son tour, puis respire.
 	float debut = fract(phase * 0.37) * 0.45;
 	float taille = smoothstep(debut, debut + 0.55, vie) * (0.88 + 0.12 * sin(TIME * 2.3 + phase * 5.0));
@@ -25,5 +28,5 @@ void vertex() {
 }
 
 void fragment() {
-	ALBEDO = COLOR.rgb * COLOR.a * 2.0;
+	ALBEDO = teinte;
 }

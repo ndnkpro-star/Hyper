@@ -507,7 +507,7 @@ func _laisser_la_trainee() -> void:
 	flamme.element_feu = element_feu
 	flamme.rayon = rayon_flamme
 	flamme.delai = 0.12
-	flamme.couleur = CireAuSol.COULEUR_FLAMME
+	flamme.couleur = COULEUR_FLAMME
 	flamme.duree_flaque = duree_flammes
 	flamme.top_level = true
 	flamme.position = global_position

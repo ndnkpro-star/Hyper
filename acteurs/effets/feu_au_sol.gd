@@ -12,18 +12,19 @@ extends Node3D
 
 const SHADER_SOL: Shader = preload("res://acteurs/effets/feu_au_sol.gdshader")
 const SHADER_FLAMMES: Shader = preload("res://acteurs/effets/flammes_au_sol.gdshader")
-## Les couleurs du feu de l'atelier (a = la force de la lumière, sur 2).
-const LAVE := Color(1.0, 0.133, 0.003, 0.625)
-const CROUTES: Array[Color] = [
-	Color(0.016, 0.004, 0.003, 0.5), Color(0.029, 0.006, 0.004, 0.5), Color(0.01, 0.003, 0.003, 0.5)
-]
-const ROUGE := Color(0.888, 0.017, 0.003, 0.5)
-const JAUNE := Color(1.0, 0.57, 0.022, 0.85)
-## Le liseré d'un feu d'ENNEMI (celui-là brûle le héros), et sa largeur (m).
-const DANGER := Color(1.0, 0.0, 0.035, 0.75)
-const LARGEUR_DANGER: float = 0.09
+## Les matières du sol : leurs couleurs (celles du feu de l'atelier) sont dans le shader, au même
+## numéro. (Pas dans les couleurs des sommets : Godot les assombrit, la lave devenait rouge.)
+const LAVE: int = 0
+const DANGER: int = 1
+const CROUTE: int = 2
+const SORTES_DE_CROUTES: int = 3
+## Les deux matières d'une flamme.
+const ROUGE: int = 0
+const JAUNE: int = 1
+## Le liseré rouge d'un feu d'ENNEMI (celui-là brûle le héros), et sa largeur (m).
+const LARGEUR_DANGER: float = 0.13
 ## Une flamme : sa hauteur (m), et ses étages (hauteur de 0 à 1, rayon en m, penchée sur le côté).
-const HAUTEUR_FLAMME: float = 0.8
+const HAUTEUR_FLAMME: float = 0.9
 const ETAGES: Array[Vector3] = [
 	Vector3(0.0, 0.1, 0.0), Vector3(0.17, 0.165, 0.03), Vector3(0.4, 0.14, 0.055),
 	Vector3(0.68, 0.075, 0.02)
@@ -31,16 +32,20 @@ const ETAGES: Array[Vector3] = [
 const COTES_FLAMME: int = 5
 ## Le nombre de flammes et de croûtes par mètre carré, et leur nombre au plus par zone.
 const FLAMMES_PAR_M2: float = 0.95
-const CROUTES_PAR_M2: float = 1.15
+const CROUTES_PAR_M2: float = 1.0
 const FLAMMES_MAX: int = 130
-const CROUTES_MAX: int = 260
+const CROUTES_MAX: int = 170
 ## Dans toute la salle, au plus tant de flammes : au-delà, les nouvelles zones en ont moins.
 const FLAMMES_EN_TOUT: int = 480
 const DUREE_NAISSANCE: float = 0.3
 ## Le bord de la lave ondule d'autant (m), avec un point tous les PAS_DU_BORD m.
 const ONDULATION: float = 0.12
 const PAS_DU_BORD: float = 0.32
-const HAUTEUR_CROUTE: float = 0.012
+const HAUTEUR_CROUTE: float = 0.014
+## Les croûtes se touchent presque, comme une boue séchée : la largeur (m) des fissures où l'on voit
+## la lave, et celle du bord tout autour.
+const FISSURE: float = 0.13
+const BORD_DE_LAVE: float = 0.17
 ## Sa hauteur (m) : au-dessus des dalles des Ruines, mais sous les zones rouges qui annoncent un
 ## coup (on doit toujours les voir). Deux feux l'un sur l'autre : chacun est un peu plus haut que
 ## le précédent (ils ne clignotent pas).
@@ -69,7 +74,7 @@ var matiere_flammes := ShaderMaterial.new()
 var _hasard := RandomNumberGenerator.new()
 # Le dessin du sol, qui grandit morceau après morceau.
 var _points := PackedVector3Array()
-var _couleurs := PackedColorArray()
+var _matieres := PackedVector2Array()
 var _replis := PackedVector2Array()
 var _indices := PackedInt32Array()
 
@@ -145,8 +150,7 @@ func suivre_a_distance(s_eteint: bool) -> void:
 # La lave et les croûtes d'un rectangle ; rend la place de ses flammes.
 func _remplir_le_rectangle(zone: Rect2) -> PackedVector2Array:
 	# Le tour, dans l'ordre, un peu en dedans (jamais plus loin que la vraie zone).
-	var coins := PackedVector2Array([zone.position, Vector2(zone.end.x, zone.position.y), zone.end,
-		Vector2(zone.position.x, zone.end.y)])
+	var coins := _coins_de(zone)
 	var milieu := zone.get_center()
 	var tour := PackedVector2Array()
 	for i in 4:
@@ -166,9 +170,12 @@ func _remplir_le_rectangle(zone: Rect2) -> PackedVector2Array:
 		debut = Vector2(zone.position.x + demi, milieu.y)
 		fin = Vector2(zone.end.x - demi, milieu.y)
 	_ajouter_la_lave(tour, debut, fin)
-	for case: Vector3 in _quadrillage(zone, CROUTES_PAR_M2, CROUTES_MAX, 0.85):
-		_ajouter_une_croute(Vector2(case.x, case.y), case.z * 0.56)
 	var places := PackedVector2Array()
+	for case: Vector3 in _quadrillage(zone, CROUTES_PAR_M2, CROUTES_MAX, 0.6):
+		places.append(Vector2(case.x, case.y))
+	var ecart := sqrt(zone.get_area() / places.size())
+	_poser_les_croutes(places, ecart, [_coins_de(zone.grow(-minf(BORD_DE_LAVE, demi * 0.3)))])
+	places.clear()
 	for case: Vector3 in _quadrillage(zone, FLAMMES_PAR_M2, flammes_max, 0.6):
 		places.append(Vector2(case.x, case.y))
 	return places
@@ -209,17 +216,28 @@ func _remplir_le_rond(demande: Array) -> PackedVector2Array:
 	if sols.is_empty():
 		_ajouter_la_lave(tour, centre, centre)
 	for sol: Rect2 in sols:
-		var coins := PackedVector2Array([sol.position, Vector2(sol.end.x, sol.position.y), sol.end,
-			Vector2(sol.position.x, sol.end.y)])
-		for morceau in Geometry2D.intersect_polygons(tour, coins):
+		for morceau in Geometry2D.intersect_polygons(tour, _coins_de(sol)):
 			_ajouter_la_lave(morceau, centre, centre)
 	var surface := PI * rayon * rayon
 	var nombre := clampi(roundi(surface * CROUTES_PAR_M2), 5, CROUTES_MAX)
-	var taille := sqrt(surface / nombre) * 0.56
-	for place in _spirale(centre, rayon - taille * 0.7, nombre, sols, taille * 0.6):
-		_ajouter_une_croute(place, taille)
+	var dedans := rayon - minf(BORD_DE_LAVE, rayon * 0.3)
+	var rond := PackedVector2Array()
+	for i in 28:
+		rond.append(centre + Vector2.from_angle(TAU * i / 28.0) * dedans)
+	var limites: Array[PackedVector2Array] = [rond]
+	if not sols.is_empty():
+		limites.clear()
+		for sol: Rect2 in sols:
+			limites.append_array(Geometry2D.intersect_polygons(rond, _coins_de(sol)))
+	var graines := _spirale(centre, rayon, nombre, [], 0.0)
+	_poser_les_croutes(graines, sqrt(surface / nombre), limites)
 	nombre = clampi(roundi(surface * FLAMMES_PAR_M2), 3, flammes_max)
 	return _spirale(centre, rayon - 0.25, nombre, sols, 0.2)
+
+
+static func _coins_de(zone: Rect2) -> PackedVector2Array:
+	return PackedVector2Array([zone.position, Vector2(zone.end.x, zone.position.y), zone.end,
+		Vector2(zone.position.x, zone.end.y)])
 
 
 # Des places bien réparties dans un rond (la spirale des graines de tournesol), sur le sol.
@@ -251,36 +269,71 @@ func _ajouter_la_lave(tour: PackedVector2Array, debut: Vector2, fin: Vector2) ->
 		_ajouter_une_nappe(dedans, 0.0, LAVE, debut, fin)
 
 
-func _ajouter_une_nappe(tour: PackedVector2Array, hauteur: float, couleur: Color, debut: Vector2,
+func _ajouter_une_nappe(tour: PackedVector2Array, hauteur: float, matiere: int, debut: Vector2,
 		fin: Vector2) -> void:
 	var triangles := Geometry2D.triangulate_polygon(tour)
 	var premier := _points.size()
 	for point in tour:
 		var repli := debut if debut.is_equal_approx(fin) \
 			else Geometry2D.get_closest_point_to_segment(point, debut, fin)
-		_ajouter_un_point(point, hauteur, couleur, repli)
+		_ajouter_un_point(point, hauteur, matiere, repli)
 	for indice in triangles:
 		_indices.append(premier + indice)
 
 
-# Une croûte noire, de forme irrégulière ; elle se replie sur son milieu.
-func _ajouter_une_croute(milieu: Vector2, taille: float) -> void:
-	var couleur := CROUTES[_hasard.randi() % CROUTES.size()]
-	var hauteur := HAUTEUR_CROUTE + 0.001 * (_hasard.randi() % 4)
-	var cotes := _hasard.randi_range(6, 8)
-	var tour := _hasard.randf() * TAU
+# Les croûtes noires : autour de chaque place, le morceau qui est plus près d'elle que des autres
+# (comme une boue qui sèche), un peu rétréci pour laisser voir la lave dans les fissures.
+# « ecart » : la distance moyenne entre deux places ; « limites » : elles ne dépassent pas de là.
+func _poser_les_croutes(places: PackedVector2Array, ecart: float,
+		limites: Array[PackedVector2Array]) -> void:
+	for i in places.size():
+		var ici := places[i]
+		var croute := _coins_de(Rect2(ici, Vector2.ZERO).grow(ecart * 1.6))
+		for k in places.size():
+			var vers := places[k] - ici
+			var loin := vers.length()
+			if k != i and loin < ecart * 2.6 and loin > 0.01:
+				croute = _couper(croute, ici, vers / loin, loin / 2.0 - FISSURE / 2.0)
+		if croute.size() < 3:
+			continue
+		var matiere := CROUTE + _hasard.randi() % SORTES_DE_CROUTES
+		for limite in limites:
+			for morceau in Geometry2D.intersect_polygons(croute, limite):
+				_ajouter_une_croute(morceau, matiere)
+
+
+# Ce qui reste d'une forme quand on enlève tout ce qui est à plus de « loin » m de « depart », dans
+# cette direction.
+static func _couper(forme: PackedVector2Array, depart: Vector2, sens: Vector2, loin: float
+) -> PackedVector2Array:
+	var reste := PackedVector2Array()
+	for i in forme.size():
+		var a := forme[i]
+		var b := forme[(i + 1) % forme.size()]
+		var trop_a := sens.dot(a - depart) - loin
+		var trop_b := sens.dot(b - depart) - loin
+		if trop_a <= 0.0:
+			reste.append(a)
+		if (trop_a < 0.0 and trop_b > 0.0) or (trop_a > 0.0 and trop_b < 0.0):
+			reste.append(a.lerp(b, trop_a / (trop_a - trop_b)))
+	return reste
+
+
+# Une croûte ; elle se replie sur son milieu.
+func _ajouter_une_croute(tour: PackedVector2Array, matiere: int) -> void:
+	var milieu := Vector2.ZERO
+	for point in tour:
+		milieu += point / tour.size()
 	var premier := _points.size()
-	_ajouter_un_point(milieu, hauteur, couleur, milieu)
-	for i in cotes:
-		var angle := tour + TAU * (i + _hasard.randf_range(-0.25, 0.25)) / cotes
-		var loin := taille * _hasard.randf_range(0.74, 1.08)
-		_ajouter_un_point(milieu + Vector2.from_angle(angle) * loin, hauteur, couleur, milieu)
-		_indices.append_array([premier, premier + 1 + i, premier + 1 + (i + 1) % cotes])
+	_ajouter_un_point(milieu, HAUTEUR_CROUTE, matiere, milieu)
+	for i in tour.size():
+		_ajouter_un_point(tour[i], HAUTEUR_CROUTE, matiere, milieu)
+		_indices.append_array([premier, premier + 1 + i, premier + 1 + (i + 1) % tour.size()])
 
 
-func _ajouter_un_point(point: Vector2, hauteur: float, couleur: Color, repli: Vector2) -> void:
+func _ajouter_un_point(point: Vector2, hauteur: float, matiere: int, repli: Vector2) -> void:
 	_points.append(Vector3(point.x, hauteur, point.y))
-	_couleurs.append(couleur)
+	_matieres.append(Vector2(matiere, 0.0))
 	_replis.append(repli)
 
 
@@ -292,7 +345,7 @@ func _poser_le_sol() -> void:
 	matiere_sol.set_shader_parameter(&"vers_la_camera", _rang * ECART_DES_RANGS)
 	matiere_sol.set_shader_parameter(&"vie", vie)
 	var sol := MeshInstance3D.new()
-	sol.mesh = _dessin(_points, _couleurs, _replis, _indices)
+	sol.mesh = _dessin(_points, _matieres, _replis, _indices)
 	_ajouter_un_dessin(sol, matiere_sol, "Sol")
 
 
@@ -336,7 +389,7 @@ static func _la_flamme() -> ArrayMesh:
 	if _forme_flamme != null:
 		return _forme_flamme
 	var points := PackedVector3Array()
-	var couleurs := PackedColorArray()
+	var matieres := PackedVector2Array()
 	var hauteurs := PackedVector2Array()
 	var indices := PackedInt32Array()
 	for coeur in 2:
@@ -352,7 +405,7 @@ static func _la_flamme() -> ArrayMesh:
 		points.append(Vector3(-0.05, HAUTEUR_FLAMME * part, devant))
 		hauteurs.append(Vector2(0.0, part))
 		for i in points.size() - premier:
-			couleurs.append(ROUGE if coeur == 0 else JAUNE)
+			matieres.append(Vector2(ROUGE if coeur == 0 else JAUNE, 0.0))
 		var pointe := points.size() - 1
 		for etage in ETAGES.size():
 			for i in COTES_FLAMME:
@@ -362,16 +415,16 @@ static func _la_flamme() -> ArrayMesh:
 					indices.append_array([a, b, pointe])
 				else:
 					indices.append_array([a, b, b + COTES_FLAMME, a, b + COTES_FLAMME, a + COTES_FLAMME])
-	_forme_flamme = _dessin(points, couleurs, hauteurs, indices)
+	_forme_flamme = _dessin(points, matieres, hauteurs, indices)
 	return _forme_flamme
 
 
-static func _dessin(points: PackedVector3Array, couleurs: PackedColorArray,
+static func _dessin(points: PackedVector3Array, matieres: PackedVector2Array,
 		uv: PackedVector2Array, indices: PackedInt32Array) -> ArrayMesh:
 	var donnees: Array = []
 	donnees.resize(Mesh.ARRAY_MAX)
 	donnees[Mesh.ARRAY_VERTEX] = points
-	donnees[Mesh.ARRAY_COLOR] = couleurs
+	donnees[Mesh.ARRAY_TEX_UV2] = matieres
 	donnees[Mesh.ARRAY_TEX_UV] = uv
 	donnees[Mesh.ARRAY_INDEX] = indices
 	var forme := ArrayMesh.new()

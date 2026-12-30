@@ -178,7 +178,10 @@ func depenser(cout: float) -> void:
 		return
 	lethargie = true
 	temps_avant_rappel = ECART_RAPPELS
-	ChiffreDegats.afficher_texte(joueur, "Léthargie !", COULEUR_LETHARGIE)
+	# (Un court instant après : une esquive parfaite peut encore rendre l'énergie de la roulade.)
+	get_tree().create_timer(EsquiveParfaite.FENETRE, false).timeout.connect(func() -> void:
+		if lethargie:
+			ChiffreDegats.afficher_texte(joueur, "Léthargie !", COULEUR_LETHARGIE))
 
 
 ## Le joueur vient d'essayer une action trop fatigante : on le lui rappelle.

@@ -234,6 +234,25 @@ static func _kirin_2(photographe: Node) -> void:
 
 # --- La salle ---------------------------------------------------------------------------------
 
+# Comme dans une vraie partie : la porte du boss, seule au milieu du mur ; le Shopper est à sa
+# gauche (étape 613).
+static func _la_porte_du_boss(photographe: Node, joueur: Joueur) -> void:
+	var partie: Node = photographe.partie
+	partie.retirer_portes()
+	partie.types_portes.assign([partie.monde.type_boss])
+	partie.boss_tire = partie.monde.type_boss.ennemis[0]
+	partie.ouvrir_portes()
+	joueur.global_position = Vector3(2.4, 0.0, -2.6)
+	joueur.reset_physics_interpolation()
+	await photographe._images(50)
+	for noeud: Node in partie.salle_actuelle.get_children():
+		if noeud.name.begins_with("Shopper"):
+			var ecart: Vector3 = (noeud as Node3D).global_position \
+				- (partie.portes[0] as Node3D).global_position
+			print("ESSAI salle : le Shopper est à ", ecart.snappedf(0.1), " m de la porte du boss")
+	await PhotosRessenti._photo(photographe, "salle-porte-du-boss")
+
+
 static func _la_salle(photographe: Node) -> void:
 	var joueur: Joueur = photographe.joueur
 	joueur.points_de_vie.maximum = 200.0
@@ -259,6 +278,7 @@ static func _la_salle(photographe: Node) -> void:
 		photographe.partie.portes.size())
 	if repos == null:
 		return
+	await _la_porte_du_boss(photographe, joueur)
 	joueur.global_position = repos.global_position + Vector3(0.9, 0.0, 4.0)
 	joueur.rotation.y = 0.0
 	joueur.reset_physics_interpolation()

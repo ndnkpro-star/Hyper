@@ -181,13 +181,18 @@ static func _le_soleil(photographe: Node) -> void:
 	for cible in cibles:
 		poses.append(cible.statuts.cumuls_de(BRULURE))
 	await PhotosRessenti._photo(photographe, "soleil-avant")
+	joueur.points_de_vie.actuels = joueur.points_de_vie.maximum * 0.4
 	joueur.lanceur_sort.lancer()
 	var plus: Array[int] = [0, 0, 0]
+	var vie := joueur.points_de_vie.actuels
+	var soin := 0.0
 	var explosion := -1
 	for i in 330:
 		await photographe._images(1)
-		var soleil := joueur.lanceur_sort.effet_en_cours as SoleilEmbrasement
-		if explosion < 0 and i > 60 and not is_instance_valid(soleil):
+		soin = maxf(soin, joueur.points_de_vie.actuels - vie)
+		vie = joueur.points_de_vie.actuels
+		# (Sans « as » : l'effet peut être déjà libéré.)
+		if explosion < 0 and i > 60 and not is_instance_valid(joueur.lanceur_sort.effet_en_cours):
 			explosion = i
 			for rang in cibles.size():
 				plus[rang] = cibles[rang].statuts.cumuls_de(BRULURE)
@@ -195,7 +200,8 @@ static func _le_soleil(photographe: Node) -> void:
 		if explosion > 0 and i in [explosion + 12, explosion + 40, explosion + 90]:
 			await PhotosRessenti._photo(photographe, "soleil-%d" % (i - explosion))
 	print("ESSAI Embrasement 3 : Brûlures max ", avant, " → ", maximum, " (attendu + 5) ; posées ",
-		poses, ", rendues par le soleil ", plus, " (attendu 14 ou plus, 15 au plus)")
+		poses, ", rendues par le soleil ", plus, " (attendu 14 ou plus, 15 au plus) ; soin ",
+		snappedf(soin, 0.1), " PV")
 	joueur.lanceur_sort.equiper(load("res://donnees/sorts/embrasement.tres") as Sort)
 	print("ESSAI Embrasement 1 : Brûlures max ", cibles[0].statuts._cumuls_max_pour(BRULURE, joueur),
 		" (attendu ", avant, ")")
