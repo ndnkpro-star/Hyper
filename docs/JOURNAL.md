@@ -8883,6 +8883,12 @@ bouton « Fermer », tout en bas). Elle s'ouvre maintenant toujours en haut.
 - **Quatre danseuses miniatures** sortent alors de la glace. Elles dansent en rond autour du héros et le traversent d'une glissade, chacune son tour.
 - Chaque danseuse vaincue **fissure un quart** du cercle. La dernière le fait voler en éclats : le combat reprend.
 
+**Essayé en vrai sur GitHub** (nuit du 30 au 31/12/2026)
+- À 29 % de vie perdue, rien ; à 31 %, la ronde part, et le cercle est fermé 1,4 s plus tard. Enfermée, elle ne perd aucun PV.
+- Un combat de 86 s : trois rondes, à 70, 40 et 10 %. Un héros pris dans le cercle en est poussé dehors avant qu'il se ferme.
+- Pendant un break, la ronde attend qu'elle se relève. Vaincue dans son cercle, elle emporte le cercle et ses danseuses.
+- Dans les trois arènes, le cercle a trouvé une place libre 40 fois sur 40.
+
 **Notions apprises**
 - **Un chef d'orchestre à part** : la ronde a son propre script. Quand elle commence, elle prend le boss par la main ; quand elle finit, elle le rend. Le reste du boss n'a pas changé.
 - **Danser ensemble sans se parler** : les danseuses lisent toutes la même horloge. Chacune calcule sa place d'après l'heure et son rang : elles restent à égale distance.

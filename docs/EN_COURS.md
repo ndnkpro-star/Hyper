@@ -3,13 +3,12 @@
 La page que Claude lit au début de chaque conversation et remet à jour à la fin de chaque demande. Courte : ce qui est fini va dans `JOURNAL.md`.
 
 ## Les numéros
-- Version en ligne : mise à jour **164**. La **165** est écrite, elle part avec l'étape 636. Prochaine : **166**.
+- Version en ligne : mise à jour **165** (31/12/2026). Prochaine : **166**.
 - Prochaine étape : **637** (635 = organisation du travail, 636 = la Valseuse).
 - Le Lexique et les mises à jour se numérotent tout seuls (`outils/claude/ajouter.py`).
 
 ## En ce moment
-- Étape 636, la Ronde de glace de la Valseuse : code, Lexique et documents écrits ; reste à lire l'essai (`github.py essai valseuse "--monde 2 --reglages --valseuse"`), corriger,
-  puis publier la mise à jour 165.
+- Rien de commencé : les étapes 635 (organisation du travail) et 636 (Ronde de glace de la Valseuse) sont finies, essayées et en ligne.
 - À donner à l'atelier 3D par la personne : `MODELES_RONDE_DE_GLACE.md`.
 
 ## Questions qui attendent une réponse

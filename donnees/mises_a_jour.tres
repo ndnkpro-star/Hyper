@@ -1464,7 +1464,7 @@ resume = "• Résurgence : la flaque se ramasse en goutte, saute et avale la t�
 [sub_resource type="Resource" id="Resource_maj_165"]
 script = ExtResource("2_mise_a_jour")
 numero = 165
-date = "30/12/2026"
+date = "31/12/2026"
 resume = "• La Valseuse de givre a une nouvelle attaque, la Ronde de glace : chaque fois qu'elle a perdu 30 % de sa vie, elle patine un cercle de glace et s'enferme dedans
 • Plus rien ne la touche : il faut vaincre ses 4 danseuses miniatures. Chacune fissure un quart du cercle, la dernière le fait voler en éclats
 • Les consignes de Claude sont rangées par thème, et la mise en ligne fait ses vérifications sur quatre machines en même temps"
