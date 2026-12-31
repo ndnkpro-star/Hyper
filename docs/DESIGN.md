@@ -715,6 +715,8 @@ sur sa carte (« OBJET · FEU »), dans l'inventaire (un titre par famille) et c
 - Le **Shopper** (PNJ marchand) apparaît **au hasard** (30 % de chance ; **jamais dans la toute première
   salle** de la partie, étape 47) quand une salle est terminée,
   dans **toutes les salles sauf celle du mini-boss**. Il propose 3 objets ; on peut en acheter plusieurs.
+  Son allure (étape 640, choix de la personne) : un marchand roux au grand sourire, long manteau **safran** ouvert, doublure rouge couverte de marchandises. Il s'incline si on lui a acheté
+  quelque chose ; sinon il secoue la tête, toujours souriant.
 - Le **Shopper du marché noir** (étape 196, demande du 05/12/2026) : un marchand encapuchonné (le voleur
   KayKit repeint en violet sombre, boucle dorée, lueur violette au sol). Il apparaît **10 fois plus
   rarement** que le Shopper (**3 %** de chance, mêmes salles, jamais dans la première salle), à côté du
@@ -1376,7 +1378,7 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
 
 ### La salle du Parieur (étape 109, choix du 01/12/2026)
 - **Salle spéciale** : **1 chance sur 40** (1 sur 20 avant l'étape 193) de remplacer une porte (jamais celle du boss). Pas d'ennemis au départ ;
-  au milieu, **le Parieur** (capsule violette, chapeau noir, un dé doré). Les portes sont ouvertes : on peut partir.
+  au milieu, **le Parieur** (étape 639, choix de la personne : un grand maigre très élégant, assis sur un dé d'or géant, sept cartes en éventail dans le dos). Les portes sont ouvertes : on peut partir.
 - Il propose une partie de **pierre-feuille-ciseaux** (Pierre bat Ciseaux, Ciseaux bat Feuille, Feuille bat
   Pierre ; égalité : on rejoue) :
   - **le joueur gagne** : il prend **1 trésor**, ou tente le **quitte ou double** : il rejoue ; gagné :
@@ -1529,7 +1531,7 @@ Réponses de la personne aux propositions de style :
   - **Quand quelqu'un parle** : la boîte est en bas de l'écran, le personnage dépasse au-dessus, le jeu reste visible derrière.
 - **Les petites images** : garder les emojis. **La couleur selon le monde** : non, toujours pareil.
 - **Les personnages qui parlent** (étape 492) : le personnage **3D animé, à côté du texte**, cadré des cuisses à la tête (étape 494). Une longue liste (le
-  bestiaire de Zango, plus de 280 lettres) prend toute la largeur, sans portrait. Le Parieur n'a pas de modèle 3D : ses formes simples.
+  bestiaire de Zango, plus de 280 lettres) prend toute la largeur, sans portrait. Le Parieur joue la partie dans son portrait (étape 639) : la carte qu'il montre sort de sa roue.
 - **L'écran pendant le combat** (étape 491) : discret. L'or et l'Essence se montrent 3 s quand ils changent ; toujours là au hub, dans le
   menu Pause et près d'un personnage. Derrière un écran de choix, tout le HUD s'efface (étape 494) : la boutique écrit l'or qui reste.
 
@@ -1651,6 +1653,9 @@ Les idées « juteuses » retenues (5, 6, 11, 13, 16, 17, 18). **Aucun son** : l
     centre de l'arène (choix fait sans demander). La recharge de 9 s part après la dernière ruée.
 
 ### Boss de la Crypte : le Vampire (étape 55)
+- **Son allure (étape 638, choix de la personne : « la bête »)** : une grande chauve-souris violette aux ailes rouges, à quatre pattes sur ses poings, yeux de braise, jabot blanc et
+  rubis. Un geste pour chaque attaque. Sa nuée : **18** chauves-souris. Quand il est **intangible** (Appel des corbeaux), il devient une **ombre violette** sans contour, seuls ses yeux
+  rouges restent allumés : on VOIT que les coups passent au travers. Ses règles et ses chiffres n'ont pas changé.
 - **PV doublés à l'étape 84, puis +20 % à l'étape 123, puis encore +20 % à l'étape 152, puis -10 % à l'étape 161 sauf les boss de monde** (demande du 03/12/2026 : champion 1166, loup alpha 1478, colosse 1944, M le Maudit 1296 ; ennemi de base 104, archer 65, golem 311 ; boss de monde inchangés : boss des Ruines 2160, loup-garou 3888, Vampire 4320) ; les chiffres plus bas peuvent être ceux d'avant.
 - **5 616 PV** depuis le 07/12/2026 (4 320 avant : +30 %, demande de Noé).
 - Pâle, avec une cape rouge sombre ; **1500 PV** (1000 avant l'étape 70), rapporte 180 d'expérience, 70 or et **30 Essence**.
@@ -2580,3 +2585,6 @@ Les actes : « ACTE II, Le public retient son souffle » sous 2/3 de sa vie, « 
   partie ; il la **réserve maintenant d'un coup au lancement**. Si le téléphone refuse, il revient tout seul à l'ancienne façon. Et si la page est quand même relancée, un petit
   message le dit au retour, avec un bouton « Copier le rapport ».
 - **Valseuse de givre** : « Le faux pas » et les 10 autres idées sont refusés ; la personne a donné la sienne, la **Ronde de glace** (étape 636, voir la Valseuse).
+- **Le soin se voit** (étape 637, demande de la personne, idée « la source ») : un gros soin (**12 % de la vie** ou plus) ouvre une source verte aux pieds du héros, trois anneaux et dix croix
+  montent ; un petit soin : un reflet au sol et trois petites croix, au plus toutes les 0,45 s. Jamais rien devant son visage. Sur la barre de vie, la part gagnée s'allume en vert, puis le
+  rouge la remplit, et « +43 » s'écrit à côté. À pleine vie, rien.

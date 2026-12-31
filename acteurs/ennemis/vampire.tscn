@@ -5,10 +5,12 @@
 [ext_resource type="Script" uid="uid://dx1kg1nm61ouk" path="res://systemes/combat/attaque.gd" id="3_attaque"]
 [ext_resource type="PackedScene" uid="uid://di2wxdaybr0km" path="res://acteurs/projectiles/orbe_sang.tscn" id="4_orbe"]
 [ext_resource type="PackedScene" uid="uid://bqgmgunvqfkx6" path="res://acteurs/ennemis/corbeau.tscn" id="5_corbeau"]
+[ext_resource type="Resource" uid="uid://cu5h348bfw0dx" path="res://donnees/modeles/vampire.tres" id="6_modele"]
 
 [sub_resource type="Resource" id="Attaque_morsure"]
 script = ExtResource("3_attaque")
 nom = "Morsure vampirique"
+animation = "Morsure"
 degats = 30.0
 recul = 8.0
 portee = 2.2
@@ -24,6 +26,7 @@ couleur = Color(0.9, 0.1, 0.2, 1)
 [sub_resource type="Resource" id="Attaque_orbes"]
 script = ExtResource("3_attaque")
 nom = "Orbes de sang"
+animation = "Orbes"
 degats = 12.0
 recul = 4.0
 portee = 1.0
@@ -44,6 +47,7 @@ couleur = Color(0.8, 0.05, 0.15, 1)
 [sub_resource type="Resource" id="Attaque_nuee"]
 script = ExtResource("3_attaque")
 nom = "Nuée de chauves-souris"
+animation = "Nuee"
 degats = 0.0
 recul = 0.0
 portee = 1.6
@@ -58,6 +62,7 @@ couleur = Color(0.5, 0.05, 0.15, 1)
 [sub_resource type="Resource" id="Attaque_frappe"]
 script = ExtResource("3_attaque")
 nom = "Griffes de la nuée"
+animation = "Griffes"
 degats = 25.0
 recul = 10.0
 portee = 1.8
@@ -72,6 +77,7 @@ couleur = Color(0.9, 0.1, 0.2, 1)
 [sub_resource type="Resource" id="Attaque_vagues"]
 script = ExtResource("3_attaque")
 nom = "Pluie de sang"
+animation = "Pluie_de_sang"
 degats = 10.0
 recul = 3.0
 portee = 1.0
@@ -92,6 +98,7 @@ couleur = Color(0.8, 0.05, 0.15, 1)
 [sub_resource type="Resource" id="Attaque_appel"]
 script = ExtResource("3_attaque")
 nom = "Appel des corbeaux"
+animation = "Appel"
 degats = 0.0
 portee = 2.0
 angle = 360.0
@@ -125,7 +132,7 @@ size = Vector3(1.4, 2.3, 0.08)
 
 [node name="Vampire" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
-modele = null
+modele = ExtResource("6_modele")
 vitesse = 3.5
 couleur = Color(0.86, 0.84, 0.9, 1)
 or_donne = 70

@@ -3,9 +3,11 @@
 [ext_resource type="Script" uid="uid://bugfe7os12sch" path="res://acteurs/pnj/shopper.gd" id="1_shopper"]
 [ext_resource type="Resource" uid="uid://cigfnys6v8nnr" path="res://donnees/bonus/catalogue_boutique.tres" id="2_catalogue"]
 [ext_resource type="PackedScene" uid="uid://dwh2sp260oimq" path="res://acteurs/pnj/interaction.tscn" id="3_interaction"]
+[ext_resource type="Script" uid="uid://b4iybdhgkpjqs" path="res://acteurs/pnj/modele_shopper.gd" id="4_modele_shopper"]
+[ext_resource type="Resource" uid="uid://dgbf3vpkcu0dx" path="res://donnees/modeles/shopper.tres" id="5_modele"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_corps"]
-radius = 0.45
+radius = 0.7
 height = 1.8
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_corps"]
@@ -39,8 +41,13 @@ mesh = SubResource("CapsuleMesh_corps")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.45)
 mesh = SubResource("BoxMesh_sac")
 
+[node name="Modele" type="Node3D" parent="."]
+script = ExtResource("4_modele_shopper")
+modele = ExtResource("5_modele")
+formes_simples = Array[NodePath]([NodePath("../Corps"), NodePath("../Sac")])
+
 [node name="Nom" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, -0.2)
 pixel_size = 0.01
 billboard = 1
 no_depth_test = true

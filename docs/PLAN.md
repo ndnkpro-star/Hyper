@@ -469,6 +469,10 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
   seul dessin par emoji, lettres rendues entre deux lieux, réserve de la physique, pages des grandes lettres. Ce qui reste possible : `docs/PEAUFINAGE.md`.
 - [x] **Étape 635 (30/12/2026)** : travailler plus vite : consignes en fiches, page « Où on en est », vérifications en parallèle, une seule commande, carte du jeu.
 - [x] **Étape 636 (30/12/2026)** : la Valseuse de givre s'enferme dans un cercle de glace tous les 30 % de vie perdus ; vaincre ses 4 danseuses miniatures le brise.
+- [x] **Étape 637 (31/12/2026)** : le soin se voit sur le héros (source verte, anneaux, croix) et sur sa barre de vie (la part gagnée s'allume en vert).
+- [x] **Étape 638 (31/12/2026)** : le Vampire a son modèle 3D (« la bête »), une nuée de 18 chauves-souris en 7 dessins, et une ombre quand il est intangible.
+- [x] **Étape 639 (31/12/2026)** : le Parieur a son modèle 3D (« l'as sur son dé géant ») : ses cartes sortent de son éventail pendant la partie.
+- [x] **Étape 640 (31/12/2026)** : le Shopper a son modèle 3D (« le manteau-boutique », safran) : il salue, remercie, ou sourit quand même.
 - [ ] **Deux salles d'événement de plus** (demande du 28/12/2026) : idées dans `docs/IDEES_SALLES.md`, la personne choisit.
 - [ ] **Deux demandes que la personne est en train d'écrire** (28/12/2026) : un **objet actif** (« toutes les 25 secondes », « au-dessus de 100 PV ») et un
   changement pour **Buddy**. Attendre la suite avant de commencer.

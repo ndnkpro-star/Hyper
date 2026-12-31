@@ -137,6 +137,11 @@ static func tout(photographe: Node) -> void:
 		await EssaiValseuse.tout(photographe)
 		PhotosRessenti.ecrire_tout()
 		return
+	# « --reglages --personnages soin », « vampire », « parieur » ou « shopper » : étapes 637 à 640.
+	if mots.has("--personnages"):
+		await EssaiPersonnages.tout(photographe)
+		PhotosRessenti.ecrire_tout()
+		return
 	# « --reglages --lotus » : le lot du 25/12/2026 (étapes 551 à 555).
 	if OS.get_cmdline_user_args().has("--lotus"):
 		await EssaiLotus.tout(photographe)

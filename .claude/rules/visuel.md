@@ -127,3 +127,8 @@ paths:
   de TOUTE zone de feu qui dure ; elle donne sa forme exacte, jamais un rond dans un rectangle. `FLAMMES_EN_TOUT` 480.
   COULEURS D'UN SHADER : en rendu Compatibility (Godot 4.7), ce qu'on écrit dans `ALBEDO` et `EMISSION` est lu « comme à l'écran » (sRGB, comme dans le sélecteur de
   couleurs) : Godot le rend linéaire après. Les facteurs d'un .glb (`emissiveFactor`) sont LINÉAIRES : les convertir avant de les recopier (sinon l'orange devient rouge).
+- UN CORPS QU'ON VOIT À TRAVERS : `CorpsTransparent.new(modele_anime, garder_les_lueurs)` puis `cacher(oui)` : il prépare des copies transparentes et les échange. Jamais changer la
+  `transparency` d'un matériau en jeu (à-coup sur téléphone). Exemple : `BrumeVampire` (étape 638). Beaucoup de copies d'un petit modèle : un `MultiMesh` par morceau (`NueeVampire`).
+- FICHES DE MODÈLES (`DescriptionModele`) : jamais de `preload` d'une fiche `.tres` dans `partie.gd` (étape 640) : elle a besoin de ce script, Godot tourne en rond et refuse des dizaines de
+  scripts (« Cannot assign a value of type Resource to constant »). `verif.py` ne le voit pas, seul un vrai import le montre. Écrire son chemin, et `load()` derrière le chargement.
+- LE SOIN : `EffetSoin.montrer(qui, rendus, maximum)`, appelé par `Joueur.soigner()` (tous les soins du héros y passent). Sur la barre : `SoinDeBarre` (`plaque_joueur.gd`).

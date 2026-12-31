@@ -13,6 +13,9 @@
 class_name DeroulementPartie
 extends Node3D
 
+# La fiche du Shopper, lue à l'entrée de chaque monde (étape 640). JAMAIS par preload ici : les
+# fiches de modèles ont besoin de ce script, Godot tournerait en rond et refuserait tout.
+const MODELE_SHOPPER: String = "res://donnees/modeles/shopper.tres"
 # L'annonce de M le Maudit : en rouge, en grand.
 const COULEUR_MAUDIT: Color = Color(1.0, 0.15, 0.15)
 const TAILLE_ANNONCE_MAUDIT: int = 40
@@ -288,6 +291,8 @@ func _modeles_du_monde() -> Array[DescriptionModele]:
 		if type != null:
 			scenes.append_array(type.ennemis)
 	var modeles: Array[DescriptionModele] = []
+	# Le Shopper apparaît en plein jeu, à la fin d'une salle : son modèle doit déjà être prêt.
+	modeles.append(load(MODELE_SHOPPER) as DescriptionModele)
 	var vues: Array[PackedScene] = []
 	# La liste grandit pendant la boucle (les créatures invoquées) : on avance avec un numéro.
 	var index := 0

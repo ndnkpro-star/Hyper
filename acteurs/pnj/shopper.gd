@@ -12,10 +12,13 @@ extends StaticBody3D
 var offres: Array[Bonus] = []
 
 @onready var interaction: Interactif = $Interaction
+@onready var modele: ModeleShopper = $Modele
 
 
 func _ready() -> void:
 	interaction.interagi.connect(_ouvrir_boutique)
+	# (L'invite au-dessus de son nom : sinon elle est écrite sur ses cheveux.)
+	interaction.invite.position.z = -1.0
 
 
 # Vrai s'il a au moins un objet à proposer (débloqué et pas encore possédé).
@@ -36,3 +39,4 @@ func _ouvrir_boutique() -> void:
 		var aucun: Array[Bonus] = []
 		offres = catalogue.tirer(nombre_offres, aucun, joueur)
 	hud.ouvrir_boutique(offres, catalogue)
+	modele.servir(hud, joueur)

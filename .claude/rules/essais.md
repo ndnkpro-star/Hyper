@@ -29,3 +29,8 @@ paths:
   `_placer_le_heros(depart, vers)`, `_poser(nom, place, delai)`, `_frapper(coup)`, `PhotosRessenti._suivre(photographe, nom, images)`, `EssaiNouveautes._place(photographe, arme)`.
 - La version web vérifie le jeu sur 4 machines à la fois (étape 635) : le projet et le jeu exporté, chacun en 2 moitiés (`--verifier-decor --moitie 1` / `2`). Un nouvel essai
   long de `verifier_decor.gd` se range dans la moitié la plus courte (la 1re : boss et mondes 1 à 3 ; la 2e : mondes 4 à 7 et fin de partie). 335 s au plus chacune.
+- ESSAYER DANS LE CONTENEUR, avant d'envoyer (31/12/2026 ; import 17 s, une séance de photos 1 à 3 min, trois à la fois) : télécharger `Godot_v4.7.2-stable_linux.x86_64.zip` (page « releases »
+  du dépôt GitHub `godotengine/godot`), copier le jeu dans un dossier de TRAVAIL (jamais dans le dépôt : Godot y écrirait), puis `godot --path <copie> --headless --import` : les lignes
+  « SCRIPT ERROR » montrent ce que `verif.py` ne voit pas (chargement en rond, étape 640). Ensuite la même commande que `photos.yml` : `xvfb-run -a -s "-screen 0 1280x1280x24" godot --path
+  <copie> --rendering-method gl_compatibility --audio-driver Dummy --resolution 270x480 --fixed-fps 60 -- --photos --monde 0 --reglages --mon-essai`, et `lire_captures.py`.
+- Essai : `-- --photos --reglages --personnages soin`, `vampire` (avec `--monde 2`), `parieur` ou `shopper` (`EssaiPersonnages`, étapes 637 à 640).

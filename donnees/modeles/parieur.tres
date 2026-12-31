@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DescriptionModele" format=3 uid="uid://2ggj37m84en"]
+
+[ext_resource type="Script" uid="uid://0mvalehkb2rx" path="res://systemes/visuel/description_modele.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fichier = "res://modeles/creatures/parieur.glb"
+os_main_droite = "main.r"
+os_main_gauche = "main.l"
+os_tete = "tete"
+largeur_portrait = 1.12
+anim_repos = "Repos"
+anim_marche = "Repos"
+anim_course = "Repos"
+anim_apparition = "Apparition"

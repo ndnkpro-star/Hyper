@@ -8899,3 +8899,38 @@ bouton « Fermer », tout en bas). Elle s'ouvre maintenant toujours en haut.
 2. Fais-lui perdre un tiers de sa vie : elle file patiner un cercle, la glace monte derrière elle.
 3. Frappe le cercle : « Bloqué ». Frappe les quatre danseuses : le cercle s'affaisse d'un quart à chaque fois, puis vole en éclats.
 4. Recommence : la ronde revient à 40 %, puis à 10 % de sa vie.
+
+---
+
+## Étapes 637 à 640 : Quatre livraisons de l'atelier 3D (31/12/2026)
+
+**Pourquoi** : la personne a demandé d'ajouter tout ce que l'atelier 3D a livré. Toutes les livraisons ont été comparées avec le jeu : quatre n'y étaient pas encore.
+
+**Ce qu'on a fait**
+- **637, le soin** : un gros soin ouvre une source verte aux pieds du héros, des anneaux et des croix montent autour de lui ; un petit soin fait trois petites croix. Sur la barre de vie,
+  la part gagnée s'allume en vert, puis le rouge la remplit, et le nombre de points s'écrit à côté.
+- **638, le Vampire** : la capsule du boss de la Crypte devient une grande chauve-souris violette, avec un geste pour chaque attaque. Sa nuée a maintenant 18 chauves-souris et coûte pourtant
+  12 fois moins de dessins. Quand il appelle ses corbeaux, il devient une ombre : on comprend enfin pourquoi les coups ne lui font rien.
+- **639, le Parieur** : assis sur son dé d'or géant. Pendant la partie, la carte qu'il joue sort de son éventail.
+- **640, le Shopper** : il ouvre son manteau plein de marchandises, et s'incline quand on lui achète quelque chose. Il apparaît en plein jeu : son modèle est donc préparé à l'entrée du
+  monde, derrière l'écran de chargement, pour ne pas faire d'à-coup.
+- Les règles, les prix et les points de vie n'ont pas changé.
+
+**Essayé en vrai** (Godot 4.7.2, 31/12/2026)
+- Les six attaques du Vampire jouent chacune leur geste ; il reste une ombre 3,0 s après son appel, puis redevient solide ; vaincu, il disparaît.
+- Soins : un gros, un petit, dix de suite (un seul effet à la fois), et rien à pleine vie. Une partie gagnée contre le Parieur. Un achat (il s'incline) et un refus (tant pis) chez le Shopper.
+- La grande vérification des 7 mondes va au bout, sans erreur.
+
+**Notions apprises**
+- **Tourner en rond** : pour lire la fiche du Shopper, Godot avait besoin d'un script, et ce script demandait... la fiche du Shopper. Comme deux personnes devant une porte qui se disent
+  « après vous ». Tout le jeu refusait de démarrer. On demande maintenant la fiche plus tard, quand le script est déjà prêt.
+- **Dessiner en groupe** : 18 chauves-souris dessinées une par une, c'est 18 voyages vers la puce graphique. En donnant un seul modèle et 18 places, c'est un seul voyage.
+- **Échanger plutôt que transformer** : rendre un corps transparent en plein combat oblige le téléphone à refabriquer son dessin (un à-coup). On prépare donc le corps « ombre » d'avance, et
+  on échange les deux comme deux costumes.
+
+**Comment tester (éditeur Godot)** — FERMER Godot avant le Pull, et le rouvrir après.
+1. F5 → hub → **salle d'essai** → menu des outils → **Le Vampire** : laisse-le t'attaquer de près et de loin, puis fais-lui perdre la moitié de sa vie : il appelle ses corbeaux et
+   devient une ombre aux yeux rouges.
+2. Laisse-toi blesser, puis menu des outils → **« Soigner »** : source verte à tes pieds, barre de vie qui s'allume en vert.
+3. Menu des outils → **« Poser : Parieur »** : approche-toi, il soulève son chapeau. Joue : regarde la carte sortir de son éventail.
+4. Menu des outils → **« +100 or »** quelques fois, puis **« Poser : Shopper »** (nouveau) : achète un objet, ferme la boutique, il s'incline. Reviens et pars sans rien prendre : tant pis.

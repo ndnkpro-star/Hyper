@@ -22,6 +22,8 @@ enum Etape { ACCUEIL, REVANCHE, COMBAT, FINI }
 enum Enjeu { PREMIERE, DOUBLE }
 
 const COUPS: Array[String] = ["Pierre", "Feuille", "Ciseaux"]
+## La carte qu'il sort de sa roue pour chaque coup.
+const CARTES: Array[String] = ["Carte_pierre", "Carte_feuille", "Carte_ciseaux"]
 const COULEUR_COMBAT: Color = Color(1.0, 0.2, 0.15)
 const COULEUR_GAIN: Color = Color(1.0, 0.85, 0.35)
 ## La bouffée qui accompagne un personnage qui disparaît ou revient.
@@ -44,15 +46,20 @@ var adversaires_restants: int = 0
 # Coop : c'est nous qui jouons avec lui (le serveur nous l'a réservé) ; son nom de départ.
 var joue_en_coop: bool = false
 var nom_de_base: String = ""
+# Les gestes de son portrait se suivent : une nouvelle phrase arrête la suite d'avant.
+var suite_de_gestes: int = 0
 
 @onready var interaction: Interactif = $Interaction
 @onready var nom: Label3D = $Nom
+@onready var modele: ModeleParieur = $Modele
 
 
 func _ready() -> void:
 	add_to_group(&"parieurs")
 	nom_de_base = nom.text
 	interaction.interagi.connect(_parler)
+	# (L'invite au-dessus de son nom : sinon elle est écrite sur ses cartes blanches.)
+	interaction.invite.position.z = -1.5
 
 
 func _parler() -> void:
@@ -71,6 +78,7 @@ func _parler() -> void:
 				+ "Si tu gagnes : 2 trésors. Si tu perds : 3 de mes amis."
 			var choix := PackedStringArray(["Rejouer", "Partir sans rien"])
 			_montrer("Le Parieur", message, choix, _quand_revanche)
+			_gesticuler(["Rire"])
 
 
 func _quand_accueil(choix: int) -> void:
@@ -99,6 +107,7 @@ func _jouer(coup_joueur: int) -> void:
 	var resume := "Tu joues %s, le Parieur joue %s : " % [COUPS[coup_joueur], COUPS[coup_parieur]]
 	if coup_joueur == coup_parieur:
 		_proposer_coup(resume + "égalité ! On rejoue.\n\n")
+		_gesticuler([CARTES[coup_parieur]])
 		return
 	# (joueur - parieur + 3) % 3 vaut 1 quand le joueur gagne (Feuille 1 contre Pierre 0...).
 	var gagne := (coup_joueur - coup_parieur + 3) % 3 == 1
@@ -108,6 +117,7 @@ func _jouer(coup_joueur: int) -> void:
 			+ "(Gagné : 2 trésors. Perdu : 3 mini-boss.)"
 		var choix := PackedStringArray(["Prendre 1 trésor", "Quitte ou double"])
 		_montrer("Gagné !", message, choix, _quand_quitte_ou_double)
+		_gesticuler([CARTES[coup_parieur], "Perd"])
 	elif enjeu == Enjeu.PREMIERE:
 		_lancer_combat(2, resume + "le Parieur gagne !")
 	elif gagne:
@@ -221,6 +231,7 @@ func _donner_tresors(nombre: int) -> void:
 
 # Gagné sans combat : les trésors (en coop, chaque joueur reçoit les siens).
 func _gagner(nombre: int, annonce: String, fin: String) -> void:
+	modele.faire("Perd")
 	_donner_tresors(nombre)
 	if not annonce.is_empty():
 		_annoncer(annonce, COULEUR_GAIN)
@@ -230,6 +241,7 @@ func _gagner(nombre: int, annonce: String, fin: String) -> void:
 
 
 func _finir_pour_tous(fin: String) -> void:
+	modele.faire("Salut")
 	_terminer(fin)
 	if Reseau.en_coop():
 		Reseau.partager_parieur(&"fin", 0, "", fin)
@@ -265,6 +277,7 @@ func appliquer_resultat(sorte: StringName, nombre: int, annonce: String, fin: St
 		&"combat":
 			_commencer_combat(nombre, annonce)
 		&"tresors":
+			modele.faire("Perd")
 			_donner_tresors(nombre)
 			_annoncer(annonce, COULEUR_GAIN)
 			_terminer(fin)
@@ -284,11 +297,25 @@ func _montrer(titre: String, message: String, choix: PackedStringArray, rappel: 
 		return
 	if dialogue == null:
 		dialogue = scene_dialogue.instantiate() as BoiteDialogue
-		# (Il n'a pas encore de modèle 3D : on montre ses formes simples.)
+		if modele.anime != null:
+			dialogue.personnage = modele.modele
+		# (Sans son modèle 3D, on montre ses formes simples.)
 		for nom_forme: String in ["Corps", "Chapeau", "BordChapeau", "De"]:
 			dialogue.formes.append(get_node(nom_forme) as Node3D)
 		add_child(dialogue)
 	dialogue.montrer(titre, message, choix, rappel)
+	suite_de_gestes += 1
+
+
+# Son portrait joue ces gestes l'un après l'autre (le jeu est en pause : le minuteur, non).
+func _gesticuler(gestes: Array[String]) -> void:
+	var la_mienne := suite_de_gestes
+	for geste in gestes:
+		if dialogue == null or dialogue.portrait.anime == null or not dialogue.visible \
+				or la_mienne != suite_de_gestes:
+			return
+		dialogue.portrait.anime.jouer_action(geste)
+		await get_tree().create_timer(dialogue.portrait.anime.temps_action).timeout
 
 
 func _annoncer(texte: String, couleur: Color) -> void:

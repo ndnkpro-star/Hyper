@@ -61,8 +61,10 @@ var temps_avant_vague: float = 0.0
 # Les nuées qu'il lui reste à enchaîner, et le côté du joueur où il va réapparaître.
 var nuees_restantes: int = 0
 var direction_reapparition: Vector3 = Vector3.BACK
-# La nuée visible pendant le vol (des chauves-souris qui tournoient, voir nuee_chauves_souris.gd).
-var nuee_visuelle: NueeChauvesSouris = null
+# La nuée visible pendant le vol (des chauves-souris qui tournoient, voir nuee_vampire.gd).
+var nuee_visuelle: NueeVampire = null
+# L'ombre violette qu'il devient quand il est intangible (sans modèle 3D : null).
+var brume: BrumeVampire = null
 # Intangible encore ce temps (après l'appel des corbeaux).
 var temps_intangible: float = 0.0
 var temps_avant_festin: float = 4.0
@@ -74,6 +76,8 @@ var temps_avant_affichage: float = 0.0
 func _ready() -> void:
 	super()
 	_creer_nuee_visuelle()
+	if modele_anime != null:
+		brume = BrumeVampire.new(modele_anime)
 	# Pour pouvoir devenir presque transparent quand il est intangible.
 	materiau.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 
@@ -146,8 +150,8 @@ func _debut_attaque_active() -> void:
 		_teleporter_sur_une_creature()
 		return
 	if attaque_en_cours == attaque_nuee and attaque_nuee != null:
-		corps.visible = false
-		nuee_visuelle.visible = true
+		_montrer_le_corps(false)
+		nuee_visuelle.partir()
 		return
 	if attaque_en_cours == attaque_vagues and attaque_vagues != null:
 		# La pluie de sang commence : les vagues partent une à une (voir _mettre_a_jour_vagues).
@@ -211,10 +215,36 @@ func _changer_etat(nouvel_etat: Etat) -> void:
 
 
 func _reapparaitre() -> void:
-	corps.visible = true
-	nuee_visuelle.visible = false
+	_montrer_le_corps(true)
+	nuee_visuelle.arriver()
 	if cible != null:
 		_regarder_vers(cible.global_position - global_position)
+
+
+# Son modèle 3D (ou, sans modèle, sa capsule) disparaît pendant le vol.
+func _montrer_le_corps(oui: bool) -> void:
+	if modele_anime != null:
+		modele_anime.visible = oui
+	else:
+		corps.visible = oui
+
+
+# Le festin n'a pas de coup à caler (il dure tant qu'il n'est pas interrompu) : il s'enveloppe
+# dans ses ailes avant de se téléporter, puis dévore sa créature en boucle. Et il devient une ombre
+# quand il est intangible.
+func _animer_modele(teinte: Color) -> void:
+	var nouveau := etat_anime != Etat.PREPARATION or attaque_animee != attaque_en_cours
+	var festin_commence := (
+		attaque_festin != null and attaque_en_cours == attaque_festin
+		and etat == Etat.PREPARATION and nouveau
+	)
+	super(teinte)
+	if festin_commence:
+		modele_anime.jouer_action("Nuee", 3.0)
+	elif _en_festin():
+		modele_anime.jouer_en_boucle("Festin", 1.2, 0.2)
+	if brume != null:
+		brume.cacher(temps_intangible > 0.0 and etat != Etat.MORT)
 
 
 # Pendant le vol, il est intangible : les coups le traversent. Aussi juste après l'appel
@@ -330,6 +360,5 @@ func _s_enerver() -> void:
 
 # La nuée de chauves-souris, cachée tant qu'il ne vole pas.
 func _creer_nuee_visuelle() -> void:
-	nuee_visuelle = NueeChauvesSouris.new()
+	nuee_visuelle = NueeVampire.new()
 	add_child(nuee_visuelle)
-	nuee_visuelle.visible = false

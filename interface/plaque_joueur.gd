@@ -35,7 +35,6 @@ const ECART_REGARD: float = 0.25
 
 const COULEUR_VIE_BASSE: Color = Color(1.0, 0.42, 0.34)
 const COULEUR_TRAINEE: Color = Color(1.0, 0.89, 0.7, 0.85)
-const COULEUR_SOIN: Color = Color(0.45, 1.0, 0.5)
 ## Elle tremble quand on perd au moins cette part de la vie : durée (s), et force (pixels) pour un
 ## petit coup, puis pour un coup qui enlève PART_COUP_FORT de la vie.
 const PART_COUP_MIN: float = 0.01
@@ -56,7 +55,8 @@ var _vie_max: float = 1.0
 var _part_vie: float = 1.0
 var _part_trainee: float = 1.0
 var _attente_trainee: float = 0.0
-var _lueur_soin: float = 0.0
+## Le soin : la part gagnée en vert, le « +43 » et les petites croix (atelier 3D).
+var _soin := SoinDeBarre.new()
 var _niveau: int = 1
 var _avancement: float = 0.0
 var _avancement_dessine: float = 0.0
@@ -121,7 +121,8 @@ func _process(_delta: float) -> void:
 	_temps += dt
 	var cible := clampf(_vie / _vie_max, 0.0, 1.0)
 	# La barre rejoint vite la vraie valeur ; la traînée attend, puis descend doucement.
-	_part_vie = lerpf(_part_vie, cible, minf(dt * 14.0, 1.0))
+	# (Après un soin, elle attend un peu : la part gagnée se voit d'abord en vert.)
+	_part_vie = _soin.suivre(_part_vie, cible, dt)
 	if _attente_trainee > 0.0:
 		_attente_trainee -= dt
 	else:
@@ -129,7 +130,6 @@ func _process(_delta: float) -> void:
 	_part_trainee = maxf(_part_trainee, _part_vie)
 	_avancement_dessine = lerpf(_avancement_dessine, _avancement, minf(dt * 8.0, 1.0))
 	_suivre_la_reserve(dt)
-	_lueur_soin = maxf(_lueur_soin - dt * 1.8, 0.0)
 	_eclat_niveau = maxf(_eclat_niveau - dt * 1.2, 0.0)
 	_saut_or = maxf(_saut_or - dt * 4.0, 0.0)
 	_saut_essence = maxf(_saut_essence - dt * 4.0, 0.0)
@@ -183,7 +183,8 @@ func _quand_vie_change(actuels: float, maximum: float) -> void:
 		_attente_trainee = ATTENTE_TRAINEE
 		_secouer((_vie - actuels) / maxf(maximum, 1.0))
 	elif actuels > _vie:
-		_lueur_soin = 1.0
+		var part := clampf(actuels / maxf(maximum, 1.0), 0.0, 1.0)
+		_soin.noter(_part_vie, part, actuels - _vie, maximum)
 	_vie = actuels
 	_vie_max = maxf(maximum, 1.0)
 
@@ -249,14 +250,20 @@ func _dessiner_vie() -> void:
 	StyleVerre.dessiner_creux(self, CADRE_VIE, StyleVerre.LISERE.lerp(COULEUR_VIE_BASSE, battement))
 	if _part_trainee > _part_vie:
 		StyleVerre.remplir_barre(self, CADRE_VIE, _part_trainee, COULEUR_TRAINEE)
+	_soin.dessiner_la_part(self, CADRE_VIE, _part_vie, clampf(_vie / _vie_max, 0.0, 1.0))
 	if _part_vie > 0.001:
 		var couleur := StyleVerre.VIE.lerp(COULEUR_VIE_BASSE, battement * 0.6)
-		StyleVerre.remplir_barre(self, CADRE_VIE, _part_vie,
-			couleur.lerp(COULEUR_SOIN, _lueur_soin * 0.7))
+		StyleVerre.remplir_barre(self, CADRE_VIE, _part_vie, couleur)
 	var texte := "%d / %d" % [roundi(_vie), roundi(_vie_max)]
 	var teinte := Color.WHITE.lerp(COULEUR_VIE_BASSE, battement)
-	StyleVerre.ecrire(self, get_theme_font("font", &"Titre"),
-		CADRE_VIE.position - Vector2(-2.0, ECART_POINTS), texte, -1.0, TAILLE_POINTS, teinte)
+	var police := get_theme_font("font", &"Titre")
+	var ici := CADRE_VIE.position - Vector2(-2.0, ECART_POINTS)
+	StyleVerre.ecrire(self, police, ici, texte, -1.0, TAILLE_POINTS, teinte)
+	# (Le « +43 » d'un soin, juste après ses points de vie.)
+	ici.x += police.get_string_size(
+		texte, HORIZONTAL_ALIGNMENT_LEFT, -1, TAILLE_POINTS).x + 14.0
+	_soin.dessiner_le_reste(
+		self, CADRE_VIE, clampf(_vie / _vie_max, 0.0, 1.0), police, ici, TAILLE_POINTS)
 	draw_set_transform(Vector2.ZERO)
 
 

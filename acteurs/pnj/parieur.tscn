@@ -7,9 +7,11 @@
 [ext_resource type="PackedScene" uid="uid://bhxl1m40m2exh" path="res://acteurs/ennemis/colosse_os.tscn" id="5_colosse"]
 [ext_resource type="PackedScene" uid="uid://cyertmumw0c0y" path="res://niveaux/commun/coffre.tscn" id="6_coffre"]
 [ext_resource type="PackedScene" uid="uid://cujh15ywjnu4i" path="res://interface/boite_dialogue.tscn" id="7_dialogue"]
+[ext_resource type="Script" uid="uid://dvqdbx38wa1d1" path="res://acteurs/pnj/modele_parieur.gd" id="8_modele_parieur"]
+[ext_resource type="Resource" uid="uid://2ggj37m84en" path="res://donnees/modeles/parieur.tres" id="9_modele"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_corps"]
-radius = 0.45
+radius = 0.7
 height = 1.8
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_corps"]
@@ -71,8 +73,13 @@ mesh = SubResource("CylinderMesh_bord")
 transform = Transform3D(0.7071068, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071068, 0.45, 1.0, 0.35)
 mesh = SubResource("BoxMesh_de")
 
+[node name="Modele" type="Node3D" parent="."]
+script = ExtResource("8_modele_parieur")
+modele = ExtResource("9_modele")
+formes_simples = Array[NodePath]([NodePath("../Corps"), NodePath("../Chapeau"), NodePath("../BordChapeau"), NodePath("../De")])
+
 [node name="Nom" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, -0.65)
 pixel_size = 0.01
 billboard = 1
 no_depth_test = true

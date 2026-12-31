@@ -28,6 +28,8 @@ paths:
   - "acteurs/ennemis/valseuse*"
   - "acteurs/ennemis/vampire*"
   - "acteurs/effets/blizzard_valseuse*"
+  - "acteurs/effets/brume_vampire*"
+  - "acteurs/effets/nuee_vampire*"
   - "acteurs/effets/cierge_dame*"
   - "acteurs/effets/cire_au_sol*"
   - "acteurs/effets/dalle_levee*"
@@ -69,7 +71,8 @@ paths:
   `loup_garou.tscn` (scène héritée de `boss.tscn`) ; `Boss.statut_fureur` (1 cumul par invocation vaincue,
   `donnees/statuts/fureur.tres`, `Statut.vitesse_par_cumul`) ; les phases d'attaque des ennemis suivent
   `Statuts.facteur_vitesse_attaque()` (`Ennemi._rythme_attaque()`). Vampire = `vampire.gd extends Boss` (nuée : `attaque_nuee`
-  enchaînée avec `attaque_frappe` via `_changer_etat`). Un boss tire des projectiles en éventail si son
+  enchaînée avec `attaque_frappe` via `_changer_etat` ; étape 638 : modèle `vampire.glb`, `_montrer_le_corps()`, `NueeVampire.partir()` / `arriver()`, et
+  `BrumeVampire.cacher(oui)` tant qu'il est intangible). Un boss tire des projectiles en éventail si son
   attaque a `scene_projectile` ; `Attaque.vol_de_vie` + `Ennemi.voler_vie()` (aussi par les projectiles). Zone en rectangle : `Attaque.largeur_rectangle`. `Hud.annoncer(texte)` pour un message.
   Boss des Ruines = `acteurs/ennemis/boss_ruines.tscn` (héritée de `boss.tscn`, qui sert de BASE à 8 autres boss :
   ne rien ajouter à `boss.tscn` qui ne vaille que pour lui) ; Tourbillon de hache (étape 241) : `Boss.attaque_tourbillon`

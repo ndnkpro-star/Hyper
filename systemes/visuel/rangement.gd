@@ -25,5 +25,6 @@ static func changer_de_lieu() -> void:
 	# Les formes et les matières des grands ennemis d'un seul monde.
 	FormesEchecs._formes.clear()
 	FormesVeuve._formes.clear()
+	NueeVampire._formes.clear()
 	RempartDalle._materiaux.clear()
 	RempartDalle._scene_dalle = null

@@ -535,7 +535,9 @@ func soigner(montant: float, depuis_fontaine: bool = false) -> float:
 			ChiffreDegats.afficher_texte(self, "Anti-soin", COULEUR_ANTI_SOIN)
 		return 0.0
 	var total := montant + soin_en_plus
+	var avant := points_de_vie.actuels
 	points_de_vie.soigner(total)
+	EffetSoin.montrer(self, points_de_vie.actuels - avant, points_de_vie.maximum)
 	if not depuis_fontaine:
 		Statistiques.noter_soin(total)
 	# Les objets peuvent réagir au soin (ex. la Source vive lance une goutte).

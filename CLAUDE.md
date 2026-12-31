@@ -87,7 +87,7 @@ Aucune expérience en programmation : le projet sert aussi à apprendre. Donc :
 - Groupes : `joueur` (cible des ennemis, retiré à la mort), `ennemis` (cibles du joueur ; une salle est terminée quand ce groupe est vide), `allies`, `invocations`.
 
 ## Fichiers générés par Godot
-Godot n'est pas exécutable dans le conteneur cloud (seulement sur GitHub). Pour que l'éditeur, de l'autre côté, ne crée pas de fichiers en plus :
+Godot n'est pas installé dans le conteneur cloud (il s'y télécharge pour un essai : fiche `essais`). Pour que l'éditeur, de l'autre côté, ne crée pas de fichiers en plus :
 - chaque script `.gd` a son fichier `.gd.uid`, chaque scène et ressource un `uid="uid://..."` dans son en-tête, réutilisé dans les `ext_resource` :
   `python3 outils/claude/uid.py <fichiers>` écrit les `.gd.uid` manquants, et `uid.py -n 3` donne des UID neufs (base 34 : `a`-`y` puis `0`-`8`) ;
 - images, sons, modèles : écrire leur `.import` à la main (copier celui d'un fichier du même genre) ;

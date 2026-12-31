@@ -126,3 +126,6 @@ paths:
   groupe `fontaines` = pas de Maudit), décor en code `BassinDanaides` ; `TypeSalle.avec_shopper` = Shopper toujours là. Essai :
   `-- --photos --reglages --danaides` (`EssaiDanaides`).
 - SOL : `Salle.rectangles_du_sol(noeud)`, `Salle.garder_sur_le_sol(noeud, point)`. Très grande zone au sol = `ZoneRonde` (coupée au bord de la salle).
+- PERSONNAGES EN MODÈLE 3D (étapes 639 et 640) : `ModeleParieur` et `ModeleShopper` (`extends ModelePnj`) : `faire("Geste")` joue un geste. Le Parieur : `_gesticuler([...])` joue des gestes
+  à la suite dans son portrait. Le Shopper : `modele.servir(hud, joueur)` à l'ouverture de la boutique, il regarde l'or pour savoir s'il remercie. Le Shopper apparaît en plein jeu : sa
+  fiche est préparée par `partie._modeles_du_monde()` ; un personnage déjà là quand la salle se construit (le Parieur) n'en a pas besoin.

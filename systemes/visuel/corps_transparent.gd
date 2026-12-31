@@ -4,6 +4,7 @@
 # matériaux, et on pose à leur place des copies transparentes, sans contour.
 #   corps = CorpsTransparent.new(modele_anime)
 #   corps.cacher(il_cache_le_heros)      # à chaque image, ne fait rien si rien ne change
+# (L'ombre du Vampire intangible s'en sert aussi : brume_vampire.gd.)
 class_name CorpsTransparent
 extends RefCounted
 
@@ -15,9 +16,12 @@ var formes: Array[MeshInstance3D] = []
 var copies: Dictionary = {}
 
 
-func _init(modele: ModeleAnime) -> void:
+# « garder_les_lueurs » : ce qui brille (les yeux...) reste allumé, pas transparent.
+func _init(modele: ModeleAnime, garder_les_lueurs: bool = false) -> void:
 	formes = modele.formes
 	for materiau in modele.materiaux:
+		if garder_les_lueurs and modele.materiaux_lumineux.has(materiau):
+			continue
 		var copie := materiau.duplicate() as BaseMaterial3D
 		copie.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
 		copie.next_pass = null
