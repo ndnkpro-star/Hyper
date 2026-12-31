@@ -318,7 +318,7 @@ func _modeles_du_monde() -> Array[DescriptionModele]:
 				for creature: Variant in creatures:
 					if creature is PackedScene:
 						scenes.append(creature)
-			for nom: String in ["scene_squelette", "scene_danseuse"]:
+			for nom: String in ["scene_squelette", "scene_danseuse", "scene_miroir"]:
 				var creature: Variant = noeud.get(nom)
 				if creature is PackedScene:
 					scenes.append(creature)

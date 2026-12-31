@@ -132,6 +132,11 @@ static func tout(photographe: Node) -> void:
 		await EssaiProjete.tout(photographe)
 		PhotosRessenti.ecrire_tout()
 		return
+	# « --reglages --miroirs » : la Galerie des glaces de la Valseuse de givre (étape 644).
+	if mots.has("--miroirs"):
+		await EssaiMiroirs.tout(photographe)
+		PhotosRessenti.ecrire_tout()
+		return
 	# « --reglages --valseuse » : la ronde de glace de la Valseuse de givre (étape 636).
 	if mots.has("--valseuse"):
 		await EssaiValseuse.tout(photographe)

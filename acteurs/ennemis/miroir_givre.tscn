@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bqvwqinvm7xqx" path="res://acteurs/ennemis/ennemi.tscn" id="1_base"]
 [ext_resource type="Script" uid="uid://dq1met7i8bo0l" path="res://acteurs/ennemis/miroir_givre.gd" id="2_script"]
+[ext_resource type="Resource" uid="uid://by56pwb118ix2" path="res://donnees/modeles/miroir_givre.tres" id="3_modele"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_miroir"]
 radius = 0.6
@@ -42,7 +43,7 @@ size = Vector3(1.5, 0.25, 0.7)
 
 [node name="MiroirGivre" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
-modele = null
+modele = ExtResource("3_modele")
 attaque = null
 vitesse = 0.0
 vitesse_rotation = 0.0

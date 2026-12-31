@@ -121,7 +121,9 @@ paths:
   `DanseuseGivre.GROUPE`, l'heure commune = les pas de physique ; modèle `danseuse_givre.glb`). Essai : `-- --monde 1 --photos --reglages --valseuse` (`EssaiValseuse`).
   Étape 641 : `RempartDeGlace` (`acteurs/effets/rempart_de_glace.gd`) dessine le cercle, 4 quarts (`avancer(part)`, `fissurer(quart)`, `eclater()`) ; sans son `.glb`, les 2 MultiMesh de
   `CercleDeGlace` reviennent. PRÉPARER À L'AVANCE : tout ce qu'un ennemi crée lui-même en plein combat (modèle, matière) se prépare derrière l'écran de chargement : une fonction
-  `preparer_a_l_avance()` dans son script (`partie._modeles_du_monde()` l'appelle), et la scène de sa créature dans la liste de cette fonction (`scene_danseuse`).
+  `preparer_a_l_avance()` dans son script (`partie._modeles_du_monde()` l'appelle), et la scène de sa créature dans la liste de cette fonction (`scene_danseuse`, `scene_miroir`).
+  Étape 644 : `MiroirGivre` + fiche `miroir_givre.tres` : `_montrer_les_fissures()` sur `points_changes` (aussi chez un coéquipier), `reflechir()` = `Renvoi`, `_jouer_sans_fondu()` =
+  toute animation où des morceaux sortent de sous le sol. Essai : `-- --monde 1 --photos --reglages --miroirs` (`EssaiMiroirs`).
   Le Serpent des braises (étape 254, `SerpentBraises extends Boss`) : corps = `CorpsSerpent` (RefCounted : `creer()`,
   `suivre(point)` = trace de la tête, `bruler_au_contact()`, `couper()`, `effondrer()` ; static `accepter_coup()`,
   `anneaux_de()`, `faire_courir_la_foudre()`) qui pose des `AnneauSerpent extends Ennemi` (sans IA, groupe `invocations`,

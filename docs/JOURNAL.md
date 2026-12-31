@@ -9005,3 +9005,29 @@ vaincue dans son cercle, elle ne laisse rien derrière elle. Aucune erreur, et l
 
 **Comment tester (éditeur Godot)** : F5 → hub → salle d'essai → menu des outils → « Le Vampire ». Reste à plus de 4 m de lui, sans bouger : il éclate en chauves-souris, te traverse,
 et se reforme près de toi. Tu ne glisses plus. Recommence dos à un mur.
+
+---
+
+## Étape 644 : Le Miroir de givre de l'atelier 3D, « l'éclat hanté » (31/12/2026)
+
+**Pourquoi** : les trois miroirs de la « Galerie des glaces » (la Valseuse de givre) étaient encore des blocs simples. L'atelier a livré le modèle choisi par la personne.
+
+**Ce qu'on a fait**
+- Chaque miroir est un grand éclat de glace qui jaillit du sol. Une danseuse est prisonnière de son reflet, et elle tourne comme sur une boîte à musique.
+- Un éclat rebondit : la glace s'illumine et la danseuse devient sombre.
+- 1er coup : un coin saute, elle tourne par à-coups. 2e coup : la pointe tombe, elle vous fixe en tremblant. 3e coup : tout éclate.
+- Les règles n'ont pas changé : trois coups, mêmes dégâts, et la Valseuse tombe quand un miroir se brise.
+- En plus de la livraison : le modèle est préparé derrière l'écran « Chargement… » du Glacier. Sans cela, le premier miroir aurait fait un petit arrêt en plein combat.
+
+**Essayé en vrai** (Godot 4.7.2, au Glacier) : modèle prêt avant le combat ; trois miroirs posés ; les trois s'illuminent à la volée d'éclats ; trois vrais coups ; Valseuse sonnée ;
+rien ne reste quand elle est vaincue ; la copie d'un coéquipier se fend aussi. **Pas essayé** : deux vrais appareils ensemble.
+
+**Notions apprises**
+- **Écouter un signal** : le miroir ne demande pas sans arrêt « combien de vie me reste-t-il ? ». Ses points de vie préviennent quand ils changent, et il montre alors la bonne fissure.
+  Chez un coéquipier, la vie est recopiée : la fissure se montre donc toute seule.
+- **Le fondu entre deux animations** : d'habitude, Godot mélange un court instant l'ancienne et la nouvelle, c'est plus doux. Ici, un morceau caché sous le sol l'aurait traversé : pas de fondu.
+
+**Comment tester (éditeur Godot)**
+1. F5 → hub → **salle d'essai** → menu des outils → **La Valseuse de givre**.
+2. Attends sa « Galerie des glaces » : trois éclats de glace jaillissent autour de la salle, une danseuse dans chacun.
+3. Regarde-les s'illuminer quand ses éclats rebondissent, puis frappe un miroir trois fois : il se fend, se fend encore, puis éclate, et la Valseuse tombe.

@@ -193,6 +193,8 @@ Tout est fait dans l'atelier, sauf le squelette et les animations des loups (CC 
 Tout est fait dans l'atelier.
 - `creatures/pylone_echo.glb` : le pylône de l'Écho des Ruines (845 triangles, sans squelette : des pierres séparées et animées). Animations `Apparition`,
   `Repos`, `Fissure_1` / `Repos_fissure_1`, `Fissure_2` / `Repos_fissure_2`, `Detruit` ; fiche `donnees/modeles/pylone_echo.tres`.
+- `creatures/miroir_givre.glb` : le miroir de la Valseuse de givre (844 triangles, 31 os). Animations `Apparition`, `Repos`, `Renvoi`, `Fissure_1` / `Repos_fissure_1`,
+  `Fissure_2` / `Repos_fissure_2`, `Renvoi_fissure_1`, `Renvoi_fissure_2`, `Mort` ; fiche `donnees/modeles/miroir_givre.tres`.
 - `effets/runes_echo.png` : 8 runes blanc sur noir (cases de 128 px), lues par `trait_de_rune.gdshader`. Ses **mipmaps** sont activés exprès : sans eux,
   les runes scintillent.
 - `effets/sorts/court_circuit.glb` : les anneaux de runes (`Court_circuit`, 0,80 s), joués par `acteurs/effets/sorts/court_circuit.tscn`.

@@ -476,6 +476,7 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - [x] **Étape 641 (31/12/2026)** : la Ronde de glace de la Valseuse a ses modèles 3D : danseuses-toupies, rempart en vague figée, geste d'automate.
 - [x] **Étape 642 (31/12/2026)** : quand le Parieur gagne, on voit sa carte sortir de son éventail pendant 1,5 s avant le combat.
 - [x] **Étape 643 (31/12/2026)** : la nuée du Vampire passe à travers le héros au lieu de le traîner jusqu'au mur.
+- [x] **Étape 644 (31/12/2026)** : les miroirs de la Valseuse ont leur modèle 3D (« l'éclat hanté ») : ils s'illuminent, se fendent à chaque coup, puis éclatent.
 - [ ] **Deux salles d'événement de plus** (demande du 28/12/2026) : idées dans `docs/IDEES_SALLES.md`, la personne choisit.
 - [ ] **Deux demandes que la personne est en train d'écrire** (28/12/2026) : un **objet actif** (« toutes les 25 secondes », « au-dessus de 100 PV ») et un
   changement pour **Buddy**. Attendre la suite avant de commencer.

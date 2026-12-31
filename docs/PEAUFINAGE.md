@@ -713,7 +713,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   voulait quand même entrer dans le monde suivant. Une vraie partie ne fait jamais ça. L'essai le dit maintenant (« COMBAT FINI »).
 - **Les livraisons du 31/12/2026 (étapes 637 à 640)** :
   - **À plusieurs** : le soin d'un coéquipier et la nuée du Vampire ne se voient pas chez les autres (la nuée : c'était déjà le cas avant). Pas essayé à deux appareils.
-  - **Le Corbeau** (Crypte), le **Miroir de givre** et le **Serpent des braises** sont encore en formes simples : à demander à l'atelier si la personne le veut.
+  - **Le Corbeau** (Crypte) et le **Serpent des braises** sont encore en formes simples : à demander à l'atelier si la personne le veut. ~~Le Miroir de givre~~ : fait à l'étape 644.
   - ~~**La nuée du Vampire pousse le héros**~~ Corrigé à l'étape 643 (défaut ancien, mesuré le 31/12/2026, pareil avant et après l'étape 638) : quand il vise pile derrière le héros, la nuée le percute au lieu de passer
     au travers, et le traîne jusqu'au mur (vol de 2 s au lieu de 0,25 s, héros poussé de 15,8 m ; à 20° de côté : 0,9 m ; à partir de 60° : rien). Depuis : vol de 0,1 à 0,25 s
     et héros jamais poussé, même dos au mur ou dans un coin.

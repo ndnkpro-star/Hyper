@@ -1774,6 +1774,8 @@ Les idées « juteuses » retenues (5, 6, 11, 13, 16, 17, 18). **Aucun son** : l
   en cercle à 6,5 m du centre. Tant qu'il en reste, **éclats** (recharge 4,5 s) : un éclat vers chaque miroir, qui
   **rebondit** vers le héros le plus proche (14 dégâts), plus un éclat direct. **Chaque miroir brisé la fait tomber :
   sonnée 2 s.**
+  - **Allure du miroir (étape 644, choix de la personne : « l'éclat hanté »)** : un éclat de glace géant jailli du sol, une danseuse prisonnière de son reflet, visible des deux côtés. Il
+    s'illumine quand un éclat repart. À chaque coup il se fend, et la danseuse change : elle tourne par à-coups, puis elle vous fixe en tremblant. Au 3e, tout éclate. Les règles n'ont pas changé.
 - **Pirouette** (héros à 2,6 m ou moins) : 360°, 2,6 m, 20 dégâts, Givre.
 - **Énervée** (50 %) : attaques plus rapides, arabesque plus rapide, **blizzard** : toutes les 8 s, 1 s d'annonce
   (flèche « Blizzard → » et neige), puis 2,5 s de vent qui pousse le héros à 3,6 m/s dans une des 4 directions.

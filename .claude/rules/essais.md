@@ -33,5 +33,6 @@ paths:
   du dépôt GitHub `godotengine/godot`), copier le jeu dans un dossier de TRAVAIL (jamais dans le dépôt : Godot y écrirait), puis `godot --path <copie> --headless --import` : les lignes
   « SCRIPT ERROR » montrent ce que `verif.py` ne voit pas (chargement en rond, étape 640). Ensuite la même commande que `photos.yml` : `xvfb-run -a -s "-screen 0 1280x1280x24" godot --path
   <copie> --rendering-method gl_compatibility --audio-driver Dummy --resolution 270x480 --fixed-fps 60 -- --photos --monde 0 --reglages --mon-essai`, et `lire_captures.py`.
+- Essai : `-- --monde 1 --photos --reglages --miroirs` (`EssaiMiroirs`, étape 644 : la Galerie des glaces de la Valseuse, le modèle prêt avant le combat, la copie d'un coéquipier).
 - Essai : `-- --photos --reglages --personnages soin`, `vampire` (avec `--monde 2`), `parieur` ou `shopper` (`EssaiPersonnages`, étapes 637 à 640), `nuee` (avec `--monde 2`,
   étape 643 : vol, poussée du héros, mur, coin, copie en coop). Le bord de la salle : `Salle.limites_du_sol(photographe.partie.salle_actuelle.point_depart, marge)` (vide avec le héros).
