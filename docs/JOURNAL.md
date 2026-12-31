@@ -8960,3 +8960,48 @@ vaincue dans son cercle, elle ne laisse rien derrière elle. Aucune erreur, et l
 1. F5 → hub → **salle d'essai** → menu des outils → **La Valseuse de givre**.
 2. Fais-lui perdre un tiers de sa vie : la vague de glace monte derrière ses patins, puis elle danse au milieu, par à-coups, comme une boîte à musique.
 3. Bats les quatre toupies : le rempart s'affaisse quart par quart, puis vole en éclats.
+
+---
+
+## Étape 642 : On voit la carte gagnante du Parieur (31/12/2026)
+
+**Pourquoi** : quand on perdait, le dialogue se fermait aussitôt et le combat commençait. La carte du Parieur ne se voyait jamais (« Oui pour les 2 »).
+
+**Ce qu'on a fait**
+- Perdu : la boîte affiche « Perdu ! » et ce que chacun a joué, sans bouton. Le Parieur sort sa carte de son éventail. Après 1,5 s, tout se ferme et les mini-boss surgissent.
+- La boîte de dialogue sait maintenant montrer un message un moment, puis se fermer toute seule (`montrer_un_moment`) : elle pourra servir à d'autres.
+
+**Essayé en vrai** : les trois cartes (Pierre, Feuille, Ciseaux) ; combat 1,53 s après le choix, 2 mini-boss, le jeu reprend bien.
+
+**Notions apprises**
+- **Un minuteur qui ignore la pause** : pendant un dialogue, le jeu est arrêté. Le minuteur `create_timer()`, lui, continue : c'est ce qui permet de fermer la boîte tout seul.
+
+**Comment tester (éditeur Godot)** : F5 → hub → salle d'essai → menu des outils → « Poser : Parieur » → jouer jusqu'à perdre. Sa carte sort, on la voit un peu plus d'une seconde, puis le combat commence.
+
+---
+
+## Étape 643 : La nuée du Vampire passe à travers le héros (31/12/2026)
+
+**Pourquoi** : un défaut ancien. Quand elle visait pile derrière le héros, la nuée le percutait et le traînait jusqu'au mur (presque 16 m).
+
+**Ce qu'on a fait**
+- Pendant son vol, le Vampire ne touche plus aucun personnage : le héros, ses alliés, les corbeaux (un corbeau sur le passage la bloquait aussi). Les murs l'arrêtent toujours.
+- Trouvé en essayant : si le héros est dos au mur, le Vampire visait DANS le mur, tournait 2 s, puis se reformait sur lui. Il choisit maintenant le côté libre le plus proche.
+- À plusieurs, la copie du Vampire sur chaque téléphone suit la même règle.
+
+| Mesuré (héros à 4,6 m) | Avant | Après |
+|---|---|---|
+| Visé pile derrière | vol 2,02 s, poussé de 15,8 m | vol 0,23 s, poussé de 0 m |
+| Dos au mur | vol 1,15 s, poussé de 7,1 m | vol 0,13 s, poussé de 0 m |
+| Dans un coin | vol 2,02 s, poussé de 1,2 m | vol 0,13 s, poussé de 0 m |
+| Un corbeau sur le passage | vol 1,57 s, poussé de 0,8 m | vol 0,23 s, poussé de 0 m |
+| La copie en coop (simulée) | poussé de 3,1 m | poussé de 0 m |
+
+**Pas essayé** : deux vrais appareils ensemble.
+
+**Notions apprises**
+- **Une exception de collision** : on peut dire à deux corps précis de s'ignorer, sans toucher aux autres. Les murs restent solides, et on remet tout en place à la fin du vol.
+- **Mesurer avant de corriger** : avec les mêmes chiffres avant et après, on sait que c'est réparé, et on trouve les cas voisins (le mur, le corbeau).
+
+**Comment tester (éditeur Godot)** : F5 → hub → salle d'essai → menu des outils → « Le Vampire ». Reste à plus de 4 m de lui, sans bouger : il éclate en chauves-souris, te traverse,
+et se reforme près de toi. Tu ne glisses plus. Recommence dos à un mur.

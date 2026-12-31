@@ -1392,7 +1392,7 @@ script = ExtResource("2_entree")
 categorie = "Salles"
 titre = "Le Vampire"
 icone = "🦇"
-texte = "L'un des deux boss de la Crypte (l'autre : la Dame aux Cierges) : une grande chauve-souris violette aux ailes rouges, à quatre pattes sur ses poings. Il se SOIGNE quand il te touche : évite sa morsure (de près) et ses orbes de sang (de loin). Nuée : il éclate en chauves-souris, file vers toi et se reforme dans ton dos pour te griffer. À la moitié de sa vie, il s'énerve : deux nuées de suite, trois vagues d'orbes de sang, et l'Appel des corbeaux : il devient une OMBRE violette (on ne voit que ses yeux rouges) pendant 3 s, tes coups passent au travers. Festin : il se pose sur un de ses corbeaux et reprend de la vie sans s'arrêter ; touche-le pour l'interrompre, ou vaincs ses corbeaux avant."
+texte = "L'un des deux boss de la Crypte (l'autre : la Dame aux Cierges) : une grande chauve-souris violette aux ailes rouges, à quatre pattes sur ses poings. Il se SOIGNE quand il te touche : évite sa morsure (de près) et ses orbes de sang (de loin). Nuée : il éclate en chauves-souris, te passe au travers sans te bousculer et se reforme dans ton dos pour te griffer. À la moitié de sa vie, il s'énerve : deux nuées de suite, trois vagues d'orbes de sang, et l'Appel des corbeaux : il devient une OMBRE violette (on ne voit que ses yeux rouges) pendant 3 s, tes coups passent au travers. Festin : il se pose sur un de ses corbeaux et reprend de la vie sans s'arrêter ; touche-le pour l'interrompre, ou vaincs ses corbeaux avant."
 
 [sub_resource type="Resource" id="Entree_198"]
 script = ExtResource("2_entree")

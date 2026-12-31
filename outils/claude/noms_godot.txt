@@ -23,6 +23,7 @@
 .free
 .get
 .get_children
+.get_collision_exceptions
 .get_global_rect
 .get_global_transform_interpolated
 .get_instance_id

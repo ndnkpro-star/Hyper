@@ -72,7 +72,9 @@ paths:
   `donnees/statuts/fureur.tres`, `Statut.vitesse_par_cumul`) ; les phases d'attaque des ennemis suivent
   `Statuts.facteur_vitesse_attaque()` (`Ennemi._rythme_attaque()`). Vampire = `vampire.gd extends Boss` (nuée : `attaque_nuee`
   enchaînée avec `attaque_frappe` via `_changer_etat` ; étape 638 : modèle `vampire.glb`, `_montrer_le_corps()`, `NueeVampire.partir()` / `arriver()`, et
-  `BrumeVampire.cacher(oui)` tant qu'il est intangible). Un boss tire des projectiles en éventail si son
+  `BrumeVampire.cacher(oui)` tant qu'il est intangible ; étape 643 : `_en_nuee()`, `_traverser_les_personnages(oui)` regardé à chaque pas, aussi par le miroir en coop, et
+  `_place_de_reapparition()` cherche un côté libre). UN BOSS QUI SE DÉPLACE EN CHANGEANT `global_position` (vol, ruée, téléportation glissée) doit traverser les héros
+  (`add_collision_exception_with`) : sinon il les pousse, et en coop sa copie pousse le héros du téléphone. Un boss tire des projectiles en éventail si son
   attaque a `scene_projectile` ; `Attaque.vol_de_vie` + `Ennemi.voler_vie()` (aussi par les projectiles). Zone en rectangle : `Attaque.largeur_rectangle`. `Hud.annoncer(texte)` pour un message.
   Boss des Ruines = `acteurs/ennemis/boss_ruines.tscn` (héritée de `boss.tscn`, qui sert de BASE à 8 autres boss :
   ne rien ajouter à `boss.tscn` qui ne vaille que pour lui) ; Tourbillon de hache (étape 241) : `Boss.attaque_tourbillon`

@@ -5,6 +5,8 @@
 # quand on appuie sur un bouton, elle se ferme et « rappel » est appelé avec le numéro du
 # choix (0 pour le premier). Le rappel peut aussitôt remontrer la boîte (étape suivante).
 # Sur un écran étroit, la boîte est moins large et on peut la faire défiler du doigt.
+# montrer_un_moment(titre, message, duree, rappel) : sans bouton, elle se ferme toute seule après
+# « duree » secondes (étape 642 : la carte gagnante du Parieur, avant le combat).
 # Étape 492 : si un personnage parle (« personnage », ou « formes » s'il n'a pas de modèle 3D),
 # il est montré en 3D et animé à gauche de son texte (PortraitDialogue).
 # Étape 494 (style « Verre ») : la boîte de celui qui parle est alors en bas de l'écran, lui dépasse
@@ -89,6 +91,20 @@ func montrer(
 	visible = true
 	if liste_choix.get_child_count() > 0:
 		(liste_choix.get_child(0) as Button).grab_focus.call_deferred()
+
+
+# Un message sans réponse : on le lit, puis la boîte se ferme et « quand_fini » est appelé. (Le jeu
+# est en pause : ce minuteur-là, non.)
+func montrer_un_moment(
+	texte_titre: String, texte_message: String, duree: float, quand_fini: Callable
+) -> void:
+	# unbind(1) : quand_fini ne reçoit pas de numéro de choix, puisqu'il n'y en a pas.
+	var a_la_fin := quand_fini.unbind(1)
+	montrer(texte_titre, texte_message, PackedStringArray(), a_la_fin)
+	await get_tree().create_timer(duree).timeout
+	# (La boîte a peut-être servi à autre chose entre-temps.)
+	if visible and rappel == a_la_fin:
+		_choisir(0)
 
 
 # Celui qui parle : la boîte en bas de l'écran, large. Personne : au milieu.

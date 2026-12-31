@@ -4,7 +4,8 @@
 # dans sa scène (vol de vie : il se soigne quand elles touchent).
 # En plus, il a la NUÉE DE CHAUVES-SOURIS :
 #   1. il se ramasse un instant (préparation) ;
-#   2. il devient une nuée (son corps disparaît, il est intangible) et file vers le joueur ;
+#   2. il devient une nuée (son corps disparaît, il est intangible) et file vers le joueur, en
+#      passant à travers tous les personnages (étape 643) : seuls les murs l'arrêtent ;
 #   3. il réapparaît juste derrière ou à côté du joueur, et frappe presque aussitôt.
 # Seconde phase (à la moitié de sa vie) : plus rapide, des nuées bien plus fréquentes (deux de
 # suite à chaque fois), la PLUIE DE SANG (de loin, plusieurs vagues d'orbes de sang),
@@ -13,6 +14,12 @@
 # régénère (20 PV/s) jusqu'à ce que sa vie soit pleine, ou qu'un coup du joueur le touche.
 class_name Vampire
 extends Boss
+
+## S'il n'y a pas la place de se reformer du côté choisi (un mur), il essaie ces côtés-là (degrés).
+const AUTRES_COTES: Array[float] = [
+	0.0, 30.0, -30.0, 60.0, -60.0, 90.0, -90.0, 120.0, -120.0, 150.0, -150.0, 180.0]
+## Un point plus loin que cela (m) du sol où l'on peut marcher est dans un mur ou un pilier.
+const ECART_AU_SOL: float = 0.15
 
 @export_group("Nuée de chauves-souris")
 ## Le vol en nuée (une Attaque sans dégâts ; sa « durée active » = la durée maximale du vol).
@@ -63,6 +70,8 @@ var nuees_restantes: int = 0
 var direction_reapparition: Vector3 = Vector3.BACK
 # La nuée visible pendant le vol (des chauves-souris qui tournoient, voir nuee_vampire.gd).
 var nuee_visuelle: NueeVampire = null
+# Ceux que la nuée traverse en ce moment (vide quand il ne vole pas).
+var traverses: Array[PhysicsBody3D] = []
 # L'ombre violette qu'il devient quand il est intangible (sans modèle 3D : null).
 var brume: BrumeVampire = null
 # Intangible encore ce temps (après l'appel des corbeaux).
@@ -84,14 +93,17 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	# Coop : un miroir ne pense pas (ses attaques, invocations, téléportations... viennent du serveur).
+	# (Sa copie traverse quand même le héros de ce téléphone, sinon elle le pousserait.)
 	if miroir:
 		super(delta)
+		_traverser_les_personnages(_en_nuee())
 		return
 	temps_avant_nuee = maxf(temps_avant_nuee - delta, 0.0)
 	temps_avant_vagues = maxf(temps_avant_vagues - delta, 0.0)
 	temps_intangible = maxf(temps_intangible - delta, 0.0)
 	temps_avant_festin = maxf(temps_avant_festin - delta, 0.0)
 	super(delta)
+	_traverser_les_personnages(_en_nuee())
 	_mettre_a_jour_nuee(delta)
 	_mettre_a_jour_vagues(delta)
 	_mettre_a_jour_festin(delta)
@@ -181,16 +193,52 @@ func _mettre_a_jour_vagues(delta: float) -> void:
 
 # À chaque pas, pendant le vol : la nuée file vers le point de réapparition (qui suit le joueur).
 func _mettre_a_jour_nuee(delta: float) -> void:
-	if attaque_en_cours != attaque_nuee or attaque_nuee == null or etat != Etat.ACTIVE:
+	if not _en_nuee() or cible == null:
 		return
-	if cible == null:
-		return
-	var arrivee := cible.global_position + direction_reapparition * distance_reapparition
+	var arrivee := _place_de_reapparition()
 	arrivee.y = global_position.y
 	global_position = global_position.move_toward(arrivee, vitesse_nuee * delta)
 	# Arrivé : il réapparaît (_changer_etat enchaîne la frappe au lieu de la récupération).
 	if global_position.distance_to(arrivee) < 0.3:
 		_changer_etat(Etat.RECUPERATION)
+
+
+# Le point où il va se reformer : du côté choisi, sinon (le héros est dos au mur) du côté libre le
+# plus proche. Sans cela, il visait dans le mur et se reformait sur le héros.
+func _place_de_reapparition() -> Vector3:
+	for degres in AUTRES_COTES:
+		var cote := direction_reapparition.rotated(Vector3.UP, deg_to_rad(degres))
+		var point := cible.global_position + cote * distance_reapparition
+		var au_sol := _au_sol_le_plus_proche(point)
+		if Vector2(au_sol.x - point.x, au_sol.z - point.z).length() < ECART_AU_SOL:
+			direction_reapparition = cote
+			return point
+	return cible.global_position + direction_reapparition * distance_reapparition
+
+
+# Est-il une nuée en ce moment ?
+func _en_nuee() -> bool:
+	return attaque_nuee != null and attaque_en_cours == attaque_nuee and etat == Etat.ACTIVE
+
+
+# Pendant le vol, plus de collision avec les personnages : sans cela, la nuée percutait le héros et
+# le traînait jusqu'au mur. Regardé à chaque pas : quelle que soit la fin du vol (arrivé, étourdi,
+# vaincu), tout redevient solide.
+func _traverser_les_personnages(oui: bool) -> void:
+	if oui != traverses.is_empty():
+		return
+	if not oui:
+		for corps_traverse in traverses:
+			if is_instance_valid(corps_traverse):
+				remove_collision_exception_with(corps_traverse)
+		traverses.clear()
+		return
+	for groupe: StringName in [GROUPE_CIBLES, GROUPE_ALLIES, &"ennemis", &"invocations"]:
+		for noeud in get_tree().get_nodes_in_group(groupe):
+			var personnage := noeud as PhysicsBody3D
+			if personnage != null and personnage != self:
+				add_collision_exception_with(personnage)
+				traverses.append(personnage)
 
 
 func _changer_etat(nouvel_etat: Etat) -> void:
@@ -250,8 +298,7 @@ func _animer_modele(teinte: Color) -> void:
 # Pendant le vol, il est intangible : les coups le traversent. Aussi juste après l'appel
 # des corbeaux.
 func est_intangible() -> bool:
-	var vole := attaque_en_cours == attaque_nuee and attaque_nuee != null and etat == Etat.ACTIVE
-	return super() or vole or temps_intangible > 0.0
+	return super() or _en_nuee() or temps_intangible > 0.0
 
 
 # Le vol et le festin ne touchent personne.
@@ -264,8 +311,7 @@ func _toucher_les_cibles() -> void:
 # Pendant le vol et le festin, pas de zone au sol.
 func _mettre_a_jour_visuel() -> void:
 	super()
-	var vole := attaque_en_cours == attaque_nuee and attaque_nuee != null and etat == Etat.ACTIVE
-	if vole or _en_festin():
+	if _en_nuee() or _en_festin():
 		visuel_arc.cacher()
 
 

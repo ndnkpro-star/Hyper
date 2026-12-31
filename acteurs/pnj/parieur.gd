@@ -5,6 +5,7 @@
 #   encore, 2 trésors ; s'il perd, 3 mini-boss surgissent (vaincus : 2 trésors) ;
 # - le Parieur gagne : 2 mini-boss surgissent. Une fois vaincus, le Parieur propose une REVANCHE
 #   (gagnée : 2 trésors ; perdue : 3 mini-boss, puis 2 trésors), ou de partir sans rien.
+# Quand il gagne, on voit d'abord sa carte sortir de son éventail (étape 642), puis ils surgissent.
 # Égalité : on rejoue. Pendant les combats, les portes de la salle disparaissent, et les
 # personnages de la salle aussi (lui, et un marchand s'il y en a un) : ils reviennent quand les
 # mini-boss sont vaincus (étape 249, demande du 10/12/2026).
@@ -24,6 +25,8 @@ enum Enjeu { PREMIERE, DOUBLE }
 const COUPS: Array[String] = ["Pierre", "Feuille", "Ciseaux"]
 ## La carte qu'il sort de sa roue pour chaque coup.
 const CARTES: Array[String] = ["Carte_pierre", "Carte_feuille", "Carte_ciseaux"]
+## Quand il gagne : le temps (s) où l'on voit sa carte, avant le combat (demande du 31/12/2026).
+const TEMPS_CARTE_GAGNANTE: float = 1.5
 const COULEUR_COMBAT: Color = Color(1.0, 0.2, 0.15)
 const COULEUR_GAIN: Color = Color(1.0, 0.85, 0.35)
 ## La bouffée qui accompagne un personnage qui disparaît ou revient.
@@ -119,11 +122,11 @@ func _jouer(coup_joueur: int) -> void:
 		_montrer("Gagné !", message, choix, _quand_quitte_ou_double)
 		_gesticuler([CARTES[coup_parieur], "Perd"])
 	elif enjeu == Enjeu.PREMIERE:
-		_lancer_combat(2, resume + "le Parieur gagne !")
+		_montrer_sa_victoire(2, resume + "le Parieur gagne !", coup_parieur)
 	elif gagne:
 		_gagner(2, resume + "tu gagnes 2 trésors !", "Bien joué...")
 	else:
-		_lancer_combat(3, resume + "le Parieur gagne !")
+		_montrer_sa_victoire(3, resume + "le Parieur gagne !", coup_parieur)
 
 
 func _quand_quitte_ou_double(choix: int) -> void:
@@ -135,7 +138,17 @@ func _quand_quitte_ou_double(choix: int) -> void:
 		_proposer_coup("Quitte ou double !\n\n")
 
 
-# Le Parieur a gagné : « nombre » mini-boss surgissent, et les portes disparaissent.
+# Le Parieur a gagné : on voit sa carte gagnante un moment, puis le combat commence tout seul.
+func _montrer_sa_victoire(nombre: int, texte: String, coup_parieur: int) -> void:
+	# (En coop, le jeu n'est pas en pause : on ne peut pas lui reparler pour éviter le combat.)
+	interaction.actif = false
+	suite_de_gestes += 1
+	dialogue.montrer_un_moment("Perdu !", texte, TEMPS_CARTE_GAGNANTE,
+		_lancer_combat.bind(nombre, texte))
+	_gesticuler([CARTES[coup_parieur]])
+
+
+# « nombre » mini-boss surgissent, et les portes disparaissent.
 # En coop, c'est le serveur qui les fait surgir (chez tous) et qui dit quand ils sont vaincus.
 func _lancer_combat(nombre: int, texte: String) -> void:
 	_commencer_combat(nombre, texte)

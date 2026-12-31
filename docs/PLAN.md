@@ -474,6 +474,8 @@ On avance par petites étapes testables, avec un commit git à chaque étape qui
 - [x] **Étape 639 (31/12/2026)** : le Parieur a son modèle 3D (« l'as sur son dé géant ») : ses cartes sortent de son éventail pendant la partie.
 - [x] **Étape 640 (31/12/2026)** : le Shopper a son modèle 3D (« le manteau-boutique », safran) : il salue, remercie, ou sourit quand même.
 - [x] **Étape 641 (31/12/2026)** : la Ronde de glace de la Valseuse a ses modèles 3D : danseuses-toupies, rempart en vague figée, geste d'automate.
+- [x] **Étape 642 (31/12/2026)** : quand le Parieur gagne, on voit sa carte sortir de son éventail pendant 1,5 s avant le combat.
+- [x] **Étape 643 (31/12/2026)** : la nuée du Vampire passe à travers le héros au lieu de le traîner jusqu'au mur.
 - [ ] **Deux salles d'événement de plus** (demande du 28/12/2026) : idées dans `docs/IDEES_SALLES.md`, la personne choisit.
 - [ ] **Deux demandes que la personne est en train d'écrire** (28/12/2026) : un **objet actif** (« toutes les 25 secondes », « au-dessus de 100 PV ») et un
   changement pour **Buddy**. Attendre la suite avant de commencer.

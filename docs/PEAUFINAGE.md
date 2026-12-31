@@ -637,7 +637,7 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
   - **Montée de niveau** : les cartes s'ouvrent environ 0,6 s plus tard qu'avant ; trop long quand on monte souvent ?
   - **Coup final** : à chaque fin de salle. Le garder seulement pour les boss, si on s'en lasse ?
   - **Barre et bords qui battent** : seuil à 25 % de vie (`EffetTouche.PART_VIE_BASSE`).
-  - ~~**Le Parieur** n'a pas de modèle 3D.~~ Fait à l'étape 639. Quand le joueur PERD, le dialogue se ferme aussitôt : on ne voit pas la carte gagnante du Parieur (question posée).
+  - ~~**Le Parieur** n'a pas de modèle 3D.~~ Fait à l'étape 639. ~~Quand le joueur PERD, le dialogue se ferme aussitôt : on ne voit pas sa carte.~~ Fait à l'étape 642.
   - **Les textes du Shopper, de la Collectionneuse et du maître d'armes** sont des menus : pas de portrait pour l'instant.
 - **L'interface en verre (étapes 494 et 495)** :
   - **L'écriture** : une ultime session de vérification (demande du 23/12/2026) : titres « Rempart », textes « Piazzolla ». À regarder sur
@@ -714,6 +714,6 @@ On ajoute ici chaque nouveau sujet dès qu'il apparaît.
 - **Les livraisons du 31/12/2026 (étapes 637 à 640)** :
   - **À plusieurs** : le soin d'un coéquipier et la nuée du Vampire ne se voient pas chez les autres (la nuée : c'était déjà le cas avant). Pas essayé à deux appareils.
   - **Le Corbeau** (Crypte), le **Miroir de givre** et le **Serpent des braises** sont encore en formes simples : à demander à l'atelier si la personne le veut.
-  - **La nuée du Vampire pousse le héros** (défaut ancien, mesuré le 31/12/2026, pareil avant et après l'étape 638) : quand il vise pile derrière le héros, la nuée le percute au lieu de passer
-    au travers, et le traîne jusqu'au mur (vol de 2 s au lieu de 0,25 s, héros poussé de 15,8 m ; à 20° de côté : 0,9 m ; à partir de 60° : rien). Remède simple : pas de collision entre eux
-    pendant le vol. Question posée à la personne.
+  - ~~**La nuée du Vampire pousse le héros**~~ Corrigé à l'étape 643 (défaut ancien, mesuré le 31/12/2026, pareil avant et après l'étape 638) : quand il vise pile derrière le héros, la nuée le percute au lieu de passer
+    au travers, et le traîne jusqu'au mur (vol de 2 s au lieu de 0,25 s, héros poussé de 15,8 m ; à 20° de côté : 0,9 m ; à partir de 60° : rien). Depuis : vol de 0,1 à 0,25 s
+    et héros jamais poussé, même dos au mur ou dans un coin.

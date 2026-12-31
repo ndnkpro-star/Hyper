@@ -1383,6 +1383,7 @@ compris ; encore plus discrets depuis l'étape 192 : environ 40 % de moins). Pos
   Pierre ; égalité : on rejoue) :
   - **le joueur gagne** : il prend **1 trésor**, ou tente le **quitte ou double** : il rejoue ; gagné :
     **2 trésors** ; perdu : **3 mini-boss** surgissent (vaincus : **2 trésors**) ;
+  - quand le Parieur gagne, on voit d'abord **sa carte sortir de l'éventail pendant 1,5 s** (« Perdu ! », sans bouton ; étape 642, décidé le 31/12/2026), puis le combat commence ;
   - **le Parieur gagne** : **2 mini-boss** surgissent. Une fois vaincus, le Parieur propose une **revanche**
     (gagnée : **2 trésors** ; perdue : **3 mini-boss**, puis 2 trésors) ou de **partir sans rien**.
 - Les mini-boss sont tirés au hasard parmi le Champion des Ruines, le Loup alpha et le Colosse d'os (sans
@@ -1667,7 +1668,8 @@ Les idées « juteuses » retenues (5, 6, 11, 13, 16, 17, 18). **Aucun son** : l
   - **Nuée de chauves-souris** (joueur à 4 m ou plus, toutes les 7 s) : il se ramasse **0,25 s** (0,35 avant l'étape 98), puis devient
     une **nuée** (corps invisible, **intangible** ; 12 chauves-souris qui tournoient en battant des ailes, étape 73) qui file vers le joueur (**32 m/s** depuis l'étape 98, 22 avant ; 2 s au plus) et
     **réapparaît derrière ou à côté de lui** (1,8 m) ; il frappe aussitôt (« Griffes de la nuée »,
-    25 dégâts, 0,4 s pour esquiver).
+    25 dégâts, 0,4 s pour esquiver). La nuée **passe à travers le héros sans le bousculer** (étape 643, décidé le 31/12/2026), et à travers ses alliés et les corbeaux ; les murs
+    l'arrêtent toujours. Si le héros est dos au mur, il se reforme du côté libre le plus proche.
 - **Seconde phase** à 50 % (« Le Vampire s'énerve ! ») : rouge sombre avec une lueur rouge, **30 % plus
   rapide**, et ses **téléportations** : une nuée toutes les **3,5 s**, et **deux nuées de suite** à
   chaque fois (nuée, frappe, nuée, frappe).

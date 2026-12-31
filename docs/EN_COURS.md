@@ -3,8 +3,8 @@
 La page que Claude lit au début de chaque conversation et remet à jour à la fin de chaque demande. Courte : ce qui est fini va dans `JOURNAL.md`.
 
 ## Les numéros
-- Version en ligne : mise à jour **167** (31/12/2026). Prochaine : **168**.
-- Prochaine étape : **642** (637 à 641 = les cinq livraisons du 31/12/2026).
+- Version en ligne : mise à jour **168** (31/12/2026). Prochaine : **169**.
+- Prochaine étape : **644** (642 = la carte gagnante du Parieur, 643 = la nuée du Vampire).
 - Le Lexique et les mises à jour se numérotent tout seuls (`outils/claude/ajouter.py`).
 
 ## En ce moment
@@ -12,9 +12,7 @@ La page que Claude lit au début de chaque conversation et remet à jour à la f
   la Ronde de glace de la Valseuse (641).
 
 ## Questions qui attendent une réponse
-- **Le Parieur gagne, on ne voit pas sa carte** : quand le joueur PERD, le dialogue se ferme aussitôt et le combat commence. Veut-elle attendre environ 1,5 s, pour voir la carte
-  gagnante du Parieur sortir de son éventail ? (Conseillé : oui.)
-- **La nuée du Vampire traîne le héros jusqu'au mur** quand elle vise pile derrière lui (défaut ancien, voir la fin de `PEAUFINAGE.md`). La corriger, pour qu'elle passe au travers ? (Conseillé : oui.)
+- Aucune en ce moment.
 
 ## La personne y réfléchit (ne pas commencer seul, ne pas redemander à chaque fois)
 - Les 2 salles d'événement à choisir dans `IDEES_SALLES.md`.
