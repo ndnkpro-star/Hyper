@@ -8934,3 +8934,29 @@ bouton « Fermer », tout en bas). Elle s'ouvre maintenant toujours en haut.
 2. Laisse-toi blesser, puis menu des outils → **« Soigner »** : source verte à tes pieds, barre de vie qui s'allume en vert.
 3. Menu des outils → **« Poser : Parieur »** : approche-toi, il soulève son chapeau. Joue : regarde la carte sortir de son éventail.
 4. Menu des outils → **« +100 or »** quelques fois, puis **« Poser : Shopper »** (nouveau) : achète un objet, ferme la boutique, il s'incline. Reviens et pars sans rien prendre : tant pis.
+
+---
+
+## Étape 641 : La Ronde de glace de l'atelier 3D (31/12/2026)
+
+**Pourquoi** : l'atelier l'a livrée pendant que les quatre autres partaient en ligne. Elle remplace les blocs simples et la petite Valseuse de l'étape 636.
+
+**Ce qu'on a fait**
+- **La danseuse** est une toupie de glace : une vis pour jambe, une jupe de huit lames, un cœur qui brille. Avant sa glissade, elle se ramasse et tourne de plus en plus vite.
+- **Le rempart** est une vague de glace figée derrière les patins. Danseuse vaincue : un quart tremble, blanchit et s'affaisse. La dernière : tout vole en éclats.
+- **Enfermée, la Valseuse** danse comme l'automate d'une boîte à musique, cran par cran.
+- Les règles et les chiffres de la ronde n'ont pas changé.
+- En plus de la livraison : les danseuses et le rempart sont préparés à l'entrée du Glacier, derrière l'écran de chargement, puis rendus à la mémoire quand on quitte ce monde.
+
+**Essayé en vrai** (Godot 4.7.2, au Glacier, 31/12/2026) : un combat entier de 88 s avec ses trois rondes ; rien ne touche la Valseuse enfermée ; le cercle est tracé, fissuré, puis brisé ;
+vaincue dans son cercle, elle ne laisse rien derrière elle. Aucune erreur, et la vérification des mondes 1 à 3 non plus.
+
+**Notions apprises**
+- **Préparer à l'avance** : la première fois que le téléphone dessine quelque chose de nouveau, il s'arrête un court instant pour apprendre à le dessiner. Au milieu d'un combat, ça se
+  sent. On lui fait donc tout dessiner une fois derrière l'écran « Chargement… ».
+- **Un miroir pour l'autre sens** : la Valseuse patine parfois dans un sens, parfois dans l'autre. Pas besoin de deux modèles : une taille de « -1 » retourne le même, comme dans une glace.
+
+**Comment tester (éditeur Godot)**
+1. F5 → hub → **salle d'essai** → menu des outils → **La Valseuse de givre**.
+2. Fais-lui perdre un tiers de sa vie : la vague de glace monte derrière ses patins, puis elle danse au milieu, par à-coups, comme une boîte à musique.
+3. Bats les quatre toupies : le rempart s'affaisse quart par quart, puis vole en éclats.

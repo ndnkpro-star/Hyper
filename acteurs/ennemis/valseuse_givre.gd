@@ -25,6 +25,9 @@
 class_name ValseuseGivre
 extends Boss
 
+# Enfermée dans son cercle, elle danse comme dans une boîte à musique (atelier 3D, boucle de 2 s).
+const ANIM_BOITE_A_MUSIQUE: String = "Valseuse_Boite_a_musique"
+
 const COULEUR_GIVRE := Color(0.72, 0.92, 1.0)
 # Les pans de glace ne sont pas posés plus près que cela (m) des bords du sol.
 const MARGE_HUIT: float = 2.0
@@ -249,10 +252,18 @@ func _mettre_a_jour_visuel() -> void:
 		visuel_arc.cacher()
 
 
-# Enfermée dans son cercle, elle tourne les bras levés, comme la danseuse d'une boîte à musique.
+## Appelée derrière l'écran « Chargement… » (voir partie.gd), avant même qu'elle soit dans le jeu.
+func preparer_a_l_avance() -> void:
+	RempartDeGlace.preparer()
+
+
+# Enfermée dans son cercle, elle tourne comme la danseuse d'une boîte à musique.
 func _animer_modele(teinte: Color) -> void:
 	if ronde.phase == RondeDeGlace.Phase.ENFERMEE:
-		modele_anime.lever_les_bras(0.3)
+		if modele_anime.a_l_animation(ANIM_BOITE_A_MUSIQUE):
+			modele_anime.jouer_en_boucle(ANIM_BOITE_A_MUSIQUE, 2.0, 0.3)
+		else:
+			modele_anime.lever_les_bras(0.3)
 	super(teinte)
 
 

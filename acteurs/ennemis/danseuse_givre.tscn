@@ -10,6 +10,7 @@
 [sub_resource type="Resource" id="Attaque_glissade"]
 script = ExtResource("3_attaque")
 nom = "Glissade"
+animation = "Elan_Glissade"
 geste = 4
 degats = 11.0
 recul = 5.0

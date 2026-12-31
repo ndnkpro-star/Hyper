@@ -318,9 +318,13 @@ func _modeles_du_monde() -> Array[DescriptionModele]:
 				for creature: Variant in creatures:
 					if creature is PackedScene:
 						scenes.append(creature)
-			var squelette: Variant = noeud.get("scene_squelette")
-			if squelette is PackedScene:
-				scenes.append(squelette)
+			for nom: String in ["scene_squelette", "scene_danseuse"]:
+				var creature: Variant = noeud.get(nom)
+				if creature is PackedScene:
+					scenes.append(creature)
+			# Ce qu'il fabrique lui-même en plein combat (le rempart de la Valseuse).
+			if noeud.has_method("preparer_a_l_avance"):
+				noeud.call("preparer_a_l_avance")
 		# free() : détruit tout de suite ce nœud qui n'est pas entré dans le jeu.
 		noeud.free()
 	return modeles

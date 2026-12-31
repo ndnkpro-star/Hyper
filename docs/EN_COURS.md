@@ -3,13 +3,13 @@
 La page que Claude lit au début de chaque conversation et remet à jour à la fin de chaque demande. Courte : ce qui est fini va dans `JOURNAL.md`.
 
 ## Les numéros
-- Version en ligne : mise à jour **166** (31/12/2026). Prochaine : **167**.
-- Prochaine étape : **641** (637 à 640 = les quatre livraisons du 31/12/2026).
+- Version en ligne : mise à jour **167** (31/12/2026). Prochaine : **168**.
+- Prochaine étape : **642** (637 à 641 = les cinq livraisons du 31/12/2026).
 - Le Lexique et les mises à jour se numérotent tout seuls (`outils/claude/ajouter.py`).
 
 ## En ce moment
-- Rien de commencé. Les livraisons de l'atelier validées jusqu'au 31/12/2026 sont toutes dans le jeu : les dernières sont le soin (637), le Vampire (638), le Parieur (639), le Shopper (640).
-- La **Ronde de glace** (danseuse, rempart, geste de la Valseuse) est construite dans l'atelier mais PAS livrée : elle attend le « validé » de la personne là-bas.
+- Rien de commencé. Les livraisons de l'atelier validées jusqu'au 31/12/2026 sont toutes dans le jeu : les dernières sont le soin (637), le Vampire (638), le Parieur (639), le Shopper (640),
+  la Ronde de glace de la Valseuse (641).
 
 ## Questions qui attendent une réponse
 - **Le Parieur gagne, on ne voit pas sa carte** : quand le joueur PERD, le dialogue se ferme aussitôt et le combat commence. Veut-elle attendre environ 1,5 s, pour voir la carte

@@ -52,6 +52,8 @@ var affaissement := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])
 var corps_cercle: StaticBody3D = null
 var blocs: MultiMesh = null
 var cristaux: MultiMesh = null
+# Le modèle de l'atelier 3D (null : les blocs et les cristaux dessinés ici le remplacent).
+var rempart: RempartDeGlace = null
 
 
 func _init() -> void:
@@ -103,9 +105,9 @@ func _pendant_l_annonce(ecoule: float) -> void:
 # Le cercle se ferme : il devient solide (un cylindre plein : personne ne peut être dedans).
 func _frapper() -> void:
 	super()
-	ferme = true
 	avancement = 1.0
 	_dessiner()
+	ferme = true
 	disque.visible = false
 	remplissage.visible = false
 	var patinoire := MateriauZone.new().part(rayon)
@@ -147,6 +149,9 @@ static func bloquer(corps_touche: Node3D) -> void:
 func fissurer(restantes: int) -> void:
 	if brise or restantes >= quarts_debout:
 		return
+	if rempart != null:
+		for quart in range(maxi(restantes, 0), quarts_debout):
+			rempart.fissurer(quart)
 	quarts_debout = maxi(restantes, 0)
 	if quarts_debout > 0:
 		ChiffreDegats.afficher_texte(self, "Fissuré !", COULEUR)
@@ -158,6 +163,8 @@ func se_briser() -> void:
 	if brise:
 		return
 	brise = true
+	if rempart != null:
+		rempart.eclater()
 	remove_from_group(GROUPE)
 	remove_from_group(GROUPE_FRAPPABLES)
 	if corps_cercle != null:
@@ -233,6 +240,9 @@ func _affaisser(delta: float) -> void:
 
 # Deux dessins seulement pour tout le cercle : les blocs, et les cristaux.
 func _creer_la_glace() -> void:
+	rempart = RempartDeGlace.creer(self, angle_depart, sens)
+	if rempart != null:
+		return
 	if _materiau == null:
 		_materiau = StandardMaterial3D.new()
 		_materiau.albedo_color = Color(1.0, 1.0, 1.0, 0.84)
@@ -266,6 +276,10 @@ func _creer_un_lot(forme: Mesh, nombre: int) -> MultiMesh:
 
 
 func _dessiner() -> void:
+	if rempart != null:
+		if not ferme and not brise:
+			rempart.avancer(avancement)
+		return
 	for i in BLOCS:
 		# (Un peu d'irrégularité, toujours la même : hauteur et penché de chaque bloc.)
 		var hasard := sin(i * 2.4)

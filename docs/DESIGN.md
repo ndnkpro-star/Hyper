@@ -1787,6 +1787,8 @@ Les idées « juteuses » retenues (5, 6, 11, 13, 16, 17, 18). **Aucun son** : l
      son tour (toutes les 1,5 s), le traversent d'une **glissade** de 7,5 m (couloir allumé au sol 0,7 s avant). Un coup les interrompt, elles tombent et volent comme les autres.
   4. Chaque danseuse vaincue **fissure un quart** du cercle ; la dernière le **fait voler en éclats** et le combat reprend.
   - À terre, étourdie, en l'air ou au milieu de sa colère : la ronde attend. Deux tranches de 30 % perdues d'un seul coup : une seule ronde.
+  - **Son allure (étape 641, choix de la personne : 1B, 2A, 3B)** : la danseuse est « la toupie » (une vis de glace pour jambe, une jupe de huit lames, un cœur qui brille) ; le cercle est
+    « la vague figée », dont chaque quart blanchit et s'affaisse ; enfermée, la Valseuse danse comme « l'automate » d'une boîte à musique, cran par cran. Les règles n'ont pas changé.
 
 #### Le Serpent des braises (Volcan, étape 254)
 - Formes simples (tête ronde à cornes, gueule de lave, collier de lave ; anneaux de roche ceinturés de lave).

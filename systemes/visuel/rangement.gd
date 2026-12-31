@@ -26,5 +26,7 @@ static func changer_de_lieu() -> void:
 	FormesEchecs._formes.clear()
 	FormesVeuve._formes.clear()
 	NueeVampire._formes.clear()
+	RempartDeGlace._scene = null
+	RempartDeGlace._matiere = null
 	RempartDalle._materiaux.clear()
 	RempartDalle._scene_dalle = null
